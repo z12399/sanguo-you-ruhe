@@ -1,0 +1,460 @@
+{
+  "schema_version": "1.0",
+  "kind": "claims",
+  "records": [
+    {
+      "id": "claim:jushou-panel:identity",
+      "subject_id": "general:jushou",
+      "field": "displayed_identity",
+      "value": {
+        "name": "沮授",
+        "faction_label": "群",
+        "quality_label": "S"
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "只保存面板可辨認分類，不外推分類統計規則。"
+    },
+    {
+      "id": "claim:jushou-panel:random-summon",
+      "subject_id": "general:jushou",
+      "field": "random_summon_eligible",
+      "value": false,
+      "status": "Reported",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "技能說明區明列隨機召喚排除；不代表所有指定召喚、復活或地牢選卡都被排除。"
+    },
+    {
+      "id": "claim:jushou-panel:panel-context",
+      "subject_id": "general:jushou",
+      "field": "evidence_instance_context",
+      "value": {
+        "level": 90,
+        "tier_display": "1/8",
+        "visible_stars": 5,
+        "inscription_label": "假死5",
+        "sword_icon": 2060,
+        "heart_icon": 8540,
+        "hourglass_icon": 2,
+        "flag_icon": 23
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "只屬這張附圖的實例畫面，非裸卡基礎值；圖示含義及養成、裝備影響未另行驗證。"
+    },
+    {
+      "id": "claim:jushou-panel:pidi-trigger",
+      "subject_id": "skill:jushou:pidi",
+      "field": "trigger",
+      "value": {
+        "category": "降臨",
+        "event": "entry"
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "具體相位、與其他進場技能的先後未知。"
+    },
+    {
+      "id": "claim:jushou-panel:pidi-eligible",
+      "subject_id": "skill:jushou:pidi",
+      "field": "target_selector",
+      "value": {
+        "side": "enemy",
+        "condition": {
+          "stat": "attack",
+          "operator": ">",
+          "reference": "self.attack"
+        },
+        "choice_among_multiple": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "描述只指攻擊較高的敵卡；不能補成選最高攻或隨機選。"
+    },
+    {
+      "id": "claim:jushou-panel:pidi-effect",
+      "subject_id": "skill:jushou:pidi",
+      "field": "effects",
+      "value": {
+        "operation": "copy_attack",
+        "source": "eligible_enemy",
+        "destination": "self"
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "複製基礎值／即時值、沒有合格目標的處理、持續時間未說明。"
+    },
+    {
+      "id": "claim:jushou-panel:pidi-limits",
+      "subject_id": "skill:jushou:pidi",
+      "field": "usage_limit",
+      "value": null,
+      "status": "Unknown",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "復活、重新進場與複製觸發次數未取得證據。"
+    },
+    {
+      "id": "claim:jushou-panel:liangmou-level",
+      "subject_id": "skill:jushou:liangmou",
+      "field": "displayed_skill_level",
+      "value": 5,
+      "status": "Reported",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": ""
+    },
+    {
+      "id": "claim:jushou-panel:liangmou-trigger",
+      "subject_id": "skill:jushou:liangmou",
+      "field": "trigger",
+      "value": {
+        "category": "主動"
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "每回合的實際觸發時點與次數未知。"
+    },
+    {
+      "id": "claim:jushou-panel:liangmou-target",
+      "subject_id": "skill:jushou:liangmou",
+      "field": "target_selector",
+      "value": {
+        "side": "enemy",
+        "order_by": "health",
+        "direction": "minimum",
+        "ties": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "血量字樣未明示絕對值還是比例；暫存字面 health，不默認比率。"
+    },
+    {
+      "id": "claim:jushou-panel:liangmou-base-expression",
+      "subject_id": "skill:jushou:liangmou",
+      "field": "initial_damage_expression",
+      "value": {
+        "op": "add",
+        "args": [
+          "500",
+          {
+            "op": "multiply",
+            "args": [
+              "0.60",
+              {
+                "var": "self_attack"
+              }
+            ]
+          }
+        ]
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "面板等級5的初始傷害算式；取整、免傷處理及攻擊值取樣時點未知。self_attack須由呼叫端明示；面板2060不是進場複製後的實戰攻擊值。",
+      "depends_on": [
+        "claim:jushou-panel:liangmou-level"
+      ]
+    },
+    {
+      "id": "claim:jushou-panel:liangmou-damage-type",
+      "subject_id": "skill:jushou:liangmou",
+      "field": "displayed_damage_type",
+      "value": "真實傷害",
+      "status": "Reported",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "名稱本身不能證明無視任何免疫、防護或特殊抵消。"
+    },
+    {
+      "id": "claim:jushou-panel:liangmou-chain",
+      "subject_id": "skill:jushou:liangmou",
+      "field": "chain_descriptor",
+      "value": {
+        "target_group": "initial_target_teammates",
+        "displayed_bonus_percent": "120",
+        "multiplier_interpretation": null,
+        "chain_order": null,
+        "chain_count": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "只記載120%加成字樣，尚不能決定×1.2、×2.2、相對初始值或逐跳遞增。"
+    },
+    {
+      "id": "claim:jushou-panel:liangmou-limits",
+      "subject_id": "skill:jushou:liangmou",
+      "field": "usage_limit",
+      "value": null,
+      "status": "Unknown",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "冷卻、次數與和矢北的技能優先序不明。"
+    },
+    {
+      "id": "claim:jushou-panel:shibei-level",
+      "subject_id": "skill:jushou:shibei",
+      "field": "displayed_skill_level",
+      "value": 5,
+      "status": "Reported",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": ""
+    },
+    {
+      "id": "claim:jushou-panel:shibei-visible",
+      "subject_id": "skill:jushou:shibei",
+      "field": "visible_fragment",
+      "value": {
+        "category": "主動",
+        "exclusive_to": "沮授",
+        "random_enemy_count": 3,
+        "damage_value": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "其後傷害數字被截斷，畫面可見前綴8，不足以填入傷害、倍率或任何其餘效果。"
+    },
+    {
+      "id": "claim:jushou-panel:shibei-effects",
+      "subject_id": "skill:jushou:shibei",
+      "field": "effects",
+      "value": null,
+      "status": "Unknown",
+      "source_ids": [
+        "source:jushou-panel-20251011"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "必須補技能視窗向下捲動後的完整畫面。"
+    }
+  ]
+}

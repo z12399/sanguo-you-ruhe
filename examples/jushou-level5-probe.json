@@ -1,0 +1,89 @@
+{
+  "domain": "conditional_calculation",
+  "calculation_status": "calculated",
+  "claim_id": "claim:jushou-panel:liangmou-base-expression",
+  "subject_id": "skill:jushou:liangmou",
+  "field": "initial_damage_expression",
+  "value": "1736.00",
+  "inputs": {
+    "self_attack": "2060"
+  },
+  "expression": {
+    "op": "add",
+    "args": [
+      "500",
+      {
+        "op": "multiply",
+        "args": [
+          "0.60",
+          {
+            "var": "self_attack"
+          }
+        ]
+      }
+    ]
+  },
+  "precision": 50,
+  "status": "Reported",
+  "source_ids": [
+    "source:jushou-panel-20251011"
+  ],
+  "source_scopes": [
+    {
+      "id": "source:jushou-panel-20251011",
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "unknown_scope_fields": [
+        "platform",
+        "release",
+        "server",
+        "mode"
+      ]
+    }
+  ],
+  "scope": {
+    "platform": null,
+    "release": null,
+    "server": null,
+    "mode": null
+  },
+  "unknown_scope_fields": [
+    "platform",
+    "release",
+    "server",
+    "mode"
+  ],
+  "scope_warning": "公式或原始來源仍有未知範圍；未將 null 補成通用或現行版本。",
+  "dependency_ids": [
+    "claim:jushou-panel:liangmou-level"
+  ],
+  "dependencies": [
+    {
+      "id": "claim:jushou-panel:liangmou-level",
+      "field": "displayed_skill_level",
+      "value": 5,
+      "status": "Reported",
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      }
+    }
+  ],
+  "claim_notes": "面板等級5的初始傷害算式；取整、免傷處理及攻擊值取樣時點未知。self_attack須由呼叫端明示；面板2060不是進場複製後的實戰攻擊值。",
+  "real_battle_validated": false,
+  "warning": "僅計算指定來源公式與輸入的條件結果；不代表實戰傷害或現行版本已驗證。",
+  "excluded_mechanics": [
+    "目標與同血量排序",
+    "連鎖與倍率解讀",
+    "傷害減免及護盾",
+    "未明示取整",
+    "技能觸發與結算順序",
+    "戰鬥勝負"
+  ]
+}

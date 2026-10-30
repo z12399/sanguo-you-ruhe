@@ -1,0 +1,341 @@
+{
+  "schema_version": "1.0",
+  "kind": "claims",
+  "records": [
+    {
+      "id": "claim:dungeon-introduction-history",
+      "subject_id": "mode:dungeon",
+      "field": "release_history.introduction",
+      "value": {
+        "introduced_in": "0.38.0",
+        "release_date": "2023-11-30"
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:dungeon-apple-history-20261030"
+      ],
+      "scope": {
+        "platform": "ios_app_store_cn",
+        "release": "0.38.0",
+        "server": null,
+        "mode": "dungeon"
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "歷史新增功能條目，不證明現在各渠道玩法完全一致。"
+    },
+    {
+      "id": "claim:dungeon-ticket-gate-history",
+      "subject_id": "mode:dungeon",
+      "field": "entry.ticket_gate_description",
+      "value": {
+        "floor_threshold_text": "50層以上",
+        "amount": 1,
+        "currency": "金券",
+        "charge_frequency": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:dungeon-apple-history-20261030"
+      ],
+      "scope": {
+        "platform": "ios_app_store_cn",
+        "release": "0.39.0",
+        "server": null,
+        "mode": "dungeon"
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "2024-02-06版更新描述；「以上」的邊界、付款何時觸發、一次解鎖或每層收取均未明定，不能直接編成費用函數。"
+    },
+    {
+      "id": "claim:dungeon-reset-cost-history",
+      "subject_id": "mode:dungeon",
+      "field": "reset.cost",
+      "value": {
+        "amount": 1,
+        "currency": "金券"
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:dungeon-apple-history-20261030"
+      ],
+      "scope": {
+        "platform": "ios_app_store_cn",
+        "release": "0.39.0",
+        "server": null,
+        "mode": "dungeon"
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "此為歷史重置成本，當前仍適用與否需以實際模式畫面確認。"
+    },
+    {
+      "id": "claim:dungeon-reset-limit-history",
+      "subject_id": "mode:dungeon",
+      "field": "reset.daily_limit",
+      "value": 1,
+      "status": "Reported",
+      "source_ids": [
+        "source:dungeon-apple-history-20261030"
+      ],
+      "scope": {
+        "platform": "ios_app_store_cn",
+        "release": "0.39.0",
+        "server": null,
+        "mode": "dungeon"
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "歷史更新記錄每日可重置一次；日界線、跨日處理及是否有免費重置未說明。"
+    },
+    {
+      "id": "claim:dungeon-reset-record-history",
+      "subject_id": "mode:dungeon",
+      "field": "reset.retains_highest_result",
+      "value": true,
+      "status": "Reported",
+      "source_ids": [
+        "source:dungeon-apple-history-20261030"
+      ],
+      "scope": {
+        "platform": "ios_app_store_cn",
+        "release": "0.39.0",
+        "server": null,
+        "mode": "dungeon"
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "來源稱保留最高成績；不表示保留當前樓層、卡牌、生命、獎勵或其他途中狀態。"
+    },
+    {
+      "id": "claim:dungeon-leadership-fix-history",
+      "subject_id": "mode:dungeon",
+      "field": "release_history.leadership_fix",
+      "value": {
+        "fixed_exceeding_leadership_issue": true,
+        "leadership_limit": null,
+        "calculation_rule": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:dungeon-apple-history-20261030"
+      ],
+      "scope": {
+        "platform": "ios_app_store_cn",
+        "release": "0.42.1",
+        "server": null,
+        "mode": "dungeon"
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "條目日期只顯示2月10日；只支持統率限制曾有bug被修復，無法推得統率上限、槽位數或計算公式。"
+    },
+    {
+      "id": "claim:dungeon-pool-exclusions-player-report",
+      "subject_id": "mode:dungeon",
+      "field": "card_pool.exclusion_report",
+      "value": {
+        "new_skins_reportedly_unavailable": true,
+        "some_new_premium_cards_reportedly_unavailable": true
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:dungeon-player-feedback-0829"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": "dungeon"
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "玩家報告涉及新皮膚及部分新高價卡；未附完整清單、版本或可重現驗證。只能提示先核對地牢卡池，不能直接將任何具名新卡判定為不可用。"
+    },
+    {
+      "id": "claim:dungeon-remaining-life-author-report",
+      "subject_id": "mode:dungeon",
+      "field": "run.remaining_lives_description",
+      "value": {
+        "author_describes_last_life": true,
+        "historical_example_start_floor": 112,
+        "historical_example_end_floor": 238,
+        "initial_lives": null,
+        "loss_debit": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:dungeon-ren-retrospective"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": "dungeon"
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "作者回顧2024-03-11剩最後一次命數後連續通過的經驗，支持探索應研究失敗容錯／剩餘命數；不能據此推出初始幾命、每敗扣幾命或如今是否一致。"
+    },
+    {
+      "id": "claim:dungeon-post-300-content-change-report",
+      "subject_id": "mode:dungeon",
+      "field": "release_history.post_300_change_report",
+      "value": {
+        "author_reached_over_300_on": "2025-10-19",
+        "later_changes_described": [
+          "加入7階銘文",
+          "加入新關卡",
+          "增加容錯率"
+        ],
+        "reward_change_described": false
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:dungeon-ren-retrospective"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": "dungeon"
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "作者稱突破300後有更新；精確更新日期、版本、容錯規則與適用渠道未知。未找到對應官方公告，不把『容錯率』量化。"
+    },
+    {
+      "id": "claim:dungeon-leaderboard-max-floor-display",
+      "subject_id": "mode:dungeon",
+      "field": "ui.leaderboard_metric",
+      "value": {
+        "label": "最大關數",
+        "observed_examples": [
+          218,
+          238,
+          272,
+          285
+        ]
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:dungeon-ren-retrospective"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": "dungeon"
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "直接讀取文章第2至5張排行榜截圖，畫面有最大關數與比賽規則入口；這些是歷史案例，不是最大可達樓層，也未顯示比賽規則內文。"
+    },
+    {
+      "id": "claim:dungeon-over-300-screenshot",
+      "subject_id": "mode:dungeon",
+      "field": "ui.historical_max_floor_example",
+      "value": 314,
+      "status": "Reported",
+      "source_ids": [
+        "source:dungeon-ren-scoreboard-314"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": "dungeon"
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "截圖直接顯示最大關數314，只證明該歷史紀錄展示值超過300，不是模式最高層上限。"
+    },
+    {
+      "id": "claim:dungeon-ranking-reward-example",
+      "subject_id": "mode:dungeon",
+      "field": "reward.historical_rank_1_example",
+      "value": {
+        "ranking_label": "全服總排名",
+        "rank": 1,
+        "display_date": "3月11日 00:05",
+        "rewards": [
+          {
+            "label": "隨機寶箱",
+            "amount": 5
+          },
+          {
+            "label": null,
+            "visual_description": "藍色寶石圖示",
+            "amount": 10000
+          },
+          {
+            "label": "突破丹",
+            "amount": 30
+          }
+        ]
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:dungeon-ren-reward-mail"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": "dungeon"
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "只是一份歷史第一名獎勵郵件；未知年分與客戶端版號，不能推定現行獎勵表。藍色寶石圖示未顯示名稱，不自行寫成水晶。畫面底部競技結算跑馬燈是其他活動提示，不能當作地牢結算時間。"
+    }
+  ]
+}

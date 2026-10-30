@@ -6,7 +6,7 @@
 
 ## 目前能做什麼
 
-**0.1.0 是可執行的分析基礎，尚非已校準的遊戲模擬器。**
+**0.1.1 已加入沮授面板資料、技能局部驗算與探地牢研究；尚非已校準的遊戲模擬器。**
 
 - 以 JSON 分類保存卡牌、技能、狀態、兵法、銘文、符文、將緣、模式與培養；每個重要欄位獨立記錄來源、版本與可信度。
 - 檢查 ID、引用、未知值、證據與衝突，再重建 SQLite 供查詢。
@@ -14,7 +14,7 @@
 - 提供基礎卡、技能、狀態、持有實例、實戰觀測範本，以及陣容／順序／投資的分析與實驗規格。
 - 真實對戰尚無經驗證規則組及適配器。`simulate` 會拒絕執行；人工算例不能當作遊戲勝率。
 
-目前收錄 **9 個來源、10 項 Reported 資訊、18 項 Unknown 核心規則**；尚無正式武將數值及實戰觀測。資料狀態以 `readiness` 和 JSON 為準。
+目前收錄 **19 個來源、47 項欄位斷言（43 Reported、4 Unknown）、29 項 Unknown 規則**。含4個新將描述候選、沮授3項技能的面板資料及探地牢模式；這4名不是已確認的最新四張，完整最新十張順序仍未知。尚無實戰觀測。詳見 [本輪測試結果](docs/module-trial.md)。
 
 ## 立即執行
 
@@ -25,10 +25,11 @@ PYTHONPATH=src python -m sanguo validate
 PYTHONPATH=src python -m sanguo readiness
 PYTHONPATH=src python -m sanguo build-db --output outputs/game.sqlite
 PYTHONPATH=src python -m sanguo synthetic-demo --seed 7
+PYTHONPATH=src python -m sanguo skill-probe --claim claim:jushou-panel:liangmou-base-expression --var self_attack=2060
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-`build-db` 產物可重建，不提交二進位資料庫。`synthetic-demo` 完全由人工測試條件構成；正式 `simulate` 預期回傳 `blocked` 與 exit code 2。CLI 的 `--data` 相對目前工作目錄；在其他目錄執行時必須指定資料路徑。
+`skill-probe` 按明確指定的來源公式做局部算術，示例輸出1736.00；保留來源與等級5前提，不宣稱實際傷害、連鎖或現行規則已驗證。`build-db` 產物可重建，不提交二進位資料庫。`synthetic-demo` 完全由人工測試條件構成；正式 `simulate` 預期回傳 `blocked` 與 exit code 2。CLI 的 `--data` 相對目前工作目錄；在其他目錄執行時必須指定資料路徑。
 
 ## 體系如何組成
 
@@ -39,11 +40,12 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 | 數值與事件 | [核心接口](docs/engine.md)、`src/sanguo/formulas.py`、`engine.py` | 數值怎麼算，事件如何排序與追蹤？ |
 | 策略分析 | [分析框架](docs/analysis-framework.md)、`src/sanguo/analysis.py` | 如何比較牌組、牌序、加成與資源投入？ |
 | 校準與研究 | [實驗計畫](docs/experiments.md)、[階段目標](docs/roadmap.md) | 下一個最有價值的未知機制如何確認？ |
+| 新將與地牢試驗 | [結果](docs/module-trial.md)、[沮授](docs/jushou-skills.md)、[地牢](docs/dungeon.md)、[局部驗算](docs/probes.md) | 哪些技能可算，哪些資料仍缺？ |
 | 正確性 | `tests/` | 軟體是否運作正確？與實戰驗證分開管理。 |
 
 ## 下一步
 
-先鎖定使用者實際遊玩的平台、伺服器、客戶端版本與採樣日期，整理一小組完整卡牌及低交互作用戰鬥。確認出場 → 攻擊 → 死亡 → 勝負的最小規則組，再接入真實對戰適配器。新增卡牌與研究機制可並行；完整卡表不必先於首個經驗證模型完成。
+先確認使用者所指十位的名單與實際平台、伺服器、客戶端版本。優先補沮授技能欄下半部、地牢「比賽規則」頁與連續兩層的戰前／戰後狀態。確認出場 → 攻擊 → 死亡 → 勝負的最小規則組，再接入真實對戰適配器。新增卡牌與研究機制可並行；完整卡表不必先於首個經驗證模型完成。
 
 不購買服務、不使用本機 GPU、不啟用排程或付費主機。目前未配置 GitHub Actions；這輪測試在雲端工作環境執行。
 

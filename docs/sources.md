@@ -2,7 +2,7 @@
 
 取得日期：2026-10-30（Asia/Taipei）。來源完整欄位與限制在 `data/sources/public-research-20261030.json`；支持的斷言在 `data/claims/public-research-20261030.json`。
 
-目前9個來源、10項 Reported 資訊。來源被收錄不代表文中每一項資訊已驗證；官方商店的功能描述與實戰結算證據分開處理。
+初始調查9個來源、10項 Reported 資訊；加入本輪新將與地牢研究後，總計19個來源、43項 Reported 與4項 Unknown 欄位斷言。來源被收錄不代表文中每一項資訊已驗證；官方商店的功能描述與實戰結算證據分開處理。
 
 | 來源 ID | 連結 | 類型 |
 | --- | --- | --- |
@@ -21,3 +21,13 @@
 新增來源須附網址或可持續取得的檔案位置、取得日期、發布日期（未知留 null）、適用範圍及限制。原始遊戲錄影或圖片另存，索引記錄來源位置與可選 SHA-256；不把大型媒體無限制提交 Git。引用轉述應保持精簡，避免整篇文章轉存。
 
 詳見 [公開資料初查](public-research.md) 與 [資料模型](data-model.md)。
+
+## 本輪新增證據批次
+
+| 資料檔 | 內容 |
+| --- | --- |
+| `data/sources/general-release-candidates-20261030.json` | 沮授官方公告與新卡描述的歷史版主攻略 |
+| `data/sources/jushou-panel-20261030.json` | 沮授技能面板原圖、SHA-256與截斷限制；小圖已保存於evidence |
+| `data/sources/dungeon-20261030.json` | 官方版本史、卡池報告、闖關回顧及排行榜／獎勵截圖索引 |
+
+新來源的版本與可信度限制分別見 [新將候選](new-generals.md)、[沮授技能](jushou-skills.md) 與 [探地牢](dungeon.md)。公開來源存在不等於最新十張名單完整，歷史模式條文也不自動視為現行設定。

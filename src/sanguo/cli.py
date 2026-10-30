@@ -43,6 +43,10 @@ def main(argv=None) -> int:
     p.add_argument("--output", type=Path, default=Path("outputs/game.sqlite"))
     p = sub.add_parser("synthetic-demo")
     p.add_argument("--seed", type=int, default=7)
+    p = sub.add_parser("skill-probe", help="驗算指定來源的局部公式；不執行實戰")
+    p.add_argument("--data", type=Path, default=Path("data"))
+    p.add_argument("--claim", required=True)
+    p.add_argument("--var", action="append", default=[], metavar="NAME=VALUE")
     args = parser.parse_args(argv)
     try:
         if args.command == "validate":
@@ -59,6 +63,17 @@ def main(argv=None) -> int:
         if args.command == "synthetic-demo":
             from .engine import synthetic_demo
             emit(synthetic_demo(seed=args.seed))
+            return 0
+        if args.command == "skill-probe":
+            from .data import load_dataset
+            from .probes import evaluate_formula_claim
+            variables = {}
+            for item in args.var:
+                name, separator, value = item.partition("=")
+                if not separator or not name.strip() or not value.strip() or name in variables:
+                    raise ValueError("每個 --var 必須是唯一的 NAME=VALUE")
+                variables[name] = value
+            emit(evaluate_formula_claim(load_dataset(args.data), args.claim, variables))
             return 0
         result = readiness(args.data)
         if args.command == "simulate":
