@@ -150,7 +150,16 @@
     "identity_fields_submitted": false,
     "can_enter_server": false,
     "registration_completion_confirmed": false,
-    "note": "No credentials, account identifiers or identity information are stored in this receipt."
+    "note": "No credentials, account identifiers or identity information are stored in this receipt.",
+    "observation_scope": {
+      "package": "org.longs.cardgame.longs",
+      "displayed_client_version": "0.43.3.18",
+      "region": "混服區",
+      "server": "132區 造木牛流馬",
+      "channel_context": "中國渠道／混服流程",
+      "scope_basis": "混服區畫面為本機觀測；中國渠道區分依使用者更正",
+      "international_login_locally_verified": false
+    }
   },
   "raw_media": [
     {
@@ -185,5 +194,22 @@
     "boot_completed_after_restart": true,
     "other_avds_modified": false,
     "checked_in_this_session": true
+  },
+  "route_correction": {
+    "source": "user_correction_in_this_conversation",
+    "provided_date": "2026-10-30",
+    "target_server_family": "international",
+    "international_real_name_verification_required": {
+      "value": false,
+      "status": "UserProvided",
+      "meaning": "國際服不需姓名／身分號實名驗證",
+      "local_verification": "pending"
+    },
+    "candidate_client_package": "org.longs.cardgame.google",
+    "candidate_package_local_verification": "pending",
+    "international_server_local_verification": "pending",
+    "observed_mixed_server_identity_gate_is_common_capture_prerequisite": false,
+    "historical_account_observations_preserved": true,
+    "note": "Original account booleans describe only the observed longs mixed-server flow; they do not establish an international-server requirement. Existing snapshot hashes and runtime observations are unchanged."
   }
 }

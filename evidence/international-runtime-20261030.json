@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "kind": "international_client_runtime_evidence",
+  "recorded_at": "2026-10-30T22:04:25+08:00",
+  "timezone": "Asia/Taipei",
+  "package_evidence": "evidence/international-client-0433-20261030.json",
+  "runtime": {
+    "android_release": "11",
+    "api_level": 30,
+    "installed_package": "org.longs.cardgame.google",
+    "apk_version_name": "0.43.3",
+    "apk_version_code": 102,
+    "min_sdk": 23,
+    "target_sdk": 35,
+    "installed_apk_count": 5,
+    "displayed_client_version": "0.43.3.18",
+    "displayed_hot_update_size": "4.53 M",
+    "last_selected_server": "116區 擒孟達",
+    "server_family": "international",
+    "server_family_basis": "User target, Google-channel package and international-server announcement/name context",
+    "personal_google_account_signed_in": false,
+    "read_phone_state_permission_granted": false,
+    "hot_update_contents_frozen_or_verified": false
+  },
+  "registration_and_entry": {
+    "research_credentials_generated": true,
+    "credentials_dpapi_encrypted_outside_repository": true,
+    "registration_form_fields": [
+      "account",
+      "password",
+      "confirm_password"
+    ],
+    "registration_form_length_range": [
+      4,
+      20
+    ],
+    "registration_submitted_through_normal_ui": true,
+    "explicit_research_credentials_login_repeated_through_normal_ui": true,
+    "new_character_creation_form_observed": true,
+    "new_character_created_with_builtin_random_name": true,
+    "scripted_tutorial_entered": true,
+    "real_name_or_identity_number_requested_in_this_observed_path": false,
+    "identity_fields_submitted": false,
+    "ordinary_gameplay_validated": false,
+    "dungeon_entered": false,
+    "restart_persistence_verified": true
+  },
+  "excluded_screen_anomaly": {
+    "observed_after_initial_registration": true,
+    "screen_showed_existing_level": 22,
+    "account_or_role_binding_known": false,
+    "cause_known": false,
+    "interactions_limited_to_reading_profile_settings_and_account_switch": true,
+    "battle_or_resource_spend_performed_on_this_role": false,
+    "used_for_mechanics_or_new_account_analysis": false,
+    "resolution_observed": "Switch-account UI followed by explicit research credential login reached a separate new-character creation form. This does not establish the cause of the earlier screen."
+  },
+  "foreground_check": {
+    "method": "ADB dumpsys activity mResumedActivity and mFocusedApp",
+    "observed_package": "org.longs.cardgame.google",
+    "capture_tool_automatic_foreground_flag_remains_false": true,
+    "scope": "Manual runtime check during the observed new-character session, not an automatic per-frame guarantee."
+  },
+  "raw_media": [
+    {
+      "local_path": "outputs/international-check/google-login-016.png",
+      "purpose": "Login screen and selected server",
+      "bytes": 2172607,
+      "sha256": "3645c09be35d9bd35a12622dc77112068186c67f8feb7aa0da8e645e45c2ddfb",
+      "captured_at": "2026-10-30T21:49:07+08:00",
+      "included_in_git": false,
+      "may_contain_research_account_identifiers": true
+    },
+    {
+      "local_path": "outputs/international-check/google-register-017.png",
+      "purpose": "Credential-only registration form",
+      "bytes": 1896962,
+      "sha256": "1d503005ee36759404d230fa575aa3bc333abb4a4e5ba918ccd100f3ebd7d3f1",
+      "captured_at": "2026-10-30T21:49:27+08:00",
+      "included_in_git": false,
+      "may_contain_research_account_identifiers": true
+    },
+    {
+      "local_path": "outputs/international-check/google-explicit-login-028.png",
+      "purpose": "Explicit research credential login reached new-character form",
+      "bytes": 1541246,
+      "sha256": "c3a4a2be711fd760d964ed2769c04d1fdaf30301630202d837475a90517e540c",
+      "captured_at": "2026-10-30T21:57:31+08:00",
+      "included_in_git": false,
+      "may_contain_research_account_identifiers": true
+    },
+    {
+      "local_path": "outputs/international-check/google-new-role-state-032.png",
+      "purpose": "New character entered scripted tutorial",
+      "bytes": 1700832,
+      "sha256": "2cd18a7833e81cfab8b552357be089ff73d887815e725114cb25766e2beebe4c",
+      "captured_at": "2026-10-30T21:59:39+08:00",
+      "included_in_git": false,
+      "may_contain_research_account_identifiers": false
+    },
+    {
+      "local_path": "outputs/international-check/google-new-role-intro-030.mp4",
+      "purpose": "New-character form and tutorial introduction, not ordinary battle",
+      "bytes": 25232280,
+      "sha256": "d52a8ab3f30d5e05357cc89879e7ef433344176e856d32fa65d407eb5676084c",
+      "captured_at": "2026-10-30T21:59:28+08:00",
+      "included_in_git": false,
+      "may_contain_research_account_identifiers": true
+    },
+    {
+      "local_path": "outputs/international-check/google-restart-login-038.png",
+      "purpose": "One restart re-entry check",
+      "bytes": 2178574,
+      "sha256": "811e521a14d39fa969ed5c859ef9f2909452af6e60b37bcb8c20f5a495286599",
+      "captured_at": "2026-10-30T22:06:07+08:00",
+      "included_in_git": false,
+      "may_contain_research_account_identifiers": true
+    },
+    {
+      "local_path": "outputs/international-check/google-restart-result-040.png",
+      "purpose": "One restart re-entry check",
+      "bytes": 1700832,
+      "sha256": "2cd18a7833e81cfab8b552357be089ff73d887815e725114cb25766e2beebe4c",
+      "captured_at": "2026-10-30T22:07:34+08:00",
+      "included_in_git": false,
+      "may_contain_research_account_identifiers": false
+    }
+  ],
+  "video_qa": {
+    "file": "outputs/international-check/google-new-role-intro-030.mp4",
+    "requested_seconds": 45,
+    "duration_seconds": 45.024389,
+    "codec": "h264",
+    "profile": "Constrained Baseline",
+    "width": 1080,
+    "height": 1920,
+    "pixel_format": "yuv420p",
+    "frames": 722,
+    "average_fps_approx": 16.036,
+    "audio_streams": 0,
+    "ffmpeg_full_decode_exit": 0,
+    "sampled_seconds": [
+      3,
+      22.512,
+      43.024
+    ],
+    "sample_interpretation": "New-character form followed by scripted tutorial NPC dialogue over a tutorial battlefield. Not a complete ordinary battle.",
+    "normal_speed_full_review_completed": false
+  },
+  "validation_boundaries": {
+    "formal_sources_added": 0,
+    "formal_claims_added": 0,
+    "formal_battle_observations_added": 0,
+    "game_rules_promoted_to_verified": 0,
+    "xml_snapshot_hashes_changed": false
+  },
+  "limitations": [
+    "The APKFab acquisition and unmatched official Google-channel certificate reference retain all limits in the static package evidence.",
+    "This is a bounded local registration, explicit login and scripted tutorial observation, not proof of every international login route or future server behavior.",
+    "The earlier existing-character screen remains unexplained and excluded.",
+    "APK resources are not a frozen hot-update or server-rule snapshot.",
+    "Raw screenshots and video may show research account identifiers and remain local outside Git.",
+    "Ordinary battle calibration and dungeon capture remain outstanding."
+  ],
+  "restart_check": {
+    "scope": "One force-stop, relaunch and Start Game sequence; not long-term or cross-host persistence validation",
+    "research_account_displayed_after_relaunch": true,
+    "server_preserved": "116區 擒孟達",
+    "displayed_client_version_preserved": "0.43.3.18",
+    "new_character_tutorial_reentered": true,
+    "result_screenshot_bytes_equal_initial_tutorial_screenshot": true,
+    "initial_screenshot": "outputs/international-check/google-new-role-state-032.png",
+    "result_screenshot": "outputs/international-check/google-restart-result-040.png",
+    "same_sha256": "2cd18a7833e81cfab8b552357be089ff73d887815e725114cb25766e2beebe4c"
+  },
+  "updated_at": "2026-10-30T22:10:34+08:00",
+  "session_end": {
+    "research_emulator_stopped": true,
+    "adb_disconnection_confirmed": true,
+    "stop_wait_seconds": 1.81,
+    "saved_game_and_credentials_preserved": true
+  }
+}

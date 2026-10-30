@@ -41,6 +41,12 @@
 
 Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK來源的 `content_hash` 指APK本身，XML來源的hash指對應原檔；manifest另外保存逐檔雜湊，不能混用。新版4個來源依序為 `source:client-0433-apk-20261030`、`source:client-0433-cards-20261030`、`source:client-0433-skills-20261030`、`source:client-0433-help-20261030`。詳見[0.43.3快照](client-snapshot-0433.md)與[查詢限制](client-catalog.md)。
 
-實際啟動另完成畫面標示4.53M的熱更新，登入畫面顯示 `Version 0.43.3.18`；未提取、雜湊或比對該熱更新資源，因此正式包內來源的 release 保持 `0.43.3`。註冊仍未完成，沒有把登入／註冊畫面當作遊戲機制或實戰觀測。上述快照均標示 `packaged_not_live`，不能取代現行面板或伺服器規則。
+本次 `org.longs.cardgame.longs` 中國渠道／混服流程啟動後，另完成畫面標示4.53M的熱更新，登入畫面顯示 `Version 0.43.3.18`；未提取、雜湊或比對該熱更新資源，因此正式包內來源的 release 保持 `0.43.3`。該流程的註冊與進服尚未完成，姓名／身分號彈窗只記為該渠道觀測，沒有把登入／註冊畫面當作遊戲機制或實戰觀測。上述快照均標示 `packaged_not_live`，不能取代現行面板或伺服器規則。
+
+使用者更正研究目標為國際服，原先提供的免姓名／身分號實名資訊已獲本輪流程觀測補充：五個APK正常安裝，OS確認套件 `org.longs.cardgame.google`、0.43.3／102、minSdk 23／targetSdk 35；本輪註冊表只有帳號、密碼與確認密碼。明確重填研究憑證登入後，已建立新角色並進入董卓新手序章。登入頁預設116區「擒孟達」，公告國際117區「失街亭」將開；尚未驗證普通實戰、地牢或完整登入持續性。
+
+實際安裝檔來自APKFab鏡像，並非Google Play直接下載。五個APK簽章驗證成功且使用同一證書，但該證書與longs參照不同，官方Google渠道公鑰尚未核對，是否由Google Play App Signing造成差異仍未知。九份XML與既有TapTap 0.43.3逐bytes相同，因此不重複凍結或改寫既有longs來源身分。靜態結果見[國際客戶端收據](../evidence/international-client-0433-20261030.json)，後續本機結果見[國際服實機收據](../evidence/international-runtime-20261030.json)與[完整界線說明](international-client-20261030.md)。
+
+註冊期間曾短暫出現來源／關聯未知的22級角色，未在該畫面戰鬥或消耗資源；該畫面隔離，不視為研究帳號持有卡或策略資料。本機啟動與新手進入不將來源簽章升格為官方公鑰認證，也不使正式規則或實戰觀測自動變更；本輪未新增正式sources／claims。
 
 新來源的版本與可信度限制分別見 [新將候選](new-generals.md)、[沮授技能](jushou-skills.md) 與 [探地牢](dungeon.md)。公開來源存在不等於最新十張名單完整，歷史模式條文也不自動視為現行設定。
