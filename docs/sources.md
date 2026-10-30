@@ -1,17 +1,23 @@
 # 資料來源索引
 
-目前尚未收錄外部來源。使用者提供的專案背景已記錄於 `rules.md`。
+取得日期：2026-10-30（Asia/Taipei）。來源完整欄位與限制在 `data/sources/public-research-20261030.json`；支持的斷言在 `data/claims/public-research-20261030.json`。
 
-新增來源時使用穩定編號，例如 `SRC-0001`，並記錄：
+目前9個來源、10項 Reported 資訊。來源被收錄不代表文中每一項資訊已驗證；官方商店的功能描述與實戰結算證據分開處理。
 
-| 欄位 | 說明 |
-| --- | --- |
-| 來源編號 | 可供規則與卡牌資料引用的唯一編號 |
-| 標題與來源類型 | 遊戲內說明、官方公告、實戰紀錄、社群文章等 |
-| 網址或檔案位置 | 可再次找到原始證據的位置 |
-| 取得日期 | YYYY-MM-DD，必要時含時區 |
-| 適用平台與版本 | 不明時寫「未知」 |
-| 支持內容 | 這份來源可以支持哪些規則或數值 |
-| 驗證狀態與限制 | 是否已實測、內容是否過時、是否有其他矛盾來源 |
+| 來源 ID | 連結 | 類型 |
+| --- | --- | --- |
+| `source:official-home-20261030` | [上海珑思网络官方主站](https://www.longsgame.com/) | official_website |
+| `source:google-play-20261030` | [Google Play：三國又如何－最燒腦卡牌策略遊戲](https://play.google.com/store/apps/details?hl=zh_TW&id=org.longs.cardgame.google) | official_store |
+| `source:apple-tw-20261030` | [台灣 App Store：三國又如何－十二年經典硬核搭配卡牌](https://apps.apple.com/tw/app/id1189069195) | official_store |
+| `source:taptap-android-20261030` | [TapTap 官方 Android 商店頁及遊戲資訊](https://www.taptap.cn/app/15537/all-info) | official_store |
+| `source:taptap-server-20261031` | [longsgame：2026年10月31日新服預告](https://www.taptap.cn/moment/864962175582601497) | official_announcement |
+| `source:taptap-moderators-20261030` | [TapTap 三國又如何官方論壇人員資訊](https://www.taptap.cn/group/28178/info) | platform_metadata |
+| `source:taptap-guide-event-20251003` | [longsgame：2025國慶攻略徵集公告](https://www.taptap.cn/moment/723180795597949761?group_id=28178) | official_announcement |
+| `source:taptap-inscriptions-20190819` | [銘文攻略（一）普通銘文：官方帳號轉載玩家文章](https://www.taptap.cn/moment/15214065047570063) | official_repost_player_guide |
+| `source:official-guide-undated` | [官方域名上的開局、卡組與技能文章（待複核）](https://www.longsgame.com/guide-start.html) | official_domain_undated_guide |
 
-保留原文與分析的區別。來源存在並不代表其全部內容都已獨立驗證。
+商店版本只是渠道展示資訊，不代表玩家的伺服端規則配置。主站與 Google Play 的搜尋／開啟結果有日期及頁面快取差異；舊銘文攻略屬玩家文章轉載，另有無日期文章含異常文字，均已在來源 notes 中記錄。沒有把它們的未核實數值導入正式規則。
+
+新增來源須附網址或可持續取得的檔案位置、取得日期、發布日期（未知留 null）、適用範圍及限制。原始遊戲錄影或圖片另存，索引記錄來源位置與可選 SHA-256；不把大型媒體無限制提交 Git。引用轉述應保持精簡，避免整篇文章轉存。
+
+詳見 [公開資料初查](public-research.md) 與 [資料模型](data-model.md)。

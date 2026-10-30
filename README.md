@@ -1,37 +1,50 @@
-# 三國又如何
+# 三國又如何：AI 攻略與戰鬥分析
 
-整理《三國又如何》的遊戲資料、戰鬥規則與策略分析，逐步建立可驗證的對戰模型。
+以可追溯資料、可驗證規則和可重播計算，逐步回答組隊、牌序、技能交互作用、模式目標與資源投入問題。
 
-## 專案位置
+私人儲存庫：[z12399/sanguo-you-ruhe](https://github.com/z12399/sanguo-you-ruhe)，主分支 `main`。更新日期：2026-10-30（Asia/Taipei）。雲端工作目錄用於運算；完成後須提交 GitHub 才算保存。ChatGPT 專案附件不會自動與倉庫雙向同步。
 
-- 儲存庫：https://github.com/z12399/sanguo-you-ruhe
-- 可見性：私人
-- 主分支：`main`
-- 建立日期：2026-10-30（Asia/Taipei）
+## 目前能做什麼
 
-本儲存庫是本專案文字資料與程式的主要版本來源。雲端工作目錄只作運算與編輯用途，完成後須提交至 GitHub，才算保存完成。ChatGPT 專案附件與此儲存庫不會因建庫而自動雙向同步。
+**0.1.0 是可執行的分析基礎，尚非已校準的遊戲模擬器。**
 
-## 目前狀態
+- 以 JSON 分類保存卡牌、技能、狀態、兵法、銘文、符文、將緣、模式與培養；每個重要欄位獨立記錄來源、版本與可信度。
+- 檢查 ID、引用、未知值、證據與衝突，再重建 SQLite 供查詢。
+- 執行安全數值運算、明確取整與加成順序；執行具種子、因果紀錄及統計的通用事件核心。
+- 提供基礎卡、技能、狀態、持有實例、實戰觀測範本，以及陣容／順序／投資的分析與實驗規格。
+- 真實對戰尚無經驗證規則組及適配器。`simulate` 會拒絕執行；人工算例不能當作遊戲勝率。
 
-已建立版本管理與資料紀錄基礎；尚未完成遊戲規則驗證，也尚未建立模擬器。
+目前收錄 **9 個來源、10 項 Reported 資訊、18 項 Unknown 核心規則**；尚無正式武將數值及實戰觀測。資料狀態以 `readiness` 和 JSON 為準。
 
-## 檔案導覽
+## 立即執行
 
-| 檔案或目錄 | 用途 |
-| --- | --- |
-| `AGENTS.md` | AI 協作與接續工作方式 |
-| `docs/rules.md` | 規則、證據狀態與待確認問題 |
-| `docs/sources.md` | 資料來源索引 |
-| `data/README.md` | 後續卡牌資料與戰鬥紀錄的存放原則 |
-| `.gitignore` | 排除機密、快取及暫存輸出 |
+Python 3.12 以上，執行與測試僅用標準函式庫；在倉庫根目錄執行，不需安裝第三方依賴。
+
+```bash
+PYTHONPATH=src python -m sanguo validate
+PYTHONPATH=src python -m sanguo readiness
+PYTHONPATH=src python -m sanguo build-db --output outputs/game.sqlite
+PYTHONPATH=src python -m sanguo synthetic-demo --seed 7
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+`build-db` 產物可重建，不提交二進位資料庫。`synthetic-demo` 完全由人工測試條件構成；正式 `simulate` 預期回傳 `blocked` 與 exit code 2。CLI 的 `--data` 相對目前工作目錄；在其他目錄執行時必須指定資料路徑。
+
+## 體系如何組成
+
+| 層次 | 主要文件或路徑 | 回答的問題 |
+| --- | --- | --- |
+| 資料與證據 | [資料模型](docs/data-model.md)、`data/`、`schemas/`、`templates/` | 知道什麼、哪個版本、憑什麼知道？ |
+| 遊戲調查 | [來源索引](docs/sources.md)、[初查](docs/public-research.md)、[規則缺口](docs/rules.md) | 已找到哪些資料，還缺哪些證據？ |
+| 數值與事件 | [核心接口](docs/engine.md)、`src/sanguo/formulas.py`、`engine.py` | 數值怎麼算，事件如何排序與追蹤？ |
+| 策略分析 | [分析框架](docs/analysis-framework.md)、`src/sanguo/analysis.py` | 如何比較牌組、牌序、加成與資源投入？ |
+| 校準與研究 | [實驗計畫](docs/experiments.md)、[階段目標](docs/roadmap.md) | 下一個最有價值的未知機制如何確認？ |
+| 正確性 | `tests/` | 軟體是否運作正確？與實戰驗證分開管理。 |
 
 ## 下一步
 
-1. 確認遊戲平台、版本與正式發行資訊。
-2. 收集遊戲內說明、卡牌資料及實戰紀錄，逐項標記來源。
-3. 釐清勝敗條件、回合流程、技能結算與隨機因素。
-4. 以可重現的實戰案例驗證規則，再開始建立模擬器與策略分析。
+先鎖定使用者實際遊玩的平台、伺服器、客戶端版本與採樣日期，整理一小組完整卡牌及低交互作用戰鬥。確認出場 → 攻擊 → 死亡 → 勝負的最小規則組，再接入真實對戰適配器。新增卡牌與研究機制可並行；完整卡表不必先於首個經驗證模型完成。
 
-## 接續工作
+不購買服務、不使用本機 GPU、不啟用排程或付費主機。目前未配置 GitHub Actions；這輪測試在雲端工作環境執行。
 
-先讀取本儲存庫最新 `main` 分支，再閱讀 `AGENTS.md`、`docs/rules.md` 與 `docs/sources.md`。工作可透過已連接的 GitHub 工具完成，不需要依賴使用者的本機電腦。
+接續工作先讀最新 `main`、[AGENTS.md](AGENTS.md)、[規則](docs/rules.md)、[來源](docs/sources.md)，再依 [roadmap](docs/roadmap.md) 推進。

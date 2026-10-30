@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "entity_type": {
+      "enum": [
+        "game",
+        "general",
+        "skill",
+        "status_effect",
+        "military_treatise",
+        "inscription",
+        "rune",
+        "bond",
+        "mode",
+        "progression",
+        "owned_instance"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "official_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "uniqueItems": true
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "relation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          }
+        },
+        "required": [
+          "relation",
+          "target_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "entity_type",
+    "name",
+    "official_id",
+    "claims",
+    "relations"
+  ],
+  "additionalProperties": false
+}

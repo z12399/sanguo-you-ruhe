@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.0",
+  "kind": "claims",
+  "records": [
+    {
+      "id": "claim:publisher-identity",
+      "subject_id": "game:sgyr",
+      "field": "publisher_identity",
+      "value": {
+        "company_zh": "上海珑思网络科技有限公司",
+        "apple_provider": "Shanghai Longsgame Co., Ltd",
+        "apple_developer_label": "longsgame",
+        "google_play_label": "Locksmith Game"
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:google-play-20261030",
+        "source:apple-tw-20261030",
+        "source:taptap-android-20261030"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "已讀到官方商店展示資訊；公司實際開發與各地代理契約未另行核實。"
+    },
+    {
+      "id": "claim:android-taptap-listed-version",
+      "subject_id": "game:sgyr",
+      "field": "store_release",
+      "value": {
+        "version": "0.43.3",
+        "build": "102",
+        "update_date": "2026-07-16"
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:taptap-android-20261030"
+      ],
+      "scope": {
+        "platform": "android_taptap",
+        "release": "0.43.3",
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "僅為本次可查商店版本，不能作為全平台或伺服器數值配置的唯一版本識別。"
+    },
+    {
+      "id": "claim:ios-tw-listed-version",
+      "subject_id": "game:sgyr",
+      "field": "store_release",
+      "value": {
+        "version": "0.43.3",
+        "display_date": "7月15日",
+        "year": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:apple-tw-20261030"
+      ],
+      "scope": {
+        "platform": "ios_app_store_tw",
+        "release": "0.43.3",
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "頁面未明寫日期年份，保留原展示日期。"
+    },
+    {
+      "id": "claim:server-families",
+      "subject_id": "game:sgyr",
+      "field": "server_family_announcement",
+      "value": {
+        "scheduled_open_date": "2026-10-31",
+        "families": [
+          "安卓",
+          "蘋果",
+          "國際"
+        ],
+        "server_numbers": {
+          "安卓": 133,
+          "蘋果": 129,
+          "國際": 117
+        }
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:taptap-server-20261031"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "公告證明渠道分類，未證明規則相同或不同；研究日屬未來開服預告。"
+    },
+    {
+      "id": "claim:deployment-order-matters",
+      "subject_id": "game:sgyr",
+      "field": "mechanic.deployment",
+      "value": {
+        "card_entry_speed_exists": true,
+        "lineup_order_affects_outcome": true,
+        "exact_timing_rule": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:google-play-20261030"
+      ],
+      "scope": {
+        "platform": "android_google_play",
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "官方介紹只支持出場速度與牌位順序會影響對戰；沒有倒數遞減相位、同速排序或空位限制公式。"
+    },
+    {
+      "id": "claim:bond-and-tactic-systems",
+      "subject_id": "game:sgyr",
+      "field": "mechanic.bonds_and_tactics",
+      "value": {
+        "bond_requires_related_cards_on_field_as_described": true,
+        "tactic_release_round_is_strategic_choice": true
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:google-play-20261030"
+      ],
+      "scope": {
+        "platform": "android_google_play",
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "不能外推為每一項將緣的充要條件，也未取得兵法次數、優先序與施放限制。"
+    },
+    {
+      "id": "claim:mode-objectives",
+      "subject_id": "game:sgyr",
+      "field": "mode_objectives",
+      "value": {
+        "battle_goal_terms": [
+          "破城",
+          "滅團"
+        ],
+        "boss_objective": "累計分數",
+        "zhengfeng_objective": "累計星數",
+        "zhengfeng_constraints_described": [
+          "三條路線有勢力限制",
+          "陣亡卡牌不可重用"
+        ]
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:google-play-20261030"
+      ],
+      "scope": {
+        "platform": "android_google_play",
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "沿用商店文案的模式概述；未證明2026年每週排程、魔王數量或每日次數仍未改動，故未填入模式正式限制。"
+    },
+    {
+      "id": "claim:versioned-system-changes",
+      "subject_id": "game:sgyr",
+      "field": "release_history.systems",
+      "value": [
+        {
+          "release": "0.39.0",
+          "system": "符文系統",
+          "change": "新增"
+        },
+        {
+          "release": "0.42.0",
+          "system": "圖鑑",
+          "change": "可查看召喚卡牌"
+        },
+        {
+          "release": "0.42.0",
+          "system": "兵法",
+          "change": "新增修葺"
+        },
+        {
+          "release": "0.43.0",
+          "system": "跨服競技",
+          "change": "新增血戰到底與指定卡牌模式"
+        }
+      ],
+      "status": "Reported",
+      "source_ids": [
+        "source:apple-tw-20261030"
+      ],
+      "scope": {
+        "platform": "ios_app_store_tw",
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "版本史是功能存在與變動的證據，不是技能計算規格。"
+    },
+    {
+      "id": "claim:inscription-tier-renumbering",
+      "subject_id": "game:sgyr",
+      "field": "release_history.inscriptions",
+      "value": [
+        {
+          "release": "0.34.1",
+          "change": "驚嘆號與星號銘文標示改為6階與7階"
+        },
+        {
+          "release": "0.36.0",
+          "change": "原7階改為8階，另新增7階銘文"
+        }
+      ],
+      "status": "Reported",
+      "source_ids": [
+        "source:apple-tw-20261030"
+      ],
+      "scope": {
+        "platform": "ios_app_store_tw",
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "舊文章的標記和階級不可直接套用現行分類；應保存別名、有效版本區間和來源原始文字。"
+    },
+    {
+      "id": "claim:recent-content-systems",
+      "subject_id": "game:sgyr",
+      "field": "content_announcement",
+      "value": {
+        "character_mentioned": "沮授",
+        "systems_mentioned": [
+          "新舊魔王",
+          "七階銘文",
+          "八階銘文",
+          "符文"
+        ]
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:taptap-guide-event-20251003"
+      ],
+      "scope": {
+        "platform": null,
+        "release": null,
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "僅記存在性；武將技能、數值、完整卡牌總數仍未知。"
+    }
+  ]
+}
