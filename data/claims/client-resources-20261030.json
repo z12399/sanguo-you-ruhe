@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "kind": "claims",
+  "records": [
+    {
+      "id": "claim:client-0420-package-snapshot",
+      "subject_id": "game:sgyr",
+      "field": "client_package_snapshot",
+      "value": {
+        "package": "org.longs.cardgame.longs",
+        "version_name": "0.42.0",
+        "version_code": 96,
+        "min_sdk": 21,
+        "target_sdk": 35,
+        "native_abis": [
+          "arm64-v8a"
+        ]
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:official-client-0420-20261030"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.42.0",
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "版本與 ABI 來自完整 APK 的 aapt badging；不是現行服務端規則版本。"
+    },
+    {
+      "id": "claim:client-0420-resource-inventory",
+      "subject_id": "game:sgyr",
+      "field": "packaged_resource_inventory",
+      "value": {
+        "card_records": 466,
+        "distinct_card_ids": 466,
+        "distinct_card_display_names": 244,
+        "skill_records_including_levels_and_variants": 4135,
+        "contains_card_named_jushou": false,
+        "other_tables": [
+          "Inscription.xml",
+          "Rune.xml",
+          "Strategy.xml",
+          "RogInfo.xml",
+          "help.xml",
+          "TextStrings.xml",
+          "TextStringsT.xml"
+        ]
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:official-client-0420-20261030"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.42.0",
+        "server": null,
+        "mode": null
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "466 是含變體、敵方、召喚與占位的 Card 記錄，不能稱466位可用武將；4135是含等級／變體的Skill記錄，不能稱獨立技能數。ID不可作推出日期排序。"
+    },
+    {
+      "id": "claim:dungeon-client-0420-help",
+      "subject_id": "mode:dungeon",
+      "field": "packaged_help_text",
+      "value": [
+        {
+          "text": "1. 活动每周一至周日开放。",
+          "size": "20"
+        },
+        {
+          "text": "2. 一旦战斗失败则需要重置活动次数以继续下一场战斗，每次活动有10次重置机会。",
+          "size": "20"
+        },
+        {
+          "text": "3. 遇到困难的关卡可以选择刷新，将会出现一个新的关卡，每次活动有10次刷新机会。",
+          "size": "20"
+        },
+        {
+          "text": "4. 活动开始时随机20张卡牌任选8张，活动过程中100关前每隔5关将出现随机8张卡片任选2张加入卡包，100关后出现随机5张卡片任选1张加入卡包。",
+          "size": "20"
+        },
+        {
+          "text": "5. 前20关将出现S、A、B、C、D卡，21-50出现S、A、B卡，51-100关出现S、A卡，100关以后只有S卡和稀有A卡。",
+          "size": "20"
+        },
+        {
+          "text": "6. 活动过程中没有选卡的关卡都可以5个铭文选1个给自己所拥有的卡牌。",
+          "size": "20"
+        },
+        {
+          "text": "7. 1-20关将出现4阶铭文，21-50关将出现5阶铭文，50关以后出现5阶和6阶铭文。",
+          "size": "20"
+        },
+        {
+          "text": "8. 全服奖励将在活动结束后按玩家最高过关数全服排名发放奖励（必须高于50层）。",
+          "size": "20"
+        }
+      ],
+      "status": "Reported",
+      "source_ids": [
+        "source:official-client-0420-help-20261030"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.42.0",
+        "server": null,
+        "mode": "dungeon"
+      },
+      "observed_at": "2026-10-30",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "保留8條包內原文及配色標記；未證明現行渠道、伺服器或最新客戶端沿用。11項地牢規則仍為Unknown，不因取得說明而自動Verified。"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "kind": "sources",
+  "records": [
+    {
+      "id": "source:official-client-0420-20261030",
+      "title": "官網直裝 Android 0.42.0（96）原始 APK 與凍結資源",
+      "source_type": "official_client_package",
+      "url": "https://cdn.longsgame.com/download/sgyrh_420.apk",
+      "locator": "evidence/client-resources/official-0.42.0/manifest.json",
+      "accessed_at": "2026-10-30",
+      "published_at": null,
+      "scope": {
+        "platform": "android",
+        "release": "0.42.0",
+        "server": null,
+        "mode": null
+      },
+      "content_hash": "sha256:80fa9196afa3e1e4d8da392e61d1659fb48008062a0d009aae7c508d4d774e52",
+      "notes": "已正常下載、核對 Android manifest 與 ZIP CRC。套件 org.longs.cardgame.longs，與 Google Play 渠道套件不同。SHA-256 指完整 APK；九份小型文字資源及各自雜湊已保存於 locator。同日實際啟動顯示「版本太舊，請更新遊戲！」，因此僅作歷史包內配置，不代表現行服務端或熱更新。CDN Last-Modified 為 2025-08-26T16:43:28Z，僅 HTTP 元資料，正式發布日未知。"
+    },
+    {
+      "id": "source:official-client-0420-help-20261030",
+      "title": "官網直裝 0.42.0：help.xml 的 Rog 地牢說明",
+      "source_type": "official_client_resource",
+      "url": "https://cdn.longsgame.com/download/sgyrh_420.apk",
+      "locator": "evidence/client-resources/official-0.42.0/assets/fonts/help.xml#Help[@name=Rog]",
+      "accessed_at": "2026-10-30",
+      "published_at": null,
+      "scope": {
+        "platform": "android",
+        "release": "0.42.0",
+        "server": null,
+        "mode": "dungeon"
+      },
+      "content_hash": "sha256:83f9358d7d14c8ecdc6c7062227bbc6d27b590caebf50c14aafc955a699f76db",
+      "notes": "由同一 APK 正常 ZIP 解壓取得，原 bytes、CRC、SHA-256 及 XML 解析已核對。原文為包內歷史說明，不當成現行比賽規則或實戰驗證。"
+    }
+  ]
+}

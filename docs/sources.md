@@ -1,8 +1,8 @@
 # 資料來源索引
 
-取得日期：2026-10-30（Asia/Taipei）。來源完整欄位與限制在 `data/sources/public-research-20261030.json`；支持的斷言在 `data/claims/public-research-20261030.json`。
+取得日期：2026-10-30（Asia/Taipei）。來源按批次保存在 `data/sources/`，支持的欄位斷言在 `data/claims/`；下表為初始公開調查來源，後續快照批次列於文末。
 
-初始調查9個來源、10項 Reported 資訊；加入本輪新將與地牢研究後，總計19個來源、43項 Reported 與4項 Unknown 欄位斷言。來源被收錄不代表文中每一項資訊已驗證；官方商店的功能描述與實戰結算證據分開處理。
+初始調查9個來源、10項 Reported 資訊；加入新將、地牢及兩批本機客戶端資源後，總計25個來源、57項欄位斷言（53 Reported、4 Unknown），另有29項 Unknown 規則與0項實戰觀測。來源被收錄不代表文中每一項資訊已驗證；官方商店、包內描述與實戰結算證據分開處理。
 
 | 來源 ID | 連結 | 類型 |
 | --- | --- | --- |
@@ -29,5 +29,18 @@
 | `data/sources/general-release-candidates-20261030.json` | 沮授官方公告與新卡描述的歷史版主攻略 |
 | `data/sources/jushou-panel-20261030.json` | 沮授技能面板原圖、SHA-256與截斷限制；小圖已保存於evidence |
 | `data/sources/dungeon-20261030.json` | 官方版本史、卡池報告、闖關回顧及排行榜／獎勵截圖索引 |
+| `data/sources/client-resources-20261030.json` | 官網直裝0.42.0 APK與包內Rog說明，2個來源 |
+| `data/sources/client-0433-20261030.json` | TapTap 0.43.3 APK、CardBaseInfo、CardSkill及Rog說明，4個來源 |
+
+兩批APK均為 `org.longs.cardgame.longs`，與Google Play渠道套件不同。每批九份 XML 保留原始 bytes、ZIP CRC與SHA-256，查詢前會比對凍結manifest：
+
+| 包內快照 | 取得入口 | 凍結清單 | 配置記錄 |
+| --- | --- | --- | --- |
+| 0.42.0（96） | [官網直裝APK](https://cdn.longsgame.com/download/sgyrh_420.apk) | [official-0.42.0/manifest.json](../evidence/client-resources/official-0.42.0/manifest.json) | 466 Card、4,135 Skill；舊包未找到沮授 |
+| 0.43.3（102） | [TapTap正式商品頁](https://www.taptap.cn/app/15537) | [taptap-0.43.3/manifest.json](../evidence/client-resources/taptap-0.43.3/manifest.json) | 472 Card、4,261 Skill；含沮授Card 182完整技能記錄 |
+
+Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK來源的 `content_hash` 指APK本身，XML來源的hash指對應原檔；manifest另外保存逐檔雜湊，不能混用。新版4個來源依序為 `source:client-0433-apk-20261030`、`source:client-0433-cards-20261030`、`source:client-0433-skills-20261030`、`source:client-0433-help-20261030`。詳見[0.43.3快照](client-snapshot-0433.md)與[查詢限制](client-catalog.md)。
+
+實際啟動另完成畫面標示4.53M的熱更新，登入畫面顯示 `Version 0.43.3.18`；未提取、雜湊或比對該熱更新資源，因此正式包內來源的 release 保持 `0.43.3`。註冊仍未完成，沒有把登入／註冊畫面當作遊戲機制或實戰觀測。上述快照均標示 `packaged_not_live`，不能取代現行面板或伺服器規則。
 
 新來源的版本與可信度限制分別見 [新將候選](new-generals.md)、[沮授技能](jushou-skills.md) 與 [探地牢](dungeon.md)。公開來源存在不等於最新十張名單完整，歷史模式條文也不自動視為現行設定。

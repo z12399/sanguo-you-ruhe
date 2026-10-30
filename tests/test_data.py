@@ -3,7 +3,9 @@ import json
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
+from unittest.mock import patch
 
 from sanguo.data import (
     KINDS, DataValidationError, build_sqlite, dataset_summary,
@@ -164,14 +166,55 @@ class DataTests(unittest.TestCase):
             db_path = root / "cache.sqlite"
             self.assertEqual(build_sqlite(data_dir, db_path)["rules"], 1)
             self.assertEqual(build_sqlite(data_dir, db_path)["rules"], 1)
-            with sqlite3.connect(db_path) as db:
+            with closing(sqlite3.connect(db_path)) as db:
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM evidence_links").fetchone()[0], 1)
                 self.assertEqual(db.execute("SELECT status FROM assertions WHERE id='rule:test'").fetchone()[0], "Unknown")
             (data_dir / "rules.json").write_text("{}")
             with self.assertRaises(DataValidationError):
                 build_sqlite(data_dir, db_path)
-            with sqlite3.connect(db_path) as db:
+            with closing(sqlite3.connect(db_path)) as db:
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM records").fetchone()[0], 4)
+
+    def test_sqlite_connections_close_on_success_and_failed_rebuild(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data_dir = root / "data"
+            data_dir.mkdir()
+            data = fixture()
+            for kind, records in data.items():
+                (data_dir / (kind + ".json")).write_text(
+                    json.dumps(dict(schema_version="1.0", kind=kind, records=records)),
+                    encoding="utf-8")
+            db_path = root / "cache.sqlite"
+            original_connect = sqlite3.connect
+            connections = []
+
+            def tracked_connect(*args, **kwargs):
+                connection = original_connect(*args, **kwargs)
+                connections.append(connection)
+                return connection
+
+            with patch("sanguo.data.sqlite3.connect", side_effect=tracked_connect):
+                build_sqlite(data_dir, db_path)
+                original_name = data["entities"][0]["name"]
+                data["entities"][0]["name"] = "candidate"
+                (data_dir / "entities.json").write_text(
+                    json.dumps(dict(schema_version="1.0", kind="entities", records=data["entities"])),
+                    encoding="utf-8")
+                with patch("sanguo.data.json.dumps", side_effect=ValueError("forced serialization failure")):
+                    with self.assertRaisesRegex(ValueError, "forced serialization failure"):
+                        build_sqlite(data_dir, db_path)
+
+            self.assertEqual(len(connections), 2)
+            # Retain both objects so garbage collection cannot hide an unclosed connection.
+            for connection in connections:
+                with self.assertRaises(sqlite3.ProgrammingError):
+                    connection.execute("SELECT 1")
+            with closing(sqlite3.connect(db_path)) as db:
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM records").fetchone()[0], 4)
+                self.assertEqual(db.execute(
+                    "SELECT json_extract(body,'$.name') FROM records WHERE id='game:test'"
+                ).fetchone()[0], original_name)
 
     def test_real_catalogs_are_structurally_valid(self):
         root = Path(__file__).resolve().parents[1]

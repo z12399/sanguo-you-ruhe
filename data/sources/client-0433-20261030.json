@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "kind": "sources",
+  "records": [
+    {
+      "id": "source:client-0433-apk-20261030",
+      "title": "TapTap 正式入口更新取得的 Android 0.43.3（102）完整 APK 與凍結清單",
+      "source_type": "official_client_package",
+      "url": "https://www.taptap.cn/app/15537",
+      "locator": "evidence/client-resources/taptap-0.43.3/manifest.json",
+      "accessed_at": "2026-10-30",
+      "published_at": null,
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "mode": null
+      },
+      "content_hash": "sha256:0c05a64c6ba69c3d0a0b8cda5eb160c3ad99c8c969ccfc463ef723f59fe2ce84",
+      "notes": "透過 TapTap 商品頁正式下載並完成同套件更新後，正常讀取已安裝 APK；APK SHA-256 與 MD5 已另行核對，MD5 與商品頁公開中繼資料一致。完整 ZIP 2975 個 member 的 CRC 全通過，aapt 核對 org.longs.cardgame.longs、0.43.3／102、minSdk 21、targetSdk 35、arm64-v8a。content_hash 指完整 APK；locator 是九份 XML 的凍結清單與逐檔雜湊。未假造 APK 的 CDN 直連或發布日。 本批只描述 APK versionName 0.43.3（versionCode 102）的包內基底資源，不等同登入畫面 Version 0.43.3.18 的熱更新資源；伺服器及服務端規則版本未知。"
+    },
+    {
+      "id": "source:client-0433-cards-20261030",
+      "title": "TapTap Android 0.43.3：CardBaseInfo.xml 原始配置",
+      "source_type": "official_client_resource",
+      "url": "https://www.taptap.cn/app/15537",
+      "locator": "evidence/client-resources/taptap-0.43.3/assets/config/CardBaseInfo.xml",
+      "accessed_at": "2026-10-30",
+      "published_at": null,
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "mode": null
+      },
+      "content_hash": "sha256:6e053aff02325456abddbefd30bf4e9aa51907b4da6e86d42ee828c5b7b14491",
+      "notes": "由同一 APK 正常 ZIP 解壓取得；原始 bytes、CRC、SHA-256 與 XML 解析已核對。包含472筆 Card 配置及沮授 ID 182；同名變體、敵方、召喚與占位均保留，不當成472位可用武將。Card 原屬性字串與 Skills_1 等原分組不自動解碼成遊戲機制或養成階段。 本批只描述 APK versionName 0.43.3（versionCode 102）的包內基底資源，不等同登入畫面 Version 0.43.3.18 的熱更新資源；伺服器及服務端規則版本未知。"
+    },
+    {
+      "id": "source:client-0433-skills-20261030",
+      "title": "TapTap Android 0.43.3：CardSkill.xml 原始配置",
+      "source_type": "official_client_resource",
+      "url": "https://www.taptap.cn/app/15537",
+      "locator": "evidence/client-resources/taptap-0.43.3/assets/config/CardSkill.xml",
+      "accessed_at": "2026-10-30",
+      "published_at": null,
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "mode": null
+      },
+      "content_hash": "sha256:4c5ca0b9d341bee58aedd6920dafa81fc94d67087bab1f9efe7d2940cc1fc060",
+      "notes": "由同一 APK 正常 ZIP 解壓取得，原始 bytes 與 CRC／SHA-256 已核對。包含4261筆含等級及變體的 Skill 記錄；保留匹敌 ID 6031、良谋4131–4135、矢北4136–4145的全部屬性及有序參數節點。4141–4145的 Name 為空、NE 為矢北；不替它們命名、不刪除、不推斷 Prototype、Effect、param 等欄位的 opcode 語義。 本批只描述 APK versionName 0.43.3（versionCode 102）的包內基底資源，不等同登入畫面 Version 0.43.3.18 的熱更新資源；伺服器及服務端規則版本未知。"
+    },
+    {
+      "id": "source:client-0433-help-20261030",
+      "title": "TapTap Android 0.43.3：help.xml 的 Rog 地牢說明",
+      "source_type": "official_client_resource",
+      "url": "https://www.taptap.cn/app/15537",
+      "locator": "evidence/client-resources/taptap-0.43.3/assets/fonts/help.xml#Help[@name=Rog]",
+      "accessed_at": "2026-10-30",
+      "published_at": null,
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "mode": "dungeon"
+      },
+      "content_hash": "sha256:8923ae30b1797cad7a9331a8bc97fb35ddb35eaceb1cf062e018e80bbc3421e0",
+      "notes": "由同一 APK 正常 ZIP 解壓取得；content_hash 指完整 help.xml，locator 片段定位 Rog。保留8條 Content 的原始屬性文字；這是包內說明，尚未以現行模式畫面或連續實戰觀測確認。 本批只描述 APK versionName 0.43.3（versionCode 102）的包內基底資源，不等同登入畫面 Version 0.43.3.18 的熱更新資源；伺服器及服務端規則版本未知。"
+    }
+  ]
+}

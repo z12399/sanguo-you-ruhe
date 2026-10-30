@@ -6,7 +6,7 @@
 
 ## 目前能做什麼
 
-**0.1.1 已加入沮授面板資料、技能局部驗算與探地牢研究；尚非已校準的遊戲模擬器。**
+**0.2.0 已加入本機 ADB 蒐證、客戶端 XML 快照及卡牌／技能查詢；尚非已校準的遊戲模擬器。**
 
 - 以 JSON 分類保存卡牌、技能、狀態、兵法、銘文、符文、將緣、模式與培養；每個重要欄位獨立記錄來源、版本與可信度。
 - 檢查 ID、引用、未知值、證據與衝突，再重建 SQLite 供查詢。
@@ -14,7 +14,37 @@
 - 提供基礎卡、技能、狀態、持有實例、實戰觀測範本，以及陣容／順序／投資的分析與實驗規格。
 - 真實對戰尚無經驗證規則組及適配器。`simulate` 會拒絕執行；人工算例不能當作遊戲勝率。
 
-目前收錄 **19 個來源、47 項欄位斷言（43 Reported、4 Unknown）、29 項 Unknown 規則**。含4個新將描述候選、沮授3項技能的面板資料及探地牢模式；這4名不是已確認的最新四張，完整最新十張順序仍未知。尚無實戰觀測。詳見 [本輪測試結果](docs/module-trial.md)。
+目前正式資料收錄 **25 個來源、57 項欄位斷言（53 Reported、4 Unknown）、29 項 Unknown 規則、0 項實戰觀測**。已有4個歷史新將描述候選、沮授2025年面板與0.43.3包內完整技能記錄，以及探地牢資料；這4名不是已確認的最新四張，完整最新十張順序仍未知。新增快照見 [0.43.3資料與限制](docs/client-snapshot-0433.md)；早期模組測試見 [原批次結果](docs/module-trial.md)。
+
+## 本機採集與客戶端快照
+
+已保存同套件 `org.longs.cardgame.longs` 的兩份安裝包基底快照，各有九份原始 XML、來源與雜湊清單：
+
+| 快照 | Card 配置 | Skill 記錄 | 範圍 |
+| --- | --- | --- | --- |
+| [官網直裝0.42.0（96）](evidence/client-resources/official-0.42.0/manifest.json) | 466 | 4,135 | 舊包未找到沮授，啟動要求更新；保留供歷史比較 |
+| [TapTap 0.43.3（102）](evidence/client-resources/taptap-0.43.3/manifest.json) | 472 | 4,261 | 已讀取沮授Card ID 182及完整矢北5文字 |
+
+Card 配置包含重名、敵方、召喚及占位，不能當作可用武將數；Skill 記錄含等級／變體，不能當作獨立技能數。兩份快照都不等同現行伺服器規則，新增ID也不代表推出順序。
+
+本機已在獨立Android 11環境啟動新版，完成畫面標示4.53M的熱更新，登入頁顯示 `Version 0.43.3.18`。目前凍結的是APK `0.43.3` 基底資源，未提取或比對該熱更新內容。註冊頁目前要求姓名與身分號欄位，尚未完成註冊或建立可用帳號，也未取得遊戲內實戰觀測。
+
+Windows PowerShell 在倉庫根目錄執行：
+
+```powershell
+$env:PYTHONPATH = 'src'
+$env:PYTHONIOENCODING = 'utf-8'
+python -m sanguo.client_catalog --resources evidence/client-resources/taptap-0.43.3 summary
+python -m sanguo.client_catalog --resources evidence/client-resources/taptap-0.43.3 card 182
+python -m sanguo.client_catalog --resources evidence/client-resources/taptap-0.43.3 skill 4140
+python -m sanguo.client_catalog --resources evidence/client-resources/official-0.42.0 summary
+python -m sanguo.capture --help
+.\scripts\research-emulator.ps1 status
+```
+
+查詢會核對凍結 manifest 與每份 XML 的大小及 SHA-256；來源被改動或指定版本矛盾即阻擋。詳見[客戶端資料查詢](docs/client-catalog.md)、[ADB 採集](docs/local-capture.md)。完整 APK、模擬器映像與原始錄影保留本機；兩批各九份文字資源、來源與工具納入 Git。
+
+本輪環境、96項測試、實機採集檢查及登入障礙見[執行紀錄](docs/local-run-20261030.md)，機器可讀結果見[驗收收據](evidence/local-pipeline-acceptance-20261030.json)。
 
 ## 立即執行
 
@@ -45,8 +75,8 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 ## 下一步
 
-先確認使用者所指十位的名單與實際平台、伺服器、客戶端版本。優先補沮授技能欄下半部、地牢「比賽規則」頁與連續兩層的戰前／戰後狀態。確認出場 → 攻擊 → 死亡 → 勝負的最小規則組，再接入真實對戰適配器。新增卡牌與研究機制可並行；完整卡表不必先於首個經驗證模型完成。
+先確認可使用的登入方式、實際平台與伺服器，再比對熱更新後的完整沮授面板、地牢「比賽規則」頁及連續兩層的戰前／戰後狀態。最新十位名單仍需發布證據與卡面識別，不能按客戶端ID排序補齊。確認出場 → 攻擊 → 死亡 → 勝負的最小規則組，再接入真實對戰適配器。新增卡牌與研究機制可並行；完整卡表不必先於首個經驗證模型完成。
 
-不購買服務、不使用本機 GPU、不啟用排程或付費主機。目前未配置 GitHub Actions；這輪測試在雲端工作環境執行。
+本機已建立獨立 Android 11 研究環境，使用既有 SDK Emulator、WHPX 與軟體繪圖，不更動舊雷電實例。未購買服務、未啟用排程或付費主機，尚未配置 GitHub Actions。正式遊戲模擬仍受相同證據門檻阻擋。
 
 接續工作先讀最新 `main`、[AGENTS.md](AGENTS.md)、[規則](docs/rules.md)、[來源](docs/sources.md)，再依 [roadmap](docs/roadmap.md) 推進。

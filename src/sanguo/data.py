@@ -7,6 +7,7 @@ import math
 import re
 import sqlite3
 from collections import Counter, deque
+from contextlib import closing
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
@@ -389,7 +390,8 @@ def build_sqlite(data_dir: str | Path, db_path: str | Path) -> dict[str, int]:
         raise DataValidationError("\n".join(errors))
     target = Path(db_path)
     target.parent.mkdir(parents=True, exist_ok=True)
-    with sqlite3.connect(target) as db:
+    # The connection context handles the transaction; closing releases file handles.
+    with closing(sqlite3.connect(target)) as db, db:
         db.execute("PRAGMA foreign_keys=ON")
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, kind TEXT NOT NULL, body TEXT NOT NULL)")

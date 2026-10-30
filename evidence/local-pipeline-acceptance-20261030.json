@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0",
+  "kind": "local_pipeline_acceptance",
+  "recorded_at": "2026-10-30T17:22:15+08:00",
+  "timezone": "Asia/Taipei",
+  "software_version": "0.2.0",
+  "software_tests": {
+    "command": "PYTHONPATH=src python -m unittest discover -s tests -v",
+    "passed": 96,
+    "failed": 0,
+    "executed_in_this_session": true,
+    "is_real_battle_validation": false
+  },
+  "dataset_summary": {
+    "counts": {
+      "sources": 25,
+      "entities": 9,
+      "rules": 29,
+      "claims": 57,
+      "observations": 0
+    },
+    "rule_statuses": {
+      "Unknown": 29
+    },
+    "claim_statuses": {
+      "Reported": 53,
+      "Unknown": 4
+    },
+    "unresolved_rule_ids": [
+      "rule:initial_state",
+      "rule:formation",
+      "rule:entry_timing",
+      "rule:simultaneous_entry",
+      "rule:round_boundaries",
+      "rule:attack_timing",
+      "rule:target_selection",
+      "rule:damage_formula",
+      "rule:skill_trigger",
+      "rule:simultaneous_skills",
+      "rule:status_resolution",
+      "rule:death_revive_summon",
+      "rule:victory",
+      "rule:randomness",
+      "rule:round_limit",
+      "rule:rounding",
+      "rule:modifier_stacking",
+      "rule:mode_overrides",
+      "rule:dungeon_initialization",
+      "rule:dungeon_card_pool",
+      "rule:dungeon_formation",
+      "rule:dungeon_floor_generation",
+      "rule:dungeon_prebattle_actions",
+      "rule:dungeon_battle_overrides",
+      "rule:dungeon_floor_transition",
+      "rule:dungeon_defeat_retry",
+      "rule:dungeon_paid_gate",
+      "rule:dungeon_reset",
+      "rule:dungeon_rewards"
+    ],
+    "verified_rules_with_complete_scope": 0
+  },
+  "snapshots": [
+    {
+      "path": "evidence/client-resources/official-0.42.0",
+      "scope": {
+        "platform": "android_client_assets",
+        "package": "org.longs.cardgame.longs",
+        "release": "0.42.0",
+        "version_code": "96",
+        "metadata_origin": "snapshot_manifest_operator_declared",
+        "channel": null,
+        "server": null,
+        "server_rules_release": null
+      },
+      "manifest_sha256": "eb82fb07d4c9a3ea6b44eb441047f5d4bbecca2280608d4d0d53ee328bbb496d",
+      "counts": {
+        "card_records": 466,
+        "skill_records_including_levels_and_variants": 4135,
+        "distinct_card_client_ids": 466,
+        "distinct_skill_record_client_ids": 4135
+      },
+      "diagnostic_counts": {
+        "duplicate_id": 7,
+        "skill_reference_missing": 10
+      },
+      "server_rules_verified": false
+    },
+    {
+      "path": "evidence/client-resources/taptap-0.43.3",
+      "scope": {
+        "platform": "android_client_assets",
+        "package": "org.longs.cardgame.longs",
+        "release": "0.43.3",
+        "version_code": "102",
+        "metadata_origin": "snapshot_manifest_operator_declared",
+        "channel": null,
+        "server": null,
+        "server_rules_release": null
+      },
+      "manifest_sha256": "76648fb200a0548a11612856b560c18af4aff95fec52c408ac7d7b8e112f84f9",
+      "counts": {
+        "card_records": 472,
+        "skill_records_including_levels_and_variants": 4261,
+        "distinct_card_client_ids": 472,
+        "distinct_skill_record_client_ids": 4261
+      },
+      "diagnostic_counts": {
+        "duplicate_id": 8,
+        "skill_reference_missing": 10
+      },
+      "server_rules_verified": false
+    }
+  ],
+  "derived_export": {
+    "local_path": "outputs/client-catalog-taptap-0.43.3.json",
+    "bytes": 10433444,
+    "sha256": "67a3ada02cf381528f6883d1e2939ee80703f5e074bc4d572faad33b2c3766e6",
+    "included_in_git": false
+  },
+  "runtime": {
+    "emulator": "Android SDK Emulator 35.4.9",
+    "android_release": "11",
+    "api_level": 30,
+    "native_bridge": "libndk_translation.so",
+    "rendering": "swiftshader_indirect",
+    "package": "org.longs.cardgame.longs",
+    "apk_version_name": "0.43.3",
+    "apk_version_code": 102,
+    "displayed_client_version": "0.43.3.18",
+    "selected_region_last_observed": "混服區",
+    "selected_server_last_observed": "132區 造木牛流馬",
+    "international_region_switch_persisted": false
+  },
+  "capture_checks": {
+    "real_app_png_captured_and_viewed": true,
+    "recording_exercised_on": "fresh Android launcher, not a battle",
+    "recording_requested_seconds": 3,
+    "recording_actual_seconds": 3.997022,
+    "recording_h264_dimensions": [
+      1080,
+      1920
+    ],
+    "recording_ffmpeg_full_decode_exit": 0,
+    "audio_recording_claimed": false
+  },
+  "account": {
+    "credentials_prepared_and_dpapi_encrypted_outside_repository": true,
+    "account_name_displayed_after_restart": true,
+    "identity_dialog_requires_name_and_identity_number": true,
+    "identity_fields_submitted": false,
+    "can_enter_server": false,
+    "registration_completion_confirmed": false,
+    "note": "No credentials, account identifiers or identity information are stored in this receipt."
+  },
+  "raw_media": [
+    {
+      "local_path": "outputs/local-acceptance/official0433-login-006.png",
+      "sha256": "f9d8e7ac3f38792f61407138c9b4c47b3fe399de6cd8fcaf77b53732d006bc5e",
+      "bytes": 2309164,
+      "included_in_git": false
+    },
+    {
+      "local_path": "outputs/local-acceptance/official0433-register-result-016.png",
+      "sha256": "53be99a83022d22e0952f609b2bcd857bb9a5627cb19d5f5e8176ed5024e5a58",
+      "bytes": 1617736,
+      "included_in_git": false
+    },
+    {
+      "local_path": "outputs/local-acceptance/android13-launcher-001.mp4",
+      "sha256": "d4a39dd44d3eac1955a6f5ee8f8ee8ac2f65038fff0d4c4cbbe80837a5911b6d",
+      "bytes": 51476,
+      "included_in_git": false
+    }
+  ],
+  "limitations": [
+    "Base APK XML is not a verified snapshot of 0.43.3.18 hot-update content.",
+    "No real battle observation has been collected.",
+    "Card and skill record counts include variants, levels and non-playable definitions.",
+    "Region selector reported success but returned to mixed-server region after normal restart; cause unknown."
+  ],
+  "emulator_lifecycle_check": {
+    "shell": "Windows PowerShell 5.1",
+    "stop_then_start_sequentially_passed": true,
+    "stop_disconnection_confirmed_seconds": 1.43,
+    "boot_completed_after_restart": true,
+    "other_avds_modified": false,
+    "checked_in_this_session": true
+  }
+}
