@@ -1,0 +1,1393 @@
+{
+  "kind": "bounded_static_ordinary_encounter_producer_continuation",
+  "date": "2026-10-31",
+  "scope": "Frozen Google0.43.3/102 client ELF; no VM, device, account, Git, matrix rerun or source/general-doc mutation",
+  "library": {
+    "basename": "libMyGame.so",
+    "bytes": 19307264,
+    "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+  },
+  "new_results": {
+    "request_identity_binding": "LevelInfo.id+48 -> popup/member -> manager15d0 -> ordinary MessageBattleStart+24; bounds-checked sender virtual-getter index into LevelInfo+78 Difficulty vector -> manager15d4 -> request+28",
+    "unknown_request_field": "manager+1d8 low16 -> request+20; no semantic alias assigned",
+    "response_boundary": "MessageReturnBattleStart.parse returns already populated enemy BP/cards, tape and SpecialInfo; onWebBattleStart copies vector<Card> directly into initPlayers",
+    "no_new_XML_to_runtime_card_producer": true,
+    "rune_boundary": "legacy loader only four values; original response Card parser independently reads native slot+28. Do not invent rune0 to bridge them."
+  },
+  "getCard_reference_bounds": {
+    "dynamic_symbols": [
+      {
+        "symbol": "srand",
+        "index": 52,
+        "va": "0x0",
+        "bytes": 0,
+        "type": "STT_FUNC",
+        "binding": "STB_GLOBAL",
+        "visibility": "STV_DEFAULT"
+      },
+      {
+        "symbol": "rand",
+        "index": 261,
+        "va": "0x0",
+        "bytes": 0,
+        "type": "STT_FUNC",
+        "binding": "STB_GLOBAL",
+        "visibility": "STV_DEFAULT"
+      },
+      {
+        "symbol": "_ZN13CardLevelInfo4loadEPKN8tinyxml210XMLElementE",
+        "index": 20302,
+        "va": "0xa4f90c",
+        "bytes": 912,
+        "type": "STT_FUNC",
+        "binding": "STB_GLOBAL",
+        "visibility": "STV_DEFAULT"
+      },
+      {
+        "symbol": "_ZN13CardLevelInfo7getCardEv",
+        "index": 32937,
+        "va": "0xa4fc9c",
+        "bytes": 552,
+        "type": "STT_FUNC",
+        "binding": "STB_GLOBAL",
+        "visibility": "STV_DEFAULT"
+      }
+    ],
+    "relevant_relocations": [
+      {
+        "section": ".rela.plt",
+        "index": 1487,
+        "offset": "0x123f3e8",
+        "symbol": "srand",
+        "type": 1026,
+        "addend": 0,
+        "plt_va": "0x67ed30"
+      },
+      {
+        "section": ".rela.plt",
+        "index": 7095,
+        "offset": "0x124a328",
+        "symbol": "rand",
+        "type": 1026,
+        "addend": 0,
+        "plt_va": "0x694bb0"
+      },
+      {
+        "section": ".rela.plt",
+        "index": 7484,
+        "offset": "0x124af50",
+        "symbol": "_ZN13CardLevelInfo4loadEPKN8tinyxml210XMLElementE",
+        "type": 1026,
+        "addend": 0,
+        "plt_va": "0x696400"
+      }
+    ],
+    "relocations_examined": 138057,
+    "getCard_PLT_or_relocation_references": [],
+    "direct_B_BL_call_sites": [
+      {
+        "va": "0x75b2b4",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 7713368,
+          "size": 148,
+          "name": "MainLayer::execEffect(float)"
+        }
+      },
+      {
+        "va": "0x79fd5c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 7992024,
+          "size": 5460,
+          "name": "RewardMessageExpGoldNode::init(int, float, int, float, bool, bool, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>> const&, bool)"
+        }
+      },
+      {
+        "va": "0x7a20a0",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 8003028,
+          "size": 1340,
+          "name": "RewardMessagePVPFailNode::init()"
+        }
+      },
+      {
+        "va": "0x7b0c64",
+        "target": "0x67ed30",
+        "callee": "srand",
+        "containing_symbol": {
+          "va": 8063532,
+          "size": 2316,
+          "name": "CardBattleLayer::initCards()"
+        }
+      },
+      {
+        "va": "0x7e4fd0",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 8277268,
+          "size": 1068,
+          "name": "CardSprite::showRareSprite(bool)"
+        }
+      },
+      {
+        "va": "0x7e59bc",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 8280480,
+          "size": 108,
+          "name": "CardSprite::endRareAnimation()"
+        }
+      },
+      {
+        "va": "0x8f4f24",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 9391236,
+          "size": 828,
+          "name": "ContinuousPayLayer::startAnimation(float)"
+        }
+      },
+      {
+        "va": "0x9468cc",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 9725484,
+          "size": 828,
+          "name": "RewardEventLayer::startAnimation(float)"
+        }
+      },
+      {
+        "va": "0xa19144",
+        "target": "0x696400",
+        "callee": "CardLevelInfo.load",
+        "containing_symbol": {
+          "va": 10588096,
+          "size": 836,
+          "name": "CampaignFloor::load(tinyxml2::XMLElement const*)"
+        }
+      },
+      {
+        "va": "0xa4fda8",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 10812572,
+          "size": 552,
+          "name": "CardLevelInfo::getCard()"
+        }
+      },
+      {
+        "va": "0xa4fdf8",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 10812572,
+          "size": 552,
+          "name": "CardLevelInfo::getCard()"
+        }
+      },
+      {
+        "va": "0xa4ffb8",
+        "target": "0x696400",
+        "callee": "CardLevelInfo.load",
+        "containing_symbol": {
+          "va": 10813220,
+          "size": 440,
+          "name": "MercenaryInfo::load(tinyxml2::XMLElement const*)"
+        }
+      },
+      {
+        "va": "0xa501c0",
+        "target": "0x696400",
+        "callee": "CardLevelInfo.load",
+        "containing_symbol": {
+          "va": 10813660,
+          "size": 684,
+          "name": "LevelReward::load(tinyxml2::XMLElement const*)"
+        }
+      },
+      {
+        "va": "0xa50478",
+        "target": "0x696400",
+        "callee": "CardLevelInfo.load",
+        "containing_symbol": {
+          "va": 10814440,
+          "size": 428,
+          "name": "BattleInfo::load(tinyxml2::XMLElement const*)"
+        }
+      },
+      {
+        "va": "0xa907b0",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11077376,
+          "size": 324,
+          "name": "RandomBox::getReward(GeneralRewardInfo&)"
+        }
+      },
+      {
+        "va": "0xa91628",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11080636,
+          "size": 1336,
+          "name": "RandomBoxManager::getRandomBoxResult(int, int, GeneralRewards const*)"
+        }
+      },
+      {
+        "va": "0xb4babc",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11844064,
+          "size": 400,
+          "name": "cocos2d::CCShaky3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb4bae4",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11844064,
+          "size": 400,
+          "name": "cocos2d::CCShaky3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb4bb14",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11844064,
+          "size": 400,
+          "name": "cocos2d::CCShaky3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb570b4",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11890668,
+          "size": 736,
+          "name": "cocos2d::CCShakyTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb570dc",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11890668,
+          "size": 736,
+          "name": "cocos2d::CCShakyTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb57104",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11890668,
+          "size": 736,
+          "name": "cocos2d::CCShakyTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb5712c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11890668,
+          "size": 736,
+          "name": "cocos2d::CCShakyTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb57154",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11890668,
+          "size": 736,
+          "name": "cocos2d::CCShakyTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb5717c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11890668,
+          "size": 736,
+          "name": "cocos2d::CCShakyTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb571a4",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11890668,
+          "size": 736,
+          "name": "cocos2d::CCShakyTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb571cc",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11890668,
+          "size": 736,
+          "name": "cocos2d::CCShakyTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb571fc",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11890668,
+          "size": 736,
+          "name": "cocos2d::CCShakyTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb57224",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11890668,
+          "size": 736,
+          "name": "cocos2d::CCShakyTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb5724c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11890668,
+          "size": 736,
+          "name": "cocos2d::CCShakyTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb57274",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11890668,
+          "size": 736,
+          "name": "cocos2d::CCShakyTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb5759c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11891916,
+          "size": 752,
+          "name": "cocos2d::CCShatteredTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb575c4",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11891916,
+          "size": 752,
+          "name": "cocos2d::CCShatteredTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb575ec",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11891916,
+          "size": 752,
+          "name": "cocos2d::CCShatteredTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb57614",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11891916,
+          "size": 752,
+          "name": "cocos2d::CCShatteredTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb5763c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11891916,
+          "size": 752,
+          "name": "cocos2d::CCShatteredTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb57664",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11891916,
+          "size": 752,
+          "name": "cocos2d::CCShatteredTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb5768c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11891916,
+          "size": 752,
+          "name": "cocos2d::CCShatteredTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb576b4",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11891916,
+          "size": 752,
+          "name": "cocos2d::CCShatteredTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb576e4",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11891916,
+          "size": 752,
+          "name": "cocos2d::CCShatteredTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb5770c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11891916,
+          "size": 752,
+          "name": "cocos2d::CCShatteredTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb57734",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11891916,
+          "size": 752,
+          "name": "cocos2d::CCShatteredTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb5775c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11891916,
+          "size": 752,
+          "name": "cocos2d::CCShatteredTiles3D::update(float)"
+        }
+      },
+      {
+        "va": "0xb57a6c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11893320,
+          "size": 96,
+          "name": "cocos2d::CCShuffleTiles::shuffle(unsigned int*, unsigned int)"
+        }
+      },
+      {
+        "va": "0xb57c5c",
+        "target": "0x67ed30",
+        "callee": "srand",
+        "containing_symbol": {
+          "va": 11893792,
+          "size": 664,
+          "name": "cocos2d::CCShuffleTiles::startWithTarget(cocos2d::CCNode*)"
+        }
+      },
+      {
+        "va": "0xb57d00",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11893792,
+          "size": 664,
+          "name": "cocos2d::CCShuffleTiles::startWithTarget(cocos2d::CCNode*)"
+        }
+      },
+      {
+        "va": "0xb58c3c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11897880,
+          "size": 96,
+          "name": "cocos2d::CCTurnOffTiles::shuffle(unsigned int*, unsigned int)"
+        }
+      },
+      {
+        "va": "0xb58d58",
+        "target": "0x67ed30",
+        "callee": "srand",
+        "containing_symbol": {
+          "va": 11898164,
+          "size": 240,
+          "name": "cocos2d::CCTurnOffTiles::startWithTarget(cocos2d::CCNode*)"
+        }
+      },
+      {
+        "va": "0xb58de8",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11898164,
+          "size": 240,
+          "name": "cocos2d::CCTurnOffTiles::startWithTarget(cocos2d::CCNode*)"
+        }
+      },
+      {
+        "va": "0xb63620",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 11941380,
+          "size": 112,
+          "name": "cocos2d::CCArray::randomObject()"
+        }
+      },
+      {
+        "va": "0xb8d57c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d5bc",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d5e4",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d60c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d644",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d678",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d6ac",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d6e0",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d714",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d74c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d780",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d7ec",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d828",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d86c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d898",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d908",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d94c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d978",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8d9cc",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8da2c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8da74",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb8da9c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12113212,
+          "size": 1500,
+          "name": "cocos2d::CCParticleSystem::initParticle(cocos2d::sCCParticle*)"
+        }
+      },
+      {
+        "va": "0xb9ed7c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12184432,
+          "size": 688,
+          "name": "cocos2d::CCGLProgram::setUniformsForBuiltins()"
+        }
+      },
+      {
+        "va": "0xb9ed90",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12184432,
+          "size": 688,
+          "name": "cocos2d::CCGLProgram::setUniformsForBuiltins()"
+        }
+      },
+      {
+        "va": "0xb9ed9c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12184432,
+          "size": 688,
+          "name": "cocos2d::CCGLProgram::setUniformsForBuiltins()"
+        }
+      },
+      {
+        "va": "0xb9eda8",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 12184432,
+          "size": 688,
+          "name": "cocos2d::CCGLProgram::setUniformsForBuiltins()"
+        }
+      },
+      {
+        "va": "0xcd912c",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": null
+      },
+      {
+        "va": "0xcd9160",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": null
+      },
+      {
+        "va": "0xcdbbb4",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 13482760,
+          "size": 296,
+          "name": "LogL16fromY"
+        }
+      },
+      {
+        "va": "0xcdbbf4",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 13482760,
+          "size": 296,
+          "name": "LogL16fromY"
+        }
+      },
+      {
+        "va": "0xcdbf70",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 13483784,
+          "size": 168,
+          "name": "LogL10fromY"
+        }
+      },
+      {
+        "va": "0xcdc094",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 13483992,
+          "size": 296,
+          "name": "uv_encode"
+        }
+      },
+      {
+        "va": "0xcdc0d4",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 13483992,
+          "size": 296,
+          "name": "uv_encode"
+        }
+      },
+      {
+        "va": "0xcdc1a0",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": null
+      },
+      {
+        "va": "0xcdc9f4",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 13486336,
+          "size": 348,
+          "name": "LogLuv32fromXYZ"
+        }
+      },
+      {
+        "va": "0xcdca34",
+        "target": "0x694bb0",
+        "callee": "rand",
+        "containing_symbol": {
+          "va": 13486336,
+          "size": 348,
+          "name": "LogLuv32fromXYZ"
+        }
+      }
+    ],
+    "getCard_direct_calls": 0,
+    "address_taken_candidates": [],
+    "scope": "getCard remains globally exported; absence of these references does not prove unused/server-only. External DSOs, dlsym and computed/indirect addresses are not excluded."
+  },
+  "initial_rng_bounds": {
+    "rand_direct_call_sites": 79,
+    "srand_direct_call_sites": 3,
+    "finding": "Many client/UI/engine users share libc rand. The observed initCards srand belongs to a separate local deck route, not a demonstrated CardLevelInfo chain; no authoritative descriptor seed/call history is recovered.",
+    "battle_tape": "ordinary response carries its own BattleRandInfo. makeRandomValue uses random_device/mt19937; nearby srand cannot be substituted as its seed.",
+    "previous_finite_explicit_rand_provider_remains_correct_scope": true
+  },
+  "proposed_independent_adapter": {
+    "name": "OrdinaryRequestResponseBinding",
+    "input": [
+      "explicit original/synthetic-attributed request MessageBattleStart body",
+      "corresponding original/synthetic-attributed response body",
+      "full source player BP/Card vector",
+      "manifest-bound LevelInfo.id plus difficulty callback/source context",
+      "explicit route selector0 and opaque request20 field",
+      "source association and privacy aliases"
+    ],
+    "native_entries": {
+      "request_ctor": "0xa5cbe4",
+      "request_writer": "0xa5cc00",
+      "request_parser": "0xa5ccac",
+      "response_parser": "0xa5ce44",
+      "existing_response_adapter": "NativeResponseBattle"
+    },
+    "validation": [
+      "original parse/write byte roundtrip and full body consumed",
+      "request24 equals typed LevelInfo.id source; request28 equals explicit selected difficulty source",
+      "do not infer request/response association from command100 alone; retain supplied capture/session provenance",
+      "retain complete source Card fields, BP, strategy, tape, SpecialInfo; never source missing fields from four-column descriptors",
+      "negative mismatched level/difficulty/source association and nonzero rune must remain attributed, not normalized",
+      "synthetic headers or body reconstruction must remain synthetic/derived, never relabel a real server packet"
+    ],
+    "does_not_solve": [
+      "server XML-to-Card generation",
+      "server RNG/seed",
+      "rune/skin interpretation in missing producer",
+      "972-encounter full execution/acceptance",
+      "unobserved progression, stage legality and server overrides"
+    ],
+    "implementation_not_started": true
+  },
+  "full_functions": [
+    {
+      "name": "CardLevelInfo::load(tinyxml2::XMLElement const*)",
+      "va": "0xa4f90c",
+      "bytes": 912,
+      "sha256": "894f33d6c888e195f9e16c00dc5d66d216b8a68baa09e4e41b43d425db4aa6ac",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0xa4f90c.txt",
+        "bytes": 10921,
+        "sha256": "e4f2c1c5020054c6c10cbfd8bf88e6ae3c6596fdf63545a47cdd785cf74b18dc"
+      }
+    },
+    {
+      "name": "CardLevelInfo::getCard()",
+      "va": "0xa4fc9c",
+      "bytes": 552,
+      "sha256": "b03b6852feb9244e90f024fcb95a2ed3c17b8262028b7dfa27cae1b523c25ab9",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0xa4fc9c.txt",
+        "bytes": 6069,
+        "sha256": "43b123b85947897e8ecf3a5e66ec62f6574f2ecdcc1591c95dad2dd1d1f23962"
+      }
+    },
+    {
+      "name": "BattleInfo::load(tinyxml2::XMLElement const*)",
+      "va": "0xa503e8",
+      "bytes": 428,
+      "sha256": "4a17e6ed97ca9a32cf91b748ff9d76f72ad6bae742117b405beae8bd40fbb61f",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0xa503e8.txt",
+        "bytes": 5243,
+        "sha256": "a59e9fedf69c11c7f57d254a41de6a1184417e218576cccc73e20bc71b2f0b3a"
+      }
+    },
+    {
+      "name": "LevelInfo::load(tinyxml2::XMLElement const*)",
+      "va": "0xa2216c",
+      "bytes": 908,
+      "sha256": "900760df35e082b1da6595b3ccc1addc971e7bfa2090dd5cdf49595c91f877c3",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0xa2216c.txt",
+        "bytes": 11096,
+        "sha256": "cc1845b8ad7cb432a176f47fbb5eb31d132ed9c60f98eafd11a85272b0abe9e4"
+      }
+    },
+    {
+      "name": "LevelInfoManager::load(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>> const&)",
+      "va": "0xa1d804",
+      "bytes": 1972,
+      "sha256": "f0e3f914b7bcd5dc3dd49baa8d6d3bf1cec3a1ef16ac87af5b03a00a3193c402",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0xa1d804.txt",
+        "bytes": 31058,
+        "sha256": "23ba79faafef5249a7ba6ca2db42046eaf04ca01c5ee552ebe864549b72d3997"
+      }
+    },
+    {
+      "name": "LevelInfoManager::getLevelInfo(int)",
+      "va": "0xa1e844",
+      "bytes": 72,
+      "sha256": "9769fa7af6f2be33f8e125a77b30c2a2ef392e19880bfee94b610b4f87a79ec1",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0xa1e844.txt",
+        "bytes": 945,
+        "sha256": "b9956af8a27f6b506ae07f077e55a257cf8eed2039ee2b8d66c9af5af23101d6"
+      }
+    },
+    {
+      "name": "SceneDetailPopupLayer::showWithLevelInfo(LevelInfo*)",
+      "va": "0x8d0980",
+      "bytes": 204,
+      "sha256": "684984d84587db45ad0deccb3b8285df6b0fb945c8b593e548447c244a08499c",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0x8d0980.txt",
+        "bytes": 2354,
+        "sha256": "841e306a1f46d170630681d90c4785ad24afc2c1fb849710151129d1741d9123"
+      }
+    },
+    {
+      "name": "SceneDetailPopupLayer::onFight(cocos2d::CCObject*, unsigned int)",
+      "va": "0x8d0a4c",
+      "bytes": 1268,
+      "sha256": "a50d61c93a1fe3a53d311c3c1ce26f7edcc226e2574d1580221f88f3efb11786",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0x8d0a4c.txt",
+        "bytes": 16313,
+        "sha256": "8259a09c4c82ce585bc533e52e2193c17be5ecc82186afc25b15601ad3f73117"
+      }
+    },
+    {
+      "name": "DifficultyLayer::onClickBattle(cocos2d::CCObject*, unsigned int)",
+      "va": "0x8de338",
+      "bytes": 672,
+      "sha256": "36edb68a89505c93c243c4c405f58f20238ab9a351db0db82c51d9122b4fadf0",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0x8de338.txt",
+        "bytes": 7830,
+        "sha256": "e4baba0b04841e676c18bb07c62145044b9762a1a9b642f08afc85b3f291bcc6"
+      }
+    },
+    {
+      "name": "CardBattleLayer::battleStart()",
+      "va": "0x7ba694",
+      "bytes": 5988,
+      "sha256": "48c277638162a4eb379c458913670069dc0d6b4bf091c42f0a02f979701eca08",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0x7ba694.txt",
+        "bytes": 68653,
+        "sha256": "0a44bf2e606acdbfdc624ae891ad35f5671c8a4e994e858f32557fce5f86fb47"
+      }
+    },
+    {
+      "name": "CardBattleLayer::onWebBattleStart(Response*)",
+      "va": "0x7bcae4",
+      "bytes": 3112,
+      "sha256": "13d0ee8827373eb265cde58b0d9523d73044bdc7edd102cd515ccdb439463eb8",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0x7bcae4.txt",
+        "bytes": 37037,
+        "sha256": "79194b0b8edb02854f9c0b01168198ce058bffa7b3bc9548a536c7feaa27e4ec"
+      }
+    },
+    {
+      "name": "MessageBattleStart::MessageBattleStart()",
+      "va": "0xa5cbe4",
+      "bytes": 28,
+      "sha256": "bebca9dd86ed35555683977b7ce0ee4591a86a13bf19c7fb2efa27d04c315a26",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0xa5cbe4.txt",
+        "bytes": 450,
+        "sha256": "7373f837e3dcf795bf9a75a9a3ff40395ac16a562e43c9da82b0d15660b6ff7e"
+      }
+    },
+    {
+      "name": "MessageBattleStart::create(SocketPackage*)",
+      "va": "0xa5cc00",
+      "bytes": 172,
+      "sha256": "eb5287f2ac6b5ff9a5d153ae193a3fc1d2c6e840e7e65a08e804642dfdcd268d",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0xa5cc00.txt",
+        "bytes": 2068,
+        "sha256": "537280a81c7dee15123dd14f5388d2cfb993c42609ca2c28ecb21723c5e67c74"
+      }
+    },
+    {
+      "name": "MessageBattleStart::parse(SocketPackageIn*)",
+      "va": "0xa5ccac",
+      "bytes": 120,
+      "sha256": "4eb7a4e38c4d79c5e635f90f614116b9f67b4644602d007bcecd520acf19fd2f",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0xa5ccac.txt",
+        "bytes": 1651,
+        "sha256": "d0b9b9ef4fe736db2c3e114d070be654ec31f347db57d57765c5be4dfec9b4a3"
+      }
+    },
+    {
+      "name": "MessageReturnBattleStart::parse(SocketPackageIn*)",
+      "va": "0xa5ce44",
+      "bytes": 188,
+      "sha256": "6bde6b7fd6a423bdc9592f28e4797d0174ee2f71237546abefade6a00c49148d",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0xa5ce44.txt",
+        "bytes": 2600,
+        "sha256": "5ac648a8d66953e5c6c1d9b52ef78e2cefbf3f4290d1584aff9b50940fd1e580"
+      }
+    },
+    {
+      "name": "BattlePlayerInfo::parse(SocketPackageIn*)",
+      "va": "0x9d939c",
+      "bytes": 580,
+      "sha256": "7f6eb1734146f332728146ea9e06f0be418ac4d793c442543413a8672262f7bf",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0x9d939c.txt",
+        "bytes": 7200,
+        "sha256": "dcf82662701eb7faf4c7549f3c0bfd562bd3cf5447e5811276130e0263a7a133"
+      }
+    },
+    {
+      "name": "Card::parse(SocketPackageIn*)",
+      "va": "0x9d30d8",
+      "bytes": 400,
+      "sha256": "4d2705c09489e4b0d9fd1e199100bbade38f25d9f00e771df411b3f03603293d",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0x9d30d8.txt",
+        "bytes": 5140,
+        "sha256": "980c69d41b4d5623ca8c8c0567658c0568aff3131e1d50a1420f60c54aca3a53"
+      }
+    },
+    {
+      "name": "BattleLogic::initPlayers(std::__ndk1::vector<Card, std::__ndk1::allocator<Card>> const&, std::__ndk1::vector<Card, std::__ndk1::allocator<Card>> const&, int, int, int)",
+      "va": "0x9d6c88",
+      "bytes": 224,
+      "sha256": "40ae86beefeba939c4e335fc0ad3ed0c768c95274a7a34f9a1356f02834d498c",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0x9d6c88.txt",
+        "bytes": 2603,
+        "sha256": "481aacb52c66f6cbbb1e3be11032c95e0693492ae6a4983292647395e6cc0174"
+      }
+    },
+    {
+      "name": "CardBattleLayer::initCards()",
+      "va": "0x7b0a2c",
+      "bytes": 2316,
+      "sha256": "35b07393343a501a03a92d06f174e01e99092d041aba9bb0ba060d4e0dcc93dc",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0x7b0a2c.txt",
+        "bytes": 26258,
+        "sha256": "edd79d08948cc357a4579ee08811d90332fa7b52b0d83ae3aceb8b39c830999e"
+      }
+    },
+    {
+      "name": "BattleRandInfo::makeRandomValue(int)",
+      "va": "0xa52198",
+      "bytes": 572,
+      "sha256": "ba55e9607b26131895f9e4dd763907c34d78a3e3a27e0a624182521e263b92c0",
+      "disassembly": {
+        "path": "outputs/legacy-encounter-producer-static-20261031/disassembly/0xa52198.txt",
+        "bytes": 6741,
+        "sha256": "59d49ad1255a145e94c8e970afd97d3a07a368166ee6b574ef78520ce6991736"
+      }
+    }
+  ],
+  "anchors": [
+    {
+      "va": "0xa22190",
+      "bytes": 36,
+      "sha256": "c4680501057159c85167310637ba5f2378c6a1acdcfa5c02980c5de74789e6c3",
+      "meaning": "LevelInfo XML id IntAttribute -> LevelInfo+48"
+    },
+    {
+      "va": "0x8d098c",
+      "bytes": 44,
+      "sha256": "81380bf3eaca760840c67b8b2b4b5a843bd2819783efdea8555fe3038961a069",
+      "meaning": "typed LevelInfo pointer saved at popup+168; LevelInfo+48 copied to manager15d0"
+    },
+    {
+      "va": "0xa223c0",
+      "bytes": 184,
+      "sha256": "57697bab3e0f6ed575d278108a67e7f9a3bb28b9dacb102d7a8407a30733872a",
+      "meaning": "Difficulty XML children loaded in sibling order into vector<LevelDifficulty*> at LevelInfo+78"
+    },
+    {
+      "va": "0x8d0a84",
+      "bytes": 68,
+      "sha256": "1b4ca77bcb4b2d6d7ee6360d4873c774f00e5a84fb0198e53a6ec01b08c53598",
+      "meaning": "sender virtual getter+240 result is bounds-checked as an index into LevelInfo+78 vector"
+    },
+    {
+      "va": "0x8d0b64",
+      "bytes": 52,
+      "sha256": "66a28e72dff2029d7e1a137858ee2a4ae6fdf1fe6fea6b47a5f0993c6bc4307f",
+      "meaning": "same level id and sender index -> manager15d0/15d4 then currentBattleType0"
+    },
+    {
+      "va": "0x7ba78c",
+      "bytes": 8,
+      "sha256": "1f84a319bdfab5c7893b0e0b5e956055aeb6880f7e41d0bd69f1fefdab0bb6ea",
+      "meaning": "manager15f0==0 selects MessageBattleStart route"
+    },
+    {
+      "va": "0x7ba850",
+      "bytes": 56,
+      "sha256": "009c403c782d0dbc768485c1c5ba0b12088386f749bd1feacb9f244f375fcae2",
+      "meaning": "manager15d0/15d4 -> request24/28; manager1d8 -> request20 u16"
+    },
+    {
+      "va": "0x7ba8c4",
+      "bytes": 20,
+      "sha256": "dbaa650ec469d151b6b95bc4c0492187dff37d88bd37737890251cdd18e13ff7",
+      "meaning": "ordinary request sent through WebClient with callback"
+    },
+    {
+      "va": "0xa5cc74",
+      "bytes": 52,
+      "sha256": "e42f9393b8e1597019b2dda3a39fb9716aae0cbe056ee8a56b761d8d60eab457",
+      "meaning": "request native writer2-byte20 plus4-byte24/28 fields"
+    },
+    {
+      "va": "0xa5cebc",
+      "bytes": 52,
+      "sha256": "c757e8291c4ae05d1e5fa7c4aa23df62a79e660c40b9b459745351854081198d",
+      "meaning": "response native parser BP28, random90, SpecialInfoB0"
+    },
+    {
+      "va": "0x7bcbd4",
+      "bytes": 16,
+      "sha256": "08158b7b15502bc990196cbfc358bb19282c216dab83414559a32e0f4025984c",
+      "meaning": "onWebBattleStart uses response+70 native Card vector copy"
+    },
+    {
+      "va": "0x7bcce0",
+      "bytes": 32,
+      "sha256": "32b6b991805c98798488ab81fc69fc3f35fcd0b09566bd20c0eed2625a16ffe3",
+      "meaning": "native initPlayers receives vector cards and explicit -1 tuple"
+    },
+    {
+      "va": "0x7bcd10",
+      "bytes": 44,
+      "sha256": "95158d9894ba5d8d73b83699a692cf534ef125cf1d0e1f5a0d0c56795c25f3e3",
+      "meaning": "response BattleRandInfo+90 copied to battle logic"
+    },
+    {
+      "va": "0x9d31dc",
+      "bytes": 52,
+      "sha256": "5bb7491ef13cbcc67b3a46360020d67e702c7f3be8ab2c038ab6057389b3264d",
+      "meaning": "Card wire parser reads both4-byte equipment slots+24/+28"
+    },
+    {
+      "va": "0x9d3240",
+      "bytes": 24,
+      "sha256": "40bf57247932bcf37b784d97581f6f4a4089eebc47339eb33ed6a86f7341fc38",
+      "meaning": "Card wire3a serialized, unlike native tail3c..3f"
+    },
+    {
+      "va": "0x7b0c54",
+      "bytes": 32,
+      "sha256": "24bff115d7477fb0f0660d0b4fe94e88ffae602e3b714fe8d0ba9611bd787020",
+      "meaning": "separate initCards: CCTime output -> srand before tape generator; not getCard caller"
+    },
+    {
+      "va": "0xa52224",
+      "bytes": 36,
+      "sha256": "0f1a172cd20bf1f28ba4fb444c38d5fe339bed2d311edbaf46dd242db315bc85",
+      "meaning": "makeRandomValue seeds from random_device, not this libc srand"
+    }
+  ],
+  "text_scan": {
+    "va": "0x6a3000",
+    "bytes": 8654020,
+    "sha256": "d6b21508f1037755077cb02d6b1c559c364f8690916a7d9be638c76e3e98ef83",
+    "scan": "aligned direct B/BL and explicit ADR/ADRP+ADD forms only; not exhaustive indirect execution graph"
+  },
+  "existing_guards_preserved": {
+    "legacy972_blocked": true,
+    "unconsumed_rune_slots270_preserved": true,
+    "create_experimental_cards.runtime_card_producer_verified": false,
+    "formal_counts_unchanged": true
+  },
+  "file_references": [
+    {
+      "path": "docs/native-encounters.md",
+      "bytes": 7266,
+      "sha256": "7d1f3a0ba456f648484db63bc309e559505724dfc3815a8fa3b703191144cc14"
+    },
+    {
+      "path": "evidence/native-legacy-encounter-0433-20261031.json",
+      "bytes": 32175,
+      "sha256": "d33500611ae10da13969a69d1c575a73914730144fef9d55293993a4c6f5a861"
+    },
+    {
+      "path": "evidence/encounter-producers-0433-20261031.json",
+      "bytes": 13092,
+      "sha256": "f572a7ddedc2842494e58a73d9ca9c6fd60119aab3f92e349c03f786bb5fce9d"
+    },
+    {
+      "path": "docs/native-response-producer.md",
+      "bytes": 7548,
+      "sha256": "1c325b3ec3ae967d69efb80775b121ae41a8b23be5918f65f24470e845ccb045"
+    },
+    {
+      "path": "src/sanguo/native_response.py",
+      "bytes": 28586,
+      "sha256": "142fdd8a380dba81214f22cdc668fe4e1acfed13c2611d1f56d9c7a438a080d9"
+    },
+    {
+      "path": "src/sanguo/native_encounter.py",
+      "bytes": 22600,
+      "sha256": "3f5a01802d225433eb5bea1b5e087c64d7230303746e81bf130675cd83846430"
+    },
+    {
+      "path": "src/sanguo/native_battle.py",
+      "bytes": 70273,
+      "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+    },
+    {
+      "path": "src/sanguo/native_oracle.py",
+      "bytes": 17738,
+      "sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+    },
+    {
+      "path": "src/sanguo/native_replay.py",
+      "bytes": 27653,
+      "sha256": "273541f051d2a3d1c3bce2ff83966fa092a7d22bfc66c286bd6c2acdeb1dc75b"
+    },
+    {
+      "path": "evidence/native-mechanics-complete-0433-20261031.json",
+      "bytes": 423697,
+      "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+    },
+    {
+      "path": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    {
+      "path": "outputs/legacy-encounter-producer-static-20261031/audit_static.py",
+      "bytes": 14607,
+      "sha256": "a6c6640bb288a37051f7c2ad72b78a6124e9fa4426f749524461cf316a4341c2"
+    },
+    {
+      "path": "outputs/legacy-encounter-producer-static-20261031/cutpoint.md",
+      "bytes": 4755,
+      "sha256": "7e1a4532b8fc4654167253a393797686a0d48d329d3df30473f50604b723a11a"
+    }
+  ],
+  "limitations": [
+    "No new original-machine execution; source-derived statements need scoped adapter tests before an API claim.",
+    "No server executable/protocol producer source or real ordinary response was acquired.",
+    "Full .text aligned scans can include data; only inspected typed callers justify the proposed identity binding.",
+    "Difficulty callback tag has not been upgraded to a universal numeric difficulty enum; explicit source remains required."
+  ]
+}

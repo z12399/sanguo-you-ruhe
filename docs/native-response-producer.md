@@ -80,3 +80,8 @@ result = battle.run(max_steps=10000)
 這解決了「外部完整 body 已提供時，client 如何真的取得並使用最終敵卡」；仍未解決「伺服器如何由972個 descriptor 及隨機／版本狀態產生這個 body」。不能藉由人工 body fixture 把所有關卡升為實服 Verified，也沒有實作積分、獎勵或帳號持有。此批沒有帳號、網路、AVD、卡牌、銘文或資源操作。
 
 詳細位址、雜湊、原包／快取分開的完整終局與配置 checkpoint 重建重播，原批保存在 `evidence/native-response-producer-0433-20261031.json`。獨立審核發現原版可接受 NaN 後，新增的有限值邊界、六種外部 body 負例、有限極值案例與新程式重跑收據另存 `evidence/native-response-finite-0433-20261031.json`；原20例與原程式雜湊保留，沒有改標為修訂版執行。
+
+
+## 一般request的來源身分綁定（2026-10-31）
+
+新增[一般關卡context綁定](ordinary-context.md)：以真正開戰的Story ID與Difficulty零基索引，嚴格對回兩份配置各552個既有encounter來源及原XML片段。10項純測試與1104個來源身分回查通過；這只閉合來源身分，XML到最終敵Card、rune、初始化抽樣及server response關聯仍未知，972個legacy關卡未因此解除阻擋。完整[來源與正式API收據](../evidence/native-ordinary-context-0433-20261031.json)與[整合審核](../evidence/full-model-ordinary-context-integration-20261031.json)分開保存；沒有新增原生對局、實讀或配隊結論。

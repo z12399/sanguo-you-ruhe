@@ -73,3 +73,8 @@ python -X utf8 -m unittest discover -s tests -p test_native_encounter.py -v
 需要另存完整四場trace時，設定`SANGUO_NATIVE_ENCOUNTER_CAPTURE`為本倉庫`outputs/`下尚不存在的資料夾；測試拒絕覆寫。未提供ELF／optional dependencies時，真VM測試明確skip，不能把該次稱為10項全部原生驗收通過。
 
 程式入口是`NativeEncounterBattle`→`NativeEncounter`→`resolve(encounter_id, rand_values=...)`；完整實驗另經`start_experiment`。全量sweep原始driver、逐關gzip JSONL、摘要、483次初始化呼叫及34關阻擋索引均保留本機並在新證據記錄位置與SHA。正式關卡覆蓋與實服校準門檻保持不變。
+
+
+## 一般request的來源身分綁定（2026-10-31）
+
+新增[一般關卡context綁定](ordinary-context.md)：以真正開戰的Story ID與Difficulty零基索引，嚴格對回兩份配置各552個既有encounter來源及原XML片段。10項純測試與1104個來源身分回查通過；這只閉合來源身分，XML到最終敵Card、rune、初始化抽樣及server response關聯仍未知，972個legacy關卡未因此解除阻擋。完整[來源與正式API收據](../evidence/native-ordinary-context-0433-20261031.json)與[整合審核](../evidence/full-model-ordinary-context-integration-20261031.json)分開保存；沒有新增原生對局、實讀或配隊結論。
