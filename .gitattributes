@@ -86,3 +86,9 @@ models/prototype206-readable-spec-0433-v1.json -text whitespace=cr-at-eol
 # Retained synthetic native evidence must survive checkout byte-for-byte.
 evidence/native-guild-instance-fixtures/* -text whitespace=cr-at-eol
 evidence/saturday-acquisition-*-20261101.json -text
+
+# Preserve exact reviewed source-plan JSON and declared model bytes.
+models/encounter-blackbox-*.json -text
+evidence/b-blackbox-20261101/* -text
+docs/native-encounter-blackbox.md text eol=lf
+docs/native-encounter-producer-closure.md text eol=lf

@@ -79,6 +79,8 @@
 
 狀態／抗性IR須用規範ID並拒絕未註冊別名；`seal`／`sealed`不能僅因文字相近就混用。每個抗性測試指出請求者、負mode／正damage路徑、魔法／物理／真實／execute分類與ignore旗標。新增kind若只有duration容器而沒有行為，不能算支援。
 
+2026-11-01新增[B可觀測驗收契約](native-encounter-blackbox.md)：以事前來源規則對實收combat投影驗證，逐關與群規則推廣分列，原server內部來源另作歷史軸；不把取得server原始碼加成B必要條件。原B的完整實例、覆寫優先序、未知拒絕及合法性要求維持。Story1／2保留僅限未參與本次producer輸出fitting，已揭露舊UI／leveling暴露，不冒G全未見。這項補充不修改下列歷史基線或宣布任何整體門檻通過。
+
 ## 完整模型的驗收門檻
 
 | 門檻 | 必須通過的可機器驗證條件 |

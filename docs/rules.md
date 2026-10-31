@@ -86,3 +86,6 @@
 ## 2026-11-01：當次玩家輸入子域
 
 [338卡與成本模型](player-current-input-model.md)已將同窗來源、原327相同14欄輸入沿用、11新原生出生／CP及338成本原API／CP接回版本化資料。成本查詢逐instance匹配必要配置；166／8／7分屬成本／布陣UI槽／繼續升階閾值，111是非零ID銘文記錄而非可裝技能數。新的player_constraints與observed_current_cost是有界來源層，並不把29正式Unknown升Verified；全配置fresh、養成／裝備／模式／server合法性及B主producer仍未通過。舊327未記的ATBase／HPBase保持缺口，原六族與9子條款不改。
+
+
+2026-11-01補[B黑箱驗收口徑](native-encounter-blackbox.md)：原正式B要求正確實例／覆寫及未知拒絕，沒有要求server原始碼。逐關事前來源預測與群規則推廣另計，server內部0／972、0／20及給定response接收端6／20保留。RNG／UID等外生來源不得計預測成功；training吻合不回標heldout，Story1／2舊UI／leveling暴露不冒完整G未見。這是驗收契約修訂，29項正式Unknown與9個有界native_confirmed子條款不變，沒有新對局／規則Verified。

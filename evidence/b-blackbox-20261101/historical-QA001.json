@@ -1,0 +1,51 @@
+{
+  "kind": "B_blackbox_source_plan_pure_QA001",
+  "status": "PASS_SOURCE_PLAN_ONLY_NO_LIVE_OR_VM",
+  "builder": {
+    "file": "outputs/B-blackbox-contract-20261101/build002.py",
+    "bytes": 23298,
+    "sha256": "f3cf452ac44c5d68cfe53fd7cae86fd88139c5399c9885b0cbb9d4da75eda38a"
+  },
+  "contract": {
+    "file": "outputs/B-blackbox-contract-20261101/contract-candidate001.public.json",
+    "bytes": 8751,
+    "sha256": "41f7f69d594c2304c31d9c02cdec56c4890943ba97035cc1cff4cda96de41d2e"
+  },
+  "table": {
+    "file": "outputs/B-blackbox-contract-20261101/cohorts-and-992-crosswalk001.public.json",
+    "bytes": 5225077,
+    "sha256": "0ed1875508e1139fd1a81b4b17c9ab429d2243dc0ab642e86d59262784fc7342"
+  },
+  "plan": {
+    "file": "outputs/B-blackbox-contract-20261101/prospective-sample-plan001.public.json",
+    "bytes": 85488,
+    "sha256": "a5da05fe177e3bc7bf56912ed09346c58a128df7174125d35648732500a93925"
+  },
+  "checks": {
+    "runtime1012_packaged979_explicit_not_equal": true,
+    "cache_only_records": 33,
+    "packaged_legacy939_runtime_legacy972": true,
+    "original972and20exactdisjoint992": true,
+    "sourcefamilies8_counts_exact": true,
+    "FirstBattle1_Vip19_excluded": true,
+    "sourcefeature_cohorts": 48,
+    "everyrow_assigned_once": 992,
+    "oldseen_training_only_count": 3,
+    "no_seen_heldout": true,
+    "fixed_one_training_twoheldout_whereavailable": true,
+    "costs_unknown_not_zero": true,
+    "newready_oraccepted_count": 0
+  },
+  "operations": {
+    "VM": 0,
+    "ELF": 0,
+    "ADB_UI": 0,
+    "Git": 0,
+    "private_reads": 0,
+    "onlyXML_catalog_and_public_sources": true
+  },
+  "reviewer_tool_notes": [
+    "Builder001 wrongly expectedall1012identitiesinbothprofiles;assertfailedbeforeanyJSONwrite. Preservedsource001, new002strictlyretains33cacheonly/packagedmissingrecords. Noformalchange.",
+    "Two exploratory commands failed before anyoutput: onePython whitespaceSyntaxError and oneGameCatalog.resources AttributeError. Correctresource API used; no author/formal changes."
+  ]
+}

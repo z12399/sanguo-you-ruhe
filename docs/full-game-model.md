@@ -9,7 +9,7 @@
 | 門檻 | 整體已過／總數 | 已完成的可核對子域 | 還差什麼才能通過 |
 | --- | ---: | --- | --- |
 | A：來源與目錄 | 0／1 | 兩份52表已索引；快取477張Card、4333原始Skill列／4332唯一ID；已載Card／Skill選定欄位全量吻合 | 完整引用閉包、非戰鬥／占位分類、跨表及伺服器來源範圍仍須總驗收；原始目錄數不是語義完成數 |
-| B：玩家與敵方實例 | 0／1 | [當次338卡](player-current-input-model.md)共同12欄固定profile出生來源綁定（327同輸入沿用＋11新增／CP），原327缺基礎AT／HP欄位不補；338成本原API＋338整份CP全等；同窗Common48B／cost166、8槽、繼續升階UI閾7及111正ID銘文記錄分域；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通 | **最終producer已閉合0／972個legacy、0／20個boss／mode**；給定完整response的client context另為6／20，不能加入server主分子。完整模式覆寫、持有／裝備／布陣合法性未閉合 |
+| B：玩家與敵方實例 | 0／1 | [當次338卡](player-current-input-model.md)共同12欄固定profile出生來源綁定（327同輸入沿用＋11新增／CP），原327缺基礎AT／HP欄位不補；338成本原API＋338整份CP全等；同窗Common48B／cost166、8槽、繼續升階UI閾7及111正ID銘文記錄分域；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通 | **黑箱逐關驗收0／972、0／20；群規則推廣另為0／972、0／20，接受群規則0／25**。原server內部軸0／972、0／20與給定response的client context6／20分列；完整模式覆寫、持有／裝備／布陣合法性未閉合 |
 | C：明文與隱藏效果 | 0／1 | 243／243圖鑑Card各有一次原生終局；Python IR為1034 supported原始列；完整可讀規格獨立接受55／62／64／206／207／240，原包178／快取181個選定SkillID | **完整人類可讀規格審核通過6／125個選定Prototype族**；逐族覆蓋觸發、條件、目標、數值／取整、到期及互動；oracle可執行不代替理解 |
 | D：基礎流程 | 0／1 | 已有抽牌／等待／入場佇列、死亡／復活／複製、勝負與UI回合映射的指定版本證據 | 尚無覆蓋契約全部流程分支的封閉清單及整體驗收；個別時序回歸保持各自範圍 |
 | E：抗性與互動 | 0／1 | 豪氣、異常、神速、物理／法術傷害、治療／吸血、反彈、復活／複製與304／311附加光環已有指定案例 | 每種效果的允許／免疫／bypass／驅散／到期／重入／疊加矩陣未齊；任意initial extra入口仍阻擋 |
@@ -17,7 +17,7 @@
 | G：實服與持續回歸 | 0／1 | 魔王及地牢已有真來源的有限場面／終局對照，保留事前預測與事後補測之別 | 缺逐事件、跨模式及未參與調整的完整保留驗收；中途切Auto、未實讀回合上限等限制不取消 |
 | H：分析輸出 | 0／1 | 既有runner保存輸入、版本、tape、預算、終局與Unknown；週六魔王有界比較及幻境當期來源v8已交付 | 全合法來源池、完整覆蓋、機制與實服校準尚未齊；條件性比較不得升格為最優陣容、勝率或伺服器積分 |
 
-B的[主分子定義與20項對照](native-encounter-producer-closure.md)固定原清單身分及兩版來源。閉合須由該來源真正producer輸入到完整最終Card／BP／兵法／RNG及覆寫，含缺省、未消費欄與模式／config選擇，再有可追溯差分。原CardLevelInfo helper、XML候選、原response接收或人工對局成功都不足以證server生成。FirstBattle是獨立本地來源，不屬972或20；6個GuildInstance只計給定response的client context子域。接收端進展不能讓兩個主分子自行增加。
+B採用[可觀測黑箱終點](native-encounter-blackbox.md)：固定來源／規則對實收最終combat投影逐欄驗證，保留外生RNG／UID等來源；不要求取得server原始碼，也不把回餵response的自洽當來源預測。逐關與群推廣各自計數，原server軸及[20項接收端對照](native-encounter-producer-closure.md)另留。主分母是runtime候選972＋20；原包939＋20及33缺列分開，FirstBattle／19個Vip不加入。25來源語法群仍須數值、缺省及覆寫分支審核後才能經驗性推廣；既有Boss／Story／Rog資料只作training，不回標未見驗收。
 
 125是指定選取結果的Prototype族分母；快取原始節點的126種Prototype另含被遮蔽定義，兩者不混用。「完整規格6／125」只計依清單及獨立語義審核接受的整族，目前55／62／64／206／207／240；其他119族的既有子域不歸零。C62原包45／快取46、C64原包52／快取54，C240兩版各4；完整SkillID合計178／181，聯集181不能當兩版通用。機器[底帳](../models/prototype-readable-acceptance-20261101.json)保存12項狀態，[不可變v6](../models/prototype-readable-acceptance-20261101-v6.json)供查詢精確綁定。
 
@@ -340,3 +340,10 @@ UI056顯示「陣容保存成功」、無兵法及119/124。原v1在`deck001`因
 真成本函數逐338張＋整份338 CP與先凍期望完全相等，必要171 Card.cost／94銘文rare與所選XML及native欄逐值吻合；Common48B及初始化guard是實收匯入，沒有呼Common ctor／fullLoad、套XML L9或以BSS0充來源。樣本187張帶銘文只rare1–6、零Rune，沒有新增rare7–9／Rune／507原API覆蓋。早期末筆超時接受缺口在實跑前修正，原反例及v1／v2保留。
 
 [統一查詢](observed-player-input-query.md)以單一應用composition加入純provider，六族完整ref／37551B Domain／83e2 facade與舊327來源維持。新增player_constraints standard及卡牌旁列observed_current_cost，每instance依manifest必要欄判定；原API只執行快取profile，原包只匹配必要欄不冒新實跑。23 formal pure／6答5拒CLI／兩版共6 fresh入口通，私有父目錄read前與矛盾proof／327全14對應守門均經獨立反例修正，0重原生矩陣。見[整合收據](../evidence/full-model-current-player-input-integration-20261101.json)。來源／原API／CP／純衍生／查詢分期，player_legal=null；六族6／125、9原生子條款、29正式Unknown、A–H0／8、B主0／972與0／20、client6／20不升。下一優先回到具體關卡／魔王producer輸入，避免以玩家或C子域替代主缺口。
+
+
+### 2026-11-01 B黑箱契約批：推進B的可驗收終點，未增加通過分子
+
+依監工#4修訂先前需要server內部來源的單一計量。新增[可達終點與採集順序](native-encounter-blackbox.md)及正式[契約v1](../models/encounter-blackbox-contract-20261101-v1.json)，將逐關事前來源預測、群規則推廣、給定response接收端及server內部來源分列。直接XML獨立審核1951個適用variant，確認runtime972＋20與原包939＋20；25個runtime群及72提出樣本是來源分層，沒有72次開戰授權。Story0 training／1、2 producer保留先固定；舊UI／leveling暴露及3AP當次報價明示，尚無實付或新對局。
+
+原跨版48群草稿、兩個來源假設失敗及精確來源epochs保留；supervisor內容與原識別媒體不發布。這批使B有可達測試標準，不以更名增加通過數：逐關0／972、0／20，群推廣0／972、0／20，接受群0／25，原server0／972、0／20與client6／20；完整族6／125、A–H0／8、9項原生子條款及29正式Unknown維持。下一步先單次training0真來源，再凍結保留關預測；C40新原生結果另批審核。

@@ -1,0 +1,106 @@
+{
+  "kind": "B_Story_fixed_ID_exposure_and_heldout_domain_clarification003",
+  "written_at_utc": "2026-10-31T22:48:48.480316+00:00",
+  "split_retained_exact": {
+    "file": "outputs/B-blackbox-contract-20261101/story-pilot-prereg001.public.json",
+    "bytes": 13435,
+    "sha256": "d8de8210a9af38a726afdf63878bd42903cd11aca323e1b06a0633a4a61b2869"
+  },
+  "prior_contract": {
+    "file": "outputs/B-blackbox-contract-20261101/contract-candidate002.public.json",
+    "bytes": 9284,
+    "sha256": "37be4df9f842b434c0c27b97d1c27eedbad23fb8c1b55e6beb2645d752a2e677"
+  },
+  "fixed_IDs_unchanged": {
+    "training": [
+      {
+        "StoryID": 0,
+        "DifficultyOrdinal": 0
+      }
+    ],
+    "heldout_postresponse_producer_output_only": [
+      {
+        "StoryID": 1,
+        "DifficultyOrdinal": 0
+      },
+      {
+        "StoryID": 2,
+        "DifficultyOrdinal": 0
+      }
+    ]
+  },
+  "old_exposures": [
+    {
+      "StoryID": 1,
+      "facts": [
+        "BaselineC endswith黃巾作亂detail; nosecondbattleinsideCrecording.",
+        "014-progress-01-stage originalimage shows黃巾作亂;014-actions declares3returned_to_mapiterations. Sourcelevel_first.py startsbattles,notjustUIpreview."
+      ],
+      "scope": "HistoricalUI/leveling exposureexists. Not claimed globallyunseenorGholdout."
+    },
+    {
+      "StoryID": 2,
+      "facts": [
+        "006-leveling-stage originalimage shows桃園結義detail. Adjacent007-result/008-post exist; nofullcontinuousproducertraceassertedfromfilenameadjacency."
+      ],
+      "scope": "Historicaldetail/possiblebattleexposure; do notcallneverplayed. RawpostresponseCard/BP/RNGnotlocatedinthisboundedpackageaudit."
+    }
+  ],
+  "sources": [
+    {
+      "file": "data/sources/campaign-baselines-20261031.json",
+      "bytes": 8529,
+      "sha256": "c3dd8bb2296e0be96d3b62d8e466d30201ce85333efdf72d6dae4256debb3bac"
+    },
+    {
+      "file": "data/observations/campaign-baselines-20261031.json",
+      "bytes": 33482,
+      "sha256": "370a9d53d6a871367fc5a0052da5bfa1142398c4be84c89c7d4dbcbdf4ded80f"
+    },
+    {
+      "file": "docs/international-session-20261031.md",
+      "bytes": 5281,
+      "sha256": "c6ce825b7d82e8b6d644dc20093c1ccb96205931ab16c48ad091b053258d4e84"
+    },
+    {
+      "file": "outputs/boss-20261031/level_first.py",
+      "bytes": 2422,
+      "sha256": "9b95ea38880fbd5faa8388c38f60aec9fda70abe0712ed00ba899601fbd048a3"
+    },
+    {
+      "file": "outputs/boss-20261031/014-progress-actions.json",
+      "bytes": 947,
+      "sha256": "f422fb869a26a5b5f2cd38142c3742388dd1186dfcaa7a6fb7443bf54d9a80e0"
+    }
+  ],
+  "private_media_local_only": [
+    {
+      "file": "outputs/boss-20261031/006-leveling-stage.png",
+      "bytes": 1567633,
+      "sha256": "ebed154070a53d734a654785a740be0fc2a622b904bb7ceecf435512cb220dd3"
+    },
+    {
+      "file": "outputs/boss-20261031/011-progress-01-stage.png",
+      "bytes": 1556174,
+      "sha256": "6f1ebfe33ee5d7ad70231f5e7b078e0e1b2a6285f6c1dabddcae95b758713889"
+    },
+    {
+      "file": "outputs/boss-20261031/014-progress-01-stage.png",
+      "bytes": 1550692,
+      "sha256": "8dbcd5675710b9a4228b294f0c38481554e492d4a9dae9078b76b1c08e0c84b2"
+    }
+  ],
+  "audit_boundary": "Readexistingnamedoriginalimages/scripts/publicnotesonly. Noimage/header/accountidentifiercopiedintoanynewmodel. Boundedfilename/textsearchdoesnotprovenonexistenceofallprivatehistoricalmaterial.",
+  "heldout_meaning": "Onlynotusedpost-responseproduceroutputsforfittingthisnewBsourcepredictionrule. ItisnotunseenUI,unplayedstage,unseenwin/lossorGcompleteholdout.",
+  "prereg_wording_scope": "Originalno_prior_battle_outcome_used_for_thisID_in_this_plan islimitedtothisnewproducer-modeltuningcontext; itmustnotbereadasahistoricalnonexposureclaim.",
+  "cohort_mask_scope": "previous_observed_material_training_only/unseen/unused inplan001/002arestrictlyBproducer-outputtuningmasks,notacompleteregistryofhistoricalUIactions. Story1/2knownexposuresmusttravelwithanyuseofthesamples.",
+  "root_attestation_gate": "BeforeheldoutStart,rootmustconfirmactualpostresponseCard/BP/RNGfor1/2hasnotbeenusedtoadjustnewrule. Ifcontradictorymaterialappears,keepIDfixedanddowngradeeligibility;neverreplaceitquietly.",
+  "no_new_counts_or_actions": true,
+  "operations": {
+    "VM": 0,
+    "ADB_UI": 0,
+    "Git": 0,
+    "private_account_data_reads": 0,
+    "existing_local_media_only": true
+  }
+}

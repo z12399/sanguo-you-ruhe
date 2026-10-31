@@ -1,6 +1,6 @@
-# B層：主分子與接收端子計量
+# B層：歷史server軸與接收端子計量
 
-主分子維持 **0／972 legacy、0／20 boss／mode**。給定完整response的client context另為**6／20**；六筆均屬原20，不能算作server產生器完成。FirstBattle的本地XML producer另列，既不在972亦不在20。
+2026-11-01起，B的可觀測驗收另依[黑箱契約](native-encounter-blackbox.md)分開逐關與群規則推廣，不要求server原始碼。兩者目前各0／972、0／20；接受群規則0／25。本頁保存原20項來源及**歷史server內部軸0／972 legacy、0／20 boss／mode**，目前沒有該server來源，不再將它作唯一的B終點。給定完整response的client context另為**6／20**；六筆均屬原20，不能算作server產生器完成。FirstBattle的本地XML producer另列，既不在972亦不在20。
 
 | 原20來源 | 真XML ID | 指定callback／必要server輸入 | client context | server producer |
 | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@
 
 兩個manifest各20身分逐項相符；候選XML／配置值仍分版本保留。詳見[正式對照JSON](../models/encounter-producer-closure-20261101.json)每列完整manifest與XML bytes／hash。
 
-閉合要求真正producer輸入到runtime輸出、缺省／來源欄／模式覆寫與差分。原helper成功、原response codec及人工對局都不能代替未知server生成；下一有限manager／clock probe也不預先承諾主分子必定增加。
+本頁原server軸的閉合要求真正producer內部輸入到runtime輸出、缺省／來源欄／模式覆寫與差分。新黑箱軸則以事前規則／來源對實收combat投影驗收，不能把兩個定義混為同一計數。原helper成功、原response codec及人工對局都不能代替未知server生成；下一有限manager／clock probe也不預先承諾主分子必定增加。
 
 此檔只做純檔案來源對照，沒有新VM、UI、ADB、帳號或Git操作。
 
