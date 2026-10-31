@@ -76,3 +76,8 @@ context持續標示 `DerivedVerified=False`、`server_response_received_verified
 ## 後續獨立批次：第一場事後校準
 
 [第一場地牢戰鬥](live-rog-stage001-posthoc.md)已另立實際Replay／原生運算／影像對照：UI13敗北、城牆0／7584及六個場位的AT／HP吻合。原定手動保留流程未成立，場面讀取拒絕且max80保持條件值，因此仍是posthoc；本頁較早批次的截止點、null與來源hash不回標。結算後cache的相等觀測亦沒有使跨層server規則完成。
+
+
+## 第二場地牢條件預測（2026-10-31）
+
+新增[第二場地牢條件預測](live-rog-stage002-conditional.md)：預測先推送後，實際UI12勝利、城牆16843／2130、四場位AT／HP與四次兵法序列吻合。遊戲自然停在首個兵法點後才按Auto，字面不中斷政策未成立；max80未成功實讀、完整G仍未通過。成功後觀察到進度0→1及下一關銘文popup，尚未選取銘文。完整[來源、失敗與獨立審核](../evidence/live-rog-stage002-calibration-20261031.json)另批保存，不回寫前戰或第一場posthoc的截止點。

@@ -192,3 +192,8 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 ## Prototype499兩ID的靜態用途審計（2026-10-31）
 
 補充[兩個Prototype499的用途審計](native-null-skill-499.md)：原生銘文候選載入器明確排除ID1145／1146，兩份52表卻都缺相應Inscription條目；工廠null與候選排除已證，真正producer仍Unknown，沒有補noop或宣告契約C通過。這批只有靜態來源審核，沒有新增VM／實場效果覆蓋。來源為[原生／XML收據](../evidence/native-null-skill-499-0433-20261031.json)及[整合審核](../evidence/full-model-null-skill-499-integration-20261031.json)，使用原包與快取候選兩份52表，各版本分開保留。正式129來源／226斷言／29Unknown／6觀測不變。
+
+
+## 第二場地牢條件預測（2026-10-31）
+
+新增[第二場地牢條件預測](live-rog-stage002-conditional.md)：預測先推送後，實際UI12勝利、城牆16843／2130、四場位AT／HP與四次兵法序列吻合。遊戲自然停在首個兵法點後才按Auto，字面不中斷政策未成立；max80未成功實讀、完整G仍未通過。成功後觀察到進度0→1及下一關銘文popup，尚未選取銘文。完整[來源、失敗與獨立審核](../evidence/live-rog-stage002-calibration-20261031.json)另批保存，不回寫前戰或第一場posthoc的截止點。
