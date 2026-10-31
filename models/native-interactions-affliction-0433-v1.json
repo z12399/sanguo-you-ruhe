@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "id": "native-interactions:affliction:0433:v1",
+  "domain": "synthetic_native_intervention",
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "profiles": [
+    {"name": "packaged", "manifest": "evidence/client-resources/game-google-0.43.3/manifest.json"},
+    {"name": "cache_candidate", "manifest": "evidence/client-resources/runtime-cache-google-20261031/manifest.json"}
+  ],
+  "card": {"id": 220, "level": 1, "stars": 1},
+  "wall_hp": [1000000, 1000000],
+  "max_native_turns": 6,
+  "random_tape": [1],
+  "strategies": [null, null],
+  "primary_decks": [[], []],
+  "placement": "one original preplaced ExtraCard per side; native addExtraCard uses all six explicit makeInfo fields",
+  "equipment_policy": "Artificial direct skill-ID inputs, not claimed to be obtainable, equipable or player legal",
+  "skill_inputs": {
+    "haoqi": {"id": 2200, "prototype": 240, "params": []},
+    "percent_defence": {"id": 1003, "prototype": 340, "params": [7000]},
+    "attack_wound": {"id": 286, "prototype": 332, "params": [100, 100]},
+    "attack_curse": {"id": 502, "prototype": 336, "params": []},
+    "stun": {"id": 21, "prototype": 4, "params": [30, 2, 1, 320, 0]}
+  },
+  "status_ids_from_native_factory": {
+    "0": "CardAfflictionFire", "2": "CardAfflictionBomb", "3": "CardAfflictionNoAttack",
+    "4": "CardAfflictionNoMagic", "5": "CardAfflictionStun", "6": "CardAfflictionWound",
+    "7": "CardAfflictionCurse", "8": "CardAfflictionNoPassive",
+    "14": "CardAfflictionNoAttack2", "15": "CardAfflictionNoMagic2"
+  },
+  "matrix": {
+    "status_ids": [0, 2, 3, 4, 5, 6, 7, 8, 14, 15],
+    "value": 2,
+    "allowed_status_ids": {
+      "bare": {"begin_checked": [0, 2, 3, 4, 5, 6, 7, 8, 14, 15], "begin_unchecked": [0, 2, 3, 4, 5, 6, 7, 8, 14, 15], "direct": [0, 2, 3, 4, 5, 6, 7, 8, 14, 15]},
+      "haoqi": {"begin_checked": [], "begin_unchecked": [0, 2, 3, 4, 5, 6, 7, 8, 14, 15], "direct": [0, 2, 3, 4, 5, 6, 7, 8, 14, 15]},
+      "percent_defence": {"begin_checked": [0, 2, 6, 7, 14, 15], "begin_unchecked": [0, 2, 6, 7, 14, 15], "direct": [0, 2, 6, 7, 14, 15]}
+    },
+    "oracle_source": "Explicit branch table from original checkCanBeMagic/beginReceiveAffliction/receiveAffliction; each cell starts at the same native checkpoint. Not a generic skill bypass or all-status claim."
+  },
+  "expectations": {
+    "reapplication": {"status": 5, "inputs": [2, 1, 4, 0, -1], "values_after": [2, 2, 4, 4, 4]},
+    "bomb_reapplication": {"status": 2, "inputs": [2, 9, 1], "values_after": [2, 2, 2]},
+    "no_effect_tick": {"initial_statuses": [2, 3, 4, 5, 6, 7, 8, 14, 15], "value": 2, "retained_statuses": [2, 6, 7]},
+    "wound_curse_actual_attack": {"target_haoqi": true, "must_observe_wound_value": 100, "must_observe_curse_value": 1},
+    "stun_actual_attack": {"bare_must_observe_status5": true, "haoqi_must_not_observe_status5": true}
+  },
+  "limitations": [
+    "Card220 retains all its original ordered Skills_1; no skill is deleted to pass a test.",
+    "Direct native API interventions are recorded separately from complete automatic skill/battle cases.",
+    "No player ownership, live validation, all controls/resistances, all parameter domains, or server equivalence is claimed.",
+    "No literal possession skill ID was established; possession is not substituted with copy/transformation.",
+    "Summon, revive, death transfer, aura stacking and haste branches are outside this first interaction fixture."
+  ]
+}

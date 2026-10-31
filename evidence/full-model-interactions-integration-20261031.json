@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "directed_native_affliction_interaction_batch_integration",
+  "acquired_at_utc": "2026-10-31T12:10:00.218882+00:00",
+  "status": "passed_partial_mechanics_regression",
+  "full_model_complete": false,
+  "files": [
+    {
+      "file": "models/native-interactions-affliction-0433-v1.json",
+      "bytes": 3493,
+      "sha256": "a3db1631c937a7675d430e2fed77c11eac767b1ff1e4696020efd402aaab4430"
+    },
+    {
+      "file": "tests/test_native_interactions.py",
+      "bytes": 14034,
+      "sha256": "e528827a740282a94b5fd8b8242f9f0f3992040c9a8d3d55753c4a2f7e429c62"
+    },
+    {
+      "file": "evidence/native-interactions-affliction-0433-20261031.json",
+      "bytes": 48116,
+      "sha256": "924aeab031f9b390fef643a56e21837782fcfe37adbbb9d3a8a8b5fc46980068"
+    },
+    {
+      "file": "docs/native-interactions-affliction.md",
+      "bytes": 6388,
+      "sha256": "784fe51e5781d6c4ae60465226dcba39a7f592a775d7ab041ce8a320ad061ab4"
+    }
+  ],
+  "validation": {
+    "passed_native_test_methods": 7,
+    "skipped": 0,
+    "independent_api_cells": 180,
+    "complete_native_battle_runs_including_replays": 8,
+    "checkpoint_replay_runs_in_total": 2
+  },
+  "independent_review": {
+    "root": {
+      "file": "outputs/native-interactions-20261031/root-independent-review002.json",
+      "bytes": 766,
+      "sha256": "92a94e4a8d56d5f459f6f92aba6e026da274cb960e374bdec524b7b8d5e081d4"
+    },
+    "second_reviewer": "executable_roster independently read test/fixture/docs, verified52file refs and24 original functions without VM rerun; no blocking finding."
+  },
+  "correction": "Heading names only tested Prototype340/Skill1003, not untested Tiangang skill variants.",
+  "account_operations": false,
+  "frozen_native_core_changed": false,
+  "old333_or243_or327_runs_repeated": false,
+  "remaining_limits": [
+    "Only listed API routes, status types and small signed values.",
+    "Direct intervention is not normal skill accessibility.",
+    "E/F whole acceptance, other interactions and live validation remain incomplete.",
+    "Nonempty extra_skills iterator lifecycle is a separate known blocked path."
+  ]
+}

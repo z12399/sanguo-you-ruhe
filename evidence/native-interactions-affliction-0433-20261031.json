@@ -1,0 +1,1243 @@
+{
+  "schema_version": "1.0",
+  "id": "evidence:native-interactions-affliction-20261031",
+  "kind": "bounded_original_native_directional_resistance_interaction_regression",
+  "collected_at": "2026-10-31",
+  "scope": {
+    "native_release": "0.43.3/102",
+    "platform": "android_arm64",
+    "package": "org.longs.cardgame.google",
+    "native_status": "packaged_not_live",
+    "input_domain": "synthetic_native_intervention_and_automatic_battle",
+    "live_validated": false,
+    "server_equivalent": false,
+    "player_legal": null,
+    "all_contract_E_or_F_satisfied": false,
+    "game_account_operations": false,
+    "new_real_device_reads": false,
+    "frozen_core_modified": false,
+    "runtime_overrides_added_by_this_batch": [],
+    "status_methods_replaced": false
+  },
+  "library": {
+    "local_locator": "E:\\sanguo-you-ruhe-local\\apk-resources\\native-static-20261031-2m6aobg0\\libMyGame.so",
+    "bytes": 19307264,
+    "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "binary_committed": false
+  },
+  "fixture": {
+    "file": "models/native-interactions-affliction-0433-v1.json",
+    "bytes": 3493,
+    "sha256": "a3db1631c937a7675d430e2fed77c11eac767b1ff1e4696020efd402aaab4430"
+  },
+  "tests": {
+    "file": "tests/test_native_interactions.py",
+    "bytes": 14034,
+    "sha256": "e528827a740282a94b5fd8b8242f9f0f3992040c9a8d3d55753c4a2f7e429c62"
+  },
+  "test_log": {
+    "file": "outputs/native-interactions-20261031-tests-002.log",
+    "bytes": 1214,
+    "sha256": "3ed4fcb6baea06cc2d832839228383e97838e066d6606ef8a4a6faa9fb10f1fe"
+  },
+  "test_count": 7,
+  "skipped": 0,
+  "executor_sources": [
+    {
+      "file": "src/sanguo/native_battle.py",
+      "bytes": 70273,
+      "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+    },
+    {
+      "file": "src/sanguo/native_oracle.py",
+      "bytes": 17738,
+      "sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+    }
+  ],
+  "frozen_static_predecessor": {
+    "file": "evidence/native-mechanics-complete-0433-20261031.json",
+    "bytes": 423697,
+    "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+  },
+  "functions": [
+    {
+      "va": "0x9d171c",
+      "symbol": "CardAffliction::createAffliction(int, int, BattleCard*)",
+      "bytes": 640,
+      "file_offset": 10295068,
+      "sha256": "14788bbcd616ea40ae78369becad0b7f51247cc0484f210be1336e9e0e784bf5",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9d171c.disassembly.txt",
+        "bytes": 7669,
+        "sha256": "c1357d4b5f0b90e3174ddf4282b1fd9075f1f2f49a8942ec78c8cffa95eb9e16"
+      }
+    },
+    {
+      "va": "0x9db2bc",
+      "symbol": "BattleCard::getAffliction(int)",
+      "bytes": 36,
+      "file_offset": 10334908,
+      "sha256": "7062b6d8143c3c8647ee5e94461fcf6c0926b069cf079728e0f738e1e0a56dad",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9db2bc.disassembly.txt",
+        "bytes": 564,
+        "sha256": "cf9db81e37494967dfaefbb29d8b13295bf838f79450c2ca3534e798b15fa8d6"
+      }
+    },
+    {
+      "va": "0x9db384",
+      "symbol": "BattleCard::isNoPassive()",
+      "bytes": 32,
+      "file_offset": 10335108,
+      "sha256": "702759bbfea94832fbebcd2e1eb23ddcf81e662f79d4b7a5800ab9586e7eae96",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9db384.disassembly.txt",
+        "bytes": 473,
+        "sha256": "1b256ca05796d2d2e1a88fa52824e3ed25a574022a91ce01cdb25723b81f1f67"
+      }
+    },
+    {
+      "va": "0x9dd810",
+      "symbol": "BattleCard::checkCanBeMagic(BattleCard*, int, int, bool)",
+      "bytes": 540,
+      "file_offset": 10344464,
+      "sha256": "37c2bd399178441d4dce15679d261b1398c056af7ef311f8171982cacb7d8d5d",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9dd810.disassembly.txt",
+        "bytes": 6689,
+        "sha256": "a01d0562fbd6c55a238a01244418d9c4f1f31ffaf4a871b3b706932f2ea5a1b8"
+      }
+    },
+    {
+      "va": "0x9de9e0",
+      "symbol": "BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)",
+      "bytes": 640,
+      "file_offset": 10349024,
+      "sha256": "38f96df1d878b462556681aaa9b3808d6db3ee786d436eb77ddae4f66469eb68",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9de9e0.disassembly.txt",
+        "bytes": 8732,
+        "sha256": "c28d55b0f64dd9ea1db1353da95dc573c4527f50ab91212850a90318d381a33e"
+      }
+    },
+    {
+      "va": "0x9dec60",
+      "symbol": "BattleCard::receiveAffliction(int, int)",
+      "bytes": 160,
+      "file_offset": 10349664,
+      "sha256": "f29cbab198cf76f036ba5313596c30c7b967264a7f9e28c3476c17c0f7b3f0c5",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9dec60.disassembly.txt",
+        "bytes": 2087,
+        "sha256": "58688193286a0c14515163c05296c9da8033e31228ccc860f9363d66fedeac38"
+      }
+    },
+    {
+      "va": "0x9ded00",
+      "symbol": "BattleCard::removeAffliction(int)",
+      "bytes": 76,
+      "file_offset": 10349824,
+      "sha256": "2037207cb99dd362a31531a86ac1c79e752ef127e8e5b6b668569c4e8730d8d1",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9ded00.disassembly.txt",
+        "bytes": 995,
+        "sha256": "69f6001c31f6e76f65d53ce2078656e8295d2c8aa06e7c02b585a2a7504771dd"
+      }
+    },
+    {
+      "va": "0x9de3e8",
+      "symbol": "BattleCard::removeAfflictionAllExceptCurse()",
+      "bytes": 88,
+      "file_offset": 10347496,
+      "sha256": "3a212d885342c6f065d89127285386048f17ca87079e66b282d2d3227d5fa350",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9de3e8.disassembly.txt",
+        "bytes": 1229,
+        "sha256": "d76a0ac6fee16146d9ff8fafef76b17b47794cb3352dc46a0b409dda1839fcd2"
+      }
+    },
+    {
+      "va": "0x9de440",
+      "symbol": "BattleCard::removeAfflictionAll()",
+      "bytes": 412,
+      "file_offset": 10347584,
+      "sha256": "0ea7cfe6cae5087047bcd3245aa9389b8d9c0be390dbb05677f3e09595de6683",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9de440.disassembly.txt",
+        "bytes": 4370,
+        "sha256": "4f947a8a40c8ebf9ae6e4d215d7ac8c73e7c632b6c9277ff7564012bab5879ed"
+      }
+    },
+    {
+      "va": "0x9dca5c",
+      "symbol": "BattleCard::execNoEffectAffliction(BattleLogic*)",
+      "bytes": 684,
+      "file_offset": 10340956,
+      "sha256": "5a322bad71059572fecd3340bc0ed179b25ad1f72c49c40e69cbb3c9e5db07d1",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9dca5c.disassembly.txt",
+        "bytes": 7975,
+        "sha256": "9c11bc9043e7fc5e3c09909908849ba84b77cc40072350e075ff401e87b542f7"
+      }
+    },
+    {
+      "va": "0x9d1e34",
+      "symbol": "CardAfflictionStun::exec(BattleLogic*)",
+      "bytes": 8,
+      "file_offset": 10296884,
+      "sha256": "5103ba3de080c52a046485f800433848701faa49ab8f60241a80987ca249d7ac",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9d1e34.disassembly.txt",
+        "bytes": 287,
+        "sha256": "1d28d7dbb873783e15a84dccbe76e4dfbe7bc1218a1298f6a75ea3a7ce659741"
+      }
+    },
+    {
+      "va": "0x9d1e5c",
+      "symbol": "CardAfflictionNoAttack::exec(BattleLogic*)",
+      "bytes": 8,
+      "file_offset": 10296924,
+      "sha256": "5103ba3de080c52a046485f800433848701faa49ab8f60241a80987ca249d7ac",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9d1e5c.disassembly.txt",
+        "bytes": 291,
+        "sha256": "fb20ed3873efd73439e2f0269b91057b3f14a5e34f15520d2ce3c8d2f29e656f"
+      }
+    },
+    {
+      "va": "0x9d1e84",
+      "symbol": "CardAfflictionNoMagic::exec(BattleLogic*)",
+      "bytes": 8,
+      "file_offset": 10296964,
+      "sha256": "5103ba3de080c52a046485f800433848701faa49ab8f60241a80987ca249d7ac",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9d1e84.disassembly.txt",
+        "bytes": 290,
+        "sha256": "48882ee8ef530aa9a428b1be43d1dd73df40dcf1ee7470dab9b8a29a3d85f20e"
+      }
+    },
+    {
+      "va": "0x9d1eac",
+      "symbol": "CardAfflictionNoAttack2::exec(BattleLogic*)",
+      "bytes": 8,
+      "file_offset": 10297004,
+      "sha256": "5103ba3de080c52a046485f800433848701faa49ab8f60241a80987ca249d7ac",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9d1eac.disassembly.txt",
+        "bytes": 292,
+        "sha256": "8545e763458b45578baa6c3271f90f6c36b1761d899c65c9db7e2ab65c1eefd2"
+      }
+    },
+    {
+      "va": "0x9d1ed4",
+      "symbol": "CardAfflictionNoMagic2::exec(BattleLogic*)",
+      "bytes": 8,
+      "file_offset": 10297044,
+      "sha256": "5103ba3de080c52a046485f800433848701faa49ab8f60241a80987ca249d7ac",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9d1ed4.disassembly.txt",
+        "bytes": 291,
+        "sha256": "664a75eeed3bec88ab2cbf4c512fac1876353cefb164949f47336cdb27692960"
+      }
+    },
+    {
+      "va": "0x9d1efc",
+      "symbol": "CardAfflictionWound::exec(BattleLogic*)",
+      "bytes": 8,
+      "file_offset": 10297084,
+      "sha256": "2b59db05426e0f313d72b30f3398c65721de2562a59dc46ceeba224f98d0b876",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9d1efc.disassembly.txt",
+        "bytes": 266,
+        "sha256": "8e41ab2601a50a892af19cc009f2de7068fda774cacba303fdaabede57e1d61a"
+      }
+    },
+    {
+      "va": "0x9d1f24",
+      "symbol": "CardAfflictionCurse::exec(BattleLogic*)",
+      "bytes": 8,
+      "file_offset": 10297124,
+      "sha256": "2b59db05426e0f313d72b30f3398c65721de2562a59dc46ceeba224f98d0b876",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9d1f24.disassembly.txt",
+        "bytes": 266,
+        "sha256": "970152ebf99c723c5a20094aa2869c0c3b2a908cff1ada2b05bef513fe1f2235"
+      }
+    },
+    {
+      "va": "0x9d1f4c",
+      "symbol": "CardAfflictionNoPassive::exec(BattleLogic*)",
+      "bytes": 8,
+      "file_offset": 10297164,
+      "sha256": "5103ba3de080c52a046485f800433848701faa49ab8f60241a80987ca249d7ac",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9d1f4c.disassembly.txt",
+        "bytes": 292,
+        "sha256": "76c11328d072071adf374ad410c9ed083904db2eca3e9e314416a6c6179357dd"
+      }
+    },
+    {
+      "va": "0x9fdf18",
+      "symbol": "PassiveSkillAntiAfflictionMagic::exec(BattleLogic*)",
+      "bytes": 24,
+      "file_offset": 10477336,
+      "sha256": "5ddb047e844f8516042e86dcf680b96510c0ebc5ad7d172f1b32354f9c967598",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9fdf18.disassembly.txt",
+        "bytes": 546,
+        "sha256": "015007fc253ea3b924bfbc2cd5aedb5ba15ec051b453da915df790d4d4f09e46"
+      }
+    },
+    {
+      "va": "0x9fdf30",
+      "symbol": "PassiveSkillAntiAfflictionMagic::onTrigger(BattleCard*)",
+      "bytes": 176,
+      "file_offset": 10477360,
+      "sha256": "2764f8df987cfddfe5cbb758d087d9175e039bf3733e8fae58fe3a2fa0ddf9df",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9fdf30.disassembly.txt",
+        "bytes": 2147,
+        "sha256": "19cbfb5c81c30f67bca67d2cdf7d2ac1807227e14de2b36b496b568cb45e6a91"
+      }
+    },
+    {
+      "va": "0xa02e28",
+      "symbol": "PassiveSkillAttackWound::exec(BattleLogic*)",
+      "bytes": 452,
+      "file_offset": 10497576,
+      "sha256": "b69bec8d4e5a908c154c92b30ea3a4f873eee08a05fa9176d7c30b14cb36918b",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/a02e28.disassembly.txt",
+        "bytes": 5215,
+        "sha256": "4b486d533f6eed304e535c29b08ee0d6057bdf84a97ce0fe6d6d1ae6c551d878"
+      }
+    },
+    {
+      "va": "0xa0325c",
+      "symbol": "PassiveSkillAttackCurse::exec(BattleLogic*)",
+      "bytes": 440,
+      "file_offset": 10498652,
+      "sha256": "b1aa53cda8645bb30c8988200407034a916059d4c1d53e9e0792e92bf823a0d7",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/a0325c.disassembly.txt",
+        "bytes": 5079,
+        "sha256": "2096bc3c2d91594abc74de4d129062b141113f86765900bad43eac1b7ca6a79a"
+      }
+    },
+    {
+      "va": "0x9e5a84",
+      "symbol": "ActiveSkillStun::exec(BattleLogic*)",
+      "bytes": 816,
+      "file_offset": 10377860,
+      "sha256": "dd532c3c124f97d9499fe99a89e9cee68a3de4b444e8bfa7992eb87768f28527",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/9e5a84.disassembly.txt",
+        "bytes": 9610,
+        "sha256": "2818a433bbdfc4d35f56e4c58ee7701986f0f0527d07d493510627a5b4e41ef2"
+      }
+    },
+    {
+      "va": "0xa03eac",
+      "symbol": "PassiveSkillPercentDefence::PassiveSkillPercentDefence(BattleCard*)",
+      "bytes": 120,
+      "file_offset": 10501804,
+      "sha256": "0216201ee60543c6d0e07ede5a02e237a869df691ed91b5af0371e3458a329d8",
+      "local_disassembly": {
+        "file": "outputs/native-interactions-20261031/a03eac.disassembly.txt",
+        "bytes": 1444,
+        "sha256": "c1696a2a1e792ff2a5d2d5b657c6212b281a13d2ae43c6e299f928f6740bb953"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "interaction:haoqi_directional_gate",
+      "status": "confirmed_static_code_and_bounded_native_cases",
+      "claim": "At the negative magic-selector path, checkCanBeMagic includes Prototype240 only when its bypass flag is false. A positive NoPassive(type8) value skips passive immunity; merely having a present type8 object with value0 does not disable it. Dispel8 restores the gate without retroactively deleting an already applied stun.",
+      "anchors": [
+        {
+          "va": "0x9dd844",
+          "instruction_bytes_hex": "08a440f9",
+          "instruction": "ldr\tx8, [x0, #0x148]"
+        },
+        {
+          "va": "0x9dd85c",
+          "instruction_bytes_hex": "080940b9",
+          "instruction": "ldr\tw8, [x8, #0x8]"
+        },
+        {
+          "va": "0x9dd864",
+          "instruction_bytes_hex": "8c070054",
+          "instruction": "b.gt\t0x9dd954 <BattleCard::checkCanBeMagic(BattleCard*, int, int, bool)+0x144>"
+        },
+        {
+          "va": "0x9dd928",
+          "instruction_bytes_hex": "60010054",
+          "instruction": "b.eq\t0x9dd954 <BattleCard::checkCanBeMagic(BattleCard*, int, int, bool)+0x144>"
+        },
+        {
+          "va": "0x9dd92c",
+          "instruction_bytes_hex": "88000052",
+          "instruction": "eor\tw8, w4, #0x1"
+        },
+        {
+          "va": "0x9dda10",
+          "instruction_bytes_hex": "1fc10371",
+          "instruction": "cmp\tw8, #0xf0"
+        },
+        {
+          "va": "0x9dda18",
+          "instruction_bytes_hex": "29010a0a",
+          "instruction": "and\tw9, w9, w10"
+        },
+        {
+          "va": "0x9dda1c",
+          "instruction_bytes_hex": "09fb0737",
+          "instruction": "tbnz\tw9, #0x0, 0x9dd97c <BattleCard::checkCanBeMagic(BattleCard*, int, int, bool)+0x16c>"
+        },
+        {
+          "va": "0x9db384",
+          "instruction_bytes_hex": "08a440f9",
+          "instruction": "ldr\tx8, [x0, #0x148]"
+        },
+        {
+          "va": "0x9db390",
+          "instruction_bytes_hex": "1f010071",
+          "instruction": "cmp\tw8, #0x0"
+        },
+        {
+          "va": "0x9db394",
+          "instruction_bytes_hex": "e0d79f1a",
+          "instruction": "cset\tw0, gt"
+        }
+      ]
+    },
+    {
+      "id": "interaction:begin_and_direct_are_different_routes",
+      "status": "confirmed_static_code_and_bounded_native_cases",
+      "claim": "beginReceiveAffliction with booltrue invokes checkCanBeMagic(nullptr,-1,-1,false); boolfalse and direct receiveAffliction omit that shared gate. The synthetic unchecked/direct tests describe only those original API routes, not a universal claim that active skills may bypass Haoqi.",
+      "anchors": [
+        {
+          "va": "0x9deba0",
+          "instruction_bytes_hex": "16010036",
+          "instruction": "tbz\tw22, #0x0, 0x9debc0 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x1e0>"
+        },
+        {
+          "va": "0x9deba4",
+          "instruction_bytes_hex": "02008012",
+          "instruction": "mov\tw2, #-0x1               // =-1"
+        },
+        {
+          "va": "0x9debb4",
+          "instruction_bytes_hex": "e4031f2a",
+          "instruction": "mov\tw4, wzr"
+        },
+        {
+          "va": "0x9debb8",
+          "instruction_bytes_hex": "46baf297",
+          "instruction": "bl\t0x68d4d0 <_ZN10BattleCard15checkCanBeMagicEPS_iib@plt>"
+        },
+        {
+          "va": "0x9dec78",
+          "instruction_bytes_hex": "099540b9",
+          "instruction": "ldr\tw9, [x8, #0x94]"
+        },
+        {
+          "va": "0x9decec",
+          "instruction_bytes_hex": "cd8cf297",
+          "instruction": "bl\t0x682020 <_ZN14CardAffliction16createAfflictionEiiP10BattleCard@plt>"
+        }
+      ]
+    },
+    {
+      "id": "interaction:340_lower_level_control_mask",
+      "status": "confirmed_static_code_and_bounded_native_cases",
+      "claim": "The positive Prototype340 field is tested by both landing APIs and rejects lower-level status IDs3/4/5/8 through mask0x138, even on unchecked/direct calls. In the tested domain it does not reject IDs0/2/6/7/14/15; other skill callers can impose additional rules.",
+      "anchors": [
+        {
+          "va": "0x9debd4",
+          "instruction_bytes_hex": "881e40b9",
+          "instruction": "ldr\tw8, [x20, #0x1c]"
+        },
+        {
+          "va": "0x9debdc",
+          "instruction_bytes_hex": "0b010054",
+          "instruction": "b.lt\t0x9debfc <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x21c>"
+        },
+        {
+          "va": "0x9debf0",
+          "instruction_bytes_hex": "09278052",
+          "instruction": "mov\tw9, #0x138              // =312"
+        },
+        {
+          "va": "0x9debf4",
+          "instruction_bytes_hex": "1f01096a",
+          "instruction": "tst\tw8, w9"
+        },
+        {
+          "va": "0x9debf8",
+          "instruction_bytes_hex": "61020054",
+          "instruction": "b.ne\t0x9dec44 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x264>"
+        },
+        {
+          "va": "0x9dec84",
+          "instruction_bytes_hex": "091d40b9",
+          "instruction": "ldr\tw9, [x8, #0x1c]"
+        },
+        {
+          "va": "0x9deca0",
+          "instruction_bytes_hex": "0a278052",
+          "instruction": "mov\tw10, #0x138             // =312"
+        },
+        {
+          "va": "0x9deca4",
+          "instruction_bytes_hex": "3f010a6a",
+          "instruction": "tst\tw9, w10"
+        },
+        {
+          "va": "0x9deca8",
+          "instruction_bytes_hex": "61020054",
+          "instruction": "b.ne\t0x9decf4 <BattleCard::receiveAffliction(int, int)+0x94>"
+        }
+      ]
+    },
+    {
+      "id": "interaction:reapply_and_bomb",
+      "status": "confirmed_static_code_and_bounded_native_cases",
+      "claim": "For an existing tested status, incoming values replace only when larger, rather than add. Existing Bomb(type2) does not replace even with a larger value. Explicit status5 input sequence[2,1,4,0,-1] yields[2,2,4,4,4]; Bomb[2,9,1] yields[2,2,2]. These are narrow signed32 test values, not all numeric boundaries.",
+      "anchors": [
+        {
+          "va": "0x9decc0",
+          "instruction_bytes_hex": "3f080071",
+          "instruction": "cmp\tw1, #0x2"
+        },
+        {
+          "va": "0x9decc4",
+          "instruction_bytes_hex": "80010054",
+          "instruction": "b.eq\t0x9decf4 <BattleCard::receiveAffliction(int, int)+0x94>"
+        },
+        {
+          "va": "0x9decc8",
+          "instruction_bytes_hex": "280940b9",
+          "instruction": "ldr\tw8, [x9, #0x8]"
+        },
+        {
+          "va": "0x9deccc",
+          "instruction_bytes_hex": "1f01026b",
+          "instruction": "cmp\tw8, w2"
+        },
+        {
+          "va": "0x9decd0",
+          "instruction_bytes_hex": "2a010054",
+          "instruction": "b.ge\t0x9decf4 <BattleCard::receiveAffliction(int, int)+0x94>"
+        },
+        {
+          "va": "0x9decd4",
+          "instruction_bytes_hex": "220900b9",
+          "instruction": "str\tw2, [x9, #0x8]"
+        }
+      ]
+    },
+    {
+      "id": "interaction:expiry_and_selective_dispel",
+      "status": "confirmed_static_code_and_bounded_native_cases",
+      "claim": "One call of original execNoEffectAffliction removes tested controls3/4/5/8/14/15 via their exec returntrue, retains Wound6/Curse7 whose exec returnsfalse, and does not visit Bomb2 in its type3..15 loop. Their input value2 must not be called a universal two-turn duration. removeAfflictionAllExceptCurse preserves only slot7; removeAfflictionAll then clears it.",
+      "anchors": [
+        {
+          "va": "0x9dcaa0",
+          "instruction_bytes_hex": "18248052",
+          "instruction": "mov\tw24, #0x120             // =288"
+        },
+        {
+          "va": "0x9dcabc",
+          "instruction_bytes_hex": "1f2306f1",
+          "instruction": "cmp\tx24, #0x188"
+        },
+        {
+          "va": "0x9dcad8",
+          "instruction_bytes_hex": "00013fd6",
+          "instruction": "blr\tx8"
+        },
+        {
+          "va": "0x9dcadc",
+          "instruction_bytes_hex": "e0fe0736",
+          "instruction": "tbz\tw0, #0x0, 0x9dcab8 <BattleCard::execNoEffectAffliction(BattleLogic*)+0x5c>"
+        },
+        {
+          "va": "0x9dcaf0",
+          "instruction_bytes_hex": "00013fd6",
+          "instruction": "blr\tx8"
+        },
+        {
+          "va": "0x9d1e34",
+          "instruction_bytes_hex": "20008052",
+          "instruction": "mov\tw0, #0x1                // =1"
+        },
+        {
+          "va": "0x9d1efc",
+          "instruction_bytes_hex": "e0031f2a",
+          "instruction": "mov\tw0, wzr"
+        },
+        {
+          "va": "0x9d1f24",
+          "instruction_bytes_hex": "e0031f2a",
+          "instruction": "mov\tw0, wzr"
+        },
+        {
+          "va": "0x9d1f4c",
+          "instruction_bytes_hex": "20008052",
+          "instruction": "mov\tw0, #0x1                // =1"
+        },
+        {
+          "va": "0x9de3fc",
+          "instruction_bytes_hex": "7fe200f1",
+          "instruction": "cmp\tx19, #0x38"
+        },
+        {
+          "va": "0x9de400",
+          "instruction_bytes_hex": "c1000054",
+          "instruction": "b.ne\t0x9de418 <BattleCard::removeAfflictionAllExceptCurse()+0x30>"
+        },
+        {
+          "va": "0x9de42c",
+          "instruction_bytes_hex": "9f6a33f8",
+          "instruction": "str\txzr, [x20, x19]"
+        }
+      ]
+    },
+    {
+      "id": "interaction:actual_after_attack_exceptions",
+      "status": "confirmed_static_code_and_bounded_native_cases",
+      "claim": "Original PassiveSkillAttackWound332 and PassiveSkillAttackCurse336 call beginReceiveAffliction with boolfalse and status6/7 respectively. Complete synthetic battles with actual configured skill286/502 therefore observe Wound100 and Curse1 on a Haoqi2200 target. These are actual automatic caller executions, not manually assigned success flags.",
+      "anchors": [
+        {
+          "va": "0xa02f20",
+          "instruction_bytes_hex": "63a243a9",
+          "instruction": "ldp\tx3, x8, [x19, #0x38]"
+        },
+        {
+          "va": "0xa02f28",
+          "instruction_bytes_hex": "c1008052",
+          "instruction": "mov\tw1, #0x6                // =6"
+        },
+        {
+          "va": "0xa02f2c",
+          "instruction_bytes_hex": "e4031f2a",
+          "instruction": "mov\tw4, wzr"
+        },
+        {
+          "va": "0xa02f30",
+          "instruction_bytes_hex": "020140b9",
+          "instruction": "ldr\tw2, [x8]"
+        },
+        {
+          "va": "0xa02f34",
+          "instruction_bytes_hex": "7b59f297",
+          "instruction": "bl\t0x699520 <_ZN10BattleCard22beginReceiveAfflictionEiiPS_b@plt>"
+        },
+        {
+          "va": "0xa03348",
+          "instruction_bytes_hex": "800a40f9",
+          "instruction": "ldr\tx0, [x20, #0x10]"
+        },
+        {
+          "va": "0xa03350",
+          "instruction_bytes_hex": "e1008052",
+          "instruction": "mov\tw1, #0x7                // =7"
+        },
+        {
+          "va": "0xa03354",
+          "instruction_bytes_hex": "22008052",
+          "instruction": "mov\tw2, #0x1                // =1"
+        },
+        {
+          "va": "0xa03358",
+          "instruction_bytes_hex": "e4031f2a",
+          "instruction": "mov\tw4, wzr"
+        },
+        {
+          "va": "0xa0335c",
+          "instruction_bytes_hex": "7158f297",
+          "instruction": "bl\t0x699520 <_ZN10BattleCard22beginReceiveAfflictionEiiPS_b@plt>"
+        }
+      ]
+    },
+    {
+      "id": "interaction:actual_stun_checked_contrast",
+      "status": "confirmed_static_code_and_bounded_native_cases",
+      "claim": "Actual ActiveSkillStun4 calls beginReceiveAffliction(type5,value1,booltrue). With the same Card220 and byte tape[1], the bare target exhibits status5 while the otherwise matched Haoqi2200 target does not. Skill21's original damage and all existing Card220 skills remain enabled.",
+      "anchors": [
+        {
+          "va": "0x9e5bdc",
+          "instruction_bytes_hex": "bdbbf297",
+          "instruction": "bl\t0x694ad0 <_ZN10BattleCard23beginReceiveMagicDamageEPS_i@plt>"
+        },
+        {
+          "va": "0x9e5bf0",
+          "instruction_bytes_hex": "fcb5f297",
+          "instruction": "bl\t0x6933e0 <_ZN11BattleLogic14getRandomValueEii@plt>"
+        },
+        {
+          "va": "0x9e5c0c",
+          "instruction_bytes_hex": "a1008052",
+          "instruction": "mov\tw1, #0x5                // =5"
+        },
+        {
+          "va": "0x9e5c10",
+          "instruction_bytes_hex": "22008052",
+          "instruction": "mov\tw2, #0x1                // =1"
+        },
+        {
+          "va": "0x9e5c14",
+          "instruction_bytes_hex": "24008052",
+          "instruction": "mov\tw4, #0x1                // =1"
+        },
+        {
+          "va": "0x9e5c18",
+          "instruction_bytes_hex": "42cef297",
+          "instruction": "bl\t0x699520 <_ZN10BattleCard22beginReceiveAfflictionEiiPS_b@plt>"
+        }
+      ]
+    },
+    {
+      "id": "interaction:off_field_curse_exception",
+      "status": "confirmed_static_code_and_bounded_native_cases",
+      "claim": "For a constructed off-field card, direct control5 is rejected while Curse7 is accepted. This is a state admission test, not proof of death/revive identity or status inheritance.",
+      "anchors": [
+        {
+          "va": "0x9dec6c",
+          "instruction_bytes_hex": "3f1c0071",
+          "instruction": "cmp\tw1, #0x7"
+        },
+        {
+          "va": "0x9dec74",
+          "instruction_bytes_hex": "80000054",
+          "instruction": "b.eq\t0x9dec84 <BattleCard::receiveAffliction(int, int)+0x24>"
+        },
+        {
+          "va": "0x9dec78",
+          "instruction_bytes_hex": "099540b9",
+          "instruction": "ldr\tw9, [x8, #0x94]"
+        },
+        {
+          "va": "0x9dec80",
+          "instruction_bytes_hex": "a1030054",
+          "instruction": "b.ne\t0x9decf4 <BattleCard::receiveAffliction(int, int)+0x94>"
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "packaged",
+      "manifest": {
+        "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+        "bytes": 19777,
+        "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+      },
+      "status_cells_passed": 90,
+      "configuration_receipt": {
+        "file": "outputs/native-interactions-20261031/run-002/configuration-packaged.json",
+        "bytes": 39160,
+        "sha256": "2b6cd92d502af7713e6c3e483849ce4f35a2d4e81349e262082602f2d7c1c8c7"
+      },
+      "skill_definition_sources": [
+        {
+          "id": 2200,
+          "member": "assets/config/CardSkill.xml",
+          "node_path": "/SkillRoot[1]/Skill[2775]",
+          "attributes": {
+            "ID": "2200",
+            "Name": "豪气",
+            "Description": "[ {cg color='108233255'}特殊{/cg} ]抵抗{cg color='253237012'}持续掉血和斩杀、送还、减攻、缓步、吞噬、沉默、昏迷、封印、缴械{/cg}类技能（镇魂、重伤效果除外）",
+            "Summon": "",
+            "Condition": "",
+            "ConditionStar": "",
+            "Effect": "",
+            "EffectA": "",
+            "NE": "豪气",
+            "Prototype": "240"
+          },
+          "children": []
+        },
+        {
+          "id": 1003,
+          "member": "assets/config/CardSkill.xml",
+          "node_path": "/SkillRoot[1]/Skill[1003]",
+          "attributes": {
+            "ID": "1003",
+            "Name": "魔躯",
+            "Description": "[ {cg color='108233255'}特殊{/cg} ]受到百分比伤害时最多扣除生命={cg color='253237012'}70{/cg}*百分比系数，并抵抗{cg color='253237012'}昏迷、斩杀、送还、吞噬、沉默{/cg}类效果",
+            "Summon": "",
+            "Condition": "",
+            "ConditionStar": "",
+            "Effect": "",
+            "EffectA": "",
+            "NE": "魔躯",
+            "Prototype": "340"
+          },
+          "children": [
+            {
+              "tag": "param1",
+              "attributes": {
+                "Value": "7000"
+              }
+            }
+          ]
+        },
+        {
+          "id": 286,
+          "member": "assets/config/CardSkill.xml",
+          "node_path": "/SkillRoot[1]/Skill[286]",
+          "attributes": {
+            "ID": "286",
+            "Name": "妖刃5",
+            "Description": "[ {cg color='108233255'}被动{/cg} ]陆逊专属技，使被自身攻击的敌人生命恢复效果降低{cg color='253237012'}100%{/cg}（无视豪气技能）",
+            "Summon": "",
+            "Condition": "",
+            "ConditionStar": "",
+            "Effect": "",
+            "EffectA": "",
+            "NE": "",
+            "Prototype": "332"
+          },
+          "children": [
+            {
+              "tag": "param1",
+              "attributes": {
+                "Value": "100"
+              }
+            },
+            {
+              "tag": "param2",
+              "attributes": {
+                "Value": "100"
+              }
+            }
+          ]
+        },
+        {
+          "id": 502,
+          "member": "assets/config/CardSkill.xml",
+          "node_path": "/SkillRoot[1]/Skill[502]",
+          "attributes": {
+            "ID": "502",
+            "Name": "镇魂",
+            "Description": "[ {cg color='108233255'}被动{/cg} ]自身物理攻击将使敌人失魂，阵亡后无法重生或被复活（该效果无法被抵抗）",
+            "Summon": "",
+            "Condition": "",
+            "ConditionStar": "",
+            "Effect": "",
+            "EffectA": "",
+            "NE": "",
+            "Prototype": "336"
+          },
+          "children": []
+        },
+        {
+          "id": 21,
+          "member": "assets/config/CardSkill.xml",
+          "node_path": "/SkillRoot[1]/Skill[21]",
+          "attributes": {
+            "ID": "21",
+            "Name": "鬼球1",
+            "Description": "[ {cg color='073213012'}主动{/cg} ]对2个敌人造成{cg color='253237012'}320{/cg}点法术伤害，并{cg color='253237012'}30%{/cg}几率昏迷1回合",
+            "Summon": "",
+            "Condition": "",
+            "ConditionStar": "",
+            "Effect": "46",
+            "EffectA": "",
+            "NE": "鬼球",
+            "Prototype": "4"
+          },
+          "children": [
+            {
+              "tag": "param1",
+              "attributes": {
+                "Value": "30"
+              }
+            },
+            {
+              "tag": "param2",
+              "attributes": {
+                "Value": "2"
+              }
+            },
+            {
+              "tag": "param3",
+              "attributes": {
+                "Value": "1"
+              }
+            },
+            {
+              "tag": "param4",
+              "attributes": {
+                "Value": "320"
+              }
+            },
+            {
+              "tag": "param5",
+              "attributes": {
+                "Value": "0"
+              }
+            }
+          ]
+        }
+      ],
+      "card_definition_source": {
+        "member": "assets/config/CardBaseInfo.xml",
+        "node_path": "/CardRoot[1]/Card[203]"
+      },
+      "original_ordered_Skills_1": [
+        "950",
+        "876",
+        "953"
+      ],
+      "automatic_cases": [
+        {
+          "name": "haoqi_target_receives_actual_wound_and_curse",
+          "microsteps": 52,
+          "completed": true,
+          "checkpoint_full_observation_replay_equal": true,
+          "native_runs_including_replay": 2
+        },
+        {
+          "name": "actual_stun_target_skill_0",
+          "microsteps": 30,
+          "completed": true,
+          "status5_observed": true,
+          "native_runs_including_replay": 1
+        },
+        {
+          "name": "actual_stun_target_skill_2200",
+          "microsteps": 33,
+          "completed": true,
+          "status5_observed": false,
+          "native_runs_including_replay": 1
+        }
+      ],
+      "new_full_native_runs": 4,
+      "result_files": [
+        {
+          "file": "outputs/native-interactions-20261031/run-002/test_actual_attack_wound_and_curse_bypass_haoqi_and_replay-packaged.json",
+          "bytes": 178067,
+          "sha256": "5a0c33ca3706d9058ea917cc90db389f68386cfd7909c6544dd178d4b180db16"
+        },
+        {
+          "file": "outputs/native-interactions-20261031/run-002/test_actual_stun_allowed_and_haoqi_blocked_differential-packaged.json",
+          "bytes": 222886,
+          "sha256": "37a703bf4a3ab8d3aa00c08c3d3ea30ef97a2c4960a415b784e66bc60655b82e"
+        },
+        {
+          "file": "outputs/native-interactions-20261031/run-002/test_directed_landing_matrix-packaged.json",
+          "bytes": 26695,
+          "sha256": "5a994201622a567bce9cfcd40b3a10df104dc62690ad2d24b6708cfca5c98f3d"
+        },
+        {
+          "file": "outputs/native-interactions-20261031/run-002/test_off_field_rejects_control_but_accepts_curse-packaged.json",
+          "bytes": 173,
+          "sha256": "dbb9111f2f8c62d157894f17b3e4a4fc70105dbbf3093beb6d7a0f9594f71355"
+        },
+        {
+          "file": "outputs/native-interactions-20261031/run-002/test_reapplication_is_max_and_bomb_keeps_first_value-packaged.json",
+          "bytes": 443,
+          "sha256": "6f4f3b0e0ee2ecdecd8a3042ee4bae4930e49b31f86d2c5f3534e6c90c6457ce"
+        },
+        {
+          "file": "outputs/native-interactions-20261031/run-002/test_seal_disables_haoqi_gate_then_dispel_restores_it-packaged.json",
+          "bytes": 522,
+          "sha256": "7d7bcad814f5147a757096ca4fe6020cced6afdf22b4b1e862b83b53daacfc76"
+        },
+        {
+          "file": "outputs/native-interactions-20261031/run-002/test_tick_and_selective_dispel_keep_wound_and_curse-packaged.json",
+          "bytes": 811,
+          "sha256": "dfdff9ed856d58c5b6af65c810c5df28ef53a4375e84f4534d64086e418cc252"
+        }
+      ]
+    },
+    {
+      "profile": "cache_candidate",
+      "manifest": {
+        "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+        "bytes": 31908,
+        "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+      },
+      "status_cells_passed": 90,
+      "configuration_receipt": {
+        "file": "outputs/native-interactions-20261031/run-002/configuration-cache_candidate.json",
+        "bytes": 44275,
+        "sha256": "b28611a4088743d876bedd4ad1d757640147e488eebd7b591d5c508055c77291"
+      },
+      "skill_definition_sources": [
+        {
+          "id": 2200,
+          "member": "assets/config/CardSkill.xml",
+          "node_path": "/SkillRoot[1]/Skill[2775]",
+          "attributes": {
+            "ID": "2200",
+            "Name": "豪气",
+            "Description": "[ {cg color='108233255'}特殊{/cg} ]抵抗{cg color='253237012'}持续掉血和斩杀、送还、减攻、缓步、吞噬、沉默、昏迷、封印、缴械{/cg}类技能（镇魂、重伤效果除外）",
+            "Summon": "",
+            "Condition": "",
+            "ConditionStar": "",
+            "Effect": "",
+            "EffectA": "",
+            "NE": "豪气",
+            "Prototype": "240"
+          },
+          "children": []
+        },
+        {
+          "id": 1003,
+          "member": "assets/config/CardSkill.xml",
+          "node_path": "/SkillRoot[1]/Skill[1003]",
+          "attributes": {
+            "ID": "1003",
+            "Name": "魔躯",
+            "Description": "[ {cg color='108233255'}特殊{/cg} ]受到百分比伤害时最多扣除生命={cg color='253237012'}70{/cg}*百分比系数，并抵抗{cg color='253237012'}昏迷、斩杀、送还、吞噬、沉默{/cg}类效果",
+            "Summon": "",
+            "Condition": "",
+            "ConditionStar": "",
+            "Effect": "",
+            "EffectA": "",
+            "NE": "魔躯",
+            "Prototype": "340"
+          },
+          "children": [
+            {
+              "tag": "param1",
+              "attributes": {
+                "Value": "7000"
+              }
+            }
+          ]
+        },
+        {
+          "id": 286,
+          "member": "assets/config/CardSkill.xml",
+          "node_path": "/SkillRoot[1]/Skill[286]",
+          "attributes": {
+            "ID": "286",
+            "Name": "妖刃5",
+            "Description": "[ {cg color='108233255'}被动{/cg} ]陆逊专属技，使被自身攻击的敌人生命恢复效果降低{cg color='253237012'}100%{/cg}（无视豪气技能）",
+            "Summon": "",
+            "Condition": "",
+            "ConditionStar": "",
+            "Effect": "",
+            "EffectA": "",
+            "NE": "",
+            "Prototype": "332"
+          },
+          "children": [
+            {
+              "tag": "param1",
+              "attributes": {
+                "Value": "100"
+              }
+            },
+            {
+              "tag": "param2",
+              "attributes": {
+                "Value": "100"
+              }
+            }
+          ]
+        },
+        {
+          "id": 502,
+          "member": "assets/config/CardSkill.xml",
+          "node_path": "/SkillRoot[1]/Skill[502]",
+          "attributes": {
+            "ID": "502",
+            "Name": "镇魂",
+            "Description": "[ {cg color='108233255'}被动{/cg} ]自身物理攻击将使敌人失魂，阵亡后无法重生或被复活（该效果无法被抵抗）",
+            "Summon": "",
+            "Condition": "",
+            "ConditionStar": "",
+            "Effect": "",
+            "EffectA": "",
+            "NE": "",
+            "Prototype": "336"
+          },
+          "children": []
+        },
+        {
+          "id": 21,
+          "member": "assets/config/CardSkill.xml",
+          "node_path": "/SkillRoot[1]/Skill[21]",
+          "attributes": {
+            "ID": "21",
+            "Name": "鬼球1",
+            "Description": "[ {cg color='073213012'}主动{/cg} ]对2个敌人造成{cg color='253237012'}320{/cg}点法术伤害，并{cg color='253237012'}30%{/cg}几率昏迷1回合",
+            "Summon": "",
+            "Condition": "",
+            "ConditionStar": "",
+            "Effect": "46",
+            "EffectA": "",
+            "NE": "鬼球",
+            "Prototype": "4"
+          },
+          "children": [
+            {
+              "tag": "param1",
+              "attributes": {
+                "Value": "30"
+              }
+            },
+            {
+              "tag": "param2",
+              "attributes": {
+                "Value": "2"
+              }
+            },
+            {
+              "tag": "param3",
+              "attributes": {
+                "Value": "1"
+              }
+            },
+            {
+              "tag": "param4",
+              "attributes": {
+                "Value": "320"
+              }
+            },
+            {
+              "tag": "param5",
+              "attributes": {
+                "Value": "0"
+              }
+            }
+          ]
+        }
+      ],
+      "card_definition_source": {
+        "member": "assets/config/CardBaseInfo.xml",
+        "node_path": "/CardRoot[1]/Card[205]"
+      },
+      "original_ordered_Skills_1": [
+        "950",
+        "876",
+        "953"
+      ],
+      "automatic_cases": [
+        {
+          "name": "haoqi_target_receives_actual_wound_and_curse",
+          "microsteps": 52,
+          "completed": true,
+          "checkpoint_full_observation_replay_equal": true,
+          "native_runs_including_replay": 2
+        },
+        {
+          "name": "actual_stun_target_skill_0",
+          "microsteps": 30,
+          "completed": true,
+          "status5_observed": true,
+          "native_runs_including_replay": 1
+        },
+        {
+          "name": "actual_stun_target_skill_2200",
+          "microsteps": 33,
+          "completed": true,
+          "status5_observed": false,
+          "native_runs_including_replay": 1
+        }
+      ],
+      "new_full_native_runs": 4,
+      "result_files": [
+        {
+          "file": "outputs/native-interactions-20261031/run-002/test_actual_attack_wound_and_curse_bypass_haoqi_and_replay-cache_candidate.json",
+          "bytes": 178067,
+          "sha256": "67b6ce9d015726dd694054f262921a5d403c5ce9bb5b8889b66bdbe9decc02b7"
+        },
+        {
+          "file": "outputs/native-interactions-20261031/run-002/test_actual_stun_allowed_and_haoqi_blocked_differential-cache_candidate.json",
+          "bytes": 222886,
+          "sha256": "f87dfa110f3ad6a5487ee48712ce09349d2f8a8d7e6731c99eadf2a04c2ece50"
+        },
+        {
+          "file": "outputs/native-interactions-20261031/run-002/test_directed_landing_matrix-cache_candidate.json",
+          "bytes": 26695,
+          "sha256": "5a994201622a567bce9cfcd40b3a10df104dc62690ad2d24b6708cfca5c98f3d"
+        },
+        {
+          "file": "outputs/native-interactions-20261031/run-002/test_off_field_rejects_control_but_accepts_curse-cache_candidate.json",
+          "bytes": 173,
+          "sha256": "dbb9111f2f8c62d157894f17b3e4a4fc70105dbbf3093beb6d7a0f9594f71355"
+        },
+        {
+          "file": "outputs/native-interactions-20261031/run-002/test_reapplication_is_max_and_bomb_keeps_first_value-cache_candidate.json",
+          "bytes": 443,
+          "sha256": "6f4f3b0e0ee2ecdecd8a3042ee4bae4930e49b31f86d2c5f3534e6c90c6457ce"
+        },
+        {
+          "file": "outputs/native-interactions-20261031/run-002/test_seal_disables_haoqi_gate_then_dispel_restores_it-cache_candidate.json",
+          "bytes": 522,
+          "sha256": "7d7bcad814f5147a757096ca4fe6020cced6afdf22b4b1e862b83b53daacfc76"
+        },
+        {
+          "file": "outputs/native-interactions-20261031/run-002/test_tick_and_selective_dispel_keep_wound_and_curse-cache_candidate.json",
+          "bytes": 811,
+          "sha256": "dfdff9ed856d58c5b6af65c810c5df28ef53a4375e84f4534d64086e418cc252"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "count_scope": "accepted_final_run002_only; earlier host/observer failures are preserved separately and not counted as accepted results",
+    "independent_directed_status_cells": 180,
+    "new_full_native_battles_including_checkpoint_replays": 8,
+    "automatic_wound_curse_checkpoint_replays": 2,
+    "guide_or_owned_card_sweeps_repeated": 0
+  },
+  "failed_attempts_preserved": [
+    {
+      "kind": "exploratory_host_ABI_input_error",
+      "source": {
+        "file": "outputs/native-interactions-20261031/exploratory-abi-probe-001.failure.txt",
+        "bytes": 286,
+        "sha256": "5e252e4b383a17d1f78325b5015a19a7bd58a9a5695725eabfd5ee418537e72c"
+      },
+      "accepted_result": false,
+      "reason": "Python bool passed to integer-only NativeOracle.call; corrected to explicit int before formal cases."
+    },
+    {
+      "kind": "new_test_observer_attribute_error",
+      "log": {
+        "file": "outputs/native-interactions-20261031-tests-001.log",
+        "bytes": 3076,
+        "sha256": "3eb566005cc507a4bacce85e2e49123f938ef4bc5324424a5dda6302dc045ba3"
+      },
+      "source": {
+        "file": "outputs/native-interactions-20261031/run-001-source.py",
+        "bytes": 13702,
+        "sha256": "b5709a1d725c03d2ede72f6643c45895771702c3c5b0f6e233fad3b5270a19d8"
+      },
+      "source_preservation_note": "Source restored by exact inverse of the one literal attribute-name patch; first run imported this pre-fix version. Later added configuration receipts were not present in it.",
+      "test_count": 7,
+      "passed": 5,
+      "errors": 2,
+      "accepted_as_completed_batch": false,
+      "reason": "The new observer used nonexistent host skill_name_emissions after automatic battle completion; corrected to existing skill_emissions. No battle/effect code, skill IDs, tape or target expectation was altered.",
+      "scope": "Failure log traceback source lines can reflect the edited on-disk file while the old module remained loaded; the error text and preserved pre-fix source identify the actual failure."
+    }
+  ],
+  "limitations": [
+    "Card220 retains all its original ordered Skills_1; no skill is deleted to pass a test.",
+    "Direct native API interventions are recorded separately from complete automatic skill/battle cases.",
+    "No player ownership, live validation, all controls/resistances, all parameter domains, or server equivalence is claimed.",
+    "No literal possession skill ID was established; possession is not substituted with copy/transformation.",
+    "Summon, revive, death transfer, aura stacking and haste branches are outside this first interaction fixture.",
+    "The 180 intervention cells start from a checkpoint and directly invoke original public native methods; they are not180 naturally generated skill or player battles.",
+    "Equality covers recorded native snapshots, explicit16-slot status observations, exec-entry counters and name emissions, not all VM bytes or all virtual callbacks.",
+    "The literal chosen tape is a deterministic replay input, not verification of a30% distribution or all RNG boundary branches.",
+    "Buff/debuff removal is proved for original helper calls and these automatic cases, not all cleanse producers or re-entry/stacking combinations.",
+    "No claims are promoted to formal data live-Verified or to all-contract-E/F completion."
+  ],
+  "reproduce": "Set SANGUO_NATIVE_LIBRARY to the frozen ELF and PYTHONPATH=src;outputs/native-oracle-deps. Set SANGUO_INTERACTION_OUTPUT to a fresh directory; python -m unittest discover -s tests -p test_native_interactions.py -v.",
+  "evidence_builder": {
+    "file": "outputs/native-interactions-20261031/build_evidence.py",
+    "bytes": 14042,
+    "sha256": "bdc909be3675a5ca363d30a851bac6a119c9874aacd5230c120022d58ef728eb"
+  }
+}
