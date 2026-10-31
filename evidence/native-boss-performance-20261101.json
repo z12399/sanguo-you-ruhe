@@ -1,0 +1,508 @@
+{
+  "kind": "measured_native_boss_process_parallelism_and_search_budget_plan",
+  "status": "completed",
+  "hardware": {
+    "file": "outputs/saturday-boss-benchmark-20261101/performance-20261101/hardware.public.json",
+    "bytes": 930,
+    "sha256": "616e934be4eeeed3bdae98bdc8931a7b1b88d5d1bdf59ce9f8c99467d4fd38cd"
+  },
+  "analysis_source": {
+    "file": "outputs/saturday-boss-benchmark-20261101/performance-20261101/analyze.py",
+    "bytes": 14516,
+    "sha256": "aca16d64f7b3e44f83a647ae08b8f317b69d9ab091e63e76663140399d1b5e1a"
+  },
+  "versions": {
+    "Python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+    "Unicorn": "2.1.4",
+    "pyelftools": "0.32"
+  },
+  "groups": [
+    {
+      "processes": 1,
+      "aggregate_source": {
+        "file": "outputs/saturday-boss-benchmark-20261101/performance-20261101/run001/processes-1/aggregate.public.json",
+        "bytes": 5777,
+        "sha256": "dc05a29aba6cc32283747af54ab31b19b411bfa539ef9c06d55dac82ac0ade54"
+      },
+      "valid_repeats": 6,
+      "setup_stages_across_workers": {
+        "NativeReplayBattle_construct": {
+          "wall_seconds": {
+            "mean": 4.647180700005265,
+            "median": 4.647180700005265,
+            "minimum": 4.647180700005265,
+            "maximum": 4.647180700005265
+          },
+          "self_process_CPU_seconds": {
+            "mean": 4.203125,
+            "median": 4.203125,
+            "minimum": 4.203125,
+            "maximum": 4.203125
+          }
+        },
+        "eight_table_load_and_native_readbacks": {
+          "wall_seconds": {
+            "mean": 31.725336700008484,
+            "median": 31.725336700008484,
+            "minimum": 31.725336700008484,
+            "maximum": 31.725336700008484
+          },
+          "self_process_CPU_seconds": {
+            "mean": 28.65625,
+            "median": 28.65625,
+            "minimum": 28.65625,
+            "maximum": 28.65625
+          }
+        },
+        "full_Replay_parse_and_readback": {
+          "wall_seconds": {
+            "mean": 0.10010839998722076,
+            "median": 0.10010839998722076,
+            "minimum": 0.10010839998722076,
+            "maximum": 0.10010839998722076
+          },
+          "self_process_CPU_seconds": {
+            "mean": 0.078125,
+            "median": 0.078125,
+            "minimum": 0.078125,
+            "maximum": 0.078125
+          }
+        },
+        "original_initialization_and_start_readback": {
+          "wall_seconds": {
+            "mean": 0.08716259998618625,
+            "median": 0.08716259998618625,
+            "minimum": 0.08716259998618625,
+            "maximum": 0.08716259998618625
+          },
+          "self_process_CPU_seconds": {
+            "mean": 0.078125,
+            "median": 0.078125,
+            "minimum": 0.078125,
+            "maximum": 0.078125
+          }
+        },
+        "initial_checkpoint_capture": {
+          "wall_seconds": {
+            "mean": 0.02602140000090003,
+            "median": 0.02602140000090003,
+            "minimum": 0.02602140000090003,
+            "maximum": 0.02602140000090003
+          },
+          "self_process_CPU_seconds": {
+            "mean": 0.03125,
+            "median": 0.03125,
+            "minimum": 0.03125,
+            "maximum": 0.03125
+          }
+        }
+      },
+      "ready_wall_seconds": 37.017081199999666,
+      "compact_loop_wall_seconds": {
+        "mean": 1.22738005000186,
+        "median": 1.2066308000066783,
+        "minimum": 1.1778345000057016,
+        "maximum": 1.3253449999901932
+      },
+      "compact_loop_self_CPU_seconds": {
+        "mean": 1.0885416666666667,
+        "median": 1.0859375,
+        "minimum": 1.0,
+        "maximum": 1.203125
+      },
+      "CP_restore_wall_seconds": {
+        "mean": 0.044918766672102116,
+        "median": 0.04710085000260733,
+        "minimum": 0.037932600011117756,
+        "maximum": 0.05084250000072643
+      },
+      "warm_pipeline_wall_seconds": 7.804252900008578,
+      "warm_pipeline_self_CPU_seconds_sum": 6.890625,
+      "warm_replays_per_second": 0.7688115796444019,
+      "whole_six_job_group_wall_seconds": 45.297294899995904,
+      "peak_working_set_MiB_by_worker": [
+        407.8046875
+      ],
+      "private_commit_MiB_by_worker_after_jobs": [
+        511.21484375
+      ],
+      "observed_warm_throughput_ratio_vs_one_process": 1.0
+    },
+    {
+      "processes": 2,
+      "aggregate_source": {
+        "file": "outputs/saturday-boss-benchmark-20261101/performance-20261101/run001/processes-2/aggregate.public.json",
+        "bytes": 7479,
+        "sha256": "091a7168507b1b146be1800908c00e75fcd1eaeb1e1781d02811cb78e0687d43"
+      },
+      "valid_repeats": 6,
+      "setup_stages_across_workers": {
+        "NativeReplayBattle_construct": {
+          "wall_seconds": {
+            "mean": 5.076357499987353,
+            "median": 5.076357499987353,
+            "minimum": 5.067791099980241,
+            "maximum": 5.084923899994465
+          },
+          "self_process_CPU_seconds": {
+            "mean": 4.171875,
+            "median": 4.171875,
+            "minimum": 4.140625,
+            "maximum": 4.203125
+          }
+        },
+        "eight_table_load_and_native_readbacks": {
+          "wall_seconds": {
+            "mean": 33.70948070001032,
+            "median": 33.70948070001032,
+            "minimum": 33.69081980001647,
+            "maximum": 33.728141600004165
+          },
+          "self_process_CPU_seconds": {
+            "mean": 29.1484375,
+            "median": 29.1484375,
+            "minimum": 29.109375,
+            "maximum": 29.1875
+          }
+        },
+        "full_Replay_parse_and_readback": {
+          "wall_seconds": {
+            "mean": 0.09874284999386873,
+            "median": 0.09874284999386873,
+            "minimum": 0.0943046000029426,
+            "maximum": 0.10318109998479486
+          },
+          "self_process_CPU_seconds": {
+            "mean": 0.09375,
+            "median": 0.09375,
+            "minimum": 0.09375,
+            "maximum": 0.09375
+          }
+        },
+        "original_initialization_and_start_readback": {
+          "wall_seconds": {
+            "mean": 0.077287999985856,
+            "median": 0.077287999985856,
+            "minimum": 0.07643699998152442,
+            "maximum": 0.07813899999018759
+          },
+          "self_process_CPU_seconds": {
+            "mean": 0.078125,
+            "median": 0.078125,
+            "minimum": 0.078125,
+            "maximum": 0.078125
+          }
+        },
+        "initial_checkpoint_capture": {
+          "wall_seconds": {
+            "mean": 0.023548099998151883,
+            "median": 0.023548099998151883,
+            "minimum": 0.02275720000034198,
+            "maximum": 0.024338999995961785
+          },
+          "self_process_CPU_seconds": {
+            "mean": 0.03125,
+            "median": 0.03125,
+            "minimum": 0.03125,
+            "maximum": 0.03125
+          }
+        }
+      },
+      "ready_wall_seconds": 39.48396770001273,
+      "compact_loop_wall_seconds": {
+        "mean": 1.1562976999994135,
+        "median": 1.162709399999585,
+        "minimum": 1.1189995000022464,
+        "maximum": 1.1870155000069644
+      },
+      "compact_loop_self_CPU_seconds": {
+        "mean": 1.0755208333333333,
+        "median": 1.0703125,
+        "minimum": 1.03125,
+        "maximum": 1.125
+      },
+      "CP_restore_wall_seconds": {
+        "mean": 0.04160445000161417,
+        "median": 0.0416360499948496,
+        "minimum": 0.035751899995375425,
+        "maximum": 0.04840450000483543
+      },
+      "warm_pipeline_wall_seconds": 3.75139869999839,
+      "warm_pipeline_self_CPU_seconds_sum": 6.96875,
+      "warm_replays_per_second": 1.599403443841513,
+      "whole_six_job_group_wall_seconds": 43.675225500017405,
+      "peak_working_set_MiB_by_worker": [
+        407.86328125,
+        407.671875
+      ],
+      "private_commit_MiB_by_worker_after_jobs": [
+        511.84765625,
+        512.3515625
+      ],
+      "observed_warm_throughput_ratio_vs_one_process": 2.0803581608139727
+    },
+    {
+      "processes": 3,
+      "aggregate_source": {
+        "file": "outputs/saturday-boss-benchmark-20261101/performance-20261101/run002-three-process/processes-3/aggregate.public.json",
+        "bytes": 9215,
+        "sha256": "a4e11bf732601f1d318d4ea60cc3b1b79b22d0c90a593a24f4c33cbcba56e9af"
+      },
+      "valid_repeats": 6,
+      "setup_stages_across_workers": {
+        "NativeReplayBattle_construct": {
+          "wall_seconds": {
+            "mean": 4.798242900016096,
+            "median": 4.805145900027128,
+            "minimum": 4.772334500012221,
+            "maximum": 4.817248300008941
+          },
+          "self_process_CPU_seconds": {
+            "mean": 4.130208333333333,
+            "median": 4.125,
+            "minimum": 4.03125,
+            "maximum": 4.234375
+          }
+        },
+        "eight_table_load_and_native_readbacks": {
+          "wall_seconds": {
+            "mean": 32.79191176668004,
+            "median": 32.8010092000186,
+            "minimum": 32.60320100001991,
+            "maximum": 32.9715251000016
+          },
+          "self_process_CPU_seconds": {
+            "mean": 29.041666666666668,
+            "median": 29.125,
+            "minimum": 28.8125,
+            "maximum": 29.1875
+          }
+        },
+        "full_Replay_parse_and_readback": {
+          "wall_seconds": {
+            "mean": 0.12189160000222425,
+            "median": 0.1251722000015434,
+            "minimum": 0.11149260000092909,
+            "maximum": 0.12901000000420026
+          },
+          "self_process_CPU_seconds": {
+            "mean": 0.10416666666666667,
+            "median": 0.109375,
+            "minimum": 0.078125,
+            "maximum": 0.125
+          }
+        },
+        "original_initialization_and_start_readback": {
+          "wall_seconds": {
+            "mean": 0.10454546666005626,
+            "median": 0.10578959999838844,
+            "minimum": 0.1007337000046391,
+            "maximum": 0.10711309997714125
+          },
+          "self_process_CPU_seconds": {
+            "mean": 0.09375,
+            "median": 0.09375,
+            "minimum": 0.09375,
+            "maximum": 0.09375
+          }
+        },
+        "initial_checkpoint_capture": {
+          "wall_seconds": {
+            "mean": 0.032796033328243844,
+            "median": 0.03188369999406859,
+            "minimum": 0.03151179998531006,
+            "maximum": 0.03499260000535287
+          },
+          "self_process_CPU_seconds": {
+            "mean": 0.020833333333333332,
+            "median": 0.015625,
+            "minimum": 0.015625,
+            "maximum": 0.03125
+          }
+        }
+      },
+      "ready_wall_seconds": 38.63308619998861,
+      "compact_loop_wall_seconds": {
+        "mean": 1.381742883337817,
+        "median": 1.3662124999827938,
+        "minimum": 1.1995160000224132,
+        "maximum": 1.5979355000017677
+      },
+      "compact_loop_self_CPU_seconds": {
+        "mean": 1.1614583333333333,
+        "median": 1.171875,
+        "minimum": 1.046875,
+        "maximum": 1.265625
+      },
+      "CP_restore_wall_seconds": {
+        "mean": 0.053934850007256806,
+        "median": 0.05359804999898188,
+        "minimum": 0.03967630001716316,
+        "maximum": 0.068571299983887
+      },
+      "warm_pipeline_wall_seconds": 3.0573337000096217,
+      "warm_pipeline_self_CPU_seconds_sum": 7.625,
+      "warm_replays_per_second": 1.9624943132576982,
+      "whole_six_job_group_wall_seconds": 42.261851799994474,
+      "peak_working_set_MiB_by_worker": [
+        407.4921875,
+        408.08203125,
+        407.66796875
+      ],
+      "private_commit_MiB_by_worker_after_jobs": [
+        511.41796875,
+        512.37109375,
+        511.625
+      ],
+      "observed_warm_throughput_ratio_vs_one_process": 2.552633655915289
+    }
+  ],
+  "all_eighteen_accepted_replays_same_full_observed_digest": "2eae02688e0321011a5fc7dc233faf5d848de73af283d8d8e21d0cb35e9c8b39",
+  "replay_scope": "One source trial002,1074 microsteps, exact256B real tape/full Card/Boss tuple. Repeated CP timing, not18 new game scenarios.",
+  "accepted_native_end_replays": 18,
+  "historical_failed_three_process_group": {
+    "file": "outputs/saturday-boss-benchmark-20261101/performance-20261101/barrier-failure-history001.public.json",
+    "bytes": 2236,
+    "sha256": "f8ce0a08093103f241642d08b1242158ce913651de7672c4c7f6bdfbac612fd4"
+  },
+  "additional_completed_native_ends_in_failed_group_excluded_from_parallel_aggregate": 2,
+  "source_resolution": [
+    {
+      "used_for_processes": [
+        1,
+        2
+      ],
+      "exact_source": {
+        "file": "outputs/saturday-boss-benchmark-20261101/performance-20261101/prior-v1-before-atomic-barrier/perf_probe.py",
+        "bytes": 15555,
+        "sha256": "02cc3e95fa70fc0e987e3a78305179c885c203702d8329ed259f7e617160a719"
+      }
+    },
+    {
+      "used_for_processes": [
+        3
+      ],
+      "exact_source": {
+        "file": "outputs/saturday-boss-benchmark-20261101/performance-20261101/perf_probe.py",
+        "bytes": 16248,
+        "sha256": "09c0265c8c363dbd98f2f0a5c51a9a515e05b74c660a82ec8eb8acce10035946"
+      },
+      "delta": "parent barrier atomic publish/optional single-group CLI; entire worker AST unchanged"
+    }
+  ],
+  "earlier_fresh_lineup_wall_measurements_only": [
+    {
+      "batch": {
+        "file": "outputs/saturday-boss-benchmark-20261101/mechanism-screen-star1-run001/batch.public.json",
+        "bytes": 130428,
+        "sha256": "0d04e1422d9a426eb5301d9c057322a538bbfe4ee12d18b9bb7bde053da0b7ef"
+      },
+      "case_count": 14,
+      "per_case_wall_including_restore_full_input_build_parse_init_run_evidence": {
+        "mean": 1.0870714285722767,
+        "median": 1.1095000000059372,
+        "minimum": 0.8910000000032596,
+        "maximum": 1.4059999999881256
+      },
+      "scope": "Earlier distinct-input single-process measurements; self CPU was not separately captured; different event counts from the timing source."
+    },
+    {
+      "batch": {
+        "file": "outputs/saturday-boss-benchmark-20261101/mechanism-screen-star5-run001/batch.public.json",
+        "bytes": 149151,
+        "sha256": "d0122d03fce924914121a2e391385797f549562f8873190d45ae7b3177dc2825"
+      },
+      "case_count": 16,
+      "per_case_wall_including_restore_full_input_build_parse_init_run_evidence": {
+        "mean": 1.18462499999805,
+        "median": 1.1169999999983702,
+        "minimum": 0.875,
+        "maximum": 1.702999999979511
+      },
+      "scope": "Earlier distinct-input single-process measurements; self CPU was not separately captured; different event counts from the timing source."
+    }
+  ],
+  "search_space_examples": [
+    {
+      "name": "同一六卡所有牌序，一份養成",
+      "candidate_count_hypothetical": 6,
+      "team_size_example_not_global_capacity": 6,
+      "unordered_decks": 1,
+      "ordered_decks": 720,
+      "source_tapes": 2,
+      "development_profiles": 1,
+      "total_native_battles_before_known_constraint_pruning": 1440,
+      "CP_replay_event_mix_only_estimate_seconds": 772.3931742022978,
+      "fresh_Replay_setup_additive_approximation_seconds": 881.0829662001925,
+      "extra_setup_wall_seconds_per_case_assumed": 0.22643706666228053,
+      "scope": "Illustration from one1074-step source workload; not a deadline/upper bound or measured distinct-lineup throughput."
+    },
+    {
+      "name": "同一六卡所有牌序，兩份養成",
+      "candidate_count_hypothetical": 6,
+      "team_size_example_not_global_capacity": 6,
+      "unordered_decks": 1,
+      "ordered_decks": 720,
+      "source_tapes": 2,
+      "development_profiles": 2,
+      "total_native_battles_before_known_constraint_pruning": 2880,
+      "CP_replay_event_mix_only_estimate_seconds": 1506.153262204607,
+      "fresh_Replay_setup_additive_approximation_seconds": 1723.5328462003963,
+      "extra_setup_wall_seconds_per_case_assumed": 0.22643706666228053,
+      "scope": "Illustration from one1074-step source workload; not a deadline/upper bound or measured distinct-lineup throughput."
+    },
+    {
+      "name": "假設八候選選六並排列",
+      "candidate_count_hypothetical": 8,
+      "team_size_example_not_global_capacity": 6,
+      "unordered_decks": 28,
+      "ordered_decks": 20160,
+      "source_tapes": 2,
+      "development_profiles": 1,
+      "total_native_battles_before_known_constraint_pruning": 40320,
+      "CP_replay_event_mix_only_estimate_seconds": 20583.915550264646,
+      "fresh_Replay_setup_additive_approximation_seconds": 23627.229726205696,
+      "extra_setup_wall_seconds_per_case_assumed": 0.22643706666228053,
+      "scope": "Illustration from one1074-step source workload; not a deadline/upper bound or measured distinct-lineup throughput."
+    },
+    {
+      "name": "假設十二候選選六並排列",
+      "candidate_count_hypothetical": 12,
+      "team_size_example_not_global_capacity": 6,
+      "unordered_decks": 924,
+      "ordered_decks": 665280,
+      "source_tapes": 2,
+      "development_profiles": 1,
+      "total_native_battles_before_known_constraint_pruning": 1330560,
+      "CP_replay_event_mix_only_estimate_seconds": 678032.9544003337,
+      "fresh_Replay_setup_additive_approximation_seconds": 778462.3222063883,
+      "extra_setup_wall_seconds_per_case_assumed": 0.22643706666228053,
+      "scope": "Illustration from one1074-step source workload; not a deadline/upper bound or measured distinct-lineup throughput."
+    },
+    {
+      "name": "假設二十候選選六並排列",
+      "candidate_count_hypothetical": 20,
+      "team_size_example_not_global_capacity": 6,
+      "unordered_decks": 38760,
+      "ordered_decks": 27907200,
+      "source_tapes": 2,
+      "development_profiles": 1,
+      "total_native_battles_before_known_constraint_pruning": 55814400,
+      "CP_replay_event_mix_only_estimate_seconds": 28440579.644055706,
+      "fresh_Replay_setup_additive_approximation_seconds": 32653395.981894102,
+      "extra_setup_wall_seconds_per_case_assumed": 0.22643706666228053,
+      "scope": "Illustration from one1074-step source workload; not a deadline/upper bound or measured distinct-lineup throughput."
+    }
+  ],
+  "limits": [
+    "One sequential1->2->3 experiment; no randomized repeated process-count trials or confidence interval.",
+    "Warm pipeline includes restore, Python validation/digest and initial evidence IO; per-loop wall/CPU are separately recorded.",
+    "VM construction and config load are per worker and excluded from warm throughput; parent cold group total includes them.",
+    "OS file cache was already warm. Active desktop and research AVD were not paused; max CPU MHz is nominal CIM metadata.",
+    "Fresh lineup parse/init cost was timed once per worker; additive search estimates do not include all future lineups, extra builders, heavy summons or full per-case trace writes.",
+    "Only1/2/3 processes were measured; do not project scaling to8/16 workers or claim GPU acceleration.",
+    "Six cards is this worked example, not a universal formation capacity. Candidate acquisition/ownership/legal restrictions remain source specific.",
+    "Same two tapes are a controlled comparison, not representative RNG sampling or a win-rate estimate."
+  ],
+  "new_analysis_VM_or_ADB_or_Git_operations": 0
+}

@@ -23,6 +23,12 @@
 
 本次儀表批只建立A–H總覽及C的主驗收口徑，**不新增任何通過門檻、native運行或實服驗證**。已另完成304／311光環四檔的正式提升，見[光環生命週期](native-extra-aura.md)；那批增加E的指定子域，未解除任意initial extra阻擋。
 
+### 2026-11-01週六魔王批：推進B／H子域，整體0／8不變
+
+新增[週六條件評級](saturday-boss-evaluation.md)、[取得來源v6](saturday-boss-acquisition.md)、[四卡機制](saturday-four-cards.md)及[算力實測](native-boss-performance.md)。2個真源基準加44個規格化替換條件完成；18次性能重播是同一條件重複，不另增加遊戲覆蓋。三次穩定商城快取把勢力包139個整卡與40個共用卡魂分域，V6／2888相對差集為王越65、于吉69、王平79、諸葛恪154；反向29卡也保留，不當成超集或保證獎勵。2888來源已過活動窗，四卡另在金券來源，並非當期可買或付費專屬。
+
+這批增加B的取得候選來源與H的可重現條件評級／搜尋算力子域；沒有閉合972個legacy及20個boss／mode producer，也未增加完整Prototype族驗收。寶庫／幻境寶庫typed商品來源仍待補，正式29項Unknown不升格。原始失敗、source版本、私有媒體及完整trace留本機，正式模型提供欄位與雜湊；沒有將ignored原始檔冒稱新clone已附帶。
+
 ## 模型如何執行
 
 主要後端現在是 [native_battle.py](../src/sanguo/native_battle.py)：在隔離的AArch64 CPU模擬器內執行已凍結 `libMyGame.so` 的原始戰鬥函數。卡牌、技能、狀態、目標選擇、數值、出場、死亡／墓地、召喚、複製、復活、兵法及判勝由原生程式處理，沒有把未翻譯的Python效果替換為空效果。
