@@ -62,6 +62,8 @@ Python IR目前只完整表達特定參數子case：34族有明確分支；快�
 
 全量能力探查另發現非空`extra_skills`入口有原生current-iterator生命週期阻擋，真正producer仍未閉合；公開runner現於啟動VM前明確拒絕非空`extra_skill_ids`。沒有用手寫迭代器或偽技能補通。這與已驗證的ExtraCard預置、銘文／符文槽及本批互動案例是不同入口，不將它們混算完整支援。見[靜態原因](native-extra-skill-block.md)與[preflight回歸](../evidence/full-model-extra-skill-block-20261031.json)。
 
+補充[兩個Prototype499的用途審計](native-null-skill-499.md)：原生銘文候選載入器明確排除ID1145／1146，兩份52表卻都缺相應Inscription條目；工廠null與候選排除已證，真正producer仍Unknown，沒有補noop或宣告契約C通過。這批只有靜態來源審核，沒有新增VM／實場效果覆蓋。
+
 ## 敵方關卡模型仍在完成
 
 快取共1012筆encounter、7340主要卡位、575預置特殊卡、449勝利條件。每張敵卡保留encounter／slot身份、原XML位置與覆寫，不回寫成玩家通用卡。

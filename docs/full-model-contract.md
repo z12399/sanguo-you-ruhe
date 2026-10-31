@@ -18,6 +18,8 @@
 
 接續[地牢零槽批](../evidence/full-model-rog-zero-slot-20261031.json)補正v1的合法空槽0支援域，另以v2保存八格原值並接原生七卡getter／前戰成本119。B層必須區分raw slot vector與壓縮Card vector，保留無兵法0，不能將未證負數或large64截成CardID。真來源bridge完整必要私有欄留本機，公開cache仍不是可獨立啟動的完整fixture；wire60不能代替live64尾部。原context的v1 sourcebinding不自動接受v2，這個子域也沒有使G／manual holdout、完整地牢或A至H整體通過。
 
+補充[兩個Prototype499的用途審計](native-null-skill-499.md)：原生銘文候選載入器明確排除ID1145／1146，兩份52表卻都缺相應Inscription條目；工廠null與候選排除已證，真正producer仍Unknown，沒有補noop或宣告契約C通過。這批只有靜態來源審核，沒有新增VM／實場效果覆蓋。
+
 審計日期：2026-10-31。範圍是凍結0.43.3／102 XML與現有程式，不代表0.43.3.18熱更新或伺服器完整規則。機器可讀矩陣見[全域差距審計](../evidence/full-model-gap-audit-20261031.json)；既有可運算案例見[可執行模型](executable-model.md)，原生依據見[機制證據](native-battle-mechanics.md)。
 
 本契約涵蓋全快照的472筆卡牌模板、4,261筆技能及125個Prototype族。472含同名、敵方、召喚及特殊記錄，不能當作472名玩家可用武將。原始type代碼0／2／3分別有194／32／246筆，角色分類仍須來源綁定。

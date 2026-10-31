@@ -187,3 +187,8 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 [固定輸入](../models/native-magic-damage-0433-v1.json)與[4項測試](../tests/test_native_magic_damage.py)保存12次完整原生終點、6次獨立API差分及1組checkpoint精確觀測重播。首輪錯窗失敗、run002實跑test來源與現comment-only AST相等界線，以及兩次peer的範圍／觀測欄位澄清，均保存在[整合收據](../evidence/full-model-magic-integration-20261031.json)。原始65份引用、23個完整函數與12段指令已獨立窄審；本次文件整合不重跑VM或該整批核對。
 
 只覆蓋所列SkillID、空條件、單目標、固定成功亂數帶及非致死首次施放；未將低層繞入口、exec入口或同一終局HP當完整效果證明。原生core、兩份配置及正式129來源／226斷言／29Unknown／6觀測不變，E／F整體、實服及server等價仍未驗收。
+
+
+## Prototype499兩ID的靜態用途審計（2026-10-31）
+
+補充[兩個Prototype499的用途審計](native-null-skill-499.md)：原生銘文候選載入器明確排除ID1145／1146，兩份52表卻都缺相應Inscription條目；工廠null與候選排除已證，真正producer仍Unknown，沒有補noop或宣告契約C通過。這批只有靜態來源審核，沒有新增VM／實場效果覆蓋。來源為[原生／XML收據](../evidence/native-null-skill-499-0433-20261031.json)及[整合審核](../evidence/full-model-null-skill-499-integration-20261031.json)，使用原包與快取候選兩份52表，各版本分開保留。正式129來源／226斷言／29Unknown／6觀測不變。

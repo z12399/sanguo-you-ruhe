@@ -29,6 +29,8 @@
 
 [全配置能力查詢](docs/native-capabilities.md)再覆蓋477模板的2134個配置星域、4332次factory、365個裝備／造型及31組召喚候選；建立與引用閉包和效果覆蓋分開，2個499 null及213個閉包外ID不補noop。新[Def Replay](docs/native-def-replay.md)與[Expedition Replay](docs/native-expedition-replay.md)分別保留false／true原生出生路由及完整Card；後者已核current AT／HP從birth到首次draw保留，maxHP不套raw HP。非空初始extra技能仍有[明確阻擋](docs/native-extra-skill-block.md)。
 
+補充[兩個Prototype499的用途審計](docs/native-null-skill-499.md)：原生銘文候選載入器明確排除ID1145／1146，兩份52表卻都缺相應Inscription條目；工廠null與候選排除已證，真正producer仍Unknown，沒有補noop或宣告契約C通過。這批只有靜態來源審核，沒有新增VM／實場效果覆蓋。
+
 ## 資料範圍
 
 | 快照 | Card配置 | 原始Skill節點／唯一ID | Prototype | 圖鑑列名 |
