@@ -175,3 +175,11 @@ UI056顯示「陣容保存成功」、無兵法及119/124。原v1在`deck001`因
 另以這份已保存來源完成[匿名衍生fixture bridge](../evidence/rog-deckv2-real-bridge-20261031.json)：完整必要unknown只在私有outputs中傳入原writer／parser、assignment與getter；成本直接取已assignment狀態的原生七卡vector，得到119，與該次UI約束吻合。沒有把衍生body說成攔截server封包，沒有公開unknown值／個別hash，wire60也不冒稱live64尾部全等。原生context的v1 sourcebinding與條件範圍不自動擴到v2。
 
 本批[整合收據](../evidence/full-model-rog-zero-slot-20261031.json)只到保存編隊與前戰bridge；不含本次地牢戰鬥、scene診斷或posthoc，不建立manual holdout或完整模式通過結論。正式129／226／29Unknown／6觀測、`complete_mode=false`及server等價未知均不變。
+
+### 2026-10-31接續：第一場地牢事後校準
+
+[第一場實服地牢](live-rog-stage001-posthoc.md)已取得7張玩家／8張敵卡、256B亂數帶及原始兵法來源。原定先切手動再固定預測的計畫未能執行：未裝兵法的畫面僅有x2／跳過，場面快照另以scene graph的`invalid_pointer`拒絕。預註冊保持原樣，沒有完整輸入gate或forecast產物，預熱worker後來依原15分鐘上限失敗；不把這次當保留驗證成功。
+
+後續明示事後運算，保留玩家無兵法、敵方兵法1／Lv60／gate4，未改Card、tape或command。原生582步終局及checkpoint重播的完整暴露trace／四組觀測／離線終局decoder一致；錄影原幀顯示UI13、玩家「失敗」、城牆0／7584，以及六張場上卡的12個AT／HP數字和位置，均吻合。這是有限可見約束；沒有live完整terminal、逐事件、RNG／狀態／佇列或maxHP驗證。max80僅依該ELF成功Rog路徑的新Logic constructor，實機上限未讀成功，保持條件限制。
+
+[結算路由](native-rog-end-route.md)另證正常Rog敗北仍可送End，非零aux路由另有跳過分支。後採原值15／0、回頁及重新進場的相等公開cache均不證明第一戰當時路由、封包或server未改；跨層、命數與結算更新保持Unknown。此批原生與影像由不同代理審核，錄影完整解碼退出0但有DTS警告，原失敗、時間與媒體均保留。完整版本見[整合收據](../evidence/full-model-rog-stage001-calibration-integration-20261031.json)，正式data計數及全模型未完成狀態不變。

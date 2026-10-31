@@ -173,3 +173,9 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 | [真來源離線bridge](../evidence/rog-deckv2-real-bridge-20261031.json) | 已保存cache→匿名derived fixture→原writer／parser／assignment／七卡getter；原生成本119對單一UI約束，Common成本域實際讀0次，不是完整Common Load或serverbody |
 
 未知scalar／兩日期／opaque／Card3a與尾欄只保私有輸入結果，不公開值或個別hash。原context綁v1來源，未因v2出現而自動放寬；正式129／226／29Unknown／6觀測、完整模式未完成及server等價未知均維持。
+
+## 2026-10-31：第一場地牢事後校準及結算路由
+
+[實戰校準收據](../evidence/live-rog-stage001-posthoc-calibration-20261031.json)保留實際7對8初始Replay、256B tape、原兵法、582步及checkpoint重播，與原影片的UI13、敗北、0／7584及六張場上卡值／位置吻合。原生與視讀分別獨立審核；max80僅靜態條件，完整terminal／逐事件／RNG／狀態／佇列未驗。原[預註冊](../evidence/live-rog-stage001-preregistration-20261031.json)不修改，[計畫偏差](../evidence/live-rog-stage001-policy-deviation-20261031.json)明列手動流程未成立與scene快照錯誤，不將事後吻合當forecast。
+
+[RogEnd路由證據](../evidence/native-rog-end-route-0433-20261031.json)分開正常mode15敗北send、aux非零跳過及回頁Get流程；後採15／0並不證明首戰當時路由或server是否接受End。原媒體／失敗／時間均留本機，DTS警告未清除或掩蓋；版本及界線集中於[本批整合](../evidence/full-model-rog-stage001-calibration-integration-20261031.json)。正式data計數不變，完整遊戲與地牢模式仍未完成。

@@ -72,3 +72,7 @@ context持續標示 `DerivedVerified=False`、`server_response_received_verified
 根代理對第二場魔王的**稍後**完整八short來源，另產生990B derived anonymous body。獨立離線審核重新pure轉換、獨立解完990B且所有欄位一致：六張玩家來源卡、三張敵卡、八時間值及256B tape。這個真來源的Card3a／BP60／Dialog／source RNGposition皆0，非零域仍依另一份人工證據；沒有初始化或run，沒有捕獲真server packet，也沒有丟掉boss tuple改跑普通終局。原先預測、終局對照與早期缺失時間欄均未改寫。
 
 各來源、獨立審核、實作測試及原始失敗分層保存；這一批文件整合沒有跑VM、實讀process或操作帳號。後續布陣、對局與跨層若取得新證據，應另立批次，不接到本批截止點冒稱已驗收。
+
+## 後續獨立批次：第一場事後校準
+
+[第一場地牢戰鬥](live-rog-stage001-posthoc.md)已另立實際Replay／原生運算／影像對照：UI13敗北、城牆0／7584及六個場位的AT／HP吻合。原定手動保留流程未成立，場面讀取拒絕且max80保持條件值，因此仍是posthoc；本頁較早批次的截止點、null與來源hash不回標。結算後cache的相等觀測亦沒有使跨層server規則完成。

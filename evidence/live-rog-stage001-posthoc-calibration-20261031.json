@@ -1,0 +1,376 @@
+{
+  "schema_version": "1.0",
+  "id": "live-rog-stage001-posthoc-calibration-20261031",
+  "assembly_status": "final_after_separate_native_and_visual_reviews",
+  "prepared_at_utc": "2026-10-31T14:08:31.229000+00:00",
+  "classification": "posthoc visible constraints; never forecast/holdout success",
+  "source_artifacts": [
+    {
+      "file": "outputs/continuous-model-20261031/rog-stage001-controlled002.mp4",
+      "bytes": 186074372,
+      "sha256": "d9f11f8e77dbe7d57748c6ec3b3e0d60a330df1492ec6840ace086567c068f6a"
+    },
+    {
+      "file": "outputs/continuous-model-20261031/rog-stage001-controlled002.mp4.manifest.json",
+      "bytes": 4768,
+      "sha256": "a396c84c1cea8ad656829c101e7f6f418abb6cf1e0de7e5b5dc801eac15469fd"
+    },
+    {
+      "file": "outputs/continuous-model-20261031/rog-stage001-video-check001/media-check.public.json",
+      "bytes": 4121,
+      "sha256": "52d4350cc090fb4498a9231b2d591b587344ed63c9247b064131e310515d88a7"
+    },
+    {
+      "file": "outputs/continuous-model-20261031/rog-stage001-video-check001/end-215.png",
+      "bytes": 1847148,
+      "sha256": "0024b89903b9c2968771f245b741defe2ca78e0d05004e5001717af33ff291b8"
+    },
+    {
+      "file": "outputs/continuous-model-20261031/rog-stage001-video-check001/end-216.png",
+      "bytes": 2030849,
+      "sha256": "2407a4f23e63c6f52e3e221091f9169fe90dc245b393e54be71b48efb47d8d1c"
+    },
+    {
+      "file": "outputs/continuous-model-20261031/rog-stage001-video-check001/frame-220.png",
+      "bytes": 1483856,
+      "sha256": "044a5b6fe249aef3f478aa898aa4975027913ec9fafc768daa2ec8f93d1291b4"
+    },
+    {
+      "file": "outputs/rog-stage001-posthoc-20261031/run001/result.public.json",
+      "bytes": 13911,
+      "sha256": "d083eeda886850e6bf1966b84a859021764ab31a7e509d14c9fbd67c742fe102"
+    },
+    {
+      "file": "outputs/rog-stage001-posthoc-20261031/run001/native-receipt-first.local.json",
+      "bytes": 166627,
+      "sha256": "7bb7c1f0ae6cb04475fdbf0e46d6badd4340195ede8bf4a581fb7d8366dd8793"
+    },
+    {
+      "file": "outputs/rog-stage001-posthoc-20261031/run001/trace-first.local.json.gz",
+      "bytes": 110851,
+      "sha256": "437f7770b1560876fa94ee90e0c37e6638688be51e4856b57e6867ebc0100dd8"
+    },
+    {
+      "file": "outputs/rog-stage001-posthoc-20261031/run001/trace-checkpoint-replay.local.json.gz",
+      "bytes": 110851,
+      "sha256": "437f7770b1560876fa94ee90e0c37e6638688be51e4856b57e6867ebc0100dd8"
+    },
+    {
+      "file": "outputs/rog-stage001-posthoc-20261031/run001/terminal-model-logic.public.json",
+      "bytes": 12076,
+      "sha256": "ec2b9ac72291cec9d3ae905833704036bb5a7db40e354b42418b3b567b772234"
+    },
+    {
+      "file": "evidence/live-rog-stage001-policy-deviation-20261031.json",
+      "bytes": 2665,
+      "sha256": "4306d896665e153b8cbb8e498eff475406875badfee24bc34499f94b5b2e4e6d"
+    },
+    {
+      "file": "outputs/rog-stage001-posthoc-20261031/run001/independent-native-audit.public.json",
+      "bytes": 5612,
+      "sha256": "296f3db953a61ebe408f695a6d07b840b957eb893547c000063b7bfbc6d513e9"
+    },
+    {
+      "file": "outputs/continuous-model-20261031/rog-stage001-video-check001/independent-visual-audit.public.json",
+      "bytes": 12960,
+      "sha256": "d984afc2f2502beb5e51b8bc01448501c452a1ce35df88aa9377f7fc44fdf78a"
+    },
+    {
+      "file": "outputs/rog-stage001-posthoc-20261031/run001/input-bound.public.json",
+      "bytes": 10758,
+      "sha256": "0b4622ddf988d3edae5e2a4f4c42f036fbfa05ac776c83b2f4a874c9f45d6f24"
+    },
+    {
+      "file": "outputs/rog-stage001-posthoc-20261031/run001/max-turn-policy.public.json",
+      "bytes": 1122,
+      "sha256": "a97418d08af633c5ed0ac310d8b37778cd08185e662cb7d9fafea4e61b2bf7ff"
+    },
+    {
+      "file": "docs/live-rog-stage001-posthoc.md",
+      "bytes": 5335,
+      "sha256": "875eec4b9fa71484a7a3ba5216248ac91fb110e1f95466dbb2eeca8e1270fd45"
+    }
+  ],
+  "prospective_policy": {
+    "eligible": false,
+    "forecast_created_or_published": false,
+    "manual_holdout_established": false,
+    "failed_live_scene_read_used_as_initial_battle_state": false,
+    "source_or_prereg_rewritten": false
+  },
+  "native_scope": {
+    "initial_source_cards": [
+      7,
+      8
+    ],
+    "tape_bytes": 256,
+    "commands": [],
+    "own_strategy_id": 0,
+    "enemy_strategy": {
+      "id": 1,
+      "level": 60,
+      "round_gate": 4
+    },
+    "route": "rog_start",
+    "boss_initialization": null,
+    "max_native_turns": 80,
+    "live_max_native_turns_verified": false,
+    "max80_classification": "static conditional only",
+    "DateTime_JSON_keys": 6,
+    "raw_native_DateTime_shorts_retained": 8,
+    "source_raw_8short_time": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "missing_values_filled_or_tape_changed": false,
+    "microsteps": 582,
+    "checkpoint_exposed_trace_and_four_observations_equal": true,
+    "source_live_Card64_tail_reconstructed": false,
+    "full64_vector_check_scope": "native-parsed Card vector to VM initializer copy only; not live tail4 reconstruction",
+    "native_turn_internal_model_only": 26,
+    "native_phase_model_only": 4,
+    "terminal_RNG_position_model_only": 168,
+    "all_of_these_model_fields_visually_verified": false
+  },
+  "visible_constraints": {
+    "source_frames": [
+      "end-215.png",
+      "end-216.png"
+    ],
+    "UI_round": 13,
+    "walls": {
+      "down": 0,
+      "up": 7584
+    },
+    "card_rows": [
+      {
+        "visible": {
+          "side": "up",
+          "position": 0,
+          "UI_card_name": "鮑三娘",
+          "attack": 1130,
+          "hp": 3241
+        },
+        "model_card_id": 108,
+        "model_position": 0,
+        "model_attack": 1130,
+        "model_hp": 3241,
+        "position_attack_hp_equal": true,
+        "numeric_CardID_printed_in_image": false
+      },
+      {
+        "visible": {
+          "side": "up",
+          "position": 1,
+          "UI_card_name": "周倉",
+          "attack": 746,
+          "hp": 3085
+        },
+        "model_card_id": 135,
+        "model_position": 1,
+        "model_attack": 746,
+        "model_hp": 3085,
+        "position_attack_hp_equal": true,
+        "numeric_CardID_printed_in_image": false
+      },
+      {
+        "visible": {
+          "side": "up",
+          "position": 2,
+          "UI_card_name": "劉備",
+          "attack": 1034,
+          "hp": 6315
+        },
+        "model_card_id": 9,
+        "model_position": 2,
+        "model_attack": 1034,
+        "model_hp": 6315,
+        "position_attack_hp_equal": true,
+        "numeric_CardID_printed_in_image": false
+      },
+      {
+        "visible": {
+          "side": "up",
+          "position": 3,
+          "UI_card_name": "黃月英",
+          "attack": 3528,
+          "hp": 5200
+        },
+        "model_card_id": 106,
+        "model_position": 3,
+        "model_attack": 3528,
+        "model_hp": 5200,
+        "position_attack_hp_equal": true,
+        "numeric_CardID_printed_in_image": false
+      },
+      {
+        "visible": {
+          "side": "up",
+          "position": 4,
+          "UI_card_name": "張苞",
+          "attack": 854,
+          "hp": 5100
+        },
+        "model_card_id": 206,
+        "model_position": 4,
+        "model_attack": 854,
+        "model_hp": 5100,
+        "position_attack_hp_equal": true,
+        "numeric_CardID_printed_in_image": false
+      },
+      {
+        "visible": {
+          "side": "down",
+          "position": 0,
+          "UI_card_name": "王平",
+          "attack": 685,
+          "hp": 330
+        },
+        "model_card_id": 79,
+        "model_position": 0,
+        "model_attack": 685,
+        "model_hp": 330,
+        "position_attack_hp_equal": true,
+        "numeric_CardID_printed_in_image": false
+      }
+    ],
+    "failure_popup": {
+      "source_frame": "frame-220.png",
+      "visible_label": "失敗",
+      "matches_player_defeat": true
+    },
+    "numeric_card_identity_scope": "model IDs are model fields; image names/positions/numbers do not display numeric IDs",
+    "simultaneous_full_terminal_VM_claimed": false,
+    "exact_native_phase_observed": false,
+    "frame220_card_statistics_used": false,
+    "numeric_template_IDs_independently_read_from_UI": false,
+    "same_name_variants_do_not_establish_unique_identity": true
+  },
+  "unobserved_live_terminal": {
+    "queue": null,
+    "RNG_position": null,
+    "statuses": null,
+    "full_skill_vector": null,
+    "graveyard": null,
+    "full_VM_state": null,
+    "max_turns": null
+  },
+  "media_quality": {
+    "duration_seconds": 599.807811,
+    "ffprobe_exit": 0,
+    "full_decode_exit": 0,
+    "clean_warning_free_decode": false,
+    "nonmonotonic_DTS_lines": 1297,
+    "other_stderr_lines": 0,
+    "frame_time_scope": "215/216/220 are requested extraction locators, not proof of precise physical event intervals",
+    "repeat_summary_lines": 7,
+    "stderr_lines": 1304,
+    "audio_stream_count": 0,
+    "new_decode_or_frame_generation_in_this_finalization": false
+  },
+  "independent_reviews": {
+    "native": {
+      "artifact": {
+        "file": "outputs/rog-stage001-posthoc-20261031/run001/independent-native-audit.public.json",
+        "bytes": 5612,
+        "sha256": "296f3db953a61ebe408f695a6d07b840b957eb893547c000063b7bfbc6d513e9"
+      },
+      "reviewer": "runtime_mechanics",
+      "method": "saved input/pure converter/native receipt/two trace gzip/four observations/static max policy; no VM or device rerun",
+      "status": "no_blocker_in_stated_conditional_posthoc_scope",
+      "second_terminal_view_scope": "Runner explicitly asserts first and second view equality after checkpoint restore; public result records it. No second standalone terminal view file is supplied."
+    },
+    "visual": {
+      "artifact": {
+        "file": "outputs/continuous-model-20261031/rog-stage001-video-check001/independent-visual-audit.public.json",
+        "bytes": 12960,
+        "sha256": "d984afc2f2502beb5e51b8bc01448501c452a1ce35df88aa9377f7fc44fdf78a"
+      },
+      "reviewer": "executable_roster",
+      "method": "three original-resolution PNGs, existing media check and finite model projection; no VM/device or pixel publication",
+      "visible_constraint_groups": {
+        "visible_cards": 6,
+        "attack_hp_numbers": 12,
+        "spatial_columns": 6,
+        "UI_round": 13,
+        "wall_hp": {
+          "down": 0,
+          "up": 7584
+        },
+        "outcome": "down_defeat; model winner up",
+        "all_listed_visible_constraints_equal": true,
+        "IDs_directly_read_from_UI": 0
+      },
+      "full_terminal_or_ID_uniqueness_claimed": false
+    }
+  },
+  "privacy": {
+    "account_header_transcribed": false,
+    "raw_UIDs_or_live_addresses_published": false,
+    "raw_media_copied_into_Git": false,
+    "new_device_or_UI_operations": false
+  },
+  "acceptance": {
+    "visible_constraint_match_after_reviews": true,
+    "forecast_success": false,
+    "max80_live_verified": false,
+    "full_terminal_live_state_verified": false,
+    "complete_Rog_mode": false,
+    "formal_Unknown_rules_changed": false,
+    "new_strategy_recommendation": false
+  },
+  "finalized_at_utc": "2026-10-31T14:15:38.126190+00:00",
+  "status": "posthoc_finite_visible_constraints_match",
+  "chronology": {
+    "native_calculation_started_at_utc": "2026-10-31T13:59:27.807234+00:00",
+    "native_calculation_finished_at_utc": "2026-10-31T14:00:10.819053+00:00",
+    "policy_receipt_recorded_at_utc": "2026-10-31T14:03:27.157200+00:00",
+    "policy_receipt_recorded_after_native_calculation": true,
+    "classification_basis": "manual holdout gate was not met and parent directed posthoc classification; return-to-mode observation is context, while policy document write time proves neither battle end time nor forecast publication"
+  },
+  "formal_data_status": {
+    "sources": 129,
+    "claims": 226,
+    "Unknown_rules": 29,
+    "battle_observations": 6,
+    "formal_data_files_modified": false,
+    "rules_auto_upgraded_to_Verified": false
+  },
+  "finalization_operations": {
+    "native_VM_runs": 0,
+    "process_or_device_reads": 0,
+    "UI_actions": 0,
+    "frozen_source_or_original_prediction_or_prereg_modified": false,
+    "general_docs_modified": false,
+    "stage_or_commit": false
+  },
+  "preserved_drafts": [
+    {
+      "file": "outputs/rog-stage001-posthoc-20261031/calibration-receipt.draft.public.json",
+      "bytes": 7897,
+      "sha256": "9cf6ed73dcdea16db68b2b97294abc3c041b8b7658d142d9792104843bc1cf1b"
+    },
+    {
+      "file": "outputs/rog-stage001-posthoc-20261031/live-rog-stage001-posthoc.draft.md",
+      "bytes": 2011,
+      "sha256": "e90f5f03d031c1e948cb24e2186932fe46e38bb37680c0e849b053a0437eec7a"
+    }
+  ],
+  "limits": [
+    "This is a posthoc finite-visible-constraint match; no forecast/holdout success, fitting validation, or complete Rog mode acceptance.",
+    "Initial Replay completed but scene_graph invalid_pointer remains; no successful initial live battle state or live max-turn value is supplied.",
+    "max80 remains a specified static conditional even though the ending round matches.",
+    "Six positions/twelve AT-HP numbers/round/two walls/defeat label are compared; full terminal queues, RNG, statuses, deck/hand/grave and maxHP/base values are unobserved.",
+    "The two unobscured frames and defeat modal are separate visual sources, not a complete simultaneous native terminal capture.",
+    "Numeric CardIDs belong to source/model and config bindings, not numbers printed in the UI; same-name variants and art do not prove unique identity or trigger origin.",
+    "The recorded video has nonmonotonic-DTS warnings; requested seek seconds are locators, not precise physical game clocks.",
+    "Checkpoint trace and observer equality is not full VM byte equality or an independent second-VM experiment.",
+    "Original raw media remain local; no player header, raw UID or live address is published."
+  ]
+}

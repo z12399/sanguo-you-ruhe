@@ -12,6 +12,8 @@
 
 後續[復活／複製](native-revive-copy.md)完成指定實例繼承及鎮魂差分；[地牢狀態](native-rog-state.md)完成六種response解析、置換與編隊查詢，沒有推定server初始抽樣、命數、跨層HP或費用。Replay時間亦更正為八個原生short，原JSON仍只有六鍵；這些是新增子域與來源修正，均不使A至H整體通過。
 
+第一場地牢另有[事後可見約束校準](live-rog-stage001-posthoc.md)：13回合敗北、城牆及六張場上卡值／位置吻合，原定手動保留計畫未成立，scene快照失敗與max80條件限制保留。它沒有通過完整G，也未使本頁歷史矩陣或跨層server規則升格。
+
 再新增[地牢有源初選／context](live-rog-calibration.md)及[裸wire codec](native-wire-replay.md)。前者只到八張卡包與045空布陣，原三getter的50／18800／124仍有Common投影、RoleExp版本及server未知條件；後者只使更多wire欄位可表達，實來源990B沒有初始化或run。公開cache缺私有必要欄，不能當完整RogInfo來源；UI槽位／cap也不能替代全部模式合法性。新來源及軟體子域不使A至H整體通過，正式29Unknown不變。
 
 接續[地牢零槽批](../evidence/full-model-rog-zero-slot-20261031.json)補正v1的合法空槽0支援域，另以v2保存八格原值並接原生七卡getter／前戰成本119。B層必須區分raw slot vector與壓縮Card vector，保留無兵法0，不能將未證負數或large64截成CardID。真來源bridge完整必要私有欄留本機，公開cache仍不是可獨立啟動的完整fixture；wire60不能代替live64尾部。原context的v1 sourcebinding不自動接受v2，這個子域也沒有使G／manual holdout、完整地牢或A至H整體通過。
