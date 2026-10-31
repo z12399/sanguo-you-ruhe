@@ -75,6 +75,10 @@ def validate_scenario(scenario):
             raise NativeScenarioError("extra_skill_ids must be an explicit ordered array")
         for identifier in spec["extra_skill_ids"]:
             _integer(identifier, 1, (1 << 31)-1, "extra_skill_ids")
+        if spec["extra_skill_ids"]:
+            raise NativeScenarioError(
+                "Blocked nonempty extra_skill_ids: original initExtraSkill requires a valid current-skill "
+                "iterator; a supported pre-battle producer is unresolved")
         if spec["strategy"] is not None:
             _exact(spec["strategy"], {"id", "level", "round_gate"}, side + ".strategy")
             for key, minimum in (("id", 1), ("level", 1), ("round_gate", 0)):

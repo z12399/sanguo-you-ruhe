@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "initial_extra_skill_public_preflight_block",
+  "acquired_at_utc": "2026-10-31T12:23:12.385101+00:00",
+  "status": "fail_closed_preflight_passed",
+  "producer_status": "unresolved",
+  "original_native_core_changed": false,
+  "implementation": {
+    "file": "src/sanguo/native_runner.py",
+    "bytes": 8761,
+    "sha256": "37e57fd3dbaf26962b09ab70a888fca818da58e1093625f11bce35a6d8c60df0"
+  },
+  "tests": {
+    "file": "tests/test_native_runner.py",
+    "bytes": 6438,
+    "sha256": "9db68f92f5a1e72951569cc78bed799ade9f7584751689641ccfc714cf7be21a"
+  },
+  "test_log": {
+    "file": "outputs/native-extra-runner-preflight-tests001.log",
+    "bytes": 1437,
+    "sha256": "bd411cebe44a5a2c85b9bc16a776ffc946cadf3748341367cd2d6a1914c248ac"
+  },
+  "static_source_evidence": {
+    "file": "evidence/native-extra-skill-producer-block-0433-20261031.json",
+    "bytes": 23454,
+    "sha256": "a00e3a2e2ff1ea26ec0c438b5dd65ad18e328f7f535d8efa82f57f0f1a6db3b6"
+  },
+  "documentation": {
+    "file": "docs/native-extra-skill-block.md",
+    "bytes": 3667,
+    "sha256": "d241d10b15a0025d8975cae1271ba51ab852e4d59316ce1d8915792a3cac0fc3"
+  },
+  "previous_runner_source": {
+    "git_ref": "133a988",
+    "file": "src/sanguo/native_runner.py",
+    "bytes": 8503,
+    "sha256": "f7d5b21c4f5c3ed2d7ee2abd1b3daf966da5d4ae8184dea42014ce8cc5ffc11d"
+  },
+  "validation": {
+    "passed_test_methods": 8,
+    "new_negative_test_sides": [
+      "down",
+      "up"
+    ],
+    "backend_invocation_for_blocked_extra": false,
+    "new_positive_preplaced_extra_cards_case": true,
+    "new_tests_use_mock_backend": true,
+    "native_VM_rerun_for_this_preflight_batch": false,
+    "original_native_functions_independently_rehashed": 12
+  },
+  "independent_review": "runtime_mechanics read diff/8test log; verified rejection precedes backend and ExtraCard/equipment inputs remain distinct; no VM rerun.",
+  "behavior": "A nonempty extra_skill_ids vector is rejected explicitly before library/config initialization; empty arrays remain accepted.",
+  "scope": [
+    "Native initExtraSkill and unknown producer remain blocked, not repaired with an artificial iterator.",
+    "Original ExtraCard preplacement and inscription/rune paths remain separate; their true-native evidence comes from prior batches.",
+    "Public preflight does not claim the low-level NativeBattle method is newly supported or globally unreachable.",
+    "All original native failure bytes/results and earlier runner version remain available."
+  ]
+}

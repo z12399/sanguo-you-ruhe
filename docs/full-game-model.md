@@ -60,7 +60,7 @@ Python IR目前只完整表達特定參數子case：34族有明確分支；快�
 
 新增[豪氣與異常互動回歸](native-interactions-affliction.md)：兩配置各90個獨立原生API路由格，另8次完整自動對局（含2次checkpoint重播），7個新測試全部通過。實際鬼球caller對裸卡可落昏迷、對豪氣未落地；真正妖刃／鎮魂caller則能在豪氣卡上產生重傷／鎮魂。checked入口、unchecked入口與direct介入分開，沒有把低層API可通當一般技能可穿免疫。重施、0／負小值、封被動與選擇清除也有指定差分；神速、附身、死亡／復活繼承及整體E／F仍未驗收。詳見[本批整合收據](../evidence/full-model-interactions-integration-20261031.json)。
 
-全量能力探查另發現非空`extra_skills`入口有原生current-iterator生命週期阻擋，正在追查真正producer；沒有用手寫迭代器或偽技能補通。這與已驗證的ExtraCard預置、銘文／符文槽及本批互動案例是不同入口，不將它們混算完整支援。
+全量能力探查另發現非空`extra_skills`入口有原生current-iterator生命週期阻擋，真正producer仍未閉合；公開runner現於啟動VM前明確拒絕非空`extra_skill_ids`。沒有用手寫迭代器或偽技能補通。這與已驗證的ExtraCard預置、銘文／符文槽及本批互動案例是不同入口，不將它們混算完整支援。見[靜態原因](native-extra-skill-block.md)與[preflight回歸](../evidence/full-model-extra-skill-block-20261031.json)。
 
 ## 敵方關卡模型仍在完成
 

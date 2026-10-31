@@ -88,6 +88,24 @@ class NativeRunnerTests(unittest.TestCase):
         with self.assertRaises(NativeScenarioError):
             self.run_case(factory=forbidden)
 
+    def test_nonempty_extra_skills_are_blocked_before_any_backend_for_either_side(self):
+        def forbidden(*args, **kwargs):
+            self.fail("Backend must not start for an unresolved extra-skill producer")
+        for side in ("down", "up"):
+            value = deepcopy(self.scenario)
+            value["sides"][side]["extra_skill_ids"] = [21]
+            with self.subTest(side=side), self.assertRaisesRegex(NativeScenarioError, "current-skill iterator"):
+                self.run_case(value, factory=forbidden)
+
+    def test_preplaced_extra_cards_remain_distinct_from_blocked_extra_skills(self):
+        for side in self.scenario["sides"].values():
+            side["extra_cards"] = deepcopy(side["cards"])
+            side["cards"] = []
+        result = self.run_case()
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(Backend.instance.decks, ([], []))
+        self.assertEqual(Backend.instance.options["extra_cards"], ((1,), (2,)))
+
     def test_bootstrap_and_midbattle_failures_have_no_native_result(self):
         def failed_bootstrap(*args, **kwargs):
             raise NativeOracleError("unimplemented native import")
