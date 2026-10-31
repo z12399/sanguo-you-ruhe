@@ -1,3 +1,40 @@
+# 完整selected規格與每版本來源查詢
+
+目前`python -m sanguo.query`使用[bindings-v3](../models/native-readable-query-bindings-20261101-v3.json)，在固定[query3 parent](../models/native-readable-query-bindings-20261101-v2.json)之上，只增加已獨立接受的[C64](../models/prototype64-readable-spec-0433-v1.json)與[immutable ledger-v4](../models/prototype-readable-acceptance-20261101-v4.json)。完整selected-family為4／125；完整C與A–H仍未驗收。
+
+| 目前適用範圍 | 原包manifest | 快取候選manifest |
+| --- | ---: | ---: |
+| 原三族55／206／207 | 77 IDs | 77 IDs |
+| C64 | 52 IDs | 54 IDs |
+| 四族當版本適用 | 129 IDs | 131 IDs |
+| 四族distinct ID聯集 | 131 | 131 |
+
+6623、7063只在快取候選中；原包查它們回具體Unknown且不造configuration。`prototype 64`回整份兩profile原規格，另列目前manifest的適用IDs／數量，既不刪兩列求交集，也不補原包成54。131聯集不能當兩版通用已驗數量；其他121族不自動升格。
+
+[typed descriptor](../models/prototype64-manifest-selection-0433-v1.json)核對完整peer、每manifest原row／attributes／有序children及原ELF。C64完整spec沒有頂層ELF欄，因此由已在其source closure中的[歷史partial來源](../evidence/native-prototype64-prior-partial-source-20261101.json)讀明示library範圍；這不把舊partial時期改成full，也不以常量代填缺少的來源。兩版ID、attrs、param值／順序或來源hash不符均拒答。新增族也要求ledger的`accepted_full_spec`完整file／bytes／SHA與binding.source逐欄相等；不能只核spec_file路徑而接受矛盾底帳。
+
+這是一個額外typed-domain registry與一層composition；未支援mode／family、recursive parent或替換已接受原三族均拒絕。原`readable_query.py`／其tests、v2 binding與immutable-v3原bytes保留，新的實作為[manifest_domains.py](../src/sanguo/manifest_domains.py)及[manifest_readable_query.py](../src/sanguo/manifest_readable_query.py)。原77 IDs、取得來源v8、9個native_confirmed子條款與29項正式Unknown/null不變；只有Card65等原卡的C64接受註解新增，其raw配置／持有／取得資料不重寫。
+
+```powershell
+$env:PYTHONPATH = 'src'
+$env:PYTHONIOENCODING = 'utf-8'
+python -m sanguo.query prototype 64
+python -m sanguo.query skill 6623
+python -m sanguo.query skill 6623 --manifest evidence/client-resources/game-google-0.43.3/manifest.json
+python -m sanguo.query skill 7063
+python -m sanguo.query prototype 207
+python -m unittest discover -s tests -p test_manifest_readable_query.py -v
+```
+
+query4草稿的17項純測試、12次child CLI與fresh-portability屬自己的時期；正式路徑的測試／CLI／fresh來源另記提升QA，不把草稿執行回標。此入口不執行原生戰鬥、不讀帳號／網路，也不因查詢接受而宣告server等價、有效技能向量、合法養成或全遊戲驗收。下列query3／query2原文保留其當時預設binding、計數與執行數字，不能當目前四族結果。
+
+query4首次正式路徑、完整ref守門修正前的執行時期：17項純測試全通（unittest 7.793秒；外層monotonic量測7.781秒另存，不將不同計時器數值合併），真正`python -m sanguo.query`完成兩manifest的12次child CLI（9答案／3拒絕）。新fresh只使用正式module／bindings，ignored、ELF、optionalVM、VM constructor、process／network的讀取或嘗試均0；原包129／快取131、C64 52／54及global union131各自核對。沒有新native／UI／帳號操作；原C64機制與draft查詢時期沒有重跑或回標。
+
+接續的來源一致性稽核保留了修正前7個正式檔原bytes：人工重pin一份只改64.accepted_full_spec SHA的矛盾ledger，舊facade仍接受；這不是原081c底帳有誤。新增完整ref等值守門後，同一份人工輸入明確拒絕，另測file／bytes／SHA、缺失、額外欄與錯型別。修正後18項純測試全通（27.357秒），兩manifest的64／6623／7063共6次真正CLI及fresh零ignored／ELF／VM／process／network另屬新時期。原17項、12CLI與其source／反例全部保留，沒有重跑任何原生對局或回寫舊QA。
+
+<details>
+<summary>query3原文：3族／77IDs及其更早query2歷史，保持原9080B內容</summary>
+
 # 完整selected規格與當期來源查詢
 
 目前`python -m sanguo.query`使用[bindings-v2](../models/native-readable-query-bindings-20261101-v2.json)，固定綁定[immutable ledger-v3](../models/prototype-readable-acceptance-20261101-v3.json)、[C55](../models/prototype55-readable-spec-0433-v1.json)、[C206](../models/prototype206-readable-spec-0433-v1.json)、[C207](../models/prototype207-readable-spec-0433-v1.json)及原[取得來源v8](../models/saturday-boss-acquisition-20261101-v8.json)。C層是3／125個完整selected-family；精確SkillID為18＋11＋48＝77。這不改[9項native_confirmed子條款](evidence-query.md)，亦不改29項正式Unknown/null；三者是不同證據單位。
@@ -74,5 +111,7 @@ v8的7個正銘文ID只因真正`GeneralRewardInfo+90 → getSkillConfig`consume
 最終16項純測試涵蓋兩manifest完整規格／精確SkillID、未選同族、900影子、第三版本／錯ELF、配置attrs／params改變、source hash與獨立review錯配、部分族及ledger漏綁、9子條款／29Unknown不變、Card與CardPiece、名字接點不升效果、返回值不污染來源、拒未使用選項、CLI拒覆寫／正式data路徑，以及空parent來源清單不能繞過指紋。草稿003的16項純測試全通，13.834秒；正式提升另跑16項，12.298秒，並完成10個正式CLI實問／拒絕案例。兩個執行時期各自保留來源及收據，沒有回標或為文字修正重跑。查詢實例只讀本機來源，不需libMyGame.so或Unicorn。
 
 正式提升新增`src/sanguo/readable_query.py`、獨立bindings、正式16項純測試與本頁；既有`query.py`只換新class import、加入prototype整數選項及選用新bindings。舊`query_facade.GameQuery`保留v1父類，`native_evidence.py`、base bindings、data、主CLI與readiness原樣。正式來源／路徑／CLI與bindings時期另存收據，未將草稿答案回標為正式新版執行。
+
+</details>
 
 </details>

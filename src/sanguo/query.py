@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 from .game_catalog import GameCatalog, RUNTIME_MANIFEST
 from .native_evidence import NativeEvidenceError
-from .readable_query import ReadableGameQuery as GameQuery
+from .manifest_readable_query import ManifestReadableGameQuery as GameQuery
 
 
 def main(argv=None):
@@ -30,7 +30,7 @@ def main(argv=None):
             if not re.fullmatch("0|[1-9][0-9]*", identifier):
                 raise NativeEvidenceError("canonical_decimal_integer_identifier_required")
             identifier = int(identifier)
-        bindings = "models/native-readable-query-bindings-20261101-v2.json"
+        bindings = "models/native-readable-query-bindings-20261101-v3.json"
         query = GameQuery(GameCatalog(args.manifest, repo_root=ROOT), ROOT, bindings)
         answer = query.query(args.kind, identifier, **({"star": args.star} if args.kind == "card" else {}))
         raw = (json.dumps(answer, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8")

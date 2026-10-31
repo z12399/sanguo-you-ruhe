@@ -1,0 +1,1792 @@
+{
+  "schema_version": 1,
+  "prototype": 64,
+  "native_class": "ActiveSkillCopyAttribute",
+  "title": "屬性參照覆寫：当前AT／HP與自身base上限",
+  "created_at_utc": "2026-10-31T17:53:33.905031+00:00",
+  "spec_status": "Partial",
+  "full_spec_accepted": false,
+  "complete_family_numerator_increment": 0,
+  "selected_catalog": {
+    "file": "outputs/prototype64-readable-spec-20261101/prototype64-catalog001.public.json",
+    "bytes": 320582,
+    "sha256": "82701d4d2c07b7bc83af417546fb7f628b80ba888bad921f4a711438c0165be3"
+  },
+  "profiles": [
+    {
+      "name": "packaged",
+      "manifest": {
+        "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+        "bytes": 19777,
+        "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+      },
+      "selected_rows": 52,
+      "parameter_tuples": 37,
+      "parameter_domains": {
+        "p1": [
+          50,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "p2": [
+          0,
+          1,
+          2
+        ],
+        "p3": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          99,
+          999,
+          9999,
+          99999
+        ],
+        "p4": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "conditions": {
+        "a12": 4,
+        "a253": 2,
+        "": 42,
+        "d5": 1,
+        "d4": 1,
+        "d3": 1,
+        "d2": 1
+      },
+      "ConditionStar": {
+        "": 52
+      },
+      "Summon": {
+        "": 36,
+        "1": 16
+      }
+    },
+    {
+      "name": "runtime_candidate",
+      "manifest": {
+        "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+        "bytes": 31908,
+        "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+      },
+      "selected_rows": 54,
+      "parameter_tuples": 38,
+      "parameter_domains": {
+        "p1": [
+          50,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "p2": [
+          0,
+          1,
+          2
+        ],
+        "p3": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          99,
+          999,
+          9999,
+          99999
+        ],
+        "p4": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "conditions": {
+        "a12": 4,
+        "a253": 2,
+        "": 44,
+        "d5": 1,
+        "d4": 1,
+        "d3": 1,
+        "d2": 1
+      },
+      "ConditionStar": {
+        "": 54
+      },
+      "Summon": {
+        "": 38,
+        "1": 16
+      }
+    }
+  ],
+  "source_policy": {
+    "library": {
+      "external_locator": "E:\\sanguo-you-ruhe-local\\apk-resources\\native-static-20261031-2m6aobg0\\libMyGame.so",
+      "bytes": 19307264,
+      "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+    },
+    "native_core_sources": [
+      {
+        "file": "src/sanguo/native_battle.py",
+        "bytes": 70273,
+        "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+      },
+      {
+        "file": "src/sanguo/native_oracle.py",
+        "bytes": 17738,
+        "sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+      }
+    ],
+    "server_equivalence_verified": false,
+    "input_ownership_or_cultivation_legal": false,
+    "runtime_cache_is_selected_candidate": true,
+    "all_new_execution_offline": true,
+    "ADB_UI_Git_used": false
+  },
+  "constructor": {
+    "priority": 0,
+    "initial_counter": 99999,
+    "is_magic": true,
+    "is_active": true,
+    "prototype": 64,
+    "Summon": "original config flag through shared initialization; ctor byte15 initially0",
+    "full_code_ref": {
+      "file": "outputs/prototype64-readable-spec-20261101/prototype64-static002.public.json",
+      "bytes": 29628,
+      "sha256": "ba35c89fecec378998daca0054a9dec79e0ba1d20bb86389b0b6dba9a9d8f7d8"
+    }
+  },
+  "algorithm_order": [
+    "config and owner exist; at least2 params",
+    "p1 chance/cooldown check",
+    "read current ownHP/getAttack; construct thresholds fromp2",
+    "select candidate byp4; null returns",
+    "independent eligible AT/HP flags; no flag returns before condition",
+    "shared checkSkillCondition; success resets counter0",
+    "play native name/effect observations",
+    "read p3 cap; selected ConditionStar empty",
+    "AT setter then HP setter; same source BattleCard/skill"
+  ],
+  "parameters": {
+    "p1": {
+      "selected": [
+        50,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "le100": "Always one native RNG(100,1), succeeds when value<=p1, including p1=100 and no-target cases.",
+      "101_to199": "Strict counter>p1-100; no chance RNG. Counter grows via original execSkillCD and resets only successful condition path.",
+      "outside_selected": "200+ branches retained in full source but not runtime-validated here."
+    },
+    "p2": {
+      "0": "AT: ownHP threshold=-1, ownAT threshold=currentAttack.",
+      "1": "HP: ownHP threshold=currentHP, ownAT threshold=-1.",
+      "2": "Both flags eligible independently; candidate thresholds are ownHP/currentHP and AT=-1 via CSINV, not ownAttack. HighestHP candidate can have lowerAT."
+    },
+    "p3": "Positive selected integer cap. min(target.currentAttribute, signed32(own.attributeBase*p3)); no float rounding in this local chain. Missing fallback5 and ConditionStar multiplier are outside selected rows.",
+    "p4": {
+      "0": "First opposite-position candidate, state2 required; null yields no effect.",
+      "1": "Enemy field: nonnull,state2,HP>HPthreshold,AT>ATthreshold; highestAT ifp2=0 else highestHP.",
+      "2": "Own field same filtered selection, excluding owner pointer.",
+      "3": "Enemy highestAT ifp2=0 else highestHP without threshold prefilter; independent change flags still apply."
+    }
+  },
+  "target_ties_and_randomness": {
+    "tie": "Strict greater comparator keeps first tied card in native deque iteration order, not a random tie or CardID sort.",
+    "copy_selection_RNG_reads": 0,
+    "chance_RNG_reads": "one when selected p1<=100, zero for cooldown101..105",
+    "opposite_position_scope": "Native helper uses owner+10 position and live current/idle players. A matching non-state2 returns null; no fallback to a different lane is in the decoded helper."
+  },
+  "numeric_policy": {
+    "attack_current": "signed32(permanentAT+temporaryAT)",
+    "attack_write": "attackChangeTo(max(request,0)) writes permanentAT only; original temporaryAT is preserved and remains additive.",
+    "HP_write": "hpChangeTo(max(request,1)) writes currentHP, raises maxHP if needed, never lowers maxHP; HPBase unchanged.",
+    "eligible_AT": "target.getAttack>owner.getAttack and p2 in0/2",
+    "eligible_HP": "target.currentHP>=1 and >owner.currentHP and p2 in1/2",
+    "cap_can_lower_existing": "Eligibility compares target to own current attribute before cap. The resulting capped value can be below the prior own attribute.",
+    "healing_pipeline": "C64 calls hpChangeTo, not receiveHeal; Wound healing multiplier is bypassed on this tested chain. This is not damage immunity, revive or generic healing equivalence.",
+    "arithmetic": "AArch64 W-register signed32 comparisons/products; configured99999 overflow is documented with synthetic level8000/9000, not legal player cultivation."
+  },
+  "lifetime_identity": {
+    "new_Card_or_Skill_created_by_C64": false,
+    "metadata_copied_from_target": false,
+    "target_skills_or_afflictions_copied": false,
+    "base_stats_changed": false,
+    "own_tempAT_cleared_by_C64": false,
+    "automatic_C64_stat_expiry_installed": false,
+    "one_turn_bonus_clear": "Original temporaryAT clear only zeroes the independent tempAT slot; permanent copiedAT persists through that tested operation.",
+    "unknown": [
+      "C64-specific death/rebirth/reentry stat-reset combinations",
+      "True copy65-created C64 skill owner/flag/counter lifecycle",
+      "All dependent stat modifiers/aura/suppression/resistance interactions"
+    ]
+  },
+  "shared_trigger_contract": {
+    "source": {
+      "file": "outputs/prototype-readable-specs-20261101/prototype55-spec008.public.json",
+      "bytes": 90199,
+      "sha256": "cbcf88d33c9e3e1e5863ad2a660e6d6dd05162ea34358dc558bb5cbcf31801d7"
+    },
+    "use": "Only matching original shared source clauses are reused; C55-local native examples are not relabelled C64 runtime cases.",
+    "normal_active": "Shared outer phase0 positiveStun gate, inner notSummon/active, positive stealth+a4 skip except77; magic NoMagic4/type15 suppress regular path.",
+    "queued_entry": "Original Summon path virtual caller LR9d7500; natural Card104 Skill796 confirms C64 queue entry under its real inputs. Not all gate/status combinations tested here.",
+    "conditions": "Compiled native Conditions a12/a253/d2..5, with selected ConditionStar empty. Existing condition helper source is reused rather than text-only interpretation."
+  },
+  "criteria": {
+    "selected_definition_inventory": {
+      "status": "source_complete",
+      "result": "52 packaged /54 runtime selected rows, all four ordered parameters and actual references recorded; each XML snapshot separately pinned."
+    },
+    "local_parameter_formula": {
+      "status": "static_complete_in_selected_domain_native_bounded",
+      "result": "Selected p1 chance/cooldown, p2 attribute mode, p3 signed32 base cap and p4 target routes decoded. Representative original parameters execute under both profiles. Not every selected row has its own natural run."
+    },
+    "target_order_RNG": {
+      "status": "static_complete_native_bounded",
+      "result": "Native field-deque order, strict-first ties, separate chance RNG before candidate. p2=2 uses HP threshold and AT>-1, not both own thresholds. Opposite matches current position through actual current/idle side and state2."
+    },
+    "source_condition_and_trigger": {
+      "status": "partial",
+      "result": "Natural original active and queued-entry callers verified. a12/a253/d3 success and failures represented; d2/d4/d5 refer shared native condition evaluator. Full producer/copy and all actual common-gate combinations remain unaccepted."
+    },
+    "numeric_and_common_interactions": {
+      "status": "native_tested_partial",
+      "result": "Permanent/temp AT separation, cap-lowering, HP/max divergence, Wound bypass vs real-heal control, counter and one synthetic configured99999 signed32 overflow. Full affliction/other stat-reset producer combinations are not claimed."
+    },
+    "lifetime_identity_and_copy_producers": {
+      "status": "partial",
+      "result": "Original same owner/skill pointers retained through local calls; no Card/Skill clone occurs in C64. No C64-specific expiry is installed. True copied-new64 producer, death/rebirth and all independent modifier interactions remain unaccepted."
+    },
+    "independent_review": {
+      "status": "pending",
+      "result": "New full spec and bounded case package need independent review; no family numerator increment."
+    }
+  },
+  "primitive_cases": [
+    {
+      "profile": "packaged",
+      "case_id": "opposite_attack",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run001/packaged-opposite_attack.json.gz",
+        "bytes": 7099,
+        "sha256": "903b53d64c90132799be9dfcb7fb0d062f3384b7e9499d5592a8f379643a0753"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run001/summary.public.json",
+        "bytes": 4192,
+        "sha256": "c17aa0b34bc7fd85457b3347eccff3b2bd2c340d8312eddab0e74d7e11c13cdf"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg001.public.json",
+        "bytes": 16304,
+        "sha256": "7354b621ceb83b9b06f1c62dfb4bfc10a4829b7cc132bfd22b7803416abd56fb"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe001.py",
+        "bytes": 19749,
+        "sha256": "b91b70decec824571b8936738723ca0aa79020820e1fb99137450c315d1533a2"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "opposite_HP",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run001/packaged-opposite_HP.json.gz",
+        "bytes": 7224,
+        "sha256": "0aba831d3a250728cb2227757aa06811a9c4be332db97f82476578fae6d3570a"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run001/summary.public.json",
+        "bytes": 4192,
+        "sha256": "c17aa0b34bc7fd85457b3347eccff3b2bd2c340d8312eddab0e74d7e11c13cdf"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg001.public.json",
+        "bytes": 16304,
+        "sha256": "7354b621ceb83b9b06f1c62dfb4bfc10a4829b7cc132bfd22b7803416abd56fb"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe001.py",
+        "bytes": 19749,
+        "sha256": "b91b70decec824571b8936738723ca0aa79020820e1fb99137450c315d1533a2"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "enemy_attack_chance_pass_a253",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run001/packaged-enemy_attack_chance_pass_a253.json.gz",
+        "bytes": 7350,
+        "sha256": "bcf1c082c3fa70fe09bc67e2d2ead5eba6ae6c95efe1b74f325e2b1d8152aa33"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run001/summary.public.json",
+        "bytes": 4192,
+        "sha256": "c17aa0b34bc7fd85457b3347eccff3b2bd2c340d8312eddab0e74d7e11c13cdf"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg001.public.json",
+        "bytes": 16304,
+        "sha256": "7354b621ceb83b9b06f1c62dfb4bfc10a4829b7cc132bfd22b7803416abd56fb"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe001.py",
+        "bytes": 19749,
+        "sha256": "b91b70decec824571b8936738723ca0aa79020820e1fb99137450c315d1533a2"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "enemy_HP_first_tie",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run001/packaged-enemy_HP_first_tie.json.gz",
+        "bytes": 7253,
+        "sha256": "6c0c2b75316055fc80b73b450536654acdc1ccc82deee7f756b67d911f492726"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run001/summary.public.json",
+        "bytes": 4192,
+        "sha256": "c17aa0b34bc7fd85457b3347eccff3b2bd2c340d8312eddab0e74d7e11c13cdf"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg001.public.json",
+        "bytes": 16304,
+        "sha256": "7354b621ceb83b9b06f1c62dfb4bfc10a4829b7cc132bfd22b7803416abd56fb"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe001.py",
+        "bytes": 19749,
+        "sha256": "b91b70decec824571b8936738723ca0aa79020820e1fb99137450c315d1533a2"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "ally_attack_first_tie",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run002/packaged-ally_attack_first_tie.json.gz",
+        "bytes": 7353,
+        "sha256": "0b4b7395dce3db6cb98d988aad3a9edf50c991020b2f257eb1964212c8df4425"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "down/field[1]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run002/summary.public.json",
+        "bytes": 2456,
+        "sha256": "3da74546ff88dcbd022832c571e15cd8aafea45ed75bab0f494cb25271cbb271"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg002.public.json",
+        "bytes": 22062,
+        "sha256": "c2dbf29928b4bb99a1c1591ef853083ee4157597c851aaf7ddcba6b10577cede"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe002.py",
+        "bytes": 19995,
+        "sha256": "16625be4026842616b76d57db1c8b4dfa96f974df53be7770ad6d1da7819230c"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "ally_HP_a12_pass",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run002/packaged-ally_HP_a12_pass.json.gz",
+        "bytes": 7404,
+        "sha256": "d979ec8ea3a785b0275ad99499b6a7565949f9b1a63b3af8bcd3795b9714f3ab"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "down/field[1]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run002/summary.public.json",
+        "bytes": 2456,
+        "sha256": "3da74546ff88dcbd022832c571e15cd8aafea45ed75bab0f494cb25271cbb271"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg002.public.json",
+        "bytes": 22062,
+        "sha256": "c2dbf29928b4bb99a1c1591ef853083ee4157597c851aaf7ddcba6b10577cede"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe002.py",
+        "bytes": 19995,
+        "sha256": "16625be4026842616b76d57db1c8b4dfa96f974df53be7770ad6d1da7819230c"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "enemy_highest_attack",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/packaged-enemy_highest_attack.json.gz",
+        "bytes": 7411,
+        "sha256": "4c1ba5efe158f1e43e77a6ff058b0824f24123d1e4d78ae48f3f4f1cee1aff7e"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[1]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "enemy_highest_HP",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/packaged-enemy_highest_HP.json.gz",
+        "bytes": 7390,
+        "sha256": "fa6764e92dfb8203f01e74c4d95f321be17d71e4cb9a8af0efefe2310f761a77"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "enemy_highest_HP_both_changes_only_HP",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/packaged-enemy_highest_HP_both_changes_only_HP.json.gz",
+        "bytes": 7423,
+        "sha256": "ecfd0dd715dcb68e9a5eec54be1f8e8c12405fa9aa1d131ddf29e665e39a938e"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "chance_fail_before_target",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/packaged-chance_fail_before_target.json.gz",
+        "bytes": 7172,
+        "sha256": "da6917743db35c3878e07a40a3051ff68e837d378f09385b174cb9c944a99beb"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": null,
+        "setter_calls": 0,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "a12_condition_failure_after_target",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/packaged-a12_condition_failure_after_target.json.gz",
+        "bytes": 7154,
+        "sha256": "4102a093a05655f243ecf0da86e38e677775ccbeef31baf2685835a4aadb05a3"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "down/field[1]",
+        "setter_calls": 0,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "d3_condition_pass",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/packaged-d3_condition_pass.json.gz",
+        "bytes": 7378,
+        "sha256": "250d24e2313e4c275ebe247438de7d0ef1ce7a1f01d50cbbac0a6e49ac1a04dc"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "d3_condition_failure",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/packaged-d3_condition_failure.json.gz",
+        "bytes": 7208,
+        "sha256": "8686f040019cf59c27f296b58fc9bcb404290ecb4bd9eb6a05a13fad3254ede9"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 0,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "cooldown101_original_ticks",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/packaged-cooldown101_original_ticks.json.gz",
+        "bytes": 7550,
+        "sha256": "254d8172350cb14159397ea3c4e4b51b0e9dd7035b8c163fb820dd577f5a85d8"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 4,
+        "observed_target_alias": "down/field[1]",
+        "setter_calls": 4,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "temporary_bonus_is_not_replaced",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/packaged-temporary_bonus_is_not_replaced.json.gz",
+        "bytes": 7403,
+        "sha256": "bbe3f92f6dae238f500c7901efe988f80b25ecf0ddc188f1f7ded1192348f2f1"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "down/field[1]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "cap_can_lower_existing_stats",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/packaged-cap_can_lower_existing_stats.json.gz",
+        "bytes": 7467,
+        "sha256": "3e31456aff086b1199385943090ec74be61f727e22daefc76628596eae0626dc"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "down/field[1]",
+        "setter_calls": 2,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "HP_change_bypasses_receiveHeal_Wound",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/packaged-HP_change_bypasses_receiveHeal_Wound.json.gz",
+        "bytes": 7692,
+        "sha256": "43bf1a3456b0ee27adcf5a17e7ac55f42b6f9d424bac7c1d03feb87618d00deb"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "down/field[1]",
+        "setter_calls": 2,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "no_eligible_ally_still_consumes_chance",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/packaged-no_eligible_ally_still_consumes_chance.json.gz",
+        "bytes": 6948,
+        "sha256": "6d4a13ed3c56465e7c4eca675216b24da28cf9a2aa9d6f3aad4238d8562ca9af"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": null,
+        "setter_calls": 0,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "opposite_attack",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-opposite_attack.json.gz",
+        "bytes": 7516,
+        "sha256": "ae4c14cf43215343e3040ee2cf98d0b2c4a572abe036397ebe77e58438deaaa0"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "opposite_HP",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-opposite_HP.json.gz",
+        "bytes": 7642,
+        "sha256": "694d531fc8404fb96092d03377b0e6fb2e03604fc3b97596eeeded24c3f9bffb"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "enemy_attack_chance_pass_a253",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-enemy_attack_chance_pass_a253.json.gz",
+        "bytes": 7770,
+        "sha256": "841237926e1f81336a840b5e67122662c675ee010d8b9103b3f38471dcca3fdf"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "enemy_HP_first_tie",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-enemy_HP_first_tie.json.gz",
+        "bytes": 7672,
+        "sha256": "5b2640d19df550f4bb3a9e6e6d6b95cc6004ef44e06c49c7698d9b94be95404b"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "ally_attack_first_tie",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-ally_attack_first_tie.json.gz",
+        "bytes": 7750,
+        "sha256": "05eeb74cb3139fe3c1e1f38c91076f76ca4d63a671fd9c9a438f9ad57f2a7f8e"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "down/field[1]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "ally_HP_a12_pass",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-ally_HP_a12_pass.json.gz",
+        "bytes": 7802,
+        "sha256": "80214b758af3bf224f3a855c9c66ad355fbc9a900e502759e0623b6664c76e32"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "down/field[1]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "ally_both_filters_higher_HP_but_lower_AT",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-ally_both_filters_higher_HP_but_lower_AT.json.gz",
+        "bytes": 7957,
+        "sha256": "8de91fcf443b801c095fea62ca6fb8f55d3a3cbeaffb378bb40eec328c1f4c12"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "down/field[1]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "enemy_highest_attack",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-enemy_highest_attack.json.gz",
+        "bytes": 7808,
+        "sha256": "8c440122c67811e49e4d3954e2afdd3b2c6325bc76e7320cb01bd3a5c04183a4"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[1]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "enemy_highest_HP",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-enemy_highest_HP.json.gz",
+        "bytes": 7792,
+        "sha256": "fa59c0516f6ed09dec3ac040ff53d345b1d786bbb168f1ea6b8cc18fb5113c65"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "enemy_highest_HP_both_changes_only_HP",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-enemy_highest_HP_both_changes_only_HP.json.gz",
+        "bytes": 7821,
+        "sha256": "851bcdec9ce053ea89187c319d76aae32c6966c32a471c5a1b8f36df1714377c"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "chance_fail_before_target",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-chance_fail_before_target.json.gz",
+        "bytes": 7571,
+        "sha256": "8ac3164e208676c99e872027c8b0bdbe0c26728803b55d938cc81a4f5e5f0ec2"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": null,
+        "setter_calls": 0,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "a12_condition_failure_after_target",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-a12_condition_failure_after_target.json.gz",
+        "bytes": 7559,
+        "sha256": "289732659d4938f810478ba8ec73b6fce236568048b9ff2764477911295d1d22"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "down/field[1]",
+        "setter_calls": 0,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "d3_condition_pass",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-d3_condition_pass.json.gz",
+        "bytes": 7777,
+        "sha256": "f2c8a717716392e20d6450b39fd09d19820909618cc7662ee06731173ee8b6c6"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "d3_condition_failure",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-d3_condition_failure.json.gz",
+        "bytes": 7616,
+        "sha256": "e8d7d4c6826d6949130505c95570ab2dab1657c92285168bfe866e24793ef398"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 0,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "cooldown101_original_ticks",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-cooldown101_original_ticks.json.gz",
+        "bytes": 7953,
+        "sha256": "9b5c9e02788cb9e85e2a0ee8f575d7dd30b6fc100d7f13e4d04989f0fb49c209"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 4,
+        "observed_target_alias": "down/field[1]",
+        "setter_calls": 4,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "temporary_bonus_is_not_replaced",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-temporary_bonus_is_not_replaced.json.gz",
+        "bytes": 7808,
+        "sha256": "b7223a386ca434d20c582e0fc0e9ea92dad80c2f0de4b0fc6bc2f5b81eab257c"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "down/field[1]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "cap_can_lower_existing_stats",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-cap_can_lower_existing_stats.json.gz",
+        "bytes": 7874,
+        "sha256": "884388ae424bcca8620d173034477e84fbb8fbc2718b8fc73561108dc9460fbb"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "down/field[1]",
+        "setter_calls": 2,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "HP_change_bypasses_receiveHeal_Wound",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-HP_change_bypasses_receiveHeal_Wound.json.gz",
+        "bytes": 8102,
+        "sha256": "d94737d65630a4c7b923a47ae326c940e3cbf24379d3f38d175ec1d5ca5945ca"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "down/field[1]",
+        "setter_calls": 2,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "no_eligible_ally_still_consumes_chance",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-no_eligible_ally_still_consumes_chance.json.gz",
+        "bytes": 7346,
+        "sha256": "4267d8913cacdaf94c2b4c06fc37386e5582c0d1e55c6f7defae52853b2b7c72"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": null,
+        "setter_calls": 0,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "cache7063_opposite_HP_cap10",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-cache7063_opposite_HP_cap10.json.gz",
+        "bytes": 7619,
+        "sha256": "50babd7de964bbebebad286073410646790e1c66d8061098e7f3b136e1741979"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "configured99999_cap_signed32_overflow",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-configured99999_cap_signed32_overflow.json.gz",
+        "bytes": 7573,
+        "sha256": "7906860a85725b807ce4cefcbf986ed06766a28478c6e7911193bde9c3f06401"
+      },
+      "verdict": {
+        "expected_stats_exact": true,
+        "original_C64_entries": 1,
+        "observed_target_alias": "up/field[0]",
+        "setter_calls": 1,
+        "RNG_only_registered_chance_reads": true,
+        "receiveHeal_not_called_by_C64": true
+      },
+      "checkpoint_equal": true,
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+        "bytes": 24467,
+        "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+        "bytes": 24064,
+        "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe003.py",
+        "bytes": 19995,
+        "sha256": "d3084fb5057d56966c565092f16e9aab7d7902d88f3cb737ee0606e043dd1838"
+      },
+      "interpretation_timing": "preregistered_expected_values_passed"
+    },
+    {
+      "profile": "packaged",
+      "case_id": "ally_both_filters_higher_HP_but_lower_AT",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run002/packaged-ally_both_filters_higher_HP_but_lower_AT.json.gz",
+        "bytes": 7484,
+        "sha256": "045d503e802f2a630caecf42eeb0a9e0aa52c8981f07323c4ee5b40bc8043b73"
+      },
+      "source_summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run002/summary.public.json",
+        "bytes": 2456,
+        "sha256": "3da74546ff88dcbd022832c571e15cd8aafea45ed75bab0f494cb25271cbb271"
+      },
+      "preregistration": {
+        "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg002.public.json",
+        "bytes": 22062,
+        "sha256": "c2dbf29928b4bb99a1c1591ef853083ee4157597c851aaf7ddcba6b10577cede"
+      },
+      "runner": {
+        "file": "outputs/prototype64-readable-spec-20261101/run_probe002.py",
+        "bytes": 19995,
+        "sha256": "16625be4026842616b76d57db1c8b4dfa96f974df53be7770ad6d1da7819230c"
+      },
+      "interpretation_timing": "posthoc_disproved_hand_oracle_corrected_by_CSINV_decode",
+      "checkpoint_equal": true,
+      "correction": {
+        "file": "outputs/prototype64-readable-spec-20261101/posthoc-CSINV-correction001.public.json",
+        "bytes": 1502,
+        "sha256": "ab6f8d912600e361bebbca1920bb65016845d34e07f86b73e32494e71d2796a6"
+      }
+    }
+  ],
+  "natural_cases": [
+    {
+      "profile": "packaged",
+      "case_id": "natural_WangYue_active",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/packaged-natural_WangYue_active.json.gz",
+        "bytes": 14655,
+        "sha256": "1471cc7bc69953de848f3f416682118cad369e4a2dd6c4af050ae7064857b2f9"
+      },
+      "native_end": true,
+      "microsteps": 102,
+      "caller_vas": [
+        "0x9dbf90"
+      ],
+      "original_skill_multiset_retained": true,
+      "expected_skill_setters": 1,
+      "checkpoint_equal": true
+    },
+    {
+      "profile": "packaged",
+      "case_id": "natural_WangYuanJi_entry",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/packaged-natural_WangYuanJi_entry.json.gz",
+        "bytes": 9566,
+        "sha256": "b6af7fa7a2533546285c524e71963b38f2dd3ac56e94b2d807eca5bc2906dbd4"
+      },
+      "native_end": true,
+      "microsteps": 91,
+      "caller_vas": [
+        "0x9d7500"
+      ],
+      "original_skill_multiset_retained": true,
+      "expected_skill_setters": 1,
+      "checkpoint_equal": null
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "natural_WangYue_active",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-natural_WangYue_active.json.gz",
+        "bytes": 15075,
+        "sha256": "8c77fa37eee44d2647a7fa6bfe844a21b2b6b8245af3127d0b538d65c0b76eb9"
+      },
+      "native_end": true,
+      "microsteps": 102,
+      "caller_vas": [
+        "0x9dbf90"
+      ],
+      "original_skill_multiset_retained": true,
+      "expected_skill_setters": 1,
+      "checkpoint_equal": true
+    },
+    {
+      "profile": "runtime_candidate",
+      "case_id": "natural_WangYuanJi_entry",
+      "raw": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run003/runtime_candidate-natural_WangYuanJi_entry.json.gz",
+        "bytes": 9975,
+        "sha256": "6d5f247d0d65f67b2421cb957da19160ade2a16643fc5a0b4aa1c28ce8f50f75"
+      },
+      "native_end": true,
+      "microsteps": 91,
+      "caller_vas": [
+        "0x9d7500"
+      ],
+      "original_skill_multiset_retained": true,
+      "expected_skill_setters": 1,
+      "checkpoint_equal": null
+    }
+  ],
+  "execution_counts": {
+    "distinct_API_case_profile_records": 40,
+    "preregistered_passed_records": 39,
+    "posthoc_hand_oracle_correction_records": 1,
+    "API_exact_checkpoint_pairs": 40,
+    "natural_input_profiles": 4,
+    "natural_checkpoint_repetitions": 2,
+    "complete_original_native_ends": 6,
+    "new_microstep_BattleRuns_not_case_records": 6
+  },
+  "historical_failures": [
+    {
+      "summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run001/summary.public.json",
+        "bytes": 4192,
+        "sha256": "c17aa0b34bc7fd85457b3347eccff3b2bd2c340d8312eddab0e74d7e11c13cdf"
+      },
+      "why": "Side input preflight rejects no enemy primary/extra, before fifth C64 call. Original four successful cases retain old sources."
+    },
+    {
+      "summary": {
+        "file": "outputs/prototype64-readable-spec-20261101/native-run002/summary.public.json",
+        "bytes": 2456,
+        "sha256": "3da74546ff88dcbd022832c571e15cd8aafea45ed75bab0f494cb25271cbb271"
+      },
+      "why": "Two new API records pass, then hand expectation disproved by p2=2 CSINV selection. Failed expectation, exact CP outputs and correction remain separately linked."
+    }
+  ],
+  "out_of_selected_domain": [
+    "Hypothetical absent/malformed params; p1>=200/invalidp2/p4",
+    "ConditionStar nonempty cap multiplier",
+    "Arbitrary negative parameter cap: no selected row has it",
+    "Legal player equipment/cultivation and live/server verification",
+    "All-game interaction Cartesian product is not this local family acceptance criterion"
+  ],
+  "source_refs": [
+    {
+      "file": "outputs/prototype64-readable-spec-20261101/prototype64-static002.public.json",
+      "bytes": 29628,
+      "sha256": "ba35c89fecec378998daca0054a9dec79e0ba1d20bb86389b0b6dba9a9d8f7d8"
+    },
+    {
+      "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg001.public.json",
+      "bytes": 16304,
+      "sha256": "7354b621ceb83b9b06f1c62dfb4bfc10a4829b7cc132bfd22b7803416abd56fb"
+    },
+    {
+      "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg002.public.json",
+      "bytes": 22062,
+      "sha256": "c2dbf29928b4bb99a1c1591ef853083ee4157597c851aaf7ddcba6b10577cede"
+    },
+    {
+      "file": "outputs/prototype64-readable-spec-20261101/prototype64-prereg003.public.json",
+      "bytes": 24064,
+      "sha256": "1ee62adafc29660935a8fd6a2a00d08df09ab14f25fc473b2995e58a3f27c4e2"
+    },
+    {
+      "file": "outputs/prototype64-readable-spec-20261101/posthoc-CSINV-correction001.public.json",
+      "bytes": 1502,
+      "sha256": "ab6f8d912600e361bebbca1920bb65016845d34e07f86b73e32494e71d2796a6"
+    },
+    {
+      "file": "outputs/prototype64-readable-spec-20261101/native-run001/summary.public.json",
+      "bytes": 4192,
+      "sha256": "c17aa0b34bc7fd85457b3347eccff3b2bd2c340d8312eddab0e74d7e11c13cdf"
+    },
+    {
+      "file": "outputs/prototype64-readable-spec-20261101/native-run002/summary.public.json",
+      "bytes": 2456,
+      "sha256": "3da74546ff88dcbd022832c571e15cd8aafea45ed75bab0f494cb25271cbb271"
+    },
+    {
+      "file": "outputs/prototype64-readable-spec-20261101/native-run003/summary.public.json",
+      "bytes": 24467,
+      "sha256": "f39a1893b7354ace3a641418a1e82c0c48c00a7a05101490ead1dd7cd648dd0b"
+    }
+  ]
+}

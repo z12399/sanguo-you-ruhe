@@ -1,0 +1,115 @@
+"""One composition layer for explicitly typed additional selected-family domains."""
+from copy import deepcopy
+from hashlib import sha256
+from pathlib import Path
+from sanguo.native_evidence import NativeEvidenceError,strict_json,verified_bytes,local_path,unknown
+from sanguo.readable_query import ReadableGameQuery
+from . import manifest_domains as domains
+
+SOURCE_SHA256=sha256(Path(__file__).read_bytes()).hexdigest()
+PARENT_FILE='src/sanguo/readable_query.py'
+
+def require(ok,why):
+ if not ok:raise NativeEvidenceError(why)
+
+class CombinedReadableIndex:
+ """A shared addition registry; do not create another facade layer per family."""
+ def __init__(self,base,ledger,additions,catalog):
+  require(isinstance(ledger,dict),'typed_additional_family_ledger_required')
+  require(ledger.get('kind')=='selected125_Prototype_human_readable_acceptance_ledger','wrong_additional_family_ledger')
+  rows=ledger.get('families');require(isinstance(rows,list)and len(rows)==125,'additional_ledger_denominator_changed')
+  require(all(isinstance(x,dict)and type(x.get('prototype'))is int for x in rows),'invalid_additional_ledger_identity')
+  self.families={x['prototype']:x for x in rows}
+  require(len(self.families)==125 and all(type(i)is int for i in self.families),'invalid_additional_ledger_identity')
+  require(set(self.families)==set(base.families),'additional_ledger_family_IDs_changed')
+  require(len(additions)==len(set(additions))and not set(additions)&set(base.accepted),'additional_family_replaces_parent')
+  for identifier in self.families:
+   if identifier not in additions:require(self.families[identifier]==base.families[identifier],'unrelated_ledger_family_changed')
+  self.base=base;self.ledger=deepcopy(ledger);self.catalog=catalog
+  self.additions=additions;self.accepted=dict(base.accepted);self.skills=dict(base.skills);self.known_skill_ids=set(base.skills)
+  for prototype,entry in additions.items():
+   domain,item=entry['domain'],entry['binding'];family=self.families[prototype]
+   require(family.get('full_spec_accepted')is True and family.get('spec_status')=='accepted_full_scope','additional_family_not_accepted_in_ledger')
+   criteria=family.get('criteria')
+   require(isinstance(criteria,dict)and len(criteria)==12 and set(criteria)==set(domain.spec['criteria'])and all(isinstance(x,dict)and x.get('status')=='Accepted_full_scope'for x in criteria.values()),'additional_ledger_twelve_criteria_required')
+   require(family.get('spec_file')==item['source']['file'],'additional_ledger_spec_path_mismatch')
+   require(family.get('accepted_full_spec')==item['source'],'additional_ledger_full_spec_ref_mismatch')
+   selected=domains.ids(family.get('selected_skill_ids'),'invalid_additional_family_index_IDs')
+   require(len(selected)==len(domain.index_ids)and set(selected)==set(domain.index_ids),'additional_family_ledger_index_ID_mismatch')
+   require(not self.known_skill_ids&set(domain.index_ids),'SkillID_in_multiple_accepted_families')
+   self.known_skill_ids.update(domain.index_ids)
+   self.accepted[prototype]={'source':deepcopy(item['source']),'independent_review':deepcopy(item['independent_review']),'spec':deepcopy(domain.spec),'library_sha256':domain.library_sha256,'manifests':deepcopy(domain.manifest_refs)}
+   scope=domain.applicability(catalog.provenance['manifest_sha256'],catalog.native['source']['lib_sha256'])
+   if scope.get('status')!='Unknown':
+    active=domain.domains[catalog.provenance['manifest_sha256']]
+    for identifier,row in active['rows'].items():self.skills[identifier]=(prototype,row)
+  full={i for i,f in self.families.items()if f.get('full_spec_accepted')is True}
+  require(full==set(self.accepted)and ledger['counts']['full_family_accepted']==len(full),'additional_ledger_specs_not_fully_bound')
+
+ def current_applicable_count(self):
+  for entry in self.additions.values():
+   if entry['domain'].applicability(self.catalog.provenance['manifest_sha256'],self.catalog.native['source']['lib_sha256']).get('status')=='Unknown':return None
+  return len(self.skills)
+
+ def prototype(self,identifier):
+  require(type(identifier)is int and 0<identifier<1<<31,'positive_integer_Prototype_required')
+  if identifier not in self.additions:
+   result=self.base.prototype(identifier)
+   if result.get('status')=='Unknown'and 'accepted_full_family_count'in result:result['accepted_full_family_count']=len(self.accepted)
+   return result
+  entry=self.additions[identifier];domain=entry['domain'];view=domain.prototype(self.catalog.provenance['manifest_sha256'],self.catalog.native['source']['lib_sha256'])
+  if view.get('status')=='Unknown':return view
+  scope=deepcopy(view['applicable_scope']);scope.update(status='accepted_manifest_definition_scope',ledger_checked=True)
+  return {'status':'accepted_readable','prototype':identifier,'acceptance_unit':'exact_selected_definition_family_per_manifest','scope':scope,'source':deepcopy(entry['binding']['source']),'independent_review':deepcopy(entry['binding']['independent_review']),'source_policy_evidence':deepcopy(entry['binding']['source_policy_evidence']),'specification':deepcopy(domain.spec),'applicable_selected_scope':deepcopy(scope),'whole_game_verified':False,'formal_rule_status_modified':False}
+
+ def skill(self,identifier):
+  require(type(identifier)is int and 0<identifier<1<<31,'positive_integer_SkillID_required')
+  for prototype,entry in self.additions.items():
+   if identifier not in entry['domain'].index_ids:continue
+   domain=entry['domain'];view=domain.skill(identifier,self.catalog.provenance['manifest_sha256'],self.catalog.native['source']['lib_sha256'])
+   if view.get('status')=='Unknown':return view
+   current=self.catalog.skill(identifier);row=view['selected_definition']
+   require(current['attributes']==row['attributes']and current['children']==row['raw_children'],'additional_definition_changed_after_query_initialization')
+   scope=deepcopy(view['scope']);scope.update(status='accepted_manifest_definition_scope',ledger_checked=True)
+   return {'status':'accepted_readable','skill_id':identifier,'prototype':prototype,'scope':scope,'selected_definition':deepcopy(row),'source':deepcopy(entry['binding']['source']),'independent_review':deepcopy(entry['binding']['independent_review']),'source_policy_evidence':deepcopy(entry['binding']['source_policy_evidence']),'criteria':deepcopy(domain.spec['criteria']),'complete_family_spec_query':{'kind':'prototype','identifier':prototype},'all_runtime_combinations_verified':False,'server_or_live_effect_validation':False}
+  return self.base.skill(identifier)
+
+class ManifestReadableGameQuery(ReadableGameQuery):
+ """Compose additional families against one immutable parent; no recursive wrappers."""
+ def __init__(self,catalog,root,bindings_path):
+  root=Path(root).resolve();raw=local_path(root,bindings_path).read_bytes();binding=strict_json(raw)
+  require(isinstance(binding,dict),'typed_per_manifest_query_bindings_required')
+  require(set(binding)=={'schema_version','kind','parent_query_bindings','implementation_parent_sources','ledger','additional_families','limits'}and binding['schema_version']=='1.1-readable-per-manifest'and binding['kind']=='per_manifest_readable_query_extension_bindings','unsupported_per_manifest_query_bindings')
+  parent=strict_json(verified_bytes(root,binding['parent_query_bindings']))
+  require(parent.get('kind')=='accepted_readable_query_extension_bindings'and parent.get('schema_version')=='1.0-readable-draft','one_immutable_parent_layer_required')
+  pins=binding['implementation_parent_sources'];require(isinstance(pins,list)and len(pins)==1 and pins[0].get('file')==PARENT_FILE,'exact_readable_parent_source_required')
+  for pin in pins:verified_bytes(root,pin)
+  super().__init__(catalog,root,binding['parent_query_bindings']['file'])
+  self.parent_readable=self.readable;self.parent_extension_source=deepcopy(self.extension_source)
+  ledger=strict_json(verified_bytes(root,binding['ledger']))
+  additional=binding['additional_families'];require(isinstance(additional,list)and len(additional)>0,'typed_additional_families_required')
+  additions={}
+  for item in additional:
+   require(isinstance(item,dict)and set(item)=={'prototype','source','configuration_manifests','independent_review','selection_mode','source_policy_evidence'},'unsupported_additional_family_binding_fields')
+   prototype=item['prototype'];require(type(prototype)is int and prototype not in additions and prototype not in self.parent_readable.accepted,'invalid_duplicate_or_parent_additional_family')
+   # This registry currently supports the independently accepted C64 schema.
+   # Future typed handlers go here; no new wrapper layer or name-based guess.
+   require(prototype==64 and item['selection_mode']==domains.MODE,'unsupported_additional_family_mode')
+   descriptor={'schema_version':'1.1-readable-per-manifest','kind':'per_manifest_selected_definition_descriptor',**deepcopy(item)}
+   domain=domains.domains_from_descriptor(root,descriptor);domain.validate_catalog(catalog)
+   additions[prototype]={'binding':deepcopy(item),'domain':domain}
+  self.readable=CombinedReadableIndex(self.parent_readable,ledger,additions,catalog)
+  self.manifest_extension_bindings=deepcopy(binding);self.manifest_extension_source={'file':bindings_path,'bytes':len(raw),'sha256':sha256(raw).hexdigest()}
+  self.implementation_sources.extend([{'file':Path(domains.__file__).resolve().relative_to(root).as_posix(),'bytes':len(Path(domains.__file__).read_bytes()),'sha256':sha256(Path(domains.__file__).read_bytes()).hexdigest()},{'file':Path(__file__).resolve().relative_to(root).as_posix(),'bytes':len(Path(__file__).read_bytes()),'sha256':SOURCE_SHA256}])
+
+ def _envelope(self,payload):
+  answer=super()._envelope(payload)
+  answer['parent_readable_extension_bindings']=deepcopy(answer['readable_extension_bindings'])
+  answer['readable_extension_bindings']=deepcopy(self.manifest_extension_source)
+  answer['source_resolution'].update({'parent_accepted_readable_family_count':len(self.parent_readable.accepted),'readable_acceptance_ledger':deepcopy(self.manifest_extension_bindings['ledger']),'accepted_readable_SkillID_union_count':len(self.readable.known_skill_ids),'applicable_accepted_readable_SkillID_count':self.readable.current_applicable_count(),'selection_policy':'exact manifest-specific selected rows; family index union is not a cross-version applicability claim'})
+  return answer
+
+ def skill(self,identifier):
+  result=super().skill(identifier)
+  if identifier in self.readable.known_skill_ids and 'accepted_readable'not in result:result['accepted_readable']=self.readable.skill(identifier)
+  return result

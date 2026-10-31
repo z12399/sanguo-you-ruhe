@@ -6,15 +6,15 @@
 
 **已接通原生戰鬥核心，243張圖鑑卡均完成一場原生運算，尚未完成全遊戲建模。** 目前主要後端在隔離的AArch64 CPU模擬器內執行凍結客戶端的原始戰鬥程式，涵蓋卡牌初始化、出場、攻擊、技能與狀態、目標、召喚、複製、死亡／墓地、復活、兵法和判勝。尚待閉合關卡生成、魔王覆寫、帳號實卡合法性與實服校準。詳見[完整模型進度與使用入口](docs/full-game-model.md)。
 
-2026-11-01新增使用者指定的[週六魔王條件整理](docs/saturday-boss-evaluation.md)：44個單槽替換條件加2個原始回歸，識別V6／2888快取方案相對勢力卡池的四張差集卡，並依固定隊伍評級。兩勢力包139個整卡ID與40個共用卡魂已分域列出；2888活動窗已過、四卡也有金券來源，不能稱現在可買或付費專屬。[幻境當期來源v8](docs/saturday-phantom-vault.md)已正常入庫採到：王越65／宋朝70各10魂、南華75／程昱166各6魂，與普通商店整卡分開。獨立「寶庫」入口及完整未來池仍Unknown；這份有界比較不等於全遊戲最佳配隊。A–H完整門檻目前0／8，逐族完整可讀規格驗收3／125，詳見全模型開頭儀表。
+2026-11-01新增使用者指定的[週六魔王條件整理](docs/saturday-boss-evaluation.md)：44個單槽替換條件加2個原始回歸，識別V6／2888快取方案相對勢力卡池的四張差集卡，並依固定隊伍評級。兩勢力包139個整卡ID與40個共用卡魂已分域列出；2888活動窗已過、四卡也有金券來源，不能稱現在可買或付費專屬。[幻境當期來源v8](docs/saturday-phantom-vault.md)已正常入庫採到：王越65／宋朝70各10魂、南華75／程昱166各6魂，與普通商店整卡分開。獨立「寶庫」入口及完整未來池仍Unknown；這份有界比較不等於全遊戲最佳配隊。A–H完整門檻目前0／8，逐族完整可讀規格驗收4／125，詳見全模型開頭儀表。
 
-完整選定族現有[Prototype55修復城牆](docs/native-prototype55-wall-repair.md)、[Prototype206格擋](docs/native-prototype206-block.md)及[Prototype207物理傷害上限](docs/native-prototype207-physical-cap.md)，各通過12項獨立語義審核。207族48個選定定義新增23個案例與3次CP終局，明確區分原始HP減量、receiver回傳及延後受擊回呼，並保留護盾入口、同優先序、死復及新owner複製分支。這個3／125不等於全遊戲C或實服驗收完成；[底帳](models/prototype-readable-acceptance-20261101.json)保留其他122族尚未整體驗收的狀態。
+完整選定族現有[Prototype55修復城牆](docs/native-prototype55-wall-repair.md)、[Prototype64屬性複製](docs/native-prototype64-attribute-copy.md)、[Prototype206格擋](docs/native-prototype206-block.md)及[Prototype207物理傷害上限](docs/native-prototype207-physical-cap.md)，各通過12項獨立語義審核。64族保留原包52／更新快取54個定義，6623／7063不外推至原包；真正65暫時技能、100新owner、死復與原HP／AT setter皆有具體來源。這個4／125不等於全遊戲C或實服驗收完成；[底帳](models/prototype-readable-acceptance-20261101.json)保留其他121族尚未整體驗收的狀態。
 
 [FirstBattle來源](docs/native-firstbattle-source.md)已接通固定原XML的真正Card producer與明示條件出生，保留原load回0；[軍團副本六個context](docs/native-guild-instance.md)已接通request／callback兩時間ID、config回合上限與必填完整response。新增可攜5＋12項純回歸，沒有為移位重跑native。這些只閉合指定來源／接收端，972個legacy及20個boss／mode的server生成、合法性與完整實服仍未完成。
 
 [升階238／239來源](docs/native-card-evolve.md)已接通原生body codec、收到Card的evolve／MaxLevel與60B含`+3a`邊界；client不自行算evolve+1，也不要求request／response UID相等。兩版4組人工來源、1次CP與20負例通過，正式9項可攜純測試通過；沒有實際升階、庫存更新或server合法性結論。
 
-[統一查詢已接入完整可讀規格](docs/accepted-readable-query.md)：`prototype 55/206/207`可查三族完整規格，精確18＋11＋48個SkillID才有`accepted_readable`；其餘122族不自動升格。兩個固定manifest／ELF／完整屬性及有序參數須全符，來源v8的整卡／卡魂／銘文名稱另分域。9項原生子條款與29項正式Unknown仍並存；本批16項正式純測試及11次CLI通過，不執行對局或修改帳號。v2查詢綁定不可變v3底帳，舊v1仍保留其歷史來源並在來源不符時拒答。
+[統一查詢已接入完整可讀規格](docs/accepted-readable-query.md)：`prototype 55/64/206/207`可查四族完整規格，精確SkillID依原包129／快取131分域，其他121族不自動升格。來源v8的整卡／卡魂／銘文名稱另分域；9項原生子條款與29項正式Unknown仍並存。本批18項正式純測試、6次相關CLI及fresh可攜守門通過，來源矛盾ref已由真反例修成拒絕；新binding-v3綁不可變底帳v4，舊三族實作／binding及歷史時期保留。不執行對局或修改帳號。
 
 新增[統一查詢入口](docs/evidence-query.md)：`python -m sanguo.query`可連查精確CardID、各星技能、匿名持有快照、敵方raw覆寫與Card／CardPiece取得來源。正式29項規則保持Unknown，旁列9個版本化`native_confirmed`子條款；例如內部turn11→UI6、牌空與判勝順序已有有界證據，不再只留下未知問題。未綁狀態、同族其他技能及整體規則仍不自動升格。
 

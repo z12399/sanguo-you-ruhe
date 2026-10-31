@@ -1,0 +1,943 @@
+{
+  "kind": "independent_C64_complete_selected52_54_twelve_criteria_full_acceptance",
+  "reviewed_at_utc": "2026-10-31T19:46:41.038094+00:00",
+  "status": "PASS_FULL_SELECTED52_PACKAGED_54_CACHE_TWELVE_CRITERIA",
+  "prototype": 64,
+  "full_selected_scope_accepted": true,
+  "subject_manifest": {
+    "file": "outputs/prototype64-completion-20261101/prototype64-completion-manifest006.public.json",
+    "bytes": 3093,
+    "sha256": "34b1a7fe946bf113a96a67a37889d842370a23a3a67f38bc4064c301c95b70ad"
+  },
+  "accepted_subjects": [
+    {
+      "file": "outputs/prototype64-completion-20261101/prototype64-completion-spec006.public.json",
+      "bytes": 385866,
+      "sha256": "2cbf9c905acc9c2c04c79c87314566838ea6e4792e4976ec9de203c43c9ec133"
+    },
+    {
+      "file": "outputs/prototype64-completion-20261101/prototype64-completion-matrix005.public.json",
+      "bytes": 55582,
+      "sha256": "be18feb30a2b584e42f030fe15782ce349d16291ebcb10d06fde0fcd51dd3fb8"
+    },
+    {
+      "file": "outputs/prototype64-completion-20261101/prototype64-completion-readable006.md",
+      "bytes": 5722,
+      "sha256": "69e5182e916dc2e3fbd8135a719b07f59058c63d0cfcc22591fc21c0b451a8df"
+    },
+    {
+      "file": "outputs/prototype64-completion-20261101/prototype64-completion-QA006.public.json",
+      "bytes": 10488,
+      "sha256": "c0face7820f7b19549f08eadf8deb5b2cfe435410d804e9f539af659455eb1da"
+    },
+    {
+      "file": "outputs/prototype64-completion-20261101/prototype64-common-gates-static006.public.json",
+      "bytes": 29116,
+      "sha256": "c4c584c0125d5f566fbb80e3faf0c0ee9fa4afe7c1ba33aa589c6cafdb9fd1cb"
+    }
+  ],
+  "source_and_saved_checks": {
+    "file": "outputs/prototype64-completion-peer-20261101/independent-checks003.public.json",
+    "bytes": 11858,
+    "sha256": "d1cb6257c729a2a119dd2e1ac9d98838705e7abc5829414f198398a88b8e31ab"
+  },
+  "reused_prior_partial_review": {
+    "file": "outputs/prototype64-peer-20261101/independent-partial002.public.json",
+    "bytes": 60386,
+    "sha256": "a20398cd67385a7fc6023cffbde5ffc472f91e4e8825ed96029b583fdf573b2b"
+  },
+  "criteria": {
+    "version_and_selected_ID_scope": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "兩manifest直接XML逐attrs／有序param／children回查52與54列，shared52內容相同且cache-only6623／7063保留；不是106個獨立效果。p1七值、p2三值、p3十一值、p4四值均走同完整native方法，無SkillID數值分支，參數等價縮約成立。",
+      "remaining_blockers": []
+    },
+    "constructor_and_initialization": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "完整80B64 ctor、原active分類（Prototype<200）、magic14及enabled20、counter99999與配置Summon來源可讀；所有新案例的原Skills_N＋明示裝備逐XML核對，沒有刪原技或改priority。真正65建立新64，class／owner／flag／counter均另讀。",
+      "remaining_blockers": []
+    },
+    "trigger_and_queue_order": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "正常phase入口LR9dbf90、queued entry LR9d7500及copy65直接virtual64 LR9efc68分開。完整outer／inner dispatch先做Stun、stealth及magic4／15，再到本地64；65直呼與低層API不冒充穿過所有外層gate。execSkillCD40B對原vector每技能counter作W32+1，暫時65物件不在該vector。",
+      "remaining_blockers": []
+    },
+    "conditions_and_ConditionStar": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "全selected ConditionStar空；Condition僅空、a12／a253、d2..d5。原checkSkillCondition及已核通用condition語義、原a12／a253／d3真假格與literal同分支證明足以涵蓋其餘同型值，不必每個同型ID重跑。Condition發生在選出target與至少一個可改flag之後，成功才resetcounter。",
+      "remaining_blockers": []
+    },
+    "targets_and_source_identity": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "p4四路、p2=2的CSINV所形成HP門檻、嚴格比較與first-deque ties沿完整chooser及舊40API已核。新65六generation跨兩owner綁真正施術者104、不是donor4；Base165／640產生825／3200，與donor251／970可區辨。alias與generation分別表達pointer及物件生命週期，不依CardID合併。",
+      "remaining_blockers": []
+    },
+    "all_selected_params_and_numeric_policy": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "MULW signed32 cap、min、AT setter clamp0／只改permanent、HP setter clamp1／只升不降max／Base不變均有原碼與舊有界邊界。新77entry的28setter逐事件獨立重算，含每次counter、target、setter前後Base／temp／max；不是把實作輸出原樣當期待值。99999的合成高等級溢位只作機器域，未升玩家合法性。",
+      "remaining_blockers": []
+    },
+    "duration_expiry_reentry_and_stacking": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "64無自身到期buff、無建立Card／Skill。新三lifecycle分別是兩版原die/revive API與一個原damageAPI後自主onDied→原Skill220/Proto202；同regular64 skill-4的reset真路徑回Base／temp0／HPmaxBase／counter99999，再自主入場從normal caller觸發。永久與暫時屬性、死亡移墓與revive reset沒有混作單一動作。",
+      "remaining_blockers": []
+    },
+    "resistance_bypass_dispel_and_cross_effects": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "本地64只用getter及兩個簡單setter，沒有receiveHeal／receiveDamage／receiveAffliction或本族buff驅散支路。原Wound(type6,value37)差分3200屬性覆寫對2252 heal及完整共同magic gate可閉合本族必要互動；不要求外部125族全部Cartesian，也不把共用55／206試驗重標成新64場次。外部status producer與全遊戲E/F並未因此整體升格。",
+      "remaining_blockers": []
+    },
+    "randomness_and_candidate_order": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "selected50／100原RNG先於target且100也耗一次；101..105則strict counter>p1−100，不讀本地chance RNG。無target／無可改flag／condition失敗不清counter；新第一個copy65在step42只有owner104在field，Card65仍hand，native targetNone，counter19999保留，後續generation有target才reset0。tie取first-deque且不加RNG。",
+      "remaining_blockers": []
+    },
+    "native_differential_branch_cases": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "舊40API／40CP與六自然終局保留原peer；新五完整case/profile的輸入逐件綁各自原prereg和worker。兩個原host-final-assert失敗保持false，分別是alias先由reset分配及缺target的錯期待；保存raw是真native end、事後按既定source重新驗證，不把它們改標成預註冊成功。後三格在修正後固定oracle首次通過。",
+      "remaining_blockers": []
+    },
+    "complete_battle_and_checkpoint_regression": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "新五主終局+兩個完整保存結果CP，加舊六終局共13個完整end來源；40API CP另列。兩CP的整份保存trace/events/producer/lifecycle/effects/damage/strategy/precondition逐結構相等。原core及原raw不改，不冒稱整個VM每byte或所有PC全狀態。",
+      "remaining_blockers": []
+    },
+    "independent_full_scope_review": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "本peer真正逐12條核selected52／54域、完整本地方法與必要共同caller／生命周期，不只是file hash QA。舊partial中copy-owner與death/reentry缺口已由新真caller／原API＋自主producer閉合；籠統全互動未接受清單沒有變成降低門檻或無界笛卡兒積要求。",
+      "remaining_blockers": []
+    }
+  },
+  "selected_manifest_domain": {
+    "formal_ledger_selected_denominator": "runtime_candidate54; packaged remains52, no row removed to force equality",
+    "per_manifest": [
+      {
+        "profile": "packaged",
+        "manifest": {
+          "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+          "bytes": 19777,
+          "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+        },
+        "selected_skill_count": 52,
+        "selected_skill_ids": [
+          412,
+          413,
+          414,
+          415,
+          714,
+          715,
+          756,
+          796,
+          797,
+          798,
+          799,
+          1031,
+          1041,
+          1099,
+          1100,
+          1101,
+          1102,
+          1170,
+          1414,
+          1415,
+          1416,
+          1417,
+          1418,
+          2241,
+          2282,
+          2444,
+          2446,
+          2919,
+          2920,
+          3511,
+          3512,
+          3513,
+          3514,
+          3515,
+          3536,
+          3657,
+          3658,
+          3659,
+          3660,
+          3661,
+          3742,
+          3766,
+          3767,
+          3768,
+          3769,
+          3770,
+          6012,
+          6014,
+          6031,
+          6038,
+          7005,
+          7024
+        ]
+      },
+      {
+        "profile": "runtime_candidate",
+        "manifest": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+          "bytes": 31908,
+          "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+        },
+        "selected_skill_count": 54,
+        "selected_skill_ids": [
+          412,
+          413,
+          414,
+          415,
+          714,
+          715,
+          756,
+          796,
+          797,
+          798,
+          799,
+          1031,
+          1041,
+          1099,
+          1100,
+          1101,
+          1102,
+          1170,
+          1414,
+          1415,
+          1416,
+          1417,
+          1418,
+          2241,
+          2282,
+          2444,
+          2446,
+          2919,
+          2920,
+          3511,
+          3512,
+          3513,
+          3514,
+          3515,
+          3536,
+          3657,
+          3658,
+          3659,
+          3660,
+          3661,
+          3742,
+          3766,
+          3767,
+          3768,
+          3769,
+          3770,
+          6012,
+          6014,
+          6031,
+          6038,
+          6623,
+          7005,
+          7024,
+          7063
+        ]
+      }
+    ],
+    "shared_skill_count": 52,
+    "shared_row_attributes_params_children_differences": [],
+    "runtime_only_rows": [
+      {
+        "skill_id": 6623,
+        "attributes": {
+          "ID": "6623",
+          "Name": "化龙+",
+          "Description": "[ {cg color='073213012'}主动{/cg} ]复制比自身攻击高的己方卡牌的攻击",
+          "Summon": "",
+          "Condition": "",
+          "ConditionStar": "",
+          "Effect": "",
+          "EffectA": "",
+          "NE": "化龙+",
+          "Prototype": "64"
+        },
+        "ordered_params": [
+          100,
+          0,
+          9999,
+          2
+        ],
+        "raw_children": [
+          {
+            "tag": "param1",
+            "attributes": {
+              "Value": "100"
+            }
+          },
+          {
+            "tag": "param2",
+            "attributes": {
+              "Value": "0"
+            }
+          },
+          {
+            "tag": "param3",
+            "attributes": {
+              "Value": "9999"
+            }
+          },
+          {
+            "tag": "param4",
+            "attributes": {
+              "Value": "2"
+            }
+          }
+        ],
+        "source": {
+          "path": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+          "bytes": 1584964,
+          "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9",
+          "origin": "observed_app_resource_cache",
+          "storage": "new_original_runtime_cache_xml",
+          "member": "assets/config/CardSkill.xml",
+          "node_path": "/SkillRoot[1]/Skill[4174]"
+        },
+        "native_binding": {
+          "status": "native_constructor_identified",
+          "scope": "packaged_not_live",
+          "class": "ActiveSkillCopyAttribute",
+          "family": "active_class",
+          "priority": 0,
+          "constructor_address": "0x9ef0d0",
+          "constructor_sha256": "2df991901db056d7f58c54bab5bd0a29f29704eada56b43c8957536350303bb8",
+          "source_id": "evidence:native-mechanics-google-0433-20261031"
+        },
+        "configuration_references": [
+          {
+            "kind": "Inscription/ID",
+            "record": {
+              "id": "6623",
+              "attributes": {
+                "id": "6623",
+                "rare": "9",
+                "section": "0"
+              },
+              "children": [],
+              "source": {
+                "member": "assets/config/Inscription.xml",
+                "node_path": "/InscriptionRoot[1]/InscriptionList[1]/Inscription[319]"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "skill_id": 7063,
+        "attributes": {
+          "ID": "7063",
+          "Name": "再起",
+          "Description": "[ {cg color='073213012'}主动{/cg} ]复制正对敌人的生命（选择属性高于自身的目标，10倍上限）",
+          "Summon": "",
+          "Condition": "",
+          "ConditionStar": "",
+          "Effect": "",
+          "EffectA": "",
+          "NE": "再起",
+          "Prototype": "64"
+        },
+        "ordered_params": [
+          100,
+          1,
+          10,
+          0
+        ],
+        "raw_children": [
+          {
+            "tag": "param1",
+            "attributes": {
+              "Value": "100"
+            }
+          },
+          {
+            "tag": "param2",
+            "attributes": {
+              "Value": "1"
+            }
+          },
+          {
+            "tag": "param3",
+            "attributes": {
+              "Value": "10"
+            }
+          },
+          {
+            "tag": "param4",
+            "attributes": {
+              "Value": "0"
+            }
+          }
+        ],
+        "source": {
+          "path": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+          "bytes": 1584964,
+          "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9",
+          "origin": "observed_app_resource_cache",
+          "storage": "new_original_runtime_cache_xml",
+          "member": "assets/config/CardSkill.xml",
+          "node_path": "/SkillRoot[1]/Skill[4283]"
+        },
+        "native_binding": {
+          "status": "native_constructor_identified",
+          "scope": "packaged_not_live",
+          "class": "ActiveSkillCopyAttribute",
+          "family": "active_class",
+          "priority": 0,
+          "constructor_address": "0x9ef0d0",
+          "constructor_sha256": "2df991901db056d7f58c54bab5bd0a29f29704eada56b43c8957536350303bb8",
+          "source_id": "evidence:native-mechanics-google-0433-20261031"
+        },
+        "configuration_references": [
+          {
+            "kind": "Card/Skills_N",
+            "card_id": 142,
+            "card_name": "魔*孟获",
+            "group": "Skills_1",
+            "skill_ordinal": 3,
+            "source": {
+              "member": "assets/config/CardBaseInfo.xml",
+              "node_path": "/CardRoot[1]/Card[144]"
+            }
+          },
+          {
+            "kind": "Card/Skills_N",
+            "card_id": 142,
+            "card_name": "魔*孟获",
+            "group": "Skills_2",
+            "skill_ordinal": 3,
+            "source": {
+              "member": "assets/config/CardBaseInfo.xml",
+              "node_path": "/CardRoot[1]/Card[144]"
+            }
+          },
+          {
+            "kind": "Card/Skills_N",
+            "card_id": 142,
+            "card_name": "魔*孟获",
+            "group": "Skills_3",
+            "skill_ordinal": 3,
+            "source": {
+              "member": "assets/config/CardBaseInfo.xml",
+              "node_path": "/CardRoot[1]/Card[144]"
+            }
+          },
+          {
+            "kind": "Card/Skills_N",
+            "card_id": 142,
+            "card_name": "魔*孟获",
+            "group": "Skills_4",
+            "skill_ordinal": 3,
+            "source": {
+              "member": "assets/config/CardBaseInfo.xml",
+              "node_path": "/CardRoot[1]/Card[144]"
+            }
+          },
+          {
+            "kind": "Card/Skills_N",
+            "card_id": 142,
+            "card_name": "魔*孟获",
+            "group": "Skills_5",
+            "skill_ordinal": 3,
+            "source": {
+              "member": "assets/config/CardBaseInfo.xml",
+              "node_path": "/CardRoot[1]/Card[144]"
+            }
+          }
+        ]
+      }
+    ],
+    "packaged_only_rows": [],
+    "each_ID_applicable_manifests": [
+      {
+        "skill_id": 412,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 413,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 414,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 415,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 714,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 715,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 756,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 796,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 797,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 798,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 799,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 1031,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 1041,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 1099,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 1100,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 1101,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 1102,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 1170,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 1414,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 1415,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 1416,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 1417,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 1418,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 2241,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 2282,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 2444,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 2446,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 2919,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 2920,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3511,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3512,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3513,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3514,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3515,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3536,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3657,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3658,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3659,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3660,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3661,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3742,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3766,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3767,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3768,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3769,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 3770,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 6012,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 6014,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 6031,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 6038,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 6623,
+        "profiles": [
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 7005,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 7024,
+        "profiles": [
+          "packaged",
+          "runtime_candidate"
+        ]
+      },
+      {
+        "skill_id": 7063,
+        "profiles": [
+          "runtime_candidate"
+        ]
+      }
+    ]
+  },
+  "counts": {
+    "direct_unique_file_reference_integrity_checks": 42,
+    "all_nested_history_semantically_reviewed_now": false,
+    "semantic_criteria": 12,
+    "unique_full_function_bytes_checked": 41,
+    "anchors_checked": 35,
+    "additional_deleting_destructor_bytes": 64,
+    "new_actual64_entries_recomputed": 77,
+    "new_actual_setter_requests_recomputed": 28,
+    "new_case_profile_native_ends": 5,
+    "new_saved_CP_repetitions": 2,
+    "old_API_not_rerun": 40,
+    "old_API_CP_not_rerun": 40,
+    "old_natural_ends_including_CP_not_rerun": 6,
+    "total_complete_end_sources": 13
+  },
+  "source_factoring_verdict": "Accepted within the explicitly different52/54 selected domains. Whole source uses p1/p2/p3/p4 values through the declared shared branches and no SkillID numeric branch; literal/schema/evaluator equality supports repeated definitions. New two cache-only IDs are not silently added to the packaged domain. No requirement is changed to manufacture numerator progress.",
+  "new_copy_lifetime_proof": {
+    "true65_generations": 6,
+    "owner_sides": [
+      "down",
+      "up"
+    ],
+    "all_original_vectors_unchanged_source_and_completed_callbacks": true,
+    "temporary_counter": 19999,
+    "deleting_destructor": {
+      "symbol": "_ZN24ActiveSkillCopyAttributeD0Ev",
+      "va": "0xa07374",
+      "bytes": 64,
+      "bytes_hex": "f30f1ef8fd7b01a9fd430091484200d0f30300aa002040f9080943f908410091680200f9600000b4602600f92cfaf197fd7b41a9e00313aaf30742f828faf117",
+      "sha256": "ad6a05b41320e380c554cc4a0ddf95d59614950afae9a8f29b29d781c1cff90c",
+      "vtable_symbol": "_ZTV24ActiveSkillCopyAttribute",
+      "vtable_va": "0x11dab88",
+      "relocation_slot": "0x11daba0",
+      "relocation_type": 257,
+      "meaning": "Original object vptr is vtable+16; deleting slot+8 resolves D0, whose final tailcall is operator delete at685c50."
+    },
+    "pointer_reuse_in_VM_claimed": false,
+    "no_target_counterexample": "down mirrored step42: field onlyCard104; Card65hand; targetNone andcounter19999 retained. Later generations can succeed/reset0."
+  },
+  "source_epoch_and_failure_boundaries": [
+    "Original40API/40CP/6end peer and all original files preserved.",
+    "New packaged129step and cached down-copy124step raw completed but their original final host assertions failed; later source-consistent saved-data validations remain explicitly posthoc.",
+    "New cached up-copy118, manualdie/revive129 and damageAPI→202130 plus two full saved CP succeeded under the later preregistered oracle.",
+    "006 corrects one source anchor/locator only; no native/raw/oracle change.",
+    "Seven independent saved pure tests passed in peer helper002 before its unrelated final file-map-variable error; helper003 reuses exact seven-pass log, not another execution."
+  ],
+  "independent_saved_pure_tests": {
+    "tests": 7,
+    "passed": 7,
+    "log": {
+      "file": "outputs/prototype64-completion-peer-20261101/saved-pure-independent002.log",
+      "bytes": 1130,
+      "sha256": "e4da1c53959c75d132c17e25a6f86bdfb308b1e162dcb48d2068bfcc63e9a62a"
+    },
+    "scope": "Seven tests passed in peer helper002 before its final file-hash variable-shadow failure; exact saved log reused without rerunning suite in helper003. Tests read005 numerical/domain data;006 only anchor/locator correction."
+  },
+  "retained_peer_helper_failures": [
+    {
+      "file": "outputs/prototype64-completion-peer-20261101/review_full001.py",
+      "bytes": 13710,
+      "sha256": "afbe7a51be57da0f7798d7e78a8d8214e0d5231a0398b183951ba85862789944"
+    },
+    {
+      "file": "outputs/prototype64-completion-peer-20261101/independent-checks001.failure.public.json",
+      "bytes": 343,
+      "sha256": "3c6210e9beb45acdfb3c4407c70d87a02f96f9ab95c4078d806704799ebd6659"
+    },
+    {
+      "file": "outputs/prototype64-completion-peer-20261101/review_full002.py",
+      "bytes": 13836,
+      "sha256": "8836260c5d261c39df556c523c078ff52c7a0b79b64a84f65a3b206664b5e83e"
+    },
+    {
+      "file": "outputs/prototype64-completion-peer-20261101/independent-checks002.failure.public.json",
+      "bytes": 419,
+      "sha256": "231eaaeef7c4f6b621706cff5e5f890fdfb010704719031bbaa95b2ea0eacd11"
+    },
+    {
+      "file": "outputs/prototype64-completion-peer-20261101/review_full003.py",
+      "bytes": 13862,
+      "sha256": "824fdce4db72ad88bfff41dc07dc114fad911fd2173d2944e1dd4ac222235e96"
+    }
+  ],
+  "acceptance_recommendation": {
+    "full_family_numerator_increment": 1,
+    "family_denominator": 125,
+    "other124_family_records_must_remain_unchanged": true,
+    "latest_formal_base_choice": "Root must bind the actual latest adopted ledger, including207 if already adopted. This peer does not rewrite or infer the current mirror count.",
+    "A_H_increment": 0,
+    "all_game_C_gate_complete": false,
+    "formal29Unknown_or_Verified_changed": false,
+    "server_or_live_verified": false
+  },
+  "limits": [
+    "Exactly fixed Google ELF and two manifests from the declared catalog.",
+    "No inference that packaged has54 rows;6623/7063 are runtime-candidate-only.",
+    "No player ownership, development/equipment legality, server transition or live full-calibration acceptance.",
+    "Old and new API intervention are explicitly separate from autonomous original caller portions.",
+    "No family outside64 newly accepted; shared producer/status tests retain original scopes and epochs.",
+    "The family full flag does not automatically add64 to any query binding or status axis. A later formal/query promotion must preserve per-manifest domains and source hashes."
+  ],
+  "operations": {
+    "VM": false,
+    "ADB_UI_account": false,
+    "Git": false,
+    "author_file_changes": false
+  },
+  "current_candidate_not_self_modified": true
+}

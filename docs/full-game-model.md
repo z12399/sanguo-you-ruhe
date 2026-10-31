@@ -10,7 +10,7 @@
 | --- | ---: | --- | --- |
 | A：來源與目錄 | 0／1 | 兩份52表已索引；快取477張Card、4333原始Skill列／4332唯一ID；已載Card／Skill選定欄位全量吻合 | 完整引用閉包、非戰鬥／占位分類、跨表及伺服器來源範圍仍須總驗收；原始目錄數不是語義完成數 |
 | B：玩家與敵方實例 | 0／1 | 初次327／327匿名持有實例完成原生14欄解析；後續唯讀捕捉338張，原327張完整64B未改；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通 | **最終producer已閉合0／972個legacy、0／20個boss／mode**；給定完整response的client context另為6／20，不能加入server主分子。完整模式覆寫、持有／裝備／布陣合法性未閉合 |
-| C：明文與隱藏效果 | 0／1 | 243／243圖鑑Card各有一次原生終局；Python IR為1034 supported原始列；完整可讀規格獨立接受55族18個、206族11個及207族48個選定SkillID | **完整人類可讀規格審核通過3／125個選定Prototype族**；其餘逐族列觸發、條件、目標、數值／取整、到期及互動，再以native差分逐條驗收；oracle可執行不代替理解 |
+| C：明文與隱藏效果 | 0／1 | 243／243圖鑑Card各有一次原生終局；Python IR為1034 supported原始列；完整可讀規格獨立接受55／64／206／207，原包129／快取131個選定SkillID | **完整人類可讀規格審核通過4／125個選定Prototype族**；每族仍須依manifest列觸發、條件、目標、數值／取整、到期及互動並差分；oracle可執行不代替理解 |
 | D：基礎流程 | 0／1 | 已有抽牌／等待／入場佇列、死亡／復活／複製、勝負與UI回合映射的指定版本證據 | 尚無覆蓋契約全部流程分支的封閉清單及整體驗收；個別時序回歸保持各自範圍 |
 | E：抗性與互動 | 0／1 | 豪氣、異常、神速、物理／法術傷害、治療／吸血、反彈、復活／複製與304／311附加光環已有指定案例 | 每種效果的允許／免疫／bypass／驅散／到期／重入／疊加矩陣未齊；任意initial extra入口仍阻擋 |
 | F：隨機與取整 | 0／1 | byte亂數帶、選取分支、部分float32及有號取整鏈已有原生差分 | 初始化隨機與戰鬥亂數來源須完整分開；全部算法的零、負、邊界、大值及分支域尚未封閉 |
@@ -19,7 +19,7 @@
 
 B的[主分子定義與20項對照](native-encounter-producer-closure.md)固定原清單身分及兩版來源。閉合須由該來源真正producer輸入到完整最終Card／BP／兵法／RNG及覆寫，含缺省、未消費欄與模式／config選擇，再有可追溯差分。原CardLevelInfo helper、XML候選、原response接收或人工對局成功都不足以證server生成。FirstBattle是獨立本地來源，不屬972或20；6個GuildInstance只計給定response的client context子域。接收端進展不能讓兩個主分子自行增加。
 
-125是指定選取結果的Prototype族分母；快取原始節點的126種Prototype另含被遮蔽定義，兩者不混用。「完整規格3／125」只計依上述清單及獨立語義審核接受的整族紀錄，目前為55／206／207族；其他122族的既有機制子域證據保留，不重標為沒有研究。機器可查[底帳](../models/prototype-readable-acceptance-20261101.json)逐族保存選定ID、參數域及12項狀態；[不可變v3](../models/prototype-readable-acceptance-20261101-v3.json)供查詢精確綁定。
+125是指定選取結果的Prototype族分母；快取原始節點的126種Prototype另含被遮蔽定義，兩者不混用。「完整規格4／125」只計依上述清單及獨立語義審核接受的整族，目前為55／64／206／207；其他121族的既有子域證據保留。C64原包52／快取54，完整accepted SkillID合計129／131，聯集131不能當兩版通用。機器可查[底帳](../models/prototype-readable-acceptance-20261101.json)保存各族12項狀態；[不可變v4](../models/prototype-readable-acceptance-20261101-v4.json)供當前查詢精確綁定。
 
 目前排序：週六魔王四卡條件整理、V6／2888身分及幻境商店／實際寶庫當期來源已交付；獨立「寶庫」入口及完整未來池仍待定位。主推B的producer及必要server輸入，C的逐族可讀規格並行，將已有成果接入正式統一查詢。正式版本化證據層及搜尋吞吐初測已完成指定子域。每批在下方變更紀錄指明推動的門檻、增加的子域與未變的整體狀態；未推動門檻的延伸工作降優先。
 
@@ -102,6 +102,14 @@ v6勢力139整卡／40共用卡魂、VIP差集及過期日期均原樣保留；�
 幻境30次抽取後另一次只讀捕捉為338卡／112筆（111正ID＋raw0），新增11卡／2正ID，原327卡完整64B及原109正ID數量仍全等；raw0數量33302→33332。不同時點分開，不能把後續新獎勵說成庫存完全不變，也不能把新的338當成舊統一查詢已更新持有來源。原比較及原始識別輸入留本機，正式只存去識別來源／彙總／限制。
 
 本批在B儀表新增嚴格主分子0／972、0／20及分開的6／20接收端子計量，兩版40列對照經獨立source peer；沒有新VM或為計數降低標準。監工要求下一批至少動一個主分子，目前不能據實達成：已閉合的是給定server response的client轉換，真正server規模／抽樣／裝備／當前HP／tape生成仍缺證據，FirstBattle又在原分母之外。接續限定manager／時鐘實驗及可取得的真來源，不預先宣稱server閉合。
+
+### 2026-11-01第四族與版本域查詢：推進C至4／125及H，整體0／8不變
+
+[64屬性參照覆寫](native-prototype64-attribute-copy.md)完成原包52／更新快取54個定義的12項完整語義接受；新增6623／7063只屬快取。算法區分永久AT setter與暫時AT、直接HP setter／MaxHP只升、base不變、cap可降低已超限值，以及p2=2真正選最高HP的分支。真正65暫時新技能／刪除、100新owner、同alias死復及202死亡回呼重入均核；舊40API／40CP／6終局與新5主案例＋2CP、77entries／28setter保持各自時期，失敗fixture／posthoc不刪除。
+
+新查詢只加一層可擴充registry，原三族實作／v2binding／immutable-v3逐bytes不變。每manifest核精確selected原rows、attrs與有序children，整份雙域spec不裁切；原包6623／7063回具體Unknown，不補卡牌或技能配置。四族總數原包129／快取131、聯集131及C族4／125各自計，其他121族仍Unknown。歷史partial來源只供有源ELF policy，不把其舊狀態升為full。
+
+root終審重現一份只改accepted_full_spec SHA並重pin的矛盾底帳原先仍會接受；新增完整file／bytes／SHA ref一致性守門後，同輸入拒答。原正式17pure／12CLI及反例保留，新18pure與兩版6相關CLI／fresh全部通；17舊方法AST不改，不為metadata修正重跑原生。current鏡像、immutable-v4與binding／default同批提升，B主0／972、0／20及9子條款／29正式Unknown不動。見[整合收據](../evidence/full-model-prototype64-query4-integration-20261101.json)。
 
 ## 模型如何執行
 

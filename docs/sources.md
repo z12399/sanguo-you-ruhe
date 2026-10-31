@@ -6,7 +6,7 @@
 
 目前主要運算入口已擴為[原生全遊戲模型](full-game-model.md)。Google完整52表、更新快取候選與全圖鑑離線運算證據列於[本頁新增批次](#2026-10-31google全量配置與原生全圖鑑運算)，另存`evidence/`及`models/`；沒有藉此增加上述正式data計數或升格實戰Verified。
 
-2026-11-01新增首份[完整選定Prototype可讀規格](native-prototype55-wall-repair.md)：55族18個定義已經獨立逐條審核，當批主底帳為1／125。原生來源、80個接受案例／5次CP與保留失敗的界線見[整合收據](../evidence/full-model-prototype55-acceptance-20261101.json)。後續206及[207物理上限](native-prototype207-physical-cap.md)各通過12項獨立完整審核，目前3／125；[207與查詢整合收據](../evidence/full-model-prototype207-query3-integration-20261101.json)記錄版本、原始失敗及77個精確查詢ID。其餘族、實服與全遊戲門檻不隨之升格，正式data計數不變。
+2026-11-01新增首份[完整選定Prototype可讀規格](native-prototype55-wall-repair.md)：55族18個定義已經獨立逐條審核，當批主底帳為1／125。原生來源、80個接受案例／5次CP與保留失敗的界線見[整合收據](../evidence/full-model-prototype55-acceptance-20261101.json)。後續206及[207物理上限](native-prototype207-physical-cap.md)各通過12項獨立完整審核，當時為3／125；[207與查詢整合收據](../evidence/full-model-prototype207-query3-integration-20261101.json)記錄該版77個精確查詢ID。現另增[64族](native-prototype64-attribute-copy.md)至4／125、原包129／快取131個ID，見下方批次。其餘族、實服與全遊戲門檻不隨之升格，正式data計數不變。
 
 後續[幻境當期來源v8](saturday-phantom-vault.md)補普通商店與實際入庫的兩份typed商品向量，以及非零銘文ID的真正Name／SkillConfig consumer。30次普通抽取／gross4500到100%只是一輪有界實測；沒有寶庫抽取／刷新，不推未來完整池、指定卡機率或免費資源收入。獨立寶庫入口仍Unknown，正式data計數與Verified狀態不變。
 
@@ -219,3 +219,7 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 ## 2026-11-01：實際地牢賦予及B閉合計數
 
 [實際2063／模式Card49](live-rog-inscription-choice.md)將事前計畫、原模式快照與去識別主帳不變量提升為正式證據，保留候選歷史全文及不同時點庫存差異；[獎勵收據](../evidence/full-model-rog-reward-actual-20261101.json)明示來源窗、私有配對及server限制。[B對照](native-encounter-producer-closure.md)按原20身分與兩版XML核對，主0／972、0／20及接收端6／20分層，FirstBattle在兩分母外。此批0新遊戲操作／VM，不增加正式129／226／29Unknown／6觀測或完整C／A–H通過數。
+
+## 2026-11-01：64完整族與每manifest可讀查詢
+
+[64完整規格](native-prototype64-attribute-copy.md)完成52／54精確域與12項獨立接受，C主指標4／125；[整合收據](../evidence/full-model-prototype64-query4-integration-20261101.json)保存full peer、metadata delta及原生時期／失敗。新查詢原包129／快取131，不裁spec或外推cache-only，18新pure／6相關CLI與原17／12分時期；完整ref矛盾反例修正後拒答。0新VM／UI／帳號操作，B的0／972、0／20及正式129／226／29Unknown／6觀測不變。

@@ -21,10 +21,10 @@
   },
   "acceptance_unit": "one complete selected Prototype family with all checklist clauses/required domains and independent review, not one SkillID,exec,handler or test case",
   "counts": {
-    "full_family_accepted": 3,
+    "full_family_accepted": 4,
     "total_selected_families": 125,
     "draft_partial": 0,
-    "not_audited_under_this_new_checklist": 122
+    "not_audited_under_this_new_checklist": 121
   },
   "schema": {
     "file": "models/prototype-readable-spec.schema.json",
@@ -9245,72 +9245,1253 @@
         "",
         "1"
       ],
-      "spec_status": "not_audited",
-      "full_spec_accepted": false,
+      "spec_status": "accepted_full_scope",
+      "full_spec_accepted": true,
       "criteria": {
         "version_and_selected_ID_scope": {
-          "status": "Unknown",
-          "source_refs": [],
-          "remaining": []
+          "status": "Accepted_full_scope",
+          "claims": [
+            "Original packaged52 and runtime54 exact selectedrows, params, attrs, children, source and references retained. One native Prototype64 family across these two declared manifests, not106 separately executed effects."
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-spec001.public.json",
+              "bytes": 73475,
+              "sha256": "ed0b8cbb0ca0d4e9a4bfbd856eb7a3abb59b26a840307b1ec683264bf6956bac"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-catalog001.public.json",
+              "bytes": 320582,
+              "sha256": "82701d4d2c07b7bc83af417546fb7f628b80ba888bad921f4a711438c0165be3"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/manifest003.public.json",
+              "bytes": 3995,
+              "sha256": "531f14bdc54fc86dd5548a0323afc09092d849797fed330aa82940a6c74cb3b0"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-static002.public.json",
+              "bytes": 29628,
+              "sha256": "ba35c89fecec378998daca0054a9dec79e0ba1d20bb86389b0b6dba9a9d8f7d8"
+            },
+            {
+              "file": "outputs/prototype64-peer-20261101/independent-partial002.public.json",
+              "bytes": 60386,
+              "sha256": "a20398cd67385a7fc6023cffbde5ffc472f91e4e8825ed96029b583fdf573b2b"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-static002.public.json",
+              "bytes": 39087,
+              "sha256": "ed52602d9900d859c3108d699a0e025ea0e94e95dfb10d7c3646a28a0935c232"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-common-gates-static006.public.json",
+              "bytes": 29116,
+              "sha256": "c4c584c0125d5f566fbb80e3faf0c0ee9fa4afe7c1ba33aa589c6cafdb9fd1cb"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run001-purevalidation003.public.json",
+              "bytes": 2022,
+              "sha256": "0346084fd0b6cd3a6da6972eb1c9df4c2f32a2640e267146188df4aac952383a"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run003-purevalidation004.public.json",
+              "bytes": 2196,
+              "sha256": "0b3ae169bec05248ce89a291c4817c32949604302031891e7dfa3ef5a7f1207f"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-preVM-anchor-correction002.public.json",
+              "bytes": 2308,
+              "sha256": "ad454829d7df8ba92bd4f4be351cb5727e56cc59c2a2775dc8118510d5a103ad"
+            },
+            {
+              "file": "models/prototype55-readable-spec-0433-v1.json",
+              "bytes": 104372,
+              "sha256": "4b5a4d006d9940877575676a297379a3467f0f159f4582c9792c6e5f404130e0"
+            },
+            {
+              "file": "models/prototype206-readable-spec-0433-v1.json",
+              "bytes": 72368,
+              "sha256": "624f69336d31700ce145aa88c5b235dc2f5922487244ce43912fc8eaf1ad7746"
+            },
+            {
+              "file": "evidence/native-revive-copy-0433-20261031.json",
+              "bytes": 122344,
+              "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+            },
+            {
+              "file": "evidence/native-skill-order-0433-20261031.json",
+              "bytes": 10593,
+              "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-matrix005.public.json",
+              "bytes": 55582,
+              "sha256": "be18feb30a2b584e42f030fe15782ce349d16291ebcb10d06fde0fcd51dd3fb8"
+            },
+            {
+              "file": "outputs/prototype64-completion-peer-20261101/independent-full-selected001.public.json",
+              "bytes": 29501,
+              "sha256": "84eeff036caa4fa32a435017357b248107ddf48b11087797eb3183d4a771a431"
+            }
+          ],
+          "remaining": [],
+          "independent_selected_scope_review": "兩manifest直接XML逐attrs／有序param／children回查52與54列，shared52內容相同且cache-only6623／7063保留；不是106個獨立效果。p1七值、p2三值、p3十一值、p4四值均走同完整native方法，無SkillID數值分支，參數等價縮約成立。"
         },
         "constructor_and_initialization": {
-          "status": "Unknown",
-          "source_refs": [],
-          "remaining": []
+          "status": "Accepted_full_scope",
+          "claims": [
+            "Whole C64 ctor sets magic14true/enable20true, priority0/counter99999. Configured Summon flag preserved. Natural original64 and new65-created64 flags/owner/counter/nativeclass verified; original Skills_N never deleted."
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-spec001.public.json",
+              "bytes": 73475,
+              "sha256": "ed0b8cbb0ca0d4e9a4bfbd856eb7a3abb59b26a840307b1ec683264bf6956bac"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-catalog001.public.json",
+              "bytes": 320582,
+              "sha256": "82701d4d2c07b7bc83af417546fb7f628b80ba888bad921f4a711438c0165be3"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/manifest003.public.json",
+              "bytes": 3995,
+              "sha256": "531f14bdc54fc86dd5548a0323afc09092d849797fed330aa82940a6c74cb3b0"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-static002.public.json",
+              "bytes": 29628,
+              "sha256": "ba35c89fecec378998daca0054a9dec79e0ba1d20bb86389b0b6dba9a9d8f7d8"
+            },
+            {
+              "file": "outputs/prototype64-peer-20261101/independent-partial002.public.json",
+              "bytes": 60386,
+              "sha256": "a20398cd67385a7fc6023cffbde5ffc472f91e4e8825ed96029b583fdf573b2b"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-static002.public.json",
+              "bytes": 39087,
+              "sha256": "ed52602d9900d859c3108d699a0e025ea0e94e95dfb10d7c3646a28a0935c232"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-common-gates-static006.public.json",
+              "bytes": 29116,
+              "sha256": "c4c584c0125d5f566fbb80e3faf0c0ee9fa4afe7c1ba33aa589c6cafdb9fd1cb"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run001-purevalidation003.public.json",
+              "bytes": 2022,
+              "sha256": "0346084fd0b6cd3a6da6972eb1c9df4c2f32a2640e267146188df4aac952383a"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run003-purevalidation004.public.json",
+              "bytes": 2196,
+              "sha256": "0b3ae169bec05248ce89a291c4817c32949604302031891e7dfa3ef5a7f1207f"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-preVM-anchor-correction002.public.json",
+              "bytes": 2308,
+              "sha256": "ad454829d7df8ba92bd4f4be351cb5727e56cc59c2a2775dc8118510d5a103ad"
+            },
+            {
+              "file": "models/prototype55-readable-spec-0433-v1.json",
+              "bytes": 104372,
+              "sha256": "4b5a4d006d9940877575676a297379a3467f0f159f4582c9792c6e5f404130e0"
+            },
+            {
+              "file": "models/prototype206-readable-spec-0433-v1.json",
+              "bytes": 72368,
+              "sha256": "624f69336d31700ce145aa88c5b235dc2f5922487244ce43912fc8eaf1ad7746"
+            },
+            {
+              "file": "evidence/native-revive-copy-0433-20261031.json",
+              "bytes": 122344,
+              "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+            },
+            {
+              "file": "evidence/native-skill-order-0433-20261031.json",
+              "bytes": 10593,
+              "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-matrix005.public.json",
+              "bytes": 55582,
+              "sha256": "be18feb30a2b584e42f030fe15782ce349d16291ebcb10d06fde0fcd51dd3fb8"
+            },
+            {
+              "file": "outputs/prototype64-completion-peer-20261101/independent-full-selected001.public.json",
+              "bytes": 29501,
+              "sha256": "84eeff036caa4fa32a435017357b248107ddf48b11087797eb3183d4a771a431"
+            }
+          ],
+          "remaining": [],
+          "independent_selected_scope_review": "完整80B64 ctor、原active分類（Prototype<200）、magic14及enabled20、counter99999與配置Summon來源可讀；所有新案例的原Skills_N＋明示裝備逐XML核對，沒有刪原技或改priority。真正65建立新64，class／owner／flag／counter均另讀。"
         },
         "trigger_and_queue_order": {
-          "status": "Unknown",
-          "source_refs": [],
-          "remaining": []
+          "status": "Accepted_full_scope",
+          "claims": [
+            "Original normal9dbf90 and queued entry9d7500 already observed in old natural cases. Whole shared phase/entry source explains Stun/NoMagic/stealth gates before original local C64 exec. New copy65 calls virtual64 directly at9efc64/LR9efc68; source-only gate factoring is distinguished from new runtime status tests."
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-spec001.public.json",
+              "bytes": 73475,
+              "sha256": "ed0b8cbb0ca0d4e9a4bfbd856eb7a3abb59b26a840307b1ec683264bf6956bac"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-catalog001.public.json",
+              "bytes": 320582,
+              "sha256": "82701d4d2c07b7bc83af417546fb7f628b80ba888bad921f4a711438c0165be3"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/manifest003.public.json",
+              "bytes": 3995,
+              "sha256": "531f14bdc54fc86dd5548a0323afc09092d849797fed330aa82940a6c74cb3b0"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-static002.public.json",
+              "bytes": 29628,
+              "sha256": "ba35c89fecec378998daca0054a9dec79e0ba1d20bb86389b0b6dba9a9d8f7d8"
+            },
+            {
+              "file": "outputs/prototype64-peer-20261101/independent-partial002.public.json",
+              "bytes": 60386,
+              "sha256": "a20398cd67385a7fc6023cffbde5ffc472f91e4e8825ed96029b583fdf573b2b"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-static002.public.json",
+              "bytes": 39087,
+              "sha256": "ed52602d9900d859c3108d699a0e025ea0e94e95dfb10d7c3646a28a0935c232"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-common-gates-static006.public.json",
+              "bytes": 29116,
+              "sha256": "c4c584c0125d5f566fbb80e3faf0c0ee9fa4afe7c1ba33aa589c6cafdb9fd1cb"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run001-purevalidation003.public.json",
+              "bytes": 2022,
+              "sha256": "0346084fd0b6cd3a6da6972eb1c9df4c2f32a2640e267146188df4aac952383a"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run003-purevalidation004.public.json",
+              "bytes": 2196,
+              "sha256": "0b3ae169bec05248ce89a291c4817c32949604302031891e7dfa3ef5a7f1207f"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-preVM-anchor-correction002.public.json",
+              "bytes": 2308,
+              "sha256": "ad454829d7df8ba92bd4f4be351cb5727e56cc59c2a2775dc8118510d5a103ad"
+            },
+            {
+              "file": "models/prototype55-readable-spec-0433-v1.json",
+              "bytes": 104372,
+              "sha256": "4b5a4d006d9940877575676a297379a3467f0f159f4582c9792c6e5f404130e0"
+            },
+            {
+              "file": "models/prototype206-readable-spec-0433-v1.json",
+              "bytes": 72368,
+              "sha256": "624f69336d31700ce145aa88c5b235dc2f5922487244ce43912fc8eaf1ad7746"
+            },
+            {
+              "file": "evidence/native-revive-copy-0433-20261031.json",
+              "bytes": 122344,
+              "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+            },
+            {
+              "file": "evidence/native-skill-order-0433-20261031.json",
+              "bytes": 10593,
+              "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-matrix005.public.json",
+              "bytes": 55582,
+              "sha256": "be18feb30a2b584e42f030fe15782ce349d16291ebcb10d06fde0fcd51dd3fb8"
+            },
+            {
+              "file": "outputs/prototype64-completion-peer-20261101/independent-full-selected001.public.json",
+              "bytes": 29501,
+              "sha256": "84eeff036caa4fa32a435017357b248107ddf48b11087797eb3183d4a771a431"
+            }
+          ],
+          "remaining": [],
+          "independent_selected_scope_review": "正常phase入口LR9dbf90、queued entry LR9d7500及copy65直接virtual64 LR9efc68分開。完整outer／inner dispatch先做Stun、stealth及magic4／15，再到本地64；65直呼與低層API不冒充穿過所有外層gate。execSkillCD40B對原vector每技能counter作W32+1，暫時65物件不在該vector。"
         },
         "conditions_and_ConditionStar": {
-          "status": "Unknown",
-          "source_refs": [],
-          "remaining": []
+          "status": "Accepted_full_scope",
+          "claims": [
+            "Both catalogs ConditionStar empty; Condition a12/a253/d2/d3/d4/d5 or empty. Original64 checks condition only after a target and at least one writable attribute; old a12/a253/d3 true/false plus whole evaluator bind literal-factored a/faction values. Other faction literals use the same comparison branch, not guessed effects."
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-spec001.public.json",
+              "bytes": 73475,
+              "sha256": "ed0b8cbb0ca0d4e9a4bfbd856eb7a3abb59b26a840307b1ec683264bf6956bac"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-catalog001.public.json",
+              "bytes": 320582,
+              "sha256": "82701d4d2c07b7bc83af417546fb7f628b80ba888bad921f4a711438c0165be3"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/manifest003.public.json",
+              "bytes": 3995,
+              "sha256": "531f14bdc54fc86dd5548a0323afc09092d849797fed330aa82940a6c74cb3b0"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-static002.public.json",
+              "bytes": 29628,
+              "sha256": "ba35c89fecec378998daca0054a9dec79e0ba1d20bb86389b0b6dba9a9d8f7d8"
+            },
+            {
+              "file": "outputs/prototype64-peer-20261101/independent-partial002.public.json",
+              "bytes": 60386,
+              "sha256": "a20398cd67385a7fc6023cffbde5ffc472f91e4e8825ed96029b583fdf573b2b"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-static002.public.json",
+              "bytes": 39087,
+              "sha256": "ed52602d9900d859c3108d699a0e025ea0e94e95dfb10d7c3646a28a0935c232"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-common-gates-static006.public.json",
+              "bytes": 29116,
+              "sha256": "c4c584c0125d5f566fbb80e3faf0c0ee9fa4afe7c1ba33aa589c6cafdb9fd1cb"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run001-purevalidation003.public.json",
+              "bytes": 2022,
+              "sha256": "0346084fd0b6cd3a6da6972eb1c9df4c2f32a2640e267146188df4aac952383a"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run003-purevalidation004.public.json",
+              "bytes": 2196,
+              "sha256": "0b3ae169bec05248ce89a291c4817c32949604302031891e7dfa3ef5a7f1207f"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-preVM-anchor-correction002.public.json",
+              "bytes": 2308,
+              "sha256": "ad454829d7df8ba92bd4f4be351cb5727e56cc59c2a2775dc8118510d5a103ad"
+            },
+            {
+              "file": "models/prototype55-readable-spec-0433-v1.json",
+              "bytes": 104372,
+              "sha256": "4b5a4d006d9940877575676a297379a3467f0f159f4582c9792c6e5f404130e0"
+            },
+            {
+              "file": "models/prototype206-readable-spec-0433-v1.json",
+              "bytes": 72368,
+              "sha256": "624f69336d31700ce145aa88c5b235dc2f5922487244ce43912fc8eaf1ad7746"
+            },
+            {
+              "file": "evidence/native-revive-copy-0433-20261031.json",
+              "bytes": 122344,
+              "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+            },
+            {
+              "file": "evidence/native-skill-order-0433-20261031.json",
+              "bytes": 10593,
+              "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-matrix005.public.json",
+              "bytes": 55582,
+              "sha256": "be18feb30a2b584e42f030fe15782ce349d16291ebcb10d06fde0fcd51dd3fb8"
+            },
+            {
+              "file": "outputs/prototype64-completion-peer-20261101/independent-full-selected001.public.json",
+              "bytes": 29501,
+              "sha256": "84eeff036caa4fa32a435017357b248107ddf48b11087797eb3183d4a771a431"
+            }
+          ],
+          "remaining": [],
+          "independent_selected_scope_review": "全selected ConditionStar空；Condition僅空、a12／a253、d2..d5。原checkSkillCondition及已核通用condition語義、原a12／a253／d3真假格與literal同分支證明足以涵蓋其餘同型值，不必每個同型ID重跑。Condition發生在選出target與至少一個可改flag之後，成功才resetcounter。"
         },
         "targets_and_source_identity": {
-          "status": "Unknown",
-          "source_refs": [],
-          "remaining": []
+          "status": "Accepted_full_scope",
+          "claims": [
+            "All p4 routes, strict HP-vsAT source thresholds, p2=2 HP selection and first deque ties source/old40 covered. Actual65 rebinds owner104; new64 uses owner104 Base165/640, not donorCard4 Base251/970, and allied target65 currentvalues. Generation plus alias distinguishes temporary allocations; repeated address alias alone is not object identity."
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-spec001.public.json",
+              "bytes": 73475,
+              "sha256": "ed0b8cbb0ca0d4e9a4bfbd856eb7a3abb59b26a840307b1ec683264bf6956bac"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-catalog001.public.json",
+              "bytes": 320582,
+              "sha256": "82701d4d2c07b7bc83af417546fb7f628b80ba888bad921f4a711438c0165be3"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/manifest003.public.json",
+              "bytes": 3995,
+              "sha256": "531f14bdc54fc86dd5548a0323afc09092d849797fed330aa82940a6c74cb3b0"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-static002.public.json",
+              "bytes": 29628,
+              "sha256": "ba35c89fecec378998daca0054a9dec79e0ba1d20bb86389b0b6dba9a9d8f7d8"
+            },
+            {
+              "file": "outputs/prototype64-peer-20261101/independent-partial002.public.json",
+              "bytes": 60386,
+              "sha256": "a20398cd67385a7fc6023cffbde5ffc472f91e4e8825ed96029b583fdf573b2b"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-static002.public.json",
+              "bytes": 39087,
+              "sha256": "ed52602d9900d859c3108d699a0e025ea0e94e95dfb10d7c3646a28a0935c232"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-common-gates-static006.public.json",
+              "bytes": 29116,
+              "sha256": "c4c584c0125d5f566fbb80e3faf0c0ee9fa4afe7c1ba33aa589c6cafdb9fd1cb"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run001-purevalidation003.public.json",
+              "bytes": 2022,
+              "sha256": "0346084fd0b6cd3a6da6972eb1c9df4c2f32a2640e267146188df4aac952383a"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run003-purevalidation004.public.json",
+              "bytes": 2196,
+              "sha256": "0b3ae169bec05248ce89a291c4817c32949604302031891e7dfa3ef5a7f1207f"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-preVM-anchor-correction002.public.json",
+              "bytes": 2308,
+              "sha256": "ad454829d7df8ba92bd4f4be351cb5727e56cc59c2a2775dc8118510d5a103ad"
+            },
+            {
+              "file": "models/prototype55-readable-spec-0433-v1.json",
+              "bytes": 104372,
+              "sha256": "4b5a4d006d9940877575676a297379a3467f0f159f4582c9792c6e5f404130e0"
+            },
+            {
+              "file": "models/prototype206-readable-spec-0433-v1.json",
+              "bytes": 72368,
+              "sha256": "624f69336d31700ce145aa88c5b235dc2f5922487244ce43912fc8eaf1ad7746"
+            },
+            {
+              "file": "evidence/native-revive-copy-0433-20261031.json",
+              "bytes": 122344,
+              "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+            },
+            {
+              "file": "evidence/native-skill-order-0433-20261031.json",
+              "bytes": 10593,
+              "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-matrix005.public.json",
+              "bytes": 55582,
+              "sha256": "be18feb30a2b584e42f030fe15782ce349d16291ebcb10d06fde0fcd51dd3fb8"
+            },
+            {
+              "file": "outputs/prototype64-completion-peer-20261101/independent-full-selected001.public.json",
+              "bytes": 29501,
+              "sha256": "84eeff036caa4fa32a435017357b248107ddf48b11087797eb3183d4a771a431"
+            }
+          ],
+          "remaining": [],
+          "independent_selected_scope_review": "p4四路、p2=2的CSINV所形成HP門檻、嚴格比較與first-deque ties沿完整chooser及舊40API已核。新65六generation跨兩owner綁真正施術者104、不是donor4；Base165／640產生825／3200，與donor251／970可區辨。alias與generation分別表達pointer及物件生命週期，不依CardID合併。"
         },
         "all_selected_params_and_numeric_policy": {
-          "status": "Unknown",
-          "source_refs": [],
-          "remaining": []
+          "status": "Accepted_full_scope",
+          "claims": [
+            "p1 50/100/101..105, p2 0/1/2, eleven p3 caps and p4 0..3 all tied to full branch source. Signed MULW cap/min and setter clamps, permanent/temp/currentMax/Base separation proven by old bounded APIs and new lifecycle. No SkillID numeric branch; repeated literals use explicit algorithm equivalence, not one VM perrow."
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-spec001.public.json",
+              "bytes": 73475,
+              "sha256": "ed0b8cbb0ca0d4e9a4bfbd856eb7a3abb59b26a840307b1ec683264bf6956bac"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-catalog001.public.json",
+              "bytes": 320582,
+              "sha256": "82701d4d2c07b7bc83af417546fb7f628b80ba888bad921f4a711438c0165be3"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/manifest003.public.json",
+              "bytes": 3995,
+              "sha256": "531f14bdc54fc86dd5548a0323afc09092d849797fed330aa82940a6c74cb3b0"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-static002.public.json",
+              "bytes": 29628,
+              "sha256": "ba35c89fecec378998daca0054a9dec79e0ba1d20bb86389b0b6dba9a9d8f7d8"
+            },
+            {
+              "file": "outputs/prototype64-peer-20261101/independent-partial002.public.json",
+              "bytes": 60386,
+              "sha256": "a20398cd67385a7fc6023cffbde5ffc472f91e4e8825ed96029b583fdf573b2b"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-static002.public.json",
+              "bytes": 39087,
+              "sha256": "ed52602d9900d859c3108d699a0e025ea0e94e95dfb10d7c3646a28a0935c232"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-common-gates-static006.public.json",
+              "bytes": 29116,
+              "sha256": "c4c584c0125d5f566fbb80e3faf0c0ee9fa4afe7c1ba33aa589c6cafdb9fd1cb"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run001-purevalidation003.public.json",
+              "bytes": 2022,
+              "sha256": "0346084fd0b6cd3a6da6972eb1c9df4c2f32a2640e267146188df4aac952383a"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run003-purevalidation004.public.json",
+              "bytes": 2196,
+              "sha256": "0b3ae169bec05248ce89a291c4817c32949604302031891e7dfa3ef5a7f1207f"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-preVM-anchor-correction002.public.json",
+              "bytes": 2308,
+              "sha256": "ad454829d7df8ba92bd4f4be351cb5727e56cc59c2a2775dc8118510d5a103ad"
+            },
+            {
+              "file": "models/prototype55-readable-spec-0433-v1.json",
+              "bytes": 104372,
+              "sha256": "4b5a4d006d9940877575676a297379a3467f0f159f4582c9792c6e5f404130e0"
+            },
+            {
+              "file": "models/prototype206-readable-spec-0433-v1.json",
+              "bytes": 72368,
+              "sha256": "624f69336d31700ce145aa88c5b235dc2f5922487244ce43912fc8eaf1ad7746"
+            },
+            {
+              "file": "evidence/native-revive-copy-0433-20261031.json",
+              "bytes": 122344,
+              "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+            },
+            {
+              "file": "evidence/native-skill-order-0433-20261031.json",
+              "bytes": 10593,
+              "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-matrix005.public.json",
+              "bytes": 55582,
+              "sha256": "be18feb30a2b584e42f030fe15782ce349d16291ebcb10d06fde0fcd51dd3fb8"
+            },
+            {
+              "file": "outputs/prototype64-completion-peer-20261101/independent-full-selected001.public.json",
+              "bytes": 29501,
+              "sha256": "84eeff036caa4fa32a435017357b248107ddf48b11087797eb3183d4a771a431"
+            }
+          ],
+          "remaining": [],
+          "independent_selected_scope_review": "MULW signed32 cap、min、AT setter clamp0／只改permanent、HP setter clamp1／只升不降max／Base不變均有原碼與舊有界邊界。新77entry的28setter逐事件獨立重算，含每次counter、target、setter前後Base／temp／max；不是把實作輸出原樣當期待值。99999的合成高等級溢位只作機器域，未升玩家合法性。"
         },
         "duration_expiry_reentry_and_stacking": {
-          "status": "Unknown",
-          "source_refs": [],
-          "remaining": []
+          "status": "Accepted_full_scope",
+          "claims": [
+            "C64 itself allocates no persistent expiry object or new Card/Skill; copied permanent values persist after temporary clear and leaveField. Explicit original reviveCard(true) resets same Card/regular64 to Base/currentMax, temp0/counter99999; autonomous reentry executes it again. Separate original damage API→true onDied/202/reset/reentry confirms producer path; injury is not natural combat."
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-spec001.public.json",
+              "bytes": 73475,
+              "sha256": "ed0b8cbb0ca0d4e9a4bfbd856eb7a3abb59b26a840307b1ec683264bf6956bac"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-catalog001.public.json",
+              "bytes": 320582,
+              "sha256": "82701d4d2c07b7bc83af417546fb7f628b80ba888bad921f4a711438c0165be3"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/manifest003.public.json",
+              "bytes": 3995,
+              "sha256": "531f14bdc54fc86dd5548a0323afc09092d849797fed330aa82940a6c74cb3b0"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-static002.public.json",
+              "bytes": 29628,
+              "sha256": "ba35c89fecec378998daca0054a9dec79e0ba1d20bb86389b0b6dba9a9d8f7d8"
+            },
+            {
+              "file": "outputs/prototype64-peer-20261101/independent-partial002.public.json",
+              "bytes": 60386,
+              "sha256": "a20398cd67385a7fc6023cffbde5ffc472f91e4e8825ed96029b583fdf573b2b"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-static002.public.json",
+              "bytes": 39087,
+              "sha256": "ed52602d9900d859c3108d699a0e025ea0e94e95dfb10d7c3646a28a0935c232"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-common-gates-static006.public.json",
+              "bytes": 29116,
+              "sha256": "c4c584c0125d5f566fbb80e3faf0c0ee9fa4afe7c1ba33aa589c6cafdb9fd1cb"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run001-purevalidation003.public.json",
+              "bytes": 2022,
+              "sha256": "0346084fd0b6cd3a6da6972eb1c9df4c2f32a2640e267146188df4aac952383a"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run003-purevalidation004.public.json",
+              "bytes": 2196,
+              "sha256": "0b3ae169bec05248ce89a291c4817c32949604302031891e7dfa3ef5a7f1207f"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-preVM-anchor-correction002.public.json",
+              "bytes": 2308,
+              "sha256": "ad454829d7df8ba92bd4f4be351cb5727e56cc59c2a2775dc8118510d5a103ad"
+            },
+            {
+              "file": "models/prototype55-readable-spec-0433-v1.json",
+              "bytes": 104372,
+              "sha256": "4b5a4d006d9940877575676a297379a3467f0f159f4582c9792c6e5f404130e0"
+            },
+            {
+              "file": "models/prototype206-readable-spec-0433-v1.json",
+              "bytes": 72368,
+              "sha256": "624f69336d31700ce145aa88c5b235dc2f5922487244ce43912fc8eaf1ad7746"
+            },
+            {
+              "file": "evidence/native-revive-copy-0433-20261031.json",
+              "bytes": 122344,
+              "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+            },
+            {
+              "file": "evidence/native-skill-order-0433-20261031.json",
+              "bytes": 10593,
+              "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-matrix005.public.json",
+              "bytes": 55582,
+              "sha256": "be18feb30a2b584e42f030fe15782ce349d16291ebcb10d06fde0fcd51dd3fb8"
+            },
+            {
+              "file": "outputs/prototype64-completion-peer-20261101/independent-full-selected001.public.json",
+              "bytes": 29501,
+              "sha256": "84eeff036caa4fa32a435017357b248107ddf48b11087797eb3183d4a771a431"
+            }
+          ],
+          "remaining": [],
+          "independent_selected_scope_review": "64無自身到期buff、無建立Card／Skill。新三lifecycle分別是兩版原die/revive API與一個原damageAPI後自主onDied→原Skill220/Proto202；同regular64 skill-4的reset真路徑回Base／temp0／HPmaxBase／counter99999，再自主入場從normal caller觸發。永久與暫時屬性、死亡移墓與revive reset沒有混作單一動作。"
         },
         "resistance_bypass_dispel_and_cross_effects": {
-          "status": "Unknown",
-          "source_refs": [],
-          "remaining": []
+          "status": "Accepted_full_scope",
+          "claims": [
+            "HP setter is hpChangeTo, not receiveHeal; original Wound37 fixture differentiates3200 attribute set from2252 heal. Whole shared dispatch applies to magic64 without special64 exemption. Common status tests retain their original55/206 epochs; no invented C64-specific dispel or full allgame status Cartesian product. True65 selector0 excludes Summon/nonemptyconditions; selector1/source branch and currentowner condition evaluation retained as source-factored domains."
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-spec001.public.json",
+              "bytes": 73475,
+              "sha256": "ed0b8cbb0ca0d4e9a4bfbd856eb7a3abb59b26a840307b1ec683264bf6956bac"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-catalog001.public.json",
+              "bytes": 320582,
+              "sha256": "82701d4d2c07b7bc83af417546fb7f628b80ba888bad921f4a711438c0165be3"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/manifest003.public.json",
+              "bytes": 3995,
+              "sha256": "531f14bdc54fc86dd5548a0323afc09092d849797fed330aa82940a6c74cb3b0"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-static002.public.json",
+              "bytes": 29628,
+              "sha256": "ba35c89fecec378998daca0054a9dec79e0ba1d20bb86389b0b6dba9a9d8f7d8"
+            },
+            {
+              "file": "outputs/prototype64-peer-20261101/independent-partial002.public.json",
+              "bytes": 60386,
+              "sha256": "a20398cd67385a7fc6023cffbde5ffc472f91e4e8825ed96029b583fdf573b2b"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-static002.public.json",
+              "bytes": 39087,
+              "sha256": "ed52602d9900d859c3108d699a0e025ea0e94e95dfb10d7c3646a28a0935c232"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-common-gates-static006.public.json",
+              "bytes": 29116,
+              "sha256": "c4c584c0125d5f566fbb80e3faf0c0ee9fa4afe7c1ba33aa589c6cafdb9fd1cb"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run001-purevalidation003.public.json",
+              "bytes": 2022,
+              "sha256": "0346084fd0b6cd3a6da6972eb1c9df4c2f32a2640e267146188df4aac952383a"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run003-purevalidation004.public.json",
+              "bytes": 2196,
+              "sha256": "0b3ae169bec05248ce89a291c4817c32949604302031891e7dfa3ef5a7f1207f"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-preVM-anchor-correction002.public.json",
+              "bytes": 2308,
+              "sha256": "ad454829d7df8ba92bd4f4be351cb5727e56cc59c2a2775dc8118510d5a103ad"
+            },
+            {
+              "file": "models/prototype55-readable-spec-0433-v1.json",
+              "bytes": 104372,
+              "sha256": "4b5a4d006d9940877575676a297379a3467f0f159f4582c9792c6e5f404130e0"
+            },
+            {
+              "file": "models/prototype206-readable-spec-0433-v1.json",
+              "bytes": 72368,
+              "sha256": "624f69336d31700ce145aa88c5b235dc2f5922487244ce43912fc8eaf1ad7746"
+            },
+            {
+              "file": "evidence/native-revive-copy-0433-20261031.json",
+              "bytes": 122344,
+              "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+            },
+            {
+              "file": "evidence/native-skill-order-0433-20261031.json",
+              "bytes": 10593,
+              "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-matrix005.public.json",
+              "bytes": 55582,
+              "sha256": "be18feb30a2b584e42f030fe15782ce349d16291ebcb10d06fde0fcd51dd3fb8"
+            },
+            {
+              "file": "outputs/prototype64-completion-peer-20261101/independent-full-selected001.public.json",
+              "bytes": 29501,
+              "sha256": "84eeff036caa4fa32a435017357b248107ddf48b11087797eb3183d4a771a431"
+            }
+          ],
+          "remaining": [],
+          "independent_selected_scope_review": "本地64只用getter及兩個簡單setter，沒有receiveHeal／receiveDamage／receiveAffliction或本族buff驅散支路。原Wound(type6,value37)差分3200屬性覆寫對2252 heal及完整共同magic gate可閉合本族必要互動；不要求外部125族全部Cartesian，也不把共用55／206試驗重標成新64場次。外部status producer與全遊戲E/F並未因此整體升格。"
         },
         "randomness_and_candidate_order": {
-          "status": "Unknown",
-          "source_refs": [],
-          "remaining": []
+          "status": "Accepted_full_scope",
+          "claims": [
+            "Chance<=100 consumes original tape before target, including p1=100/no eligible target. p1=101..105 use strict counter comparison without local chance read; success resets only after target and condition. Target max/ties add no RNG. New temporary65 C64 counter19999 stays unchanged without target and resets0 when actual eligible target succeeds; copy producer RNG is a separate caller."
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-spec001.public.json",
+              "bytes": 73475,
+              "sha256": "ed0b8cbb0ca0d4e9a4bfbd856eb7a3abb59b26a840307b1ec683264bf6956bac"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-catalog001.public.json",
+              "bytes": 320582,
+              "sha256": "82701d4d2c07b7bc83af417546fb7f628b80ba888bad921f4a711438c0165be3"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/manifest003.public.json",
+              "bytes": 3995,
+              "sha256": "531f14bdc54fc86dd5548a0323afc09092d849797fed330aa82940a6c74cb3b0"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-static002.public.json",
+              "bytes": 29628,
+              "sha256": "ba35c89fecec378998daca0054a9dec79e0ba1d20bb86389b0b6dba9a9d8f7d8"
+            },
+            {
+              "file": "outputs/prototype64-peer-20261101/independent-partial002.public.json",
+              "bytes": 60386,
+              "sha256": "a20398cd67385a7fc6023cffbde5ffc472f91e4e8825ed96029b583fdf573b2b"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-static002.public.json",
+              "bytes": 39087,
+              "sha256": "ed52602d9900d859c3108d699a0e025ea0e94e95dfb10d7c3646a28a0935c232"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-common-gates-static006.public.json",
+              "bytes": 29116,
+              "sha256": "c4c584c0125d5f566fbb80e3faf0c0ee9fa4afe7c1ba33aa589c6cafdb9fd1cb"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run001-purevalidation003.public.json",
+              "bytes": 2022,
+              "sha256": "0346084fd0b6cd3a6da6972eb1c9df4c2f32a2640e267146188df4aac952383a"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run003-purevalidation004.public.json",
+              "bytes": 2196,
+              "sha256": "0b3ae169bec05248ce89a291c4817c32949604302031891e7dfa3ef5a7f1207f"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-preVM-anchor-correction002.public.json",
+              "bytes": 2308,
+              "sha256": "ad454829d7df8ba92bd4f4be351cb5727e56cc59c2a2775dc8118510d5a103ad"
+            },
+            {
+              "file": "models/prototype55-readable-spec-0433-v1.json",
+              "bytes": 104372,
+              "sha256": "4b5a4d006d9940877575676a297379a3467f0f159f4582c9792c6e5f404130e0"
+            },
+            {
+              "file": "models/prototype206-readable-spec-0433-v1.json",
+              "bytes": 72368,
+              "sha256": "624f69336d31700ce145aa88c5b235dc2f5922487244ce43912fc8eaf1ad7746"
+            },
+            {
+              "file": "evidence/native-revive-copy-0433-20261031.json",
+              "bytes": 122344,
+              "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+            },
+            {
+              "file": "evidence/native-skill-order-0433-20261031.json",
+              "bytes": 10593,
+              "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-matrix005.public.json",
+              "bytes": 55582,
+              "sha256": "be18feb30a2b584e42f030fe15782ce349d16291ebcb10d06fde0fcd51dd3fb8"
+            },
+            {
+              "file": "outputs/prototype64-completion-peer-20261101/independent-full-selected001.public.json",
+              "bytes": 29501,
+              "sha256": "84eeff036caa4fa32a435017357b248107ddf48b11087797eb3183d4a771a431"
+            }
+          ],
+          "remaining": [],
+          "independent_selected_scope_review": "selected50／100原RNG先於target且100也耗一次；101..105則strict counter>p1−100，不讀本地chance RNG。無target／無可改flag／condition失敗不清counter；新第一個copy65在step42只有owner104在field，Card65仍hand，native targetNone，counter19999保留，後續generation有target才reset0。tie取first-deque且不加RNG。"
         },
         "native_differential_branch_cases": {
-          "status": "Unknown",
-          "source_refs": [],
-          "remaining": []
+          "status": "Accepted_full_scope",
+          "claims": [
+            "Old40 API profile records (39 prereg pass, one retained CSINV posthoc correction) plus new5 complete case/profile records cover declared missing copy/lifecycle scope. New first two final assertions were host-label/all-copies-success errors; raw completed cases retained and source-consistent posthoc validation explicit. No input/priority/flag/AT/HP/wait patch or unbounded combination requirement."
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-spec001.public.json",
+              "bytes": 73475,
+              "sha256": "ed0b8cbb0ca0d4e9a4bfbd856eb7a3abb59b26a840307b1ec683264bf6956bac"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-catalog001.public.json",
+              "bytes": 320582,
+              "sha256": "82701d4d2c07b7bc83af417546fb7f628b80ba888bad921f4a711438c0165be3"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/manifest003.public.json",
+              "bytes": 3995,
+              "sha256": "531f14bdc54fc86dd5548a0323afc09092d849797fed330aa82940a6c74cb3b0"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-static002.public.json",
+              "bytes": 29628,
+              "sha256": "ba35c89fecec378998daca0054a9dec79e0ba1d20bb86389b0b6dba9a9d8f7d8"
+            },
+            {
+              "file": "outputs/prototype64-peer-20261101/independent-partial002.public.json",
+              "bytes": 60386,
+              "sha256": "a20398cd67385a7fc6023cffbde5ffc472f91e4e8825ed96029b583fdf573b2b"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-static002.public.json",
+              "bytes": 39087,
+              "sha256": "ed52602d9900d859c3108d699a0e025ea0e94e95dfb10d7c3646a28a0935c232"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-common-gates-static006.public.json",
+              "bytes": 29116,
+              "sha256": "c4c584c0125d5f566fbb80e3faf0c0ee9fa4afe7c1ba33aa589c6cafdb9fd1cb"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run001-purevalidation003.public.json",
+              "bytes": 2022,
+              "sha256": "0346084fd0b6cd3a6da6972eb1c9df4c2f32a2640e267146188df4aac952383a"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run003-purevalidation004.public.json",
+              "bytes": 2196,
+              "sha256": "0b3ae169bec05248ce89a291c4817c32949604302031891e7dfa3ef5a7f1207f"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-preVM-anchor-correction002.public.json",
+              "bytes": 2308,
+              "sha256": "ad454829d7df8ba92bd4f4be351cb5727e56cc59c2a2775dc8118510d5a103ad"
+            },
+            {
+              "file": "models/prototype55-readable-spec-0433-v1.json",
+              "bytes": 104372,
+              "sha256": "4b5a4d006d9940877575676a297379a3467f0f159f4582c9792c6e5f404130e0"
+            },
+            {
+              "file": "models/prototype206-readable-spec-0433-v1.json",
+              "bytes": 72368,
+              "sha256": "624f69336d31700ce145aa88c5b235dc2f5922487244ce43912fc8eaf1ad7746"
+            },
+            {
+              "file": "evidence/native-revive-copy-0433-20261031.json",
+              "bytes": 122344,
+              "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+            },
+            {
+              "file": "evidence/native-skill-order-0433-20261031.json",
+              "bytes": 10593,
+              "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-matrix005.public.json",
+              "bytes": 55582,
+              "sha256": "be18feb30a2b584e42f030fe15782ce349d16291ebcb10d06fde0fcd51dd3fb8"
+            },
+            {
+              "file": "outputs/prototype64-completion-peer-20261101/independent-full-selected001.public.json",
+              "bytes": 29501,
+              "sha256": "84eeff036caa4fa32a435017357b248107ddf48b11087797eb3183d4a771a431"
+            }
+          ],
+          "remaining": [],
+          "independent_selected_scope_review": "舊40API／40CP與六自然終局保留原peer；新五完整case/profile的輸入逐件綁各自原prereg和worker。兩個原host-final-assert失敗保持false，分別是alias先由reset分配及缺target的錯期待；保存raw是真native end、事後按既定source重新驗證，不把它們改標成預註冊成功。後三格在修正後固定oracle首次通過。"
         },
         "complete_battle_and_checkpoint_regression": {
-          "status": "Unknown",
-          "source_refs": [],
-          "remaining": []
+          "status": "Accepted_full_scope",
+          "claims": [
+            "Old6 complete natural ends and new5 main+2 complete saved-result CP =13 complete end sources; old40API CP separate. New checkpoints compare full saved trace/events/effects/damage/strategy/preparation data. Frozen core unchanged; not entire VM bytewise proof."
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-spec001.public.json",
+              "bytes": 73475,
+              "sha256": "ed0b8cbb0ca0d4e9a4bfbd856eb7a3abb59b26a840307b1ec683264bf6956bac"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-catalog001.public.json",
+              "bytes": 320582,
+              "sha256": "82701d4d2c07b7bc83af417546fb7f628b80ba888bad921f4a711438c0165be3"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/manifest003.public.json",
+              "bytes": 3995,
+              "sha256": "531f14bdc54fc86dd5548a0323afc09092d849797fed330aa82940a6c74cb3b0"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-static002.public.json",
+              "bytes": 29628,
+              "sha256": "ba35c89fecec378998daca0054a9dec79e0ba1d20bb86389b0b6dba9a9d8f7d8"
+            },
+            {
+              "file": "outputs/prototype64-peer-20261101/independent-partial002.public.json",
+              "bytes": 60386,
+              "sha256": "a20398cd67385a7fc6023cffbde5ffc472f91e4e8825ed96029b583fdf573b2b"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-static002.public.json",
+              "bytes": 39087,
+              "sha256": "ed52602d9900d859c3108d699a0e025ea0e94e95dfb10d7c3646a28a0935c232"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-common-gates-static006.public.json",
+              "bytes": 29116,
+              "sha256": "c4c584c0125d5f566fbb80e3faf0c0ee9fa4afe7c1ba33aa589c6cafdb9fd1cb"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run001-purevalidation003.public.json",
+              "bytes": 2022,
+              "sha256": "0346084fd0b6cd3a6da6972eb1c9df4c2f32a2640e267146188df4aac952383a"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run003-purevalidation004.public.json",
+              "bytes": 2196,
+              "sha256": "0b3ae169bec05248ce89a291c4817c32949604302031891e7dfa3ef5a7f1207f"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-preVM-anchor-correction002.public.json",
+              "bytes": 2308,
+              "sha256": "ad454829d7df8ba92bd4f4be351cb5727e56cc59c2a2775dc8118510d5a103ad"
+            },
+            {
+              "file": "models/prototype55-readable-spec-0433-v1.json",
+              "bytes": 104372,
+              "sha256": "4b5a4d006d9940877575676a297379a3467f0f159f4582c9792c6e5f404130e0"
+            },
+            {
+              "file": "models/prototype206-readable-spec-0433-v1.json",
+              "bytes": 72368,
+              "sha256": "624f69336d31700ce145aa88c5b235dc2f5922487244ce43912fc8eaf1ad7746"
+            },
+            {
+              "file": "evidence/native-revive-copy-0433-20261031.json",
+              "bytes": 122344,
+              "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+            },
+            {
+              "file": "evidence/native-skill-order-0433-20261031.json",
+              "bytes": 10593,
+              "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-matrix005.public.json",
+              "bytes": 55582,
+              "sha256": "be18feb30a2b584e42f030fe15782ce349d16291ebcb10d06fde0fcd51dd3fb8"
+            },
+            {
+              "file": "outputs/prototype64-completion-peer-20261101/independent-full-selected001.public.json",
+              "bytes": 29501,
+              "sha256": "84eeff036caa4fa32a435017357b248107ddf48b11087797eb3183d4a771a431"
+            }
+          ],
+          "remaining": [],
+          "independent_selected_scope_review": "新五主終局+兩個完整保存結果CP，加舊六終局共13個完整end來源；40API CP另列。兩CP的整份保存trace/events/producer/lifecycle/effects/damage/strategy/precondition逐結構相等。原core及原raw不改，不冒稱整個VM每byte或所有PC全狀態。"
         },
         "independent_full_scope_review": {
-          "status": "Unknown",
-          "source_refs": [],
-          "remaining": []
+          "status": "Accepted_full_scope",
+          "claims": [
+            "Actual independent full selected52/54 twelvecriteria verdict accepted; this records one family increment without changing the declared domain or all-game gates."
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-spec001.public.json",
+              "bytes": 73475,
+              "sha256": "ed0b8cbb0ca0d4e9a4bfbd856eb7a3abb59b26a840307b1ec683264bf6956bac"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-catalog001.public.json",
+              "bytes": 320582,
+              "sha256": "82701d4d2c07b7bc83af417546fb7f628b80ba888bad921f4a711438c0165be3"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/manifest003.public.json",
+              "bytes": 3995,
+              "sha256": "531f14bdc54fc86dd5548a0323afc09092d849797fed330aa82940a6c74cb3b0"
+            },
+            {
+              "file": "outputs/prototype64-readable-spec-20261101/prototype64-static002.public.json",
+              "bytes": 29628,
+              "sha256": "ba35c89fecec378998daca0054a9dec79e0ba1d20bb86389b0b6dba9a9d8f7d8"
+            },
+            {
+              "file": "outputs/prototype64-peer-20261101/independent-partial002.public.json",
+              "bytes": 60386,
+              "sha256": "a20398cd67385a7fc6023cffbde5ffc472f91e4e8825ed96029b583fdf573b2b"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-static002.public.json",
+              "bytes": 39087,
+              "sha256": "ed52602d9900d859c3108d699a0e025ea0e94e95dfb10d7c3646a28a0935c232"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-common-gates-static006.public.json",
+              "bytes": 29116,
+              "sha256": "c4c584c0125d5f566fbb80e3faf0c0ee9fa4afe7c1ba33aa589c6cafdb9fd1cb"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run001-purevalidation003.public.json",
+              "bytes": 2022,
+              "sha256": "0346084fd0b6cd3a6da6972eb1c9df4c2f32a2640e267146188df4aac952383a"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-reuse-run003-purevalidation004.public.json",
+              "bytes": 2196,
+              "sha256": "0b3ae169bec05248ce89a291c4817c32949604302031891e7dfa3ef5a7f1207f"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-preVM-anchor-correction002.public.json",
+              "bytes": 2308,
+              "sha256": "ad454829d7df8ba92bd4f4be351cb5727e56cc59c2a2775dc8118510d5a103ad"
+            },
+            {
+              "file": "models/prototype55-readable-spec-0433-v1.json",
+              "bytes": 104372,
+              "sha256": "4b5a4d006d9940877575676a297379a3467f0f159f4582c9792c6e5f404130e0"
+            },
+            {
+              "file": "models/prototype206-readable-spec-0433-v1.json",
+              "bytes": 72368,
+              "sha256": "624f69336d31700ce145aa88c5b235dc2f5922487244ce43912fc8eaf1ad7746"
+            },
+            {
+              "file": "evidence/native-revive-copy-0433-20261031.json",
+              "bytes": 122344,
+              "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+            },
+            {
+              "file": "evidence/native-skill-order-0433-20261031.json",
+              "bytes": 10593,
+              "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+            },
+            {
+              "file": "outputs/prototype64-completion-20261101/prototype64-completion-matrix005.public.json",
+              "bytes": 55582,
+              "sha256": "be18feb30a2b584e42f030fe15782ce349d16291ebcb10d06fde0fcd51dd3fb8"
+            },
+            {
+              "file": "outputs/prototype64-completion-peer-20261101/independent-full-selected001.public.json",
+              "bytes": 29501,
+              "sha256": "84eeff036caa4fa32a435017357b248107ddf48b11087797eb3183d4a771a431"
+            }
+          ],
+          "remaining": [],
+          "independent_selected_scope_review": "本peer真正逐12條核selected52／54域、完整本地方法與必要共同caller／生命周期，不只是file hash QA。舊partial中copy-owner與death/reentry缺口已由新真caller／原API＋自主producer閉合；籠統全互動未接受清單沒有變成降低門檻或無界笛卡兒積要求。",
+          "prior_pending_claims": [
+            "Complete selected52/54 candidate is submitted for genuine independent twelvecriteria judgment. Full_family=false and numerator_increment=0 until actual verdict, regardless of row count or factory coverage."
+          ]
         }
       },
-      "spec_file": null,
-      "acceptance_warning": "native factory/exec coverage or existing IR handler does not imply complete readable specification"
+      "spec_file": "models/prototype64-readable-spec-0433-v1.json",
+      "acceptance_warning": "native factory/exec coverage or existing IR handler does not imply complete readable specification",
+      "accepted_full_spec": {
+        "file": "models/prototype64-readable-spec-0433-v1.json",
+        "bytes": 397836,
+        "sha256": "f47737193f4e2ea4edc658500ee2d8bc258f795b4701cd9fbc46757c91a0c3af"
+      },
+      "readable_scope_candidate": {
+        "file": "outputs/prototype64-completion-20261101/prototype64-completion-spec006.public.json",
+        "bytes": 385866,
+        "sha256": "2cbf9c905acc9c2c04c79c87314566838ea6e4792e4976ec9de203c43c9ec133"
+      },
+      "candidate_native_matrix": {
+        "file": "outputs/prototype64-completion-20261101/prototype64-completion-matrix005.public.json",
+        "bytes": 55582,
+        "sha256": "be18feb30a2b584e42f030fe15782ce349d16291ebcb10d06fde0fcd51dd3fb8"
+      },
+      "independent_full_selected_scope_peer": {
+        "file": "outputs/prototype64-completion-peer-20261101/independent-full-selected001.public.json",
+        "bytes": 29501,
+        "sha256": "84eeff036caa4fa32a435017357b248107ddf48b11087797eb3183d4a771a431"
+      },
+      "accepted_full_scope": {
+        "runtime_selected_skill_count": 54,
+        "packaged_selected_skill_count": 52,
+        "formal_index_basis": "runtime_selected54",
+        "criteria_count": 12,
+        "per_manifest_selected_scope": {
+          "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149": {
+            "profile": "packaged",
+            "manifest": {
+              "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+              "bytes": 19777,
+              "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+            },
+            "selected_skill_count": 52,
+            "selected_skill_ids": [
+              412,
+              413,
+              414,
+              415,
+              714,
+              715,
+              756,
+              796,
+              797,
+              798,
+              799,
+              1031,
+              1041,
+              1099,
+              1100,
+              1101,
+              1102,
+              1170,
+              1414,
+              1415,
+              1416,
+              1417,
+              1418,
+              2241,
+              2282,
+              2444,
+              2446,
+              2919,
+              2920,
+              3511,
+              3512,
+              3513,
+              3514,
+              3515,
+              3536,
+              3657,
+              3658,
+              3659,
+              3660,
+              3661,
+              3742,
+              3766,
+              3767,
+              3768,
+              3769,
+              3770,
+              6012,
+              6014,
+              6031,
+              6038,
+              7005,
+              7024
+            ]
+          },
+          "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf": {
+            "profile": "runtime_candidate",
+            "manifest": {
+              "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+              "bytes": 31908,
+              "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+            },
+            "selected_skill_count": 54,
+            "selected_skill_ids": [
+              412,
+              413,
+              414,
+              415,
+              714,
+              715,
+              756,
+              796,
+              797,
+              798,
+              799,
+              1031,
+              1041,
+              1099,
+              1100,
+              1101,
+              1102,
+              1170,
+              1414,
+              1415,
+              1416,
+              1417,
+              1418,
+              2241,
+              2282,
+              2444,
+              2446,
+              2919,
+              2920,
+              3511,
+              3512,
+              3513,
+              3514,
+              3515,
+              3536,
+              3657,
+              3658,
+              3659,
+              3660,
+              3661,
+              3742,
+              3766,
+              3767,
+              3768,
+              3769,
+              3770,
+              6012,
+              6014,
+              6031,
+              6038,
+              6623,
+              7005,
+              7024,
+              7063
+            ]
+          }
+        },
+        "all_game_C_gate_passed": false,
+        "acceptance_unit": "One fixed native family with each exact manifest's applicable IDs; not106 individually executed effects or realserver verification."
+      }
     },
     {
       "prototype": 65,
@@ -27845,5 +29026,36 @@
     "no_new_native_execution": true,
     "base_identity_note": "72ed3ca9 is a file SHA256, not a Git commit. The formal base is 664158B, published at627f81a and unchanged by0634783.",
     "query_pin_policy": "Ignored derivative only; root will promote formal ledger and query bindings together."
+  },
+  "accepted_update64": {
+    "parent_explicitly_selected_base": {
+      "file": "models/prototype-readable-acceptance-20261101-v3.json",
+      "bytes": 720147,
+      "sha256": "392874ada7ff9a1087315f3972861ddc0452b3ddd8f7b44423b1d80fc4a925cc"
+    },
+    "retained_exact_base": {
+      "file": "outputs/prototype64-completion-20261101/prototype64-formal-ledger-base008.public.json",
+      "bytes": 720147,
+      "sha256": "392874ada7ff9a1087315f3972861ddc0452b3ddd8f7b44423b1d80fc4a925cc"
+    },
+    "accepted_spec": {
+      "file": "outputs/prototype64-completion-20261101/prototype64-completion-spec007.public.json",
+      "bytes": 397836,
+      "sha256": "f47737193f4e2ea4edc658500ee2d8bc258f795b4701cd9fbc46757c91a0c3af"
+    },
+    "independent_full_peer": {
+      "file": "outputs/prototype64-completion-peer-20261101/independent-full-selected001.public.json",
+      "bytes": 29501,
+      "sha256": "84eeff036caa4fa32a435017357b248107ddf48b11087797eb3183d4a771a431"
+    },
+    "approved_family_increment": 1,
+    "full_family_numerator": 4,
+    "total_selected_families": 125,
+    "runtime54_packaged52_and_per_ID_manifest_scope_preserved": true,
+    "other124_families_including55_206_207_and_all_their_references_exact": true,
+    "formal_schema_and_other_global_metadata_exact": true,
+    "all_game_C_gate_passed": false,
+    "new_native_execution": 0,
+    "parent_route_note": "Root explicitly chose frozen formal immutable-v3 rather than current mirror, which was still2-family at inspection. Do not rewrite current/formal/query here; root promotes query per-version support and ledger together."
   }
 }
