@@ -1,0 +1,1665 @@
+{
+  "schema_version": "1.0",
+  "prototype": 206,
+  "title": "格擋：固定扣除本次物理傷害",
+  "spec_status": "accepted_full_scope",
+  "full_spec_accepted": true,
+  "scope": {
+    "manifest": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    "selected_skill_ids": [
+      514,
+      515,
+      516,
+      517,
+      518,
+      1533,
+      2080,
+      2081,
+      2082,
+      2083,
+      2084
+    ],
+    "selected_skill_count": 11,
+    "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "selected_domain": "Fixed125ledger selected11 definitions; applicable sharedcaller/lifecycle only, not all-gameCartesianproduct or unselectedp2 probability values."
+  },
+  "criteria": {
+    "version_and_selected_ID_scope": {
+      "status": "Accepted_full_scope",
+      "source_refs": [
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-source-spec001.public.json",
+          "bytes": 6621,
+          "sha256": "f5bb786299d319390b46a7bddc3344a831b9e79aba7ee8b488b3967aaa682b38"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-configuration001.public.json",
+          "bytes": 49324,
+          "sha256": "e9e8176203b957ef5cbc137c64fb558d8d30a500dc9a9626b9f753598aed2c3a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-matrix006.public.json",
+          "bytes": 401636,
+          "sha256": "82630ba8b4bfc10aa00fba4a9c7f4e61bafe7757c7388963d234ba1c74c597ff"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static001.public.json",
+          "bytes": 4009,
+          "sha256": "dc4f253c199b2ca366b2b18a68a3cf7e47adcb96817020c7e2459815994272a5"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static002.public.json",
+          "bytes": 1297,
+          "sha256": "c3f1948c9e9d4820e7bbe49ad485efa06ca5916f376983d590131d99e81af7de"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static003.public.json",
+          "bytes": 3652,
+          "sha256": "9e496bec9bfca4133baee002103f16f151ff6d5922f29d45c5f3e68374d3b39a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static004.public.json",
+          "bytes": 2518,
+          "sha256": "280b2aefddce83eb162c01fceedc518be0a395fff075ebb34e40c208dcf0606f"
+        },
+        {
+          "file": "outputs/prototype207-readable-spec-20261101/prototype207-static001.public.json",
+          "bytes": 29974,
+          "sha256": "dd6a862b866555f4bdf7e7757571fa099cae23dc999d8fae278ea2304e2dca0c"
+        },
+        {
+          "file": "evidence/native-damage-heal-0433-20261031.json",
+          "bytes": 56952,
+          "sha256": "727f7346246e00ead6b8149c94ec3735e3dda933bd441373b2bd19a60cf34f0a"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static003.public.json",
+          "bytes": 9260,
+          "sha256": "46a992f415e561bca885aec035cc266a4a75e2251001581eafa9883de598d50d"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static005.public.json",
+          "bytes": 6266,
+          "sha256": "157dea934409af0fb6f4ee6a8fec301ce61aa06283d36d233403bb388e1176e8"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static009.public.json",
+          "bytes": 1973,
+          "sha256": "e6ee9c4532d7004ca35f5153f8221474105ad2bf0bab1316d2ee6214c640db91"
+        },
+        {
+          "file": "evidence/native-revive-copy-0433-20261031.json",
+          "bytes": 122344,
+          "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+        },
+        {
+          "file": "outputs/prototype206-peer-20261101/independent-complete-selected001.public.json",
+          "bytes": 25156,
+          "sha256": "99d061e902ddb245bbe6d505bf636501a77fa37cf03258b9ef52a2283ad0f8d8"
+        }
+      ],
+      "remaining": [],
+      "candidate_closure_rationale": "All11 selecteddefinitions/attributes/orderedparams/sourcepaths and bothmanifestidentities retained; attrs/children identical. Sixdistinctparampairs are nativecovered; sameparam duplicateIDs2080..84 have the samefactoryclass/flags/emptyconditions and noSkillIDbranch in206 computation, not a missingchance domain.",
+      "independent_selected_scope_review": "accepted: exact two manifests, eleven literal definitions and all source locations retained; five duplicateID pairs establish explicit sameparameter/domain equivalence, not eleven individually run claims"
+    },
+    "constructor_and_initialization": {
+      "status": "Accepted_full_scope",
+      "source_refs": [
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-source-spec001.public.json",
+          "bytes": 6621,
+          "sha256": "f5bb786299d319390b46a7bddc3344a831b9e79aba7ee8b488b3967aaa682b38"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-configuration001.public.json",
+          "bytes": 49324,
+          "sha256": "e9e8176203b957ef5cbc137c64fb558d8d30a500dc9a9626b9f753598aed2c3a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-matrix006.public.json",
+          "bytes": 401636,
+          "sha256": "82630ba8b4bfc10aa00fba4a9c7f4e61bafe7757c7388963d234ba1c74c597ff"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static001.public.json",
+          "bytes": 4009,
+          "sha256": "dc4f253c199b2ca366b2b18a68a3cf7e47adcb96817020c7e2459815994272a5"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static002.public.json",
+          "bytes": 1297,
+          "sha256": "c3f1948c9e9d4820e7bbe49ad485efa06ca5916f376983d590131d99e81af7de"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static003.public.json",
+          "bytes": 3652,
+          "sha256": "9e496bec9bfca4133baee002103f16f151ff6d5922f29d45c5f3e68374d3b39a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static004.public.json",
+          "bytes": 2518,
+          "sha256": "280b2aefddce83eb162c01fceedc518be0a395fff075ebb34e40c208dcf0606f"
+        },
+        {
+          "file": "outputs/prototype207-readable-spec-20261101/prototype207-static001.public.json",
+          "bytes": 29974,
+          "sha256": "dd6a862b866555f4bdf7e7757571fa099cae23dc999d8fae278ea2304e2dca0c"
+        },
+        {
+          "file": "evidence/native-damage-heal-0433-20261031.json",
+          "bytes": 56952,
+          "sha256": "727f7346246e00ead6b8149c94ec3735e3dda933bd441373b2bd19a60cf34f0a"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static003.public.json",
+          "bytes": 9260,
+          "sha256": "46a992f415e561bca885aec035cc266a4a75e2251001581eafa9883de598d50d"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static005.public.json",
+          "bytes": 6266,
+          "sha256": "157dea934409af0fb6f4ee6a8fec301ce61aa06283d36d233403bb388e1176e8"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static009.public.json",
+          "bytes": 1973,
+          "sha256": "e6ee9c4532d7004ca35f5153f8221474105ad2bf0bab1316d2ee6214c640db91"
+        },
+        {
+          "file": "evidence/native-revive-copy-0433-20261031.json",
+          "bytes": 122344,
+          "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+        },
+        {
+          "file": "outputs/prototype206-peer-20261101/independent-complete-selected001.public.json",
+          "bytes": 25156,
+          "sha256": "99d061e902ddb245bbe6d505bf636501a77fa37cf03258b9ef52a2283ad0f8d8"
+        }
+      ],
+      "remaining": [],
+      "candidate_closure_rationale": "Full128B206ctor plus pairedliteral206/priority200; allprimaryoriginalSkills_Nmultisets retained.206enabled20=true/inactive88 atnewcopybirth underactual100, no initialextra-skillguardbypass.",
+      "independent_selected_scope_review": "accepted: complete ctor flags/type/priority and ordinary/natural/freshcopy original initialization preserved; no custom native class or extra iterator injection"
+    },
+    "trigger_and_queue_order": {
+      "status": "Accepted_full_scope",
+      "source_refs": [
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-source-spec001.public.json",
+          "bytes": 6621,
+          "sha256": "f5bb786299d319390b46a7bddc3344a831b9e79aba7ee8b488b3967aaa682b38"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-configuration001.public.json",
+          "bytes": 49324,
+          "sha256": "e9e8176203b957ef5cbc137c64fb558d8d30a500dc9a9626b9f753598aed2c3a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-matrix006.public.json",
+          "bytes": 401636,
+          "sha256": "82630ba8b4bfc10aa00fba4a9c7f4e61bafe7757c7388963d234ba1c74c597ff"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static001.public.json",
+          "bytes": 4009,
+          "sha256": "dc4f253c199b2ca366b2b18a68a3cf7e47adcb96817020c7e2459815994272a5"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static002.public.json",
+          "bytes": 1297,
+          "sha256": "c3f1948c9e9d4820e7bbe49ad485efa06ca5916f376983d590131d99e81af7de"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static003.public.json",
+          "bytes": 3652,
+          "sha256": "9e496bec9bfca4133baee002103f16f151ff6d5922f29d45c5f3e68374d3b39a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static004.public.json",
+          "bytes": 2518,
+          "sha256": "280b2aefddce83eb162c01fceedc518be0a395fff075ebb34e40c208dcf0606f"
+        },
+        {
+          "file": "outputs/prototype207-readable-spec-20261101/prototype207-static001.public.json",
+          "bytes": 29974,
+          "sha256": "dd6a862b866555f4bdf7e7757571fa099cae23dc999d8fae278ea2304e2dca0c"
+        },
+        {
+          "file": "evidence/native-damage-heal-0433-20261031.json",
+          "bytes": 56952,
+          "sha256": "727f7346246e00ead6b8149c94ec3735e3dda933bd441373b2bd19a60cf34f0a"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static003.public.json",
+          "bytes": 9260,
+          "sha256": "46a992f415e561bca885aec035cc266a4a75e2251001581eafa9883de598d50d"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static005.public.json",
+          "bytes": 6266,
+          "sha256": "157dea934409af0fb6f4ee6a8fec301ce61aa06283d36d233403bb388e1176e8"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static009.public.json",
+          "bytes": 1973,
+          "sha256": "e6ee9c4532d7004ca35f5153f8221474105ad2bf0bab1316d2ee6214c640db91"
+        },
+        {
+          "file": "evidence/native-revive-copy-0433-20261031.json",
+          "bytes": 122344,
+          "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+        },
+        {
+          "file": "outputs/prototype206-peer-20261101/independent-complete-selected001.public.json",
+          "bytes": 25156,
+          "sha256": "99d061e902ddb245bbe6d505bf636501a77fa37cf03258b9ef52a2283ad0f8d8"
+        }
+      ],
+      "remaining": [],
+      "candidate_closure_rationale": "Type2trigger calls onTrigger thenimmediateexec, not delayedpassivequeue; callerchecks88 thenvirtualcalcLR9dd568. Active reductions useCardDamageTemp→receiverLR9d789c→callback; samepriority206orders and prior207priority0→206200 witnessed.",
+      "independent_selected_scope_review": "accepted: source type2 onTrigger followed immediateexec eveninactive, active88 gate and calc; actual deferred receiver/callback chain and equalpriority206/207→206 order supported"
+    },
+    "conditions_and_ConditionStar": {
+      "status": "Accepted_full_scope",
+      "source_refs": [
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-source-spec001.public.json",
+          "bytes": 6621,
+          "sha256": "f5bb786299d319390b46a7bddc3344a831b9e79aba7ee8b488b3967aaa682b38"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-configuration001.public.json",
+          "bytes": 49324,
+          "sha256": "e9e8176203b957ef5cbc137c64fb558d8d30a500dc9a9626b9f753598aed2c3a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-matrix006.public.json",
+          "bytes": 401636,
+          "sha256": "82630ba8b4bfc10aa00fba4a9c7f4e61bafe7757c7388963d234ba1c74c597ff"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static001.public.json",
+          "bytes": 4009,
+          "sha256": "dc4f253c199b2ca366b2b18a68a3cf7e47adcb96817020c7e2459815994272a5"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static002.public.json",
+          "bytes": 1297,
+          "sha256": "c3f1948c9e9d4820e7bbe49ad485efa06ca5916f376983d590131d99e81af7de"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static003.public.json",
+          "bytes": 3652,
+          "sha256": "9e496bec9bfca4133baee002103f16f151ff6d5922f29d45c5f3e68374d3b39a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static004.public.json",
+          "bytes": 2518,
+          "sha256": "280b2aefddce83eb162c01fceedc518be0a395fff075ebb34e40c208dcf0606f"
+        },
+        {
+          "file": "outputs/prototype207-readable-spec-20261101/prototype207-static001.public.json",
+          "bytes": 29974,
+          "sha256": "dd6a862b866555f4bdf7e7757571fa099cae23dc999d8fae278ea2304e2dca0c"
+        },
+        {
+          "file": "evidence/native-damage-heal-0433-20261031.json",
+          "bytes": 56952,
+          "sha256": "727f7346246e00ead6b8149c94ec3735e3dda933bd441373b2bd19a60cf34f0a"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static003.public.json",
+          "bytes": 9260,
+          "sha256": "46a992f415e561bca885aec035cc266a4a75e2251001581eafa9883de598d50d"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static005.public.json",
+          "bytes": 6266,
+          "sha256": "157dea934409af0fb6f4ee6a8fec301ce61aa06283d36d233403bb388e1176e8"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static009.public.json",
+          "bytes": 1973,
+          "sha256": "e6ee9c4532d7004ca35f5153f8221474105ad2bf0bab1316d2ee6214c640db91"
+        },
+        {
+          "file": "evidence/native-revive-copy-0433-20261031.json",
+          "bytes": 122344,
+          "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+        },
+        {
+          "file": "outputs/prototype206-peer-20261101/independent-complete-selected001.public.json",
+          "bytes": 25156,
+          "sha256": "99d061e902ddb245bbe6d505bf636501a77fa37cf03258b9ef52a2283ad0f8d8"
+        }
+      ],
+      "remaining": [],
+      "candidate_closure_rationale": "All11Condition/ConditionStarblank; p2=100 acceptedrollthenemptycondition. Ignore+22 is beforeRNG/condition; malformedmissingparams or nonemptyconditions are notinventedselecteddefinitions.",
+      "independent_selected_scope_review": "accepted: all eleven are empty and p2=100; actual conditioncall and source emptyhelper path. No invented cooldown/lowchance branch required"
+    },
+    "targets_and_source_identity": {
+      "status": "Accepted_full_scope",
+      "source_refs": [
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-source-spec001.public.json",
+          "bytes": 6621,
+          "sha256": "f5bb786299d319390b46a7bddc3344a831b9e79aba7ee8b488b3967aaa682b38"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-configuration001.public.json",
+          "bytes": 49324,
+          "sha256": "e9e8176203b957ef5cbc137c64fb558d8d30a500dc9a9626b9f753598aed2c3a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-matrix006.public.json",
+          "bytes": 401636,
+          "sha256": "82630ba8b4bfc10aa00fba4a9c7f4e61bafe7757c7388963d234ba1c74c597ff"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static001.public.json",
+          "bytes": 4009,
+          "sha256": "dc4f253c199b2ca366b2b18a68a3cf7e47adcb96817020c7e2459815994272a5"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static002.public.json",
+          "bytes": 1297,
+          "sha256": "c3f1948c9e9d4820e7bbe49ad485efa06ca5916f376983d590131d99e81af7de"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static003.public.json",
+          "bytes": 3652,
+          "sha256": "9e496bec9bfca4133baee002103f16f151ff6d5922f29d45c5f3e68374d3b39a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static004.public.json",
+          "bytes": 2518,
+          "sha256": "280b2aefddce83eb162c01fceedc518be0a395fff075ebb34e40c208dcf0606f"
+        },
+        {
+          "file": "outputs/prototype207-readable-spec-20261101/prototype207-static001.public.json",
+          "bytes": 29974,
+          "sha256": "dd6a862b866555f4bdf7e7757571fa099cae23dc999d8fae278ea2304e2dca0c"
+        },
+        {
+          "file": "evidence/native-damage-heal-0433-20261031.json",
+          "bytes": 56952,
+          "sha256": "727f7346246e00ead6b8149c94ec3735e3dda933bd441373b2bd19a60cf34f0a"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static003.public.json",
+          "bytes": 9260,
+          "sha256": "46a992f415e561bca885aec035cc266a4a75e2251001581eafa9883de598d50d"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static005.public.json",
+          "bytes": 6266,
+          "sha256": "157dea934409af0fb6f4ee6a8fec301ce61aa06283d36d233403bb388e1176e8"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static009.public.json",
+          "bytes": 1973,
+          "sha256": "e6ee9c4532d7004ca35f5153f8221474105ad2bf0bab1316d2ee6214c640db91"
+        },
+        {
+          "file": "evidence/native-revive-copy-0433-20261031.json",
+          "bytes": 122344,
+          "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+        },
+        {
+          "file": "outputs/prototype206-peer-20261101/independent-complete-selected001.public.json",
+          "bytes": 25156,
+          "sha256": "99d061e902ddb245bbe6d505bf636501a77fa37cf03258b9ef52a2283ad0f8d8"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static011.public.json",
+          "bytes": 5271,
+          "sha256": "4d9025c6a43cf060609fcad9a07e5899d990f40a5e2fd9de951a4ad3f0946e2e"
+        }
+      ],
+      "remaining": [],
+      "candidate_closure_rationale": "SelfreceivingCard, actualattacker saved+60, rebuildowner-targetlist eachtrigger. Native100new701has distinctowner/skillaliases andactual206hitunderupowner;65magicselectors cannotselect nonmagic206.",
+      "independent_selected_scope_review": "accepted: current receiving owner targetlist and attacker+60; source/clone aliases separate and real100 new701/upowner has a truephysical hit; 65exclusion requires supplementary exactMagicselectors linked bythispeer"
+    },
+    "all_selected_params_and_numeric_policy": {
+      "status": "Accepted_full_scope",
+      "source_refs": [
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-source-spec001.public.json",
+          "bytes": 6621,
+          "sha256": "f5bb786299d319390b46a7bddc3344a831b9e79aba7ee8b488b3967aaa682b38"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-configuration001.public.json",
+          "bytes": 49324,
+          "sha256": "e9e8176203b957ef5cbc137c64fb558d8d30a500dc9a9626b9f753598aed2c3a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-matrix006.public.json",
+          "bytes": 401636,
+          "sha256": "82630ba8b4bfc10aa00fba4a9c7f4e61bafe7757c7388963d234ba1c74c597ff"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static001.public.json",
+          "bytes": 4009,
+          "sha256": "dc4f253c199b2ca366b2b18a68a3cf7e47adcb96817020c7e2459815994272a5"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static002.public.json",
+          "bytes": 1297,
+          "sha256": "c3f1948c9e9d4820e7bbe49ad485efa06ca5916f376983d590131d99e81af7de"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static003.public.json",
+          "bytes": 3652,
+          "sha256": "9e496bec9bfca4133baee002103f16f151ff6d5922f29d45c5f3e68374d3b39a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static004.public.json",
+          "bytes": 2518,
+          "sha256": "280b2aefddce83eb162c01fceedc518be0a395fff075ebb34e40c208dcf0606f"
+        },
+        {
+          "file": "outputs/prototype207-readable-spec-20261101/prototype207-static001.public.json",
+          "bytes": 29974,
+          "sha256": "dd6a862b866555f4bdf7e7757571fa099cae23dc999d8fae278ea2304e2dca0c"
+        },
+        {
+          "file": "evidence/native-damage-heal-0433-20261031.json",
+          "bytes": 56952,
+          "sha256": "727f7346246e00ead6b8149c94ec3735e3dda933bd441373b2bd19a60cf34f0a"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static003.public.json",
+          "bytes": 9260,
+          "sha256": "46a992f415e561bca885aec035cc266a4a75e2251001581eafa9883de598d50d"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static005.public.json",
+          "bytes": 6266,
+          "sha256": "157dea934409af0fb6f4ee6a8fec301ce61aa06283d36d233403bb388e1176e8"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static009.public.json",
+          "bytes": 1973,
+          "sha256": "e6ee9c4532d7004ca35f5153f8221474105ad2bf0bab1316d2ee6214c640db91"
+        },
+        {
+          "file": "evidence/native-revive-copy-0433-20261031.json",
+          "bytes": 122344,
+          "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+        },
+        {
+          "file": "outputs/prototype206-peer-20261101/independent-complete-selected001.public.json",
+          "bytes": 25156,
+          "sha256": "99d061e902ddb245bbe6d505bf636501a77fa37cf03258b9ef52a2283ad0f8d8"
+        }
+      ],
+      "remaining": [],
+      "candidate_closure_rationale": "Sixp1 values105/210/315/490/700/1000 fromtruecallers acrossnewandretainedcases. SUBW/BIC signedwrapmax0, all42helperedges includeINTMINoverflow; callbackHP-loss separatelyobserved, not assumed equal torequestfor1HPclone.",
+      "independent_selected_scope_review": "accepted: all six p1 values truecaller observed, signed32SUBW/BIC and42helper boundaries independentchecked; receiverrequest is not universally equatedtoHP-loss"
+    },
+    "duration_expiry_reentry_and_stacking": {
+      "status": "Accepted_full_scope",
+      "source_refs": [
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-source-spec001.public.json",
+          "bytes": 6621,
+          "sha256": "f5bb786299d319390b46a7bddc3344a831b9e79aba7ee8b488b3967aaa682b38"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-configuration001.public.json",
+          "bytes": 49324,
+          "sha256": "e9e8176203b957ef5cbc137c64fb558d8d30a500dc9a9626b9f753598aed2c3a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-matrix006.public.json",
+          "bytes": 401636,
+          "sha256": "82630ba8b4bfc10aa00fba4a9c7f4e61bafe7757c7388963d234ba1c74c597ff"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static001.public.json",
+          "bytes": 4009,
+          "sha256": "dc4f253c199b2ca366b2b18a68a3cf7e47adcb96817020c7e2459815994272a5"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static002.public.json",
+          "bytes": 1297,
+          "sha256": "c3f1948c9e9d4820e7bbe49ad485efa06ca5916f376983d590131d99e81af7de"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static003.public.json",
+          "bytes": 3652,
+          "sha256": "9e496bec9bfca4133baee002103f16f151ff6d5922f29d45c5f3e68374d3b39a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static004.public.json",
+          "bytes": 2518,
+          "sha256": "280b2aefddce83eb162c01fceedc518be0a395fff075ebb34e40c208dcf0606f"
+        },
+        {
+          "file": "outputs/prototype207-readable-spec-20261101/prototype207-static001.public.json",
+          "bytes": 29974,
+          "sha256": "dd6a862b866555f4bdf7e7757571fa099cae23dc999d8fae278ea2304e2dca0c"
+        },
+        {
+          "file": "evidence/native-damage-heal-0433-20261031.json",
+          "bytes": 56952,
+          "sha256": "727f7346246e00ead6b8149c94ec3735e3dda933bd441373b2bd19a60cf34f0a"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static003.public.json",
+          "bytes": 9260,
+          "sha256": "46a992f415e561bca885aec035cc266a4a75e2251001581eafa9883de598d50d"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static005.public.json",
+          "bytes": 6266,
+          "sha256": "157dea934409af0fb6f4ee6a8fec301ce61aa06283d36d233403bb388e1176e8"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static009.public.json",
+          "bytes": 1973,
+          "sha256": "e6ee9c4532d7004ca35f5153f8221474105ad2bf0bab1316d2ee6214c640db91"
+        },
+        {
+          "file": "evidence/native-revive-copy-0433-20261031.json",
+          "bytes": 122344,
+          "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+        },
+        {
+          "file": "outputs/prototype206-peer-20261101/independent-complete-selected001.public.json",
+          "bytes": 25156,
+          "sha256": "99d061e902ddb245bbe6d505bf636501a77fa37cf03258b9ef52a2283ad0f8d8"
+        }
+      ],
+      "remaining": [],
+      "candidate_closure_rationale": "No persistent206buff: onTrigger clearsactive88eachhit. Natural109same206instance dies viaexplicitAPI, resets/revives tohand andautonomousreentrytriggersagain; equalprioritytwo206bothorders andnewcopyconstructorflags recorded.",
+      "independent_selected_scope_review": "accepted: onTrigger resetsactiveeachhit/no allocatedpersistent206buff; explicitdie/revive and lateractualfieldreentry sameCard/skill observed; samerankorders supported"
+    },
+    "resistance_bypass_dispel_and_cross_effects": {
+      "status": "Accepted_full_scope",
+      "source_refs": [
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-source-spec001.public.json",
+          "bytes": 6621,
+          "sha256": "f5bb786299d319390b46a7bddc3344a831b9e79aba7ee8b488b3967aaa682b38"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-configuration001.public.json",
+          "bytes": 49324,
+          "sha256": "e9e8176203b957ef5cbc137c64fb558d8d30a500dc9a9626b9f753598aed2c3a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-matrix006.public.json",
+          "bytes": 401636,
+          "sha256": "82630ba8b4bfc10aa00fba4a9c7f4e61bafe7757c7388963d234ba1c74c597ff"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static001.public.json",
+          "bytes": 4009,
+          "sha256": "dc4f253c199b2ca366b2b18a68a3cf7e47adcb96817020c7e2459815994272a5"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static002.public.json",
+          "bytes": 1297,
+          "sha256": "c3f1948c9e9d4820e7bbe49ad485efa06ca5916f376983d590131d99e81af7de"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static003.public.json",
+          "bytes": 3652,
+          "sha256": "9e496bec9bfca4133baee002103f16f151ff6d5922f29d45c5f3e68374d3b39a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static004.public.json",
+          "bytes": 2518,
+          "sha256": "280b2aefddce83eb162c01fceedc518be0a395fff075ebb34e40c208dcf0606f"
+        },
+        {
+          "file": "outputs/prototype207-readable-spec-20261101/prototype207-static001.public.json",
+          "bytes": 29974,
+          "sha256": "dd6a862b866555f4bdf7e7757571fa099cae23dc999d8fae278ea2304e2dca0c"
+        },
+        {
+          "file": "evidence/native-damage-heal-0433-20261031.json",
+          "bytes": 56952,
+          "sha256": "727f7346246e00ead6b8149c94ec3735e3dda933bd441373b2bd19a60cf34f0a"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static003.public.json",
+          "bytes": 9260,
+          "sha256": "46a992f415e561bca885aec035cc266a4a75e2251001581eafa9883de598d50d"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static005.public.json",
+          "bytes": 6266,
+          "sha256": "157dea934409af0fb6f4ee6a8fec301ce61aa06283d36d233403bb388e1176e8"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static009.public.json",
+          "bytes": 1973,
+          "sha256": "e6ee9c4532d7004ca35f5153f8221474105ad2bf0bab1316d2ee6214c640db91"
+        },
+        {
+          "file": "evidence/native-revive-copy-0433-20261031.json",
+          "bytes": 122344,
+          "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+        },
+        {
+          "file": "outputs/prototype206-peer-20261101/independent-complete-selected001.public.json",
+          "bytes": 25156,
+          "sha256": "99d061e902ddb245bbe6d505bf636501a77fa37cf03258b9ef52a2283ad0f8d8"
+        }
+      ],
+      "remaining": [],
+      "candidate_closure_rationale": "NoPassive8positive/zero/removal andNoMagic4positive partition; original334+22skip retainedtrue206caller withstaticbeforeRNGbranch. True2664shield consumesfirst1493without206/receiver/callback, remaining7next1493then206=1381. Not a full80family orallimmunityclaim.",
+      "independent_selected_scope_review": "accepted: positive/zero/removeNoPassive8, sourceNoMagicdoesnot gate thisreceivingnonmagic passive, original334 skipbeforeRNG; original2664 shieldfirst fullyabsorbedhit differsfromactivezero reduction"
+    },
+    "randomness_and_candidate_order": {
+      "status": "Accepted_full_scope",
+      "source_refs": [
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-source-spec001.public.json",
+          "bytes": 6621,
+          "sha256": "f5bb786299d319390b46a7bddc3344a831b9e79aba7ee8b488b3967aaa682b38"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-configuration001.public.json",
+          "bytes": 49324,
+          "sha256": "e9e8176203b957ef5cbc137c64fb558d8d30a500dc9a9626b9f753598aed2c3a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-matrix006.public.json",
+          "bytes": 401636,
+          "sha256": "82630ba8b4bfc10aa00fba4a9c7f4e61bafe7757c7388963d234ba1c74c597ff"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static001.public.json",
+          "bytes": 4009,
+          "sha256": "dc4f253c199b2ca366b2b18a68a3cf7e47adcb96817020c7e2459815994272a5"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static002.public.json",
+          "bytes": 1297,
+          "sha256": "c3f1948c9e9d4820e7bbe49ad485efa06ca5916f376983d590131d99e81af7de"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static003.public.json",
+          "bytes": 3652,
+          "sha256": "9e496bec9bfca4133baee002103f16f151ff6d5922f29d45c5f3e68374d3b39a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static004.public.json",
+          "bytes": 2518,
+          "sha256": "280b2aefddce83eb162c01fceedc518be0a395fff075ebb34e40c208dcf0606f"
+        },
+        {
+          "file": "outputs/prototype207-readable-spec-20261101/prototype207-static001.public.json",
+          "bytes": 29974,
+          "sha256": "dd6a862b866555f4bdf7e7757571fa099cae23dc999d8fae278ea2304e2dca0c"
+        },
+        {
+          "file": "evidence/native-damage-heal-0433-20261031.json",
+          "bytes": 56952,
+          "sha256": "727f7346246e00ead6b8149c94ec3735e3dda933bd441373b2bd19a60cf34f0a"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static003.public.json",
+          "bytes": 9260,
+          "sha256": "46a992f415e561bca885aec035cc266a4a75e2251001581eafa9883de598d50d"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static005.public.json",
+          "bytes": 6266,
+          "sha256": "157dea934409af0fb6f4ee6a8fec301ce61aa06283d36d233403bb388e1176e8"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static009.public.json",
+          "bytes": 1973,
+          "sha256": "e6ee9c4532d7004ca35f5153f8221474105ad2bf0bab1316d2ee6214c640db91"
+        },
+        {
+          "file": "evidence/native-revive-copy-0433-20261031.json",
+          "bytes": 122344,
+          "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+        },
+        {
+          "file": "outputs/prototype206-peer-20261101/independent-complete-selected001.public.json",
+          "bytes": 25156,
+          "sha256": "99d061e902ddb245bbe6d505bf636501a77fa37cf03258b9ef52a2283ad0f8d8"
+        }
+      ],
+      "remaining": [],
+      "candidate_closure_rationale": "Everyselectedp2=100; normalonTriggerstillconsumesoriginalroll andcallscondition;NoPassive bypassdoesnotenter206. Rollfailurebelow100 notselected. Shieldgatebeforetrigger observed. Fixedselftarget, no206randomtargetselection.",
+      "independent_selected_scope_review": "accepted: selectedp2always100 neverthelessoneRNG read per normaltrigger; earlierNoPassive/shield/334 shortcircuits preservezero-read cases; no randomtarget inselfpassive"
+    },
+    "native_differential_branch_cases": {
+      "status": "Accepted_full_scope",
+      "source_refs": [
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-source-spec001.public.json",
+          "bytes": 6621,
+          "sha256": "f5bb786299d319390b46a7bddc3344a831b9e79aba7ee8b488b3967aaa682b38"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-configuration001.public.json",
+          "bytes": 49324,
+          "sha256": "e9e8176203b957ef5cbc137c64fb558d8d30a500dc9a9626b9f753598aed2c3a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-matrix006.public.json",
+          "bytes": 401636,
+          "sha256": "82630ba8b4bfc10aa00fba4a9c7f4e61bafe7757c7388963d234ba1c74c597ff"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static001.public.json",
+          "bytes": 4009,
+          "sha256": "dc4f253c199b2ca366b2b18a68a3cf7e47adcb96817020c7e2459815994272a5"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static002.public.json",
+          "bytes": 1297,
+          "sha256": "c3f1948c9e9d4820e7bbe49ad485efa06ca5916f376983d590131d99e81af7de"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static003.public.json",
+          "bytes": 3652,
+          "sha256": "9e496bec9bfca4133baee002103f16f151ff6d5922f29d45c5f3e68374d3b39a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static004.public.json",
+          "bytes": 2518,
+          "sha256": "280b2aefddce83eb162c01fceedc518be0a395fff075ebb34e40c208dcf0606f"
+        },
+        {
+          "file": "outputs/prototype207-readable-spec-20261101/prototype207-static001.public.json",
+          "bytes": 29974,
+          "sha256": "dd6a862b866555f4bdf7e7757571fa099cae23dc999d8fae278ea2304e2dca0c"
+        },
+        {
+          "file": "evidence/native-damage-heal-0433-20261031.json",
+          "bytes": 56952,
+          "sha256": "727f7346246e00ead6b8149c94ec3735e3dda933bd441373b2bd19a60cf34f0a"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static003.public.json",
+          "bytes": 9260,
+          "sha256": "46a992f415e561bca885aec035cc266a4a75e2251001581eafa9883de598d50d"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static005.public.json",
+          "bytes": 6266,
+          "sha256": "157dea934409af0fb6f4ee6a8fec301ce61aa06283d36d233403bb388e1176e8"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static009.public.json",
+          "bytes": 1973,
+          "sha256": "e6ee9c4532d7004ca35f5153f8221474105ad2bf0bab1316d2ee6214c640db91"
+        },
+        {
+          "file": "evidence/native-revive-copy-0433-20261031.json",
+          "bytes": 122344,
+          "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+        },
+        {
+          "file": "outputs/prototype206-peer-20261101/independent-complete-selected001.public.json",
+          "bytes": 25156,
+          "sha256": "99d061e902ddb245bbe6d505bf636501a77fa37cf03258b9ef52a2283ad0f8d8"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static011.public.json",
+          "bytes": 5271,
+          "sha256": "4d9025c6a43cf060609fcad9a07e5899d990f40a5e2fd9de951a4ad3f0946e2e"
+        }
+      ],
+      "remaining": [],
+      "candidate_closure_rationale": "Fourpreviouslyuncoveredflatvalues, sixtotalparampairs inclretained105/700; natural3templates atlegalconfigmaxstars,positive/zero/remove/siblinggate,two206orders,lifecycle,newcopyowner,realshieldshortcircuitandhelperint32edges.",
+      "independent_selected_scope_review": "accepted: requirednumeric/gate/stack/natural/lifecycle/newowner/shield branches addressed with originalAPIs/originalcallers kept distinct; no need allgameCartesian product"
+    },
+    "complete_battle_and_checkpoint_regression": {
+      "status": "Accepted_full_scope",
+      "source_refs": [
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-source-spec001.public.json",
+          "bytes": 6621,
+          "sha256": "f5bb786299d319390b46a7bddc3344a831b9e79aba7ee8b488b3967aaa682b38"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-configuration001.public.json",
+          "bytes": 49324,
+          "sha256": "e9e8176203b957ef5cbc137c64fb558d8d30a500dc9a9626b9f753598aed2c3a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-matrix006.public.json",
+          "bytes": 401636,
+          "sha256": "82630ba8b4bfc10aa00fba4a9c7f4e61bafe7757c7388963d234ba1c74c597ff"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static001.public.json",
+          "bytes": 4009,
+          "sha256": "dc4f253c199b2ca366b2b18a68a3cf7e47adcb96817020c7e2459815994272a5"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static002.public.json",
+          "bytes": 1297,
+          "sha256": "c3f1948c9e9d4820e7bbe49ad485efa06ca5916f376983d590131d99e81af7de"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static003.public.json",
+          "bytes": 3652,
+          "sha256": "9e496bec9bfca4133baee002103f16f151ff6d5922f29d45c5f3e68374d3b39a"
+        },
+        {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-static004.public.json",
+          "bytes": 2518,
+          "sha256": "280b2aefddce83eb162c01fceedc518be0a395fff075ebb34e40c208dcf0606f"
+        },
+        {
+          "file": "outputs/prototype207-readable-spec-20261101/prototype207-static001.public.json",
+          "bytes": 29974,
+          "sha256": "dd6a862b866555f4bdf7e7757571fa099cae23dc999d8fae278ea2304e2dca0c"
+        },
+        {
+          "file": "evidence/native-damage-heal-0433-20261031.json",
+          "bytes": 56952,
+          "sha256": "727f7346246e00ead6b8149c94ec3735e3dda933bd441373b2bd19a60cf34f0a"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static003.public.json",
+          "bytes": 9260,
+          "sha256": "46a992f415e561bca885aec035cc266a4a75e2251001581eafa9883de598d50d"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static005.public.json",
+          "bytes": 6266,
+          "sha256": "157dea934409af0fb6f4ee6a8fec301ce61aa06283d36d233403bb388e1176e8"
+        },
+        {
+          "file": "outputs/prototype-readable-specs-20261101/prototype55-static009.public.json",
+          "bytes": 1973,
+          "sha256": "e6ee9c4532d7004ca35f5153f8221474105ad2bf0bab1316d2ee6214c640db91"
+        },
+        {
+          "file": "evidence/native-revive-copy-0433-20261031.json",
+          "bytes": 122344,
+          "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+        },
+        {
+          "file": "outputs/prototype206-peer-20261101/independent-complete-selected001.public.json",
+          "bytes": 25156,
+          "sha256": "99d061e902ddb245bbe6d505bf636501a77fa37cf03258b9ef52a2283ad0f8d8"
+        }
+      ],
+      "remaining": [],
+      "candidate_closure_rationale": "23newcase/profileoutputs plus3CP exactfullsavedresult repetitions=26newnativeends;8existingends reusednotrerun,42helperAPIs separate. Twofailedoracles/source/rawretained; oldshieldactualtrace==correctedacceptedtrace.",
+      "independent_selected_scope_review": "accepted:23newcase-profile records+3exactCP=26acceptedends,8existingreusednotrerun,42helpers separate; twoearlieroracle-failedendedruns retained asactual28newendedexecutionsnot26accepted"
+    },
+    "independent_full_scope_review": {
+      "status": "Accepted_full_scope",
+      "source_refs": [
+        {
+          "file": "outputs/prototype206-peer-20261101/independent-complete-selected001.public.json",
+          "bytes": 25156,
+          "sha256": "99d061e902ddb245bbe6d505bf636501a77fa37cf03258b9ef52a2283ad0f8d8"
+        }
+      ],
+      "remaining": [],
+      "candidate_closure_rationale": "Pending independent12criteria selected11verdict; never selfincrement.",
+      "independent_selected_scope_review": "accepted by this independentcode/data/source review within fixed selected11/nativebinary scope; outside live/server/ownership andotherPrototype rules"
+    }
+  },
+  "rows": [
+    {
+      "skill_id": 514,
+      "attributes": {
+        "ID": "514",
+        "Name": "格挡1",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]受到物理攻击时减少{cg color='253237012'}105{/cg}点伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "格挡",
+        "Prototype": "206"
+      },
+      "params": {
+        "param1": "105",
+        "param2": "100"
+      },
+      "ordered_param_nodes": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "105"
+          }
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "100"
+          }
+        }
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[514]"
+      },
+      "native_binding": {
+        "status": "native_constructor_identified",
+        "scope": "packaged_not_live",
+        "class": "PassiveSkillReduceNormalDamageFix",
+        "family": "passive_class",
+        "priority": 200,
+        "constructor_address": "0x9fab90",
+        "constructor_sha256": "f572e285bc73b4108361dea802da065bf785123da071ecafd75d12fedddafe98",
+        "source_id": "evidence:native-mechanics-google-0433-20261031"
+      }
+    },
+    {
+      "skill_id": 515,
+      "attributes": {
+        "ID": "515",
+        "Name": "格挡2",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]受到物理攻击时减少{cg color='253237012'}210{/cg}点伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "格挡",
+        "Prototype": "206"
+      },
+      "params": {
+        "param1": "210",
+        "param2": "100"
+      },
+      "ordered_param_nodes": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "210"
+          }
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "100"
+          }
+        }
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[515]"
+      },
+      "native_binding": {
+        "status": "native_constructor_identified",
+        "scope": "packaged_not_live",
+        "class": "PassiveSkillReduceNormalDamageFix",
+        "family": "passive_class",
+        "priority": 200,
+        "constructor_address": "0x9fab90",
+        "constructor_sha256": "f572e285bc73b4108361dea802da065bf785123da071ecafd75d12fedddafe98",
+        "source_id": "evidence:native-mechanics-google-0433-20261031"
+      }
+    },
+    {
+      "skill_id": 516,
+      "attributes": {
+        "ID": "516",
+        "Name": "格挡3",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]受到物理攻击时减少{cg color='253237012'}315{/cg}点伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "格挡",
+        "Prototype": "206"
+      },
+      "params": {
+        "param1": "315",
+        "param2": "100"
+      },
+      "ordered_param_nodes": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "315"
+          }
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "100"
+          }
+        }
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[516]"
+      },
+      "native_binding": {
+        "status": "native_constructor_identified",
+        "scope": "packaged_not_live",
+        "class": "PassiveSkillReduceNormalDamageFix",
+        "family": "passive_class",
+        "priority": 200,
+        "constructor_address": "0x9fab90",
+        "constructor_sha256": "f572e285bc73b4108361dea802da065bf785123da071ecafd75d12fedddafe98",
+        "source_id": "evidence:native-mechanics-google-0433-20261031"
+      }
+    },
+    {
+      "skill_id": 517,
+      "attributes": {
+        "ID": "517",
+        "Name": "格挡4",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]受到物理攻击时减少{cg color='253237012'}490{/cg}点伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "格挡",
+        "Prototype": "206"
+      },
+      "params": {
+        "param1": "490",
+        "param2": "100"
+      },
+      "ordered_param_nodes": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "490"
+          }
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "100"
+          }
+        }
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[517]"
+      },
+      "native_binding": {
+        "status": "native_constructor_identified",
+        "scope": "packaged_not_live",
+        "class": "PassiveSkillReduceNormalDamageFix",
+        "family": "passive_class",
+        "priority": 200,
+        "constructor_address": "0x9fab90",
+        "constructor_sha256": "f572e285bc73b4108361dea802da065bf785123da071ecafd75d12fedddafe98",
+        "source_id": "evidence:native-mechanics-google-0433-20261031"
+      }
+    },
+    {
+      "skill_id": 518,
+      "attributes": {
+        "ID": "518",
+        "Name": "格挡5",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]受到物理攻击时减少{cg color='253237012'}700{/cg}点伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "格挡",
+        "Prototype": "206"
+      },
+      "params": {
+        "param1": "700",
+        "param2": "100"
+      },
+      "ordered_param_nodes": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "700"
+          }
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "100"
+          }
+        }
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[518]"
+      },
+      "native_binding": {
+        "status": "native_constructor_identified",
+        "scope": "packaged_not_live",
+        "class": "PassiveSkillReduceNormalDamageFix",
+        "family": "passive_class",
+        "priority": 200,
+        "constructor_address": "0x9fab90",
+        "constructor_sha256": "f572e285bc73b4108361dea802da065bf785123da071ecafd75d12fedddafe98",
+        "source_id": "evidence:native-mechanics-google-0433-20261031"
+      }
+    },
+    {
+      "skill_id": 1533,
+      "attributes": {
+        "ID": "1533",
+        "Name": "魔甲",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]受到物理攻击时减少{cg color='253237012'}1000{/cg}点伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "魔甲",
+        "Prototype": "206"
+      },
+      "params": {
+        "param1": "1000",
+        "param2": "100"
+      },
+      "ordered_param_nodes": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "1000"
+          }
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "100"
+          }
+        }
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[1533]"
+      },
+      "native_binding": {
+        "status": "native_constructor_identified",
+        "scope": "packaged_not_live",
+        "class": "PassiveSkillReduceNormalDamageFix",
+        "family": "passive_class",
+        "priority": 200,
+        "constructor_address": "0x9fab90",
+        "constructor_sha256": "f572e285bc73b4108361dea802da065bf785123da071ecafd75d12fedddafe98",
+        "source_id": "evidence:native-mechanics-google-0433-20261031"
+      }
+    },
+    {
+      "skill_id": 2080,
+      "attributes": {
+        "ID": "2080",
+        "Name": "格挡1",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]受到物理攻击时减少{cg color='253237012'}105{/cg}点伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "格挡",
+        "Prototype": "206"
+      },
+      "params": {
+        "param1": "105",
+        "param2": "100"
+      },
+      "ordered_param_nodes": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "105"
+          }
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "100"
+          }
+        }
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[2655]"
+      },
+      "native_binding": {
+        "status": "native_constructor_identified",
+        "scope": "packaged_not_live",
+        "class": "PassiveSkillReduceNormalDamageFix",
+        "family": "passive_class",
+        "priority": 200,
+        "constructor_address": "0x9fab90",
+        "constructor_sha256": "f572e285bc73b4108361dea802da065bf785123da071ecafd75d12fedddafe98",
+        "source_id": "evidence:native-mechanics-google-0433-20261031"
+      }
+    },
+    {
+      "skill_id": 2081,
+      "attributes": {
+        "ID": "2081",
+        "Name": "格挡2",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]受到物理攻击时减少{cg color='253237012'}210{/cg}点伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "格挡",
+        "Prototype": "206"
+      },
+      "params": {
+        "param1": "210",
+        "param2": "100"
+      },
+      "ordered_param_nodes": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "210"
+          }
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "100"
+          }
+        }
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[2656]"
+      },
+      "native_binding": {
+        "status": "native_constructor_identified",
+        "scope": "packaged_not_live",
+        "class": "PassiveSkillReduceNormalDamageFix",
+        "family": "passive_class",
+        "priority": 200,
+        "constructor_address": "0x9fab90",
+        "constructor_sha256": "f572e285bc73b4108361dea802da065bf785123da071ecafd75d12fedddafe98",
+        "source_id": "evidence:native-mechanics-google-0433-20261031"
+      }
+    },
+    {
+      "skill_id": 2082,
+      "attributes": {
+        "ID": "2082",
+        "Name": "格挡3",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]受到物理攻击时减少{cg color='253237012'}315{/cg}点伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "格挡",
+        "Prototype": "206"
+      },
+      "params": {
+        "param1": "315",
+        "param2": "100"
+      },
+      "ordered_param_nodes": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "315"
+          }
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "100"
+          }
+        }
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[2657]"
+      },
+      "native_binding": {
+        "status": "native_constructor_identified",
+        "scope": "packaged_not_live",
+        "class": "PassiveSkillReduceNormalDamageFix",
+        "family": "passive_class",
+        "priority": 200,
+        "constructor_address": "0x9fab90",
+        "constructor_sha256": "f572e285bc73b4108361dea802da065bf785123da071ecafd75d12fedddafe98",
+        "source_id": "evidence:native-mechanics-google-0433-20261031"
+      }
+    },
+    {
+      "skill_id": 2083,
+      "attributes": {
+        "ID": "2083",
+        "Name": "格挡4",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]受到物理攻击时减少{cg color='253237012'}490{/cg}点伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "格挡",
+        "Prototype": "206"
+      },
+      "params": {
+        "param1": "490",
+        "param2": "100"
+      },
+      "ordered_param_nodes": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "490"
+          }
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "100"
+          }
+        }
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[2658]"
+      },
+      "native_binding": {
+        "status": "native_constructor_identified",
+        "scope": "packaged_not_live",
+        "class": "PassiveSkillReduceNormalDamageFix",
+        "family": "passive_class",
+        "priority": 200,
+        "constructor_address": "0x9fab90",
+        "constructor_sha256": "f572e285bc73b4108361dea802da065bf785123da071ecafd75d12fedddafe98",
+        "source_id": "evidence:native-mechanics-google-0433-20261031"
+      }
+    },
+    {
+      "skill_id": 2084,
+      "attributes": {
+        "ID": "2084",
+        "Name": "格挡5",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]受到物理攻击时减少{cg color='253237012'}700{/cg}点伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "格挡",
+        "Prototype": "206"
+      },
+      "params": {
+        "param1": "700",
+        "param2": "100"
+      },
+      "ordered_param_nodes": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "700"
+          }
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "100"
+          }
+        }
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[2659]"
+      },
+      "native_binding": {
+        "status": "native_constructor_identified",
+        "scope": "packaged_not_live",
+        "class": "PassiveSkillReduceNormalDamageFix",
+        "family": "passive_class",
+        "priority": 200,
+        "constructor_address": "0x9fab90",
+        "constructor_sha256": "f572e285bc73b4108361dea802da065bf785123da071ecafd75d12fedddafe98",
+        "source_id": "evidence:native-mechanics-google-0433-20261031"
+      }
+    }
+  ],
+  "source_contract": {
+    "kind": "Prototype206_complete_readable_source_contract_pre_execution_draft",
+    "written_at_utc": "2026-10-31T18:05:43.690669+00:00",
+    "spec_status": "draft_partial",
+    "full_spec_accepted": false,
+    "selected11_scope": [
+      514,
+      515,
+      516,
+      517,
+      518,
+      1533,
+      2080,
+      2081,
+      2082,
+      2083,
+      2084
+    ],
+    "configuration": {
+      "file": "outputs/prototype206-readable-spec-20261101/prototype206-configuration001.public.json",
+      "bytes": 49324,
+      "sha256": "e9e8176203b957ef5cbc137c64fb558d8d30a500dc9a9626b9f753598aed2c3a"
+    },
+    "source_functions": {
+      "file": "outputs/prototype206-readable-spec-20261101/prototype206-static001.public.json",
+      "bytes": 4009,
+      "sha256": "dc4f253c199b2ca366b2b18a68a3cf7e47adcb96817020c7e2459815994272a5"
+    },
+    "shared_pipeline": {
+      "file": "outputs/prototype207-readable-spec-20261101/prototype207-static001.public.json",
+      "bytes": 29974,
+      "sha256": "dd6a862b866555f4bdf7e7757571fa099cae23dc999d8fae278ea2304e2dca0c"
+    },
+    "prior_actual206_numeric_caller": {
+      "file": "evidence/native-damage-heal-0433-20261031.json",
+      "bytes": 56952,
+      "sha256": "727f7346246e00ead6b8149c94ec3735e3dda933bd441373b2bd19a60cf34f0a"
+    },
+    "prior207_then206_priority": {
+      "file": "outputs/prototype207-readable-spec-20261101/prototype207-matrix001.public.json",
+      "bytes": 55420,
+      "sha256": "c4167abafa97c3c0a8792be119977c769437db6b170c5c813a53309a6f69905c"
+    },
+    "constructor": {
+      "class": "PassiveSkillReduceNormalDamageFix",
+      "va": "0x9fab90",
+      "literal": {
+        "va": "0xf15550",
+        "bytes_hex": "ce000000c8000000",
+        "sha256": "f40956103597ad564bd9f4ad706419f6117983c6a9190ffed5f310ae90be4a11",
+        "decoded_signed32": [
+          206,
+          200
+        ]
+      },
+      "prototype": 206,
+      "priority": 200,
+      "trigger_type": 2,
+      "is_magic": false,
+      "byte20_enabled": true,
+      "initial_active88": false,
+      "initial_executed89": false,
+      "attacker60": null,
+      "owner_target_list90_empty": true
+    },
+    "params": {
+      "param1": "signedint32 flat subtraction from the intermediate physical-damage integer; selected105/210/315/490/700/1000",
+      "param2": "signedint32 maximum accepted originalroll; every selected row literal100. Original onTrigger still consumes a random byte unless ignore+22 or earlier caller gate returns. No selected chance-failure or cooldown domain is invented.",
+      "Condition_ConditionStar": "allselectedempty; shared empty-condition path returns true. Generic checkSuccess cooldown is not invoked by this localonTrigger."
+    },
+    "ordered_algorithm": [
+      "doAttackCard/beginReceiveNormalDamage reachduringReceiveNormalDamage after applicable hit/dodge gates. This spec changes no dodge rule.",
+      "duringReceiveNormalDamage forms signed32(ATcomponent+ATmodifier); apositive shield+a8 is consumed first. NoPassive8>0 skips the physical reducer loop.",
+      "In the sorted vector, aReduceNormalDamage passive withtriggerType2 calls originaltriggerPassiveSkill; this invokes itsvirtual onTrigger and, because type2, immediatelytailcalls itsvirtualexec, evenwheninactive.",
+      "206.onTrigger clears previous owner-target list, storesattacker+60, puts currentowner in the list and resetsactive88=false. Attacker+22 ignore returns beforeRNG; else requires2params, getsoriginalgetRandomValue(100,1), acceptsroll<=p2, thencheckSkillCondition andsetsactive88=true.",
+      "206.exec always marksexecuted89=true; inactive returns withoutnameeffect. Active only emits normalname/animation effect; it does not subtract HP or calculate the reduction itself.",
+      "during caller readsactive88 afterexec. Iftrue it callscalcDamage on the currentintermediate integer: x=int32_wrap(incoming-p1); output = x if x>=0 else0 (SUBW plusBIC). Emptyparam helper wouldreturnincoming, but everyselected definition has2params.",
+      "Output feeds each laterreducer. All206priority200;207priority0 therefore precedes206. Equal-priority sourceorder uses separatelysourced stable native sorting.",
+      "If anyreducer active, enqueueCardDamageTemp(type0, finaldamage, attacker,target), return-1; originalexecCardDamageTemp latercallsreceiveNormalDamage(LR9d789c),receiveDamage andonAttackedCard(LR9d795c). Activezero stilldeferred. Ifnoneactive, synchronousreceiveNormalDamage(LR9dd588).",
+      "The returneddamage may be less than reducerrequest due to currentHP/lethal/fake-die or otherreceiveNormalDamage passives. Do not equate requestedcalc withHP-loss without the actual receiver/event chain."
+    ],
+    "lifetime": {
+      "206_effect": "No wall/heal/statusbuff is allocated. Reduction applies to this incoming normal-damage sequence. EveryonTrigger resetsactive88 and rebuilds owner-target list, so previoushitactivation cannot itself authorize laterhits.",
+      "persistent_skill_object": "Bound to owner; originaldeath/reset/reentry methods and freshcopy constructor domains must be tied to actual witnesses, not UID/template alias equality.",
+      "status_controls": "NoPassive is explicit originalstate2API in newplanned gatecases; no fabricated statusbyte or removed natural skills. Native action-endexpiry belongs to shared contract, not p2 duration."
+    },
+    "not_applicable_or_outside_selected": {
+      "chance_failure": "p2 is100 in all11selecteddefinitions; invalid changedp2 or malformedmissingparameter is not an additional selected branch.",
+      "enemy_magic_resistance": "This is the receivingowner passive of thenormaldamagepipeline, not an offensive magic targetselector; exactmagic/divinecaller exclusions are source-only unless separatelyobserved.",
+      "legal_loadout": "Artificialattached skill fixtures do not prove ownership, equipment/development legality orserveracceptance. Natural Card references are typedXML, NPCtype3separate.",
+      "all_game_interactions": "No arbitrary all-game Cartesian product is added to this family. Necessary common damagegate,order,lifetimeandowner domains are bounded below."
+    },
+    "acceptance": {
+      "full_family_numerator_increment": 0,
+      "planned_full_selected_review": true,
+      "required_before_review": [
+        "four missingflatvalues withactualphysicalcaller",
+        "true natural retained-skills contexts",
+        "applicableNoPassive andenabledflag inheritance/sourceidentity/lifecycle proof",
+        "samepriority two206 plus existing207→206 chain",
+        "signedhelperboundary rather than a mathematicalwide-int substitution",
+        "completebattlesandcheckpoint",
+        "independent12criteria selected11review"
+      ]
+    },
+    "source_counts_and_formal_data_unchanged": true,
+    "new_VM_ADB_UI_account_Git_operations_at_source_draft": 0
+  },
+  "new_and_reused_native_matrix": {
+    "file": "outputs/prototype206-readable-spec-20261101/prototype206-matrix006.public.json",
+    "bytes": 401636,
+    "sha256": "82630ba8b4bfc10aa00fba4a9c7f4e61bafe7757c7388963d234ba1c74c597ff"
+  },
+  "source_refs": [
+    {
+      "file": "outputs/prototype206-readable-spec-20261101/prototype206-source-spec001.public.json",
+      "bytes": 6621,
+      "sha256": "f5bb786299d319390b46a7bddc3344a831b9e79aba7ee8b488b3967aaa682b38"
+    },
+    {
+      "file": "outputs/prototype206-readable-spec-20261101/prototype206-configuration001.public.json",
+      "bytes": 49324,
+      "sha256": "e9e8176203b957ef5cbc137c64fb558d8d30a500dc9a9626b9f753598aed2c3a"
+    },
+    {
+      "file": "outputs/prototype206-readable-spec-20261101/prototype206-matrix006.public.json",
+      "bytes": 401636,
+      "sha256": "82630ba8b4bfc10aa00fba4a9c7f4e61bafe7757c7388963d234ba1c74c597ff"
+    },
+    {
+      "file": "outputs/prototype206-readable-spec-20261101/prototype206-static001.public.json",
+      "bytes": 4009,
+      "sha256": "dc4f253c199b2ca366b2b18a68a3cf7e47adcb96817020c7e2459815994272a5"
+    },
+    {
+      "file": "outputs/prototype206-readable-spec-20261101/prototype206-static002.public.json",
+      "bytes": 1297,
+      "sha256": "c3f1948c9e9d4820e7bbe49ad485efa06ca5916f376983d590131d99e81af7de"
+    },
+    {
+      "file": "outputs/prototype206-readable-spec-20261101/prototype206-static003.public.json",
+      "bytes": 3652,
+      "sha256": "9e496bec9bfca4133baee002103f16f151ff6d5922f29d45c5f3e68374d3b39a"
+    },
+    {
+      "file": "outputs/prototype206-readable-spec-20261101/prototype206-static004.public.json",
+      "bytes": 2518,
+      "sha256": "280b2aefddce83eb162c01fceedc518be0a395fff075ebb34e40c208dcf0606f"
+    },
+    {
+      "file": "outputs/prototype207-readable-spec-20261101/prototype207-static001.public.json",
+      "bytes": 29974,
+      "sha256": "dd6a862b866555f4bdf7e7757571fa099cae23dc999d8fae278ea2304e2dca0c"
+    },
+    {
+      "file": "evidence/native-damage-heal-0433-20261031.json",
+      "bytes": 56952,
+      "sha256": "727f7346246e00ead6b8149c94ec3735e3dda933bd441373b2bd19a60cf34f0a"
+    },
+    {
+      "file": "outputs/prototype-readable-specs-20261101/prototype55-static003.public.json",
+      "bytes": 9260,
+      "sha256": "46a992f415e561bca885aec035cc266a4a75e2251001581eafa9883de598d50d"
+    },
+    {
+      "file": "outputs/prototype-readable-specs-20261101/prototype55-static005.public.json",
+      "bytes": 6266,
+      "sha256": "157dea934409af0fb6f4ee6a8fec301ce61aa06283d36d233403bb388e1176e8"
+    },
+    {
+      "file": "outputs/prototype-readable-specs-20261101/prototype55-static009.public.json",
+      "bytes": 1973,
+      "sha256": "e6ee9c4532d7004ca35f5153f8221474105ad2bf0bab1316d2ee6214c640db91"
+    },
+    {
+      "file": "evidence/native-revive-copy-0433-20261031.json",
+      "bytes": 122344,
+      "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+    },
+    {
+      "file": "outputs/prototype-readable-specs-20261101/prototype55-static011.public.json",
+      "bytes": 5271,
+      "sha256": "4d9025c6a43cf060609fcad9a07e5899d990f40a5e2fd9de951a4ad3f0946e2e"
+    }
+  ],
+  "acceptance": {
+    "full_family_numerator_increment": 1,
+    "reason": "Independent full selected11 / twelvecriteria verdict accepted; no new native run for this derivative.",
+    "independent_peer": {
+      "file": "outputs/prototype206-peer-20261101/independent-complete-selected001.public.json",
+      "bytes": 25156,
+      "sha256": "99d061e902ddb245bbe6d505bf636501a77fa37cf03258b9ef52a2283ad0f8d8"
+    },
+    "prior_immutable_pending_spec": {
+      "file": "outputs/prototype206-readable-spec-20261101/prototype206-spec006.public.json",
+      "bytes": 65360,
+      "sha256": "60f5715b6721e4708ac45b5905ce7d783f598315128521c83e5813a2fd3f3718"
+    },
+    "selected_domain_only": true,
+    "all_game_C_gate_passed": false,
+    "formal_data_counts_changed": false
+  },
+  "important_scope_clarifications": {
+    "active_names": "byte20enable != isActiveSkill classification;206Prototype>=200 ispassive, itsper-hitactive88 is a separatebool. duringphysicalreducerloop usestriggerType2/active88, not anordinaryactivephase.",
+    "copy65_unreachable": "206ctorisMagic0; both65skillselectorsrequireisMagic true. No fakecopy65→206case invented. Actual100copy new701maycarrypassive206 and iswitnessed.",
+    "shield_zero_callback": "duringreturn0 afterfullyabsorbedshield skips synchronousonAttackedCard because originaldoAttackCard testsreturn>=1. Active206reductionto0insteadusesdeferredqueue and emitscallback0. Earlierfailedoraclemergedthese; raw retained.",
+    "normal_receiver": "Final receiveNormalDamage can invoke other passives/lethal/fake-die; family206spec predicts reduction request, not a universalHP-lossformula. CopycaseactualHP-loss is retainedseparately.",
+    "duplicate_ID_equivalence": "Allselectedsameclass andp2=100/conditionsblank; Name/Description/NE differences are recorded, not numericalfields.206calc/onTrigger have noSkillIDcondition; itsfactoryspecialinactivation8000rangecontainsnoneofthe11IDs. New4p1+retained2p1 coverall6parampairs; fullreviewmustjudge this explicit grouping, not implyall11IDs were separatelyexecuted."
+  },
+  "known_unknowns": [
+    "Server/live calibration, legalownership/development/equipment, otherclassesfullspecs, arbitrarymodifiedp2 orinvalidpointers are outside this selected-definitionverdict."
+  ],
+  "candidate_complete_selected_scope": true,
+  "accepted_update008": {
+    "base_candidate": {
+      "file": "outputs/prototype206-readable-spec-20261101/prototype206-spec006.public.json",
+      "bytes": 65360,
+      "sha256": "60f5715b6721e4708ac45b5905ce7d783f598315128521c83e5813a2fd3f3718"
+    },
+    "independent_peer": {
+      "file": "outputs/prototype206-peer-20261101/independent-complete-selected001.public.json",
+      "bytes": 25156,
+      "sha256": "99d061e902ddb245bbe6d505bf636501a77fa37cf03258b9ef52a2283ad0f8d8"
+    },
+    "supplementary_copy65_source": {
+      "file": "outputs/prototype-readable-specs-20261101/prototype55-static011.public.json",
+      "bytes": 5271,
+      "sha256": "4d9025c6a43cf060609fcad9a07e5899d990f40a5e2fd9de951a4ad3f0946e2e"
+    },
+    "source_note": "Two exact native chooseMagic selectors require magic=true, while206 constructor magic=false; excludes actual65 selected route without inventing a copy65 case. Added source was independently checked in peer.",
+    "new_native_VM_runs": 0,
+    "algorithm_rows_native_results_unchanged": true
+  }
+}
