@@ -1,0 +1,148 @@
+{
+  "kind": "independent_saturday_acquisition_scope_source_audit",
+  "reviewed_at_utc": "2026-10-31T21:20:26.695025+00:00",
+  "status": "SOURCE_AUDIT_COMPLETE_ROOT_TEXT_DELTA_NO_BLOCKER",
+  "projection_ref": {
+    "file": "outputs/saturday-source-wording-audit-20261101/four-card-source-projection001.public.json",
+    "bytes": 27755,
+    "sha256": "0a5ee9bfbcac43e1e8cba03511cde1cf011145d7bd64e5eba6f44e7befa8af91"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "status": "historical_ambiguous_or_overstrong_wording_corrected_by_root",
+      "source_locations": [
+        {
+          "file": "docs/saturday-four-cards.md",
+          "line": 9
+        },
+        {
+          "file": "docs/saturday-boss-acquisition.md",
+          "line": 37
+        },
+        {
+          "file": "README.md",
+          "line": 9
+        },
+        {
+          "file": "docs/full-game-model.md",
+          "line": 30
+        }
+      ],
+      "reason": "金券offer3/4的候選表另含四ID，不能由此推出金券可免費得、四卡非付費專屬或目前VIP6以下可抽。offer3無display且同舊日期，offer4門檻VIP8。",
+      "minimal_language": "只確認四卡不只列在V6/2888這一份cached候選表；免費金券、目前可買與真金付費專屬性仍未知。"
+    },
+    {
+      "id": "F2",
+      "status": "conditional_calendar_inference_not_server_expiry_verdict",
+      "source_locations": [
+        {
+          "file": "docs/saturday-boss-evaluation.md",
+          "line": 49
+        },
+        {
+          "file": "docs/saturday-boss-acquisition.md",
+          "line": 39
+        },
+        {
+          "file": "docs/saturday-four-cards.md",
+          "line": 9
+        }
+      ],
+      "reason": "raw8與原filter有源；11/1是採集記錄日曆上下文，該source epoch未讀實際DateTime.now／gameTZ／同步，server是否接受亦未測。不能用後來Clock/TZ快照回填。",
+      "minimal_language": "raw區間10/23 00至10/29 00；當次無display row。若遊戲日曆與11/1記錄日一致則已過窗；實際client eligibility與server可購仍未知。",
+      "model_guard": "v8已保client_date_eligible_at_exact_guest_now=null及serveravailability=null；expired_derived_from_source=true只可作帶日曆前提的派生，不能消費成server unavailable。"
+    },
+    {
+      "id": "F3",
+      "status": "primary_non_recharge_configuration_leads_only",
+      "reason": "Rewards.xml的主線星數／圖鑑／累登列提供四ID的Card或CardPiece配置線索；65累登1410天是Card域，其餘多是魂。未證現行活動consumer、額外門檻、玩家資格、合成或發獎。",
+      "minimal_language": "可另列配置候選途徑，明示條件與Card/Piece；不得據此把free_obtainability或paid_exclusive填成True/False。"
+    }
+  ],
+  "three_requested_source_conclusion": "獨立寶庫Unknown；幻境本次65魂10不是整卡或免費回執；勢力包當次四ID兩域皆不在表，不推出付費專屬。其他金券候選另列但免費金券仍未驗。",
+  "bounded_primary_search": "兩份Rewards/SpecialReward/RandomBox/ChestBox；FestivalMoney在Rewards與SpecialReward的直接條件均標充值，RandomBox的8項未閉合來源。這不是所有免費收入不存在的證明。",
+  "current_v8_data_scope": "四Card paid_exclusive/free_obtainability仍null，free_resource_policy.confirmed_no_cost=false；模型比歷史宣稱更謹慎，無需為文字修正重跑評級或原生。",
+  "source_refs": [
+    {
+      "file": "docs/saturday-boss-evaluation.md",
+      "bytes": 10631,
+      "sha256": "1b0155fbe75c0e94ca8665fb37a67e733a72edaf9cde114e36d1a49a5c41abd6"
+    },
+    {
+      "file": "docs/saturday-boss-acquisition.md",
+      "bytes": 7319,
+      "sha256": "965959362dbfd8989794169d22d386e79e11efd027888c3c1dc08064f133268e"
+    },
+    {
+      "file": "docs/saturday-four-cards.md",
+      "bytes": 6241,
+      "sha256": "5dd97ef07f623133efe41612c5e3ccdf037a1763da210de3c6b16fe633833fe3"
+    },
+    {
+      "file": "docs/saturday-phantom-vault.md",
+      "bytes": 7614,
+      "sha256": "2906ffe29683dc16a7ec83be165bbb2e5e65868f427e7c42873d0a87c4526ddd"
+    },
+    {
+      "file": "models/saturday-boss-acquisition-20261101-v8.json",
+      "bytes": 1119127,
+      "sha256": "6206354d931dea355858db9fce212add6c3144de8cf4f145ea8f5706594cf3fc"
+    },
+    {
+      "file": "outputs/saturday-boss-vip6-20261101/offer-source-analysis002.public.json",
+      "bytes": 596636,
+      "sha256": "b0b7584a680bc0fdca89be4df3f8c1667506cbb87ed04caf03a38fc313b8b3ce"
+    }
+  ],
+  "primary_XML_refs": [
+    {
+      "file": "evidence/client-resources/game-google-0.43.3/assets/config/Rewards.xml",
+      "bytes": 102023,
+      "sha256": "7c674a55292475fef6b098c63a274621808e4b69012b31c514bafa04da14601d"
+    },
+    {
+      "file": "evidence/client-resources/game-google-0.43.3/assets/config/SpecialReward.xml",
+      "bytes": 33066,
+      "sha256": "3c518e06c75de9235b1abb9ebf24f7fbdf3254f772afd12e1375045e625ba500"
+    },
+    {
+      "file": "evidence/client-resources/game-google-0.43.3/assets/config/RandomBox.xml",
+      "bytes": 38229,
+      "sha256": "fa266b384ac9751a00438dccc889b9cc02bd9be5541bd02c536ff4a4d66bc28e"
+    },
+    {
+      "file": "evidence/client-resources/game-google-0.43.3/assets/config/ChestBox.xml",
+      "bytes": 32850,
+      "sha256": "cc5c7e30f168b49aa12c0396d90ab3b2c0abfca61422d30ea09b3d52dcbaa47a"
+    },
+    {
+      "file": "outputs/live-config-20261031/config/Rewards.xml",
+      "bytes": 105020,
+      "sha256": "47ba81eb33c6510485a59db4d51d2789a6c0ea80c188a7ddc9af2a2f079482c0"
+    },
+    {
+      "file": "outputs/live-config-20261031/config/SpecialReward.xml",
+      "bytes": 33926,
+      "sha256": "5fe95e79de7d77e5c84810bb7c672b65417330beb80fcdc241d50251823e032e"
+    },
+    {
+      "file": "outputs/live-config-20261031/config/RandomBox.xml",
+      "bytes": 42379,
+      "sha256": "d829f94d3d5192d0202fc13e875ec54025d4a45804d544379dd05fea7cb12f38"
+    },
+    {
+      "file": "outputs/live-config-20261031/config/ChestBox.xml",
+      "bytes": 34587,
+      "sha256": "892cf845dc6c3777456ae94c2cfa579dd34dd946b698853f386479544da3c917"
+    }
+  ],
+  "execution": {
+    "ADB": 0,
+    "UI": 0,
+    "VM": 0,
+    "Git": 0,
+    "process_or_private_reads": 0,
+    "formal_files_modified_by_reviewer": 0
+  }
+}

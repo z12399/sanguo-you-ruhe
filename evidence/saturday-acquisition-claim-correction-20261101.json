@@ -1,0 +1,98 @@
+{
+  "kind": "saturday_acquisition_claim_scope_correction",
+  "prepared_at_utc": "2026-10-31T21:18:15.929571+00:00",
+  "base_commit": "2e91f1bff069615fe605848ae5e635a6f74531d3",
+  "status": "corrected_pending_independent_delta_review",
+  "finding": "Another gold-ticket candidate pool proves the four IDs are not exclusive to the V6/2888 candidate pool. It does not establish a free source for gold tickets or non-paid-exclusive acquisition.",
+  "calendar_scope": "Offer2 absent display rows are observed. Expiry is a capture-calendar/client-filter inference; actual game localtime()/server rejection not observed in that source epoch.",
+  "model_and_ratings_unchanged": true,
+  "new_native_or_game_actions": 0,
+  "A_H_passed": 0,
+  "C_accepted_families": 5,
+  "source_refs": [
+    {
+      "file": "models/saturday-boss-acquisition-20261101-v8.json",
+      "bytes": 1119127,
+      "sha256": "6206354d931dea355858db9fce212add6c3144de8cf4f145ea8f5706594cf3fc"
+    },
+    {
+      "file": "outputs/saturday-boss-vip6-20261101/offer-source-analysis002.public.json",
+      "bytes": 596636,
+      "sha256": "b0b7584a680bc0fdca89be4df3f8c1667506cbb87ed04caf03a38fc313b8b3ce"
+    }
+  ],
+  "edits": [
+    {
+      "file": "README.md",
+      "before_bytes": 16807,
+      "before_sha256": "06ff5e2d8ccfe53350036e330021d67e12e51fa33e7913670d616d5ba0629faf",
+      "after": {
+        "file": "README.md",
+        "bytes": 16887,
+        "sha256": "965258c7db8555dd8e6fd9a6fd69a3aa4051038b6f29f41dd518d8cf83f727e8"
+      },
+      "replacements": [
+        {
+          "old_historical_statement": "2888活動窗已過、四卡也有金券來源，不能稱現在可買或付費專屬。",
+          "corrected_statement": "2888當次無顯示商品列，日期過窗是依採集日曆推導；四卡另有金券卡池，只能排除V6獨占，免費可得與真金付費專屬性仍未知。"
+        }
+      ],
+      "inverse_restores_all_original_bytes_including_EOL": true
+    },
+    {
+      "file": "docs/full-game-model.md",
+      "before_bytes": 55983,
+      "before_sha256": "ccf0b491b53eb1e1b283785e2d0df72cf4a49971c0221f04597386bd032a01be",
+      "after": {
+        "file": "docs/full-game-model.md",
+        "bytes": 56081,
+        "sha256": "2a45028ef17289014a58fbe78fb1834b07ac0f9310d1976bdca3e16648b54626"
+      },
+      "replacements": [
+        {
+          "old_historical_statement": "2888來源已過活動窗，四卡另在金券來源，並非當期可買或付費專屬。",
+          "corrected_statement": "2888當次無顯示商品列；過窗為採集日曆推導，不能當作立即可買。四卡另在金券卡池，只能排除V6獨占，免費可得與真金付費專屬性仍未知。"
+        },
+        {
+          "old_historical_statement": "VIP差集及過期日期均原樣保留",
+          "corrected_statement": "VIP差集及原活動日期均原樣保留"
+        }
+      ],
+      "inverse_restores_all_original_bytes_including_EOL": true
+    },
+    {
+      "file": "docs/saturday-four-cards.md",
+      "before_bytes": 6136,
+      "before_sha256": "e4e04e66929a2d3f41155c7e6aaae1b505918c76159d9e987160d807756a17b1",
+      "after": {
+        "file": "docs/saturday-four-cards.md",
+        "bytes": 6241,
+        "sha256": "5dd97ef07f623133efe41612c5e3ccdf037a1763da210de3c6b16fe633833fe3"
+      },
+      "replacements": [
+        {
+          "old_historical_statement": "四卡也在快取index3金券十連抽和index4金券超級抽整卡表；不能叫付費專屬。",
+          "corrected_statement": "四卡也在快取index3金券十連抽和index4金券超級抽整卡表，所以不是V6／2888獨占卡池；金券有沒有免費來源仍未核實，不能據此判定四卡是否真金付費專屬。"
+        }
+      ],
+      "inverse_restores_all_original_bytes_including_EOL": true
+    },
+    {
+      "file": "docs/saturday-boss-acquisition.md",
+      "before_bytes": 7240,
+      "before_sha256": "3facccb97f173c37108847db1a6f701289cc4665696ee82b06f1c8eed8cdd7d7",
+      "after": {
+        "file": "docs/saturday-boss-acquisition.md",
+        "bytes": 7319,
+        "sha256": "965959362dbfd8989794169d22d386e79e11efd027888c3c1dc08064f133268e"
+      },
+      "replacements": [
+        {
+          "old_historical_statement": "四ID還同時在第3、4份金券整卡map，不能稱V6付費獨占。",
+          "corrected_statement": "四ID還同時在第3、4份金券整卡map，可排除只有V6／2888這一條候選來源；是否真金付費專屬及免費金券來源仍未知。"
+        }
+      ],
+      "inverse_restores_all_original_bytes_including_EOL": true
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 
 來源index2「超级十连抽」基價2888、需求VIP6，描述為隨機10張A-S卡、至少2張S卡、另送5個卡魂。整卡池114個CardID、卡魂池14個CardID。它相較兩個勢力包整卡聯集多出王越65、于吉69、王平79、諸葛恪154，這才是本批明確的四卡定義，不代表一次取得全部四張。
 
-四卡也在快取index3金券十連抽和index4金券超級抽整卡表；不能叫付費專屬。V6 offer有期限10/23 00至10/29 00（client-local、含截止瞬間），現捕獲無display row；依原filter及採集日曆上下文已過窗。guest now、deviceTZ、clock同步及server購買拒絕未直接量測，不能稱當前立即可買。完整日期機器碼及三捕獲來源見offer-source-analysis002.public.json。其他取得途徑與寶庫尚需分域綁定。
+四卡也在快取index3金券十連抽和index4金券超級抽整卡表，所以不是V6／2888獨占卡池；金券有沒有免費來源仍未核實，不能據此判定四卡是否真金付費專屬。V6 offer有期限10/23 00至10/29 00（client-local、含截止瞬間），現捕獲無display row；依原filter及採集日曆上下文已過窗。guest now、deviceTZ、clock同步及server購買拒絕未直接量測，不能稱當前立即可買。完整日期機器碼及三捕獲來源見offer-source-analysis002.public.json。其他取得途徑與寶庫尚需分域綁定。
 
 ## 共同比較條件
 

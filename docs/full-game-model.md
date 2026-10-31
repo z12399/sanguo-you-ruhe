@@ -27,7 +27,7 @@ B的[主分子定義與20項對照](native-encounter-producer-closure.md)固定�
 
 ### 2026-11-01週六魔王批：推進B／H子域，整體0／8不變
 
-新增[週六條件評級](saturday-boss-evaluation.md)、[取得來源v6](saturday-boss-acquisition.md)、[四卡機制](saturday-four-cards.md)及[算力實測](native-boss-performance.md)。2個真源基準加44個規格化替換條件完成；18次性能重播是同一條件重複，不另增加遊戲覆蓋。三次穩定商城快取把勢力包139個整卡與40個共用卡魂分域，V6／2888相對差集為王越65、于吉69、王平79、諸葛恪154；反向29卡也保留，不當成超集或保證獎勵。2888來源已過活動窗，四卡另在金券來源，並非當期可買或付費專屬。
+新增[週六條件評級](saturday-boss-evaluation.md)、[取得來源v6](saturday-boss-acquisition.md)、[四卡機制](saturday-four-cards.md)及[算力實測](native-boss-performance.md)。2個真源基準加44個規格化替換條件完成；18次性能重播是同一條件重複，不另增加遊戲覆蓋。三次穩定商城快取把勢力包139個整卡與40個共用卡魂分域，V6／2888相對差集為王越65、于吉69、王平79、諸葛恪154；反向29卡也保留，不當成超集或保證獎勵。2888當次無顯示商品列；過窗為採集日曆推導，不能當作立即可買。四卡另在金券卡池，只能排除V6獨占，免費可得與真金付費專屬性仍未知。
 
 這批增加B的取得候選來源與H的可重現條件評級／搜尋算力子域；沒有閉合972個legacy及20個boss／mode producer，也未增加完整Prototype族驗收。寶庫／幻境寶庫typed商品來源仍待補，正式29項Unknown不升格。原始失敗、source版本、私有媒體及完整trace留本機，正式模型提供欄位與雜湊；沒有將ignored原始檔冒稱新clone已附帶。
 
@@ -59,7 +59,7 @@ B的[主分子定義與20項對照](native-encounter-producer-closure.md)固定�
 
 根代理依既有元寶授權，先在20次／gross3000處停止、財富66%，再登錄最多12次／1800的第二批；實際續10次到100%，總30次／gross4500。正常UI入庫後進度0且餘額未再扣減；沒有寶庫抽取／刷新、真金付款、卡牌分解或改動既有裝備銘文。4500只是一輪實際成本，不能當固定／期望成本或指定卡保證。原torn來源與逐次UI觀測保留，原始識別媒體／私有記憶體不提交。見[採集收據](../evidence/full-model-phantom-source-collection-20261101.json)及[整合收據](../evidence/full-model-acquisition-v8-integration-20261101.json)。
 
-v6勢力139整卡／40共用卡魂、VIP差集及過期日期均原樣保留；獨立「寶庫」、未來完整池、type1／14／18未讀payload、伺服器抽樣與免費資源收入仍Unknown。v7／v8與提升皆有獨立peer，沒有重跑native矩陣或把取得來源升為實服效果Verified。
+v6勢力139整卡／40共用卡魂、VIP差集及原活動日期均原樣保留；獨立「寶庫」、未來完整池、type1／14／18未讀payload、伺服器抽樣與免費資源收入仍Unknown。v7／v8與提升皆有獨立peer，沒有重跑native矩陣或把取得來源升為實服效果Verified。
 
 ### 2026-11-01兩類有源producer正式實作：推進B／D子域，整體0／8、C2／125不變
 

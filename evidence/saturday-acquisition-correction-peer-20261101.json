@@ -1,0 +1,122 @@
+{
+  "kind": "independent_root_saturday_four_document_claim_correction_delta_peer",
+  "reviewed_at_utc": "2026-10-31T21:20:26.711068+00:00",
+  "status": "PASS_NO_BLOCKER",
+  "correction_ref": {
+    "file": "evidence/saturday-acquisition-claim-correction-20261101.json",
+    "bytes": 4618,
+    "sha256": "8fce281b8b98b8cd563e95295fa294a1060e12bac05c44249a3f1a3fd4bdc099"
+  },
+  "source_audit_ref": {
+    "file": "outputs/saturday-source-wording-audit-20261101/source-audit001.public.json",
+    "bytes": 6317,
+    "sha256": "c3da22940f06d2f1b21cd782479de4070ec7c1f4e99d917064b83929f372967c"
+  },
+  "producer_source_read_not_executed": {
+    "file": "outputs/saturday-source-clarification-20261101/update001.py",
+    "bytes": 3593,
+    "sha256": "d51ddc8668503bcfe766f239a55ae13aa6751f8a11226b7aec1d566612ea1e78"
+  },
+  "checks": {
+    "four_current_doc_hashes_exact": true,
+    "inverse_replacements_restore_declared_full_old_bytes_EOL": true,
+    "current_wording_separates_candidate_pool_exclusivity_from_nonpaid_obtainability": true,
+    "calendar_inference_and_no_display_vs_unread_game_clock_server_result_distinct": true,
+    "source_v8_and_ratings_not_relabelled_as_new_native_or_live_run": true
+  },
+  "edits": [
+    {
+      "current": {
+        "file": "README.md",
+        "bytes": 16887,
+        "sha256": "965258c7db8555dd8e6fd9a6fd69a3aa4051038b6f29f41dd518d8cf83f727e8"
+      },
+      "historical_before_bytes": 16807,
+      "historical_before_sha256": "06ff5e2d8ccfe53350036e330021d67e12e51fa33e7913670d616d5ba0629faf",
+      "inverse_all_bytes_and_EOL_exact_to_declared_before": true,
+      "changes": [
+        {
+          "current_line": 9,
+          "historical_statement": "2888活動窗已過、四卡也有金券來源，不能稱現在可買或付費專屬。",
+          "current_statement": "2888當次無顯示商品列，日期過窗是依採集日曆推導；四卡另有金券卡池，只能排除V6獨占，免費可得與真金付費專屬性仍未知。"
+        }
+      ]
+    },
+    {
+      "current": {
+        "file": "docs/full-game-model.md",
+        "bytes": 56081,
+        "sha256": "2a45028ef17289014a58fbe78fb1834b07ac0f9310d1976bdca3e16648b54626"
+      },
+      "historical_before_bytes": 55983,
+      "historical_before_sha256": "ccf0b491b53eb1e1b283785e2d0df72cf4a49971c0221f04597386bd032a01be",
+      "inverse_all_bytes_and_EOL_exact_to_declared_before": true,
+      "changes": [
+        {
+          "current_line": 30,
+          "historical_statement": "2888來源已過活動窗，四卡另在金券來源，並非當期可買或付費專屬。",
+          "current_statement": "2888當次無顯示商品列；過窗為採集日曆推導，不能當作立即可買。四卡另在金券卡池，只能排除V6獨占，免費可得與真金付費專屬性仍未知。"
+        },
+        {
+          "current_line": 62,
+          "historical_statement": "VIP差集及過期日期均原樣保留",
+          "current_statement": "VIP差集及原活動日期均原樣保留"
+        }
+      ]
+    },
+    {
+      "current": {
+        "file": "docs/saturday-four-cards.md",
+        "bytes": 6241,
+        "sha256": "5dd97ef07f623133efe41612c5e3ccdf037a1763da210de3c6b16fe633833fe3"
+      },
+      "historical_before_bytes": 6136,
+      "historical_before_sha256": "e4e04e66929a2d3f41155c7e6aaae1b505918c76159d9e987160d807756a17b1",
+      "inverse_all_bytes_and_EOL_exact_to_declared_before": true,
+      "changes": [
+        {
+          "current_line": 9,
+          "historical_statement": "四卡也在快取index3金券十連抽和index4金券超級抽整卡表；不能叫付費專屬。",
+          "current_statement": "四卡也在快取index3金券十連抽和index4金券超級抽整卡表，所以不是V6／2888獨占卡池；金券有沒有免費來源仍未核實，不能據此判定四卡是否真金付費專屬。"
+        }
+      ]
+    },
+    {
+      "current": {
+        "file": "docs/saturday-boss-acquisition.md",
+        "bytes": 7319,
+        "sha256": "965959362dbfd8989794169d22d386e79e11efd027888c3c1dc08064f133268e"
+      },
+      "historical_before_bytes": 7240,
+      "historical_before_sha256": "3facccb97f173c37108847db1a6f701289cc4665696ee82b06f1c8eed8cdd7d7",
+      "inverse_all_bytes_and_EOL_exact_to_declared_before": true,
+      "changes": [
+        {
+          "current_line": 37,
+          "historical_statement": "四ID還同時在第3、4份金券整卡map，不能稱V6付費獨占。",
+          "current_statement": "四ID還同時在第3、4份金券整卡map，可排除只有V6／2888這一條候選來源；是否真金付費專屬及免費金券來源仍未知。"
+        }
+      ]
+    }
+  ],
+  "source_refs_checked": [
+    {
+      "file": "models/saturday-boss-acquisition-20261101-v8.json",
+      "bytes": 1119127,
+      "sha256": "6206354d931dea355858db9fce212add6c3144de8cf4f145ea8f5706594cf3fc"
+    },
+    {
+      "file": "outputs/saturday-boss-vip6-20261101/offer-source-analysis002.public.json",
+      "bytes": 596636,
+      "sha256": "b0b7584a680bc0fdca89be4df3f8c1667506cbb87ed04caf03a38fc313b8b3ce"
+    }
+  ],
+  "limits": "Old byte equivalence was independently reconstructed against the supplied beforeSHA; this reviewer did not execute Git or independently retrieve base2e91. Existing v8 source-only calendar flags remain conditional. Configuration login/star rewards do not become current free awards.",
+  "execution": {
+    "new_test_or_native_runs": 0,
+    "ADB_UI_or_process_reads": 0,
+    "private_reads": 0,
+    "Git": 0,
+    "author_or_formal_file_changes": 0
+  }
+}
