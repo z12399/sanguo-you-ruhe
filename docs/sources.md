@@ -8,6 +8,8 @@
 
 2026-11-01新增首份[完整選定Prototype可讀規格](native-prototype55-wall-repair.md)：55族18個定義已經獨立逐條審核，主底帳為1／125。原生來源、80個接受案例／5次CP與保留失敗的界線見[整合收據](../evidence/full-model-prototype55-acceptance-20261101.json)。其餘族、實服與全遊戲門檻不隨之升格，正式data計數不變。
 
+後續[幻境當期來源v8](saturday-phantom-vault.md)補普通商店與實際入庫的兩份typed商品向量，以及非零銘文ID的真正Name／SkillConfig consumer。30次普通抽取／gross4500到100%只是一輪有界實測；沒有寶庫抽取／刷新，不推未來完整池、指定卡機率或免費資源收入。獨立寶庫入口仍Unknown，正式data計數與Verified狀態不變。
+
 接續已加入[327張完整持有實例](owned-roster.md)、[實際已載入Card／Skill欄位全量對照](../evidence/live-active-config-match-20261031.json)、[全配置建立／引用能力](native-capabilities.md)、[Def Replay](native-def-replay.md)、[豪氣互動](native-interactions-affliction.md)及[兩場真實魔王條件對照](live-boss-calibration.md)，第二場先固定預測再恢復Auto。資料版本、原始私有媒體位置／雜湊、匿名方式、拒絕結果及尚未驗收範圍均另有收據；本頁129來源、226斷言、29規則與6觀測的正式data計數未因此改寫。
 
 後續[Expedition Replay](native-expedition-replay.md)、[神速／附身詞查核](native-haste.md)與[傷害／吸血／治療](native-damage-heal.md)另補原始函數、真原生回查、完整人工對局及重播。附身未找到可綁技能、非空初始extra未閉合等缺口保持明示；詳見[本批整合收據](../evidence/full-model-expedition-haste-numeric-20261031.json)，不把局部回歸增加為正式data的Verified。
