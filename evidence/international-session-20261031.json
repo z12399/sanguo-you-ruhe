@@ -1,0 +1,1880 @@
+{
+  "schema_version": "1.0",
+  "kind": "international_local_collection_session",
+  "recorded_at": "2026-10-31T10:18:50+08:00",
+  "timezone": "Asia/Taipei",
+  "base_commit": "a667c8d725270b50e1202adc5917b923665d7c8d",
+  "scope": {
+    "platform": "android",
+    "package": "org.longs.cardgame.google",
+    "apk_version_name": "0.43.3",
+    "apk_version_code": 102,
+    "displayed_client_version": "0.43.3.18",
+    "server": "116區擒孟達",
+    "server_rules_release": null,
+    "hot_update_resources_frozen": false
+  },
+  "prior_receipts": [
+    "evidence/international-client-0433-20261030.json",
+    "evidence/international-runtime-20261030.json"
+  ],
+  "session_results": {
+    "new_research_role_tutorial_completed": true,
+    "final_protagonist_level": 5,
+    "free_catalogue_unowned_card_preview_observed": true,
+    "jushou_previews": [
+      "1 star / Lv1 / tier 1/8",
+      "5 stars / Lv90 / tier 1/8"
+    ],
+    "jushou_full_skill_text_claims_added": 6,
+    "dungeon_entry_ui_text": "50級 開放",
+    "dungeon_entry_test_protagonist_level": 3,
+    "dungeon_entered": false,
+    "dungeon_rules_page_captured": false,
+    "ordinary_campaign_battles_started": 3,
+    "registered_complete_battle_observations": 2,
+    "research_role_restart_check": {
+      "method": "force-stop, normal activity launch, close announcement, start game",
+      "login_capture": "128-restart-login-ready.png",
+      "returned_home_capture": "129-restart-entered.png",
+      "returned_level": 5,
+      "stamina_display": "166/100",
+      "coin_display": "23800",
+      "supports": "本次程式重啟後回到同一角色進度；未驗證長期可用性"
+    },
+    "real_money_purchases": 0,
+    "tutorial_consumption_observed": "免費首次抽卡；兩張燒餅及1200銅錢將關銀屏升至Lv7",
+    "research_emulator_final_state": "stopped",
+    "research_emulator_stop_check": "Windows PowerShell 5.1 helper reported stopped; emulator-5582 disappeared from ADB"
+  },
+  "recording_classification": [
+    {
+      "file": "005-prologue.mp4",
+      "registered_battle": false,
+      "reason": "腳本序章片段，沒有確認終局，不作普通實戰"
+    },
+    {
+      "file": "040-first-campaign-tutorial.mp4",
+      "registered_battle": false,
+      "reason": "引導流程120秒片段，片尾仍NPC對話，未含完整戰鬥"
+    },
+    {
+      "file": "105-campaign-baseline-a.mp4",
+      "registered_battle": false,
+      "reason": "120秒只錄到戰前頁，109至112截圖在影片結束後，不拼接為戰報"
+    },
+    {
+      "file": "113-campaign-baseline-b.mp4",
+      "registered_battle": true,
+      "observation_id": "observation:campaign-baselines:b-20261031",
+      "duration_seconds": 89.961633,
+      "decoded_frames": 1681,
+      "start_to_result_captured": true,
+      "return_to_map_captured": false
+    },
+    {
+      "file": "118-campaign-baseline-c.mp4",
+      "registered_battle": true,
+      "observation_id": "observation:campaign-baselines:c-20261031",
+      "duration_seconds": 89.978956,
+      "decoded_frames": 1668,
+      "start_to_result_captured": true,
+      "return_to_map_captured": true
+    }
+  ],
+  "review_limits": [
+    "B與C角色等級與生命不同，非同條件控制實驗或勝率估計。",
+    "B/C完整解碼成功，活動區逐秒與關鍵段0.25秒抽樣；未逐幀或全程正常速度審片。",
+    "同幀首次可見事件不強制排序；紅色-220與藍色151不推定公式。",
+    "關卡頁21000與實得1000分別保存，差異原因未知。",
+    "圖鑑、教學與入口文字保持Reported；29項規則仍Unknown。",
+    "APK由鏡像取得，官方Google簽章公鑰仍未核對；本輪啟動不改變該界線。",
+    "先前來源未知22級畫面不作分析樣本；本輪僅使用明確研究憑證建立的角色。"
+  ],
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "record_counts": {
+      "sources": 46,
+      "entities": 9,
+      "rules": 29,
+      "claims": 75,
+      "observations": 2
+    }
+  },
+  "claim_status_counts": {
+    "Reported": 71,
+    "Unknown": 4
+  },
+  "software_checks": {
+    "unit_tests_passed": 96,
+    "sqlite_rebuilt": true,
+    "readiness_real_game_ready": false,
+    "frozen_xml_and_rule_files_changed": false
+  },
+  "privacy": {
+    "raw_media_committed": false,
+    "raw_media_may_contain_identifiers": true,
+    "formal_text_checked_for_research_credentials_and_role_name": true,
+    "credentials_storage": "Windows DPAPI encrypted, outside repository",
+    "raw_media_automatically_available_after_clone": false,
+    "additional_raw_media_backup_created": false
+  },
+  "formal_files": [
+    {
+      "path": "data/sources/international-ui-20261031.json",
+      "bytes": 19933,
+      "sha256": "aaad6190e0e1d893013747cab011c99511a43bc771d85f2e3f45d4610776f088"
+    },
+    {
+      "path": "data/claims/international-ui-20261031.json",
+      "bytes": 26965,
+      "sha256": "c7e74673aa5231a3f1735ea7fa20f36643a67959639e7bc0a066acd77ac6f0bf"
+    },
+    {
+      "path": "data/sources/campaign-baselines-20261031.json",
+      "bytes": 8529,
+      "sha256": "c3dd8bb2296e0be96d3b62d8e466d30201ce85333efdf72d6dae4256debb3bac"
+    },
+    {
+      "path": "data/observations/campaign-baselines-20261031.json",
+      "bytes": 33482,
+      "sha256": "370a9d53d6a871367fc5a0052da5bfa1142398c4be84c89c7d4dbcbdf4ded80f"
+    },
+    {
+      "path": "data/entities/game.json",
+      "bytes": 1032,
+      "sha256": "dae224328f050329fc5ed805d165abc6dfc44f4db7afaa36eb609956c5d57d28"
+    },
+    {
+      "path": "data/entities/research-candidates-20261030.json",
+      "bytes": 4618,
+      "sha256": "aedb0243b41932012df9e5a11225c592dbc7b57a8c5ceeb5ae4b0b3d7c740573"
+    }
+  ],
+  "qa_reports_local_only": [
+    {
+      "path": "outputs/international-20261031/qa/005-prologue-technical-v2-20261031T010633Z-3934005560.json",
+      "bytes": 9872,
+      "sha256": "1eff3e4a7c60ddf786091998949e052130e34ce30db6f85f8a259db38d87dca6"
+    },
+    {
+      "path": "outputs/international-20261031/qa/040-first-campaign-tutorial-technical-20261031T013043Z-7363c8a9b9.json",
+      "bytes": 10745,
+      "sha256": "8f84e2e41aa0eb79ee766f4e004ecc80e442f29c728f2dda0fdb78b29db21b39"
+    },
+    {
+      "path": "outputs/international-20261031/qa/105-campaign-baseline-a-independent-technical-20261031T015435Z-8a5c7dceca60.json",
+      "bytes": 8355,
+      "sha256": "bae6443793cce2c75982aac9e52c1251da9a7d2f051d3ff19f2220dac439dfa4"
+    },
+    {
+      "path": "outputs/international-20261031/qa/105-campaign-baseline-a-completeness-e22e482fc8.json",
+      "bytes": 3268,
+      "sha256": "9895e9fbb2709c8cfb80a38611054e7d2e4aacb09f934dea0d531cf8c990b461"
+    },
+    {
+      "path": "outputs/international-20261031/qa/113-campaign-baseline-b-independent-technical-20261031T015658Z-2e3c58ebdd79.json",
+      "bytes": 8442,
+      "sha256": "f78285f579fc8264dd38e962df02feebc899ffb5e6fd21aa179b2af8bed1296b"
+    },
+    {
+      "path": "outputs/international-20261031/qa/118-campaign-baseline-c-independent-technical-20261031T020119Z-48ff01e480d8.json",
+      "bytes": 9599,
+      "sha256": "db297800fa416bf0aaba667cac8e567f65b7faf495adcef27c4b819a48790310"
+    },
+    {
+      "path": "outputs/international-20261031/qa/campaign-baselines-bc-completeness-b1f04ea912.json",
+      "bytes": 13266,
+      "sha256": "6b65d3a4e6aae6f4d9556431976af8ccaaa4f038bb1a34c18cafe7cb9f65811d"
+    },
+    {
+      "path": "outputs/international-20261031/qa/campaign-baselines-bc-reconciliation-372117b0f9.json",
+      "bytes": 5624,
+      "sha256": "3ae04cc23a793df5d0cc73678f50a69a256f13cdaa798b345640986089aba1b4"
+    }
+  ],
+  "raw_media_inventory": [
+    {
+      "path": "outputs/international-20261031/001-startup.png",
+      "bytes": 12988,
+      "sha256": "f4d8dff99c7a4604898463c67f11f94c91525f9c02e13098f9813d21c2ba0d43",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T08:55:29+08:00",
+      "captured_at": "2026-10-31T08:55:30+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/001-startup.png.manifest.json",
+        "bytes": 1614,
+        "sha256": "4e645e539eac15ebc13889a3327293c22b7051dd8a0a25bda981a216f6d4885d"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/002-announcement.png",
+      "bytes": 1369284,
+      "sha256": "11e99a804cc9e71f921f3240a553b7bdca30a1e94d5f78d7078d85e7e19fb02c",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T08:56:30+08:00",
+      "captured_at": "2026-10-31T08:56:31+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/002-announcement.png.manifest.json",
+        "bytes": 1621,
+        "sha256": "c74a1aa6f9e47dc0c32d2ac78798895e73af4fbc491c6ed386a9f7ebd6855726"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/003-login.png",
+      "bytes": 2164135,
+      "sha256": "83ded310d089833b01ec8367f3fe16a54016fd7bbfb21d2893b46f44f8791fe6",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T08:57:14+08:00",
+      "captured_at": "2026-10-31T08:57:15+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/003-login.png.manifest.json",
+        "bytes": 1614,
+        "sha256": "2b3ad3d35778683dce1c1a0e587df1f087b198534cb568a9a747bd53f955f211"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/004-enter.png",
+      "bytes": 1332803,
+      "sha256": "c02b02784cb993e03eb25c32a53e0b0e3d899ee6cd217d888ba4ffce5af8af2b",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T08:57:56+08:00",
+      "captured_at": "2026-10-31T08:57:57+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/004-enter.png.manifest.json",
+        "bytes": 1625,
+        "sha256": "b38398eca6fc06553f1cf64bf7d60a89a8ca1e9ccfd8c5988566710cc430d549"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/005-prologue.mp4",
+      "bytes": 95491986,
+      "sha256": "a2cb53dd7cc3b23b94e49fbcdb6307645642a2c65966a154fe34a55448b543a0",
+      "media_type": "recording",
+      "started_at": "2026-10-31T08:58:18+08:00",
+      "captured_at": "2026-10-31T09:01:20+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/005-prologue.mp4.manifest.json",
+        "bytes": 1638,
+        "sha256": "9bfad5ae0a92e49910ac81723e15d635c5fc611452fcbcbfdc02c0f6ecf4c63e"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/006-prologue.png",
+      "bytes": 1700832,
+      "sha256": "2cd18a7833e81cfab8b552357be089ff73d887815e725114cb25766e2beebe4c",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T08:58:43+08:00",
+      "captured_at": "2026-10-31T08:58:46+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/006-prologue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "6063482ccec55d4bda3d5445b38021950d1ca51b150f8405969adc1cdc076395"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/007-prologue.png",
+      "bytes": 1879391,
+      "sha256": "87ed386121cbdcdbcf5126f4ed6bc92b3777db76125f5d395b048a3007bc9e60",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T08:59:07+08:00",
+      "captured_at": "2026-10-31T08:59:11+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/007-prologue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "02ae676fb45c4c11f9d7291dcfba2320596fff36534eba6db4042823957b2498"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/008-prologue.png",
+      "bytes": 1898866,
+      "sha256": "8b8f5a5598102d678cb982a73d17c11081eca001cfc2056ead30b686c6b62ef6",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T08:59:31+08:00",
+      "captured_at": "2026-10-31T08:59:34+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/008-prologue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "5a19d95267d59a77ef44676c3542f115e5ecb7b31c7f37bee55c6130e04c2194"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/009-prologue.png",
+      "bytes": 1975376,
+      "sha256": "64a6c75e88614e357d6189c0e1e098de836476db3e42e0d87753d6bb3b36ff68",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T08:59:52+08:00",
+      "captured_at": "2026-10-31T08:59:56+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/009-prologue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "ac61234dda79de6b6d33e149efb0e8783686aba84b2e575f4192bcc3c5cad9af"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/010-prologue.png",
+      "bytes": 1960957,
+      "sha256": "db371405799deac941ec655cae5245036623463769016a0acd6eaf4e794baa72",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:00:14+08:00",
+      "captured_at": "2026-10-31T09:00:18+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/010-prologue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "a36eb36f9bf3be42fa80c069ef85cfbfd3b2362429df318488b6b2ab04b473fc"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/011-prologue.png",
+      "bytes": 1433851,
+      "sha256": "963560b210ce8d3a4156fd85343a33ae0482316cf54b55b4543fb44f1011342c",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:00:41+08:00",
+      "captured_at": "2026-10-31T09:00:43+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/011-prologue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "d44665ab3e1b3f51faaeeb4be407bdf795644e8592dcfc4909ca0047a2e64670"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/012-prologue.png",
+      "bytes": 2038006,
+      "sha256": "2b3430bb1dab5ed0eae24b2b819f91c2c0af23ba4c1fbf9822e2b55eeb94b939",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:01:07+08:00",
+      "captured_at": "2026-10-31T09:01:11+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/012-prologue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "9333565115ebcf000978b3f86434bc3381e6930a726b1ad9de588094241f9eb3"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/013-prologue.png",
+      "bytes": 2116833,
+      "sha256": "1f129dcb2bd19daef112710962995d9509dad035c17a84d244e8d0bf6f8691e5",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:01:31+08:00",
+      "captured_at": "2026-10-31T09:01:32+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/013-prologue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "85b72a233b17096e0aba2fd1646b88822c86cdfd1aae6cd6f40fe9aa889fea08"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/014-prologue.png",
+      "bytes": 2367512,
+      "sha256": "76126c423b91c29bab07e21dc761c39412e31e0087147601ee16093f7333db36",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:02:01+08:00",
+      "captured_at": "2026-10-31T09:02:02+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/014-prologue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "43a76c43716d282d5cfa99d976b219eee883784ad357a6ead8f5096e01d0e0ea"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/015-prologue.png",
+      "bytes": 2003968,
+      "sha256": "0b54562419ce61cbcbff5208460c7cb186adb3e5c8aabfb4e9ba5214ec1fe0b5",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:02:48+08:00",
+      "captured_at": "2026-10-31T09:02:49+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/015-prologue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "95af5641ebee44f3134e8f430e0b3644c1a6da6ef1d2302c1e13aea582cc8385"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/016-prologue.png",
+      "bytes": 2007238,
+      "sha256": "5e09155a3c2d1ba9d7b2e5ad5e15b9ac078d48e6f4668df82aa3f94171df2b06",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:03:14+08:00",
+      "captured_at": "2026-10-31T09:03:15+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/016-prologue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "de4eb1db863437d305804aed0b4fac16fcb14b08ae7ff0eea53dcc3c98b8fdf3"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/017-prologue.png",
+      "bytes": 2058610,
+      "sha256": "300d2cb3c229c8cab9fd174246f617fb9f708ace44a81a6bb7e896ac1fc2bdc0",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:03:35+08:00",
+      "captured_at": "2026-10-31T09:03:36+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/017-prologue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "dae819455e7abe8666feca1bfbb7bd3c26adba607becf8f381ee4b10535f7d89"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/018-prologue.png",
+      "bytes": 2328852,
+      "sha256": "c5fae0b96aa3f5bebde20ed7295b19384a43eaf388fbd43a02363fd39cd1fa47",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:04:12+08:00",
+      "captured_at": "2026-10-31T09:04:13+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/018-prologue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "01bc1041f74d2b422381c2c4904d4e6b91bac50ab0b40f26bd4fb854c09c619d"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/019-prologue.png",
+      "bytes": 2054348,
+      "sha256": "9fc69b24ba50f3efe56199fc29684337cdd233f6d80b8f0bf8c8210d38cea678",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:05:15+08:00",
+      "captured_at": "2026-10-31T09:05:16+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/019-prologue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "059ea0bd74d425921bc7e290a32d8170b05713448e0d498343545cadf5037938"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/020-prologue.png",
+      "bytes": 2349990,
+      "sha256": "e20750a6e192d41731e528627851f5ced7a2f6f02b5b587d9097bca3571f3033",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:05:43+08:00",
+      "captured_at": "2026-10-31T09:05:44+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/020-prologue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "f1757d1d789d11941d6afa36e86a8488cb51b72df20e5a592034fb9799a5bce9"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/021-prologue.png",
+      "bytes": 1916627,
+      "sha256": "348b73889fa6a2d70ff6f65885bf4a6d40081bb5d8d60c1d9989d18a066c0386",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:07:04+08:00",
+      "captured_at": "2026-10-31T09:07:05+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/021-prologue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "915b344eeb7ae87fe14716b9600a9615dcbb20b0f5fdfa51ffa5e588cc2b1e4e"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/022-guide.png",
+      "bytes": 2093711,
+      "sha256": "2471fa563661aacf10814db483ddb7646de929ad3e3203e10bfe4af42e0b6c5a",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:07:36+08:00",
+      "captured_at": "2026-10-31T09:07:37+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/022-guide.png.manifest.json",
+        "bytes": 1631,
+        "sha256": "096cf709a49df14ff6d846c4d1898a97e5cccdc1eab0ad54c3a37ed94c19982e"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/023-guide-store.png",
+      "bytes": 1885696,
+      "sha256": "7c85d15eabef151a1003c48b7585924f6951f46e746c644be5f24eb69787e42d",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:08:06+08:00",
+      "captured_at": "2026-10-31T09:08:07+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/023-guide-store.png.manifest.json",
+        "bytes": 1637,
+        "sha256": "5cbf000d4269781c02d2ec8faf179fb79cfc7d364848aba2a32490f1546451f4"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/024-first-card.png",
+      "bytes": 1238859,
+      "sha256": "0a610e73e73b24567db52fdd6b979f091304445734f953be6ffab4c5545015b7",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:08:30+08:00",
+      "captured_at": "2026-10-31T09:08:31+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/024-first-card.png.manifest.json",
+        "bytes": 1636,
+        "sha256": "479ebf3907dcd88f588e5b63c24f6ddd45ff0f00d8f830046318fc8d2225a0eb"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/025-first-card.png",
+      "bytes": 1964941,
+      "sha256": "7ba7fa69a3e59ca34c912085cc7a28c2213744b2b4d18481b1ec4a96bcfe3928",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:08:53+08:00",
+      "captured_at": "2026-10-31T09:08:54+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/025-first-card.png.manifest.json",
+        "bytes": 1636,
+        "sha256": "67771d1aa0c576d122d0ca000826a4c408068f54fe7b8e10ca5113d3efe8a32b"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/026-first-card-detail.png",
+      "bytes": 2151889,
+      "sha256": "a37aca71c90cde4808f74ac0188cc452885e86271563b985a6d346b751c234da",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:09:26+08:00",
+      "captured_at": "2026-10-31T09:09:27+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/026-first-card-detail.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "de42f444284b470e908aa80f826d9824c9e09fbbd8d8d719911577e579900cca"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/027-stat-legend.png",
+      "bytes": 2149677,
+      "sha256": "afae303a024b3f500ed1bf2ac427b0a5c4e985855358d8c5dea6ace98d9d93e2",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:09:58+08:00",
+      "captured_at": "2026-10-31T09:09:59+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/027-stat-legend.png.manifest.json",
+        "bytes": 1637,
+        "sha256": "2df03bcf5eb897bbbd7fc7a0eb3d787aab64f64b63a2343308edd0a255f26208"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/028-stat-legend.png",
+      "bytes": 2153453,
+      "sha256": "e2662d8db5d0f96c84ebe0d3c8b6fc069f30708981b2e41ad63f7a43c9e428d0",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:10:25+08:00",
+      "captured_at": "2026-10-31T09:10:26+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/028-stat-legend.png.manifest.json",
+        "bytes": 1637,
+        "sha256": "cf6961a1facc0411da870dde5aaa6b9e66e5a8e88f9ce27d16aa633f7bfd3b87"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/029-stat-legend.png",
+      "bytes": 2162275,
+      "sha256": "00ab8b6d1a4554bd70d4b01f434c3cb56bc49bdb00a5efb0320eed67931f3ea4",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:10:54+08:00",
+      "captured_at": "2026-10-31T09:10:56+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/029-stat-legend.png.manifest.json",
+        "bytes": 1637,
+        "sha256": "f66b54d98198e2fca9cdcf7248ffd15fddf75d0b9b16270daf647a00a075930b"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/030-guide.png",
+      "bytes": 2068255,
+      "sha256": "1436b1c8df29a5869a42d71c6aedaa150e5a697ec549c59d90c69b7cfbb61b36",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:12:14+08:00",
+      "captured_at": "2026-10-31T09:12:15+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/030-guide.png.manifest.json",
+        "bytes": 1631,
+        "sha256": "dd4da395012a134ed17e5ae6f2d6abd8481b5a7fdbdbc81f8c0cc284b206833f"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/031-guide.png",
+      "bytes": 1949482,
+      "sha256": "96383075ada4b65ec0a936e543439ac439a35b4c36aa6128f326c93497ab7210",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:13:02+08:00",
+      "captured_at": "2026-10-31T09:13:03+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/031-guide.png.manifest.json",
+        "bytes": 1631,
+        "sha256": "8e0ddf6cbaa36edfe9b4a2f7ad6620f862ac4f3c8f93d8ea7321f823062dea08"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/032-home.png",
+      "bytes": 2116014,
+      "sha256": "0076daa9ea568a78401d6c95da2d55c93cbfd47af5bc72c7fa5d3f9e9d9aadda",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:13:31+08:00",
+      "captured_at": "2026-10-31T09:13:33+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/032-home.png.manifest.json",
+        "bytes": 1630,
+        "sha256": "52290ec7ebc270afd6dfc4376cff1af1b55d5cef23314c467cf71f5ed6bbf257"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/033-formation.png",
+      "bytes": 1982672,
+      "sha256": "c00571386b378ebab4e12dcc439e15978345712d3cac42b8a88b91f5fd00fa85",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:14:06+08:00",
+      "captured_at": "2026-10-31T09:14:07+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/033-formation.png.manifest.json",
+        "bytes": 1635,
+        "sha256": "497dc39049d488de417e9b17624a8cd425374dbfa40eb70dc766a982cac28221"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/034-select-card.png",
+      "bytes": 1935622,
+      "sha256": "1c4974f5557a0365fb5c93fead20b86d1e43f1d93fe5855cd0d58dafed876ff0",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:14:36+08:00",
+      "captured_at": "2026-10-31T09:14:37+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/034-select-card.png.manifest.json",
+        "bytes": 1637,
+        "sha256": "083185d654856073fae8f1f6da89b8448ac32f4c5e016a9c0010c70b1715b14d"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/035-deploy.png",
+      "bytes": 2064686,
+      "sha256": "f2bcb4217a2d62dfe7d2a8a754b68a18f0609c9d2b48daafb9a21dfeed554940",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:15:07+08:00",
+      "captured_at": "2026-10-31T09:15:08+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/035-deploy.png.manifest.json",
+        "bytes": 1632,
+        "sha256": "3edf20ab74acfb6ce20cdc1a3ea67f52b3eeef07796bb91a625a4ef656b529d6"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/036-formation-ready.png",
+      "bytes": 2041052,
+      "sha256": "571f81f4427a02c81bbe63ea0b104d55c7dc38041d80fe78f541cb35027bc2d2",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:15:36+08:00",
+      "captured_at": "2026-10-31T09:15:38+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/036-formation-ready.png.manifest.json",
+        "bytes": 1641,
+        "sha256": "c2e6da8c7cecd0f19cac48810af685ec16490db36005e80908866e3dff2d2165"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/037-home.png",
+      "bytes": 2071328,
+      "sha256": "9a73d9d01e83eeceabe3af938a4db4d9057f7dd6e3370e7bcfea472bb9302244",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:16:10+08:00",
+      "captured_at": "2026-10-31T09:16:12+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/037-home.png.manifest.json",
+        "bytes": 1630,
+        "sha256": "0088f201659159baa0d93cf911ea1e31feabd4fcc55d63568a005a66b65efb5b"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/038-campaign.png",
+      "bytes": 2160471,
+      "sha256": "7f91b6fd729886dd23c2305b534fea213b30a9dbf298cf2d5ceb59ed26a07604",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:16:43+08:00",
+      "captured_at": "2026-10-31T09:16:44+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/038-campaign.png.manifest.json",
+        "bytes": 1634,
+        "sha256": "422f40e7d13e95ba116c4c01914aabe8d3e87024a31c503283366ecae2c9177f"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/039-campaign-map.png",
+      "bytes": 2035180,
+      "sha256": "d73d13fa881512a5895bfdd7361224def0aa482506148d5fcfdc3b711118b8fa",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:17:13+08:00",
+      "captured_at": "2026-10-31T09:17:14+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/039-campaign-map.png.manifest.json",
+        "bytes": 1638,
+        "sha256": "f012e0d43c3a71b5a6c159e6b091cad64af15b489a96fc942cd5e878dbb9d1e7"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/040-first-campaign-tutorial.mp4",
+      "bytes": 79779543,
+      "sha256": "e56d59acff06564a0cd683b48dcc799b7615c9f1d97a650c4f582be927488248",
+      "media_type": "recording",
+      "started_at": "2026-10-31T09:17:47+08:00",
+      "captured_at": "2026-10-31T09:19:49+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/040-first-campaign-tutorial.mp4.manifest.json",
+        "bytes": 1653,
+        "sha256": "456134e100300bca5d440be93aac5ffdf9f831acfa2801175298f547dc31959f"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/041-stage.png",
+      "bytes": 1737545,
+      "sha256": "3c7860700b7bee5d704ecaf896c170424faa12089e0559b3b567616c2ff41cc6",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:18:30+08:00",
+      "captured_at": "2026-10-31T09:18:32+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/041-stage.png.manifest.json",
+        "bytes": 1640,
+        "sha256": "c9c980c063237e2145f24629bdfcbe5563cf60bd48eaa8e7ed24ee0bc52e64de"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/042-stage-battle.png",
+      "bytes": 1550136,
+      "sha256": "a22695f469d806c97891904dd53ed6e753c3499d684c591d44b1ca0ed1d11582",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:19:04+08:00",
+      "captured_at": "2026-10-31T09:19:07+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/042-stage-battle.png.manifest.json",
+        "bytes": 1647,
+        "sha256": "d195cea8e2e7c9ed1b0715df3cdc094719c5f427a5efdb7d59eccfed2c5d599a"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/043-stage-battle.png",
+      "bytes": 1803834,
+      "sha256": "9b8725c8f03eabd5d644f48f731e8b5f655da48600ccaa849e3705445a0aaa2c",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:19:41+08:00",
+      "captured_at": "2026-10-31T09:19:45+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/043-stage-battle.png.manifest.json",
+        "bytes": 1647,
+        "sha256": "c695092d0fa01682ef88657ed54a5ec5bf72795b2318b4dcfe21aef459dfccb2"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/044-stage-battle.png",
+      "bytes": 2079001,
+      "sha256": "c8f48acce93a430b6929170098d4251a265b658deecb0958378a1bd3c825afc6",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:20:21+08:00",
+      "captured_at": "2026-10-31T09:20:22+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/044-stage-battle.png.manifest.json",
+        "bytes": 1647,
+        "sha256": "766478afc7c84a8d35892b11484467f3ddd40786e40149792628d56665691554"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/045-stage-battle.png",
+      "bytes": 1774503,
+      "sha256": "119bcd4c71c4918fa41e7819cfe0f7c3b8d0a914c0b37c19ce1da7cb8e3dbc72",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:20:59+08:00",
+      "captured_at": "2026-10-31T09:21:00+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/045-stage-battle.png.manifest.json",
+        "bytes": 1647,
+        "sha256": "8ffff38f6fec60ed6045e6a0227cc76070b49cbc4ef1050d0789ced64bdb458b"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/046-stage-result.png",
+      "bytes": 2076365,
+      "sha256": "469b96df116a4f98b6138b0531c5e8c6ddebcb0d8c468df3b0c4715bb886bce4",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:23:12+08:00",
+      "captured_at": "2026-10-31T09:23:13+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/046-stage-result.png.manifest.json",
+        "bytes": 1647,
+        "sha256": "fd466cd29e753bb9ab9af07863acfa8e2d4423201d4d77f3ec260eded5097ce4"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/047-stage-battle.png",
+      "bytes": 2188739,
+      "sha256": "4418d0ea5ef3730134f6924e7ac0be4f9cb7a8258172470b1ac7ae2f9cc91244",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:23:46+08:00",
+      "captured_at": "2026-10-31T09:23:47+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/047-stage-battle.png.manifest.json",
+        "bytes": 1647,
+        "sha256": "ed47d2bb02a7bdac8ca726eb14510041129966b8e838124cda3b518ad1ac4521"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/048-stage-guide.png",
+      "bytes": 2163448,
+      "sha256": "66cd2025a30fe3ebe2b45df38958708d91dd656b7d34b1f23c5675ac86397e3d",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:24:58+08:00",
+      "captured_at": "2026-10-31T09:24:59+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/048-stage-guide.png.manifest.json",
+        "bytes": 1646,
+        "sha256": "703f80f60e4ff18169100c7515ee4dc5f0d2ead93550c70e8acc99eef8d3ede3"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/049-stage-guide.png",
+      "bytes": 1902660,
+      "sha256": "fb4fa7b7e1335f304b25e111290ebd6390ecff8cedb3087c235c24d792c46539",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:25:38+08:00",
+      "captured_at": "2026-10-31T09:25:39+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/049-stage-guide.png.manifest.json",
+        "bytes": 1646,
+        "sha256": "9a21da45df196b8ebc09c6c0cd9eae63388dc3bebc2dee0c541df55a0f75ce93"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/050-stage-result.png",
+      "bytes": 1868672,
+      "sha256": "ad07900e5ed9475f6994fdd11633b03b946b6a6b5956821ce74e83e8f3edd5de",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:28:17+08:00",
+      "captured_at": "2026-10-31T09:28:18+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/050-stage-result.png.manifest.json",
+        "bytes": 1647,
+        "sha256": "18f6726862ff5d7a60ad6860f7d3bc9f8984f4202954363c985503cc84d08bf6"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/051-stage-result.png",
+      "bytes": 1880098,
+      "sha256": "52b87d902bfc70591aebd547843287f44309d28f7cf2b0aa7baf8c1908569240",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:30:14+08:00",
+      "captured_at": "2026-10-31T09:30:15+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/051-stage-result.png.manifest.json",
+        "bytes": 1647,
+        "sha256": "af059c485dde166a07312bd42299facdbccd3029f2defc1215a3b9642de208d0"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/052-stage-rewards.png",
+      "bytes": 1548821,
+      "sha256": "349cfce6b5565c38b870581255104206f1fdfea97cd41f4c05a59c22b568b287",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:30:22+08:00",
+      "captured_at": "2026-10-31T09:30:23+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/052-stage-rewards.png.manifest.json",
+        "bytes": 1648,
+        "sha256": "428bf2fb1c75eb62a5646873678945a75d4cf0a78c6bd8806feb24e45a983227"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/053-post-stage.png",
+      "bytes": 1997712,
+      "sha256": "5f927fde5cc2d5338b534b144dccee4092039b08f2e800ed5643f5c5dedf62fb",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:30:30+08:00",
+      "captured_at": "2026-10-31T09:30:32+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/053-post-stage.png.manifest.json",
+        "bytes": 1636,
+        "sha256": "c50ce3ca5470ff3d61e3193683be5539b688d06df082655b3bc7007b73b38f20"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/054-post-stage.png",
+      "bytes": 1612125,
+      "sha256": "84828bbc40b7e2d09fb18e98730e8238dc3f474de2d27ad7a216466e328b4ceb",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:30:41+08:00",
+      "captured_at": "2026-10-31T09:30:43+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/054-post-stage.png.manifest.json",
+        "bytes": 1636,
+        "sha256": "97268a1506ceff261dc15bc995de9df22552140040392d7132912ab0f8e768b0"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/055-tutorial-next.png",
+      "bytes": 1601292,
+      "sha256": "fb760064bd72479352d0eb8b5aed1ceca54f5b89170678efe018eafb00e22b5f",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:30:52+08:00",
+      "captured_at": "2026-10-31T09:30:53+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/055-tutorial-next.png.manifest.json",
+        "bytes": 1639,
+        "sha256": "0f83ac5054331315acfdbde85a66030dcbaf8d976c25e44bc3d945597711a92c"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/056-guide.png",
+      "bytes": 2164533,
+      "sha256": "7d2a8869a0da1574b755edd88fbdaabe88fa292c6b8d2ab6e1afdf8490966101",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:31:03+08:00",
+      "captured_at": "2026-10-31T09:31:04+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/056-guide.png.manifest.json",
+        "bytes": 1631,
+        "sha256": "4dfe19578c2d773d46d28589fdb00121f3c8a1536281790a2c61cb0ec5d80332"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/057-guide-formation.png",
+      "bytes": 2011944,
+      "sha256": "5da83a8f72584ee7964167eb860732c3e3a1635a3f61dda8164381b54bda331c",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:31:15+08:00",
+      "captured_at": "2026-10-31T09:31:16+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/057-guide-formation.png.manifest.json",
+        "bytes": 1641,
+        "sha256": "715415505066d9dadb27e7b80cde7944b2ba9d69481f20c3493523a7a1cb884c"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/058-select-third.png",
+      "bytes": 2040909,
+      "sha256": "6d75fff1fc6a4f160e94fa8a00f5ce55ccb31e90d5e7a2e4730a6a0bfbfa0516",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:31:24+08:00",
+      "captured_at": "2026-10-31T09:31:26+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/058-select-third.png.manifest.json",
+        "bytes": 1638,
+        "sha256": "4a3377c5270054853b0a0ed7dd36922e80a0560ac6249c6f2b92466d489aa37a"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/059-deploy-third.png",
+      "bytes": 2066107,
+      "sha256": "c1f7bf4879ba25bc1c9af6b7ae6b155551718fcbb4aac11b1f681103afb8b672",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:31:34+08:00",
+      "captured_at": "2026-10-31T09:31:35+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/059-deploy-third.png.manifest.json",
+        "bytes": 1638,
+        "sha256": "67279e76116c2df516795227bad892158ab10996412fa9d52c12d866e397b676"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/060-formation-third.png",
+      "bytes": 2050623,
+      "sha256": "221d159d0e8e89b82ddeee572ff57f517ebb117d8cf7d691faf41c92006abdce",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:31:45+08:00",
+      "captured_at": "2026-10-31T09:31:46+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/060-formation-third.png.manifest.json",
+        "bytes": 1641,
+        "sha256": "4a550f3a8ae31a7e37f97011c09836f3bd5a0d6c5029d9107b1739c99cbd448c"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/061-home-guide.png",
+      "bytes": 2080111,
+      "sha256": "84e6e38ff982595d6bee161434d153b859152f2386312fd0496a1265ccb3faa5",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:31:55+08:00",
+      "captured_at": "2026-10-31T09:31:56+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/061-home-guide.png.manifest.json",
+        "bytes": 1636,
+        "sha256": "e59e31fa504dfdb5560a702efaab5c182546273cb0fba5df301abf01c8325e74"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/062-campaign-guide.png",
+      "bytes": 2164920,
+      "sha256": "676ac730e5817d677b9f5902c869f32292d4fd15bd1d2b6c092eedccf49ee8c5",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:32:06+08:00",
+      "captured_at": "2026-10-31T09:32:08+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/062-campaign-guide.png.manifest.json",
+        "bytes": 1640,
+        "sha256": "d1b289fde401a085abf8a238f5d8c1fbe97d563aa5f67c8f04c67115f765942d"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/063-campaign-guide.png",
+      "bytes": 2074176,
+      "sha256": "715047841145539e40a4e5fce948e5f27bac8c28d556ed6425deb539378e5b1f",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:32:26+08:00",
+      "captured_at": "2026-10-31T09:32:27+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/063-campaign-guide.png.manifest.json",
+        "bytes": 1640,
+        "sha256": "1cb38359f1181ac527d882f57f7f64f3a600c4ceca41742ebe39e7a33e3f79b2"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/064-stage2-guide.png",
+      "bytes": 1707685,
+      "sha256": "491810505a104e5a4857e042cb2ce05a14dec9cbb9605c8c2ede5b487e5afe5f",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:32:37+08:00",
+      "captured_at": "2026-10-31T09:32:38+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/064-stage2-guide.png.manifest.json",
+        "bytes": 1647,
+        "sha256": "0322324a2ed2d16563d2e422b831f51308623b2de9dd1f61bdd69b5201f15902"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/065-stage2-entry.png",
+      "bytes": 1561424,
+      "sha256": "46f966d39e1afb1da758b447b5a41e7188864380721f4cb5d13fa050bed0ed46",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:32:50+08:00",
+      "captured_at": "2026-10-31T09:32:51+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/065-stage2-entry.png.manifest.json",
+        "bytes": 1647,
+        "sha256": "3187fcdbe1010fbda6b7318d076f10f6812a406887566ff20989eda4ce2456e9"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/066-stage2-dialog.png",
+      "bytes": 1671966,
+      "sha256": "a7a84617448eecc75546f045087b6d29e0ee60213f47c9f4e1b958b15ade42ee",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:33:05+08:00",
+      "captured_at": "2026-10-31T09:33:06+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/066-stage2-dialog.png.manifest.json",
+        "bytes": 1648,
+        "sha256": "673bda05964804166ca9fb0b44a8fe437d259493e1147e0e3455af305991f108"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/067-stage2-dialog.png",
+      "bytes": 1675612,
+      "sha256": "096fd0ebe4a070515a6e757ecc7edfe78274fcd84000f578773f2a596ce80e21",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:33:16+08:00",
+      "captured_at": "2026-10-31T09:33:17+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/067-stage2-dialog.png.manifest.json",
+        "bytes": 1648,
+        "sha256": "5e91c72919f1932d91992f36c99b5ee7fd720066f8e8da42588615fc78cb33cd"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/068-stage2-dialog.png",
+      "bytes": 1657766,
+      "sha256": "2c4ea7f8e478ab45455570e52a9d6249d30cf66ea66dd723c6378046d22fcb4f",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:33:35+08:00",
+      "captured_at": "2026-10-31T09:33:36+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/068-stage2-dialog.png.manifest.json",
+        "bytes": 1648,
+        "sha256": "26a455abc1e49da6374ed1d555f6da78f0aede413c4ed0e9673cf0d3e983062c"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/069-stage2-battle.png",
+      "bytes": 1958174,
+      "sha256": "a5a06c916716d2f7fceb11229d5ade51be8f70935be4cf7233f173be7f7d2e94",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:33:54+08:00",
+      "captured_at": "2026-10-31T09:33:55+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/069-stage2-battle.png.manifest.json",
+        "bytes": 1648,
+        "sha256": "faa6aaa57984cc54c99983f6c1e72f75d1546c29c22d186aaa279cf27161624b"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/070-stage2-result.png",
+      "bytes": 2170373,
+      "sha256": "1d13ddf1b1140f24f554a32d40f7b63b1f280a680d0df0e352b31589e0555ce7",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:34:22+08:00",
+      "captured_at": "2026-10-31T09:34:23+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/070-stage2-result.png.manifest.json",
+        "bytes": 1648,
+        "sha256": "2367795f3da5574302597d2d9b59a6dfd2e1fe687eb48f4c7a64debc00237623"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/071-stage2-skill.png",
+      "bytes": 2289552,
+      "sha256": "dfceb8a1e11274142cd4612a97690ce4bc45370994e6fe665d7b81199cda42d5",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:34:41+08:00",
+      "captured_at": "2026-10-31T09:34:42+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/071-stage2-skill.png.manifest.json",
+        "bytes": 1647,
+        "sha256": "0d7fd344f1c04406138f37f5322b2601472fa0a270cfa1891464a5392894e5c5"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/072-stage2-skill.png",
+      "bytes": 2057094,
+      "sha256": "c89228389ceee778be1bec6e1b9480c1cb6a44f116928e36d11b209f939f5da2",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:34:55+08:00",
+      "captured_at": "2026-10-31T09:34:56+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/072-stage2-skill.png.manifest.json",
+        "bytes": 1647,
+        "sha256": "bc2134a593d6daa23c25700a39b0bf3c7c6ac6735d89844177b088c0ef85caff"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/073-stage2-result.png",
+      "bytes": 1530704,
+      "sha256": "2513a8236e0ead6fda0b6873475122fb8bdff481dc004b649dc02052e0785eb1",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:35:22+08:00",
+      "captured_at": "2026-10-31T09:35:23+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/073-stage2-result.png.manifest.json",
+        "bytes": 1648,
+        "sha256": "bac7daa5d296d100289956d0d0c2c3f8176f7837b0459f467fd11c047bf36d6f"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/074-stage2-level.png",
+      "bytes": 1620663,
+      "sha256": "9acca3a56fe2d31751a90705fe858d7239f900d3907b381b95409afa5ab4e23b",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:35:37+08:00",
+      "captured_at": "2026-10-31T09:35:38+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/074-stage2-level.png.manifest.json",
+        "bytes": 1638,
+        "sha256": "7b380db3636653bd5cb43c358474e235404f43a6c9bfad54f4a1f8400cf93310"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/075-guide-upgrade.png",
+      "bytes": 1610121,
+      "sha256": "a7a632262be429ded6b18de6a0578cb8401545171ae287b2dab983753fd721f3",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:35:51+08:00",
+      "captured_at": "2026-10-31T09:35:52+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/075-guide-upgrade.png.manifest.json",
+        "bytes": 1639,
+        "sha256": "94e2c0a60ce68113287e73f43310ca89d2bcfb03349bec867d788c0ac52c8e20"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/076-guide-upgrade.png",
+      "bytes": 2075570,
+      "sha256": "8939d3b12704c24d4923f3078df562611d5ce20c2b1494f8d12cf9efac3e103b",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:36:06+08:00",
+      "captured_at": "2026-10-31T09:36:07+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/076-guide-upgrade.png.manifest.json",
+        "bytes": 1639,
+        "sha256": "dbfec4f9e5728d626de1c95f85542be3fde668fac78621e1281fc9d7df097ff4"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/077-card-menu.png",
+      "bytes": 2187273,
+      "sha256": "2b9e636f8f976d249920deaa9eeaf2c2a127ce4b81e86f69454e415c8efe9d1c",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:36:39+08:00",
+      "captured_at": "2026-10-31T09:36:40+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/077-card-menu.png.manifest.json",
+        "bytes": 1635,
+        "sha256": "6474b05a144f576fd857ed70f46bcd26b227337e8780a11adea1b319e5a5801c"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/078-upgrade-guide.png",
+      "bytes": 2172596,
+      "sha256": "eb45bb303fb6863b8ec61d839e4165e303f500f1c64c885e5165086bd7f1d9b1",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:36:55+08:00",
+      "captured_at": "2026-10-31T09:36:56+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/078-upgrade-guide.png.manifest.json",
+        "bytes": 1639,
+        "sha256": "122abe67e76f09051a0e56018b2270719d06e0410e9c1442657e62128bc7aeff"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/079-upgrade-guide.png",
+      "bytes": 1980706,
+      "sha256": "bc9fedfb93a3cdc13f9025d3f438a2876a1056c9849e865a9bad64991fbec2f8",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:37:10+08:00",
+      "captured_at": "2026-10-31T09:37:11+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/079-upgrade-guide.png.manifest.json",
+        "bytes": 1639,
+        "sha256": "98c090a378b02b040c9478f42834f3cc7539a08ba3cf0a6d3b04cb88e4f4f5f2"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/080-upgrade-material.png",
+      "bytes": 2140182,
+      "sha256": "99a5d59e47ea7f1cb0d1a17b2d952540b364e567f6fc091b19f4bc0fe473aad4",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:37:27+08:00",
+      "captured_at": "2026-10-31T09:37:28+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/080-upgrade-material.png.manifest.json",
+        "bytes": 1642,
+        "sha256": "7195ef0ea59549d4ff03dd50cf110961aa8fccefd2afbb3d73f6eb946e79a338"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/081-upgrade-material.png",
+      "bytes": 2110800,
+      "sha256": "0fd2301f1fb6f10065c6903eba703e275bb14a6a944f472793365ab733798291",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:37:43+08:00",
+      "captured_at": "2026-10-31T09:37:44+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/081-upgrade-material.png.manifest.json",
+        "bytes": 1642,
+        "sha256": "1646fd3284171b1766e577239fcfcaf55652ff7b33ae0eb5f311da7c1f18c6aa"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/082-upgrade-confirm.png",
+      "bytes": 2014216,
+      "sha256": "8e35015eee7dcdbb02f3ec48091da7d248586fdbbed3b3b8e7e89c79825a8db6",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:38:09+08:00",
+      "captured_at": "2026-10-31T09:38:10+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/082-upgrade-confirm.png.manifest.json",
+        "bytes": 1641,
+        "sha256": "27f57f705db7da93dcd4bed5f700e0f5a65fadd6b486a307aadeb865cd8e1219"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/083-upgrade-execute.png",
+      "bytes": 2019741,
+      "sha256": "2d6a955162716866bc4dbc960721bf506b045ea206479bfc6b8eaf4c2a3cf53e",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:38:28+08:00",
+      "captured_at": "2026-10-31T09:38:29+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/083-upgrade-execute.png.manifest.json",
+        "bytes": 1641,
+        "sha256": "78a948bd05ab6c3531526d06777a9e6feb5391f5aa10148376913e50a2517eb6"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/084-upgraded.png",
+      "bytes": 1988447,
+      "sha256": "3a53e626100a2b5d5a068372be8e80e7eda9ec63a127a5c8fdce6a09c057deef",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:38:47+08:00",
+      "captured_at": "2026-10-31T09:38:48+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/084-upgraded.png.manifest.json",
+        "bytes": 1634,
+        "sha256": "c212a1b7fb2060be552a762851d3e8b846f21921b7c76fa09d7278b3de10d176"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/085-tutorial-end.png",
+      "bytes": 2087928,
+      "sha256": "f7bd6a74726db1c23a4d0ebe57b1fc10462ad095379625c8ce4ad2acf2efafcc",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:39:05+08:00",
+      "captured_at": "2026-10-31T09:39:06+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/085-tutorial-end.png.manifest.json",
+        "bytes": 1638,
+        "sha256": "ec1059df75742e0b6f385f44808ff92887fbf1316c2c480e9718c8ae23be03bd"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/086-home-free.png",
+      "bytes": 1652057,
+      "sha256": "b36a5eb0d1879ae3821dadc6fed8ad6767c16b9de78e9249161c40c5b5fe1cc1",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:39:25+08:00",
+      "captured_at": "2026-10-31T09:39:26+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/086-home-free.png.manifest.json",
+        "bytes": 1631,
+        "sha256": "5db42214f40d3551e264c0555fb2a9b076fabf6122dcea0e0ea970bfec0debd7"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/087-home-free.png",
+      "bytes": 2093509,
+      "sha256": "4f4499b52c64a38bceac751ca38450b98b9ff4af6b678bb2313f8eab37c51c29",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:39:44+08:00",
+      "captured_at": "2026-10-31T09:39:46+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/087-home-free.png.manifest.json",
+        "bytes": 1631,
+        "sha256": "be0c6ba4d10a4ba619a3739b3bf72887ecdf194faa186f0673b7d6b12d791530"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/088-menu.png",
+      "bytes": 1613522,
+      "sha256": "9c3ad84c2f78566b57141b3b40972b29c1584de0b2ef119fb2172fef6f74bbe0",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:40:05+08:00",
+      "captured_at": "2026-10-31T09:40:06+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/088-menu.png.manifest.json",
+        "bytes": 1626,
+        "sha256": "80dc0dd7b62a16d5049bae637b4f506df2288fa6f86f833272ede52476d5e8a1"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/089-catalogue.png",
+      "bytes": 1819171,
+      "sha256": "1494277ec2580b101f85824366bb3e110ef51a4a47b22111c46d04024fe093a7",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:40:25+08:00",
+      "captured_at": "2026-10-31T09:40:26+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/089-catalogue.png.manifest.json",
+        "bytes": 1636,
+        "sha256": "5549bb8772c034aab6fb661afb981a42c5d4863acb862fe35cb80e0a1392d0b7"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/090-catalogue-filter.png",
+      "bytes": 1465262,
+      "sha256": "d1f58eb50c9c95518bce989695d5947a9bf6911cff10eea53d431c0b413eee01",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:40:46+08:00",
+      "captured_at": "2026-10-31T09:40:47+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/090-catalogue-filter.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "cb5645e72c010f448dd7aee1fc5a9b28ffbddfc87d16e4c60c989b566437e31f"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/091-catalogue-qun.png",
+      "bytes": 1833901,
+      "sha256": "921cebe6a2d7c199bc740bc86b07b648f46882f93ae7ec08396ae7b432128ffa",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:41:06+08:00",
+      "captured_at": "2026-10-31T09:41:07+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/091-catalogue-qun.png.manifest.json",
+        "bytes": 1640,
+        "sha256": "4cad21297d0e4bd5d38730b58bdcfeaee3dda8a20943f077a1ea1e57dedd5159"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/092-catalogue-qun.png",
+      "bytes": 1849284,
+      "sha256": "edd311a2e6d7f733ed9bfae356a03e7e073e850ffd161eef3f8ee700d9e5a449",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:41:28+08:00",
+      "captured_at": "2026-10-31T09:41:29+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/092-catalogue-qun.png.manifest.json",
+        "bytes": 1640,
+        "sha256": "f2a4a350dbb2a3cda6465bb958426aac4a39e4a8069fb9a88353abccf5b36e05"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/093-jushou-catalogue.png",
+      "bytes": 1989869,
+      "sha256": "279e6b4b7403aaf50e1c601aafcedb57b9e0021b62045344e36041e9917443a1",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:41:47+08:00",
+      "captured_at": "2026-10-31T09:41:48+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/093-jushou-catalogue.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "a4b70296560b5fcc35905084301f5bf2aea3205592c429a9d24ee10954d9c65e"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/094-jushou-skills1.png",
+      "bytes": 2006570,
+      "sha256": "ebc7f92b8013f6c7c31e4242ec0b5fc2e4b2c618af89e455e29b6bfcd6d225a6",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:42:10+08:00",
+      "captured_at": "2026-10-31T09:42:11+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/094-jushou-skills1.png.manifest.json",
+        "bytes": 1641,
+        "sha256": "f31ceee836892dc016a2469e0bdc04d9300ccd6cde5ea7f67660cb0b24644427"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/095-jushou-preview-edit.png",
+      "bytes": 1602508,
+      "sha256": "e08aa2c0bc5a0ff7f4b3de77fe6ed2a9eaf698ead668179cd6487afd762d8257",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:42:34+08:00",
+      "captured_at": "2026-10-31T09:42:35+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/095-jushou-preview-edit.png.manifest.json",
+        "bytes": 1646,
+        "sha256": "5bab5ef0356d22b096aaee2825971df764b1302ca9b758c065ff204d91bc63f8"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/096-jushou-preview-edit.png",
+      "bytes": 2009850,
+      "sha256": "52e1c04fa4b99818bab5dbd3141dd4c6692586a78fb4da14bbfa3f1e0147a1c0",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:42:58+08:00",
+      "captured_at": "2026-10-31T09:42:59+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/096-jushou-preview-edit.png.manifest.json",
+        "bytes": 1646,
+        "sha256": "0d6a3b053a5b70b615cccea070a02787c5074ef22fafad9b9c73658ca2036106"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/097-jushou-preview5.png",
+      "bytes": 2002416,
+      "sha256": "be2e6fa94cbc8a767d992e1abebebb46c5a9e6e70781cc4df345b82d345316da",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:43:21+08:00",
+      "captured_at": "2026-10-31T09:43:22+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/097-jushou-preview5.png.manifest.json",
+        "bytes": 1642,
+        "sha256": "eb3943e2b6a2619ba03e2e2d9354fed77cd0e5667c5f8c74dd3f3576365a6379"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/098-jushou-skills5.png",
+      "bytes": 2019847,
+      "sha256": "dfe9916f2e41695bd3a682c2c087e4fe650af6e0ef8d221107ad4d483b354283",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:43:44+08:00",
+      "captured_at": "2026-10-31T09:43:45+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/098-jushou-skills5.png.manifest.json",
+        "bytes": 1641,
+        "sha256": "02dbf99deec97ec77fd633a89c1f4a57ef5c47d22fd4dc12d7185f83a9abc57a"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/099-conquest-free.png",
+      "bytes": 2068174,
+      "sha256": "8a0517321caa7aeec7949ac876acce482ba086dd2165b644071b74a78ce78cbd",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:44:55+08:00",
+      "captured_at": "2026-10-31T09:44:56+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/099-conquest-free.png.manifest.json",
+        "bytes": 1635,
+        "sha256": "c2cd6e25b8b04ed8002b57a0fa2094c2efe5e7ca2a02c83551b466157e2df05e"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/100-conquest-lower.png",
+      "bytes": 2053181,
+      "sha256": "75a0655a79f834da6b9f7947fae13ca8c51e7a902b69c73d9b1a88588414b2d9",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:45:19+08:00",
+      "captured_at": "2026-10-31T09:45:21+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/100-conquest-lower.png.manifest.json",
+        "bytes": 1636,
+        "sha256": "499138a9449be9882745532900709bf07d934ef65c28ed5f9292c6218a1a3581"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/101-dungeon-entry.png",
+      "bytes": 1662565,
+      "sha256": "f9591f34428e269e22401e28b640215d3fedb768b2d884bbd937b543f97eb4e3",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:45:44+08:00",
+      "captured_at": "2026-10-31T09:45:45+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/101-dungeon-entry.png.manifest.json",
+        "bytes": 1644,
+        "sha256": "ffb8eabb2c4ee36718a0a822a4bd31f1bfa9b1c571587daebbf9be10e7586e00"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/102-baseline-formation.png",
+      "bytes": 1929632,
+      "sha256": "b6eec921939d522caf036c5015d3754080a208417cec1f7836d88b24fe8eae00",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:46:57+08:00",
+      "captured_at": "2026-10-31T09:46:58+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/102-baseline-formation.png.manifest.json",
+        "bytes": 1645,
+        "sha256": "756299f5c30df06b98438c812d66838de5046b90efe5c144f501bbb08d2b9da7"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/103-baseline-card.png",
+      "bytes": 2035137,
+      "sha256": "911335a8548863fb36978b494c449c1c540dee18efdfbaa69d93bf5848ef091f",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:47:23+08:00",
+      "captured_at": "2026-10-31T09:47:25+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/103-baseline-card.png.manifest.json",
+        "bytes": 1641,
+        "sha256": "0839d17fd9e52ba91301a4a364a40c8125c36d6d77b17dfe8cf9dc2298a39f34"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/104-baseline-card-skills.png",
+      "bytes": 1975274,
+      "sha256": "1739737e382cac9493643ecbf91438c2c7993f0afd3a3327272f0723281ed53a",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:47:49+08:00",
+      "captured_at": "2026-10-31T09:47:50+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/104-baseline-card-skills.png.manifest.json",
+        "bytes": 1648,
+        "sha256": "88a65f45650011cacca8072bba40efb671b058695bacb6d2d055d84428005ed5"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/105-campaign-baseline-a.mp4",
+      "bytes": 56406607,
+      "sha256": "1c58f7b38ef1662629efa06c1cc754c50d7b4352235eed97084df89895e88b8f",
+      "media_type": "recording",
+      "started_at": "2026-10-31T09:48:13+08:00",
+      "captured_at": "2026-10-31T09:50:14+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/105-campaign-baseline-a.mp4.manifest.json",
+        "bytes": 1640,
+        "sha256": "c0caff117c42d043714950202e0c08eac1118f5fa6556bd6e86435ed122bf082"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/106-baseline-a-entry.png",
+      "bytes": 2068168,
+      "sha256": "6746e83543603ebab0304b5de72aa1a4246f622c402d9fa89d60dba42e23c7c0",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:48:55+08:00",
+      "captured_at": "2026-10-31T09:48:58+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/106-baseline-a-entry.png.manifest.json",
+        "bytes": 1642,
+        "sha256": "320448b7f517db5bdc64b12ce426ddf020c466e8a525c298ea59196147b02dd0"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/107-baseline-a-map.png",
+      "bytes": 2007227,
+      "sha256": "747d6fdac04270533fad863afe1f1d3df9d12d14e72ba97d36818fee39dc0fac",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:49:21+08:00",
+      "captured_at": "2026-10-31T09:49:24+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/107-baseline-a-map.png.manifest.json",
+        "bytes": 1640,
+        "sha256": "fdb6261c01cb2c5cf9d34674a505df0282abf399544ebe2de40bb1f4dcf6c065"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/108-baseline-a-stage.png",
+      "bytes": 1556163,
+      "sha256": "da8cb6fa6a4377dedb015b83f0c3e44842249831f1698faae7bf20873e1c7d4a",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:49:50+08:00",
+      "captured_at": "2026-10-31T09:49:52+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/108-baseline-a-stage.png.manifest.json",
+        "bytes": 1642,
+        "sha256": "9e79fca6d13f0737fca3053351646d8342654445fb14e6d5a907862369158344"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/109-baseline-a-start.png",
+      "bytes": 1550136,
+      "sha256": "a22695f469d806c97891904dd53ed6e753c3499d684c591d44b1ca0ed1d11582",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:50:24+08:00",
+      "captured_at": "2026-10-31T09:50:25+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/109-baseline-a-start.png.manifest.json",
+        "bytes": 1642,
+        "sha256": "2bd571becff8281f5204f1443e7232df533e7a4a2d9c272d712b63c62b5fbac5"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/110-baseline-a-battle.png",
+      "bytes": 1803834,
+      "sha256": "9b8725c8f03eabd5d644f48f731e8b5f655da48600ccaa849e3705445a0aaa2c",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:50:52+08:00",
+      "captured_at": "2026-10-31T09:50:53+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/110-baseline-a-battle.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "f4a9227a03274d381495eb3a0ca4fe23441758e3e6e93bede3601c2180159c17"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/111-baseline-a-battle.png",
+      "bytes": 1944865,
+      "sha256": "1bf2e1c43940ff9a155fcbd251dcc3e9a76ba8c8e397f79f8fd5d9ce621d4c14",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:51:22+08:00",
+      "captured_at": "2026-10-31T09:51:23+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/111-baseline-a-battle.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "81f013552b9e6c461e4934c48b2dd357913d333915c6cfb6c427cdd92ce7c392"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/112-baseline-a-result.png",
+      "bytes": 2008199,
+      "sha256": "ccdf925bf8586043e8e060f83f32ab39b8d7f59ce51498a0a654069ee2e9d90f",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:51:52+08:00",
+      "captured_at": "2026-10-31T09:51:54+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/112-baseline-a-result.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "ebd30e9274f06f7e93ecf2d951a11cf0f15887a2eb67e5a02a35c4fa6c298412"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/113-campaign-baseline-b.mp4",
+      "bytes": 55110712,
+      "sha256": "314504be6801de3269e93f88c790c9c3a84af69580f079efc223c517b786ea1b",
+      "media_type": "recording",
+      "started_at": "2026-10-31T09:53:13+08:00",
+      "captured_at": "2026-10-31T09:54:44+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/113-campaign-baseline-b.mp4.manifest.json",
+        "bytes": 1639,
+        "sha256": "c3e95022169c11936bd87e86016595db8949bc256c8e3f10a859687dac74c3e9"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/114-baseline-b-stage.png",
+      "bytes": 1556951,
+      "sha256": "a8c005c4e19a15906ef01f27ae9bda4b65d167dbd50851e2e0665d9a4bc957fd",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:53:50+08:00",
+      "captured_at": "2026-10-31T09:53:52+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/114-baseline-b-stage.png.manifest.json",
+        "bytes": 1642,
+        "sha256": "4652d69c0f47e1f8eefaab1537daf3b9cac7c44c58cd299581e1b54a5f6407d2"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/115-baseline-b-battle.png",
+      "bytes": 1921010,
+      "sha256": "1ec0240a28388719e06c6f6dece9ea6dd0a18a2ea9e9cf5db4eca0496f310025",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:54:33+08:00",
+      "captured_at": "2026-10-31T09:54:37+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/115-baseline-b-battle.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "f75bd74fd93cae5e2ac83addb2cfbab4f3157cced0db1942a2f4d1c8baf431f4"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/116-baseline-b-post.png",
+      "bytes": 2006965,
+      "sha256": "e3edbf804073df9e139bfd8bce5c3793b91df235bb7c33af57e1277480be3982",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:56:54+08:00",
+      "captured_at": "2026-10-31T09:56:55+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/116-baseline-b-post.png.manifest.json",
+        "bytes": 1641,
+        "sha256": "c8f5cc21bcbc097cbd17f06c473d8c0f334b00803d357863d459f474b3efd337"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/117-baseline-c-stage.png",
+      "bytes": 1555523,
+      "sha256": "9fff11adbd29c8f39ccfc1ea200312ec756452e5b1b1a02cce8e0482759f2960",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:57:27+08:00",
+      "captured_at": "2026-10-31T09:57:28+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/117-baseline-c-stage.png.manifest.json",
+        "bytes": 1642,
+        "sha256": "fda2cff5356f482ab914dadb42a58cd50cd327d9dcfb6b2c6c78e0be73885ab8"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/118-campaign-baseline-c.mp4",
+      "bytes": 54042973,
+      "sha256": "45d37e0701d6d7e7253dffa8c2454690262711f4364655fa8fd098dce1e2f7e1",
+      "media_type": "recording",
+      "started_at": "2026-10-31T09:58:23+08:00",
+      "captured_at": "2026-10-31T09:59:54+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/118-campaign-baseline-c.mp4.manifest.json",
+        "bytes": 1639,
+        "sha256": "5c89472b7656152cbff7a90c16f3bd6909c7c6ef19eb402d146203f2e377767b"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/119-baseline-c-result.png",
+      "bytes": 1562780,
+      "sha256": "0a8802fe61a57d2eeed26325618723189e3e649c3057e84658bd993f461c3731",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:58:53+08:00",
+      "captured_at": "2026-10-31T09:58:56+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/119-baseline-c-result.png.manifest.json",
+        "bytes": 1643,
+        "sha256": "bae1033a7d391388acc2f3ea4f7892c364e796dd3c1cbc0a08ddba953175bde9"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/120-baseline-c-post.png",
+      "bytes": 1550668,
+      "sha256": "89dfdbaba3188fc695dc1e6152003d34580244d2b94e456530403383e28c780e",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:59:26+08:00",
+      "captured_at": "2026-10-31T09:59:29+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/120-baseline-c-post.png.manifest.json",
+        "bytes": 1641,
+        "sha256": "41cc111d89e159c425c789893c821f021934a139f77f2755e6ab8944d87340bd"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/121-baseline-c-map.png",
+      "bytes": 2007364,
+      "sha256": "7955b9d8f5d15acf1aac59654dac6ef20c91ca67b6d452fbc9ece6fd4f62b090",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T09:59:59+08:00",
+      "captured_at": "2026-10-31T10:00:00+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/121-baseline-c-map.png.manifest.json",
+        "bytes": 1640,
+        "sha256": "4c7afb3a66a602281ce05d8c3a138ed195914025404527a5b4e4a9732500345b"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/122-post-baselines-formation.png",
+      "bytes": 1926352,
+      "sha256": "e26f3ada47f2fc4f911bf8362cad42b6df893386c8f9e49ed8aefbda97fde0c4",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T10:01:32+08:00",
+      "captured_at": "2026-10-31T10:01:33+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/122-post-baselines-formation.png.manifest.json",
+        "bytes": 1651,
+        "sha256": "74ba711e0a1fe775d25ab21f0df0c2b48c36906a973fb74d1e09da4959d9ce6f"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/123-help-menu.png",
+      "bytes": 1572984,
+      "sha256": "d84fa63bba94cdf0d9a650821d8bab1e85a9b8c1912191560dba79a30c2ef336",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T10:02:04+08:00",
+      "captured_at": "2026-10-31T10:02:04+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/123-help-menu.png.manifest.json",
+        "bytes": 1631,
+        "sha256": "0a31400abafa8e1a50f8051df36f02b4821a1291957f52e62335194bf885cf10"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/124-help-tabs.png",
+      "bytes": 1538830,
+      "sha256": "522f60671004c42f44cc4c2f47c21e52d57cbbdeda84deae77e44001ff1234c6",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T10:02:33+08:00",
+      "captured_at": "2026-10-31T10:02:33+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/124-help-tabs.png.manifest.json",
+        "bytes": 1631,
+        "sha256": "2ace59a6406028cbb7fed3e76781e64a883eb4c43376318150849d4d44e7eade"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/125-help-activity-bottom.png",
+      "bytes": 1594959,
+      "sha256": "2f14a1f1c6ce227d90a61dc8f47859c81dc59a2ee3a04c910dcf4e06d250da39",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T10:03:05+08:00",
+      "captured_at": "2026-10-31T10:03:05+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/125-help-activity-bottom.png.manifest.json",
+        "bytes": 1642,
+        "sha256": "7b01032bbf75e7df000b6fb09048330d40937b34594233dbd14812acb26e0cb8"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/126-restart-login.png",
+      "bytes": 1667076,
+      "sha256": "4faefc342d494e551697319bdcd8ae896da2c7e2bd8f45c834426bbbcb306f81",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T10:04:48+08:00",
+      "captured_at": "2026-10-31T10:04:49+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/126-restart-login.png.manifest.json",
+        "bytes": 1636,
+        "sha256": "5d4acb0dbd8484042ae9efcc1db05de953e5c9edb4deac7501ae131447f83701"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/127-restart-login.png",
+      "bytes": 1369280,
+      "sha256": "439165ccb39dd7ef70a7db4fd775b86fdd3a7f29274104199afe5bbcbb94418d",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T10:06:01+08:00",
+      "captured_at": "2026-10-31T10:06:02+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/127-restart-login.png.manifest.json",
+        "bytes": 1636,
+        "sha256": "4736587782c03c7e745f3617634a6a2e7a25ded35af1e6003b2229197967c1a2"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/128-restart-login-ready.png",
+      "bytes": 2174557,
+      "sha256": "83ae30581f99dc4a89a40cf91617b727fc343508cc3ee15e46b2d14da9704497",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T10:06:32+08:00",
+      "captured_at": "2026-10-31T10:06:33+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/128-restart-login-ready.png.manifest.json",
+        "bytes": 1642,
+        "sha256": "bffe183c751cae929fd6e8e4a7478197f8c5126ff629ed8d2f24e9e0471884a2"
+      }
+    },
+    {
+      "path": "outputs/international-20261031/129-restart-entered.png",
+      "bytes": 2109564,
+      "sha256": "ae9699259dcfe8c3fa78834f7219e69ad0128cab7912acabd19c24dd059dd216",
+      "media_type": "screenshot",
+      "started_at": "2026-10-31T10:07:04+08:00",
+      "captured_at": "2026-10-31T10:07:05+08:00",
+      "manifest": {
+        "path": "outputs/international-20261031/129-restart-entered.png.manifest.json",
+        "bytes": 1637,
+        "sha256": "b9d80220c23a9df05337768c57d0bca1bd1655ea1df26042e67ac6de3cac0a8a"
+      }
+    }
+  ],
+  "raw_media_count_by_type": {
+    "screenshot": 124,
+    "recording": 5
+  }
+}

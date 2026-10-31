@@ -1,0 +1,829 @@
+{
+  "schema_version": "1.0",
+  "kind": "observations",
+  "records": [
+    {
+      "id": "observation:campaign-baselines:b-20261031",
+      "scenario_id": "scenario:campaign-baselines:initial-three-kingdoms-easy-20261031",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "劇情副本／天下大亂／初入三國／簡單"
+      },
+      "source_ids": [
+        "source:campaign-baselines:login-context-20261031",
+        "source:campaign-baselines:formation-20261031",
+        "source:campaign-baselines:guan-panel-20261031",
+        "source:campaign-baselines:guan-skills-20261031",
+        "source:campaign-baselines:b-video-20261031"
+      ],
+      "recorded_at": "2026-10-31T09:54:44+08:00",
+      "initial_state": {
+        "capture_classification": "post_tutorial_normal_campaign_rechallenge",
+        "classification_basis": [
+          "自由征戰／劇情副本入口及選關",
+          "關卡顯示剩餘8/10而非首次進入",
+          "主代理確認教學已結束且未改隊",
+          "片內無強制指示手；仍有關卡敘事對話"
+        ],
+        "allies": [
+          {
+            "formation_order": 1,
+            "displayed_name": "關銀屏",
+            "owned_level": 7,
+            "panel_sword_value": 275,
+            "panel_heart_value": 1290,
+            "panel_hourglass_value": 2,
+            "battle_initial_modifiers": null
+          },
+          {
+            "formation_order": 2,
+            "displayed_name": "程遠志",
+            "owned_level": 1,
+            "panel_sword_value": 110,
+            "panel_heart_value": 465,
+            "panel_hourglass_value": 2,
+            "battle_initial_modifiers": null
+          },
+          {
+            "formation_order": 3,
+            "displayed_name": "鄧茂",
+            "owned_level": 1,
+            "panel_sword_value": 100,
+            "panel_heart_value": 485,
+            "panel_hourglass_value": 1,
+            "battle_initial_modifiers": null
+          }
+        ],
+        "enemies": null,
+        "deployment_order": [
+          "關銀屏",
+          "程遠志",
+          "鄧茂"
+        ],
+        "mode_settings": {
+          "mode_label": "劇情副本",
+          "chapter_label": "天下大亂",
+          "stage_label": "初入三國",
+          "difficulty_label": "簡單",
+          "military_treatise_panel_label": "無兵法",
+          "automatic_treatise_control_label": "智能施放",
+          "speed_label_observed_during_battle": "x2",
+          "stamina_before_display": "132/100",
+          "xp_before_display": "200/250",
+          "protagonist_level": 3,
+          "enemy_hidden_parameters": null
+        }
+      },
+      "events": [
+        {
+          "id": "event:campaign-baselines:b:stage",
+          "event_type": "stage_detail_visible",
+          "time_range": [
+            33,
+            38
+          ],
+          "after": [],
+          "payload": {
+            "stage_label": "初入三國",
+            "difficulty_label": "簡單",
+            "remaining_challenges_display": "8/10",
+            "stamina_cost_display": "3",
+            "stamina_display": "132/100",
+            "protagonist_level": 3,
+            "xp_display": "200/250",
+            "result_of_this_battle": false,
+            "coin_display": 21000,
+            "settlement_coin_display_for_comparison": 1000,
+            "coin_display_difference_explanation": null
+          },
+          "uncertainty": "關卡列表既有「戰鬥勝利」文字不是本次戰果。來源內角色名／ID未轉錄。 關卡頁顯示21000，後續結算窗顯示1000；差異原因未知，不把關卡頁21000當作本次實得獎勵。"
+        },
+        {
+          "id": "event:campaign-baselines:b:load",
+          "event_type": "battle_scene_loading_visible",
+          "time_range": [
+            66,
+            68
+          ],
+          "after": [
+            "event:campaign-baselines:b:stage"
+          ],
+          "payload": {
+            "visible_state": "空戰場與載入點"
+          },
+          "uncertainty": "以相對錄影時間的抽樣及0.25秒密度關鍵片段核對；區間包含畫面更新／擷取間隔。此為可見先後，不代表遊戲引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:b:dialogue",
+          "event_type": "npc_dialogue_visible",
+          "time_range": [
+            67,
+            74
+          ],
+          "after": [
+            "event:campaign-baselines:b:load"
+          ],
+          "payload": {
+            "public_npc_labels": [
+              "黃巾兵",
+              "關銀屏"
+            ],
+            "forced_guide_hand_observed_in_this_segment": false,
+            "dialogue_is_not_classification_as_firstbattle_replay": true
+          },
+          "uncertainty": "普通關卡重打仍含敘事對話；正常重打分類由自由選關上下文及主代理操作紀錄支持，不聲稱沒有隱藏腳本。"
+        },
+        {
+          "id": "event:campaign-baselines:b:start",
+          "event_type": "battle_start_banner_visible",
+          "time_range": [
+            73.5,
+            75
+          ],
+          "after": [
+            "event:campaign-baselines:b:dialogue"
+          ],
+          "payload": {
+            "text": "開戰"
+          },
+          "uncertainty": "以相對錄影時間的抽樣及0.25秒密度關鍵片段核對；區間包含畫面更新／擷取間隔。此為可見先後，不代表遊戲引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:b:round1",
+          "event_type": "round_label_and_waiting_icons_visible",
+          "time_range": [
+            76,
+            76.75
+          ],
+          "after": [
+            "event:campaign-baselines:b:start"
+          ],
+          "payload": {
+            "round_label": "第1回合",
+            "speed_label": "x2",
+            "friendly_bottom_hud_hp": 1900,
+            "enemy_top_hud_hp": 1500,
+            "friendly_first_waiting_icon": {
+              "visible_card": "關銀屏",
+              "displayed_counter": 2
+            }
+          },
+          "uncertainty": "以相對錄影時間的抽樣及0.25秒密度關鍵片段核對；區間包含畫面更新／擷取間隔。此為可見先後，不代表遊戲引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:b:enemy-wait",
+          "event_type": "waiting_icon_counter_visible",
+          "time_range": [
+            76.5,
+            77.5
+          ],
+          "after": [
+            "event:campaign-baselines:b:round1"
+          ],
+          "payload": {
+            "side": "enemy",
+            "visible_card": "黃巾兵",
+            "displayed_counter": 1
+          },
+          "uncertainty": "以相對錄影時間的抽樣及0.25秒密度關鍵片段核對；區間包含畫面更新／擷取間隔。此為可見先後，不代表遊戲引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:b:enemy-entry",
+          "event_type": "unit_moves_to_battlefield_visible",
+          "time_range": [
+            77.5,
+            78.25
+          ],
+          "after": [
+            "event:campaign-baselines:b:enemy-wait"
+          ],
+          "payload": {
+            "side": "enemy",
+            "visible_card": "黃巾兵",
+            "battlefield_position": "上方左端",
+            "displayed_sword_value": 50,
+            "displayed_heart_value": 220
+          },
+          "uncertainty": "以相對錄影時間的抽樣及0.25秒密度關鍵片段核對；區間包含畫面更新／擷取間隔。此為可見先後，不代表遊戲引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:b:friendly-hp",
+          "event_type": "hud_hp_change_and_floating_number_visible",
+          "time_range": [
+            77.75,
+            78.75
+          ],
+          "after": [
+            "event:campaign-baselines:b:enemy-entry"
+          ],
+          "payload": {
+            "hud": "friendly_bottom",
+            "before_display": 1900,
+            "after_display": 1850,
+            "floating_text": "-50",
+            "round_label": "第2回合"
+          },
+          "uncertainty": "以相對錄影時間的抽樣及0.25秒密度關鍵片段核對；區間包含畫面更新／擷取間隔。此為可見先後，不代表遊戲引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:b:friendly-entry",
+          "event_type": "unit_moves_to_battlefield_visible",
+          "time_range": [
+            78.25,
+            79
+          ],
+          "after": [
+            "event:campaign-baselines:b:friendly-hp"
+          ],
+          "payload": {
+            "side": "friendly",
+            "visible_card": "關銀屏",
+            "battlefield_position": "下方左端",
+            "displayed_sword_value": 275,
+            "displayed_heart_value": 1290,
+            "round_label": "第3回合"
+          },
+          "uncertainty": "以相對錄影時間的抽樣及0.25秒密度關鍵片段核對；區間包含畫面更新／擷取間隔。此為可見先後，不代表遊戲引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:b:attack-motion",
+          "event_type": "attack_like_card_motion_visible",
+          "time_range": [
+            78.75,
+            79.5
+          ],
+          "after": [
+            "event:campaign-baselines:b:friendly-entry"
+          ],
+          "payload": {
+            "visible_card": "關銀屏",
+            "motion": "卡牌離開下方左端位置向對面移動後回位",
+            "blue_floating_number": "151",
+            "mechanic_interpretation": null
+          },
+          "uncertainty": "只記動作與可見藍色151，不將其解讀為已驗證的加攻、傷害或技能結算。"
+        },
+        {
+          "id": "event:campaign-baselines:b:enemy-number",
+          "event_type": "floating_number_visible",
+          "time_range": [
+            79.25,
+            80
+          ],
+          "after": [
+            "event:campaign-baselines:b:attack-motion"
+          ],
+          "payload": {
+            "side": "enemy",
+            "visible_card": "黃巾兵",
+            "floating_text": "-220",
+            "color": "red"
+          },
+          "uncertainty": "以相對錄影時間的抽樣及0.25秒密度關鍵片段核對；區間包含畫面更新／擷取間隔。此為可見先後，不代表遊戲引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:b:enemy-exit",
+          "event_type": "unit_no_longer_visible_and_red_cross_visible",
+          "time_range": [
+            79.75,
+            80.5
+          ],
+          "after": [
+            "event:campaign-baselines:b:enemy-number"
+          ],
+          "payload": {
+            "side": "enemy",
+            "previous_visible_card": "黃巾兵",
+            "previous_battlefield_position": "上方左端",
+            "red_cross_position": "上方右端圖示格",
+            "cause_or_death_resolution": null
+          },
+          "uncertainty": "以相對錄影時間的抽樣及0.25秒密度關鍵片段核對；區間包含畫面更新／擷取間隔。此為可見先後，不代表遊戲引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:b:victory",
+          "event_type": "victory_banner_visible",
+          "time_range": [
+            80.25,
+            82
+          ],
+          "after": [
+            "event:campaign-baselines:b:enemy-exit"
+          ],
+          "payload": {
+            "text": "勝利",
+            "round_label": "第3回合",
+            "enemy_top_hud_hp_still_displayed": 1500,
+            "friendly_bottom_hud_hp_displayed": 1850
+          },
+          "uncertainty": "以相對錄影時間的抽樣及0.25秒密度關鍵片段核對；區間包含畫面更新／擷取間隔。此為可見先後，不代表遊戲引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:b:result",
+          "event_type": "battle_result_popup_visible",
+          "time_range": [
+            82,
+            84
+          ],
+          "after": [
+            "event:campaign-baselines:b:victory"
+          ],
+          "payload": {
+            "headline": "勝利",
+            "experience_display": 200,
+            "coin_display": 1000,
+            "goal_text": "戰鬥勝利",
+            "goal_status_text": "達成"
+          },
+          "uncertainty": "以相對錄影時間的抽樣及0.25秒密度關鍵片段核對；區間包含畫面更新／擷取間隔。此為可見先後，不代表遊戲引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:b:end",
+          "event_type": "battle_result_popup_still_visible_at_clip_end",
+          "time_range": [
+            89.5,
+            89.961633
+          ],
+          "after": [
+            "event:campaign-baselines:b:result"
+          ],
+          "payload": {
+            "headline": "勝利",
+            "return_to_map_observed_in_this_clip": false
+          },
+          "uncertainty": "以相對錄影時間的抽樣及0.25秒密度關鍵片段核對；區間包含畫面更新／擷取間隔。此為可見先後，不代表遊戲引擎結算順序。"
+        }
+      ],
+      "outcome": {
+        "displayed_result": "勝利",
+        "displayed_result_round": 3,
+        "displayed_rewards": {
+          "experience": 200,
+          "coin": 1000
+        },
+        "goal_text": "戰鬥勝利",
+        "goal_status_text": "達成",
+        "start_to_result_captured": true,
+        "return_to_map_captured": false,
+        "video_ends_on_result_popup": true
+      },
+      "notes": "畫面版本0.43.3.18及116區取自本批003登入上下文與主代理UI核對；capture manifest記錄的APK versionName為0.43.3/102，未改寫manifest。熱更新內容未凍結，不以包內XML取代實戰狀態。原始媒體僅留本機outputs/，可能含研究帳號識別資訊；本JSON不轉錄角色名、ID、帳密。 113為獨立新開戰，並非105影片重播；105不含實戰且不計觀測。B完整捕獲開戰至勝利結算，沒有返圖；不補錄影外事件。可見死亡／離場、目標選擇、倍率、取整、回合與引擎順序均未提升為Verified。現有編隊面板在B前取得，未見隊伍變更；未知敵方設定、隱藏效果保持null。事件時間窗為抽樣的保守界定，不宣稱逐幀精確；來源中角色名稱、ID不轉錄。 B與C為兩次獨立開戰，主角等級、經驗、體力及初始HUD生命不同；同一scenario_id只用於同關卡分組，不代表同條件控制實驗或獨立同分布抽樣。 本批客戶端套件為org.longs.cardgame.google；scope.platform統一使用android，套件識別不併入平台值，原始capture manifest保持不變。"
+    },
+    {
+      "id": "observation:campaign-baselines:c-20261031",
+      "scenario_id": "scenario:campaign-baselines:initial-three-kingdoms-easy-20261031",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "劇情副本／天下大亂／初入三國／簡單"
+      },
+      "source_ids": [
+        "source:campaign-baselines:login-context-20261031",
+        "source:campaign-baselines:formation-20261031",
+        "source:campaign-baselines:guan-panel-20261031",
+        "source:campaign-baselines:guan-skills-20261031",
+        "source:campaign-baselines:c-stage-20261031",
+        "source:campaign-baselines:c-video-20261031"
+      ],
+      "recorded_at": "2026-10-31T09:59:54+08:00",
+      "initial_state": {
+        "capture_classification": "post_tutorial_normal_campaign_rechallenge",
+        "classification_basis": [
+          "教學後由自由地圖選關，錄影起點是初入三國簡單詳情",
+          "關卡顯示剩餘7/10而非首次進入",
+          "主代理確認未改隊，與102編隊／103至104持有面板配對",
+          "片內無強制指示手；仍有關卡敘事對話"
+        ],
+        "allies": [
+          {
+            "formation_order": 1,
+            "displayed_name": "關銀屏",
+            "owned_level": 7,
+            "panel_sword_value": 275,
+            "panel_heart_value": 1290,
+            "panel_hourglass_value": 2,
+            "battle_initial_modifiers": null
+          },
+          {
+            "formation_order": 2,
+            "displayed_name": "程遠志",
+            "owned_level": 1,
+            "panel_sword_value": 110,
+            "panel_heart_value": 465,
+            "panel_hourglass_value": 2,
+            "battle_initial_modifiers": null
+          },
+          {
+            "formation_order": 3,
+            "displayed_name": "鄧茂",
+            "owned_level": 1,
+            "panel_sword_value": 100,
+            "panel_heart_value": 485,
+            "panel_hourglass_value": 1,
+            "battle_initial_modifiers": null
+          }
+        ],
+        "enemies": null,
+        "deployment_order": [
+          "關銀屏",
+          "程遠志",
+          "鄧茂"
+        ],
+        "mode_settings": {
+          "mode_label": "劇情副本",
+          "chapter_label": "天下大亂",
+          "stage_label": "初入三國",
+          "difficulty_label": "簡單",
+          "military_treatise_panel_label": "無兵法",
+          "automatic_treatise_control_label": "智能施放",
+          "speed_label_observed_during_battle": "x2",
+          "stamina_before_display": "149/100",
+          "xp_before_display": "150/310",
+          "protagonist_level": 4,
+          "enemy_hidden_parameters": null,
+          "friendly_initial_bottom_hud_hp": 2100,
+          "formation_context": "102至104為前置面板；兩場間未改隊由主代理操作紀錄支持，未重新拍攝C專屬完整編隊。"
+        }
+      },
+      "events": [
+        {
+          "id": "event:campaign-baselines:c:stage",
+          "event_type": "stage_detail_visible",
+          "time_range": [
+            0,
+            3.1
+          ],
+          "after": [],
+          "payload": {
+            "stage_label": "初入三國",
+            "difficulty_label": "簡單",
+            "remaining_challenges_display": "7/10",
+            "stamina_cost_display": "3",
+            "stamina_display": "149/100",
+            "protagonist_level": 4,
+            "xp_display": "150/310",
+            "result_of_this_battle": false,
+            "coin_display": 21000,
+            "settlement_coin_display_for_comparison": 1000,
+            "coin_display_difference_explanation": null
+          },
+          "uncertainty": "關卡列表既有「戰鬥勝利」文字不是本次戰果。錄影內也可見本戰前數值，117為較早的配對截圖；角色名／ID不轉錄。 關卡頁顯示21000，後續結算窗顯示1000；差異原因未知，不把關卡頁21000當作本次實得獎勵。"
+        },
+        {
+          "id": "event:campaign-baselines:c:load",
+          "event_type": "battle_scene_loading_visible",
+          "time_range": [
+            3.1,
+            5.2
+          ],
+          "after": [
+            "event:campaign-baselines:c:stage"
+          ],
+          "payload": {
+            "visible_state": "空戰場"
+          },
+          "uncertainty": "以相對錄影時間抽樣及0.25秒密度關鍵片段核對，標籤保留所選原片PTS；時間窗包含擷取間隔。僅記可見先後，不代表引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:c:dialogue",
+          "event_type": "npc_dialogue_visible",
+          "time_range": [
+            5,
+            10.6
+          ],
+          "after": [
+            "event:campaign-baselines:c:load"
+          ],
+          "payload": {
+            "public_npc_labels": [
+              "黃巾兵",
+              "關銀屏"
+            ],
+            "forced_guide_hand_observed_in_this_segment": false
+          },
+          "uncertainty": "普通關卡重打仍含敘事對話；正常重打分類由自由選關上下文及主代理操作紀錄支持，不聲稱沒有隱藏腳本。"
+        },
+        {
+          "id": "event:campaign-baselines:c:start",
+          "event_type": "battle_start_banner_visible",
+          "time_range": [
+            10.5,
+            11.5
+          ],
+          "after": [
+            "event:campaign-baselines:c:dialogue"
+          ],
+          "payload": {
+            "text": "開戰"
+          },
+          "uncertainty": "以相對錄影時間抽樣及0.25秒密度關鍵片段核對，標籤保留所選原片PTS；時間窗包含擷取間隔。僅記可見先後，不代表引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:c:round1",
+          "event_type": "round_label_and_waiting_icons_visible",
+          "time_range": [
+            12.5,
+            13.3
+          ],
+          "after": [
+            "event:campaign-baselines:c:start"
+          ],
+          "payload": {
+            "round_label": "第1回合",
+            "speed_label": "x2",
+            "friendly_bottom_hud_hp": 2100,
+            "enemy_top_hud_hp": 1500,
+            "friendly_first_waiting_icon": {
+              "visible_card": "關銀屏",
+              "displayed_counter": 2
+            }
+          },
+          "uncertainty": "以相對錄影時間抽樣及0.25秒密度關鍵片段核對，標籤保留所選原片PTS；時間窗包含擷取間隔。僅記可見先後，不代表引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:c:enemy-wait",
+          "event_type": "waiting_icon_counter_visible",
+          "time_range": [
+            13.3,
+            14.4
+          ],
+          "after": [
+            "event:campaign-baselines:c:round1"
+          ],
+          "payload": {
+            "side": "enemy",
+            "visible_card": "黃巾兵",
+            "displayed_counter": 1,
+            "round_label": "第2回合"
+          },
+          "uncertainty": "以相對錄影時間抽樣及0.25秒密度關鍵片段核對，標籤保留所選原片PTS；時間窗包含擷取間隔。僅記可見先後，不代表引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:c:enemy-entry",
+          "event_type": "unit_moves_to_battlefield_visible",
+          "time_range": [
+            14.35,
+            14.9
+          ],
+          "after": [
+            "event:campaign-baselines:c:enemy-wait"
+          ],
+          "payload": {
+            "side": "enemy",
+            "visible_card": "黃巾兵",
+            "battlefield_position": "上方左端",
+            "displayed_sword_value": 50,
+            "displayed_heart_value": 220
+          },
+          "uncertainty": "以相對錄影時間抽樣及0.25秒密度關鍵片段核對，標籤保留所選原片PTS；時間窗包含擷取間隔。僅記可見先後，不代表引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:c:friendly-hp",
+          "event_type": "hud_hp_change_and_floating_number_visible",
+          "time_range": [
+            14.35,
+            15.8
+          ],
+          "after": [
+            "event:campaign-baselines:c:enemy-wait"
+          ],
+          "payload": {
+            "hud": "friendly_bottom",
+            "before_display": 2100,
+            "after_display": 2050,
+            "floating_text": "-50",
+            "round_labels_visible_during_interval": [
+              "第2回合",
+              "第3回合"
+            ]
+          },
+          "uncertainty": "C於14.377秒抽樣仍為敵卡待命及我方HUD2100；14.627秒同一抽樣幀首次可見敵卡已入場與HUD減少／-50，因此敵入場與扣血先後未定。兩事件只共同排在enemy-wait之後，不互設after邊；時間窗包含擷取間隔，不代表引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:c:friendly-entry",
+          "event_type": "unit_moves_to_battlefield_visible",
+          "time_range": [
+            15.1,
+            15.8
+          ],
+          "after": [
+            "event:campaign-baselines:c:friendly-hp"
+          ],
+          "payload": {
+            "side": "friendly",
+            "visible_card": "關銀屏",
+            "battlefield_position": "下方左端",
+            "displayed_sword_value": 275,
+            "displayed_heart_value": 1290,
+            "round_label": "第3回合"
+          },
+          "uncertainty": "以相對錄影時間抽樣及0.25秒密度關鍵片段核對，標籤保留所選原片PTS；時間窗包含擷取間隔。僅記可見先後，不代表引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:c:attack-motion",
+          "event_type": "attack_like_card_motion_visible",
+          "time_range": [
+            15.6,
+            16.3
+          ],
+          "after": [
+            "event:campaign-baselines:c:friendly-entry"
+          ],
+          "payload": {
+            "visible_card": "關銀屏",
+            "motion": "卡牌離開下方左端位置向對面移動後回位",
+            "blue_floating_number": "151",
+            "mechanic_interpretation": null
+          },
+          "uncertainty": "只記動作與可見藍色151，不將其解讀為已驗證的加攻、傷害或技能結算。"
+        },
+        {
+          "id": "event:campaign-baselines:c:enemy-number",
+          "event_type": "floating_number_visible",
+          "time_range": [
+            16,
+            16.5
+          ],
+          "after": [
+            "event:campaign-baselines:c:attack-motion"
+          ],
+          "payload": {
+            "side": "enemy",
+            "visible_card": "黃巾兵",
+            "floating_text": "-220",
+            "color": "red"
+          },
+          "uncertainty": "以相對錄影時間抽樣及0.25秒密度關鍵片段核對，標籤保留所選原片PTS；時間窗包含擷取間隔。僅記可見先後，不代表引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:c:enemy-exit",
+          "event_type": "unit_no_longer_visible_and_red_cross_visible",
+          "time_range": [
+            16.45,
+            17.05
+          ],
+          "after": [
+            "event:campaign-baselines:c:enemy-number"
+          ],
+          "payload": {
+            "side": "enemy",
+            "previous_visible_card": "黃巾兵",
+            "previous_battlefield_position": "上方左端",
+            "red_cross_position": "上方右端圖示格",
+            "cause_or_death_resolution": null
+          },
+          "uncertainty": "以相對錄影時間抽樣及0.25秒密度關鍵片段核對，標籤保留所選原片PTS；時間窗包含擷取間隔。僅記可見先後，不代表引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:c:victory",
+          "event_type": "victory_banner_visible",
+          "time_range": [
+            17.5,
+            18.1
+          ],
+          "after": [
+            "event:campaign-baselines:c:enemy-exit"
+          ],
+          "payload": {
+            "text": "勝利",
+            "round_label": "第3回合",
+            "enemy_top_hud_hp_still_displayed": 1500,
+            "friendly_bottom_hud_hp_displayed": 2050,
+            "additional_popup_text": "主角升到5級 達成"
+          },
+          "uncertainty": "以相對錄影時間抽樣及0.25秒密度關鍵片段核對，標籤保留所選原片PTS；時間窗包含擷取間隔。僅記可見先後，不代表引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:c:result",
+          "event_type": "battle_result_popup_visible",
+          "time_range": [
+            19.75,
+            20.75
+          ],
+          "after": [
+            "event:campaign-baselines:c:victory"
+          ],
+          "payload": {
+            "headline": "勝利",
+            "experience_display": 200,
+            "coin_display": 1000,
+            "goal_text": "戰鬥勝利",
+            "goal_status_text": "達成"
+          },
+          "uncertainty": "以相對錄影時間抽樣及0.25秒密度關鍵片段核對，標籤保留所選原片PTS；時間窗包含擷取間隔。僅記可見先後，不代表引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:c:level-up",
+          "event_type": "level_up_popup_visible",
+          "time_range": [
+            33,
+            36.2
+          ],
+          "after": [
+            "event:campaign-baselines:c:result"
+          ],
+          "payload": {
+            "headline": "升級",
+            "level_before_display": 4,
+            "level_after_display": 5,
+            "hp_before_display": 2100,
+            "hp_after_display": 2300,
+            "stamina_before_display": 148,
+            "stamina_after_display": 166,
+            "attribute_label": "統率",
+            "attribute_before_display": 30,
+            "attribute_after_display": 32
+          },
+          "uncertainty": "升級窗可見數字照錄；戰前關卡頁體力149/100，升級窗起值148，差異原因未知，不套用資源扣除或升級公式。"
+        },
+        {
+          "id": "event:campaign-baselines:c:map",
+          "event_type": "campaign_map_visible",
+          "time_range": [
+            48.3,
+            51.4
+          ],
+          "after": [
+            "event:campaign-baselines:c:level-up"
+          ],
+          "payload": {
+            "map_label": "天下大亂",
+            "protagonist_level": 5,
+            "xp_display": "40/390",
+            "stamina_display": "166/100",
+            "stage_nodes_visible": [
+              "初入三國",
+              "黃巾作亂",
+              "桃園結義"
+            ]
+          },
+          "uncertainty": "以相對錄影時間抽樣及0.25秒密度關鍵片段核對，標籤保留所選原片PTS；時間窗包含擷取間隔。僅記可見先後，不代表引擎結算順序。"
+        },
+        {
+          "id": "event:campaign-baselines:c:next-stage-detail",
+          "event_type": "different_stage_detail_visible",
+          "time_range": [
+            55,
+            64
+          ],
+          "after": [
+            "event:campaign-baselines:c:map"
+          ],
+          "payload": {
+            "stage_label": "黃巾作亂",
+            "difficulty_label": "簡單",
+            "battle_start_observed_for_this_stage": false
+          },
+          "uncertainty": "這是C戰後返圖後打開的另一關詳情，不是本觀測的第二場戰鬥；不使用錄影外120／121截圖補成連續事件。"
+        },
+        {
+          "id": "event:campaign-baselines:c:end",
+          "event_type": "different_stage_detail_still_visible_at_clip_end",
+          "time_range": [
+            89.9,
+            89.978956
+          ],
+          "after": [
+            "event:campaign-baselines:c:next-stage-detail"
+          ],
+          "payload": {
+            "stage_label": "黃巾作亂",
+            "remaining_challenges_display": "9/10",
+            "stamina_display": "166/100",
+            "stamina_cost_display": "3",
+            "second_battle_observed_in_reviewed_samples": false
+          },
+          "uncertainty": "後段每2秒密集抽樣加89.9秒端點均為詳情頁，未見第二場開戰；不宣稱逐幀或正常速度全審。"
+        }
+      ],
+      "outcome": {
+        "displayed_result": "勝利",
+        "displayed_result_round": 3,
+        "displayed_rewards": {
+          "experience": 200,
+          "coin": 1000
+        },
+        "goal_text": "戰鬥勝利",
+        "goal_status_text": "達成",
+        "start_to_result_captured": true,
+        "return_to_map_captured": true,
+        "video_ends_on_result_popup": false,
+        "post_battle_level_up_display": {
+          "before": 4,
+          "after": 5
+        },
+        "post_return_map_display": {
+          "protagonist_level": 5,
+          "xp": "40/390",
+          "stamina": "166/100"
+        },
+        "subsequent_stage_opened": "黃巾作亂",
+        "second_battle_captured": false
+      },
+      "notes": "畫面版本0.43.3.18及116區取自本批003登入上下文與主代理UI核對；capture manifest記錄的APK versionName為0.43.3/102，未改寫manifest。熱更新內容未凍結，不以包內XML取代實戰狀態。原始媒體僅留本機outputs/，可能含研究帳號識別資訊；本JSON不轉錄角色名、ID、帳密。 118為另一次獨立新開戰，並非113影片重播；完整捕獲關卡頁、開戰至勝利結算，並含升級與返圖。後段只開另一關詳情，未見第二場開戰；不拼接錄影外119／120／121。B初始Lv3／HUD1900，C初始Lv4／HUD2100且勝利後升至5，因此不是完全相同條件的重複樣本，不據兩次勝利估計勝率或校準一般規則。可見死亡／離場、目標選擇、倍率、取整、回合與引擎順序均未提升為Verified；敵方隱藏設定、面板外效果保持null。同一scenario_id僅為關卡分組。 C後段約60秒至片尾的每2秒密集抽樣及89.9秒端點皆停黃巾作亂詳情；未見第二場開戰是此抽樣範圍內的觀測，不宣稱逐幀或正常速度全審。 本批客戶端套件為org.longs.cardgame.google；scope.platform統一使用android，套件識別不併入平台值，原始capture manifest保持不變。"
+    }
+  ]
+}
