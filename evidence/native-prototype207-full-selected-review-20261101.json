@@ -1,0 +1,318 @@
+{
+  "kind": "independent_C207_complete_selected48_full_twelve_criteria_acceptance",
+  "reviewed_at_utc": "2026-10-31T19:15:19.167450+00:00",
+  "status": "PASS_FULL_SELECTED48_TWELVE_CRITERIA",
+  "full_selected_scope_accepted": true,
+  "prototype": 207,
+  "subject_handoff": {
+    "file": "outputs/prototype207-completion-20261101/prototype207-completion-handoff004.public.json",
+    "bytes": 1760,
+    "sha256": "a6c6ccace50c67dfbd69e025975eb7518efd17eb00399049ea90f3cbcee46648"
+  },
+  "accepted_subjects": [
+    {
+      "file": "outputs/prototype207-completion-20261101/prototype207-completion-spec004.public.json",
+      "bytes": 225281,
+      "sha256": "fd27717a953afc708a7d682c252f045fe6eec085ffb03e8aeb567e35a31491c3"
+    },
+    {
+      "file": "outputs/prototype207-completion-20261101/prototype207-completion-matrix004.public.json",
+      "bytes": 441704,
+      "sha256": "08f09519f859fdc5764ef02aec68fa87602c075091851952f2498194367cd45f"
+    },
+    {
+      "file": "outputs/prototype207-completion-20261101/prototype207-completion-readable004.md",
+      "bytes": 8578,
+      "sha256": "e06e3d779ea9be11eef18499804301dbacdbb1071cffa9f28d6b934ac1c98de9"
+    },
+    {
+      "file": "outputs/prototype207-completion-20261101/prototype207-completion-QA004.public.json",
+      "bytes": 5939,
+      "sha256": "4897a9e4ad87ec0689f283a6352903c17da6fb7be03916f01c1f31916648b99b"
+    }
+  ],
+  "full_review_before_corrections": {
+    "file": "outputs/prototype207-peer-20261101/independent-complete-selected-precorrection001.public.json",
+    "bytes": 11844,
+    "sha256": "b04495351e4eb189290e9e8cc5f0488153ff64cf09bfa8517c192cb9dc5b04bc"
+  },
+  "independent_source_and_saved_result_checks": {
+    "file": "outputs/prototype207-peer-20261101/complete-selected003-checks.public.json",
+    "bytes": 31369,
+    "sha256": "9f0246494d40ca1e9adf658d5e0446134be2b65549379ecbc37237ce1bb0b1cc"
+  },
+  "criteria": {
+    "version_and_selected_ID_scope": {
+      "mechanism_evidence_sufficient": true,
+      "assessment": "兩固定manifest各48個Prototype207節點逐attrs、有序children、ID集合回查，完全相同。21種p1、6種p2的等價縮約由完整onTrigger/calc無SkillID分支支持；不是每個ID均各跑對局。",
+      "status": "accepted_complete_selected_scope",
+      "remaining_blockers": []
+    },
+    "constructor_and_initialization": {
+      "mechanism_evidence_sufficient": true,
+      "assessment": "完整128B ctor與[207,0] literal核ELF/dynsym；magic14=false、enable20=true、trigger2與active88=false。所有23組Card原Skills_N與裝備新增項逐XML獨立回查。正常抽牌三模板與100新owner另有實例見證。",
+      "status": "accepted_complete_selected_scope",
+      "remaining_blockers": []
+    },
+    "trigger_and_queue_order": {
+      "mechanism_evidence_sufficient": true,
+      "assessment": "onTrigger→exec→讀active88→calc順序、失敗仍exec而無calc、同priority兩序與舊207→206已閉合。56個完整保存命中另核receiver來源、type0 deferred記錄、回傳與callback；未把exec入口當成功。004已正確限定正盾扣後餘量門檻，無盾分支無該統一門檻；未把未跑零/負真caller宣稱實測。",
+      "status": "accepted_complete_selected_scope",
+      "remaining_blockers": []
+    },
+    "conditions_and_ConditionStar": {
+      "mechanism_evidence_sufficient": true,
+      "assessment": "48列Condition/ConditionStar/Summon均空，onTrigger仍在roll通過後呼共同condition；新每次成功/失敗的condition計數與順序已核。未強造選定域以外非空條件或降臨變體。",
+      "status": "accepted_complete_selected_scope",
+      "remaining_blockers": []
+    },
+    "targets_and_source_identity": {
+      "mechanism_evidence_sufficient": true,
+      "assessment": "原onTrigger重建單owner目標並記attacker。100新card-4/skill-15/up與原down-0/skill-1相異，出生flags與後續真命中綁同alias；CardID7不當身分。65兩magic selector與ctor magic=false提供不可達證明。",
+      "status": "accepted_complete_selected_scope",
+      "remaining_blockers": []
+    },
+    "all_selected_params_and_numeric_policy": {
+      "mechanism_evidence_sufficient": true,
+      "assessment": "全21 cap各7原helper：INT_MIN、-1、0、cap±1、cap、INT_MAX共147次精確signed min。64個真caller calc全重算。六chance上界由舊30/31與新40/41、50/51、60/61、80/81、100支撐。21×6不需虛增笛卡兒積：兩參數由不同純分支使用。",
+      "status": "accepted_complete_selected_scope",
+      "remaining_blockers": []
+    },
+    "duration_expiry_reentry_and_stacking": {
+      "mechanism_evidence_sufficient": true,
+      "assessment": "207沒有本族持續status/buff，onTrigger每次清active88。原13在step57明示dieCard/reviveCard後同實例於snapshot90回field2、同skill-6於102/122觸發；非自然致死。雙207兩序中間值422→350→1與422→1→1已核。",
+      "status": "accepted_complete_selected_scope",
+      "remaining_blockers": []
+    },
+    "resistance_bypass_dispel_and_cross_effects": {
+      "mechanism_evidence_sufficient": true,
+      "assessment": "真2664原entry/setShield1500：第一1493被盾吸收、不進207/receiver/callback；下一1493−7→1486→cap200。舊334 before-RNG、NoPassive正值、magic/divine與正式206共同gate源可重用，無需重測所有其他Prototype；不宣告80整族或207專屬驅散。",
+      "status": "accepted_complete_selected_scope",
+      "remaining_blockers": []
+    },
+    "randomness_and_candidate_order": {
+      "mechanism_evidence_sufficient": true,
+      "assessment": "原getter為signed8 tape與8B tailcall，傳入100/1不改範圍；p2=100仍耗一次。單owner無隨機選目標，兩同priority原輸入序見實際RNG/中間傷害，界線只小向量。未聲稱server均勻或生成分布。",
+      "status": "accepted_complete_selected_scope",
+      "remaining_blockers": []
+    },
+    "native_differential_branch_cases": {
+      "mechanism_evidence_sufficient": true,
+      "assessment": "23個新case/profile的原輸入與prereg精確相同，各保原技能、真正caller、來源alias與原生終局。低層helper、明示死亡API、copy100、盾producer與自主對局分層；舊18格及舊API不回標新跑。",
+      "status": "accepted_complete_selected_scope",
+      "remaining_blockers": []
+    },
+    "complete_battle_and_checkpoint_regression": {
+      "mechanism_evidence_sufficient": true,
+      "assessment": "23新終局+3個完整保存結果CP逐結構相等並綁各自cache原run；56完整命中及64calc已獨立重算，147helper含7舊數值對重疊，140淨新增。CP不冒稱整VM每byte。",
+      "status": "accepted_complete_selected_scope",
+      "remaining_blockers": []
+    },
+    "independent_full_scope_review": {
+      "mechanism_evidence_sufficient": true,
+      "assessment": "已逐12條核完整選定48域。004先修正兩處敘述並由本peer另核精確delta及原raw，現在正式給完整selected48接受意見；不是只有局部PASS或hash QA。",
+      "status": "accepted_complete_selected_scope",
+      "remaining_blockers": []
+    }
+  },
+  "selected_scope": {
+    "manifest": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    "additional_manifest": {
+      "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+      "bytes": 19777,
+      "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+    },
+    "selected_skill_count": 48,
+    "selected_skill_ids": [
+      91,
+      92,
+      93,
+      94,
+      95,
+      769,
+      770,
+      771,
+      772,
+      1671,
+      1672,
+      1673,
+      1674,
+      1675,
+      2285,
+      2452,
+      2453,
+      2454,
+      2455,
+      2456,
+      2875,
+      2876,
+      2877,
+      2878,
+      2879,
+      3211,
+      3212,
+      3213,
+      3214,
+      3215,
+      3271,
+      3272,
+      3273,
+      3274,
+      3275,
+      3488,
+      3489,
+      3490,
+      3491,
+      3492,
+      4181,
+      4182,
+      4183,
+      4184,
+      4185,
+      6006,
+      6022,
+      7033
+    ],
+    "native_ELF_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "base_release": "0.43.3",
+    "runtime_context_release": "0.43.3.18",
+    "definitions_equal_between_snapshots": true,
+    "server_equivalence_verified": false,
+    "full_family_means": "48 selected definitions and their required shared caller/lifecycle clauses; no imagined unselected parameters or all-game Cartesian product"
+  },
+  "resolved_corrections": [
+    {
+      "id": "positive_shield_only_nonpositive_remainder_gate",
+      "resolved": true,
+      "basis": "Complete original9dd454 branch plus exact004source_contract/readable delta. Only shield>0 AND remainder<=0 exits type2 early; no universal incoming>0 check at no-positive-shield9dd4c0→4d8. No new zero/negative truecaller was run or implied."
+    },
+    {
+      "id": "reported_damage_distinct_from_raw_HP_field_change",
+      "resolved": true,
+      "basis": "Both original100 copy raw instances independently verified by event index+new card alias: request350/rawHP1→-349/delta−350/return1/callback1. Labels/readable now distinguish all four; no raw/oracle/native result was altered."
+    }
+  ],
+  "correction_delta_verified": {
+    "spec_JSON_paths": [
+      "/new_and_reused_matrix/bytes",
+      "/new_and_reused_matrix/file",
+      "/new_and_reused_matrix/sha256",
+      "/scope_clarifications/metadata_correction004",
+      "/source_contract/queue",
+      "/source_contract/returned_damage_not_general_hp_delta",
+      "/source_contract/shield_branch_scope",
+      "/source_refs/8/bytes",
+      "/source_refs/8/file",
+      "/source_refs/8/sha256"
+    ],
+    "matrix_JSON_paths": [
+      "/copy_closures/0/receiver_request_raw_hp_return_and_callback",
+      "/copy_closures/0/receiver_request_separate_from_actual_HP_loss",
+      "/copy_closures/1/receiver_request_raw_hp_return_and_callback",
+      "/copy_closures/1/receiver_request_separate_from_actual_HP_loss",
+      "/new_records/6/copy_closure/receiver_request_raw_hp_return_and_callback",
+      "/new_records/6/copy_closure/receiver_request_separate_from_actual_HP_loss",
+      "/new_records/22/copy_closure/receiver_request_raw_hp_return_and_callback",
+      "/new_records/22/copy_closure/receiver_request_separate_from_actual_HP_loss"
+    ],
+    "prior_rows_criteria_selected_equivalence_scope_exact": true,
+    "worker_raw_native_inputs_oracle_unchanged": true,
+    "new_native_runs": 0,
+    "new_pure_tests_for_metadata": 0
+  },
+  "independent_checks": {
+    "unique_ref_integrity_count": 566,
+    "all_refs_semantically_reviewed": false,
+    "full_semantic_criterion_count": 12,
+    "full_ELF_functions_verified": 51,
+    "anchors_verified": 5,
+    "constructor_literal_verified": 1,
+    "exact_XML_rows_each_manifest": 48,
+    "native_end_main_records_checked": 23,
+    "whole_saved_result_CP_pairs_equal": 3,
+    "actual207calc_returns_recomputed": 64,
+    "completed_hit_return_callback_pairs_checked": 56,
+    "native_helpers_recomputed": 147,
+    "helper_numeric_pairs_net_new": 140,
+    "saved_pure_suite": {
+      "run": 10,
+      "passed": 10,
+      "log": {
+        "file": "outputs/prototype207-peer-20261101/complete-selected003-pure.log",
+        "bytes": 1411,
+        "sha256": "3345a9c6cf2c17b8dbf561964b7d4a2eaedf022f2bc318f4e5de7e80828f7029"
+      }
+    }
+  },
+  "source_factoring_verdict": "Accepted: the complete selected207 methods separate signed p1-min and signed p2-roll comparison and do not branch on SkillID. Identical source/flags/empty conditions plus all21caps/all6chance literals suffice; 48 duplicate battles or crossproduct of other125families is not required.",
+  "acceptance_recommendation": {
+    "full_family_numerator_increment": 1,
+    "from_existing_accepted_family_count": 2,
+    "result_if_root_adopts": 3,
+    "family_denominator": 125,
+    "central_files_modified_by_peer": false,
+    "A_H_increment": 0,
+    "formal29Unknown_changed": false,
+    "server_or_live_verified": false
+  },
+  "source_epoch_policy": "Original partial and completion native epochs remain frozen.004 is only pure metadata/readable correction; 10 saved-artifact tests belong to this independent review of original captures, not a rerun of the native scenarios or004 metadata.",
+  "historical_peer_failures_retained": [
+    {
+      "file": "outputs/prototype207-peer-20261101/review_complete001.py",
+      "bytes": 14577,
+      "sha256": "bf728216e1a5986a0ff254218dc982136c81b969c0e985a208340a054ef286be"
+    },
+    {
+      "file": "outputs/prototype207-peer-20261101/review_complete001.failure.public.json",
+      "bytes": 310,
+      "sha256": "7cb966b04a1dbf970974652c28344196a22ad300c9d805bb408a9c9cf3613c86"
+    },
+    {
+      "file": "outputs/prototype207-peer-20261101/review_complete002.py",
+      "bytes": 14821,
+      "sha256": "5d5d2fa4fd077dd3ab7e1d1a8fc3acd0565efba3df75480ddc9dd6b610e9f1ff"
+    },
+    {
+      "file": "outputs/prototype207-peer-20261101/review_complete002.failure.public.json",
+      "bytes": 574,
+      "sha256": "d98273d4ebbdfb7c8a06ac9e0900114af0bb5fc387cce780b89acb8623b07f74"
+    },
+    {
+      "file": "outputs/prototype207-peer-20261101/review_complete003.py",
+      "bytes": 14913,
+      "sha256": "8f76181746c0ab1f7fadef82b73b2e6a8ed98b76c5b2ee9cd70cabfbf808ff29"
+    }
+  ],
+  "limits": [
+    "Two frozen manifests and fixed ELF only; no other version or server equivalence.",
+    "No ownership/development/equipment legality or live calibration accepted.",
+    "No all-game A–H increment; only207 is newly accepted by this verdict. The other124 family records are not changed; total3/125 applies only if root adopts this verdict.",
+    "Observer CP equals full saved result, not entire VM memory/state.",
+    "All actual new and reused physical caller examples use positive input; signed helper boundaries remain separate."
+  ],
+  "universal_receiveDamage_min_identity_claimed": false,
+  "author_files_unchanged_by_peer": true,
+  "operations": {
+    "VM": false,
+    "ADB_UI_account": false,
+    "Git": false,
+    "author_file_changes": false
+  },
+  "source_guard": {
+    "previous_declared_refs_rechecked": true,
+    "current004_subjects_before_after_equal": true,
+    "final_unique_prior_ref_integrity_recheck_count": 566
+  },
+  "peer_metadata_clarification": {
+    "prior_peer": {
+      "file": "outputs/prototype207-peer-20261101/independent-complete-selected-final004.public.json",
+      "bytes": 14325,
+      "sha256": "241782c0cb0d453bec0e162152b415b6bb765d4cc168fdc4bdbe7362cfa4e0e2"
+    },
+    "change": "Clarify only207 acceptance and leave other124 records unchanged; final repeat of566 file-integrity refs only, no semantic/native/pure-suite rerun."
+  }
+}

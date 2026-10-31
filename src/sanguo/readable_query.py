@@ -15,6 +15,36 @@ def expect(ok,reason):
 def row_identity(row):
     return {'attributes':deepcopy(row['attributes']),'ordered_param_nodes':deepcopy(row['ordered_param_nodes'])}
 
+def accepted_review(review,prototype,criteria):
+    # C207's independently frozen receipt uses its typed status/12-criteria
+    # schema instead of the older verdict string; never synthesize a verdict.
+    if prototype!=207:return str(review.get('verdict','')).startswith('accepted_')
+    rows=review.get('criteria')
+    return (review.get('kind')=='independent_C207_complete_selected48_full_twelve_criteria_acceptance'
+        and type(review.get('prototype'))is int and review['prototype']==207
+        and review.get('status')=='PASS_FULL_SELECTED48_TWELVE_CRITERIA'
+        and review.get('full_selected_scope_accepted')is True
+        and isinstance(rows,dict)and isinstance(criteria,dict)and len(rows)==len(criteria)==12
+        and set(rows)==set(criteria)
+        and all(isinstance(row,dict)and row.get('status')=='accepted_complete_selected_scope'
+            and row.get('mechanism_evidence_sufficient')is True and row.get('remaining_blockers')==[]
+            for row in rows.values()))
+
+def selected_rows(spec,prototype):
+    if prototype!=207:return spec['rows']
+    rows=spec['rows'];expect(isinstance(rows,list),'invalid_C207_raw_row_list')
+    projected=[]
+    for raw in rows:
+        expect(isinstance(raw,dict)and 'skill_id'not in raw and 'ordered_param_nodes'not in raw,'unexpected_C207_row_alias')
+        text=raw.get('id');attrs=raw.get('attributes');children=raw.get('children')
+        expect(type(text)is str and text.isascii()and text.isdecimal()and not text.startswith('0'),'invalid_C207_canonical_ID')
+        expect(isinstance(attrs,dict)and raw.get('prototype')=='207'and attrs.get('ID')==text and attrs.get('Prototype')=='207','C207_raw_definition_identity_mismatch')
+        expect(isinstance(children,list)and all(isinstance(n,dict)and type(n.get('tag'))is str and isinstance(n.get('attributes'),dict)for n in children),'invalid_C207_raw_children')
+        row=deepcopy(raw);row['skill_id']=int(text)
+        row['ordered_param_nodes']=[deepcopy(n)for n in children if n['tag'].startswith('param')]
+        projected.append(row)
+    return projected
+
 class ReadableEvidenceIndex:
     """Only the explicitly selected IDs/rows, two source manifests and exact ELF."""
     def __init__(self,root,bindings,catalog):
@@ -32,14 +62,14 @@ class ReadableEvidenceIndex:
             prototype=item['prototype'];expect(type(prototype)is int and prototype in full and prototype not in self.accepted,'unaccepted_or_duplicate_readable_family')
             spec=strict_json(verified_bytes(self.root,item['source']))
             review=strict_json(verified_bytes(self.root,item['independent_review']))
-            expect(str(review.get('verdict','')).startswith('accepted_'),'independent_complete_scope_review_required')
+            expect(accepted_review(review,prototype,spec.get('criteria')),'independent_complete_scope_review_required')
             proof=spec['acceptance'].get('independent_verdict',spec['acceptance'].get('independent_peer'))
             expect(proof is not None and proof['sha256']==item['independent_review']['sha256'],'independent_review_not_bound_to_this_spec')
             expect(spec.get('prototype')==prototype and spec.get('full_spec_accepted')is True and spec.get('spec_status')=='accepted_full_scope','spec_not_full_selected_accepted')
             expect(len(spec['criteria'])==12 and all(x.get('status')=='Accepted_full_scope' for x in spec['criteria'].values()),'twelve_accepted_criteria_required')
             family=self.families[prototype]
             expect(family['spec_file']==item['source']['file'],'ledger_spec_source_path_mismatch')
-            ids=spec['scope']['selected_skill_ids'];rows=spec['rows']
+            ids=spec['scope']['selected_skill_ids'];rows=selected_rows(spec,prototype)
             expect(all(type(i)is int and 0<i<1<<31 for i in ids)and len(set(ids))==len(ids),'invalid_selected_SkillID_domain')
             expect(set(ids)==set(family['selected_skill_ids'])=={r['skill_id']for r in rows} and len(rows)==len(ids)==spec['scope']['selected_skill_count'],'selected_ID_scope_mismatch')
             manifests={r['sha256']:deepcopy(r)for r in item['configuration_manifests']}
