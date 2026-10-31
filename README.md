@@ -14,6 +14,10 @@
 
 舊版15模板／65技能的Python模型與720牌序結果保留為[歷史局部實驗](docs/executable-model.md)。它的城牆判勝不足以代表完整原生規則，排名不能作現在的推薦。
 
+接續已增加[魔王response覆寫](docs/native-boss-initialization.md)與[玩家養成／裝備限制](docs/native-loadout-legality.md)。前者完成8個原生人工案例及重播，XML缺失的response值仍阻擋；後者保留evolve、滿星、裝備類別／稀有度及兩個不同的衝突getter，沒有把結構通過當玩家持有或實服可用。
+
+[原生關卡生成helper](docs/native-encounters.md)也已完成972關／7137個descriptor回查及4類明示實驗對局。真正client/server最終Card producer與未被legacy loader讀取的rune仍有缺口，972關不因此自動標為完整可執行。
+
 ## 資料範圍
 
 | 快照 | Card配置 | 原始Skill節點／唯一ID | Prototype | 圖鑑列名 |

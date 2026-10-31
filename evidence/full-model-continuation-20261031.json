@@ -1,0 +1,1145 @@
+{
+  "schema_version": "1.0",
+  "id": "evidence:full-model-continuation-20261031",
+  "automation_id": "automation-8",
+  "trigger_time": "2026-10-31T10:21:01.584Z",
+  "base_commit": "e606ce37cd3de31eb1a2268b44ffe87b3d90421f",
+  "kind": "source_bound_native_inputs_and_player_constraints",
+  "full_game_objective_complete": false,
+  "game_validated": false,
+  "new_targeted_tests": {
+    "passed": 29,
+    "skipped": 0,
+    "seconds": 92.409,
+    "log": {
+      "file": "outputs/model-continuation-new-tests-20261031.txt",
+      "bytes": 4939,
+      "sha256": "b07673cfd7a119900b0816ab30aaadb511f2e6feef713a2396dc751648752b8a"
+    }
+  },
+  "previous_core_regression": {
+    "passed": 333,
+    "rerun_this_checkpoint": false,
+    "basis": "Frozen core and previous source/test files unchanged; only additive modules and docs.",
+    "receipt": {
+      "file": "evidence/full-model-integration-20261031.json",
+      "bytes": 12949,
+      "sha256": "3341f9b316048c465d63b0542056f0cc369d0cb7b747dc49720088b75b065f65"
+    }
+  },
+  "source_and_test_fingerprints": [
+    {
+      "file": "src/sanguo/loadout_model.py",
+      "bytes": 11726,
+      "sha256": "8b08584c406b6610bc8f4eec987b1153f025801acc80d60ae492b43ead0859d2"
+    },
+    {
+      "file": "src/sanguo/native_boss.py",
+      "bytes": 14441,
+      "sha256": "60f045d298fe1332a5ea5f904f0725bbc85ded4622851970eaf7c99734532c6a"
+    },
+    {
+      "file": "src/sanguo/native_encounter.py",
+      "bytes": 22600,
+      "sha256": "3f5a01802d225433eb5bea1b5e087c64d7230303746e81bf130675cd83846430"
+    },
+    {
+      "file": "tests/test_loadout_model.py",
+      "bytes": 6641,
+      "sha256": "af1b50bc1d7f5f95938c4d5fc14c3ca0950352f7a8185250492be0d40be1ba00"
+    },
+    {
+      "file": "tests/test_native_boss.py",
+      "bytes": 6262,
+      "sha256": "0822f21230c3121994be73d7ba3ca4023c3761d2c5959de39a91ba13f21bff52"
+    },
+    {
+      "file": "tests/test_native_encounter.py",
+      "bytes": 12133,
+      "sha256": "a666eefaf1b06bf83c878e00dbb0bbace5cd42c7a763281dc6859f915eb02015"
+    }
+  ],
+  "unchanged_core_fingerprints": [
+    {
+      "file": "src/sanguo/native_battle.py",
+      "bytes": 70273,
+      "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+    },
+    {
+      "file": "src/sanguo/native_oracle.py",
+      "bytes": 17738,
+      "sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+    },
+    {
+      "file": "src/sanguo/encounter_model.py",
+      "bytes": 38396,
+      "sha256": "af58ea78d15660cefa32bfa960fa4cda4bea5abb3081c2b471c8b11e8d845733"
+    }
+  ],
+  "evidence": [
+    {
+      "file": "evidence/native-boss-initialization-0433-20261031.json",
+      "bytes": 139739,
+      "sha256": "1e215a3a65b98f6f568888ab6441c257a52ce660c1cbc6c0038e907e3313cff7"
+    },
+    {
+      "file": "evidence/native-loadout-legality-0433-20261031.json",
+      "bytes": 35054,
+      "sha256": "d6b929e064ff90c52ab1e9d1ea79577084b415fe3078b9b1c82ebe9b1e9e878c"
+    },
+    {
+      "file": "evidence/native-legacy-encounter-0433-20261031.json",
+      "bytes": 32175,
+      "sha256": "d33500611ae10da13969a69d1c575a73914730144fef9d55293993a4c6f5a861"
+    }
+  ],
+  "results": {
+    "boss_complete_artificial_cases": 8,
+    "boss_exact_config_checkpoint_replays": 8,
+    "legacy_native_helper_encounters": 972,
+    "legacy_native_descriptors": 7137,
+    "legacy_initialization_rand_calls": 483,
+    "legacy_complete_artificial_cases": 4,
+    "legacy_exact_replays": 4,
+    "legacy_formal_runtime_producer_verified": false,
+    "unconsumed_rune_slots": 270,
+    "unconsumed_rune_encounters": 34,
+    "nested_random_rune_candidates": 154,
+    "nested_random_rune_slots": 74,
+    "boss_xml_only_automatic_tuples": null,
+    "player_ownership_or_live_legality": null
+  },
+  "player_constraint_examples": [
+    {
+      "kind": "player_loadout_constraint_assessment",
+      "domain": "hypothesis",
+      "status": "partial",
+      "player_legal": null,
+      "all_known_constraints_passed": true,
+      "input": {
+        "card_id": 4,
+        "level": 70,
+        "stars": 5,
+        "evolve": null,
+        "skin_id": 0,
+        "inscription_skill_id": 0,
+        "rune_skill_id": 0,
+        "input_source": "explicit artificial constraint fixture; not an account instance"
+      },
+      "scope": {
+        "platform": "android",
+        "package": "org.longs.cardgame.google",
+        "release": "0.43.3.18",
+        "base_release": "0.43.3",
+        "version_code": "102",
+        "server": null,
+        "hot_update_included": true,
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "effective_search_path_verified": false,
+        "server_equivalence_verified": false
+      },
+      "configuration_manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "mechanism_evidence": {
+        "file": "evidence/native-loadout-legality-0433-20261031.json",
+        "sha256": "d6b929e064ff90c52ab1e9d1ea79577084b415fe3078b9b1c82ebe9b1e9e878c"
+      },
+      "source": {
+        "file": "src/sanguo/loadout_model.py",
+        "sha256": "8b08584c406b6610bc8f4eec987b1153f025801acc80d60ae492b43ead0859d2"
+      },
+      "checks": [
+        {
+          "constraint": "configured_card_id",
+          "passed": true
+        },
+        {
+          "constraint": "configuration_maxstar",
+          "passed": true,
+          "requested": 5,
+          "maximum": 5,
+          "source": {
+            "member": "assets/config/CardBaseInfo.xml",
+            "node_path": "/CardRoot[1]/Card[4]"
+          }
+        },
+        {
+          "constraint": "player_level_ceiling",
+          "passed": null,
+          "value": null,
+          "reason": "Explicit Card.parseFromJson evolve input is missing."
+        },
+        {
+          "constraint": "client_evolve_cap",
+          "passed": null,
+          "maximum": 7,
+          "source": {
+            "member": "assets/config/CommonConfig.xml",
+            "node_path": "/Configs[1]/MaxEvolveTimes[1]",
+            "client_cap_compare_va": "0x82f150"
+          }
+        },
+        {
+          "constraint": "skin_configuration_relationship",
+          "passed": true,
+          "skin_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "inscription_skill_id_table_membership",
+          "passed": true,
+          "skill_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "inscription_skill_id_skill_definition",
+          "passed": true,
+          "skill_id": 0
+        },
+        {
+          "constraint": "rune_skill_id_table_membership",
+          "passed": true,
+          "skill_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "rune_skill_id_skill_definition",
+          "passed": true,
+          "skill_id": 0
+        }
+      ],
+      "violations": [],
+      "unknown": [
+        "player acquisition/ownership and deck/mode legality",
+        "progression/attachment costs and server acceptance",
+        "full UI equip gates and server acceptance",
+        "live configuration/code equivalence"
+      ],
+      "limitations": [
+        "Inscription/rune table membership is not a proof that a player can equip them.",
+        "Native conflict queries are separate raw getter results, not complete UI equip acceptance.",
+        "Do not apply player level/star constraints to enemy or summoned-card overrides."
+      ]
+    },
+    {
+      "kind": "player_loadout_constraint_assessment",
+      "domain": "hypothesis",
+      "status": "partial",
+      "player_legal": null,
+      "all_known_constraints_passed": true,
+      "input": {
+        "card_id": 4,
+        "level": 70,
+        "stars": 5,
+        "evolve": 5,
+        "skin_id": 0,
+        "inscription_skill_id": 0,
+        "rune_skill_id": 0,
+        "input_source": "explicit artificial constraint fixture; not an account instance"
+      },
+      "scope": {
+        "platform": "android",
+        "package": "org.longs.cardgame.google",
+        "release": "0.43.3.18",
+        "base_release": "0.43.3",
+        "version_code": "102",
+        "server": null,
+        "hot_update_included": true,
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "effective_search_path_verified": false,
+        "server_equivalence_verified": false
+      },
+      "configuration_manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "mechanism_evidence": {
+        "file": "evidence/native-loadout-legality-0433-20261031.json",
+        "sha256": "d6b929e064ff90c52ab1e9d1ea79577084b415fe3078b9b1c82ebe9b1e9e878c"
+      },
+      "source": {
+        "file": "src/sanguo/loadout_model.py",
+        "sha256": "8b08584c406b6610bc8f4eec987b1153f025801acc80d60ae492b43ead0859d2"
+      },
+      "checks": [
+        {
+          "constraint": "configured_card_id",
+          "passed": true
+        },
+        {
+          "constraint": "configuration_maxstar",
+          "passed": true,
+          "requested": 5,
+          "maximum": 5,
+          "source": {
+            "member": "assets/config/CardBaseInfo.xml",
+            "node_path": "/CardRoot[1]/Card[4]"
+          }
+        },
+        {
+          "constraint": "player_level_ceiling",
+          "passed": true,
+          "requested": 70,
+          "maximum": 70,
+          "evolve": 5,
+          "native_getter_va": "0x9d341c",
+          "native_parse_evolve_store_va": "0x9d4da8"
+        },
+        {
+          "constraint": "client_evolve_cap",
+          "passed": true,
+          "requested": 5,
+          "maximum": 7,
+          "source": {
+            "member": "assets/config/CommonConfig.xml",
+            "node_path": "/Configs[1]/MaxEvolveTimes[1]",
+            "client_cap_compare_va": "0x82f150"
+          }
+        },
+        {
+          "constraint": "skin_configuration_relationship",
+          "passed": true,
+          "skin_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "inscription_skill_id_table_membership",
+          "passed": true,
+          "skill_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "inscription_skill_id_skill_definition",
+          "passed": true,
+          "skill_id": 0
+        },
+        {
+          "constraint": "rune_skill_id_table_membership",
+          "passed": true,
+          "skill_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "rune_skill_id_skill_definition",
+          "passed": true,
+          "skill_id": 0
+        }
+      ],
+      "violations": [],
+      "unknown": [
+        "player acquisition/ownership and deck/mode legality",
+        "progression/attachment costs and server acceptance",
+        "full UI equip gates and server acceptance",
+        "live configuration/code equivalence"
+      ],
+      "limitations": [
+        "Inscription/rune table membership is not a proof that a player can equip them.",
+        "Native conflict queries are separate raw getter results, not complete UI equip acceptance.",
+        "Do not apply player level/star constraints to enemy or summoned-card overrides."
+      ]
+    },
+    {
+      "kind": "player_loadout_constraint_assessment",
+      "domain": "hypothesis",
+      "status": "rejected",
+      "player_legal": null,
+      "all_known_constraints_passed": false,
+      "input": {
+        "card_id": 4,
+        "level": 70,
+        "stars": 5,
+        "evolve": 4,
+        "skin_id": 0,
+        "inscription_skill_id": 0,
+        "rune_skill_id": 0,
+        "input_source": "explicit artificial constraint fixture; not an account instance"
+      },
+      "scope": {
+        "platform": "android",
+        "package": "org.longs.cardgame.google",
+        "release": "0.43.3.18",
+        "base_release": "0.43.3",
+        "version_code": "102",
+        "server": null,
+        "hot_update_included": true,
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "effective_search_path_verified": false,
+        "server_equivalence_verified": false
+      },
+      "configuration_manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "mechanism_evidence": {
+        "file": "evidence/native-loadout-legality-0433-20261031.json",
+        "sha256": "d6b929e064ff90c52ab1e9d1ea79577084b415fe3078b9b1c82ebe9b1e9e878c"
+      },
+      "source": {
+        "file": "src/sanguo/loadout_model.py",
+        "sha256": "8b08584c406b6610bc8f4eec987b1153f025801acc80d60ae492b43ead0859d2"
+      },
+      "checks": [
+        {
+          "constraint": "configured_card_id",
+          "passed": true
+        },
+        {
+          "constraint": "configuration_maxstar",
+          "passed": true,
+          "requested": 5,
+          "maximum": 5,
+          "source": {
+            "member": "assets/config/CardBaseInfo.xml",
+            "node_path": "/CardRoot[1]/Card[4]"
+          }
+        },
+        {
+          "constraint": "player_level_ceiling",
+          "passed": false,
+          "requested": 70,
+          "maximum": 60,
+          "evolve": 4,
+          "native_getter_va": "0x9d341c",
+          "native_parse_evolve_store_va": "0x9d4da8"
+        },
+        {
+          "constraint": "client_evolve_cap",
+          "passed": true,
+          "requested": 4,
+          "maximum": 7,
+          "source": {
+            "member": "assets/config/CommonConfig.xml",
+            "node_path": "/Configs[1]/MaxEvolveTimes[1]",
+            "client_cap_compare_va": "0x82f150"
+          }
+        },
+        {
+          "constraint": "skin_configuration_relationship",
+          "passed": true,
+          "skin_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "inscription_skill_id_table_membership",
+          "passed": true,
+          "skill_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "inscription_skill_id_skill_definition",
+          "passed": true,
+          "skill_id": 0
+        },
+        {
+          "constraint": "rune_skill_id_table_membership",
+          "passed": true,
+          "skill_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "rune_skill_id_skill_definition",
+          "passed": true,
+          "skill_id": 0
+        }
+      ],
+      "violations": [
+        "player_level_ceiling"
+      ],
+      "unknown": [
+        "player acquisition/ownership and deck/mode legality",
+        "progression/attachment costs and server acceptance",
+        "full UI equip gates and server acceptance",
+        "live configuration/code equivalence"
+      ],
+      "limitations": [
+        "Inscription/rune table membership is not a proof that a player can equip them.",
+        "Native conflict queries are separate raw getter results, not complete UI equip acceptance.",
+        "Do not apply player level/star constraints to enemy or summoned-card overrides."
+      ]
+    },
+    {
+      "kind": "player_loadout_constraint_assessment",
+      "domain": "hypothesis",
+      "status": "rejected",
+      "player_legal": null,
+      "all_known_constraints_passed": false,
+      "input": {
+        "card_id": 10,
+        "level": 70,
+        "stars": 4,
+        "evolve": 5,
+        "skin_id": 1,
+        "inscription_skill_id": 0,
+        "rune_skill_id": 0,
+        "input_source": "explicit artificial constraint fixture; not an account instance"
+      },
+      "scope": {
+        "platform": "android",
+        "package": "org.longs.cardgame.google",
+        "release": "0.43.3.18",
+        "base_release": "0.43.3",
+        "version_code": "102",
+        "server": null,
+        "hot_update_included": true,
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "effective_search_path_verified": false,
+        "server_equivalence_verified": false
+      },
+      "configuration_manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "mechanism_evidence": {
+        "file": "evidence/native-loadout-legality-0433-20261031.json",
+        "sha256": "d6b929e064ff90c52ab1e9d1ea79577084b415fe3078b9b1c82ebe9b1e9e878c"
+      },
+      "source": {
+        "file": "src/sanguo/loadout_model.py",
+        "sha256": "8b08584c406b6610bc8f4eec987b1153f025801acc80d60ae492b43ead0859d2"
+      },
+      "checks": [
+        {
+          "constraint": "configured_card_id",
+          "passed": true
+        },
+        {
+          "constraint": "configuration_maxstar",
+          "passed": true,
+          "requested": 4,
+          "maximum": 5,
+          "source": {
+            "member": "assets/config/CardBaseInfo.xml",
+            "node_path": "/CardRoot[1]/Card[10]"
+          }
+        },
+        {
+          "constraint": "player_level_ceiling",
+          "passed": true,
+          "requested": 70,
+          "maximum": 70,
+          "evolve": 5,
+          "native_getter_va": "0x9d341c",
+          "native_parse_evolve_store_va": "0x9d4da8"
+        },
+        {
+          "constraint": "client_evolve_cap",
+          "passed": true,
+          "requested": 5,
+          "maximum": 7,
+          "source": {
+            "member": "assets/config/CommonConfig.xml",
+            "node_path": "/Configs[1]/MaxEvolveTimes[1]",
+            "client_cap_compare_va": "0x82f150"
+          }
+        },
+        {
+          "constraint": "skin_configuration_relationship",
+          "passed": true,
+          "skin_id": 1,
+          "source": {
+            "member": "assets/config/Skin.xml",
+            "node_path": "/SkinRoot[1]/SkinList[1]/Skin[1]"
+          }
+        },
+        {
+          "constraint": "skin_client_maxstar_gate",
+          "passed": false,
+          "requested_stars": 4,
+          "required_stars": 5,
+          "native_compare_va": "0x81e0d4..0x81e0e0"
+        },
+        {
+          "constraint": "inscription_skill_id_table_membership",
+          "passed": true,
+          "skill_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "inscription_skill_id_skill_definition",
+          "passed": true,
+          "skill_id": 0
+        },
+        {
+          "constraint": "rune_skill_id_table_membership",
+          "passed": true,
+          "skill_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "rune_skill_id_skill_definition",
+          "passed": true,
+          "skill_id": 0
+        }
+      ],
+      "violations": [
+        "skin_client_maxstar_gate"
+      ],
+      "unknown": [
+        "player acquisition/ownership and deck/mode legality",
+        "progression/attachment costs and server acceptance",
+        "full UI equip gates and server acceptance",
+        "live configuration/code equivalence"
+      ],
+      "limitations": [
+        "Inscription/rune table membership is not a proof that a player can equip them.",
+        "Native conflict queries are separate raw getter results, not complete UI equip acceptance.",
+        "Do not apply player level/star constraints to enemy or summoned-card overrides."
+      ]
+    },
+    {
+      "kind": "player_loadout_constraint_assessment",
+      "domain": "hypothesis",
+      "status": "rejected",
+      "player_legal": null,
+      "all_known_constraints_passed": false,
+      "input": {
+        "card_id": 4,
+        "level": 70,
+        "stars": 5,
+        "evolve": 7,
+        "skin_id": 0,
+        "inscription_skill_id": 0,
+        "rune_skill_id": 6800,
+        "input_source": "explicit artificial constraint fixture; not an account instance"
+      },
+      "scope": {
+        "platform": "android",
+        "package": "org.longs.cardgame.google",
+        "release": "0.43.3.18",
+        "base_release": "0.43.3",
+        "version_code": "102",
+        "server": null,
+        "hot_update_included": true,
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "effective_search_path_verified": false,
+        "server_equivalence_verified": false
+      },
+      "configuration_manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "mechanism_evidence": {
+        "file": "evidence/native-loadout-legality-0433-20261031.json",
+        "sha256": "d6b929e064ff90c52ab1e9d1ea79577084b415fe3078b9b1c82ebe9b1e9e878c"
+      },
+      "source": {
+        "file": "src/sanguo/loadout_model.py",
+        "sha256": "8b08584c406b6610bc8f4eec987b1153f025801acc80d60ae492b43ead0859d2"
+      },
+      "checks": [
+        {
+          "constraint": "configured_card_id",
+          "passed": true
+        },
+        {
+          "constraint": "configuration_maxstar",
+          "passed": true,
+          "requested": 5,
+          "maximum": 5,
+          "source": {
+            "member": "assets/config/CardBaseInfo.xml",
+            "node_path": "/CardRoot[1]/Card[4]"
+          }
+        },
+        {
+          "constraint": "player_level_ceiling",
+          "passed": true,
+          "requested": 70,
+          "maximum": 90,
+          "evolve": 7,
+          "native_getter_va": "0x9d341c",
+          "native_parse_evolve_store_va": "0x9d4da8"
+        },
+        {
+          "constraint": "client_evolve_cap",
+          "passed": true,
+          "requested": 7,
+          "maximum": 7,
+          "source": {
+            "member": "assets/config/CommonConfig.xml",
+            "node_path": "/Configs[1]/MaxEvolveTimes[1]",
+            "client_cap_compare_va": "0x82f150"
+          }
+        },
+        {
+          "constraint": "skin_configuration_relationship",
+          "passed": true,
+          "skin_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "inscription_skill_id_table_membership",
+          "passed": true,
+          "skill_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "inscription_skill_id_skill_definition",
+          "passed": true,
+          "skill_id": 0
+        },
+        {
+          "constraint": "rune_skill_id_table_membership",
+          "passed": true,
+          "skill_id": 6800,
+          "source": {
+            "member": "assets/config/Rune.xml",
+            "node_path": "/RuneRoot[1]/RuneList[1]/Rune[31]"
+          }
+        },
+        {
+          "constraint": "rune_skill_id_skill_definition",
+          "passed": true,
+          "skill_id": 6800
+        },
+        {
+          "constraint": "rune_skill_id_client_evolve_gate",
+          "passed": false,
+          "required_evolve": 8,
+          "actual_evolve": 7,
+          "source": {
+            "member": "assets/config/Rune.xml",
+            "node_path": "/RuneRoot[1]/RuneList[1]/Rune[31]"
+          }
+        },
+        {
+          "constraint": "rune_client_maxstar_gate",
+          "passed": true,
+          "requested_stars": 5,
+          "required_stars": 5,
+          "native_compare_va": "0x84d6a0..0x84d6c0"
+        }
+      ],
+      "violations": [
+        "rune_skill_id_client_evolve_gate"
+      ],
+      "unknown": [
+        "player acquisition/ownership and deck/mode legality",
+        "progression/attachment costs and server acceptance",
+        "full UI equip gates and server acceptance",
+        "live configuration/code equivalence"
+      ],
+      "limitations": [
+        "Inscription/rune table membership is not a proof that a player can equip them.",
+        "Native conflict queries are separate raw getter results, not complete UI equip acceptance.",
+        "Do not apply player level/star constraints to enemy or summoned-card overrides."
+      ]
+    },
+    {
+      "kind": "player_loadout_constraint_assessment",
+      "domain": "hypothesis",
+      "status": "rejected",
+      "player_legal": null,
+      "all_known_constraints_passed": false,
+      "input": {
+        "card_id": 4,
+        "level": 100,
+        "stars": 5,
+        "evolve": 8,
+        "skin_id": 0,
+        "inscription_skill_id": 0,
+        "rune_skill_id": 6800,
+        "input_source": "explicit artificial constraint fixture; not an account instance"
+      },
+      "scope": {
+        "platform": "android",
+        "package": "org.longs.cardgame.google",
+        "release": "0.43.3.18",
+        "base_release": "0.43.3",
+        "version_code": "102",
+        "server": null,
+        "hot_update_included": true,
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "effective_search_path_verified": false,
+        "server_equivalence_verified": false
+      },
+      "configuration_manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "mechanism_evidence": {
+        "file": "evidence/native-loadout-legality-0433-20261031.json",
+        "sha256": "d6b929e064ff90c52ab1e9d1ea79577084b415fe3078b9b1c82ebe9b1e9e878c"
+      },
+      "source": {
+        "file": "src/sanguo/loadout_model.py",
+        "sha256": "8b08584c406b6610bc8f4eec987b1153f025801acc80d60ae492b43ead0859d2"
+      },
+      "checks": [
+        {
+          "constraint": "configured_card_id",
+          "passed": true
+        },
+        {
+          "constraint": "configuration_maxstar",
+          "passed": true,
+          "requested": 5,
+          "maximum": 5,
+          "source": {
+            "member": "assets/config/CardBaseInfo.xml",
+            "node_path": "/CardRoot[1]/Card[4]"
+          }
+        },
+        {
+          "constraint": "player_level_ceiling",
+          "passed": true,
+          "requested": 100,
+          "maximum": 100,
+          "evolve": 8,
+          "native_getter_va": "0x9d341c",
+          "native_parse_evolve_store_va": "0x9d4da8"
+        },
+        {
+          "constraint": "client_evolve_cap",
+          "passed": false,
+          "requested": 8,
+          "maximum": 7,
+          "source": {
+            "member": "assets/config/CommonConfig.xml",
+            "node_path": "/Configs[1]/MaxEvolveTimes[1]",
+            "client_cap_compare_va": "0x82f150"
+          }
+        },
+        {
+          "constraint": "skin_configuration_relationship",
+          "passed": true,
+          "skin_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "inscription_skill_id_table_membership",
+          "passed": true,
+          "skill_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "inscription_skill_id_skill_definition",
+          "passed": true,
+          "skill_id": 0
+        },
+        {
+          "constraint": "rune_skill_id_table_membership",
+          "passed": true,
+          "skill_id": 6800,
+          "source": {
+            "member": "assets/config/Rune.xml",
+            "node_path": "/RuneRoot[1]/RuneList[1]/Rune[31]"
+          }
+        },
+        {
+          "constraint": "rune_skill_id_skill_definition",
+          "passed": true,
+          "skill_id": 6800
+        },
+        {
+          "constraint": "rune_skill_id_client_evolve_gate",
+          "passed": true,
+          "required_evolve": 8,
+          "actual_evolve": 8,
+          "source": {
+            "member": "assets/config/Rune.xml",
+            "node_path": "/RuneRoot[1]/RuneList[1]/Rune[31]"
+          }
+        },
+        {
+          "constraint": "rune_client_maxstar_gate",
+          "passed": true,
+          "requested_stars": 5,
+          "required_stars": 5,
+          "native_compare_va": "0x84d6a0..0x84d6c0"
+        }
+      ],
+      "violations": [
+        "client_evolve_cap"
+      ],
+      "unknown": [
+        "player acquisition/ownership and deck/mode legality",
+        "progression/attachment costs and server acceptance",
+        "full UI equip gates and server acceptance",
+        "live configuration/code equivalence"
+      ],
+      "limitations": [
+        "Inscription/rune table membership is not a proof that a player can equip them.",
+        "Native conflict queries are separate raw getter results, not complete UI equip acceptance.",
+        "Do not apply player level/star constraints to enemy or summoned-card overrides."
+      ]
+    },
+    {
+      "kind": "player_loadout_constraint_assessment",
+      "domain": "hypothesis",
+      "status": "rejected",
+      "player_legal": null,
+      "all_known_constraints_passed": false,
+      "input": {
+        "card_id": 4,
+        "level": 70,
+        "stars": 5,
+        "evolve": 7,
+        "skin_id": 0,
+        "inscription_skill_id": 6620,
+        "rune_skill_id": 0,
+        "input_source": "explicit artificial constraint fixture; not an account instance"
+      },
+      "scope": {
+        "platform": "android",
+        "package": "org.longs.cardgame.google",
+        "release": "0.43.3.18",
+        "base_release": "0.43.3",
+        "version_code": "102",
+        "server": null,
+        "hot_update_included": true,
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "effective_search_path_verified": false,
+        "server_equivalence_verified": false
+      },
+      "configuration_manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "mechanism_evidence": {
+        "file": "evidence/native-loadout-legality-0433-20261031.json",
+        "sha256": "d6b929e064ff90c52ab1e9d1ea79577084b415fe3078b9b1c82ebe9b1e9e878c"
+      },
+      "source": {
+        "file": "src/sanguo/loadout_model.py",
+        "sha256": "8b08584c406b6610bc8f4eec987b1153f025801acc80d60ae492b43ead0859d2"
+      },
+      "checks": [
+        {
+          "constraint": "configured_card_id",
+          "passed": true
+        },
+        {
+          "constraint": "configuration_maxstar",
+          "passed": true,
+          "requested": 5,
+          "maximum": 5,
+          "source": {
+            "member": "assets/config/CardBaseInfo.xml",
+            "node_path": "/CardRoot[1]/Card[4]"
+          }
+        },
+        {
+          "constraint": "player_level_ceiling",
+          "passed": true,
+          "requested": 70,
+          "maximum": 90,
+          "evolve": 7,
+          "native_getter_va": "0x9d341c",
+          "native_parse_evolve_store_va": "0x9d4da8"
+        },
+        {
+          "constraint": "client_evolve_cap",
+          "passed": true,
+          "requested": 7,
+          "maximum": 7,
+          "source": {
+            "member": "assets/config/CommonConfig.xml",
+            "node_path": "/Configs[1]/MaxEvolveTimes[1]",
+            "client_cap_compare_va": "0x82f150"
+          }
+        },
+        {
+          "constraint": "skin_configuration_relationship",
+          "passed": true,
+          "skin_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "inscription_skill_id_table_membership",
+          "passed": true,
+          "skill_id": 6620,
+          "source": {
+            "member": "assets/config/Inscription.xml",
+            "node_path": "/InscriptionRoot[1]/InscriptionList[1]/Inscription[316]"
+          }
+        },
+        {
+          "constraint": "inscription_skill_id_skill_definition",
+          "passed": true,
+          "skill_id": 6620
+        },
+        {
+          "constraint": "inscription_skill_id_client_evolve_gate",
+          "passed": false,
+          "required_evolve": 8,
+          "actual_evolve": 7,
+          "source": {
+            "member": "assets/config/Inscription.xml",
+            "node_path": "/InscriptionRoot[1]/InscriptionList[1]/Inscription[316]"
+          }
+        },
+        {
+          "constraint": "rune_skill_id_table_membership",
+          "passed": true,
+          "skill_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "rune_skill_id_skill_definition",
+          "passed": true,
+          "skill_id": 0
+        }
+      ],
+      "violations": [
+        "inscription_skill_id_client_evolve_gate"
+      ],
+      "unknown": [
+        "player acquisition/ownership and deck/mode legality",
+        "progression/attachment costs and server acceptance",
+        "full UI equip gates and server acceptance",
+        "live configuration/code equivalence"
+      ],
+      "limitations": [
+        "Inscription/rune table membership is not a proof that a player can equip them.",
+        "Native conflict queries are separate raw getter results, not complete UI equip acceptance.",
+        "Do not apply player level/star constraints to enemy or summoned-card overrides."
+      ]
+    },
+    {
+      "kind": "player_loadout_constraint_assessment",
+      "domain": "hypothesis",
+      "status": "partial",
+      "player_legal": null,
+      "all_known_constraints_passed": true,
+      "input": {
+        "card_id": 4,
+        "level": 70,
+        "stars": 5,
+        "evolve": 6,
+        "skin_id": 0,
+        "inscription_skill_id": 0,
+        "rune_skill_id": 6700,
+        "input_source": "explicit artificial constraint fixture; not an account instance"
+      },
+      "scope": {
+        "platform": "android",
+        "package": "org.longs.cardgame.google",
+        "release": "0.43.3.18",
+        "base_release": "0.43.3",
+        "version_code": "102",
+        "server": null,
+        "hot_update_included": true,
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "effective_search_path_verified": false,
+        "server_equivalence_verified": false
+      },
+      "configuration_manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "mechanism_evidence": {
+        "file": "evidence/native-loadout-legality-0433-20261031.json",
+        "sha256": "d6b929e064ff90c52ab1e9d1ea79577084b415fe3078b9b1c82ebe9b1e9e878c"
+      },
+      "source": {
+        "file": "src/sanguo/loadout_model.py",
+        "sha256": "8b08584c406b6610bc8f4eec987b1153f025801acc80d60ae492b43ead0859d2"
+      },
+      "checks": [
+        {
+          "constraint": "configured_card_id",
+          "passed": true
+        },
+        {
+          "constraint": "configuration_maxstar",
+          "passed": true,
+          "requested": 5,
+          "maximum": 5,
+          "source": {
+            "member": "assets/config/CardBaseInfo.xml",
+            "node_path": "/CardRoot[1]/Card[4]"
+          }
+        },
+        {
+          "constraint": "player_level_ceiling",
+          "passed": true,
+          "requested": 70,
+          "maximum": 80,
+          "evolve": 6,
+          "native_getter_va": "0x9d341c",
+          "native_parse_evolve_store_va": "0x9d4da8"
+        },
+        {
+          "constraint": "client_evolve_cap",
+          "passed": true,
+          "requested": 6,
+          "maximum": 7,
+          "source": {
+            "member": "assets/config/CommonConfig.xml",
+            "node_path": "/Configs[1]/MaxEvolveTimes[1]",
+            "client_cap_compare_va": "0x82f150"
+          }
+        },
+        {
+          "constraint": "skin_configuration_relationship",
+          "passed": true,
+          "skin_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "inscription_skill_id_table_membership",
+          "passed": true,
+          "skill_id": 0,
+          "source": null
+        },
+        {
+          "constraint": "inscription_skill_id_skill_definition",
+          "passed": true,
+          "skill_id": 0
+        },
+        {
+          "constraint": "rune_skill_id_table_membership",
+          "passed": true,
+          "skill_id": 6700,
+          "source": {
+            "member": "assets/config/Rune.xml",
+            "node_path": "/RuneRoot[1]/RuneList[1]/Rune[1]"
+          }
+        },
+        {
+          "constraint": "rune_skill_id_skill_definition",
+          "passed": true,
+          "skill_id": 6700
+        },
+        {
+          "constraint": "rune_skill_id_client_evolve_gate",
+          "passed": true,
+          "required_evolve": 6,
+          "actual_evolve": 6,
+          "source": {
+            "member": "assets/config/Rune.xml",
+            "node_path": "/RuneRoot[1]/RuneList[1]/Rune[1]"
+          }
+        },
+        {
+          "constraint": "rune_client_maxstar_gate",
+          "passed": true,
+          "requested_stars": 5,
+          "required_stars": 5,
+          "native_compare_va": "0x84d6a0..0x84d6c0"
+        }
+      ],
+      "violations": [],
+      "unknown": [
+        "player acquisition/ownership and deck/mode legality",
+        "progression/attachment costs and server acceptance",
+        "full UI equip gates and server acceptance",
+        "live configuration/code equivalence"
+      ],
+      "limitations": [
+        "Inscription/rune table membership is not a proof that a player can equip them.",
+        "Native conflict queries are separate raw getter results, not complete UI equip acceptance.",
+        "Do not apply player level/star constraints to enemy or summoned-card overrides."
+      ]
+    }
+  ],
+  "independent_review": {
+    "reviewer": "separate model_search agent, plus root review of legacy boundary/state handling",
+    "resolved": "Added missing maxstar skin gate after review; exact distinct conflict getters and evolve provenance checked.",
+    "boss_field_correction": "currentHP +0x84 and HPBase +0x88 are overwritten; maxHP +0x8c is retained.",
+    "new_code_blockers_remaining": [],
+    "whole_game_acceptance_complete": false,
+    "exact_GPT_6_Extra_review_claimed": false
+  },
+  "account_actions": {
+    "game_ui_inputs": 0,
+    "battles": 0,
+    "yuanbao_spent": 0,
+    "attempts_spent": 0,
+    "cards_decomposed": 0,
+    "existing_inscriptions_modified": 0
+  },
+  "remaining": [
+    "Source-bound real boss response fields; no XML baseHP substitution",
+    "True legacy runtime Card producer and unconsumed rune fields/carryover",
+    "Complete player instance fields including source-bound evolve; no synthetic-zero substitution",
+    "Ownership, costs, mode restrictions and live loadout acceptance",
+    "Effective cache path/code/server version equivalence",
+    "Uncovered effect branches and held-out live battle calibration",
+    "Full final independent acceptance before strategy recommendations"
+  ],
+  "continuation": {
+    "keep_automation_active": true,
+    "reason": "Whole game objective and final acceptance remain incomplete"
+  },
+  "recommendations": []
+}

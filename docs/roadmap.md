@@ -20,6 +20,10 @@
 
 **完成標準：** 目標模式可從有來源的場景／帳號資料完整生成初始化；沒有猜測的預設值、被略過的特殊卡或效果。初始化亂數與戰鬥byte帶分開保存、可重播，未知輸入必須阻擋。
 
+**接續進展：** 三條魔王response tuple已可經[原生adapter](native-boss-initialization.md)套用及回查，8個人工對局可重播；真正response尚缺，20筆XML配置不自動升為可執行。玩家約束已建[LoadoutModel](../src/sanguo/loadout_model.py)，養成、星數、造型與裝備門檻均有直接來源，但實際持有及實服接受仍Unknown。下一步不能用測試fixture補成帳號資料。
+
+972個legacy關卡已通過[原生生成helper](native-encounters.md)的7137個descriptor回查，4類明示實驗bridge對局可重播；client/server最終Card producer仍待接通。隨機候選內未被讀取的rune已納入新wrapper的阻擋，不能因已選出CardID就預設其它欄為0。
+
 ## 之後：效果解釋、分支及實戰校準
 
 對全部可用卡、各培養狀態及裝備保存完整引用閉包。豪氣、神速、控制、附身／複製等名稱須對應實際Prototype及參數，補齊有數值、有行為、有來源的效果模型；原生執行、Python可解釋IR及已驗分支分開計數。

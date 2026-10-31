@@ -1,0 +1,809 @@
+{
+  "schema_version": "1.0",
+  "id": "evidence:native-legacy-encounter-google-0433-20261031",
+  "kind": "native_legacy_encounter_generation_and_experimental_bridge",
+  "acquired_at": "2026-10-31",
+  "domain": "hypothesis",
+  "status": "packaged_not_live",
+  "scope": {
+    "platform": "android",
+    "package": "org.longs.cardgame.google",
+    "release": "0.43.3.18",
+    "base_release": "0.43.3",
+    "version_code": "102",
+    "server": null,
+    "hot_update_included": true,
+    "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+    "effective_search_path_verified": false,
+    "server_equivalence_verified": false
+  },
+  "source_main": "e606ce3",
+  "library": {
+    "local_locator": "E:\\sanguo-you-ruhe-local\\apk-resources\\native-static-20261031-2m6aobg0\\libMyGame.so",
+    "bytes": 19307264,
+    "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "binary_committed": false
+  },
+  "configuration": {
+    "manifest": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+    "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+    "overlay_base_manifest": {
+      "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+      "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+    },
+    "overlay_source_receipt": {
+      "file": "evidence/runtime-config-collection-20261031.json",
+      "bytes": 19344,
+      "sha256": "3ecd5dce71624517d37446ef3299472fdbd58b9d41959eb888f4fc4b47b5e7e2"
+    },
+    "evidence/native-mechanics-0433-20261031.json": {
+      "bytes": 120100,
+      "sha256": "92476f61d034f326534e3435e12daa63262f8da7574735ededd2e5f31aff94fb"
+    },
+    "evidence/native-skill-order-0433-20261031.json": {
+      "bytes": 10593,
+      "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+    },
+    "evidence/native-config-key-resolution-0433-20261031.json": {
+      "bytes": 2421,
+      "sha256": "9aa14b3a6330657b3264933b19f06269ccef419397d4d87772d9d66080241db1"
+    }
+  },
+  "executor_sources": {
+    "src/sanguo/native_encounter.py": {
+      "file": "src\\sanguo\\native_encounter.py",
+      "bytes": 22600,
+      "sha256": "3f5a01802d225433eb5bea1b5e087c64d7230303746e81bf130675cd83846430"
+    },
+    "tests/test_native_encounter.py": {
+      "file": "tests\\test_native_encounter.py",
+      "bytes": 12133,
+      "sha256": "a666eefaf1b06bf83c878e00dbb0bbace5cd42c7a763281dc6859f915eb02015"
+    },
+    "src/sanguo/native_battle.py": {
+      "file": "src\\sanguo\\native_battle.py",
+      "bytes": 70273,
+      "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+    },
+    "src/sanguo/native_oracle.py": {
+      "file": "src\\sanguo\\native_oracle.py",
+      "bytes": 17738,
+      "sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+    },
+    "src/sanguo/encounter_model.py": {
+      "file": "src\\sanguo\\encounter_model.py",
+      "bytes": 38396,
+      "sha256": "af58ea78d15660cefa32bfa960fa4cda4bea5abb3081c2b471c8b11e8d845733"
+    }
+  },
+  "functions": [
+    {
+      "name": "BattleInfo::load(tinyxml2::XMLElement const*)",
+      "va": "0xa503e8",
+      "bytes": 428,
+      "file_offset": 10814440,
+      "sha256": "4a17e6ed97ca9a32cf91b748ff9d76f72ad6bae742117b405beae8bd40fbb61f"
+    },
+    {
+      "name": "CardLevelInfo::load(tinyxml2::XMLElement const*)",
+      "va": "0xa4f90c",
+      "bytes": 912,
+      "file_offset": 10811660,
+      "sha256": "894f33d6c888e195f9e16c00dc5d66d216b8a68baa09e4e41b43d425db4aa6ac"
+    },
+    {
+      "name": "CardLevelInfo::getCard()",
+      "va": "0xa4fc9c",
+      "bytes": 552,
+      "file_offset": 10812572,
+      "sha256": "b03b6852feb9244e90f024fcb95a2ed3c17b8262028b7dfa27cae1b523c25ab9"
+    },
+    {
+      "name": "pandora::util::load_xml(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>> const&)",
+      "va": "0x6ed838",
+      "bytes": 236,
+      "file_offset": 7264312,
+      "sha256": "d7bf167e2dda2ab7277cdf1e8cace9d3338041b9274772c3c4e10e38ebc42729"
+    },
+    {
+      "name": "tinyxml2::XMLNode::FirstChildElement(char const*) const",
+      "va": "0xbb25b8",
+      "bytes": 164,
+      "file_offset": 12264888,
+      "sha256": "f6763f39ce3f842f2b4c882565b87394dfeb72a13731cb3be58390ee36c0ba64"
+    },
+    {
+      "name": "tinyxml2::XMLNode::NextSiblingElement(char const*) const",
+      "va": "0xbb2780",
+      "bytes": 164,
+      "file_offset": 12265344,
+      "sha256": "50b97cdd2f0a14e47f2e340847616b5604a5368d1a957b3e81c8f9aea98754f2"
+    },
+    {
+      "name": "tinyxml2::XMLDocument::~XMLDocument()",
+      "va": "0xbb6518",
+      "bytes": 36,
+      "file_offset": 12281112,
+      "sha256": "3e9d80aa8c40c0ca9b005515c9352a6538974057ec66e3826769df176bca8de3"
+    },
+    {
+      "name": "tinyxml2::XMLDocument::~XMLDocument()",
+      "va": "0xbb5fd0",
+      "bytes": 512,
+      "file_offset": 12279760,
+      "sha256": "4e091d0319be39cd3856a21f3575836d77aa3ce6e8130c3c082c1f6361df7a49"
+    },
+    {
+      "name": "Card::makeInfo(int, int, int, int, int, int)",
+      "va": "0x9d2aa4",
+      "bytes": 276,
+      "file_offset": 10300068,
+      "sha256": "82e14f29b57e5d8baa2db2f2035b74c7c8a29e13f179b0c827f21d958846ca14"
+    },
+    {
+      "name": "BattleSpecialInfo::load(tinyxml2::XMLElement const*)",
+      "va": "0xa13eb0",
+      "bytes": 572,
+      "file_offset": 10567344,
+      "sha256": "81837fd5fa1fe0d52934889a25e4a06cc8adb6b3dd99f3a5474845bfcf44bb0b"
+    },
+    {
+      "name": "BattleLogic::setCardBattleSpecialInfo(BattleSpecialInfo)",
+      "va": "0x9d70e4",
+      "bytes": 120,
+      "file_offset": 10318052,
+      "sha256": "cd7b1b9bc0f2564f857c788b039c7bce843de1edee80e23a78337f4b3e636b26"
+    }
+  ],
+  "native_initial_descriptor_literal": {
+    "va": "0xf16740",
+    "file_offset": 15820608,
+    "bytes": 16,
+    "hex": "00000000010000000100000000000000",
+    "sha256": "8bd2fa7c6873c97e24da3767da43702d8c85aadb7136ed816c324b1ebc6b26d2",
+    "signed32_values": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "meaning": "BattleInfo.load原生初始化CardLevelInfo id/level/star/ins；不是主機填level1。"
+  },
+  "method": [
+    "同一真ELF的pandora.load_xml按manifest讀原XML，原生indexed遍歷取Battle節點。",
+    "空BattleInfo的24B libc++vector ABI為主機bootstrap；原生BattleInfo.load建立全部72B CardLevelInfo。",
+    "逐列回查mode/固定字段與完整候選向量，真正呼叫getCard，選擇運算未以Python代替。",
+    "libc rand依有限明示非負signed32值供應，只允許return VA0xa4fdac/0xa4fdfc；耗盡或其他caller即失敗，不循環，不與BattleRandom tape混用。",
+    "checkpoint同時恢復VM、NativeBattle host狀態、XML document cache、rand位置及resolver歷史。"
+  ],
+  "generation_sweep": {
+    "summary_source": {
+      "file": "outputs\\native-legacy-encounter-20261031\\descriptor-sweep001\\summary.json",
+      "bytes": 268728,
+      "sha256": "f6f0a4f155c409dcacd6c626513730d58c9eb945e0c19f1ace7349ab0164a5ab"
+    },
+    "raw_source": {
+      "file": "outputs\\native-legacy-encounter-20261031\\descriptor-sweep001\\descriptors.jsonl.gz",
+      "bytes": 208319,
+      "sha256": "bdd5d36ae45ff4af4722049f20eb5e2ec3b4ab8bb67b1955252ac60f26a3ae58"
+    },
+    "source_script": {
+      "file": "outputs\\native-legacy-sweep001.py",
+      "bytes": 3362,
+      "sha256": "29f4012102825822e29942c6741de3f85c2aef055ed0aaedbd35a6b9ab9e66aa"
+    },
+    "counts": {
+      "encounters": 972,
+      "slots": 7137,
+      "libc_rand_calls": 483,
+      "mode_0": 6654,
+      "descriptor_resolved": 7137,
+      "mode_1": 271,
+      "mode_2": 212,
+      "slots_with_unconsumed_source_fields": 270
+    },
+    "resources": {
+      "ExpeditionInfo": {
+        "encounters": 153,
+        "slots": 1140
+      },
+      "LevelInfo": {
+        "encounters": 552,
+        "slots": 4199
+      },
+      "RogInfo": {
+        "encounters": 86,
+        "slots": 688
+      },
+      "SmashInfo": {
+        "encounters": 89,
+        "slots": 711
+      },
+      "TowerInfo": {
+        "encounters": 92,
+        "slots": 399
+      }
+    },
+    "heap_bytes": 9841408,
+    "native_load_getcard_passed": true,
+    "battle_executed": false,
+    "runtime_card_producer_verified": false,
+    "random_input_policy": "每個有正總rate的原生隨機descriptor明示raw libc rand0；未生成seed/分布，未遍歷每個候選。"
+  },
+  "blocked_unconsumed_rune": {
+    "outer_card_rune_slots": 196,
+    "nested_random_card_rune_slots": 74,
+    "nested_random_card_candidate_rows": 154,
+    "total_distinct_slots": 270,
+    "affected_encounters": 34,
+    "nested_resources": {
+      "ExpeditionInfo": 27,
+      "SmashInfo": 47
+    },
+    "nested_slot_ids": [
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[49]/Battle[1]/card/3",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[49]/Battle[1]/card/4",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[49]/Battle[1]/card/5",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[49]/Battle[1]/card/7",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[50]/Battle[1]/card/4",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[50]/Battle[1]/card/7",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[51]/Battle[1]/card/0",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[51]/Battle[1]/card/3",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[51]/Battle[1]/card/6",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[100]/Battle[1]/card/3",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[100]/Battle[1]/card/4",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[100]/Battle[1]/card/5",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[100]/Battle[1]/card/7",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[101]/Battle[1]/card/4",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[101]/Battle[1]/card/7",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[102]/Battle[1]/card/0",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[102]/Battle[1]/card/3",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[102]/Battle[1]/card/6",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[151]/Battle[1]/card/3",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[151]/Battle[1]/card/4",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[151]/Battle[1]/card/5",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[151]/Battle[1]/card/7",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[152]/Battle[1]/card/4",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[152]/Battle[1]/card/7",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[153]/Battle[1]/card/0",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[153]/Battle[1]/card/3",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[153]/Battle[1]/card/6",
+      "encounter:SmashInfo:/Smash[1]/Level[65]/Battle[1]/card/5",
+      "encounter:SmashInfo:/Smash[1]/Level[65]/Battle[1]/card/7",
+      "encounter:SmashInfo:/Smash[1]/Level[66]/Battle[1]/card/3",
+      "encounter:SmashInfo:/Smash[1]/Level[66]/Battle[1]/card/4",
+      "encounter:SmashInfo:/Smash[1]/Level[66]/Battle[1]/card/5",
+      "encounter:SmashInfo:/Smash[1]/Level[66]/Battle[1]/card/7",
+      "encounter:SmashInfo:/Smash[1]/Level[67]/Battle[1]/card/0",
+      "encounter:SmashInfo:/Smash[1]/Level[68]/Battle[1]/card/1",
+      "encounter:SmashInfo:/Smash[1]/Level[68]/Battle[1]/card/5",
+      "encounter:SmashInfo:/Smash[1]/Level[69]/Battle[1]/card/1",
+      "encounter:SmashInfo:/Smash[1]/Level[69]/Battle[1]/card/5",
+      "encounter:SmashInfo:/Smash[1]/Level[70]/Battle[1]/card/2",
+      "encounter:SmashInfo:/Smash[1]/Level[71]/Battle[1]/card/0",
+      "encounter:SmashInfo:/Smash[1]/Level[71]/Battle[1]/card/1",
+      "encounter:SmashInfo:/Smash[1]/Level[71]/Battle[1]/card/4",
+      "encounter:SmashInfo:/Smash[1]/Level[72]/Battle[1]/card/4",
+      "encounter:SmashInfo:/Smash[1]/Level[72]/Battle[1]/card/5",
+      "encounter:SmashInfo:/Smash[1]/Level[72]/Battle[1]/card/7",
+      "encounter:SmashInfo:/Smash[1]/Level[73]/Battle[1]/card/4",
+      "encounter:SmashInfo:/Smash[1]/Level[73]/Battle[1]/card/7",
+      "encounter:SmashInfo:/Smash[1]/Level[74]/Battle[1]/card/5",
+      "encounter:SmashInfo:/Smash[1]/Level[75]/Battle[1]/card/7",
+      "encounter:SmashInfo:/Smash[1]/Level[76]/Battle[1]/card/7",
+      "encounter:SmashInfo:/Smash[1]/Level[77]/Battle[1]/card/0",
+      "encounter:SmashInfo:/Smash[1]/Level[77]/Battle[1]/card/5",
+      "encounter:SmashInfo:/Smash[1]/Level[78]/Battle[1]/card/0",
+      "encounter:SmashInfo:/Smash[1]/Level[78]/Battle[1]/card/3",
+      "encounter:SmashInfo:/Smash[1]/Level[78]/Battle[1]/card/6",
+      "encounter:SmashInfo:/Smash[1]/Level[79]/Battle[1]/card/3",
+      "encounter:SmashInfo:/Smash[1]/Level[79]/Battle[1]/card/5",
+      "encounter:SmashInfo:/Smash[1]/Level[80]/Battle[1]/card/4",
+      "encounter:SmashInfo:/Smash[1]/Level[80]/Battle[1]/card/6",
+      "encounter:SmashInfo:/Smash[1]/Level[81]/Battle[1]/card/1",
+      "encounter:SmashInfo:/Smash[1]/Level[81]/Battle[1]/card/3",
+      "encounter:SmashInfo:/Smash[1]/Level[81]/Battle[1]/card/4",
+      "encounter:SmashInfo:/Smash[1]/Level[82]/Battle[1]/card/5",
+      "encounter:SmashInfo:/Smash[1]/Level[82]/Battle[1]/card/6",
+      "encounter:SmashInfo:/Smash[1]/Level[83]/Battle[1]/card/5",
+      "encounter:SmashInfo:/Smash[1]/Level[83]/Battle[1]/card/7",
+      "encounter:SmashInfo:/Smash[1]/Level[84]/Battle[1]/card/5",
+      "encounter:SmashInfo:/Smash[1]/Level[85]/Battle[1]/card/2",
+      "encounter:SmashInfo:/Smash[1]/Level[86]/Battle[1]/card/4",
+      "encounter:SmashInfo:/Smash[1]/Level[86]/Battle[1]/card/7",
+      "encounter:SmashInfo:/Smash[1]/Level[87]/Battle[1]/card/1",
+      "encounter:SmashInfo:/Smash[1]/Level[87]/Battle[1]/card/4",
+      "encounter:SmashInfo:/Smash[1]/Level[88]/Battle[1]/card/1",
+      "encounter:SmashInfo:/Smash[1]/Level[89]/Battle[1]/card/4"
+    ],
+    "affected_encounter_ids": [
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[100]/Battle[1]",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[101]/Battle[1]",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[102]/Battle[1]",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[151]/Battle[1]",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[152]/Battle[1]",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[153]/Battle[1]",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[49]/Battle[1]",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[50]/Battle[1]",
+      "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[51]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[65]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[66]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[67]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[68]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[69]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[70]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[71]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[72]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[73]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[74]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[75]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[76]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[77]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[78]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[79]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[80]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[81]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[82]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[83]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[84]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[85]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[86]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[87]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[88]/Battle[1]",
+      "encounter:SmashInfo:/Smash[1]/Level[89]/Battle[1]"
+    ],
+    "policy": "即使caller提供rune0，來源未消費rune仍阻擋experimental Card建立；raw原文完整保存。"
+  },
+  "final_native_cases": [
+    {
+      "category": "fixed",
+      "encounter_id": "encounter:TowerInfo:/Tower[1]/Level[1]/Battle[1]",
+      "source": {
+        "file": "E:\\sanguo-you-ruhe\\outputs\\native-legacy-encounter-20261031\\run003\\case-1.json.gz",
+        "bytes": 13700,
+        "sha256": "c62e7ada9bffb0c9253fa12868678e10fd99eb55101a0830c2745bd949f3c145"
+      },
+      "native_end": true,
+      "replay_equal": true,
+      "microsteps": 69,
+      "initialization_rand_values": [],
+      "initialization_rand_calls": [],
+      "bridge_inputs": [
+        {
+          "card_id": 283,
+          "level": 60,
+          "stars": 1,
+          "blessing1": 0,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 283,
+          "level": 60,
+          "stars": 1,
+          "blessing1": 0,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 256,
+          "level": 60,
+          "stars": 2,
+          "blessing1": 0,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 257,
+          "level": 60,
+          "stars": 2,
+          "blessing1": 0,
+          "blessing2": 0,
+          "skin": 0
+        }
+      ],
+      "bridge_source": {
+        "description": "Synthetic six-field bridge and sides; rune/skin0 explicit; Card592 used as player only to exercise victory condition, not legal ownership/stage/carryover payload"
+      },
+      "special_info_source": null,
+      "down_win": false,
+      "condition_success": false,
+      "native_final_turn": 8,
+      "runtime_card_producer_verified": false,
+      "executors": {
+        "native_battle_sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+        "native_oracle_sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+      }
+    },
+    {
+      "category": "random_card",
+      "encounter_id": "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[29]/Battle[1]",
+      "source": {
+        "file": "E:\\sanguo-you-ruhe\\outputs\\native-legacy-encounter-20261031\\run003\\case-2.json.gz",
+        "bytes": 29814,
+        "sha256": "9b0c31a9fb8779c8e6f97d63a05329b4d4ca3bb5ba925c4bd91bc7352837ee22"
+      },
+      "native_end": true,
+      "replay_equal": true,
+      "microsteps": 108,
+      "initialization_rand_values": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "initialization_rand_calls": [
+        {
+          "index": 0,
+          "value": 10,
+          "return_va": "0xa4fdfc",
+          "instance_id": "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[29]/Battle[1]/card/0"
+        },
+        {
+          "index": 1,
+          "value": 10,
+          "return_va": "0xa4fdfc",
+          "instance_id": "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[29]/Battle[1]/card/1"
+        },
+        {
+          "index": 2,
+          "value": 10,
+          "return_va": "0xa4fdfc",
+          "instance_id": "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[29]/Battle[1]/card/2"
+        },
+        {
+          "index": 3,
+          "value": 10,
+          "return_va": "0xa4fdfc",
+          "instance_id": "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[29]/Battle[1]/card/3"
+        },
+        {
+          "index": 4,
+          "value": 10,
+          "return_va": "0xa4fdfc",
+          "instance_id": "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[29]/Battle[1]/card/4"
+        },
+        {
+          "index": 5,
+          "value": 10,
+          "return_va": "0xa4fdfc",
+          "instance_id": "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[29]/Battle[1]/card/6"
+        },
+        {
+          "index": 6,
+          "value": 10,
+          "return_va": "0xa4fdfc",
+          "instance_id": "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[29]/Battle[1]/card/7"
+        }
+      ],
+      "bridge_inputs": [
+        {
+          "card_id": 12,
+          "level": 130,
+          "stars": 5,
+          "blessing1": 2207,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 11,
+          "level": 130,
+          "stars": 5,
+          "blessing1": 2247,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 18,
+          "level": 130,
+          "stars": 5,
+          "blessing1": 2248,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 30,
+          "level": 130,
+          "stars": 5,
+          "blessing1": 2199,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 10,
+          "level": 130,
+          "stars": 5,
+          "blessing1": 2242,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 26,
+          "level": 130,
+          "stars": 5,
+          "blessing1": 2243,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 106,
+          "level": 130,
+          "stars": 4,
+          "blessing1": 2158,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 112,
+          "level": 130,
+          "stars": 4,
+          "blessing1": 2158,
+          "blessing2": 0,
+          "skin": 0
+        }
+      ],
+      "bridge_source": {
+        "description": "Synthetic six-field bridge and sides; rune/skin0 explicit; Card592 used as player only to exercise victory condition, not legal ownership/stage/carryover payload"
+      },
+      "special_info_source": null,
+      "down_win": false,
+      "condition_success": false,
+      "native_final_turn": 12,
+      "runtime_card_producer_verified": false,
+      "executors": {
+        "native_battle_sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+        "native_oracle_sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+      }
+    },
+    {
+      "category": "random_inscription",
+      "encounter_id": "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[18]/Battle[1]",
+      "source": {
+        "file": "E:\\sanguo-you-ruhe\\outputs\\native-legacy-encounter-20261031\\run003\\case-3.json.gz",
+        "bytes": 30314,
+        "sha256": "0d26ef7ea8f02144f3a4cd5ee032b5ea85f841e16aee6a868499b90dcde5993f"
+      },
+      "native_end": true,
+      "replay_equal": true,
+      "microsteps": 111,
+      "initialization_rand_values": [
+        10
+      ],
+      "initialization_rand_calls": [
+        {
+          "index": 0,
+          "value": 10,
+          "return_va": "0xa4fdac",
+          "instance_id": "encounter:ExpeditionInfo:/Expedition[1]/ExpeditionLevels[1]/Level[18]/Battle[1]/card/7"
+        }
+      ],
+      "bridge_inputs": [
+        {
+          "card_id": 34,
+          "level": 95,
+          "stars": 5,
+          "blessing1": 2119,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 40,
+          "level": 95,
+          "stars": 5,
+          "blessing1": 2199,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 219,
+          "level": 95,
+          "stars": 3,
+          "blessing1": 2250,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 30,
+          "level": 95,
+          "stars": 5,
+          "blessing1": 2179,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 130,
+          "level": 95,
+          "stars": 4,
+          "blessing1": 2058,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 122,
+          "level": 95,
+          "stars": 4,
+          "blessing1": 2193,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 121,
+          "level": 95,
+          "stars": 4,
+          "blessing1": 2148,
+          "blessing2": 0,
+          "skin": 0
+        },
+        {
+          "card_id": 25,
+          "level": 95,
+          "stars": 5,
+          "blessing1": 2249,
+          "blessing2": 0,
+          "skin": 0
+        }
+      ],
+      "bridge_source": {
+        "description": "Synthetic six-field bridge and sides; rune/skin0 explicit; Card592 used as player only to exercise victory condition, not legal ownership/stage/carryover payload"
+      },
+      "special_info_source": null,
+      "down_win": false,
+      "condition_success": false,
+      "native_final_turn": 10,
+      "runtime_card_producer_verified": false,
+      "executors": {
+        "native_battle_sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+        "native_oracle_sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+      }
+    },
+    {
+      "category": "special_victory",
+      "encounter_id": "encounter:TowerInfo:/Tower[1]/Level[19]/Battle[1]",
+      "source": {
+        "file": "E:\\sanguo-you-ruhe\\outputs\\native-legacy-encounter-20261031\\run003\\case-4.json.gz",
+        "bytes": 30181,
+        "sha256": "8738b628af19826c1d20be2ebd226abe967289db15f74aa9ca9e81fd0c37dcee"
+      },
+      "native_end": true,
+      "replay_equal": true,
+      "microsteps": 282,
+      "initialization_rand_values": [],
+      "initialization_rand_calls": [],
+      "bridge_inputs": [],
+      "bridge_source": {
+        "description": "Synthetic six-field bridge and sides; rune/skin0 explicit; Card592 used as player only to exercise victory condition, not legal ownership/stage/carryover payload"
+      },
+      "special_info_source": {
+        "member": "assets/config/TowerInfo.xml",
+        "node_path": "/Tower[1]/Level[19]/SpecialInfo[1]"
+      },
+      "down_win": true,
+      "condition_success": true,
+      "native_final_turn": 15,
+      "runtime_card_producer_verified": false,
+      "executors": {
+        "native_battle_sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+        "native_oracle_sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+      }
+    }
+  ],
+  "tests": {
+    "source": {
+      "file": "outputs\\native-legacy-run003-tests.log",
+      "bytes": 1966,
+      "sha256": "0c8d83e2a89d4c289e4433ef5df22c2852fb5f293c4eb48133804aeb25d06e08"
+    },
+    "total": 10,
+    "passed": 10,
+    "skipped": 0,
+    "real_vm_integration_cases": 4,
+    "exact_replays": 4,
+    "summary_source": {
+      "file": "outputs\\native-legacy-encounter-20261031\\run003\\summary.json",
+      "bytes": 1824,
+      "sha256": "68f89fb70602a4c25394924e0c56027ba9b79f5c16aeab583205a29592bbc3ef"
+    },
+    "command": "PYTHONPATH=src;outputs/native-oracle-deps SANGUO_NATIVE_LIBRARY=<frozen ELF> python -X utf8 -m unittest discover -s tests -p test_native_encounter.py -v"
+  },
+  "preserved_attempts": {
+    "run001_failure": {
+      "source": {
+        "file": "outputs\\native-legacy-encounter-20261031\\run001\\failure.json",
+        "bytes": 2471,
+        "sha256": "dabd0c617ad298eccece21d0a47246e8ae8d2a17f22a498e70d2ebd1c66936ff"
+      },
+      "log": {
+        "file": "outputs\\native-legacy-run001.log",
+        "bytes": 2342,
+        "sha256": "24df9271e65ea5937212bf389f339cb7cca8d50bdc92ebeac1b4b85350ca829e"
+      },
+      "status": "failed_closed_no_usable_battle",
+      "reason": "LevelInfo整份XML在SpecialInfo路徑的deleting destructor超過base預設2M instruction budget。"
+    },
+    "run002_interim": [
+      {
+        "case": "fixed",
+        "source": {
+          "file": "outputs\\native-legacy-encounter-20261031\\run002\\fixed.json.gz",
+          "bytes": 10926,
+          "sha256": "ab9974432cb99135582cb9c57401da8f817c3d043522643995e48fae1d84c3f5"
+        },
+        "source_module_sha256": "db8ca54fc22dc194e278b97fe6b9fcaf6e121b07a918c3afed3369ed7619e735",
+        "native_end": true,
+        "replay_equal": true,
+        "microsteps": 33,
+        "status": "interim_before_nested_rune_guard_not_final_acceptance"
+      },
+      {
+        "case": "random_card",
+        "source": {
+          "file": "outputs\\native-legacy-encounter-20261031\\run002\\random_card.json.gz",
+          "bytes": 29677,
+          "sha256": "db411036b629282ce9b248e592e3418705c7f8fa327ce08a3d8f0f8e3602efc6"
+        },
+        "source_module_sha256": "db8ca54fc22dc194e278b97fe6b9fcaf6e121b07a918c3afed3369ed7619e735",
+        "native_end": true,
+        "replay_equal": true,
+        "microsteps": 108,
+        "status": "interim_before_nested_rune_guard_not_final_acceptance"
+      },
+      {
+        "case": "random_inscription",
+        "source": {
+          "file": "outputs\\native-legacy-encounter-20261031\\run002\\random_inscription.json.gz",
+          "bytes": 30193,
+          "sha256": "9b60e26944c29403a54fc77bb6869b0eb4210a6c1ca1a25f6a575e49ffac0f14"
+        },
+        "source_module_sha256": "db8ca54fc22dc194e278b97fe6b9fcaf6e121b07a918c3afed3369ed7619e735",
+        "native_end": true,
+        "replay_equal": true,
+        "microsteps": 111,
+        "status": "interim_before_nested_rune_guard_not_final_acceptance"
+      },
+      {
+        "case": "special_victory",
+        "source": {
+          "file": "outputs\\native-legacy-encounter-20261031\\run002\\special_victory.json.gz",
+          "bytes": 16651,
+          "sha256": "c85865a8adf2239d398b708eac2ec99a447d0b94f6077c868c48b9be45f1b227"
+        },
+        "source_module_sha256": "db8ca54fc22dc194e278b97fe6b9fcaf6e121b07a918c3afed3369ed7619e735",
+        "native_end": true,
+        "replay_equal": true,
+        "microsteps": 139,
+        "status": "interim_before_nested_rune_guard_not_final_acceptance"
+      }
+    ]
+  },
+  "xml_budget_extension": {
+    "identification_source": {
+      "file": "outputs\\native-legacy-encounter-20261031\\xml-target-identification.json",
+      "bytes": 234,
+      "sha256": "904922f73b5ef011c24ca1d79cec6394ad11329b2ec81c9ebe7ec11dc5183179"
+    },
+    "function_va": "0xbb6518",
+    "function_bytes": 36,
+    "function_sha256": "3e9d80aa8c40c0ca9b005515c9352a6538974057ec66e3826769df176bca8de3",
+    "limit": 20000000,
+    "policy": "僅該原生deleting destructor在未明示budget時擴為20M；明示更窄budget仍保留，其餘_call不變；不是override任何原生effect。",
+    "evidence": "run002固定LevelInfo完整對局及重播成功；最終unit另驗budget精確限定。"
+  },
+  "remaining_blockers": [
+    "未找到真正client/server CardLevelInfo→runtime Card最終producer，972正式legacy encounter保持blocked。",
+    "第二裝備槽rune、skin、雙方HP、兵法、turn/tape由實驗明示，不從缺值猜0/500/1，也不稱真關卡輸入。",
+    "196個固定rune與154個RandomCard候選rune未被legacy loader消費，涉及270卡位/34關，全部保留blocked。",
+    "遠征跨場HP/AT等carryover未建；四例只證孤立的明示實驗。",
+    "候選cache precedence/server equivalence仍未知；全部helper和四場native運行均不是live Verified。"
+  ],
+  "changes_boundary": {
+    "modified_frozen_sources": false,
+    "modified_official_data": false,
+    "modified_encounter_model_or_existing_coverage": false,
+    "native_effect_overrides": false,
+    "account_operation": false,
+    "commit_performed_by_this_agent": false
+  }
+}

@@ -54,7 +54,7 @@ Python IR目前只完整表達特定參數子case：34族有明確分支；快�
 
 獨立審核已找到並促成修正：有號HP解碼、資料import靜默0、strtod不支援格式假成功、最後一步誤判超限、半初始化失敗後繼續執行、零指令預算取消上限，以及未載卡池／銘文／兵法數值表的缺口。原生函數未被Python效果override；所有IO／ABI邊界和不支援範圍留在收據。
 
-最後完整軟體測試333項通過、0跳過；CLI範例也由最終程式完成205個microstep並保留runner指紋。資料驗證及SQLite重建通過。檔案雜湊、測試原始記錄與後續阻擋見[整合收據](../evidence/full-model-integration-20261031.json)。
+前批完整軟體測試333項通過、0跳過；CLI範例也由該批最終程式完成205個microstep並保留runner指紋。資料驗證及SQLite重建通過。檔案雜湊、測試原始記錄與後續阻擋見[整合收據](../evidence/full-model-integration-20261031.json)。
 
 「建構成功」「進入exec」「效果成功」「分支覆蓋」「實服校準」分開統計。243張各一種人工對手／星級／等級／亂數帶不等於全組合、全合法養成或所有分支已驗證。模型不輸出配隊推薦或遊戲積分推算。
 
@@ -81,6 +81,22 @@ python -m sanguo.game_catalog --manifest evidence/client-resources/runtime-cache
 輸出拒絕覆寫，完整結果保存後CLI只顯示摘要。原生後端缺依賴、表未初始化、輸入回查不符或未達終局均不回報完成。舊 `model-run/search/compare` 繼續作Python IR局部研究；[六卡舊版](executable-model.md)與720牌序排名屬歷史候選，不應作目前遊戲推薦。
 
 ## 持續工作與完成門檻
+
+### 2026-10-31接續：魔王覆寫與玩家限制
+
+新增[原生關卡生成](native-encounters.md)與`NativeEncounter`：972個legacy關卡、7137個descriptor均由真正`BattleInfo.load/getCard`完成回查，含212個RandomCard與271個隨機銘文卡位，有限libc返回值與戰鬥亂數帶分離。四類明示實驗bridge已完成原生對局及重播，含真正達成特殊勝利條件。這仍不是已找到client/server最終Card producer；972關的正式完整對局狀態保持blocked。
+
+進一步找到154個RandomCard候選另帶rune，而此legacy loader不讀。新wrapper將其74個卡位，連同196個外層rune卡位，共270個卡位／34關保留阻擋，不能自動補成rune0。大型LevelInfo XML清理曾超出2M指令預算，原失敗保留；只對具固定雜湊的XML刪除解構子提供20M有限預算，原始戰鬥函數與原core未改。
+
+新增[魔王初始化](native-boss-initialization.md)及`NativeBossBattle`，將三條原生response producer的欄位明示綁定到原始`initPlayers`。原包／快取候選共8個完整人工對局，從配置checkpoint重建後trace及觀測一致。這使有來源的tuple可以運算；20筆XML配置仍缺真正response欄位，不能把`baseHP`當當前血量。新證據也更正舊producer文字：覆寫的是currentHP及HPBase，maxHP保持原卡值。
+
+新增[玩家養成／裝備約束](native-loadout-legality.md)及[LoadoutModel](../src/sanguo/loadout_model.py)，檢查明示evolve的等級上限、配置養成／星數上限、造型對卡與滿星、銘文／符文分類及各自門檻，並提供兩個有方向的原生衝突查詢。未知evolve不借六欄makeInfo的0；JSON `bless`不等同銘文技能槽。檢查通過也維持持有與實服合法性Unknown。
+
+快取新增rare9銘文與rare3符文依凍結UI都需evolve8，但同一快照MaxEvolveTimes仍為7。保留此候選版本衝突，不能為讓新項目通過就放寬上限，也不能外推伺服器永遠不可用。
+
+實卡完整初始化仍缺一項具體核對：玩家JSON的evolve會由Card複製到BattleCard；六欄makeInfo沒有傳該欄。不能以人工對局的0冒充帳號實例。現有審核未見JSON `bless`直接進AT／HP基值，但所有效果是否讀evolve與配隊成本仍須追蹤；目前不把六欄測試輸入稱為完整帳號模型。
+
+本次三個新模組的29項針對性測試全部通過、0跳過，含真正原生整合；原core與既有關卡底帳未改。獨立審核指出的造型滿星漏檢已補入回歸。版本、來源／測試雜湊、人工限制算例及仍缺的完整驗收見[接續整合收據](../evidence/full-model-continuation-20261031.json)。本次沒有重跑未變更的前批333項，不將兩批數字冒稱一次新的完整suite。
 
 目前接續任務為app內heartbeat「三國完整建模與獨立審核」，每30分鐘在本對話接續。狀態不變時保持安靜；重要完成、失敗或確需外部資訊才通知。完成仍以[完整模型契約](full-model-contract.md)及最新實證為準，不因已跑通全圖鑑就停止其餘建模。
 

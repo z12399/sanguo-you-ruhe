@@ -8,6 +8,8 @@
 
 這張正式規則表的Unknown不代表沒有包內機制依據。目前已接通原生戰鬥核心及全部243個圖鑑列名ID的人工對局；新成果保存於`evidence/`與`models/`，尚未使29項正式規則升為實服Verified。主要模型、適用版本與未完工作見[全遊戲模型](full-game-model.md)。
 
+接續加入[原生關卡生成](native-encounters.md)、[魔王response覆寫](native-boss-initialization.md)及[玩家養成／裝備約束](native-loadout-legality.md)。972關的descriptor已可執行，但最終producer、部分rune及實際response仍有缺口。魔王第三值覆寫currentHP與HPBase，並非maxHP；玩家evolve來源、滿星與兩類裝備門檻分開建模。這些指定版本的原生／配置證據沒有自動驗證實服、持有卡或配隊合法性。
+
 | 規則 ID | 待確認問題 | 狀態 |
 | --- | --- | --- |
 | `rule:initial_state` | 初始生命、城池、待命區、資源及先手如何初始化？ | Unknown |

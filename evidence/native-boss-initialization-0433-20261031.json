@@ -1,0 +1,3848 @@
+{
+  "schema_version": "1.0",
+  "kind": "native_boss_initialization_partial_binding",
+  "acquired_at": "2026-10-31",
+  "scope": {
+    "platform": "android",
+    "package": "org.longs.cardgame.google",
+    "native_release": "0.43.3/102",
+    "native_status": "packaged_not_live",
+    "game_validated": false,
+    "cache_candidate_effective_search_path_verified": false,
+    "server_equivalence_verified": false
+  },
+  "library": {
+    "local_locator": "E:\\sanguo-you-ruhe-local\\apk-resources\\native-static-20261031-2m6aobg0\\libMyGame.so",
+    "bytes": 19307264,
+    "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "binary_committed": false
+  },
+  "executor_sources": {
+    "native_battle_sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+    "native_boss_sha256": "60f045d298fe1332a5ea5f904f0725bbc85ded4622851970eaf7c99734532c6a",
+    "native_oracle_sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+  },
+  "tests": {
+    "file": "tests/test_native_boss.py",
+    "bytes": 6262,
+    "sha256": "0822f21230c3121994be73d7ba3ca4023c3761d2c5959de39a91ba13f21bff52",
+    "passed": 10,
+    "actual_native_integration_tests": 4,
+    "run_log": {
+      "file": "outputs/native-boss-test-run-002.txt",
+      "bytes": 1513,
+      "sha256": "80ec3d4d177eb4c2480c27e0322a6b54c62b818749d9ae8241136a067696b3ae"
+    }
+  },
+  "reproduction_runner": {
+    "file": "outputs/native-boss-regression-20261031.py",
+    "bytes": 5430,
+    "sha256": "04739d29ad811f149daeb0ca71eb5d90a0c8006395d5d29dc01f5bbce12f197f"
+  },
+  "preserved_failed_probe": {
+    "file": "outputs/native-boss-test-attempt-001.txt",
+    "bytes": 11217,
+    "sha256": "a7af0fe140cb1c399b0c8ab0d040715783430d6f524cbc71a9e09ea7b6470c84"
+  },
+  "functions": [
+    {
+      "va": "0x7c0a60",
+      "symbol": "_ZN15CardBattleLayer14onWebBossStartEP8Response",
+      "bytes": 3792,
+      "file_offset": 8129120,
+      "sha256": "89f7086fa67f0c7c75f57200c9c350ea0827093fb7bc9f12533de3360d244d64"
+    },
+    {
+      "va": "0x7c19c4",
+      "symbol": "_ZN15CardBattleLayer19onWebGuildBossStartEP8Response",
+      "bytes": 3824,
+      "file_offset": 8133060,
+      "sha256": "349df37867ca0c8fa18a0220ca8b63ad8bb2eec5009788ce3f131862e66ac5b8"
+    },
+    {
+      "va": "0x7c87c0",
+      "symbol": "_ZN15CardBattleLayer23onWebGuildInstanceStartEP8Response",
+      "bytes": 3308,
+      "file_offset": 8161216,
+      "sha256": "9f9fc8d14814eed36623bdc8f72e205330fe9245f9d29bbe4de533142b26ab9c"
+    },
+    {
+      "va": "0x9d6c88",
+      "symbol": "_ZN11BattleLogic11initPlayersERKNSt6__ndk16vectorI4CardNS0_9allocatorIS2_EEEES7_iii",
+      "bytes": 224,
+      "file_offset": 10316936,
+      "sha256": "40ae86beefeba939c4e335fc0ad3ed0c768c95274a7a34f9a1356f02834d498c"
+    },
+    {
+      "va": "0x9d6d68",
+      "symbol": "_ZN11BattleLogic13setBossBattleEiii",
+      "bytes": 28,
+      "file_offset": 10317160,
+      "sha256": "313d4fdfc818ee780c50562f77789e32af28c60cc6da5994edd64f47cd93ab59"
+    },
+    {
+      "va": "0x9d70d4",
+      "symbol": "_ZN11BattleLogic10getBossPosEv",
+      "bytes": 8,
+      "file_offset": 10318036,
+      "sha256": "96907067fcf1f0f92a64ad5b4f6ac39cae65f2312486c4abdf79e771a70fbafe"
+    },
+    {
+      "va": "0x9d70dc",
+      "symbol": "_ZN11BattleLogic9getBossHpEv",
+      "bytes": 8,
+      "file_offset": 10318044,
+      "sha256": "0471b33ab0983b843889248d4e9bd2f02e4d575679dc5668cc0ef6ea9dd367b5"
+    },
+    {
+      "va": "0x9d8980",
+      "symbol": "_ZN11BattleLogic11checkBossHpEv",
+      "bytes": 188,
+      "file_offset": 10324352,
+      "sha256": "8a2361bc4a670418cfbe7bdb24b2356e5d4356e3ce8e3c426e2b1670127a117f"
+    },
+    {
+      "va": "0x9db25c",
+      "symbol": "_ZN10BattleCard9getAttackEv",
+      "bytes": 16,
+      "file_offset": 10334812,
+      "sha256": "09417fcde7854204a91cbf017adaf7089f898a57bd664d43a2771777b9f81717"
+    },
+    {
+      "va": "0x9db274",
+      "symbol": "_ZN10BattleCard5getHPEv",
+      "bytes": 8,
+      "file_offset": 10334836,
+      "sha256": "f8624d7969562f5af832d5fa8165f1b9a9c7227f539e1974b5c0f43ad37c509a"
+    },
+    {
+      "va": "0x9db27c",
+      "symbol": "_ZN10BattleCard9getHPBaseEv",
+      "bytes": 8,
+      "file_offset": 10334844,
+      "sha256": "51ad21e2fe8bdc1b8da0dd7eebed4fae933778faba29638c1f4d49978f42bada"
+    },
+    {
+      "va": "0x9db284",
+      "symbol": "_ZN10BattleCard8getMaxHPEv",
+      "bytes": 8,
+      "file_offset": 10334852,
+      "sha256": "2dbd2746adc93b8fb228e003c62604b638835691df1fd2ae4b6b8c913295f847"
+    },
+    {
+      "va": "0xa087ac",
+      "symbol": "_ZN12BattlePlayerC1ERKNSt6__ndk16vectorI4CardNS0_9allocatorIS2_EEEEP11BattleLogicbiii",
+      "bytes": 932,
+      "file_offset": 10520492,
+      "sha256": "715d6069ba0007bebed119156121121e554c422352ee574a64b20ad0361585e0"
+    },
+    {
+      "va": "0xa228bc",
+      "symbol": "_ZN25GuildInstanceDetailConfig4loadEPKN8tinyxml210XMLElementE",
+      "bytes": 1112,
+      "file_offset": 10627260,
+      "sha256": "4872d69980d4c432244d780dac51e0de5f7cb88c582accfb535bda44f58b146f"
+    },
+    {
+      "va": "0xa26a30",
+      "symbol": "_ZN12BossShowInfo4loadEPKN8tinyxml210XMLElementE",
+      "bytes": 1424,
+      "file_offset": 10644016,
+      "sha256": "b1c2db8979f1a1cbbc35c45dbcce06264376534a4795edf82f28a832e5e76572"
+    },
+    {
+      "va": "0xa5060c",
+      "symbol": "_ZN8BossInfo5parseEP15SocketPackageIn",
+      "bytes": 180,
+      "file_offset": 10814988,
+      "sha256": "50c94cb812c8005dc09be55813b571ed0a3f07acb78cb1b8b475768948a7ade4"
+    },
+    {
+      "va": "0xa65e10",
+      "symbol": "_ZN22MessageReturnBossStart5parseEP15SocketPackageIn",
+      "bytes": 192,
+      "file_offset": 10903056,
+      "sha256": "af5123ed6f9a4d0204b61519e9b9bdcf4505e7c903a731760aae3bd8ec7bc420"
+    },
+    {
+      "va": "0xa66d30",
+      "symbol": "_ZN27MessageReturnGuildBossStart5parseEP15SocketPackageIn",
+      "bytes": 184,
+      "file_offset": 10906928,
+      "sha256": "4cf1d2498e1391a31d76761975b83c978c076a764b7245415695798eed487dc6"
+    },
+    {
+      "va": "0xa71cc0",
+      "symbol": "_ZN31MessageReturnGuildInstanceStart5parseEP15SocketPackageIn",
+      "bytes": 216,
+      "file_offset": 10951872,
+      "sha256": "efa0ac6dd39d30c6e76d52ae233aa08dcdeab148b328f77af8e5125ce8d1936a"
+    }
+  ],
+  "observations": [
+    {
+      "id": "native:boss_response_tuple_producers",
+      "status": "code_derived",
+      "conclusion": "三條開戰consumer都從收到的Response取tuple；SpecialBoss重複+18，GuildBoss取+14/+27c/+280，GuildInstance取+14/+18/+1c。這不是XML baseHP到當前response HP的生成規則。",
+      "anchors": [
+        "0x7c0ca8..0x7c0cbc",
+        "0x7c1cfc..0x7c1d14",
+        "0x7c8a04..0x7c8a18"
+      ],
+      "socket_parser_anchors": [
+        "0xa65e8c..0xa65ebc",
+        "0xa66dac..0xa66dd4",
+        "0xa71d0c..0xa71d4c",
+        "BossInfo0xa50668/80"
+      ]
+    },
+    {
+      "id": "native:boss_current_and_base_hp_correction",
+      "status": "native_executed_and_code_derived",
+      "supersedes": {
+        "file": "evidence/encounter-producers-0433-20261031.json",
+        "observation": "native:boss_override_tuple",
+        "scope": "僅修正第三int覆寫current/maxHP的誤標；來源原件不改"
+      },
+      "conclusion": "0xa089c8只寫+84 currentHP及+88 HPBase，+8c maxHP保留建構值；AT不變。7777輸入得到current7777/base7777/max1000000000/AT1300。",
+      "anchors": [
+        "0xa089b8..0xa089c8",
+        "getHP0x9db274",
+        "getHPBase0x9db27c",
+        "getMaxHP0x9db284"
+      ],
+      "failed_hypothesis": "首版wrapper假設maxHP也等於7777，回查失敗；保留失敗輸出後更正getter標記，沒有修改nativecode或放行差異。"
+    },
+    {
+      "id": "native:boss_tracking_and_position",
+      "status": "native_executed_and_code_derived",
+      "conclusion": "position按原始vector前向零起始索引選卡；第二int初存logic+2c並作非負gate，第三存+30。checkBossHp後把+2c更新為max(bossflag敵卡HP,0)。",
+      "anchors": [
+        "0xa08898..0xa088dc",
+        "0x9d6ca0..0x9d6ccc",
+        "0x9d89fc..0x9d8a0c"
+      ],
+      "probe": "不同第二/第三值9001/7777，完整native trace觀測tracked9001→7777；未憑名稱稱baseHP/currentHP。"
+    },
+    {
+      "id": "native:boss_subclass_checkpoint",
+      "status": "native_executed",
+      "conclusion": "凍結NativeBattle.checkpoint動態deepcopy self.__dict__全部主機欄位(排除oracle/provider)；子類boss input/baselines/readbacks/counter/instance/inprogress全覆蓋。8case均configCP後重建Cards/初始化/run再還原重做，完整state與observations相等，counter每例1。",
+      "source": {
+        "file": "src/sanguo/native_battle.py",
+        "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+      }
+    },
+    {
+      "id": "native:mode_xml_response_boundary",
+      "status": "partially_bound",
+      "conclusion": "原包/快取候選各20mode instance均列required offsets；XML-only automatic_tuple=null。可執行明示response-field的原生初始化，不能宣稱20筆可自行還原當前server對局。GuildBoss limit consumer取getBossShowInfo而非GuildBoss表，選中ID亦需外部狀態。",
+      "blocked_instance_count_per_manifest": 20,
+      "not_inferred": [
+        "response HP from XML baseHP",
+        "effectParam bonus skills",
+        "mode score/rewards",
+        "server-selected actual card vector"
+      ]
+    }
+  ],
+  "mode_requirements": {
+    "packaged": {
+      "source": {
+        "file": "outputs/native-boss-20261031/run-001/packaged-mode-requirements.json.gz",
+        "bytes": 1205,
+        "sha256": "91aa3a3a3cee2504aae0ab3917eff30eb41e31a01f6903272332c410caa3001d"
+      },
+      "manifest": "evidence/client-resources/game-google-0.43.3/manifest.json",
+      "configured_instances": [
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:GuildBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]",
+          "limit_turn_binding": "onWebGuildBossStart selects BossShowInfoManager.getBossShowInfo; selected SpecialBoss config ID remains external input",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/GuildBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 500000000,
+                "bossPos": 0,
+                "effectParam": 3,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x27c",
+            "0x280"
+          ],
+          "resource": "GuildBossLevelInfo",
+          "response_producer": "guild_boss_response",
+          "source": {
+            "member": "assets/config/GuildBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:GuildBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]",
+          "limit_turn_binding": "onWebGuildBossStart selects BossShowInfoManager.getBossShowInfo; selected SpecialBoss config ID remains external input",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/GuildBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 500000000,
+                "bossPos": 0,
+                "effectParam": 3,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x27c",
+            "0x280"
+          ],
+          "resource": "GuildBossLevelInfo",
+          "response_producer": "guild_boss_response",
+          "source": {
+            "member": "assets/config/GuildBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[1]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/GuildInstanceLevelInfo.xml",
+                "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[1]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 5000000,
+                "bossPos": 4,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18",
+            "0x1c"
+          ],
+          "resource": "GuildInstanceLevelInfo",
+          "response_producer": "guild_instance_response",
+          "source": {
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[1]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[2]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/GuildInstanceLevelInfo.xml",
+                "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[2]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 7500000,
+                "bossPos": 4,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18",
+            "0x1c"
+          ],
+          "resource": "GuildInstanceLevelInfo",
+          "response_producer": "guild_instance_response",
+          "source": {
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[2]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[3]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/GuildInstanceLevelInfo.xml",
+                "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[3]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 10000000,
+                "bossPos": 4,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18",
+            "0x1c"
+          ],
+          "resource": "GuildInstanceLevelInfo",
+          "response_producer": "guild_instance_response",
+          "source": {
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[3]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[4]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/GuildInstanceLevelInfo.xml",
+                "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[4]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 15000000,
+                "bossPos": 4,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18",
+            "0x1c"
+          ],
+          "resource": "GuildInstanceLevelInfo",
+          "response_producer": "guild_instance_response",
+          "source": {
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[4]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[5]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/GuildInstanceLevelInfo.xml",
+                "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[5]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 20000000,
+                "bossPos": 0,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18",
+            "0x1c"
+          ],
+          "resource": "GuildInstanceLevelInfo",
+          "response_producer": "guild_instance_response",
+          "source": {
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[5]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[6]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/GuildInstanceLevelInfo.xml",
+                "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[6]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 50000000,
+                "bossPos": 0,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18",
+            "0x1c"
+          ],
+          "resource": "GuildInstanceLevelInfo",
+          "response_producer": "guild_instance_response",
+          "source": {
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[6]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 1000000000,
+                "bossPos": 0,
+                "effectParam": 5,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 1000000000,
+                "bossPos": 0,
+                "effectParam": 8,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[3]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[3]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 2000000000,
+                "bossPos": 1,
+                "effectParam": 5,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[3]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[4]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[4]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 2000000000,
+                "bossPos": 0,
+                "effectParam": 8,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[4]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[5]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[5]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 1000000000,
+                "bossPos": 0,
+                "effectParam": 5,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[5]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[6]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[6]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 1000000000,
+                "bossPos": 0,
+                "effectParam": 8,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[6]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[7]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[7]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 1000000000,
+                "bossPos": 1,
+                "effectParam": 5,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[7]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[8]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[8]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 1000000000,
+                "bossPos": 2,
+                "effectParam": 8,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[8]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[9]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[9]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 1000000000,
+                "bossPos": 0,
+                "effectParam": 5,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[9]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[10]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[10]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 1000000000,
+                "bossPos": 0,
+                "effectParam": 8,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[10]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[11]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[11]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 1000000000,
+                "bossPos": 0,
+                "effectParam": 5,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[11]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "hot_update_included": false,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3",
+            "server": null,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[12]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[12]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 1000000000,
+                "bossPos": 0,
+                "effectParam": 8,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[12]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        }
+      ],
+      "xml_only_ready_count": 0
+    },
+    "cache_candidate": {
+      "source": {
+        "file": "outputs/native-boss-20261031/run-001/cache_candidate-mode-requirements.json.gz",
+        "bytes": 1328,
+        "sha256": "bdcd9c5a59e5fdb115f3e2bd167690b2f1e8e3da12ead6d4ee6958a3be6c004f"
+      },
+      "manifest": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "configured_instances": [
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:GuildBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]",
+          "limit_turn_binding": "onWebGuildBossStart selects BossShowInfoManager.getBossShowInfo; selected SpecialBoss config ID remains external input",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/GuildBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 500000000,
+                "bossPos": 0,
+                "effectParam": 3,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x27c",
+            "0x280"
+          ],
+          "resource": "GuildBossLevelInfo",
+          "response_producer": "guild_boss_response",
+          "source": {
+            "member": "assets/config/GuildBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:GuildBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]",
+          "limit_turn_binding": "onWebGuildBossStart selects BossShowInfoManager.getBossShowInfo; selected SpecialBoss config ID remains external input",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/GuildBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 500000000,
+                "bossPos": 0,
+                "effectParam": 3,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x27c",
+            "0x280"
+          ],
+          "resource": "GuildBossLevelInfo",
+          "response_producer": "guild_boss_response",
+          "source": {
+            "member": "assets/config/GuildBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[1]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/GuildInstanceLevelInfo.xml",
+                "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[1]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 5000000,
+                "bossPos": 4,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18",
+            "0x1c"
+          ],
+          "resource": "GuildInstanceLevelInfo",
+          "response_producer": "guild_instance_response",
+          "source": {
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[1]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[2]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/GuildInstanceLevelInfo.xml",
+                "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[2]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 7500000,
+                "bossPos": 4,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18",
+            "0x1c"
+          ],
+          "resource": "GuildInstanceLevelInfo",
+          "response_producer": "guild_instance_response",
+          "source": {
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[2]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[3]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/GuildInstanceLevelInfo.xml",
+                "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[3]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 10000000,
+                "bossPos": 4,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18",
+            "0x1c"
+          ],
+          "resource": "GuildInstanceLevelInfo",
+          "response_producer": "guild_instance_response",
+          "source": {
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[3]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[4]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/GuildInstanceLevelInfo.xml",
+                "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[4]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 15000000,
+                "bossPos": 4,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18",
+            "0x1c"
+          ],
+          "resource": "GuildInstanceLevelInfo",
+          "response_producer": "guild_instance_response",
+          "source": {
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[4]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[5]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/GuildInstanceLevelInfo.xml",
+                "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[5]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 20000000,
+                "bossPos": 0,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18",
+            "0x1c"
+          ],
+          "resource": "GuildInstanceLevelInfo",
+          "response_producer": "guild_instance_response",
+          "source": {
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[5]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[6]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/GuildInstanceLevelInfo.xml",
+                "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[6]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 50000000,
+                "bossPos": 0,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18",
+            "0x1c"
+          ],
+          "resource": "GuildInstanceLevelInfo",
+          "response_producer": "guild_instance_response",
+          "source": {
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[6]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 1000000000,
+                "bossPos": 0,
+                "effectParam": 5,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 1000000000,
+                "bossPos": 0,
+                "effectParam": 8,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[3]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[3]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 500000000,
+                "bossPos": 0,
+                "effectParam": 5,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[3]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[4]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[4]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 500000000,
+                "bossPos": 0,
+                "effectParam": 8,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[4]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[5]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[5]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 1000000000,
+                "bossPos": 0,
+                "effectParam": 5,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[5]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[6]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[6]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 1000000000,
+                "bossPos": 0,
+                "effectParam": 8,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[6]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[7]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[7]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 500000000,
+                "bossPos": 1,
+                "effectParam": 5,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[7]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[8]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[8]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 500000000,
+                "bossPos": 1,
+                "effectParam": 8,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[8]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[9]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[9]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 500000000,
+                "bossPos": 0,
+                "effectParam": 5,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[9]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[10]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[10]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 500000000,
+                "bossPos": 0,
+                "effectParam": 8,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[10]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[11]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[11]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 1000000000,
+                "bossPos": 0,
+                "effectParam": 5,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[11]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        },
+        {
+          "automatic_tuple": null,
+          "config_scope": {
+            "base_release": "0.43.3",
+            "effective_search_path_verified": false,
+            "hot_update_included": true,
+            "package": "org.longs.cardgame.google",
+            "platform": "android",
+            "release": "0.43.3.18",
+            "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+            "server": null,
+            "server_equivalence_verified": false,
+            "version_code": "102"
+          },
+          "encounter_id": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[12]/Battle[1]",
+          "limit_turn_binding": "positive selected config limitTurn * 2 native turns",
+          "mode_fields": [
+            {
+              "source": {
+                "member": "assets/config/SpecialBossLevelInfo.xml",
+                "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[12]"
+              },
+              "status": "native_config_fields_runtime_response_binding_unresolved",
+              "values": {
+                "baseHP": 1000000000,
+                "bossPos": 0,
+                "effectParam": 8,
+                "limitTurn": 40
+              }
+            }
+          ],
+          "required_response_field_offsets": [
+            "0x14",
+            "0x18"
+          ],
+          "resource": "SpecialBossLevelInfo",
+          "response_producer": "special_boss_response",
+          "source": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[12]/Battle[1]"
+          },
+          "status": "blocked_missing_response_fields",
+          "unknown": [
+            "No actual response tuple is supplied by these XML files",
+            "XML baseHP is not proved to produce response HP",
+            "Response-selected enemy cards/side information may override configuration candidates",
+            "Mode scoring, bonus skill inputs and rewards are outside this initializer"
+          ]
+        }
+      ],
+      "xml_only_ready_count": 0
+    }
+  },
+  "completed_native_cases": [
+    {
+      "version_scope": "packaged",
+      "case": "special_boss_response",
+      "source": {
+        "file": "outputs/native-boss-20261031/run-001/packaged-special_boss_response.json.gz",
+        "bytes": 6701,
+        "sha256": "04731be30a81ce2b76e4e4d0cbbc928ff87fa5e628cf3c94b879b825f20d9d45"
+      },
+      "trace_sha256": "e846a9c45d8b38747ba334a183ae43b483de2c2dbca58371acfba84f9052ad68",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "configuration_scope": {
+        "hot_update_included": false,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "version_code": "102"
+      },
+      "input": {
+        "expected_card_id": 592,
+        "input_source": {
+          "kind": "synthetic_offline_fixture",
+          "server_response_received": false
+        },
+        "native_tuple": {
+          "card_hp": 7777,
+          "nonnegative_gate": 7777,
+          "position": 1
+        },
+        "producer": "special_boss_response",
+        "producer_code": {
+          "call_va": "0x7c0cbc",
+          "entry_va": "0x7c0a60",
+          "fields": [
+            "0x14",
+            "0x18"
+          ],
+          "tuple_fields": [
+            "0x14",
+            "0x18",
+            "0x18"
+          ]
+        },
+        "response_fields": {
+          "0x14": 1,
+          "0x18": 7777
+        },
+        "source_status": "explicit_input_not_independently_verified_server_response"
+      },
+      "initialization_readbacks": [
+        {
+          "cards": [
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cb1400",
+              "primary_index": 0,
+              "side": "down"
+            },
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cb3a30",
+              "primary_index": 0,
+              "side": "up"
+            },
+            {
+              "attack": 1300,
+              "baseline_attack": 1300,
+              "baseline_hp": 1000000000,
+              "baseline_hp_base": 1000000000,
+              "baseline_max_hp": 1000000000,
+              "boss_flag": true,
+              "card_id": 592,
+              "hp": 7777,
+              "hp_base": 7777,
+              "max_hp": 1000000000,
+              "native_instance": "0x20cb5e80",
+              "primary_index": 1,
+              "side": "up"
+            }
+          ],
+          "native_hp_snapshot_at_30": 7777,
+          "native_position": 1,
+          "native_tracked_hp": 7777,
+          "passed": true,
+          "stage": "after_original_initPlayers"
+        },
+        {
+          "cards": [
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cb1400",
+              "primary_index": 0,
+              "side": "down"
+            },
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cb3a30",
+              "primary_index": 0,
+              "side": "up"
+            },
+            {
+              "attack": 1300,
+              "baseline_attack": 1300,
+              "baseline_hp": 1000000000,
+              "baseline_hp_base": 1000000000,
+              "baseline_max_hp": 1000000000,
+              "boss_flag": true,
+              "card_id": 592,
+              "hp": 7777,
+              "hp_base": 7777,
+              "max_hp": 1000000000,
+              "native_instance": "0x20cb5e80",
+              "primary_index": 1,
+              "side": "up"
+            }
+          ],
+          "native_hp_snapshot_at_30": 7777,
+          "native_position": 1,
+          "native_tracked_hp": 7777,
+          "passed": true,
+          "stage": "before_original_start"
+        }
+      ],
+      "context": null,
+      "wall_hp": [
+        1000000000,
+        1000000000
+      ],
+      "max_native_turns": 12,
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "microsteps": 74,
+      "final_internal_turn": 10,
+      "native_end": true,
+      "native_timeover": false,
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "effect_exec_entry_counts": {
+        "15": 6,
+        "337": 2,
+        "338": 4
+      },
+      "tracked_boss_hp_distinct_values": [
+        7777
+      ]
+    },
+    {
+      "version_scope": "packaged",
+      "case": "guild_boss_response",
+      "source": {
+        "file": "outputs/native-boss-20261031/run-001/packaged-guild_boss_response.json.gz",
+        "bytes": 6714,
+        "sha256": "5871da96ca381a8b10cf0917152957cfab9afcb3cb17b62e0d72c473621c0b0d"
+      },
+      "trace_sha256": "ef86fbb66126229067d5abf425249e94c013b90d409c1eb6c068caa27504ffbf",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "configuration_scope": {
+        "hot_update_included": false,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "version_code": "102"
+      },
+      "input": {
+        "expected_card_id": 592,
+        "input_source": {
+          "kind": "synthetic_offline_fixture",
+          "server_response_received": false
+        },
+        "native_tuple": {
+          "card_hp": 7777,
+          "nonnegative_gate": 9001,
+          "position": 1
+        },
+        "producer": "guild_boss_response",
+        "producer_code": {
+          "call_va": "0x7c1d14",
+          "entry_va": "0x7c19c4",
+          "fields": [
+            "0x14",
+            "0x27c",
+            "0x280"
+          ],
+          "tuple_fields": [
+            "0x14",
+            "0x27c",
+            "0x280"
+          ]
+        },
+        "response_fields": {
+          "0x14": 1,
+          "0x27c": 9001,
+          "0x280": 7777
+        },
+        "source_status": "explicit_input_not_independently_verified_server_response"
+      },
+      "initialization_readbacks": [
+        {
+          "cards": [
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cb1400",
+              "primary_index": 0,
+              "side": "down"
+            },
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cb3a30",
+              "primary_index": 0,
+              "side": "up"
+            },
+            {
+              "attack": 1300,
+              "baseline_attack": 1300,
+              "baseline_hp": 1000000000,
+              "baseline_hp_base": 1000000000,
+              "baseline_max_hp": 1000000000,
+              "boss_flag": true,
+              "card_id": 592,
+              "hp": 7777,
+              "hp_base": 7777,
+              "max_hp": 1000000000,
+              "native_instance": "0x20cb5e80",
+              "primary_index": 1,
+              "side": "up"
+            }
+          ],
+          "native_hp_snapshot_at_30": 7777,
+          "native_position": 1,
+          "native_tracked_hp": 9001,
+          "passed": true,
+          "stage": "after_original_initPlayers"
+        },
+        {
+          "cards": [
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cb1400",
+              "primary_index": 0,
+              "side": "down"
+            },
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cb3a30",
+              "primary_index": 0,
+              "side": "up"
+            },
+            {
+              "attack": 1300,
+              "baseline_attack": 1300,
+              "baseline_hp": 1000000000,
+              "baseline_hp_base": 1000000000,
+              "baseline_max_hp": 1000000000,
+              "boss_flag": true,
+              "card_id": 592,
+              "hp": 7777,
+              "hp_base": 7777,
+              "max_hp": 1000000000,
+              "native_instance": "0x20cb5e80",
+              "primary_index": 1,
+              "side": "up"
+            }
+          ],
+          "native_hp_snapshot_at_30": 7777,
+          "native_position": 1,
+          "native_tracked_hp": 9001,
+          "passed": true,
+          "stage": "before_original_start"
+        }
+      ],
+      "context": null,
+      "wall_hp": [
+        1000000000,
+        1000000000
+      ],
+      "max_native_turns": 12,
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "microsteps": 74,
+      "final_internal_turn": 10,
+      "native_end": true,
+      "native_timeover": false,
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "effect_exec_entry_counts": {
+        "15": 6,
+        "337": 2,
+        "338": 4
+      },
+      "tracked_boss_hp_distinct_values": [
+        9001,
+        7777
+      ]
+    },
+    {
+      "version_scope": "packaged",
+      "case": "guild_instance_response",
+      "source": {
+        "file": "outputs/native-boss-20261031/run-001/packaged-guild_instance_response.json.gz",
+        "bytes": 6717,
+        "sha256": "7c9651bf27406bb7c224ba32d530b8df0210560c80234103c9ced07cd0910f38"
+      },
+      "trace_sha256": "ef86fbb66126229067d5abf425249e94c013b90d409c1eb6c068caa27504ffbf",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "configuration_scope": {
+        "hot_update_included": false,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "version_code": "102"
+      },
+      "input": {
+        "expected_card_id": 592,
+        "input_source": {
+          "kind": "synthetic_offline_fixture",
+          "server_response_received": false
+        },
+        "native_tuple": {
+          "card_hp": 7777,
+          "nonnegative_gate": 9001,
+          "position": 1
+        },
+        "producer": "guild_instance_response",
+        "producer_code": {
+          "call_va": "0x7c8a18",
+          "entry_va": "0x7c87c0",
+          "fields": [
+            "0x14",
+            "0x18",
+            "0x1c"
+          ],
+          "tuple_fields": [
+            "0x14",
+            "0x18",
+            "0x1c"
+          ]
+        },
+        "response_fields": {
+          "0x14": 1,
+          "0x18": 9001,
+          "0x1c": 7777
+        },
+        "source_status": "explicit_input_not_independently_verified_server_response"
+      },
+      "initialization_readbacks": [
+        {
+          "cards": [
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cb1400",
+              "primary_index": 0,
+              "side": "down"
+            },
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cb3a30",
+              "primary_index": 0,
+              "side": "up"
+            },
+            {
+              "attack": 1300,
+              "baseline_attack": 1300,
+              "baseline_hp": 1000000000,
+              "baseline_hp_base": 1000000000,
+              "baseline_max_hp": 1000000000,
+              "boss_flag": true,
+              "card_id": 592,
+              "hp": 7777,
+              "hp_base": 7777,
+              "max_hp": 1000000000,
+              "native_instance": "0x20cb5e80",
+              "primary_index": 1,
+              "side": "up"
+            }
+          ],
+          "native_hp_snapshot_at_30": 7777,
+          "native_position": 1,
+          "native_tracked_hp": 9001,
+          "passed": true,
+          "stage": "after_original_initPlayers"
+        },
+        {
+          "cards": [
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cb1400",
+              "primary_index": 0,
+              "side": "down"
+            },
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cb3a30",
+              "primary_index": 0,
+              "side": "up"
+            },
+            {
+              "attack": 1300,
+              "baseline_attack": 1300,
+              "baseline_hp": 1000000000,
+              "baseline_hp_base": 1000000000,
+              "baseline_max_hp": 1000000000,
+              "boss_flag": true,
+              "card_id": 592,
+              "hp": 7777,
+              "hp_base": 7777,
+              "max_hp": 1000000000,
+              "native_instance": "0x20cb5e80",
+              "primary_index": 1,
+              "side": "up"
+            }
+          ],
+          "native_hp_snapshot_at_30": 7777,
+          "native_position": 1,
+          "native_tracked_hp": 9001,
+          "passed": true,
+          "stage": "before_original_start"
+        }
+      ],
+      "context": null,
+      "wall_hp": [
+        1000000000,
+        1000000000
+      ],
+      "max_native_turns": 12,
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "microsteps": 74,
+      "final_internal_turn": 10,
+      "native_end": true,
+      "native_timeover": false,
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "effect_exec_entry_counts": {
+        "15": 6,
+        "337": 2,
+        "338": 4
+      },
+      "tracked_boss_hp_distinct_values": [
+        9001,
+        7777
+      ]
+    },
+    {
+      "version_scope": "packaged",
+      "case": "configured_caozhi_context",
+      "source": {
+        "file": "outputs/native-boss-20261031/run-001/packaged-configured_caozhi_context.json.gz",
+        "bytes": 8609,
+        "sha256": "79d416e04a45b928cdf8893e5014dc2665846d8c98a28eada4eb1046c470136e"
+      },
+      "trace_sha256": "9083134f6acb15e57d01b01310fe8f8efbdf845513f0507520d56e37e3c17695",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "configuration_scope": {
+        "hot_update_included": false,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "version_code": "102"
+      },
+      "input": {
+        "expected_card_id": 592,
+        "input_source": {
+          "config_context": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[11]"
+          },
+          "kind": "synthetic_offline_fixture",
+          "server_response_received": false,
+          "tuple_hp_is_deliberately_distinct_from_config_baseHP": true
+        },
+        "native_tuple": {
+          "card_hp": 123456,
+          "nonnegative_gate": 123456,
+          "position": 0
+        },
+        "producer": "special_boss_response",
+        "producer_code": {
+          "call_va": "0x7c0cbc",
+          "entry_va": "0x7c0a60",
+          "fields": [
+            "0x14",
+            "0x18"
+          ],
+          "tuple_fields": [
+            "0x14",
+            "0x18",
+            "0x18"
+          ]
+        },
+        "response_fields": {
+          "0x14": 0,
+          "0x18": 123456
+        },
+        "source_status": "explicit_input_not_independently_verified_server_response"
+      },
+      "initialization_readbacks": [
+        {
+          "cards": [
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cb1940",
+              "primary_index": 0,
+              "side": "down"
+            },
+            {
+              "attack": 1300,
+              "baseline_attack": 1300,
+              "baseline_hp": 1000000000,
+              "baseline_hp_base": 1000000000,
+              "baseline_max_hp": 1000000000,
+              "boss_flag": true,
+              "card_id": 592,
+              "hp": 123456,
+              "hp_base": 123456,
+              "max_hp": 1000000000,
+              "native_instance": "0x20cb3f70",
+              "primary_index": 0,
+              "side": "up"
+            },
+            {
+              "attack": 2633,
+              "baseline_attack": 2633,
+              "baseline_hp": 17900,
+              "baseline_hp_base": 17900,
+              "baseline_max_hp": 17900,
+              "boss_flag": false,
+              "card_id": 1,
+              "hp": 17900,
+              "hp_base": 17900,
+              "max_hp": 17900,
+              "native_instance": "0x20cb6700",
+              "primary_index": 1,
+              "side": "up"
+            },
+            {
+              "attack": 1354,
+              "baseline_attack": 1354,
+              "baseline_hp": 13700,
+              "baseline_hp_base": 13700,
+              "baseline_max_hp": 13700,
+              "boss_flag": false,
+              "card_id": 136,
+              "hp": 13700,
+              "hp_base": 13700,
+              "max_hp": 13700,
+              "native_instance": "0x20cb6c10",
+              "primary_index": 2,
+              "side": "up"
+            }
+          ],
+          "native_hp_snapshot_at_30": 123456,
+          "native_position": 0,
+          "native_tracked_hp": 123456,
+          "passed": true,
+          "stage": "after_original_initPlayers"
+        },
+        {
+          "cards": [
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cb1940",
+              "primary_index": 0,
+              "side": "down"
+            },
+            {
+              "attack": 1300,
+              "baseline_attack": 1300,
+              "baseline_hp": 1000000000,
+              "baseline_hp_base": 1000000000,
+              "baseline_max_hp": 1000000000,
+              "boss_flag": true,
+              "card_id": 592,
+              "hp": 123456,
+              "hp_base": 123456,
+              "max_hp": 1000000000,
+              "native_instance": "0x20cb3f70",
+              "primary_index": 0,
+              "side": "up"
+            },
+            {
+              "attack": 2633,
+              "baseline_attack": 2633,
+              "baseline_hp": 17900,
+              "baseline_hp_base": 17900,
+              "baseline_max_hp": 17900,
+              "boss_flag": false,
+              "card_id": 1,
+              "hp": 17900,
+              "hp_base": 17900,
+              "max_hp": 17900,
+              "native_instance": "0x20cb6700",
+              "primary_index": 1,
+              "side": "up"
+            },
+            {
+              "attack": 1354,
+              "baseline_attack": 1354,
+              "baseline_hp": 13700,
+              "baseline_hp_base": 13700,
+              "baseline_max_hp": 13700,
+              "boss_flag": false,
+              "card_id": 136,
+              "hp": 13700,
+              "hp_base": 13700,
+              "max_hp": 13700,
+              "native_instance": "0x20cb6c10",
+              "primary_index": 2,
+              "side": "up"
+            }
+          ],
+          "native_hp_snapshot_at_30": 123456,
+          "native_position": 0,
+          "native_tracked_hp": 123456,
+          "passed": true,
+          "stage": "before_original_start"
+        }
+      ],
+      "context": {
+        "config": {
+          "baseHP": "1000000000",
+          "bossPos": "0",
+          "effectParam": "5",
+          "id": "1005",
+          "limitTurn": "40",
+          "name": "魔*曹植"
+        },
+        "not_implemented": [
+          "server response authentication",
+          "effectParam bonuses",
+          "mode score/rewards"
+        ],
+        "side": {
+          "AI": "7",
+          "HP": "9999999",
+          "StrategyID": "1",
+          "StrategyLevel": "45",
+          "effectParam": "5",
+          "icon": "592",
+          "level": "60",
+          "name": "魔*曹植"
+        }
+      },
+      "wall_hp": [
+        100000,
+        9999999
+      ],
+      "max_native_turns": 80,
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "microsteps": 112,
+      "final_internal_turn": 12,
+      "native_end": true,
+      "native_timeover": false,
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "effect_exec_entry_counts": {
+        "4": 2,
+        "10": 1,
+        "15": 4,
+        "43": 2,
+        "52": 1,
+        "60": 2,
+        "68": 1,
+        "94": 1,
+        "98": 1,
+        "300": 1,
+        "301": 3,
+        "337": 1,
+        "338": 2,
+        "341": 1
+      },
+      "tracked_boss_hp_distinct_values": [
+        123456,
+        125856
+      ]
+    },
+    {
+      "version_scope": "cache_candidate",
+      "case": "special_boss_response",
+      "source": {
+        "file": "outputs/native-boss-20261031/run-001/cache_candidate-special_boss_response.json.gz",
+        "bytes": 6869,
+        "sha256": "79140dfc04368812a876803a176c58c940ff13599a5f1cee9e34626142266631"
+      },
+      "trace_sha256": "1f4ab1a9389550764f3a8e2dbb4b1c8d8983b9fab4fc4e62b4649aabfd4edc32",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "configuration_scope": {
+        "base_release": "0.43.3",
+        "effective_search_path_verified": false,
+        "hot_update_included": true,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3.18",
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "server": null,
+        "server_equivalence_verified": false,
+        "version_code": "102"
+      },
+      "input": {
+        "expected_card_id": 592,
+        "input_source": {
+          "kind": "synthetic_offline_fixture",
+          "server_response_received": false
+        },
+        "native_tuple": {
+          "card_hp": 7777,
+          "nonnegative_gate": 7777,
+          "position": 1
+        },
+        "producer": "special_boss_response",
+        "producer_code": {
+          "call_va": "0x7c0cbc",
+          "entry_va": "0x7c0a60",
+          "fields": [
+            "0x14",
+            "0x18"
+          ],
+          "tuple_fields": [
+            "0x14",
+            "0x18",
+            "0x18"
+          ]
+        },
+        "response_fields": {
+          "0x14": 1,
+          "0x18": 7777
+        },
+        "source_status": "explicit_input_not_independently_verified_server_response"
+      },
+      "initialization_readbacks": [
+        {
+          "cards": [
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20ce99d0",
+              "primary_index": 0,
+              "side": "down"
+            },
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cec000",
+              "primary_index": 0,
+              "side": "up"
+            },
+            {
+              "attack": 1300,
+              "baseline_attack": 1300,
+              "baseline_hp": 1000000000,
+              "baseline_hp_base": 1000000000,
+              "baseline_max_hp": 1000000000,
+              "boss_flag": true,
+              "card_id": 592,
+              "hp": 7777,
+              "hp_base": 7777,
+              "max_hp": 1000000000,
+              "native_instance": "0x20cee450",
+              "primary_index": 1,
+              "side": "up"
+            }
+          ],
+          "native_hp_snapshot_at_30": 7777,
+          "native_position": 1,
+          "native_tracked_hp": 7777,
+          "passed": true,
+          "stage": "after_original_initPlayers"
+        },
+        {
+          "cards": [
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20ce99d0",
+              "primary_index": 0,
+              "side": "down"
+            },
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cec000",
+              "primary_index": 0,
+              "side": "up"
+            },
+            {
+              "attack": 1300,
+              "baseline_attack": 1300,
+              "baseline_hp": 1000000000,
+              "baseline_hp_base": 1000000000,
+              "baseline_max_hp": 1000000000,
+              "boss_flag": true,
+              "card_id": 592,
+              "hp": 7777,
+              "hp_base": 7777,
+              "max_hp": 1000000000,
+              "native_instance": "0x20cee450",
+              "primary_index": 1,
+              "side": "up"
+            }
+          ],
+          "native_hp_snapshot_at_30": 7777,
+          "native_position": 1,
+          "native_tracked_hp": 7777,
+          "passed": true,
+          "stage": "before_original_start"
+        }
+      ],
+      "context": null,
+      "wall_hp": [
+        1000000000,
+        1000000000
+      ],
+      "max_native_turns": 12,
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "microsteps": 74,
+      "final_internal_turn": 10,
+      "native_end": true,
+      "native_timeover": false,
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "effect_exec_entry_counts": {
+        "15": 6,
+        "337": 2,
+        "338": 4
+      },
+      "tracked_boss_hp_distinct_values": [
+        7777
+      ]
+    },
+    {
+      "version_scope": "cache_candidate",
+      "case": "guild_boss_response",
+      "source": {
+        "file": "outputs/native-boss-20261031/run-001/cache_candidate-guild_boss_response.json.gz",
+        "bytes": 6883,
+        "sha256": "cbfdbc69dd1bf0b8606ddcc372b04606f8b90fbbb168f7ba1a9652d80be98839"
+      },
+      "trace_sha256": "a666a13070b9066712fe46ae5678d59627b43c916166620032974e71b7280eee",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "configuration_scope": {
+        "base_release": "0.43.3",
+        "effective_search_path_verified": false,
+        "hot_update_included": true,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3.18",
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "server": null,
+        "server_equivalence_verified": false,
+        "version_code": "102"
+      },
+      "input": {
+        "expected_card_id": 592,
+        "input_source": {
+          "kind": "synthetic_offline_fixture",
+          "server_response_received": false
+        },
+        "native_tuple": {
+          "card_hp": 7777,
+          "nonnegative_gate": 9001,
+          "position": 1
+        },
+        "producer": "guild_boss_response",
+        "producer_code": {
+          "call_va": "0x7c1d14",
+          "entry_va": "0x7c19c4",
+          "fields": [
+            "0x14",
+            "0x27c",
+            "0x280"
+          ],
+          "tuple_fields": [
+            "0x14",
+            "0x27c",
+            "0x280"
+          ]
+        },
+        "response_fields": {
+          "0x14": 1,
+          "0x27c": 9001,
+          "0x280": 7777
+        },
+        "source_status": "explicit_input_not_independently_verified_server_response"
+      },
+      "initialization_readbacks": [
+        {
+          "cards": [
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20ce99d0",
+              "primary_index": 0,
+              "side": "down"
+            },
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cec000",
+              "primary_index": 0,
+              "side": "up"
+            },
+            {
+              "attack": 1300,
+              "baseline_attack": 1300,
+              "baseline_hp": 1000000000,
+              "baseline_hp_base": 1000000000,
+              "baseline_max_hp": 1000000000,
+              "boss_flag": true,
+              "card_id": 592,
+              "hp": 7777,
+              "hp_base": 7777,
+              "max_hp": 1000000000,
+              "native_instance": "0x20cee450",
+              "primary_index": 1,
+              "side": "up"
+            }
+          ],
+          "native_hp_snapshot_at_30": 7777,
+          "native_position": 1,
+          "native_tracked_hp": 9001,
+          "passed": true,
+          "stage": "after_original_initPlayers"
+        },
+        {
+          "cards": [
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20ce99d0",
+              "primary_index": 0,
+              "side": "down"
+            },
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cec000",
+              "primary_index": 0,
+              "side": "up"
+            },
+            {
+              "attack": 1300,
+              "baseline_attack": 1300,
+              "baseline_hp": 1000000000,
+              "baseline_hp_base": 1000000000,
+              "baseline_max_hp": 1000000000,
+              "boss_flag": true,
+              "card_id": 592,
+              "hp": 7777,
+              "hp_base": 7777,
+              "max_hp": 1000000000,
+              "native_instance": "0x20cee450",
+              "primary_index": 1,
+              "side": "up"
+            }
+          ],
+          "native_hp_snapshot_at_30": 7777,
+          "native_position": 1,
+          "native_tracked_hp": 9001,
+          "passed": true,
+          "stage": "before_original_start"
+        }
+      ],
+      "context": null,
+      "wall_hp": [
+        1000000000,
+        1000000000
+      ],
+      "max_native_turns": 12,
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "microsteps": 74,
+      "final_internal_turn": 10,
+      "native_end": true,
+      "native_timeover": false,
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "effect_exec_entry_counts": {
+        "15": 6,
+        "337": 2,
+        "338": 4
+      },
+      "tracked_boss_hp_distinct_values": [
+        9001,
+        7777
+      ]
+    },
+    {
+      "version_scope": "cache_candidate",
+      "case": "guild_instance_response",
+      "source": {
+        "file": "outputs/native-boss-20261031/run-001/cache_candidate-guild_instance_response.json.gz",
+        "bytes": 6886,
+        "sha256": "5def06608255deabc17c173d0e474d580c0304a456f3b389d412d0816e49e265"
+      },
+      "trace_sha256": "a666a13070b9066712fe46ae5678d59627b43c916166620032974e71b7280eee",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "configuration_scope": {
+        "base_release": "0.43.3",
+        "effective_search_path_verified": false,
+        "hot_update_included": true,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3.18",
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "server": null,
+        "server_equivalence_verified": false,
+        "version_code": "102"
+      },
+      "input": {
+        "expected_card_id": 592,
+        "input_source": {
+          "kind": "synthetic_offline_fixture",
+          "server_response_received": false
+        },
+        "native_tuple": {
+          "card_hp": 7777,
+          "nonnegative_gate": 9001,
+          "position": 1
+        },
+        "producer": "guild_instance_response",
+        "producer_code": {
+          "call_va": "0x7c8a18",
+          "entry_va": "0x7c87c0",
+          "fields": [
+            "0x14",
+            "0x18",
+            "0x1c"
+          ],
+          "tuple_fields": [
+            "0x14",
+            "0x18",
+            "0x1c"
+          ]
+        },
+        "response_fields": {
+          "0x14": 1,
+          "0x18": 9001,
+          "0x1c": 7777
+        },
+        "source_status": "explicit_input_not_independently_verified_server_response"
+      },
+      "initialization_readbacks": [
+        {
+          "cards": [
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20ce99d0",
+              "primary_index": 0,
+              "side": "down"
+            },
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cec000",
+              "primary_index": 0,
+              "side": "up"
+            },
+            {
+              "attack": 1300,
+              "baseline_attack": 1300,
+              "baseline_hp": 1000000000,
+              "baseline_hp_base": 1000000000,
+              "baseline_max_hp": 1000000000,
+              "boss_flag": true,
+              "card_id": 592,
+              "hp": 7777,
+              "hp_base": 7777,
+              "max_hp": 1000000000,
+              "native_instance": "0x20cee450",
+              "primary_index": 1,
+              "side": "up"
+            }
+          ],
+          "native_hp_snapshot_at_30": 7777,
+          "native_position": 1,
+          "native_tracked_hp": 9001,
+          "passed": true,
+          "stage": "after_original_initPlayers"
+        },
+        {
+          "cards": [
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20ce99d0",
+              "primary_index": 0,
+              "side": "down"
+            },
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20cec000",
+              "primary_index": 0,
+              "side": "up"
+            },
+            {
+              "attack": 1300,
+              "baseline_attack": 1300,
+              "baseline_hp": 1000000000,
+              "baseline_hp_base": 1000000000,
+              "baseline_max_hp": 1000000000,
+              "boss_flag": true,
+              "card_id": 592,
+              "hp": 7777,
+              "hp_base": 7777,
+              "max_hp": 1000000000,
+              "native_instance": "0x20cee450",
+              "primary_index": 1,
+              "side": "up"
+            }
+          ],
+          "native_hp_snapshot_at_30": 7777,
+          "native_position": 1,
+          "native_tracked_hp": 9001,
+          "passed": true,
+          "stage": "before_original_start"
+        }
+      ],
+      "context": null,
+      "wall_hp": [
+        1000000000,
+        1000000000
+      ],
+      "max_native_turns": 12,
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "microsteps": 74,
+      "final_internal_turn": 10,
+      "native_end": true,
+      "native_timeover": false,
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "effect_exec_entry_counts": {
+        "15": 6,
+        "337": 2,
+        "338": 4
+      },
+      "tracked_boss_hp_distinct_values": [
+        9001,
+        7777
+      ]
+    },
+    {
+      "version_scope": "cache_candidate",
+      "case": "configured_caozhi_context",
+      "source": {
+        "file": "outputs/native-boss-20261031/run-001/cache_candidate-configured_caozhi_context.json.gz",
+        "bytes": 8796,
+        "sha256": "40914889ce7ea3b84350f95594120dbbe2651ac61d2ff174a9af9916e73ec581"
+      },
+      "trace_sha256": "d9b8371bf78c2ad1531eb8c2e29faab49918700113526ff60a477bee538721ad",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "configuration_scope": {
+        "base_release": "0.43.3",
+        "effective_search_path_verified": false,
+        "hot_update_included": true,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3.18",
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "server": null,
+        "server_equivalence_verified": false,
+        "version_code": "102"
+      },
+      "input": {
+        "expected_card_id": 592,
+        "input_source": {
+          "config_context": {
+            "member": "assets/config/SpecialBossLevelInfo.xml",
+            "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[11]"
+          },
+          "kind": "synthetic_offline_fixture",
+          "server_response_received": false,
+          "tuple_hp_is_deliberately_distinct_from_config_baseHP": true
+        },
+        "native_tuple": {
+          "card_hp": 123456,
+          "nonnegative_gate": 123456,
+          "position": 0
+        },
+        "producer": "special_boss_response",
+        "producer_code": {
+          "call_va": "0x7c0cbc",
+          "entry_va": "0x7c0a60",
+          "fields": [
+            "0x14",
+            "0x18"
+          ],
+          "tuple_fields": [
+            "0x14",
+            "0x18",
+            "0x18"
+          ]
+        },
+        "response_fields": {
+          "0x14": 0,
+          "0x18": 123456
+        },
+        "source_status": "explicit_input_not_independently_verified_server_response"
+      },
+      "initialization_readbacks": [
+        {
+          "cards": [
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20ce9f10",
+              "primary_index": 0,
+              "side": "down"
+            },
+            {
+              "attack": 1300,
+              "baseline_attack": 1300,
+              "baseline_hp": 1000000000,
+              "baseline_hp_base": 1000000000,
+              "baseline_max_hp": 1000000000,
+              "boss_flag": true,
+              "card_id": 592,
+              "hp": 123456,
+              "hp_base": 123456,
+              "max_hp": 1000000000,
+              "native_instance": "0x20cec540",
+              "primary_index": 0,
+              "side": "up"
+            },
+            {
+              "attack": 2633,
+              "baseline_attack": 2633,
+              "baseline_hp": 17900,
+              "baseline_hp_base": 17900,
+              "baseline_max_hp": 17900,
+              "boss_flag": false,
+              "card_id": 1,
+              "hp": 17900,
+              "hp_base": 17900,
+              "max_hp": 17900,
+              "native_instance": "0x20ceecd0",
+              "primary_index": 1,
+              "side": "up"
+            },
+            {
+              "attack": 1354,
+              "baseline_attack": 1354,
+              "baseline_hp": 13700,
+              "baseline_hp_base": 13700,
+              "baseline_max_hp": 13700,
+              "boss_flag": false,
+              "card_id": 136,
+              "hp": 13700,
+              "hp_base": 13700,
+              "max_hp": 13700,
+              "native_instance": "0x20cef1e0",
+              "primary_index": 2,
+              "side": "up"
+            }
+          ],
+          "native_hp_snapshot_at_30": 123456,
+          "native_position": 0,
+          "native_tracked_hp": 123456,
+          "passed": true,
+          "stage": "after_original_initPlayers"
+        },
+        {
+          "cards": [
+            {
+              "attack": 125,
+              "baseline_attack": 125,
+              "baseline_hp": 640,
+              "baseline_hp_base": 640,
+              "baseline_max_hp": 640,
+              "boss_flag": false,
+              "card_id": 220,
+              "hp": 640,
+              "hp_base": 640,
+              "max_hp": 640,
+              "native_instance": "0x20ce9f10",
+              "primary_index": 0,
+              "side": "down"
+            },
+            {
+              "attack": 1300,
+              "baseline_attack": 1300,
+              "baseline_hp": 1000000000,
+              "baseline_hp_base": 1000000000,
+              "baseline_max_hp": 1000000000,
+              "boss_flag": true,
+              "card_id": 592,
+              "hp": 123456,
+              "hp_base": 123456,
+              "max_hp": 1000000000,
+              "native_instance": "0x20cec540",
+              "primary_index": 0,
+              "side": "up"
+            },
+            {
+              "attack": 2633,
+              "baseline_attack": 2633,
+              "baseline_hp": 17900,
+              "baseline_hp_base": 17900,
+              "baseline_max_hp": 17900,
+              "boss_flag": false,
+              "card_id": 1,
+              "hp": 17900,
+              "hp_base": 17900,
+              "max_hp": 17900,
+              "native_instance": "0x20ceecd0",
+              "primary_index": 1,
+              "side": "up"
+            },
+            {
+              "attack": 1354,
+              "baseline_attack": 1354,
+              "baseline_hp": 13700,
+              "baseline_hp_base": 13700,
+              "baseline_max_hp": 13700,
+              "boss_flag": false,
+              "card_id": 136,
+              "hp": 13700,
+              "hp_base": 13700,
+              "max_hp": 13700,
+              "native_instance": "0x20cef1e0",
+              "primary_index": 2,
+              "side": "up"
+            }
+          ],
+          "native_hp_snapshot_at_30": 123456,
+          "native_position": 0,
+          "native_tracked_hp": 123456,
+          "passed": true,
+          "stage": "before_original_start"
+        }
+      ],
+      "context": {
+        "config": {
+          "baseHP": "1000000000",
+          "bossPos": "0",
+          "effectParam": "5",
+          "id": "1005",
+          "limitTurn": "40",
+          "name": "魔*曹植"
+        },
+        "not_implemented": [
+          "server response authentication",
+          "effectParam bonuses",
+          "mode score/rewards"
+        ],
+        "side": {
+          "AI": "7",
+          "HP": "9999999",
+          "StrategyID": "1",
+          "StrategyLevel": "45",
+          "effectParam": "5",
+          "icon": "592",
+          "level": "60",
+          "name": "魔*曹植"
+        }
+      },
+      "wall_hp": [
+        100000,
+        9999999
+      ],
+      "max_native_turns": 80,
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "microsteps": 112,
+      "final_internal_turn": 12,
+      "native_end": true,
+      "native_timeover": false,
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "effect_exec_entry_counts": {
+        "4": 2,
+        "10": 1,
+        "15": 4,
+        "43": 2,
+        "52": 1,
+        "60": 2,
+        "68": 1,
+        "94": 1,
+        "98": 1,
+        "300": 1,
+        "301": 3,
+        "337": 1,
+        "338": 2,
+        "341": 1
+      },
+      "tracked_boss_hp_distinct_values": [
+        123456,
+        125856
+      ]
+    }
+  ],
+  "limits": [
+    "所有response欄位為明示離線人工fixture；未取得、解析或認證當前server response。",
+    "配置曹植案例使用原mode卡向量/城牆/兵法/limitTurn，但tuple HP刻意不同於baseHP；不宣稱整個模式真實等價。",
+    "子類只攔接host initPlayers參數，沒有新增native code override；基礎ABI/IO/libc邊界沿用凍結core。",
+    "getMaxHP與HPBase更正限本初始化位點，未推定後續光環/復活/重置的所有分支。",
+    "零帳號、AVD、網路、卡牌、銘文或資源操作；未提交版本。"
+  ]
+}

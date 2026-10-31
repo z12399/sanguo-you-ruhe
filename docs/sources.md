@@ -124,3 +124,11 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 | [敵方producer證據](../evidence/encounter-producers-0433-20261031.json)、[關卡覆蓋底帳](../models/encounter-coverage-runtime-20261031.json) | 1012個encounter、7340主要卡位、575預置卡、449特殊勝利條件；保留敵方instance身分與raw覆寫。972個legacy及20個boss／mode關卡尚有初始化缺口，不因可執行特殊條件就宣稱整關可執行 |
 
 目前以`native-run`執行明示輸入；使用方式見[全遊戲模型](full-game-model.md#執行與重建)。所有原生scenario保留`domain=hypothesis`，包內程式與候選cache範圍分開記錄。建構成功、exec入口、效果成功、分支覆蓋、完整終局及實服校準是不同層次；本批沒有新增正式戰報或改變129／226／29Unknown／6觀測的data計數，也未產生配隊推薦。
+
+## 2026-10-31：原生輸入與玩家約束接續
+
+- [魔王response初始化證據](../evidence/native-boss-initialization-0433-20261031.json)：三條實際producer欄位、原始initPlayers、8個原包／快取候選人工對局及配置checkpoint重播；保留20筆XML-only缺失response。此證據更正[舊producer](../evidence/encounter-producers-0433-20261031.json)對HP欄的文字誤標：currentHP／HPBase被覆寫，maxHP不被該tuple覆寫；舊原檔保留。
+- [玩家養成／裝備合法性審計](../evidence/native-loadout-legality-0433-20261031.json)：evolve輸入、等級／星數／養成上限、造型及銘文／符文UI門檻、兩個有方向的衝突getter、原生窄查詢與函數雜湊。配置相容、玩家持有、實服接受保持分開。快取新裝備需evolve8但客戶端養成上限7的衝突另存，沒有自動放寬。
+- [原生legacy關卡生成](../evidence/native-legacy-encounter-0433-20261031.json)：972關／7137個descriptor的真正load/getCard回查、483個顯式初始化libc返回值，以及固定卡／隨機卡／隨機銘文／特殊勝利條件的4類完整實驗對局與重播。154個nested RandomCard.rune候選、74個卡位在新wrapper保留阻擋；加上196個外層rune卡位共270個卡位／34關。最終runtime Card producer未證，沒有把972關升格為已校準對局。
+
+以上為離線來源／模型證據，沒有新增帳號操作、正式戰報或data層Verified規則。
