@@ -8,6 +8,8 @@
 
 這張正式規則表的Unknown不代表沒有包內機制依據。目前已接通原生戰鬥核心及全部243個圖鑑列名ID的人工對局；新成果保存於`evidence/`與`models/`，尚未使29項正式規則升為實服Verified。主要模型、適用版本與未完工作見[全遊戲模型](full-game-model.md)。
 
+2026-11-01新增獨立[原生證據子條款與統一查詢](evidence-query.md)：9項有界子條款可由`python -m sanguo.query rule rule:victory`等入口取得，與原記錄的Unknown／null並存。每條都有版本、原函數及來源雜湊、已測範圍與未驗域；`native_confirmed`不是Verified別名，也不把其中一條已證子規則當成整項大問題完成。原始`data/rules`、四種正式status、readiness及simulate門檻維持原樣。
+
 接續加入[原生關卡生成](native-encounters.md)、[魔王response覆寫](native-boss-initialization.md)及[玩家養成／裝備約束](native-loadout-legality.md)。972關的descriptor已可執行，但最終producer、部分rune及實際response仍有缺口。魔王第三值覆寫currentHP與HPBase，並非maxHP；玩家evolve來源、滿星與兩類裝備門檻分開建模。這些指定版本的原生／配置證據沒有自動驗證實服、持有卡或配隊合法性。
 
 最新[完整Card／Replay](native-replay.md)及[327張持有實例](owned-roster.md)補上帳號實卡來源；[兩場試打](live-boss-calibration.md)包含首場初期完整解碼state對照，以及第二場先固定預測再恢復Auto的保留條件驗證。所列可見約束吻合，仍未通過全分支、逐事件與跨模式整體驗收；以下29項正式Unknown狀態不自動升格，伺服端damage→pts也保持未知。

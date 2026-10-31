@@ -29,6 +29,12 @@
 
 這批增加B的取得候選來源與H的可重現條件評級／搜尋算力子域；沒有閉合972個legacy及20個boss／mode producer，也未增加完整Prototype族驗收。寶庫／幻境寶庫typed商品來源仍待補，正式29項Unknown不升格。原始失敗、source版本、私有媒體及完整trace留本機，正式模型提供欄位與雜湊；沒有將ignored原始檔冒稱新clone已附帶。
 
+### 2026-11-01原生子條款與查詢批：推進B／D／H子域，整體0／8不變
+
+新增[正式查詢](evidence-query.md)與9項版本化`native_confirmed`子條款，直接回答牌空、end-phase覆寫順序、立即playerDie、獨立結果flag、半回合與UI換算、回合上限、抽牌等待及2201神速的已證子域。查詢同時保留29項正式Unknown／null，不提升整項規則或同Prototype其他技能；13項純測試及7次正式module實問、輸出拒覆寫與來源篡改驗證通過，沒有新增VM或實服對局。
+
+單一facade已串卡、原配置星組技能、匿名持有時點、敵方raw覆寫及取得來源v6；未綁的狀態／抗性、effective技能向量與最終敵方producer保持具體Unknown。這是將已有原生證據接入正式可查資料的進度，不增加完整Prototype族分子；C仍0／125，972＋20個producer阻擋及G整體驗收均不變。
+
 ## 模型如何執行
 
 主要後端現在是 [native_battle.py](../src/sanguo/native_battle.py)：在隔離的AArch64 CPU模擬器內執行已凍結 `libMyGame.so` 的原始戰鬥函數。卡牌、技能、狀態、目標選擇、數值、出場、死亡／墓地、召喚、複製、復活、兵法及判勝由原生程式處理，沒有把未翻譯的Python效果替換為空效果。

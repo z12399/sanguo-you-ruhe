@@ -1,0 +1,52 @@
+# 原生證據子條款與統一查詢
+
+日期：2026-11-01。本入口可查有來源的規則子條款、卡牌與技能、匿名持有快照及取得候選，不執行對局或讀取帳號。正式29項規則仍為`Unknown`、value仍為`null`；九項`native_confirmed`只是一個獨立、受版本與範圍限制的證據軸，沒有將整項問題改為Verified。
+
+## 直接使用
+
+在專案根目錄執行，只需Python標準函式庫與專案已有JSON／XML；不需unicorn或本機ELF：
+
+```powershell
+$env:PYTHONPATH = 'src'
+$env:PYTHONIOENCODING = 'utf-8'
+python -m sanguo.query ui_round 11
+python -m sanguo.query rule rule:victory
+python -m sanguo.query card 38 --star 5
+python -m sanguo.query skill 2201
+python -m sanguo.query name 左慈
+python -m sanguo.query status 附身
+python -m unittest discover -s tests -p test_evidence_query.py -v
+```
+
+`--output`只接受本專案`outputs/`下已有父目錄中的新檔；已有結果與正式data都不能覆寫。`--manifest`可切換指定配置版本。API為`NativeEvidenceLayer.rule(rule_id)`及`GameQuery.query(kind, identifier)`，kind包含card／skill／rule／enemy／name／status／ui_round。
+
+## 九項有界子條款
+
+|父規則|本版已接內容|
+|---|---|
+|victory|deck／field／hand三區同空且不計墓地；end-phase判定覆寫順序；立即playerDie；五個獨立結果旗標|
+|round_boundaries|phase跳表與單方半回合；UI回合`ceil(nativeTurn/2)`；既有hand等待先遞減再抽新卡|
+|round_limit|預設80內部turn；原生setter接受0..180、超界忽略；不混成host的1..180允許域|
+|entry_timing／skill_trigger|Skill2201神速的已測等待／選取／立即入場子域，不擴成Prototype62全族或所有抑制／重入場互動|
+
+完整內容在[九條模型](../models/native-rule-subclauses-0433-20261101-v1.json)，來源綁定在[查詢bindings](../models/native-query-bindings-20261101-v1.json)。原始證據為[判勝／回合](native-victory.md)與[神速](native-haste.md)。每條保留父規則ID、方法類別、平台／版本、ELF SHA、配置manifest、原收據SHA、JSON pointer或唯一原文摘錄、完整函數VA／bytes hash，以及未驗範圍。
+
+value直接取來源子物件，不自行補數值或公式；讀取時核對來源bytes/hash、所選值與函數紀錄。靜態原生、UI consumer與有界原生回歸分開。程式scope是Google Android0.43.3／102凍結原生碼；更新快取另綁manifest，不代表目前server或熱更新程式等價。
+
+## 查詢能回答什麼
+
+UI內部turn11回6，80回40；此計算入口只開放0..180，避免外推signed32溢位。判勝查詢同時返回正式Unknown原記錄與四個原生子條款，`whole_rule_native_confirmed`仍為false。
+
+卡牌查詢串連精確CardID、指定星組原SkillID與配置、已綁原生子條款、匿名持有及取得來源。Card38在2026-10-31快照有兩個匿名實例，不代表此刻仍持有。原包配置不能直接套用快取持有快照，會回版本不符的Unknown。Skills_N只是原配置星組，不冒充含hidden constructor、skin、裝備及動態複製的完整effective技能向量。
+
+取得來源使用[已審v6](../models/saturday-boss-acquisition-20261101-v6.json)。Card與CardPiece分域，raw float32及bits保留而不轉server掉率；提示、cached候選、顯示row、免費取得及當下可買性分開。例如Card65王越可查到cached整卡offer2／3／4；2888活動窗過期只是原client filter與採集日曆上下文的派生，沒有實測guest時鐘、時區或server拒絕，也不推付費獨占。
+
+名稱查詢只列候選。左慈回64／732／736／737／738五個配置，不自動挑ID；即使只有一個同名，實物綁定仍需typed來源。一般敵方查詢使用既有`encounter:LevelInfo:...`等身分，保留raw overrides，不以同名玩家卡生成敵卡，也不取代原生producer能力檢查。
+
+未綁的狀態與效果返回具體Unknown；「附身」不以化身、複製或相近名稱代替。2201已有本版有界神速證據，738即使同Prototype也不自動取得它的驗收。完整狀態／抗性索引、effective技能向量、各模式敵Card producer及server抽樣仍未齊備。
+
+## 驗證與界線
+
+正式`tests/test_evidence_query.py`包含13項純測試：來源值／SHA／函數紀錄及scope篡改、重複JSON與非有限值、ID型別與星級、同族不升格、不同版本、重名不選ID、Card／CardPiece分域、CLI拒覆寫及正式資料前後hash不變。正式-module實問與新執行指紋另存本機收據，未回標ignored v2／v3的歷史答案。
+
+獨立loader沒有加入既有`data.py`的status或catalog種類；九條模型存`models/`，不混進`load_dataset`遞迴範圍。主CLI、readiness、simulate gate、正式29Unknown與完整A–H驗收均不變。後續只能對有來源的精確子域新增版本，不能因handler存在、constructor成功或部分配置跑完而提升整族。
