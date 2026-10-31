@@ -1,0 +1,42 @@
+{
+  "kind": "first_Rog_stage_prospective_conditioned_forecast_registration",
+  "registered_at_utc": "2026-10-31T13:49:20.502433+00:00",
+  "frozen_source_sha256": {
+    "src/sanguo/native_oracle.py": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2",
+    "src/sanguo/native_battle.py": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+    "src/sanguo/native_player.py": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0",
+    "src/sanguo/native_replay.py": "273541f051d2a3d1c3bce2ff83966fa092a7d22bfc66c286bd6c2acdeb1dc75b",
+    "src/sanguo/native_boss.py": "60f045d298fe1332a5ea5f904f0725bbc85ded4622851970eaf7c99734532c6a",
+    "src/sanguo/live_replay_snapshot.py": "87f9536682f7042e732d11df90e2c85de5ee5c8f1a2edff8cecfef3b41154af2",
+    "src/sanguo/live_battle_snapshot.py": "03d4d20845f6200f3739810f21732f67d8449882e381ef0e0f28fff84858b313"
+  },
+  "observed_saved_deck": {
+    "file": "outputs/continuous-model-20261031/rog-live-deckv2001/cache.public.json",
+    "sha256": "d57a52c960abc0a2ecb61083e6269c968bc1b38cfb11813f7e2c83c32b1829fa"
+  },
+  "planned_policy": {
+    "formation": [
+      49,
+      4,
+      41,
+      106,
+      52,
+      206,
+      7
+    ],
+    "empty_slot_indices": [
+      7
+    ],
+    "strategy_id": 0,
+    "commands_expected": [],
+    "enemy_and_tape": "Use actual post-producer initial Replay after successful start; not guessed from configured enemy thumbnails.",
+    "route": "rog_start",
+    "boss_initialization": null,
+    "max_turn_policy": "Constructor-derived80 for frozen successful Rog consumer, must independently equal actual observed logic max_native_turns.",
+    "live_policy": "Start, switch to manual early, acquire sources and freeze forecast before resuming Auto.",
+    "comparison": "Winner/UI round/walls and visible Card position/AT/HP; stronger terminal/step equality only for genuinely acquired states."
+  },
+  "not_an_untouched_outcome_holdout": "Mode input comes after server start; any already-visible early state explicitly recorded. No terminal observation before forecast.",
+  "score_or_cross_floor_prediction": null,
+  "unknowns": "Full server progression, late mode effects and unobserved terminal fields remain unverified."
+}
