@@ -1,0 +1,1903 @@
+{
+  "schema_version": "1.2",
+  "id": "evidence:executable-model-run-20261031",
+  "kind": "executable_model_calibration_and_conditional_search",
+  "recorded_at": "2026-10-31",
+  "domain": "hypothesis",
+  "calibration_status": "uncalibrated",
+  "game_validated": false,
+  "recommendations": [],
+  "description": "完整枚舉持有六卡720牌序；每候選以相同3個seed比較原輸入候選與反序壓力測試，並保留實戰差異。排序證據事後補充，不重跑或改動數值。",
+  "scope": {
+    "platform": "android",
+    "package": "org.longs.cardgame.google",
+    "release": "0.43.3.18",
+    "server": "28區排眾議",
+    "mode": "boss_formal_challenge"
+  },
+  "inputs_and_code": {
+    "models/caozhi-owned-v1.json": {
+      "file": "models/caozhi-owned-v1.json",
+      "sha256": "8338099ac8323180974dc0ec755cb4fd09827d2eb1ed4778918e1ced3a8ca17e",
+      "bytes": 269556,
+      "lf_normalized_sha256": "8338099ac8323180974dc0ec755cb4fd09827d2eb1ed4778918e1ced3a8ca17e",
+      "lf_normalized_bytes": 269556
+    },
+    "src/sanguo/battle_model.py": {
+      "file": "src/sanguo/battle_model.py",
+      "sha256": "b1da1bfff8b227122f33a2377ab48b3666695f34b73eefd0d665b57438b60b11",
+      "bytes": 51228,
+      "lf_normalized_sha256": "b1da1bfff8b227122f33a2377ab48b3666695f34b73eefd0d665b57438b60b11",
+      "lf_normalized_bytes": 51228
+    },
+    "src/sanguo/roster_model.py": {
+      "file": "src/sanguo/roster_model.py",
+      "sha256": "12a878cbae0f496a1d45d7fbcbce651d8319c2bd0fb560a6aac7349d39060893",
+      "bytes": 55972,
+      "lf_normalized_sha256": "12a878cbae0f496a1d45d7fbcbce651d8319c2bd0fb560a6aac7349d39060893",
+      "lf_normalized_bytes": 55972
+    },
+    "src/sanguo/model_analysis.py": {
+      "file": "src/sanguo/model_analysis.py",
+      "sha256": "abf5cd4cbf752f75dce1f17881d3d1e0ae286b45e799396b3a9f7ddbaa2fd4ae",
+      "bytes": 35516,
+      "lf_normalized_sha256": "abf5cd4cbf752f75dce1f17881d3d1e0ae286b45e799396b3a9f7ddbaa2fd4ae",
+      "lf_normalized_bytes": 35516
+    },
+    "src/sanguo/cli.py": {
+      "file": "src/sanguo/cli.py",
+      "sha256": "da527564dbc49c21d851bf8aae64651ce6e0b0f9ceb977d3a0b52ead8a74ef60",
+      "bytes": 10436,
+      "lf_normalized_sha256": "c080b714ba0f61f0abcaa14ffb791c22704d3f8042cd58c9aecdd33883ab10de",
+      "lf_normalized_bytes": 10260
+    },
+    "data/observations/boss-owned-trials-20261031.json": {
+      "file": "data/observations/boss-owned-trials-20261031.json",
+      "sha256": "78e94e642aaf8346656a842c3c4c6058935ab39754f7891488707851ca1430f1",
+      "bytes": 56111,
+      "lf_normalized_sha256": "78e94e642aaf8346656a842c3c4c6058935ab39754f7891488707851ca1430f1",
+      "lf_normalized_bytes": 56111
+    }
+  },
+  "integrity": {
+    "unchanged_during_execution": true,
+    "normalization_note": "sha256為原始bytes；lf_normalized只替換CRLF以支援Git換行核對。"
+  },
+  "coverage": {
+    "card_templates": 15,
+    "ui_supported_card_templates": 14,
+    "translated_skill_rows": 65,
+    "unique_ui_skill_claims": 51,
+    "unresolved_semantics_count": 0,
+    "cross_scope_semantic_candidates": 2,
+    "verified_game_mechanics": 0,
+    "native_identified_hidden_skill_rows": 7,
+    "native_priority_bindings": {
+      "bound_rows": 65,
+      "exact_common_priority_rows": 64,
+      "composite_mixed_priority_rows": [
+        "tongyuan.tongyuan-qiangsheng-text.modifier"
+      ],
+      "footer_candidate_rows": [
+        "tongyuan.tongyuan-tanlang-text.entry",
+        "lvbu.lvbu-huanhua-text.entry",
+        "pangde.pangde-huanhua-text.entry",
+        "xushu.xushu-shensu-text.entry",
+        "zuoci.zuoci-huanhua-text.entry",
+        "wenyang.wenyang-qisha-text.entry"
+      ],
+      "unbound_rows": []
+    },
+    "native_birth_candidate_templates": 6,
+    "complete_calibrated_game_model": false
+  },
+  "base_run": {
+    "seed": 0,
+    "status": "completed",
+    "outcome": {
+      "winner": "enemy",
+      "reason": "wall_destroyed",
+      "rounds": 20,
+      "wall_hp": {
+        "player": 0,
+        "enemy": 9948789
+      }
+    },
+    "metrics_by_side": {
+      "player": {
+        "damage": 613788,
+        "wall_damage": 77894,
+        "boss_damage": 336033,
+        "friendly_damage": 11784,
+        "healing": 124526,
+        "kills": 17
+      },
+      "enemy": {
+        "damage": 230248,
+        "wall_damage": 18316,
+        "boss_damage": 0,
+        "friendly_damage": 0,
+        "healing": 17745,
+        "kills": 8
+      }
+    },
+    "event_count": 849,
+    "state_count": 242,
+    "unsupported_effects": [],
+    "inactive_ablation_ids": [],
+    "unresolved_semantic_ids": [
+      "status.haoqi",
+      "status.tiangang"
+    ],
+    "semantic_resolution_note": "豪氣/天罡已以包內/native候選實作；unresolved_semantic_ids保留現行熱更新等價未知，不表示效果被跳過。",
+    "scenario_sha256": "5d6fdc1b0b848cca4c1ef11747529f85eae6c4818dbc5c3b705fb42c14c6a236",
+    "overrides_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "search": {
+    "status": "completed",
+    "objective": "boss_damage",
+    "objective_definition": "模型對role=boss本體實際扣除的HP總量；排除隨從與城牆，尚未校準為遊戲計分。",
+    "budget": {
+      "maximum_simulations": 4320,
+      "used_simulations": 4320,
+      "simulations_per_candidate": 6,
+      "candidates_evaluated": 720,
+      "candidate_space_exhausted": true
+    },
+    "candidate_selection": {
+      "strategy": "enumerate",
+      "seed": 0,
+      "distinct_candidate_space_size": 720,
+      "current_deck_included_first": true
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "elapsed_seconds": 236.637,
+    "profiles": [
+      {
+        "id": "declared-model",
+        "description": "保留宣告順序的候選輸入模型；包內非null且N<=30的同priority排序已證穩定，但模型列尚未與各卡實際skin/glyph/extra技能向量完全綁定。",
+        "original_description": "已宣告native候選及待校準機制。",
+        "classification": "candidate_input_order_model",
+        "native_mechanism_scope": "packaged_non_null_skill_vector_N_le_30",
+        "account_input_vector_binding_complete": false
+      },
+      {
+        "id": "skill_tie_reverse",
+        "description": "刻意反轉相同priority列作對抗排序壓力測試；不再視為另一套同等可能的原生規則。",
+        "original_description": "native只證priority升序，同priority的穩定排序未還原；反轉相同priority宣告順序作敏感度分支。",
+        "classification": "adversarial_ordering_stress",
+        "native_mechanism_candidate": false
+      }
+    ],
+    "excluded_counterfactual_profiles": {
+      "observed_current_as_birth_ablation": "已知把受傷或光環後current值當出生值有污染，僅保留獨立診斷，沒有納入最終排名。"
+    },
+    "reference": {
+      "candidate_id": "deck:ccb3ca749757",
+      "deck": [
+        "tongyuan",
+        "lvbu",
+        "pangde",
+        "xushu",
+        "zuoci",
+        "wenyang"
+      ],
+      "kind": "current_deck_order",
+      "overall_rank": 47,
+      "id": "deck:ccb3ca749757",
+      "worst_variant_mean": 109584.33333333333,
+      "mean_across_variants": 238879.3333333333,
+      "profiles": {
+        "declared-model": {
+          "samples": 3,
+          "mean": 368174.3333333333,
+          "minimum": 153663,
+          "maximum": 614827,
+          "sample_standard_deviation": 232256.0175869149,
+          "samples_by_seed": [
+            {
+              "seed": 0,
+              "value": 336033
+            },
+            {
+              "seed": 1,
+              "value": 153663
+            },
+            {
+              "seed": 2,
+              "value": 614827
+            }
+          ],
+          "paired_difference_from_reference": {
+            "mean": 0,
+            "standard_error": 0.0,
+            "pairs": 3,
+            "confidence_interval": null
+          },
+          "all_runs_usable": true
+        },
+        "skill_tie_reverse": {
+          "samples": 3,
+          "mean": 109584.33333333333,
+          "minimum": 88968,
+          "maximum": 125652,
+          "sample_standard_deviation": 18760.243610713944,
+          "samples_by_seed": [
+            {
+              "seed": 0,
+              "value": 114133
+            },
+            {
+              "seed": 1,
+              "value": 125652
+            },
+            {
+              "seed": 2,
+              "value": 88968
+            }
+          ],
+          "paired_difference_from_reference": {
+            "mean": 0,
+            "standard_error": 0.0,
+            "pairs": 3,
+            "confidence_interval": null
+          },
+          "all_runs_usable": true
+        }
+      }
+    },
+    "ranking_rule": "maximize worst assumption-variant mean, then mean across variants",
+    "ranked_candidate_count": 720,
+    "top5": [
+      {
+        "rank": 1,
+        "id": "deck:532eab1697b8",
+        "deck": [
+          "tongyuan",
+          "wenyang",
+          "pangde",
+          "xushu",
+          "lvbu",
+          "zuoci"
+        ],
+        "worst_variant_mean": 276514,
+        "mean_across_variants": 293282.8333333334,
+        "profiles": {
+          "declared-model": {
+            "samples": 3,
+            "mean": 310051.6666666667,
+            "minimum": 168212,
+            "maximum": 473034,
+            "sample_standard_deviation": 153506.91250342224,
+            "samples_by_seed": [
+              {
+                "seed": 0,
+                "value": 168212
+              },
+              {
+                "seed": 1,
+                "value": 473034
+              },
+              {
+                "seed": 2,
+                "value": 288909
+              }
+            ],
+            "paired_difference_from_reference": {
+              "mean": -58122.666666666664,
+              "standard_error": 194186.13633344456,
+              "pairs": 3,
+              "confidence_interval": null
+            },
+            "all_runs_usable": true
+          },
+          "skill_tie_reverse": {
+            "samples": 3,
+            "mean": 276514,
+            "minimum": 159598,
+            "maximum": 351763,
+            "sample_standard_deviation": 102635.03774540154,
+            "samples_by_seed": [
+              {
+                "seed": 0,
+                "value": 159598
+              },
+              {
+                "seed": 1,
+                "value": 351763
+              },
+              {
+                "seed": 2,
+                "value": 318181
+              }
+            ],
+            "paired_difference_from_reference": {
+              "mean": 166929.66666666666,
+              "standard_error": 60738.93462278633,
+              "pairs": 3,
+              "confidence_interval": null
+            },
+            "all_runs_usable": true
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "id": "deck:ebb97d93f2cc",
+        "deck": [
+          "tongyuan",
+          "pangde",
+          "zuoci",
+          "wenyang",
+          "lvbu",
+          "xushu"
+        ],
+        "worst_variant_mean": 254114.33333333334,
+        "mean_across_variants": 263356.8333333333,
+        "profiles": {
+          "declared-model": {
+            "samples": 3,
+            "mean": 272599.3333333333,
+            "minimum": 200902,
+            "maximum": 363101,
+            "sample_standard_deviation": 82718.3843793708,
+            "samples_by_seed": [
+              {
+                "seed": 0,
+                "value": 363101
+              },
+              {
+                "seed": 1,
+                "value": 200902
+              },
+              {
+                "seed": 2,
+                "value": 253795
+              }
+            ],
+            "paired_difference_from_reference": {
+              "mean": -95575,
+              "standard_error": 132856.1646380526,
+              "pairs": 3,
+              "confidence_interval": null
+            },
+            "all_runs_usable": true
+          },
+          "skill_tie_reverse": {
+            "samples": 3,
+            "mean": 254114.33333333334,
+            "minimum": 144541,
+            "maximum": 327674,
+            "sample_standard_deviation": 96732.42508245792,
+            "samples_by_seed": [
+              {
+                "seed": 0,
+                "value": 290128
+              },
+              {
+                "seed": 1,
+                "value": 144541
+              },
+              {
+                "seed": 2,
+                "value": 327674
+              }
+            ],
+            "paired_difference_from_reference": {
+              "mean": 144530,
+              "standard_error": 65376.88949723238,
+              "pairs": 3,
+              "confidence_interval": null
+            },
+            "all_runs_usable": true
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "id": "deck:d5ff194a30de",
+        "deck": [
+          "pangde",
+          "tongyuan",
+          "wenyang",
+          "lvbu",
+          "zuoci",
+          "xushu"
+        ],
+        "worst_variant_mean": 232354.66666666666,
+        "mean_across_variants": 245388.0,
+        "profiles": {
+          "declared-model": {
+            "samples": 3,
+            "mean": 258421.33333333334,
+            "minimum": 36251,
+            "maximum": 582149,
+            "sample_standard_deviation": 286769.2026113218,
+            "samples_by_seed": [
+              {
+                "seed": 0,
+                "value": 582149
+              },
+              {
+                "seed": 1,
+                "value": 36251
+              },
+              {
+                "seed": 2,
+                "value": 156864
+              }
+            ],
+            "paired_difference_from_reference": {
+              "mean": -109753,
+              "standard_error": 203286.17330502337,
+              "pairs": 3,
+              "confidence_interval": null
+            },
+            "all_runs_usable": true
+          },
+          "skill_tie_reverse": {
+            "samples": 3,
+            "mean": 232354.66666666666,
+            "minimum": 149340,
+            "maximum": 304386,
+            "sample_standard_deviation": 78104.35799194136,
+            "samples_by_seed": [
+              {
+                "seed": 0,
+                "value": 149340
+              },
+              {
+                "seed": 1,
+                "value": 243338
+              },
+              {
+                "seed": 2,
+                "value": 304386
+              }
+            ],
+            "paired_difference_from_reference": {
+              "mean": 122770.33333333333,
+              "standard_error": 52084.511339211436,
+              "pairs": 3,
+              "confidence_interval": null
+            },
+            "all_runs_usable": true
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "id": "deck:5a34af413058",
+        "deck": [
+          "zuoci",
+          "wenyang",
+          "lvbu",
+          "tongyuan",
+          "pangde",
+          "xushu"
+        ],
+        "worst_variant_mean": 210125.66666666666,
+        "mean_across_variants": 227122.0,
+        "profiles": {
+          "declared-model": {
+            "samples": 3,
+            "mean": 210125.66666666666,
+            "minimum": 116135,
+            "maximum": 372748,
+            "sample_standard_deviation": 141404.69297139093,
+            "samples_by_seed": [
+              {
+                "seed": 0,
+                "value": 141494
+              },
+              {
+                "seed": 1,
+                "value": 372748
+              },
+              {
+                "seed": 2,
+                "value": 116135
+              }
+            ],
+            "paired_difference_from_reference": {
+              "mean": -158048.66666666666,
+              "standard_error": 208006.10067362076,
+              "pairs": 3,
+              "confidence_interval": null
+            },
+            "all_runs_usable": true
+          },
+          "skill_tie_reverse": {
+            "samples": 3,
+            "mean": 244118.33333333334,
+            "minimum": 48445,
+            "maximum": 446350,
+            "sample_standard_deviation": 199033.55510650293,
+            "samples_by_seed": [
+              {
+                "seed": 0,
+                "value": 48445
+              },
+              {
+                "seed": 1,
+                "value": 446350
+              },
+              {
+                "seed": 2,
+                "value": 237560
+              }
+            ],
+            "paired_difference_from_reference": {
+              "mean": 134534,
+              "standard_error": 111761.2869348476,
+              "pairs": 3,
+              "confidence_interval": null
+            },
+            "all_runs_usable": true
+          }
+        }
+      },
+      {
+        "rank": 5,
+        "id": "deck:0501188f2329",
+        "deck": [
+          "tongyuan",
+          "lvbu",
+          "pangde",
+          "wenyang",
+          "xushu",
+          "zuoci"
+        ],
+        "worst_variant_mean": 210065.33333333334,
+        "mean_across_variants": 230138.1666666667,
+        "profiles": {
+          "declared-model": {
+            "samples": 3,
+            "mean": 210065.33333333334,
+            "minimum": 105209,
+            "maximum": 338893,
+            "sample_standard_deviation": 118671.90729205178,
+            "samples_by_seed": [
+              {
+                "seed": 0,
+                "value": 186094
+              },
+              {
+                "seed": 1,
+                "value": 105209
+              },
+              {
+                "seed": 2,
+                "value": 338893
+              }
+            ],
+            "paired_difference_from_reference": {
+              "mean": -158109,
+              "standard_error": 65794.75479347372,
+              "pairs": 3,
+              "confidence_interval": null
+            },
+            "all_runs_usable": true
+          },
+          "skill_tie_reverse": {
+            "samples": 3,
+            "mean": 250211,
+            "minimum": 126594,
+            "maximum": 427252,
+            "sample_standard_deviation": 157287.63801710546,
+            "samples_by_seed": [
+              {
+                "seed": 0,
+                "value": 427252
+              },
+              {
+                "seed": 1,
+                "value": 126594
+              },
+              {
+                "seed": 2,
+                "value": 196787
+              }
+            ],
+            "paired_difference_from_reference": {
+              "mean": 140626.66666666666,
+              "standard_error": 91598.53906464763,
+              "pairs": 3,
+              "confidence_interval": null
+            },
+            "all_runs_usable": true
+          }
+        }
+      }
+    ],
+    "per_profile_top5": {
+      "declared-model": [
+        {
+          "rank": 1,
+          "id": "deck:ccb3ca749757",
+          "deck": [
+            "tongyuan",
+            "lvbu",
+            "pangde",
+            "xushu",
+            "zuoci",
+            "wenyang"
+          ],
+          "worst_variant_mean": 109584.33333333333,
+          "mean_across_variants": 238879.3333333333,
+          "profiles": {
+            "declared-model": {
+              "samples": 3,
+              "mean": 368174.3333333333,
+              "minimum": 153663,
+              "maximum": 614827,
+              "sample_standard_deviation": 232256.0175869149,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 336033
+                },
+                {
+                  "seed": 1,
+                  "value": 153663
+                },
+                {
+                  "seed": 2,
+                  "value": 614827
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": 0,
+                "standard_error": 0.0,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            },
+            "skill_tie_reverse": {
+              "samples": 3,
+              "mean": 109584.33333333333,
+              "minimum": 88968,
+              "maximum": 125652,
+              "sample_standard_deviation": 18760.243610713944,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 114133
+                },
+                {
+                  "seed": 1,
+                  "value": 125652
+                },
+                {
+                  "seed": 2,
+                  "value": 88968
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": 0,
+                "standard_error": 0.0,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            }
+          }
+        },
+        {
+          "rank": 2,
+          "id": "deck:006f9a493a90",
+          "deck": [
+            "pangde",
+            "tongyuan",
+            "wenyang",
+            "zuoci",
+            "lvbu",
+            "xushu"
+          ],
+          "worst_variant_mean": 193286,
+          "mean_across_variants": 255801.16666666666,
+          "profiles": {
+            "declared-model": {
+              "samples": 3,
+              "mean": 318316.3333333333,
+              "minimum": 141370,
+              "maximum": 460070,
+              "sample_standard_deviation": 162238.45210163135,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 141370
+                },
+                {
+                  "seed": 1,
+                  "value": 460070
+                },
+                {
+                  "seed": 2,
+                  "value": 353509
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": -49858,
+                "standard_error": 179168.7146472099,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            },
+            "skill_tie_reverse": {
+              "samples": 3,
+              "mean": 193286,
+              "minimum": 138764,
+              "maximum": 233158,
+              "sample_standard_deviation": 48872.52483758129,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 207936
+                },
+                {
+                  "seed": 1,
+                  "value": 138764
+                },
+                {
+                  "seed": 2,
+                  "value": 233158
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": 83701.66666666667,
+                "standard_error": 38174.54746439192,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            }
+          }
+        },
+        {
+          "rank": 3,
+          "id": "deck:532eab1697b8",
+          "deck": [
+            "tongyuan",
+            "wenyang",
+            "pangde",
+            "xushu",
+            "lvbu",
+            "zuoci"
+          ],
+          "worst_variant_mean": 276514,
+          "mean_across_variants": 293282.8333333334,
+          "profiles": {
+            "declared-model": {
+              "samples": 3,
+              "mean": 310051.6666666667,
+              "minimum": 168212,
+              "maximum": 473034,
+              "sample_standard_deviation": 153506.91250342224,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 168212
+                },
+                {
+                  "seed": 1,
+                  "value": 473034
+                },
+                {
+                  "seed": 2,
+                  "value": 288909
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": -58122.666666666664,
+                "standard_error": 194186.13633344456,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            },
+            "skill_tie_reverse": {
+              "samples": 3,
+              "mean": 276514,
+              "minimum": 159598,
+              "maximum": 351763,
+              "sample_standard_deviation": 102635.03774540154,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 159598
+                },
+                {
+                  "seed": 1,
+                  "value": 351763
+                },
+                {
+                  "seed": 2,
+                  "value": 318181
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": 166929.66666666666,
+                "standard_error": 60738.93462278633,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            }
+          }
+        },
+        {
+          "rank": 4,
+          "id": "deck:bd084e09b201",
+          "deck": [
+            "tongyuan",
+            "pangde",
+            "zuoci",
+            "lvbu",
+            "xushu",
+            "wenyang"
+          ],
+          "worst_variant_mean": 98769,
+          "mean_across_variants": 202618,
+          "profiles": {
+            "declared-model": {
+              "samples": 3,
+              "mean": 306467,
+              "minimum": 282440,
+              "maximum": 346310,
+              "sample_standard_deviation": 34748.43330281237,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 290651
+                },
+                {
+                  "seed": 1,
+                  "value": 346310
+                },
+                {
+                  "seed": 2,
+                  "value": 282440
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": -61707.333333333336,
+                "standard_error": 151783.90633873027,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            },
+            "skill_tie_reverse": {
+              "samples": 3,
+              "mean": 98769,
+              "minimum": 70628,
+              "maximum": 143950,
+              "sample_standard_deviation": 39519.61691362911,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 143950
+                },
+                {
+                  "seed": 1,
+                  "value": 70628
+                },
+                {
+                  "seed": 2,
+                  "value": 81729
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": -10815.333333333334,
+                "standard_error": 24556.67893081455,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            }
+          }
+        },
+        {
+          "rank": 5,
+          "id": "deck:4c2140984a7d",
+          "deck": [
+            "tongyuan",
+            "pangde",
+            "lvbu",
+            "xushu",
+            "wenyang",
+            "zuoci"
+          ],
+          "worst_variant_mean": 148810,
+          "mean_across_variants": 220252,
+          "profiles": {
+            "declared-model": {
+              "samples": 3,
+              "mean": 291694,
+              "minimum": 135352,
+              "maximum": 424133,
+              "sample_standard_deviation": 145866.82812414892,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 135352
+                },
+                {
+                  "seed": 1,
+                  "value": 424133
+                },
+                {
+                  "seed": 2,
+                  "value": 315597
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": -76480.33333333333,
+                "standard_error": 175792.37440830906,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            },
+            "skill_tie_reverse": {
+              "samples": 3,
+              "mean": 148810,
+              "minimum": 103223,
+              "maximum": 201797,
+              "sample_standard_deviation": 49701.89502423424,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 141410
+                },
+                {
+                  "seed": 1,
+                  "value": 201797
+                },
+                {
+                  "seed": 2,
+                  "value": 103223
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": 39225.666666666664,
+                "standard_error": 18838.533217259188,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            }
+          }
+        }
+      ],
+      "skill_tie_reverse": [
+        {
+          "rank": 1,
+          "id": "deck:b9d64768f5f4",
+          "deck": [
+            "pangde",
+            "wenyang",
+            "tongyuan",
+            "lvbu",
+            "zuoci",
+            "xushu"
+          ],
+          "worst_variant_mean": 142072.66666666666,
+          "mean_across_variants": 255573.1666666667,
+          "profiles": {
+            "declared-model": {
+              "samples": 3,
+              "mean": 142072.66666666666,
+              "minimum": 71795,
+              "maximum": 277842,
+              "sample_standard_deviation": 117604.04055275199,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 277842
+                },
+                {
+                  "seed": 1,
+                  "value": 71795
+                },
+                {
+                  "seed": 2,
+                  "value": 76581
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": -226101.66666666666,
+                "standard_error": 156221.7587345345,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            },
+            "skill_tie_reverse": {
+              "samples": 3,
+              "mean": 369073.6666666667,
+              "minimum": 55682,
+              "maximum": 898854,
+              "sample_standard_deviation": 461359.7259106318,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 898854
+                },
+                {
+                  "seed": 1,
+                  "value": 152685
+                },
+                {
+                  "seed": 2,
+                  "value": 55682
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": 259489.33333333334,
+                "standard_error": 263192.4664526788,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            }
+          }
+        },
+        {
+          "rank": 2,
+          "id": "deck:6799c21eaab3",
+          "deck": [
+            "pangde",
+            "tongyuan",
+            "lvbu",
+            "wenyang",
+            "xushu",
+            "zuoci"
+          ],
+          "worst_variant_mean": 171962.33333333334,
+          "mean_across_variants": 256539.3333333333,
+          "profiles": {
+            "declared-model": {
+              "samples": 3,
+              "mean": 171962.33333333334,
+              "minimum": 70156,
+              "maximum": 290563,
+              "sample_standard_deviation": 111159.114049786,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 290563
+                },
+                {
+                  "seed": 1,
+                  "value": 155168
+                },
+                {
+                  "seed": 2,
+                  "value": 70156
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": -196212,
+                "standard_error": 174756.4196884719,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            },
+            "skill_tie_reverse": {
+              "samples": 3,
+              "mean": 341116.3333333333,
+              "minimum": 194817,
+              "maximum": 416805,
+              "sample_standard_deviation": 126724.3769814369,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 416805
+                },
+                {
+                  "seed": 1,
+                  "value": 194817
+                },
+                {
+                  "seed": 2,
+                  "value": 411727
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": 231532,
+                "standard_error": 81390.3227437595,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            }
+          }
+        },
+        {
+          "rank": 3,
+          "id": "deck:bb436d4eedfb",
+          "deck": [
+            "tongyuan",
+            "pangde",
+            "wenyang",
+            "zuoci",
+            "xushu",
+            "lvbu"
+          ],
+          "worst_variant_mean": 185803.66666666666,
+          "mean_across_variants": 243846.8333333333,
+          "profiles": {
+            "declared-model": {
+              "samples": 3,
+              "mean": 185803.66666666666,
+              "minimum": 100381,
+              "maximum": 318734,
+              "sample_standard_deviation": 116671.51300267488,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 100381
+                },
+                {
+                  "seed": 1,
+                  "value": 138296
+                },
+                {
+                  "seed": 2,
+                  "value": 318734
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": -182370.66666666666,
+                "standard_error": 85305.23065309523,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            },
+            "skill_tie_reverse": {
+              "samples": 3,
+              "mean": 301890,
+              "minimum": 157619,
+              "maximum": 515586,
+              "sample_standard_deviation": 188811.98648655758,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 232465
+                },
+                {
+                  "seed": 1,
+                  "value": 515586
+                },
+                {
+                  "seed": 2,
+                  "value": 157619
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": 192305.66666666666,
+                "standard_error": 99849.50182204774,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            }
+          }
+        },
+        {
+          "rank": 4,
+          "id": "deck:3635f2aaa42e",
+          "deck": [
+            "zuoci",
+            "wenyang",
+            "tongyuan",
+            "lvbu",
+            "pangde",
+            "xushu"
+          ],
+          "worst_variant_mean": 122589.66666666667,
+          "mean_across_variants": 205087.83333333334,
+          "profiles": {
+            "declared-model": {
+              "samples": 3,
+              "mean": 122589.66666666667,
+              "minimum": 13802,
+              "maximum": 319100,
+              "sample_standard_deviation": 170508.55370430346,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 319100
+                },
+                {
+                  "seed": 1,
+                  "value": 34867
+                },
+                {
+                  "seed": 2,
+                  "value": 13802
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": -245584.66666666666,
+                "standard_error": 180136.42109276823,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            },
+            "skill_tie_reverse": {
+              "samples": 3,
+              "mean": 287586,
+              "minimum": 27740,
+              "maximum": 795196,
+              "sample_standard_deviation": 439644.66078413825,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 795196
+                },
+                {
+                  "seed": 1,
+                  "value": 39822
+                },
+                {
+                  "seed": 2,
+                  "value": 27740
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": 178001.66666666666,
+                "standard_error": 251630.90921846448,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            }
+          }
+        },
+        {
+          "rank": 5,
+          "id": "deck:f0903090af73",
+          "deck": [
+            "tongyuan",
+            "lvbu",
+            "pangde",
+            "xushu",
+            "wenyang",
+            "zuoci"
+          ],
+          "worst_variant_mean": 130053.66666666667,
+          "mean_across_variants": 203673.0,
+          "profiles": {
+            "declared-model": {
+              "samples": 3,
+              "mean": 130053.66666666667,
+              "minimum": 99061,
+              "maximum": 150798,
+              "sample_standard_deviation": 27348.68450827815,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 140302
+                },
+                {
+                  "seed": 1,
+                  "value": 150798
+                },
+                {
+                  "seed": 2,
+                  "value": 99061
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": -238120.66666666666,
+                "standard_error": 149571.0776747222,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            },
+            "skill_tie_reverse": {
+              "samples": 3,
+              "mean": 277292.3333333333,
+              "minimum": 234277,
+              "maximum": 360092,
+              "sample_standard_deviation": 71724.81049353378,
+              "samples_by_seed": [
+                {
+                  "seed": 0,
+                  "value": 237508
+                },
+                {
+                  "seed": 1,
+                  "value": 234277
+                },
+                {
+                  "seed": 2,
+                  "value": 360092
+                }
+              ],
+              "paired_difference_from_reference": {
+                "mean": 167708,
+                "standard_error": 51883.01718610179,
+                "pairs": 3,
+                "confidence_interval": null
+              },
+              "all_runs_usable": true
+            }
+          }
+        }
+      ]
+    },
+    "profile_order_agreement": {
+      "full_order_identical": false,
+      "top5_order_identical": false,
+      "top5_overlap_count": 0,
+      "has_shared_best": false,
+      "tie_note": "同均值以candidate_id穩定排序；best_by_variant保留全部並列首位。",
+      "interpretation": "兩profile不同最佳／前五名不重疊，表示反序干擾會改變此模型評分；不能據此主張原生同priority機制本身仍有兩種等可能規則。"
+    },
+    "sensitivity": {
+      "best_by_variant": {
+        "declared-model": [
+          "deck:ccb3ca749757"
+        ],
+        "skill_tie_reverse": [
+          "deck:b9d64768f5f4"
+        ]
+      },
+      "shared_best_candidate_ids": [],
+      "has_shared_best": false,
+      "interpretation": "declared-model為未完全綁定實卡技能向量的候選；skill_tie_reverse僅為adversarial ordering stress。數值結果未變。"
+    },
+    "excluded_candidates": [],
+    "complete_local_result": {
+      "file": "outputs/executable-model-20261031/final-full-native-001/search-budget4320.json",
+      "sha256": "b83e49a349758afd49ac8875d49e161103336f6e3c28e438e0a1546a9e28a52f",
+      "bytes": 12147368,
+      "lf_normalized_sha256": "b83e49a349758afd49ac8875d49e161103336f6e3c28e438e0a1546a9e28a52f",
+      "lf_normalized_bytes": 12147368
+    },
+    "command": {
+      "argv": [
+        "model-search",
+        "--scenario",
+        "outputs/executable-model-20261031/final-full-native-001/caozhi-owned-v1.json",
+        "--seeds",
+        "0",
+        "1",
+        "2",
+        "--budget",
+        "4320",
+        "--objective",
+        "boss_damage",
+        "--variant",
+        "skill_tie_reverse",
+        "--candidate-strategy",
+        "enumerate",
+        "--top",
+        "720",
+        "--output",
+        "outputs/executable-model-20261031/final-full-native-001/search-budget4320.json"
+      ],
+      "exit_code": 0,
+      "completed_engine_calls": 4320,
+      "instrumentation": "只在_executor外累計完成次數及印進度，沒有修改scenario、結果或引擎程式。"
+    },
+    "ranking_interpretation": "既有worst-profile綜合排名現在解讀為面對人為反序干擾的穩健性排序；它不是兩套同等可能原生規則下的遊戲最佳牌序。本輪保留原分數與排名。"
+  },
+  "stochastic_envelope": {
+    "profile": "declared-model",
+    "base_deck": [
+      "tongyuan",
+      "lvbu",
+      "pangde",
+      "xushu",
+      "zuoci",
+      "wenyang"
+    ],
+    "seed_range_inclusive": [
+      0,
+      63
+    ],
+    "completed_usable_runs": 64,
+    "failed_or_unsupported_runs": 0,
+    "round_summary": {
+      "minimum": 13,
+      "maximum": 40,
+      "distribution": {
+        "13": 1,
+        "14": 6,
+        "15": 3,
+        "16": 3,
+        "17": 7,
+        "18": 4,
+        "19": 5,
+        "20": 4,
+        "21": 5,
+        "22": 4,
+        "23": 6,
+        "24": 1,
+        "25": 4,
+        "26": 2,
+        "27": 2,
+        "28": 2,
+        "29": 1,
+        "30": 1,
+        "31": 2,
+        "40": 1
+      },
+      "observed_formal_d_end_round": 30,
+      "observed_30_within_minimum_maximum": true,
+      "exact_30_count": 1,
+      "exact_30_seed_ids": [
+        2
+      ]
+    },
+    "outcome_reasons": {
+      "wall_destroyed": 64
+    },
+    "winner_counts": {
+      "enemy": 64
+    },
+    "formal_d_full_match_seed_count": 0,
+    "elapsed_seconds": 4.062999999994645,
+    "complete_local_result": {
+      "file": "outputs/executable-model-20261031/final-full-native-001/envelope-seeds0-63.json",
+      "sha256": "ea58acd076a861fe5919a78af70b128b130adba52bf335b9eccf77f36c461a29",
+      "bytes": 504554,
+      "lf_normalized_sha256": "ea58acd076a861fe5919a78af70b128b130adba52bf335b9eccf77f36c461a29",
+      "lf_normalized_bytes": 504554
+    },
+    "classification": "stochastic envelope of current candidate only; not calibrated game distribution"
+  },
+  "real_battle_comparisons": [
+    {
+      "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+      "exit_code": 2,
+      "constraints_input": {
+        "file": "outputs/executable-model-20261031/final-full-native-001/formal-d-constraints.json",
+        "sha256": "b408c1c659766ea7e88e6ccff8d230c4a6207d71878691c67ce38f527ee8c7f5",
+        "bytes": 3323,
+        "lf_normalized_sha256": "b408c1c659766ea7e88e6ccff8d230c4a6207d71878691c67ce38f527ee8c7f5",
+        "lf_normalized_bytes": 3323
+      },
+      "scope_differences": {},
+      "native_card_label_projection": true,
+      "status_counts": {
+        "match": 3,
+        "different_at_available_samples": 1,
+        "prediction_ended_before_observation": 2,
+        "mismatch": 1
+      },
+      "first_observed_constraint_difference": {
+        "id": "event:boss-owned-trials:d:friendly-caozhi-presence:viewed-values",
+        "kind": "unit",
+        "round": 16,
+        "source_event_id": "event:boss-owned-trials:d:friendly-caozhi-presence",
+        "source_time_range": [
+          504.729844,
+          504.729844
+        ],
+        "expected": {
+          "attack": 1,
+          "hp": 1
+        },
+        "alignment": "round_only",
+        "status": "different_at_available_samples",
+        "actual_samples": [],
+        "model_value_projection": {
+          "attack": "display_attack",
+          "hp": "display_hp"
+        },
+        "constraint_index": 2
+      },
+      "all_constraints_matched": false,
+      "mapping_assumptions": [
+        {
+          "id": "hud-as-wall",
+          "status": "Inferred",
+          "description": "暫將友方/敵方HUD分別映射為模型player/enemy.wall_hp；不是既有Verified規則。"
+        }
+      ],
+      "unmodelled_displays": {
+        "this_battle_score_left_display": 5689,
+        "multiplier_text": "1.65",
+        "cumulative_score_display": 9388,
+        "personal_total_damage_display": null
+      }
+    },
+    {
+      "observation_id": "observation:boss-owned-trials-20261031:trial-b-partial",
+      "exit_code": 2,
+      "constraints_input": {
+        "file": "outputs/executable-model-20261031/final-full-native-001/trial-b-partial-constraints.json",
+        "sha256": "ddbc8925474d39d1973f50bd12b48994c8e5cd7d6a7fee17952cac2d54f417b4",
+        "bytes": 5526,
+        "lf_normalized_sha256": "ddbc8925474d39d1973f50bd12b48994c8e5cd7d6a7fee17952cac2d54f417b4",
+        "lf_normalized_bytes": 5526
+      },
+      "scope_differences": {
+        "mode": {
+          "observation": "boss_trial",
+          "model": "boss_formal_challenge"
+        }
+      },
+      "native_card_label_projection": true,
+      "status_counts": {
+        "match": 10,
+        "different_at_available_samples": 3
+      },
+      "first_observed_constraint_difference": {
+        "id": "event:boss-owned-trials:b:round5:enemy-hud-as-wall",
+        "kind": "snapshot",
+        "round": 5,
+        "source_event_id": "event:boss-owned-trials:b:round5",
+        "source_time_range": [
+          79.345556,
+          79.345556
+        ],
+        "expected": 9994729,
+        "alignment": "round_only",
+        "status": "different_at_available_samples",
+        "actual_samples": [
+          9983589,
+          9983589,
+          9983589,
+          9983589,
+          9983589,
+          9983589,
+          9983589,
+          9983589,
+          9972649,
+          9967379,
+          9966569,
+          9965989,
+          9960719,
+          9960719,
+          9960719,
+          9960719,
+          9960719,
+          9960719,
+          9960719
+        ],
+        "constraint_index": 8
+      },
+      "all_constraints_matched": false,
+      "mapping_assumptions": [
+        {
+          "id": "hud-as-wall",
+          "status": "Inferred",
+          "description": "暫將友方/敵方HUD分別映射為模型player/enemy.wall_hp；不是既有Verified規則。"
+        }
+      ],
+      "unmodelled_displays": {
+        "personal_total_damage_display": null
+      }
+    },
+    {
+      "observation_id": "observation:boss-owned-trials-20261031:trial-c-partial",
+      "exit_code": 2,
+      "constraints_input": {
+        "file": "outputs/executable-model-20261031/final-full-native-001/trial-c-partial-constraints.json",
+        "sha256": "f62434ce4f623763c26e5abb659ad9e071cc804c791884c77c21f56f481cb038",
+        "bytes": 5124,
+        "lf_normalized_sha256": "f62434ce4f623763c26e5abb659ad9e071cc804c791884c77c21f56f481cb038",
+        "lf_normalized_bytes": 5124
+      },
+      "scope_differences": {
+        "mode": {
+          "observation": "boss_trial",
+          "model": "boss_formal_challenge"
+        }
+      },
+      "native_card_label_projection": true,
+      "status_counts": {
+        "match": 6,
+        "different_at_available_samples": 5
+      },
+      "first_observed_constraint_difference": {
+        "id": "event:boss-owned-trials:c:enemy-row:enemy-presence",
+        "kind": "board",
+        "round": 6,
+        "source_event_id": "event:boss-owned-trials:c:enemy-row",
+        "source_time_range": [
+          307.397,
+          310.494867
+        ],
+        "expected": [
+          "魔*曹植",
+          "曹真",
+          "虎豹騎",
+          "虎豹騎",
+          "典韋"
+        ],
+        "alignment": "round_only",
+        "status": "different_at_available_samples",
+        "actual_samples": [
+          [
+            "曹操"
+          ],
+          [
+            "曹操"
+          ],
+          [
+            "曹操"
+          ],
+          [],
+          [],
+          [],
+          [
+            "魔*曹植"
+          ],
+          [
+            "魔*曹植"
+          ],
+          [
+            "魔*曹植",
+            "曹真"
+          ],
+          [
+            "魔*曹植",
+            "曹真"
+          ],
+          [
+            "魔*曹植",
+            "曹真",
+            "虎豹騎"
+          ],
+          [
+            "魔*曹植",
+            "曹真",
+            "虎豹騎",
+            "虎豹騎"
+          ],
+          [
+            "魔*曹植",
+            "曹真",
+            "虎豹騎",
+            "虎豹騎"
+          ],
+          [
+            "魔*曹植",
+            "曹真",
+            "虎豹騎",
+            "虎豹騎"
+          ],
+          [
+            "魔*曹植",
+            "曹真",
+            "虎豹騎",
+            "虎豹騎",
+            "青州兵"
+          ],
+          [
+            "魔*曹植",
+            "曹真",
+            "虎豹騎",
+            "虎豹騎",
+            "青州兵"
+          ],
+          [
+            "魔*曹植",
+            "曹真",
+            "虎豹騎",
+            "虎豹騎",
+            "青州兵"
+          ],
+          [
+            "魔*曹植",
+            "曹真",
+            "虎豹騎",
+            "虎豹騎",
+            "青州兵"
+          ],
+          [
+            "魔*曹植",
+            "曹真",
+            "虎豹騎",
+            "虎豹騎",
+            "青州兵"
+          ],
+          [
+            "魔*曹植",
+            "曹真",
+            "虎豹騎",
+            "虎豹騎",
+            "青州兵"
+          ],
+          [
+            "魔*曹植",
+            "曹真",
+            "虎豹騎",
+            "虎豹騎",
+            "青州兵"
+          ],
+          [
+            "魔*曹植",
+            "曹真",
+            "虎豹騎",
+            "虎豹騎",
+            "青州兵"
+          ],
+          [
+            "魔*曹植",
+            "曹真",
+            "虎豹騎",
+            "虎豹騎",
+            "青州兵"
+          ]
+        ],
+        "constraint_index": 3
+      },
+      "all_constraints_matched": false,
+      "mapping_assumptions": [
+        {
+          "id": "hud-as-wall",
+          "status": "Inferred",
+          "description": "暫將友方/敵方HUD分別映射為模型player/enemy.wall_hp；不是既有Verified規則。"
+        }
+      ],
+      "unmodelled_displays": {
+        "personal_total_damage_display": null
+      }
+    }
+  ],
+  "commands_and_full_local_results": [
+    {
+      "argv": [
+        "model-run",
+        "--scenario",
+        "outputs/executable-model-20261031/final-full-native-001/caozhi-owned-v1.json",
+        "--seed",
+        "0",
+        "--output",
+        "outputs/executable-model-20261031/final-full-native-001/run-seed0.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "file": "outputs/executable-model-20261031/final-full-native-001/run-seed0.json",
+        "sha256": "c138beb65383b028a80be430e65130ad8eb5475f77d3590b32f3e91f9a602b4e",
+        "bytes": 1506282,
+        "lf_normalized_sha256": "c138beb65383b028a80be430e65130ad8eb5475f77d3590b32f3e91f9a602b4e",
+        "lf_normalized_bytes": 1506282
+      }
+    },
+    {
+      "argv": [
+        "model-compare",
+        "--result",
+        "outputs/executable-model-20261031/final-full-native-001/run-seed0.json",
+        "--observations",
+        "data/observations/boss-owned-trials-20261031.json",
+        "--observation",
+        "observation:boss-owned-trials-20261031:formal-d",
+        "--hud-as-wall",
+        "--ui-float32",
+        "--output",
+        "outputs/executable-model-20261031/final-full-native-001/formal-d-comparison.json"
+      ],
+      "exit_code": 2,
+      "result": {
+        "file": "outputs/executable-model-20261031/final-full-native-001/formal-d-comparison.json",
+        "sha256": "0db3dffe17210f7e2dbd2308bf9f16462660b7f34897c847b4ef3dc64be9fb28",
+        "bytes": 5042,
+        "lf_normalized_sha256": "0db3dffe17210f7e2dbd2308bf9f16462660b7f34897c847b4ef3dc64be9fb28",
+        "lf_normalized_bytes": 5042
+      }
+    },
+    {
+      "argv": [
+        "model-compare",
+        "--result",
+        "outputs/executable-model-20261031/final-full-native-001/run-seed0.json",
+        "--observations",
+        "data/observations/boss-owned-trials-20261031.json",
+        "--observation",
+        "observation:boss-owned-trials-20261031:trial-b-partial",
+        "--hud-as-wall",
+        "--ui-float32",
+        "--output",
+        "outputs/executable-model-20261031/final-full-native-001/trial-b-partial-comparison.json"
+      ],
+      "exit_code": 2,
+      "result": {
+        "file": "outputs/executable-model-20261031/final-full-native-001/trial-b-partial-comparison.json",
+        "sha256": "29ed469fc1aa819eec20bb113c646bc5e8446a9703eb6611f1d014ba21fe6f4c",
+        "bytes": 13604,
+        "lf_normalized_sha256": "29ed469fc1aa819eec20bb113c646bc5e8446a9703eb6611f1d014ba21fe6f4c",
+        "lf_normalized_bytes": 13604
+      }
+    },
+    {
+      "argv": [
+        "model-compare",
+        "--result",
+        "outputs/executable-model-20261031/final-full-native-001/run-seed0.json",
+        "--observations",
+        "data/observations/boss-owned-trials-20261031.json",
+        "--observation",
+        "observation:boss-owned-trials-20261031:trial-c-partial",
+        "--hud-as-wall",
+        "--ui-float32",
+        "--output",
+        "outputs/executable-model-20261031/final-full-native-001/trial-c-partial-comparison.json"
+      ],
+      "exit_code": 2,
+      "result": {
+        "file": "outputs/executable-model-20261031/final-full-native-001/trial-c-partial-comparison.json",
+        "sha256": "d3a5813a5fe7ff5d1152cd650512679dfd8ffcae69ab856878da9c02b96179ee",
+        "bytes": 19802,
+        "lf_normalized_sha256": "d3a5813a5fe7ff5d1152cd650512679dfd8ffcae69ab856878da9c02b96179ee",
+        "lf_normalized_bytes": 19802
+      }
+    }
+  ],
+  "prior_sample_receipt": {
+    "file": "outputs/executable-model-20261031/final-full-native-001/prior-budget54-receipt.json",
+    "sha256": "917341ed1f1db30fabb936ed70e8b499e8abd1eb635770be580ab014fa3462d1",
+    "bytes": 44162,
+    "lf_normalized_sha256": "917341ed1f1db30fabb936ed70e8b499e8abd1eb635770be580ab014fa3462d1",
+    "lf_normalized_bytes": 44162
+  },
+  "limitations": [
+    "720/720是這六張持有卡的完整牌序；未搜尋其他選卡、銘文、裝備、先手或多種作戰策略。",
+    "排名完整枚舉候選但每候選僅3個seed；仍有抽樣誤差與選優偏差，不等於真實期望傷害或勝率。",
+    "包內非null且N<=30向量同priority保序已由事後native證據支持；尚缺實際卡牌skin/glyph/extra輸入向量的完整來源綁定。反序分支是人為壓力測試，不能當第二套原生規則。",
+    "boss_damage僅計魔王本體實扣HP，排除隨從與城牆；沒有校準為UI分數5689、倍率1.65或累計9388。",
+    "64seed終止回合範圍只是本模型stochastic envelope；恰為30回合不驗證整場事件，更不以挑中seed升Verified。",
+    "HUD到wall_hp為明示Inferred映射；卡面display投影不更改內部戰鬥HP。",
+    "包內native候選不保證現行熱更新及伺服器完整等價；實戰初始狀態仍不完整。",
+    "B/C為試打且與D正式挑戰範圍不同；首個可見約束差異不是第一個隱藏引擎偏差。",
+    "可完成、無unsupported及全枚舉不等於完整還原或校準通過；game_validated維持false。"
+  ],
+  "post_run_mechanism_evidence": {
+    "source_artifact": {
+      "file": "evidence/native-skill-order-0433-20261031.json",
+      "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef",
+      "bytes": 10593
+    },
+    "source_id": "evidence:native-skill-order-google-0433-20261031",
+    "scope": "packaged_not_live",
+    "added_after_numeric_execution": true,
+    "numeric_results_changed": false,
+    "simulations_rerun": false,
+    "original_input_and_code_hashes_retained": true,
+    "prior_receipt": {
+      "file": "outputs/executable-model-20261031/final-full-native-001/before-ordering-reclassification-receipt.json",
+      "sha256": "f54fe550d233bb802c0e95afea127fa4136514f1482402f78ed0373566217884",
+      "bytes": 55317
+    },
+    "original_profile_descriptions": {
+      "file": "outputs/executable-model-20261031/final-full-native-001/original-profile-descriptions.json",
+      "sha256": "a3257ca38e141ab3ed4373ee447a46405c890c24267ca68452b021b6008a0efa",
+      "bytes": 576
+    },
+    "supported_native_behavior": [
+      "包內非null技能向量N<=30，以signed priority升序排序；相同priority保留原相對順序。",
+      "一般卡主技能為XML Skills_N子節點順序，再接祝福槽1、槽2；skin可替換主列表。",
+      "extra技能依供給向量順序追加後重新排序；在已證範圍內保留同priority先後。"
+    ],
+    "remaining_input_uncertainty": [
+      "模型declared rows尚未完全綁定每張實卡的skin替換、glyph/inscription及extra向量與供給呼叫順序。",
+      "初始化證據不涵蓋N>=31路徑及所有動態技能複製／新增／刪除後的向量狀態。",
+      "包內靜態來源不直接確認當前熱更新及伺服器完整等價。"
+    ],
+    "profile_reclassification": {
+      "declared-model": "candidate_input_order_model",
+      "skill_tie_reverse": "adversarial_ordering_stress"
+    },
+    "conclusion_correction": "不同profile得到不同最佳是對抗排序干擾的敏感性結果，不是原生排序存在兩套同等可能規則的證據；declared-model仍因實卡輸入技能向量未完全證實而保留candidate。"
+  }
+}

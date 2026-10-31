@@ -82,7 +82,19 @@ UI的「100傷害得1分」尚不足以實作計分：尾數如何取整、每�
 
 前三次試打確認窗各為0元寶；第四次E確認窗顯示25元寶，已依使用者授權執行，用於補查隨從。E由手動轉自動，自然結束後試打標籤為16、正式次數仍9、積分仍9388；首頁元寶8075，銅錢不變。它的原片未涵蓋整場，不能當第二份完整正式戰報。具體操作、前後資源與原片雜湊見[既有帳號採集收據](../evidence/boss-owned-collection-20261031.json)。未操作卡牌、陣容、兵法或既有銘文的修改與熔解，未進行真實貨幣購買；正式結算自動發放的獎勵另記，不當作手動培養或銘文操作。
 
-初始模型見[魔王案例模型](boss-model.md)與[機器可讀案例](../evidence/boss-case-28-caozhi-20261031.json)。模型區分持有卡、戰前敵方、戰鬥當前值、召喚、複製與復活；取整、疊加、結算順序及完整可重播初始狀態仍未知，正式模擬保持阻擋。
+原始案例整理見[魔王案例模型](boss-model.md)與[機器可讀案例](../evidence/boss-case-28-caozhi-20261031.json)，保留持有卡、戰前敵方、戰鬥當前值、召喚、複製與復活的來源區分。後續已建立下列可執行候選，舊 `simulate` 的 Verified 適配器門檻仍保留；實卡完整初始狀態與現行結算校準尚未完成。
+
+## 已可執行的魔王候選模型
+
+[`models/caozhi-owned-v1.json`](../models/caozhi-owned-v1.json)包含15個卡牌模板、65列技能，由 `roster_model` 編譯來源與假設、`battle_model` 執行戰鬥、`model_analysis` 搜尋與逐約束比對。操作見[可執行模型](executable-model.md)，包內回合、技能佇列、召喚出生值、百分比傷害等依據見[原生機制](native-battle-mechanics.md)。這些支持可執行候選，尚未把29項正式Unknown規則升為Verified。
+
+[圖鑑與模型核對](../evidence/catalog-model-check-20261031.json)另記預覽值及出生候選的交叉檢查；指定星數／等級的圖鑑狀態，與戰鬥當前值、敵方召喚出生及技能繼承仍分開。徐庶八門10%→100%是重讀044原圖的[轉錄修正](../evidence/model-transcription-correction-20261031.json)，不是實際機率已驗證。
+
+[執行收據](../evidence/executable-model-run-20261031.json)已保存持有六卡的720種唯一牌序，每候選同用3個seed及2種設定，共4,320次可用模擬。搜尋目標 `boss_damage` 計魔王本體實扣HP；總 `damage` 包含隨從，兩者都不能直接代替畫面積分5689或累計9388。
+
+事後原生證據已支持非null且N≤30技能向量的同priority保序。反序設定 `skill_tie_reverse` 保留為 **adversarial ordering stress**，不是另一套等可能原生規則；其與原設定的不同最佳牌序不能當作遊戲排序機制仍有兩套可能的證據。原 `declared-model` 因各卡skin、祝福及glyph／extra輸入向量尚未完全綁定，仍是待校準候選。
+
+目前seed0在20回合結束，對D的首個可見差異為第16回合缺少友方魔*曹植1/1；64種子結束回合13–40，沒有任何種子符合D全部約束。採集與校準下一步可直接針對這個差異及輸入向量，無須先把所有資料宣告Verified才能繼續建模。
 
 ## 實戰採集需要保留的欄位
 
@@ -91,4 +103,4 @@ UI的「100傷害得1分」尚不足以實作計分：尾數如何取整、每�
 3. 一場獨立開戰至結果的連續錄影，明確區分試打與正式挑戰；記錄總傷害、總積分、結束原因及前後次數／資源。中途截圖不能補成影片內事件。
 4. 共享剩餘HP會受其他玩家影響，不用前後差直接當個人傷害；傷害轉積分、特效與軍團福利疊加、取整及回合結算順序另做受控實驗。
 
-原始資料及畫面索引保留本機`outputs/boss-20261031/`，引用的早一批說明原圖在`outputs/international-20261031/125-help-activity-bottom.png`；匿名文字及小型XML快照納入Git。[本輪收據](../evidence/boss-collection-20261031.json)記錄媒體雜湊、正常升級與採集界線。沒有因本批資料而提升正式規則為Verified，正式模擬繼續保持阻擋。
+原始資料及畫面索引保留本機`outputs/boss-20261031/`，引用的早一批說明原圖在`outputs/international-20261031/125-help-activity-bottom.png`；匿名文字及小型XML快照納入Git。[本輪收據](../evidence/boss-collection-20261031.json)記錄媒體雜湊、正常升級與採集界線。沒有因本批資料而提升正式規則為Verified；`model-run/search/compare` 已可執行候選，舊 `simulate` 仍保留正式驗收門檻。

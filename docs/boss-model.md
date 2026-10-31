@@ -1,4 +1,10 @@
-# 魔王初始案例模型
+# 魔王初始案例資料層（歷史凍結）
+
+目前可運算的入口已移至[可執行戰鬥模型](executable-model.md)及[場景JSON](../models/caozhi-owned-v1.json)。下文描述的是 `be212a59312f0ec755b0dbcdd299044edf892a27` 的歷史案例資料層，保留原觀測、不確定性與當時判斷，不代表目前只能觀測而不能運算。
+
+案例JSON已標記 `artifact_role: historical_evidence_case`、`frozen_repository_commit` 與接替場景。其嵌入的輸入雜湊及claim文字指向凍結提交；不應拿它們核對後續修正的工作樹。徐庶八門5於044原圖重讀後由10%更正為100%，[修正紀錄](../evidence/model-transcription-correction-20261031.json)保存前後值與hash；這是Reported文字轉錄修正，並非實測機率升格。現行可執行模型已採用100%。
+
+後續[原生程式證據](native-battle-mechanics.md)及[圖鑑核對](../evidence/catalog-model-check-20261031.json)已為部分生成基礎值、顯示精度及事件順序提供候選解釋，原始觀測欄位仍不回填推論。實戰全程及計分尚未校準通過，詳見新入口。
 
 日期：2026-10-31。這版已能重建可追溯的資料層，尚不能預測輸出、積分或勝率，也不提供最佳牌組結論。機器可讀案例在 [28區魔*曹植 case](../evidence/boss-case-28-caozhi-20261031.json)，不是可執行的真戰適配器，沒有將任何規則提升為 Verified。
 

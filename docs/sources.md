@@ -82,3 +82,19 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 來源記錄數包含上下文的重複引用，不等於唯一媒體數。當前面板、技能文字與初始培養狀態分開保存；召喚初始值、實例對應與因果尚未確認時保持null。三次試打A／B／C的原片均未錄到結算，完整技術解碼不能改變其partial分類。長片087包含C尾段、D正式挑戰及E補錄開頭，D觀測只使用自己的時間區間；E沒有完整連續戰報，不另計正式觀測。
 
 原片、幀圖與工具命令日誌在本機`outputs/boss-owned-20261031/`，含識別不提交。小型來源、欄位斷言、事件觀測與[採集收據](../evidence/boss-owned-collection-20261031.json)納入Git；完整結果及限制見[魔王採集](boss.md)，資料分層與待驗證機制見[案例模型](boss-model.md)。
+
+## 2026-10-31：可執行候選模型與校準證據
+
+目前已有 `battle_model` 戰鬥引擎、`roster_model` 來源編譯器及 `model_analysis` 搜尋／比對工具，使用15個卡牌模板、65列譯入技能執行候選模型。這些工具及下列稽核收據另記於 `models/`、`evidence/`，沒有藉此新增或升格正式資料集記錄；本頁開頭的129個來源、226項欄位斷言、29項Unknown規則及6項戰鬥觀測計數維持不變。
+
+| 證據 | 適用範圍與用途 |
+| --- | --- |
+| [原生機制靜態證據](../evidence/native-mechanics-0433-20261031.json) | Google國際包0.43.3／102的arm64程式與包內配置；記錄來源雜湊及局部機制還原，範圍為 `packaged_not_live`，不代表0.43.3.18熱更新或伺服器完整規則 |
+| [原生技能排序補證](../evidence/native-skill-order-0433-20261031.json) | 補足非null、長度N≤30技能向量的同priority保序證據；保留前份凍結證據，另記XML、skin、祝福槽與extra技能的輸入順序及未知部分 |
+| [圖鑑與模型對照稽核](../evidence/catalog-model-check-20261031.json) | 對照圖鑑預覽、包內候選與模型輸入，區分出生基底及戰鬥中受傷／光環後的當下值；圖鑑預覽本身不證明敵方實際召喚等價 |
+| [徐庶八門轉錄修正](../evidence/model-transcription-correction-20261031.json) | 重讀本機044原圖，將先前10%誤錄更正為100%，保留前後文字、原圖位置及雜湊；屬Reported文字修正，不是實測機率或規則Verified |
+| [可執行模型與全枚舉收據](../evidence/executable-model-run-20261031.json) | 保留輸入／程式雜湊、720種六卡牌序×3個共同seed×2個profile的4,320次完成結果摘要、64seed結束回合範圍及實戰差異；完整結果留本機，不視為校準通過 |
+
+排序補證已支持上述包內小向量範圍的穩定排序：一般卡先依XML `Skills_N` 子節點順序，再接祝福槽1、槽2；skin可能替換主列表，extra依供給向量追加。`skill_tie_reverse` 因此改分類為 **adversarial ordering stress（對抗排序壓力測試）**，不是另一套同等可能的原生規則。原 `declared-model` 仍是候選，因為模型技能列與實卡的skin、glyph／銘文及extra技能向量尚未完全綁定；初始化證據也不涵蓋所有動態複製／增刪技能的狀態。
+
+來源可追溯、模型可執行與規則已驗證分開處理。正式 `simulate` 的Verified規則門檻仍受限制，候選模型可用 `model-run`、`model-search`、`model-compare` 執行；新證據沒有把既有Unknown規則自動升格。操作及校準界線見[可執行模型](executable-model.md)，原生來源與機制範圍見[原生戰鬥機制](native-battle-mechanics.md)。

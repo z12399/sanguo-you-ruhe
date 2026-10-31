@@ -1,0 +1,3127 @@
+{
+  "schema_version": 1,
+  "id": "evidence:native-mechanics-google-0433-20261031",
+  "collected_at": "2026-10-31",
+  "platform": "Android / Google international arm64-v8a",
+  "client_version_name": "0.43.3",
+  "client_version_code": 102,
+  "scope": "packaged_not_live",
+  "status": "static_code_observations",
+  "source": {
+    "artifact_receipt": "evidence/international-client-0433-20261030.json",
+    "split_apk_local_path": "E:\\sanguo-you-ruhe-local\\downloads\\sgyrh-google-0.43.3-apkfab-extracted-83fbb5c9605d\\config.arm64_v8a.apk",
+    "split_apk_sha256": "d86d1d98fd6dd4cc786f8d5ca445912082670d285a726ea5c6a6d7e8b347099d",
+    "member": "lib/arm64-v8a/libMyGame.so",
+    "extracted_lib_local_path": "E:\\sanguo-you-ruhe-local\\apk-resources\\native-static-20261031-2m6aobg0\\libMyGame.so",
+    "lib_size_bytes": 19307264,
+    "lib_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "format": "ELF64 little-endian AArch64; native unstripped dynamic symbols",
+    "dynsym_count": 39480,
+    "tool": "Android NDK 27.1.12297006 llvm-objdump/llvm-nm; existing local installation",
+    "trust_limits": [
+      "APKFab mirror package; official Google signing-key identity not independently verified.",
+      "Not the 0.43.3.18 hot-update payload and not server code.",
+      "Function addresses are ELF virtual addresses, not ASLR runtime addresses.",
+      "No emulator, account, private files, network, or live battle was used for this static analysis."
+    ],
+    "additional_assets": [
+      {
+        "apk_local_path": "E:\\sanguo-you-ruhe-local\\downloads\\sgyrh-google-0.43.3-apkfab-extracted-83fbb5c9605d\\org.longs.cardgame.google.apk",
+        "member": "assets/config/CardPool.xml",
+        "size_bytes": 12923,
+        "sha256": "10f98660aeceed79be9c0024a1eac7cc3a4fdd00a194111e0d77d5b0840aae35",
+        "local_locator": "E:\\sanguo-you-ruhe-local\\apk-resources\\native-static-20261031-2m6aobg0\\CardPool.xml",
+        "note": "Original Google APK bytes; CardBaseInfo/CardSkill match existing frozen counterpart."
+      },
+      {
+        "apk_local_path": "E:\\sanguo-you-ruhe-local\\downloads\\sgyrh-google-0.43.3-apkfab-extracted-83fbb5c9605d\\org.longs.cardgame.google.apk",
+        "member": "assets/config/CardBaseInfo.xml",
+        "size_bytes": 480347,
+        "sha256": "6e053aff02325456abddbefd30bf4e9aa51907b4da6e86d42ee828c5b7b14491",
+        "local_locator": "evidence/client-resources/taptap-0.43.3/assets/config/CardBaseInfo.xml",
+        "note": "Original Google APK bytes; CardBaseInfo/CardSkill match existing frozen counterpart."
+      },
+      {
+        "apk_local_path": "E:\\sanguo-you-ruhe-local\\downloads\\sgyrh-google-0.43.3-apkfab-extracted-83fbb5c9605d\\org.longs.cardgame.google.apk",
+        "member": "assets/config/CardSkill.xml",
+        "size_bytes": 1557543,
+        "sha256": "4c5ca0b9d341bee58aedd6920dafa81fc94d67087bab1f9efe7d2940cc1fc060",
+        "local_locator": "evidence/client-resources/taptap-0.43.3/assets/config/CardSkill.xml",
+        "note": "Original Google APK bytes; CardBaseInfo/CardSkill match existing frozen counterpart."
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "BattleLogic::start()",
+      "va": "0x9d71d8",
+      "size_bytes": 548,
+      "file_offset": "0x9d71d8",
+      "sha256": "3c9fb0226f2b414da25d76703b559da4992b30a25ffecabd74d7baf05953a404",
+      "first_32_bytes_hex": "f50f1df8f44f01a9fd7b02a9fd8300910000c03d082c40f9f30300aa1f1000f9"
+    },
+    {
+      "name": "BattleLogic::execTurn()",
+      "va": "0x9d7424",
+      "size_bytes": 492,
+      "file_offset": "0x9d7424",
+      "sha256": "64de8b6ee35e7f38a5253260eb467fc1b589cfc32db36f312d179df3f223f88b",
+      "first_32_bytes_hex": "f657bda9f44f01a9fd7b02a9fd830091167c40f9082440b915c00391f30300aa"
+    },
+    {
+      "name": "BattleLogic::execCardDamageTemp()",
+      "va": "0x9d7830",
+      "size_bytes": 2352,
+      "file_offset": "0x9d7830",
+      "sha256": "86030ac7b34684c00a55be90d19ea7cdfaa25b81b0d9cb51afa5ab0aae65b0c8",
+      "first_32_bytes_hex": "ff4302d1f85f05a9f65706a9f44f07a9fd7b08a9fd03029155d03bd5a81640f9"
+    },
+    {
+      "name": "BattleLogic::execMovingCard()",
+      "va": "0x9d8160",
+      "size_bytes": 580,
+      "file_offset": "0x9d8160",
+      "sha256": "96d65945593420ac5f8676cf2781bcebdd5aa47f99e24a731117de33df21420b",
+      "first_32_bytes_hex": "ff0302d1f65705a9f44f06a9fd7b07a9fdc3019156d03bd5c81640f9a8831df8"
+    },
+    {
+      "name": "BattleLogic::execSummonSkillInList()",
+      "va": "0x9d83a4",
+      "size_bytes": 136,
+      "file_offset": "0x9d83a4",
+      "sha256": "cc90760f4486b01d0ec924b4c282c1d79f9557c69d8f0d52580094d54edeb04d",
+      "first_32_bytes_hex": "f30f1ef8fd7b01a9fd430091094440f9290200b4f30300aa004040f9080840f9"
+    },
+    {
+      "name": "BattleLogic::execDrawPhase()",
+      "va": "0x9d842c",
+      "size_bytes": 492,
+      "file_offset": "0x9d842c",
+      "sha256": "d41be5a1f16e1b4afd72b2c6f5e865bba8514c008bd72a1100a0633d29ebb1d3",
+      "first_32_bytes_hex": "ff0302d1f52b00f9f44f06a9fd7b07a9fdc3019155d03bd5a81640f9f30300aa"
+    },
+    {
+      "name": "BattleLogic::execEndPhase()",
+      "va": "0x9d8644",
+      "size_bytes": 448,
+      "file_offset": "0x9d8644",
+      "sha256": "d0280dcaa75a51574ef04ed9a8a07e5479433011d2001a98c8e70d03388c9ddf",
+      "first_32_bytes_hex": "f657bda9f44f01a9fd7b02a9fd830091082840b9093840b9f30300aa1f01096b"
+    },
+    {
+      "name": "BattleLogic::setMaxTurn(int)",
+      "va": "0x9d91d8",
+      "size_bytes": 16,
+      "file_offset": "0x9d91d8",
+      "sha256": "852a8dc88fe5f258e10ebec76253f03d8aa7c314c4e2374ea3a0e63def5f4103",
+      "first_32_bytes_hex": "3fd0027148000054013800b9c0035fd6"
+    },
+    {
+      "name": "compSkill(PrototypeSkill const*, PrototypeSkill const*)",
+      "va": "0x9da7e8",
+      "size_bytes": 36,
+      "file_offset": "0x9da7e8",
+      "sha256": "b197c6a5098ee487dde8587efa8fec36c7e73b4b59aff6a0ffcfe1cd2ccacaeb",
+      "first_32_bytes_hex": "e80300aa20008052c80000b4a10000b4080d40b9290c40b91f01096be0a79f1a"
+    },
+    {
+      "name": "BattleCard::initSkills(std::__ndk1::list<int, std::__ndk1::allocator<int>> const&)",
+      "va": "0x9daba8",
+      "size_bytes": 500,
+      "file_offset": "0x9daba8",
+      "sha256": "7e848b436a2252a1d68e61377248bfd8b13b9f3f2ef725e5adb744674be2aa5f",
+      "first_32_bytes_hex": "ff0302d1fc6f02a9fa6703a9f85f04a9f65705a9f44f06a9fd7b07a9fdc30191"
+    },
+    {
+      "name": "BattleCard::execBattlePhase(BattleLogic*)",
+      "va": "0x9dbbf4",
+      "size_bytes": 664,
+      "file_offset": "0x9dbbf4",
+      "sha256": "f806230a2986336a8b156a058b2800536e865428b7cb35da230dbcab8203a14b",
+      "first_32_bytes_hex": "f70f1cf8f65701a9f44f02a9fd7b03a9fdc30091089c40b9f30300aa1f090071"
+    },
+    {
+      "name": "BattleCard::execBattlePhaseAttack(BattleLogic*)",
+      "va": "0x9dc088",
+      "size_bytes": 268,
+      "file_offset": "0x9dc088",
+      "sha256": "673da9e2d29830bc2fd71eae76e9cb4059143d1a2f89e2932e85f925237d7c70",
+      "first_32_bytes_hex": "f90f1bf8f85f01a9f65702a9f44f03a9fd7b04a9fd030191f30300aae00301aa"
+    },
+    {
+      "name": "BattleCard::receiveDamageExecute()",
+      "va": "0x9dd38c",
+      "size_bytes": 28,
+      "file_offset": "0x9dd38c",
+      "sha256": "9c9691676d3072b95c80f546b4a95b76cd4ec60de0d82cb89e4663894df21912",
+      "first_32_bytes_hex": "081c40b91f0100716d000054e0031f2ac0035fd6018c40b907c9f217"
+    },
+    {
+      "name": "BattleCard::checkCanBeMagic(BattleCard*, int, int, bool)",
+      "va": "0x9dd810",
+      "size_bytes": 540,
+      "file_offset": "0x9dd810",
+      "sha256": "37c2bd399178441d4dce15679d261b1398c056af7ef311f8171982cacb7d8d5d",
+      "first_32_bytes_hex": "ffc301d1fc6f01a9fa6702a9f85f03a9f65704a9f44f05a9fd7b06a9fd830191"
+    },
+    {
+      "name": "BattleCard::onDied()",
+      "va": "0x9de5dc",
+      "size_bytes": 628,
+      "file_offset": "0x9de5dc",
+      "sha256": "bd471019adc1bd8b946c900a5d0bc4ef8148d0fb55aa386d38d34a2e6153207c",
+      "first_32_bytes_hex": "ff4302d1f85f05a9f65706a9f44f07a9fd7b08a9fd03029156d03bd5c81640f9"
+    },
+    {
+      "name": "BattleCard::attackChange(int)",
+      "va": "0x9de938",
+      "size_bytes": 20,
+      "file_offset": "0x9de938",
+      "sha256": "f6c8515c60423ebd9c13bfbc95b60f35ba3c6454ccb3d762292f14d31f4581da",
+      "first_32_bytes_hex": "087840b90801010b087da80a087800b9c0035fd6"
+    },
+    {
+      "name": "BattleCard::hpMaxChange(int)",
+      "va": "0x9de94c",
+      "size_bytes": 104,
+      "file_offset": "0x9de94c",
+      "sha256": "eda526940004730653da3b1a13586edf0a02677aed82011fa6d9430c90d7923c",
+      "first_32_bytes_hex": "088c40b93f0400710801010b088c00b9ab000054088440b90801010b088400b9"
+    },
+    {
+      "name": "BattlePlayer::drawCardFromDeck()",
+      "va": "0xa09904",
+      "size_bytes": 384,
+      "file_offset": "0xa09904",
+      "sha256": "118f4ef51a5e969dc63567666a8c704d87a5f1cb4a41408d22f7f314ce854bb8",
+      "first_32_bytes_hex": "f44fbea9fd7b01a9fd4300910a2044a9f30300aa1f010aebc00300546ba245a9"
+    },
+    {
+      "name": "BattlePlayer::summonCard()",
+      "va": "0xa09a84",
+      "size_bytes": 436,
+      "file_offset": "0xa09a84",
+      "sha256": "62af20dea0e96386a46335516f8f9b4b4c1d2dd23dd304646598f138229d0d1f",
+      "first_32_bytes_hex": "fb0f1af8fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd4301910a3040f9"
+    },
+    {
+      "name": "BattlePlayer::insertToEmptyPositionOnField(BattleCard*)",
+      "va": "0xa0a154",
+      "size_bytes": 392,
+      "file_offset": "0xa0a154",
+      "sha256": "3335926bbc3985310802e4df96a0b6b6177042c10fc70ccba5180f60694d2d05",
+      "first_32_bytes_hex": "ff4301d1f70b00f9f65702a9f44f03a9fd7b04a9fd03019156d03bd5c81640f9"
+    },
+    {
+      "name": "BattlePlayer::conjureCard(Card const&, BattleCard*, bool)",
+      "va": "0xa0a2dc",
+      "size_bytes": 288,
+      "file_offset": "0xa0a2dc",
+      "sha256": "b38b4abf1a9852e4995eef25d73683a76186e2610b56bdb55f890555b21d02f6",
+      "first_32_bytes_hex": "f70f1cf8f65701a9f44f02a9fd7b03a9fdc30091084840f91f1100f1a8060054"
+    },
+    {
+      "name": "BattlePlayer::reviveCard(BattleCard*)",
+      "va": "0xa0ada4",
+      "size_bytes": 524,
+      "file_offset": "0xa0ada4",
+      "sha256": "4e3cc7bd26c7b3fbfcec91a3f826acc108a4c20a07eb06c7087b9d9d6e8ac57f",
+      "first_32_bytes_hex": "f70f1cf8f65701a9f44f02a9fd7b03a9fdc30091810600b4095c40f908284aa9"
+    },
+    {
+      "name": "BattlePlayer::reviveCardToDeck(BattleCard*)",
+      "va": "0xa0afb0",
+      "size_bytes": 416,
+      "file_offset": "0xa0afb0",
+      "sha256": "f6abcd59f253de469107b24210f893cc3e1162b6c9563a2222a20ba3c28cbc3e",
+      "first_32_bytes_hex": "f70f1cf8f65701a9f44f02a9fd7b03a9fdc30091810600b4095c40f908284aa9"
+    },
+    {
+      "name": "BattlePlayer::execCardBattlePhase(BattleLogic*)",
+      "va": "0xa0b4e0",
+      "size_bytes": 148,
+      "file_offset": "0xa0b4e0",
+      "sha256": "df320952a1d8a4397ca8cb851997889af4a457cdf2a68b1bea2e9f97684aaf5d",
+      "first_32_bytes_hex": "f30f1ef8fd7b01a9fd430091094840f9690300b408c441b9f30300aa4802f837"
+    },
+    {
+      "name": "BattlePlayer::checkCardOnField()",
+      "va": "0xa0b574",
+      "size_bytes": 376,
+      "file_offset": "0xa0b574",
+      "sha256": "cc3b9d89cecf075dcd5e66f136f16c055ea341271e497569d02d42a3dd93a935",
+      "first_32_bytes_hex": "f90f1bf8f85f01a9f65702a9f44f03a9fd7b04a9fd030191094440f9082847a9"
+    },
+    {
+      "name": "ConfigManager::createSkill(int, BattleCard*)",
+      "va": "0xa3a214",
+      "size_bytes": 3960,
+      "file_offset": "0xa3a214",
+      "sha256": "b165ae28d4ad15760821e86fae0e7de8dfb873732aa29b7c7a8256177fb1cd22",
+      "first_32_bytes_hex": "f657bda9f44f01a9fd7b02a9fd830091088c46f8280400b4f30302aaf50300aa"
+    },
+    {
+      "name": "PassiveSkillFakeDie::PassiveSkillFakeDie(BattleCard*)",
+      "va": "0xa03980",
+      "size_bytes": 144,
+      "file_offset": "0xa03980",
+      "sha256": "2547d54441f6200f66c826aa87db0340c7e2437ab135dca667aa564210dc64af",
+      "first_32_bytes_hex": "e8d390522800a072081000b908008012081c00b9280080520840007908c00191"
+    },
+    {
+      "name": "PassiveSkillFakeDie::exec(BattleLogic*)",
+      "va": "0xa03a90",
+      "size_bytes": 644,
+      "file_offset": "0xa03a90",
+      "sha256": "01ac158916aba9f149bf2e9f37443481b2343f580c11745e26a0c17dc9b9f23a",
+      "first_32_bytes_hex": "ff4302d1f72b00f9f65706a9f44f07a9fd7b08a9fd03029156d03bd5c81640f9"
+    },
+    {
+      "name": "PassiveSkillFakeDie::onTrigger(BattleCard*)",
+      "va": "0xa03d14",
+      "size_bytes": 148,
+      "file_offset": "0xa03d14",
+      "sha256": "22455ebb1eab60f67c068e353bb90f695ac241e2094581745ea24f4df84f0b2b",
+      "first_32_bytes_hex": "f657bda9f44f01a9fd7b02a9fd830091085040f9f30300aaf40301aa080200b4"
+    },
+    {
+      "name": "PassiveSkillPercentDefence::PassiveSkillPercentDefence(BattleCard*)",
+      "va": "0xa03eac",
+      "size_bytes": 120,
+      "file_offset": "0xa03eac",
+      "sha256": "0216201ee60543c6d0e07ede5a02e237a869df691ed91b5af0371e3458a329d8",
+      "first_32_bytes_hex": "882800d009008012008142fd28008052091c00b909c001911f4001f81f0403a9"
+    },
+    {
+      "name": "ActiveSkillEat::ActiveSkillEat(BattleCard*)",
+      "va": "0x9f5cf0",
+      "size_bytes": 84,
+      "file_offset": "0x9f5cf0",
+      "sha256": "78db4ea8e64a10b875e72d8b3eb798351afb33ee55fa4880862a5eaa2bfba5e7",
+      "first_32_bytes_hex": "082900901f0403a91f2400b91fa000391ffc04a91f2000f9008142fde84200f0"
+    },
+    {
+      "name": "ActiveSkillEat::exec(BattleLogic*)",
+      "va": "0x9f5d44",
+      "size_bytes": 1864,
+      "file_offset": "0x9f5d44",
+      "sha256": "bc0058b30491dbe99687877abd614f5e798230c6ff74e288fcba81612b108581",
+      "first_32_bytes_hex": "ff0303d1ea2b00fde923066dfa6707a9f85f08a9f65709a9f44f0aa9fd7b0ba9"
+    },
+    {
+      "name": "PassiveSkillAntiAfflictionMagic::PassiveSkillAntiAfflictionMagic(BattleCard*)",
+      "va": "0x9fde98",
+      "size_bytes": 128,
+      "file_offset": "0x9fde98",
+      "sha256": "a144f16e5db5068bd074e1e4f3c4777f0cb10e5eff6ef005393fe7a2c16974cb",
+      "first_32_bytes_hex": "e8d390522800a07209008012081000b928008052091c00b909c001911f4001f8"
+    },
+    {
+      "name": "PassiveSkillAntiAfflictionMagic::exec(BattleLogic*)",
+      "va": "0x9fdf18",
+      "size_bytes": 24,
+      "file_offset": "0x9fdf18",
+      "sha256": "5ddb047e844f8516042e86dcf680b96510c0ebc5ad7d172f1b32354f9c967598",
+      "first_32_bytes_hex": "08204239290080520924023948000034fa24f217c0035fd6"
+    },
+    {
+      "name": "PassiveSkillAntiAfflictionMagic::onTrigger(BattleCard*)",
+      "va": "0x9fdf30",
+      "size_bytes": 176,
+      "file_offset": "0x9fdf30",
+      "sha256": "2764f8df987cfddfe5cbb758d087d9175e039bf3733e8fae58fe3a2fa0ddf9df",
+      "first_32_bytes_hex": "f657bda9f44f01a9fd7b02a9fd830091085040f9f40301aaf30300aa15400291"
+    },
+    {
+      "name": "ActiveSkillCombo::exec(BattleLogic*)",
+      "va": "0x9f10d8",
+      "size_bytes": 1096,
+      "file_offset": "0x9f10d8",
+      "sha256": "5fe4df42c3e7fa77e1cf9aa7e39247a5379f2638ce9626536f1a150a971fe29b",
+      "first_32_bytes_hex": "ff8302d1e83300fdf73700f9f65707a9f44f08a9fd7b09a9fd43029155d03bd5"
+    },
+    {
+      "name": "PassiveSkillDoubleAttack::exec(BattleLogic*)",
+      "va": "0x9ff6a0",
+      "size_bytes": 148,
+      "file_offset": "0x9ff6a0",
+      "sha256": "791bc1c62fbadd816b265a5c296570ae03f4579dce5ea1a7b73f67f46852d34c",
+      "first_32_bytes_hex": "f50f1df8f44f01a9fd7b02a9fd83009108a04239f30300aa2900805209240239"
+    },
+    {
+      "name": "PassiveSkillPowerupDie::exec(BattleLogic*)",
+      "va": "0xa03fa4",
+      "size_bytes": 1240,
+      "file_offset": "0xa03fa4",
+      "sha256": "e6d61c6d6b3851beef1ddbcb6a28ad156db56c47f81af026adcda3055c112dbc",
+      "first_32_bytes_hex": "ff4302d1f85f05a9f65706a9f44f07a9fd7b08a9fd03029155d03bd5a81640f9"
+    },
+    {
+      "name": "PassiveSkillPowerupDie::onTrigger(BattleCard*)",
+      "va": "0xa0447c",
+      "size_bytes": 152,
+      "file_offset": "0xa0447c",
+      "sha256": "9f5cebbfb109c1246e6d90dcc749378216f72f707ac1113a21a9e4b2328f4646",
+      "first_32_bytes_hex": "f657bda9f44f01a9fd7b02a9fd830091085040f9f30300aaf40301aa080200b4"
+    },
+    {
+      "name": "BattleCard::getAttack()",
+      "va": "0x9db25c",
+      "size_bytes": 16,
+      "file_offset": "0x9db25c",
+      "sha256": "09417fcde7854204a91cbf017adaf7089f898a57bd664d43a2771777b9f81717",
+      "first_32_bytes_hex": "087840b9098040b92001080bc0035fd6"
+    },
+    {
+      "name": "BattleCard::getAttackBase()",
+      "va": "0x9db26c",
+      "size_bytes": 8,
+      "file_offset": "0x9db26c",
+      "sha256": "cd8b1c00fd09e25518ba9d916b9fbcab824bc12777f48cce63e8a4b2e164e23e",
+      "first_32_bytes_hex": "007c40b9c0035fd6"
+    },
+    {
+      "name": "BattleCard::getHP()",
+      "va": "0x9db274",
+      "size_bytes": 8,
+      "file_offset": "0x9db274",
+      "sha256": "f8624d7969562f5af832d5fa8165f1b9a9c7227f539e1974b5c0f43ad37c509a",
+      "first_32_bytes_hex": "008440b9c0035fd6"
+    },
+    {
+      "name": "BattleCard::getHPBase()",
+      "va": "0x9db27c",
+      "size_bytes": 8,
+      "file_offset": "0x9db27c",
+      "sha256": "51ad21e2fe8bdc1b8da0dd7eebed4fae933778faba29638c1f4d49978f42bada",
+      "first_32_bytes_hex": "008840b9c0035fd6"
+    },
+    {
+      "name": "BattleCard::getMaxHP()",
+      "va": "0x9db284",
+      "size_bytes": 8,
+      "file_offset": "0x9db284",
+      "sha256": "2dbd2746adc93b8fb228e003c62604b638835691df1fd2ae4b6b8c913295f847",
+      "first_32_bytes_hex": "008c40b9c0035fd6"
+    },
+    {
+      "name": "BattleCard::beginReceiveMagicDamagePercent(BattleCard*, int)",
+      "va": "0x9ddb90",
+      "size_bytes": 144,
+      "file_offset": "0x9ddb90",
+      "sha256": "454750cb5bba9b36120e21ccab700f43d10c5e82c233be31e4d05ba03b028c35",
+      "first_32_bytes_hex": "f50f1df8f44f01a9fd7b02a9fd830091081c40b9f30300aaf40301aa1f010071"
+    },
+    {
+      "name": "BattleCard::receiveDamagePercent(int)",
+      "va": "0x9dd1b8",
+      "size_bytes": 248,
+      "file_offset": "0x9dd1b8",
+      "sha256": "3af0344a8e2538e32d030c89dc300ad31cfa84ec89937b69f3e3fce5ad880a62",
+      "first_32_bytes_hex": "f85fbca9f65701a9f44f02a9fd7b03a9fdc30091081c40b9f30300aa1f010071"
+    },
+    {
+      "name": "ActiveSkillMultiDamageEx::exec(BattleLogic*)",
+      "va": "0x9edd48",
+      "size_bytes": 1364,
+      "file_offset": "0x9edd48",
+      "sha256": "0968326a5ad25d8bec849a489c66f380476b8746a8d985d8e00783d649fbcd32",
+      "first_32_bytes_hex": "ffc302d1f85f07a9f65708a9f44f09a9fd7b0aa9fd83029155d03bd5a81640f9"
+    },
+    {
+      "name": "PassiveSkillAttackIgnoreShield::PassiveSkillAttackIgnoreShield(BattleCard*)",
+      "va": "0xa03068",
+      "size_bytes": 128,
+      "file_offset": "0xa03068",
+      "sha256": "af6b42caa180456386f3f4134ad3eda60b52478c4a889a1f8f8ab8857b4edf6d",
+      "first_32_bytes_hex": "882800d0008142fd08008012081c00b9280080520840007908c0019108fc07a9"
+    },
+    {
+      "name": "PassiveSkillReduceNormalDamageLimit::onTrigger(BattleCard*)",
+      "va": "0x9fb1f4",
+      "size_bytes": 252,
+      "file_offset": "0x9fb1f4",
+      "sha256": "ec775299b17186118cdf8ba5a0c3025d1462c7d0feae0cdde62b1427f2d0d07e",
+      "first_32_bytes_hex": "f657bda9f44f01a9fd7b02a9fd830091085040f9f40301aaf30300aa15400291"
+    },
+    {
+      "name": "PassiveSkillReduceNormalDamageLimit::calcDamage(int)",
+      "va": "0x9fb2f0",
+      "size_bytes": 36,
+      "file_offset": "0x9fb2f0",
+      "sha256": "9d49c04d8c403eb0d08e6026dccba6f42222bf1648efa3a868c82ad2170411cd",
+      "first_32_bytes_hex": "082444a91f0109eba0000054080140b91f01016b00b1811ac0035fd6e003012a"
+    },
+    {
+      "name": "BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)",
+      "va": "0x9dcd08",
+      "size_bytes": 352,
+      "file_offset": "0x9dcd08",
+      "sha256": "2998ebf8c76d1c93f50430ad14c206e8e77db07d391579cab3fe3f05855283b9",
+      "first_32_bytes_hex": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd4301915f000039"
+    },
+    {
+      "name": "BattleCard::duringReceiveNormalDamage(BattleCard*)",
+      "va": "0x9dd454",
+      "size_bytes": 560,
+      "file_offset": "0x9dd454",
+      "sha256": "eb35bbc78fb98ced292563dc214e7bff164f74e85c144aa6cc9f7659f835836f",
+      "first_32_bytes_hex": "ff0302d1fc6f02a9fa6703a9f85f04a9f65705a9f44f06a9fd7b07a9fdc30191"
+    },
+    {
+      "name": "BattleCard::receiveNormalDamage(BattleCard*, int)",
+      "va": "0x9dd684",
+      "size_bytes": 304,
+      "file_offset": "0x9dd684",
+      "sha256": "39c1ac3f6999da636a11c56cee1c8c5b474c2a54f6ced401515eca43ef8ecf0e",
+      "first_32_bytes_hex": "fb0f1af8fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd43019108a440f9"
+    },
+    {
+      "name": "ActiveSkillAttackIgnoreShieldEx::ActiveSkillAttackIgnoreShieldEx(BattleCard*)",
+      "va": "0x9f59a8",
+      "size_bytes": 88,
+      "file_offset": "0x9f59a8",
+      "sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+      "first_32_bytes_hex": "08290090008142fd08008012081c00b92800805208400079e80b80521f4001f8"
+    },
+    {
+      "name": "ActiveSkillAttackIgnoreShieldEx::exec(BattleLogic*)",
+      "va": "0x9f5a00",
+      "size_bytes": 752,
+      "file_offset": "0x9f5a00",
+      "sha256": "e3812beaf5c983c0d469ba5fa301ae08c874265fd06369dd597163d4abddb632",
+      "first_32_bytes_hex": "ff0302d1f65705a9f44f06a9fd7b07a9fdc3019155d03bd5a81640f9a8831df8"
+    },
+    {
+      "name": "ActiveSkillChainLighting::exec(BattleLogic*)",
+      "va": "0x9efee0",
+      "size_bytes": 2876,
+      "file_offset": "0x9efee0",
+      "sha256": "d4f4d51358a8b2a904e8f49bef30c68ab912495d7ebcc3abe697754627b96487",
+      "first_32_bytes_hex": "ff8303d1fc6f08a9fa6709a9f85f0aa9f6570ba9f44f0ca9fd7b0da9fd430391"
+    },
+    {
+      "name": "BattlePlayer::chooseCardsMoreContinuousSideInFiled(BattleCard*)",
+      "va": "0xa0e23c",
+      "size_bytes": 1264,
+      "file_offset": "0xa0e23c",
+      "sha256": "3f6178d40c6782866e1d9258c69baaed1ecdbdf3ffca6b8998ea4fa289ca01a3",
+      "first_32_bytes_hex": "ff8302d1fc6f04a9fa6705a9f85f06a9f65707a9f44f08a9fd7b09a9fd430291"
+    },
+    {
+      "name": "BattlePlayer::chooseOppositeOrRandomCards(int,int,BattleCard*)",
+      "va": "0xa0fa4c",
+      "size_bytes": 804,
+      "file_offset": "0xa0fa4c",
+      "sha256": "8117ff9526b37b85eb0a05d71a416fff6d121e88619ede5f13e7c5e8d6e677ab",
+      "first_32_bytes_hex": "ff4301d1f65702a9f44f03a9fd7b04a9fd03019156d03bd5f30308aac81640f9"
+    },
+    {
+      "name": "BattlePlayer::dieCard(BattleCard*)",
+      "va": "0xa0ac08",
+      "size_bytes": 412,
+      "file_offset": "0xa0ac08",
+      "sha256": "69a11af091be0b1a383d8eb3d99bc56f15729441b45d338e60236205477835db",
+      "first_32_bytes_hex": "f85fbca9f65701a9f44f02a9fd7b03a9fdc300910a4440f9082447a9f40301aa"
+    },
+    {
+      "name": "BattleCard::receiveDamage(int)",
+      "va": "0x9dd05c",
+      "size_bytes": 348,
+      "file_offset": "0x9dd05c",
+      "sha256": "5a97e8736b098291c4eb7794d87ae712c507c0b273fa22858980027e15c36229",
+      "first_32_bytes_hex": "f90f1bf8f85f01a9f65702a9f44f03a9fd7b04a9fd03019108a440b91f010071"
+    },
+    {
+      "name": "ActiveSkillConjureRandom::exec(BattleLogic*)",
+      "va": "0x9f6e34",
+      "size_bytes": 1472,
+      "file_offset": "0x9f6e34",
+      "sha256": "c431b23418b0b9b2e70ede4d65ce45ce3acfb2e254a70167e8b380c8934ac563",
+      "first_32_bytes_hex": "ff0303d1f65709a9f44f0aa9fd7b0ba9fdc3029155d03bd5a81640f9a8831df8"
+    },
+    {
+      "name": "PrototypeSkill::checkSkillCondition()",
+      "va": "0x9e450c",
+      "size_bytes": 1228,
+      "file_offset": "0x9e450c",
+      "sha256": "c2f55040fa8a62b96d1652ef4608e7b7066390fef17ecc938b5d5a4f000697a8",
+      "first_32_bytes_hex": "ff4303d1fa6708a9f85f09a9f6570aa9f44f0ba9fd7b0ca9fd03039156d03bd5"
+    },
+    {
+      "name": "BattleCard::onGotoField()",
+      "va": "0x9ddfa4",
+      "size_bytes": 332,
+      "file_offset": "0x9ddfa4",
+      "sha256": "349f0259aac21c5bcd493dca2d07298d3c391f831d25a9b7bc247a80f155ab79",
+      "first_32_bytes_hex": "f70f1cf8f65701a9f44f02a9fd7b03a9fdc3009116dc4ba9f30300aadf0217eb"
+    },
+    {
+      "name": "ActiveSkillCdReduce::exec(BattleLogic*)",
+      "va": "0x9ee708",
+      "size_bytes": 1316,
+      "file_offset": "0x9ee708",
+      "sha256": "4c4abcd7fec2f7d632b283155d2995ae4a4085971e31ff5e683496e87965ac23",
+      "first_32_bytes_hex": "ff4302d1f72b00f9f65706a9f44f07a9fd7b08a9fd03029156d03bd5c81640f9"
+    },
+    {
+      "name": "BattlePlayer::specialSummonCard(BattleCard*)",
+      "va": "0xa09fc4",
+      "size_bytes": 400,
+      "file_offset": "0xa09fc4",
+      "sha256": "5ed8c3e61d82066ac5f0d1c1bdff77c899069d3909304d5164fa4ef90c4f253a",
+      "first_32_bytes_hex": "ff0302d1f85f04a9f65705a9f44f06a9fd7b07a9fdc3019158d03bd5081740f9"
+    },
+    {
+      "name": "PassiveSkillAuraHpUp::exec(BattleLogic*)",
+      "va": "0xa00ef8",
+      "size_bytes": 1072,
+      "file_offset": "0xa00ef8",
+      "sha256": "ef11e8926b444d6289ab0afe4adc681e06f7eac4d004e10fa61946f397c2b814",
+      "first_32_bytes_hex": "ff8302d1f73300f9f65707a9f44f08a9fd7b09a9fd43029155d03bd5a81640f9"
+    },
+    {
+      "name": "PassiveSkillAuraHpUp::onTrigger(BattleCard*)",
+      "va": "0xa01328",
+      "size_bytes": 132,
+      "file_offset": "0xa01328",
+      "sha256": "91e92a03b1f305ce8e17823cdbb1e932cbbb685e95f6c4afb6a04523a80e7e77",
+      "first_32_bytes_hex": "f657bda9f44f01a9fd7b02a9fd830091085040f9f30300aaf40301aa080200b4"
+    },
+    {
+      "name": "BattleLogic::triggerPassiveSkill(PassiveSkill*,BattleCard*)",
+      "va": "0x9d8aec",
+      "size_bytes": 152,
+      "file_offset": "0x9d8aec",
+      "sha256": "603f2d5657f4cb118b6c5c504024d5fd1c8d19f0617842e22ec44f3f1513b63a",
+      "first_32_bytes_hex": "f50f1df8f44f01a9fd7b02a9fd830091c10300b4280040f9f40301aaf30300aa"
+    },
+    {
+      "name": "CardSprite::updateCardValues(bool,bool)",
+      "va": "0x7e0830",
+      "size_bytes": 240,
+      "file_offset": "0x7e0830",
+      "sha256": "e87531a677060c25e6c15b98cc1cebc14f13bba7f82e1cd74a2dc316c8fdd50e",
+      "first_32_bytes_hex": "f657bda9f44f01a9fd7b02a9fd830091081444b9f30300aa00d440f91f050071"
+    },
+    {
+      "name": "CLabelNumber::setNumber(int,bool,bool)",
+      "va": "0x7e9250",
+      "size_bytes": 336,
+      "file_offset": "0x7e9250",
+      "sha256": "b8377b8e40473650bf29c93d00ecb17461c09a26c0f28a12ab0e154b5bfef688",
+      "first_32_bytes_hex": "ff8301d1f71300f9f65703a9f44f04a9fd7b05a9fd43019155d03bd5a81640f9"
+    },
+    {
+      "name": "ActiveSkillConjure::exec(BattleLogic*)",
+      "va": "0x9f537c",
+      "size_bytes": 1580,
+      "file_offset": "0x9f537c",
+      "sha256": "ecbe03a745ec891bd66f7bd1dce4959ef664a9eaae73276a6a50edbed8da8663",
+      "first_32_bytes_hex": "ff0304d1fc6f0aa9fa670ba9f85f0ca9f6570da9f44f0ea9fd7b0fa9fdc30391"
+    },
+    {
+      "name": "Card::makeInfo(int,int,int,int,int,int)",
+      "va": "0x9d2aa4",
+      "size_bytes": 276,
+      "file_offset": "0x9d2aa4",
+      "sha256": "82e14f29b57e5d8baa2db2f2035b74c7c8a29e13f179b0c827f21d958846ca14",
+      "first_32_bytes_hex": "f90f1bf8f85f01a9f65702a9f44f03a9fd7b04a9fd030191084400b0085541f9"
+    },
+    {
+      "name": "Card::getAttackBase() const",
+      "va": "0x9d2bb8",
+      "size_bytes": 520,
+      "file_offset": "0x9d2bb8",
+      "sha256": "b7d9ebd182c9f7559dcbdb77f15e21d60d622bb5edeefb42965c4e1a81d85f31",
+      "first_32_bytes_hex": "f50f1df8f44f01a9fd7b02a9fd830091154400b0b55641f9f30300aaa8fedf08"
+    },
+    {
+      "name": "Card::getHPBase() const",
+      "va": "0x9d2dc0",
+      "size_bytes": 524,
+      "file_offset": "0x9d2dc0",
+      "sha256": "496c09419465235587d50b03ea559854ae7f0bc3657bae28fc3dc06c2862caba",
+      "first_32_bytes_hex": "f50f1df8f44f01a9fd7b02a9fd830091154400b0b55641f9f30300aaa8fedf08"
+    },
+    {
+      "name": "BattleCard::BattleCard(Card const&,bool)",
+      "va": "0x9da80c",
+      "size_bytes": 924,
+      "file_offset": "0x9da80c",
+      "sha256": "e47e6de6f63e1ab24d475d850ae3946e7e04dee5bea2dc155c9181adec00b229",
+      "first_32_bytes_hex": "ffc301d1fa6702a9f85f03a9f65704a9f44f05a9fd7b06a9fd8301915ad03bd5"
+    },
+    {
+      "name": "Card::getSkills() const",
+      "va": "0x9d3814",
+      "size_bytes": 1108,
+      "file_offset": "0x9d3814",
+      "sha256": "421cf0ff7020bbd86813228467d5fcdf4efc006306bac9482321f27fe45280a5",
+      "first_32_bytes_hex": "ff8301d1f71300f9f65703a9f44f04a9fd7b05a9fd43019155d03bd5a91640f9"
+    },
+    {
+      "name": "ConfigManager::getBattleRandomCard(BattleLogic*,int,int,int)",
+      "va": "0xa39a48",
+      "size_bytes": 1052,
+      "file_offset": "0xa39a48",
+      "sha256": "8456f51e58ba19e636861bf4eab16569550ab5f06df1cf7737a2fafbfe57b113",
+      "first_32_bytes_hex": "ff8302d1fc6f04a9fa6705a9f85f06a9f65707a9f44f08a9fd7b09a9fd430291"
+    },
+    {
+      "name": "CardPool::Load(std::string const&)",
+      "va": "0x9d5280",
+      "size_bytes": 1520,
+      "file_offset": "0x9d5280",
+      "sha256": "cbc0e81e6327c09f656b56ad2c9d46a0c6004a7ba1606512eef935c7478e2efe",
+      "first_32_bytes_hex": "ff4302d1fc6f03a9fa6704a9f85f05a9f65706a9f44f07a9fd7b08a9fd030291"
+    },
+    {
+      "name": "CardPool::getConjureCards(int)",
+      "va": "0x9d5900",
+      "size_bytes": 244,
+      "file_offset": "0x9d5900",
+      "sha256": "58dc0684e053e660907c527d00417ea5159299db9ed6c68f23bbc3c83a5fff9a",
+      "first_32_bytes_hex": "f85fbca9f65701a9f44f02a9fd7b03a9fdc30091f70300aaf80e45f8f503012a"
+    }
+  ],
+  "observations": [
+    {
+      "id": "native:start_order",
+      "confidence": "high_static",
+      "functions": [
+        "0x9d71d8"
+      ],
+      "confirmed": "start stores playerDown/up into current/idle pointers; playerDown begins. This does not identify which caller supplies playerDown in every mode."
+    },
+    {
+      "id": "native:microqueues",
+      "confidence": "high_static",
+      "functions": [
+        "0x9d7424",
+        "0x9d8aec"
+      ],
+      "order": [
+        "newConjureList: checkAura and onGotoFieldWithoutSummonSkill",
+        "passive FIFO: one execution and return false while pending",
+        "damage FIFO: one damage and return false while pending",
+        "moving/death FIFO: one movement and return false while pending",
+        "summon-skill FIFO: one execution and return false while pending",
+        "current phase execution"
+      ],
+      "instruction_anchors": [
+        "0x9d745c: checkAura;0x9d7464:onGotoFieldWithoutSummonSkill",
+        "0x9d74b8:execPassiveSkillInList",
+        "0x9d74c4:execCardDamageTemp",
+        "0x9d74d0:execMovingCard",
+        "0x9d74fc:summon-skill virtual exec;0x9d7528:phase switch"
+      ],
+      "implication": "Each next execTurn restarts this priority scan; newly queued passives can precede later already queued damage.",
+      "synchronous_exception": "triggerPassiveSkill always invokes onTrigger synchronously; triggerType2 also invokes exec synchronously instead of entering passive FIFO. Other triggers enqueue exec."
+    },
+    {
+      "id": "native:phase_table",
+      "confidence": "high_static",
+      "functions": [
+        "0x9d7424",
+        "0x9d842c",
+        "0x9d8644"
+      ],
+      "jump_table": {
+        "va": "0xf15310",
+        "bytes_hex": "0010151c2229",
+        "target_formula": "0x9d754c + 4*entry"
+      },
+      "phases": [
+        {
+          "phase": 0,
+          "operation": "draw",
+          "next": 1
+        },
+        {
+          "phase": 1,
+          "operation": "current.summonCard",
+          "next": 2
+        },
+        {
+          "phase": 2,
+          "operation": "strategyPre",
+          "next_if_true": 3,
+          "next_if_false": 4
+        },
+        {
+          "phase": 3,
+          "operation": "strategy",
+          "next": 4
+        },
+        {
+          "phase": 4,
+          "operation": "current.execCardBattlePhase repeatedly until completed",
+          "next": 5
+        },
+        {
+          "phase": 5,
+          "operation": "end checks then swap current/idle",
+          "next": 0
+        }
+      ],
+      "counter": "execDrawPhase increments internal currentTurn once per alternating player turn. setMaxTurn accepts unsigned inputs <=180 directly; it does not double input."
+    },
+    {
+      "id": "native:draw_and_wait",
+      "confidence": "high_static",
+      "functions": [
+        "0xa09904"
+      ],
+      "confirmed": [
+        "Existing hand cards decrement wait by one when the result is nonnegative.",
+        "Then if hand count <=4 and deck not empty, pop deck front, resetAttribute(false), set state1 and append to hand.",
+        "The new draw is not decremented by this draw call.",
+        "Hand capacity is five; draw order is deck-front order, not a random selection here."
+      ]
+    },
+    {
+      "id": "native:normal_entry",
+      "confidence": "high_static",
+      "functions": [
+        "0xa09a84"
+      ],
+      "confirmed": [
+        "Traverse hand in order; wait<=0 and field count<=4 permit entry.",
+        "Set state2, append at field count position, erase from hand, apply aura callbacks, invoke onGotoField.",
+        "Multiple ready hand cards can enter in one phase; capacity five."
+      ]
+    },
+    {
+      "id": "native:per_card_action",
+      "confidence": "high_static",
+      "functions": [
+        "0xa0b4e0",
+        "0x9dbbf4",
+        "0x9dc088"
+      ],
+      "confirmed": [
+        "Field cards execute sequentially to completion. Each card executes active skills, then normal attack, then end cleanup.",
+        "Normal targeting first checks taunt. Without taunt, trigger7 may replace attack; otherwise opposite card, or enemy player when no opposite.",
+        "New summons insert relative to positional gaps, so the action index must preserve identity when list contents change."
+      ],
+      "unknown": "Complete affliction-offset meanings and every skill phase gate are not reconstructed."
+    },
+    {
+      "id": "native:skill_priority",
+      "confidence": "high_static",
+      "functions": [
+        "0x9da7e8",
+        "0x9daba8"
+      ],
+      "confirmed": "initSkills calls std::sort(compSkill); comparator orders ascending signed int at PrototypeSkill+0xc. Constructor priorities below cover all 133 non-null factory cases.",
+      "tie_order": "Unknown generally: std::sort is not stable; do not assert XML order across all vector lengths.",
+      "constructor_priorities_field": "constructor_priorities"
+    },
+    {
+      "id": "native:death_queue",
+      "confidence": "high_static",
+      "functions": [
+        "0x9d8160",
+        "0x9de5dc",
+        "0xa0b574",
+        "0xa0ac08",
+        "0x9dd05c"
+      ],
+      "confirmed": [
+        "Moving queue states3 or4 call onDied.",
+        "onDied, unless passive-suppressed, queues trigger10 own-death skills in sorted skill order, then invokes execTriggerCardWhenSomeDie.",
+        "checkCardOnField at end phase erases non-state2 field members, compacts retained positions, and sends non-conjure members to graveyard.",
+        "onDied itself does not delete/erase the field member.",
+        "Additional caller tracing: receiveDamage invokes owner.dieCard immediately on unprevented lethal HP loss. dieCard erases the field member, appends normal cards to grave, invokes onLeaveField(true), then onCardMoving. Therefore do not infer from onDied alone that field removal waits until end phase.",
+        "dieCard does not renumber the remaining card.position values. End-phase checkCardOnField compacts positions; intervening conjure can fill the preserved gap."
+      ],
+      "unknown": "Conjure-specific death helper and every alternate state-changing caller are not fully enumerated."
+    },
+    {
+      "id": "native:conjure",
+      "confidence": "high_static",
+      "functions": [
+        "0xa0a2dc",
+        "0xa0a154",
+        "0x9d7424",
+        "0x9f6e34"
+      ],
+      "confirmed": [
+        "conjureCard requires fewer than five field cards.",
+        "Construct BattleCard(Card,bool), resetAttribute(!bool), assign owner/source and state2, retain in conjure-owned collection.",
+        "insertToEmptyPositionOnField chooses first position gap or appends.",
+        "onNewConjureCard queues the separate high-priority conjure callback path; normal onGotoField is not called directly in conjureCard.",
+        "Prototype98 ActiveSkillConjureRandom.exec calls conjureCard synchronously at0x9f70a0. Field insertion precedes the next execTurn; only subsequent aura/entry callbacks use the new-conjure queue. The summon-skill FIFO is not the deferred creation queue."
+      ],
+      "unknown": "Specific clone/copy skills may construct their Card input differently; this does not prove copy stat inheritance."
+    },
+    {
+      "id": "native:revive",
+      "confidence": "high_static",
+      "functions": [
+        "0xa0ada4",
+        "0xa0afb0"
+      ],
+      "confirmed": [
+        "reviveCard locates the exact state3 graveyard card, erases it, removes pending summon-skill entries, resetAttribute(true).",
+        "If hand count<5, set state1 and append hand; otherwise set state0 and push_front deck.",
+        "reviveCardToDeck always sets state0 and push_front deck.",
+        "Both enqueue movement; neither helper immediately returns the revived card to field."
+      ],
+      "unknown": "A named skill may use another helper; mapping every revive skill is not completed."
+    },
+    {
+      "id": "native:factory",
+      "confidence": "high_static",
+      "functions": [
+        "0xa3a214"
+      ],
+      "confirmed": "Prototype1..507 use a uint16 jump table at0xf16f16; target=0xa3a294+4*entry. 133 constructor cases; 374 cases reach null return0xa3a2b0.",
+      "important_mapping": {
+        "71": "ActiveSkillCombo",
+        "91": "ActiveSkillExcutWeakThanSelf",
+        "96": "ActiveSkillEat",
+        "98": "ActiveSkillConjureRandom",
+        "240": "PassiveSkillAntiAfflictionMagic",
+        "260": "PassiveSkillDoubleAttack",
+        "338": "PassiveSkillFakeDie",
+        "340": "PassiveSkillPercentDefence",
+        "341": "PassiveSkillPowerupDie"
+      }
+    },
+    {
+      "id": "native:fake_die_338",
+      "confidence": "high_static",
+      "functions": [
+        "0xa03980",
+        "0xa03a90",
+        "0xa03d14"
+      ],
+      "confirmed": [
+        "Constructor sets trigger9 and increments owner counter fields+0x14/+0x18.",
+        "onTrigger decrements remaining owner counter+0x18; only result>=0 permits activation.",
+        "exec: if param1>0 targetHP=param1, otherwise targetHP=getMaxHP(); calls receiveHeal(targetHP-getHP())."
+      ],
+      "xml_binding": "Card10 Skills_5 hidden skill1660 is Prototype338 param1=200 in frozen XML; this is executable fake-death behavior, not a no-op.",
+      "limit": "Resulting HP depends on receiveHeal restrictions; counter reset lifecycle not fully traced. Do not assume flat +200 or unconditional full heal."
+    },
+    {
+      "id": "native:percent_defence_execute_gate",
+      "confidence": "high_static",
+      "functions": [
+        "0x9daba8",
+        "0xa03eac",
+        "0x9dd38c"
+      ],
+      "instructions": [
+        "initSkills: prototype340 special case writes param1 to BattleCard+0x1c and sets bool+0x23.",
+        "0x9dd38c ldr w8,[x0,#0x1c]; cmp w8,#0; b.le0x9dd3a0; mov w0,wzr; ret",
+        "0x9dd3a0 ldr w1,[x0,#0x8c]; tail-call receiveDamage(int)"
+      ],
+      "confirmed": "Positive param1 on Prototype340 blocks receiveDamageExecute independently of its magnitude. This includes hidden skill2779 param1=1; generic20x text must not replace that value.",
+      "unknown": "The complete percentage-damage cap pipeline and non-execute immunity list are not inferred solely from this helper."
+    },
+    {
+      "id": "native:anti_magic_240",
+      "confidence": "high_static",
+      "functions": [
+        "0x9dd810",
+        "0x9fde98",
+        "0x9fdf18",
+        "0x9fdf30"
+      ],
+      "confirmed": [
+        "Prototype240 constructor sets passive trigger11 and priority200.",
+        "checkCanBeMagic with signed mode<0 checks Prototype240 unless bypass bool is true, and also checks Prototype230.",
+        "checkCanBeMagic queues passive trigger then observes its activation byte; positive activation returns false for the requesting magic.",
+        "AntiAfflictionMagic onTrigger runs checkSkillCondition and sets activation; exec emits presentation only.",
+        "Eat calls checkCanBeMagic(nullptr,-1,96,param7==1), so ordinary Eat is rejected by active Prototype240."
+      ],
+      "limit": "Full human-name immunity list requires enumerating requesting callers and XML; not all damaging spells necessarily use negative mode."
+    },
+    {
+      "id": "native:eat_96",
+      "confidence": "high_static",
+      "functions": [
+        "0x9f5d44",
+        "0x9dd38c",
+        "0x9de94c",
+        "0x9de938",
+        "0x9db26c",
+        "0x9db27c"
+      ],
+      "parameters": "1-indexed params p1..p7",
+      "confirmed": [
+        "Requires at least six parameters. p3=1 selects random enemy; p3=2 selects friend excluding self, with p6 optionally selecting by HP/attack; other p3 chooses opposite.",
+        "Runs checkCanBeMagic then snapshots target current HP and attack, invokes receiveDamageExecute, and only gains attributes if target ends state3/4.",
+        "For positive p2, use float32 operations and truncate toward zero. Success count begins at skill+0x58 and increments after gain.",
+        "factor=1+(p5/100)*prior_success_count; gainHP=min(trunc_float32(factor*(p2/100)*target_current_HP),(p4-1)*owner_HPBase); gainAttack analogous with target current attack and owner_AttackBase.",
+        "hpMaxChange adds positive gain to both maxHP and currentHP; attackChange adds to persistent attack, clamped >=0. The inspected code caps each increment; it does not subtract prior gains from cap."
+      ],
+      "bindings": {
+        "night_51246": [
+          100,
+          80,
+          1,
+          99,
+          0,
+          0
+        ],
+        "greedy_2246": [
+          100,
+          125,
+          2,
+          5,
+          0,
+          0
+        ]
+      },
+      "limit": "Packaged behavior can differ from description claiming total5x; retain as version-scoped static finding and validate repeated devours live before relying on growth strategies."
+    },
+    {
+      "id": "native:combo_and_double_attack",
+      "confidence": "high_static",
+      "functions": [
+        "0x9f10d8",
+        "0x9ff6a0"
+      ],
+      "confirmed": [
+        "Prototype71 chooses target, computes attack-derived damage and invokes receiveDivineDamage; no createSkill or immunity-attachment call occurs in its exec.",
+        "Prototype260 requires an opposite card, passes its probability roll, then resetAttackPhase; an internal alternating flag prevents immediate recursion.",
+        "An attached 豪氣 claim must be traced through companion/hidden skills or another initialization path, not inferred from71/260 exec."
+      ]
+    },
+    {
+      "id": "native:powerup_die_341",
+      "confidence": "high_static",
+      "functions": [
+        "0xa03fa4",
+        "0xa0447c"
+      ],
+      "confirmed": [
+        "Exec requires owner state2 and at least three parameters.",
+        "p3=0 or2 uses attack; p3=1 or3 uses HP. p2=0 means flat p1; p2!=0 means p1 percent of corresponding base.",
+        "Attack p3=0 uses persistent attackChange; p3=2 uses one-turn attack bonus. HP variants call hpMaxChange."
+      ],
+      "bindings": {
+        "hidden_2778": [
+          1000,
+          0,
+          1
+        ],
+        "attack_2773": [
+          300,
+          0,
+          0
+        ]
+      },
+      "limit": "Death trigger eligibility and exact source-of-death filter in onTrigger must be traced before arbitrary deaths are counted."
+    },
+    {
+      "id": "native:percent_damage_basis",
+      "confidence": "high_static",
+      "functions": [
+        "0x9ddb90",
+        "0x9dd1b8",
+        "0x9edd48"
+      ],
+      "confirmed": [
+        "Both percent helpers use target+0x1c if positive, otherwise target.maxHP, as the percentage basis. This is substitution, not min(finalDamage, cap).",
+        "damage=trunc_float32(float32(percent/100)*float32(basis)).",
+        "beginReceiveMagicDamagePercent then checkCanBeMagic(source,damage,-1,false) and duringReceiveMagicDamage.",
+        "receiveDamagePercent applies target trigger20 damage modifiers then receiveDamage; it does not use the normal magic rejection path.",
+        "Prototype60 p4!=0 selects percentage branch. p5!=0 calls receiveDamagePercent(p1); p5==0 calls beginReceiveMagicDamagePercent(source,p1).",
+        "Prototype60 p4==0 uses p1+source.attack*(p6/100); p5!=0 invokes receiveDivineDamage, p5==0 invokes beginReceiveMagicDamage."
+      ],
+      "bindings": {
+        "skill332_pojun1": {
+          "prototype": 60,
+          "params": [
+            20,
+            5,
+            101,
+            1,
+            1,
+            0
+          ]
+        },
+        "boss592_hidden1003": {
+          "prototype": 340,
+          "params": [
+            7000
+          ]
+        },
+        "example": "Pojun1 on boss592 uses20%*7000=1400 before any trigger20 modifier, independent of source HP and boss actual maxHP."
+      },
+      "instruction_anchors": [
+        "0x9ddba0..0x9ddbd0: choose basis, float32 arithmetic",
+        "0x9ee034..0x9ee04c: p4/p5 percentage dispatch"
+      ]
+    },
+    {
+      "id": "native:ignore_reduction_crosses_normal_cap",
+      "confidence": "high_static",
+      "functions": [
+        "0xa03068",
+        "0x9fb1f4",
+        "0x9fb2f0",
+        "0x9f59a8",
+        "0x9f5a00"
+      ],
+      "confirmed": [
+        "Prototype334 ctor sets owner bytes+0x21 and+0x22 to1 via sturh0x0101 at owner+0x21.",
+        "ReduceNormalDamageLimit onTrigger clears activation when attacker+0x22 is true, before probability and skill-condition checks.",
+        "When active, calcDamage returns min(inputDamage,param1). Therefore Prototype334 bypasses this cap by suppressing activation; it is not capped again by this skill.",
+        "Prototype95 ActiveSkillAttackIgnoreShieldEx ctor also sets both owner flags using sturh0x0101 at owner+0x21.",
+        "Prototype95 ignore flags are assigned on construction. Its active exec separately adds one-turn attack if the opposite card has Prototype200/203/206/207; p2=1 computes p1 percent of current attack, other p2 uses flat p1."
+      ],
+      "instruction_anchors": [
+        "0xa030dc:mov w8,#0x101;0xa030e0:sturh w8,[x1,#0x21]",
+        "0x9fb284:ldrb w9,[x20,#0x22];0x9fb288:cbz;0x9fb28c:strb wzr,[x19,#0x88]",
+        "0x9f59f4:mov w8,#0x101;0x9f59f8:sturh w8,[x1,#0x21]"
+      ],
+      "limit": "Binding a named attack to this path still requires its companion/hidden Prototype334 or dynamic flag-setting path. Does not imply all damage caps use this same implementation."
+    },
+    {
+      "id": "native:chain_lightning_68",
+      "confidence": "high_static",
+      "functions": [
+        "0x9efee0",
+        "0xa0e23c",
+        "0xa0fa4c"
+      ],
+      "binding": {
+        "skill_id": 7032,
+        "prototype": 68,
+        "params": [
+          100,
+          500,
+          300,
+          1,
+          1,
+          0
+        ]
+      },
+      "confirmed": [
+        "Requires at least five params; sixth param is the optional attack coefficient.",
+        "Initial selection uses chooseOppositeOrRandomCards(1,p4,source). For p4=1, jump table0xf16430[1]=20 sends execution to0xa0faf8, which selects one random enemy via chooseCardsInField.",
+        "Then enemy.chooseCardsMoreContinuousSideInFiled(seed) constructs forward and backward positional chains from that seed, using state2 members and requiring consecutive position+1 or-1. It chooses the longer single direction; equal lengths select forward/increasing positions.",
+        "The chosen list includes seed once, then cards in that direction. It does not traverse both sides, reorder all other enemies, revisit, or bounce. Gaps stop that direction.",
+        "For zero-based hit index i, recompute B=trunc_float32(p2+(p6/100)*source.currentAttack). Requested damage=B+trunc_int32((p3*i*B)/100). This is linear growth of the base, not multiplication of previous damage.",
+        "p5!=0 invokes receiveDivineDamage(damage,nullptr); p5==0 invokes beginReceiveMagicDamage(source,damage). The damage loop calls these helpers directly in chosen order.",
+        "For7032:500,2000,3500,5000,6500 for up to five selected targets. Not500,2000,8000,32000,128000."
+      ],
+      "instruction_anchors": [
+        "0x9f0028..0x9f0038:initial selector args",
+        "0x9f0050..0x9f006c:seed and continuous-direction selection",
+        "0xa0e338..0xa0e34c:forward position adjacency",
+        "0xa0e4f0..0xa0e500:backward adjacency",
+        "0xa0e550..0xa0e564:reverse_count<=forward_count selects forward",
+        "0x9f06d8:zero index;0x9f06f8:increment index",
+        "0x9f0710..0x9f0764:base and linear increment arithmetic",
+        "0x9f0768..0x9f0774:divine vs magic dispatch"
+      ],
+      "limit": "Integer products are 32-bit native operations; arbitrary overflow cases and random generator equivalence remain outside this reconstruction."
+    },
+    {
+      "id": "native:cooldown_101",
+      "confidence": "high_static",
+      "functions": [
+        "0x9edd48",
+        "0x9e450c",
+        "0x9dbbf4"
+      ],
+      "confirmed": [
+        "For Prototype60 probability/control parameter p3 in101..199, exec skips when skill.turnCount<=p3-100.",
+        "Successful checkSkillCondition sets skill+0x10 turnCount=0. Card action-end iterates skill vector and increments that field by1.",
+        "The constructor starts turnCount at99999, so the first available action may cast. For p3=101, the following own card action skips the cast and the next own action may cast again.",
+        "Treating101 as a100% probability clamp, or preserving a cooldown JSON field without executing it, changes this behavior."
+      ],
+      "binding": {
+        "skill_id": 332,
+        "prototype": 60,
+        "params": [
+          20,
+          5,
+          101,
+          1,
+          1,
+          0
+        ]
+      },
+      "instruction_anchors": [
+        "0x9edde8..0x9eddf8:101..199 compare against turnCount",
+        "0x9e4804:str wzr,[x19,#0x10]",
+        "0x9dbd2c..0x9dbd3c:increment each skill counter at card action end"
+      ],
+      "limit": "Other values200+ and cooldown behavior under all control/skip states require their own branch analysis."
+    },
+    {
+      "id": "native:entry_batch",
+      "confidence": "high_static",
+      "functions": [
+        "0xa09a84",
+        "0x9ddfa4",
+        "0x9d8aec",
+        "0xa01328",
+        "0xa00ef8",
+        "0x9d7424"
+      ],
+      "confirmed": [
+        "summonCard scans the entire hand and places every eligible ready card until capacity five; it does not drain passive/summon queues between placements.",
+        "Each onGotoField scans trigger8 passives and queues their exec, then queues summon-flagged active skills. triggerPassiveSkill calls onTrigger synchronously, but trigger8 exec stays deferred.",
+        "AuraHpUp.onTrigger only records context and whether owner is state2; HP changes occur in exec.",
+        "After summonCard returns, execTurn sets nextPhase2. Subsequent microsteps drain passive queue before summon-skill queue. Thus an aura from a later member of the same ready batch can affect an earlier members pending entry devour."
+      ],
+      "instruction_anchors": [
+        "0xa09c0c:onGotoField;0xa09c18:loop back to next hand member",
+        "0x9de010:trigger8 gate;0x9de024:triggerPassiveSkill",
+        "0x9de078..0x9de08c:summon-flagged active skill enqueue",
+        "0x9d7590:summonCard;0x9d7594..0x9d7598:nextPhase2",
+        "0xa01384..0xa01398:AuraHpUp.onTrigger records owner state only"
+      ],
+      "calibration_candidate": {
+        "status": "cross_evidence_candidate",
+        "statement": "E104 TongYuan5270/22256 is compatible with all-ready placement, PangDe HP aura before TongYuan entry devour, then aura removal on PangDe death. Underlying supplied starting stats belong to the separate battle evidence and are not reverified by this static analysis."
+      }
+    },
+    {
+      "id": "native:haste_special_summon",
+      "confidence": "high_static",
+      "functions": [
+        "0x9ee708",
+        "0xa09fc4"
+      ],
+      "confirmed": [
+        "ActiveSkillCdReduce applies changePrepareTurns(-param2). If resulting target.wait<=0, it immediately calls owner.specialSummonCard(target).",
+        "specialSummonCard requires that exact target still be in owner hand and field count<5. It sets state2, inserts into first positional gap, erases hand, applies existing aura callbacks, and calls normal onGotoField.",
+        "This can introduce a new card during queued entry skills or card actions; it is not limited to the next normal entry phase.",
+        "It does not generically rescan every ready card; it specially summons the changed target. If the board is full, the target remains in hand."
+      ],
+      "instruction_anchors": [
+        "0x9ee9e4:neg param2;0x9ee9ec:changePrepareTurns",
+        "0x9ee9f0..0x9eea04:wait<=0 then specialSummonCard",
+        "0xa0a0a8..0xa0a100:state2,gap insertion,hand erase,aura callbacks,onGotoField"
+      ]
+    },
+    {
+      "id": "native:int_hp_float_ui",
+      "confidence": "high_static",
+      "functions": [
+        "0x9db274",
+        "0x9db284",
+        "0x9de94c",
+        "0xa00ef8",
+        "0x7e0830",
+        "0x7e9250"
+      ],
+      "confirmed": [
+        "BattleCard HP and maxHP fields are signed32-bit integer values, loaded by ldr w0 at+0x84 and+0x8c. hpMaxChange uses integer add.",
+        "AuraHpUp flat-param path loads integer param1 and calls hpMaxChange(int), without float addition. Its percentage branch also uses integer base/100 arithmetic and multiplication in the inspected exec.",
+        "CardSprite reads integer getHP and passes it to CLabelNumber.setNumber(int,bool,bool).",
+        "CLabelNumber converts target integer to float32 in both immediate and animated update branches. Immediate branch converts float32 to double, adds0.0001, converts back to float32, then toward-zero integer for to_string. The double literal is at0xef59b8.",
+        "Therefore internal1000001000 can display1000001024 without the underlying HP itself being float32."
+      ],
+      "instruction_anchors": [
+        "0x9db274:ldr w0,[x0,#0x84];0x9db284:ldr w0,[x0,#0x8c]",
+        "0xa011ec..0xa01200:flat aura param1→hpMaxChange(int)",
+        "0x7e088c:getHP;0x7e08a0:setNumber",
+        "0x7e92a8:scvtf s1,w22;0x7e92ac:fcvt d1,s1;0x7e92b4:fadd d0,d1,d0;0x7e92b8:fcvt s0,d0;0x7e92bc:fcvtzs w0,s0",
+        "0x7e9314:scvtf s1,w22(animated path)"
+      ],
+      "display_example": {
+        "internal_hp": 1000001000,
+        "float32_display_value": 1000001024
+      },
+      "limit": "The exact UI update branch used for a specific captured frame is not traced live. This code proves a display-precision path; it does not establish float32 storage for battle HP."
+    },
+    {
+      "id": "native:summon_card_construction",
+      "confidence": "high_static",
+      "functions": [
+        "0x9f537c",
+        "0x9f6e34",
+        "0x9d2aa4",
+        "0x9d2bb8",
+        "0x9d2dc0",
+        "0x9da80c",
+        "0x9d3814"
+      ],
+      "confirmed": [
+        "Prototype94 constructs Card using makeInfo(cardID=p2,level=source.level,star=p3,0,0,0). It does not pass p4 as level; p4 was not read in the inspected exec.",
+        "Prototype98 constructs Card using makeInfo(randomCardID,level=source.level,star=p5,0,0,0).",
+        "makeInfo clamps requested star to CardConfig.maxstar and stores level and star independently.",
+        "With skin0 and blessing slots0, AttackBase=trunc(config.AT)+(level-1)*trunc(config.APL), HPBase=trunc(config.HP)+(level-1)*trunc(config.HPL). Configuration values are float32 converted to signed int before integer multiply-add.",
+        "Base AT/HP formulas do not multiply by star and do not use a separate evolve/stage multiplier. Effective star selects the Skills_N list in Card.getSkills.",
+        "BattleCard constructor recomputes these base ints through Card getters, stores them at+0x7c/+0x88, and initializes currentAT/currentHP/maxHP from them. conjureCard passes bool=false, so current preview float fields are not copied as stat overrides.",
+        "p6=0 in the listed summon skills leaves blessing/skin fields zero. p6=1/2 may inherit source blessing slots subject to getBlessConflict; this path is outside the numeric examples."
+      ],
+      "instruction_anchors": [
+        "0x9f5550..0x9f556c:Proto94 makeInfo args",
+        "0x9f6fa8..0x9f6fc8:Proto98 makeInfo args",
+        "0x9d2afc..0x9d2b1c:CardID,level,clampedstar stores",
+        "0x9d2bf0..0x9d2c10:AT/APL trunc then(level-1) multiply-add",
+        "0x9d2df8..0x9d2e18:HP/HPL trunc then(level-1) multiply-add",
+        "0x9da960..0x9da998:recompute and initialize current/base stats",
+        "0x9d3924..0x9d3934:star-indexed Skills_N list"
+      ],
+      "skill_parameters": {
+        "1277": {
+          "name": "虎首1",
+          "prototype": 94,
+          "params": [
+            100,
+            216,
+            3,
+            30,
+            42,
+            0
+          ]
+        },
+        "1278": {
+          "name": "虎首2",
+          "prototype": 94,
+          "params": [
+            100,
+            216,
+            3,
+            40,
+            42,
+            0
+          ]
+        },
+        "1279": {
+          "name": "虎首3",
+          "prototype": 94,
+          "params": [
+            100,
+            216,
+            3,
+            50,
+            42,
+            0
+          ]
+        },
+        "1280": {
+          "name": "虎首4",
+          "prototype": 94,
+          "params": [
+            100,
+            216,
+            3,
+            60,
+            42,
+            0
+          ]
+        },
+        "2784": {
+          "name": "举荐5",
+          "prototype": 94,
+          "params": [
+            100,
+            10,
+            5,
+            70,
+            41,
+            0
+          ]
+        },
+        "8020": {
+          "name": "召从",
+          "prototype": 98,
+          "params": [
+            100,
+            11,
+            0,
+            2,
+            5,
+            0
+          ]
+        }
+      },
+      "computed_examples": [
+        {
+          "card_id": 216,
+          "name": "虎豹骑",
+          "source_level": 200,
+          "requested_star": 3,
+          "effective_star": 3,
+          "config_stats": {
+            "AT": 150,
+            "HP": 950,
+            "APL": 5,
+            "HPL": 63
+          },
+          "computed_attack_base": 1145,
+          "computed_hp_base": 13487,
+          "skills": [
+            907,
+            910,
+            695
+          ],
+          "config_attributes": {
+            "ID": "216",
+            "picID": "",
+            "SpineId": "",
+            "Name": "虎豹骑",
+            "shili": "0",
+            "Prefession": "2",
+            "Female": "",
+            "Rare": "2",
+            "maxstar": "3",
+            "AT": "150",
+            "HP": "950",
+            "APL": "5",
+            "HPL": "63",
+            "Pre": "3",
+            "cost": "10",
+            "exp": "3000",
+            "growexp": "3",
+            "gold": "1500",
+            "type": "0",
+            "desc": "曹土豪嫡系打手，均由武力值爆表的的城管精英队员高强度训练而成，负责扫荡商业竞争对手所有的门面店铺。"
+          },
+          "scope": "packaged formula evaluated with independently observed source level; no aura included"
+        },
+        {
+          "card_id": 58,
+          "name": "典韦",
+          "source_level": 120,
+          "requested_star": 5,
+          "effective_star": 5,
+          "config_stats": {
+            "AT": 229,
+            "HP": 1235,
+            "APL": 9,
+            "HPL": 85
+          },
+          "computed_attack_base": 1300,
+          "computed_hp_base": 11350,
+          "skills": [
+            2758,
+            2763,
+            2768,
+            2773,
+            2778,
+            2779
+          ],
+          "config_attributes": {
+            "ID": "58",
+            "picID": "",
+            "SpineId": "",
+            "Name": "典韦",
+            "shili": "0",
+            "Prefession": "1",
+            "Female": "",
+            "Rare": "4",
+            "maxstar": "5",
+            "AT": "229",
+            "HP": "1235",
+            "APL": "9",
+            "HPL": "85",
+            "Pre": "3",
+            "cost": "20",
+            "exp": "50000",
+            "growexp": "1",
+            "gold": "25000",
+            "type": "0",
+            "desc": "原金三角被多国通缉的职业雇佣军人，曹土豪聘为保镖队长后大幅提高了团队输出，多次干到孙刘两家老巢"
+          },
+          "scope": "packaged formula evaluated with independently observed source level; no aura included"
+        },
+        {
+          "card_id": 4,
+          "name": "张郃",
+          "source_level": 120,
+          "requested_star": 5,
+          "effective_star": 5,
+          "config_stats": {
+            "AT": 251,
+            "HP": 970,
+            "APL": 18,
+            "HPL": 70
+          },
+          "computed_attack_base": 2393,
+          "computed_hp_base": 9300,
+          "skills": [
+            50,
+            55,
+            60,
+            976
+          ],
+          "config_attributes": {
+            "ID": "4",
+            "picID": "",
+            "SpineId": "",
+            "Name": "张郃",
+            "shili": "0",
+            "Prefession": "2",
+            "Female": "",
+            "Rare": "4",
+            "maxstar": "5",
+            "AT": "251",
+            "HP": "970",
+            "APL": "18",
+            "HPL": "70",
+            "Pre": "1",
+            "cost": "17",
+            "exp": "50000",
+            "growexp": "1",
+            "gold": "25000",
+            "type": "0",
+            "desc": "“五人众”流氓团伙成员之一，面相俊美性格冷漠，对美丽有着异常的执着的自恋狂，其他团员私下以伪娘称之。"
+          },
+          "scope": "packaged formula evaluated with independently observed source level; no aura included"
+        },
+        {
+          "card_id": 107,
+          "name": "夏侯霸",
+          "source_level": 120,
+          "requested_star": 5,
+          "effective_star": 4,
+          "config_stats": {
+            "AT": 230,
+            "HP": 1050,
+            "APL": 17,
+            "HPL": 80
+          },
+          "computed_attack_base": 2253,
+          "computed_hp_base": 10570,
+          "skills": [
+            3377,
+            65,
+            3379,
+            3380
+          ],
+          "config_attributes": {
+            "ID": "107",
+            "picID": "",
+            "SpineId": "",
+            "Name": "夏侯霸",
+            "shili": "0",
+            "Prefession": "2",
+            "Female": "",
+            "Rare": "3",
+            "maxstar": "4",
+            "AT": "230",
+            "HP": "1050",
+            "APL": "17",
+            "HPL": "80",
+            "Pre": "4",
+            "cost": "15",
+            "exp": "10000",
+            "growexp": "2",
+            "gold": "5000",
+            "type": "0",
+            "desc": "夏侯渊儿子，和他老爹一样勇猛，在曹魏帮失势后，投奔妹夫所在的刘氏草鞋帮。"
+          },
+          "scope": "packaged formula evaluated with independently observed source level; no aura included"
+        },
+        {
+          "card_id": 220,
+          "name": "青州兵",
+          "source_level": 120,
+          "requested_star": 5,
+          "effective_star": 3,
+          "config_stats": {
+            "AT": 125,
+            "HP": 640,
+            "APL": 3,
+            "HPL": 40
+          },
+          "computed_attack_base": 482,
+          "computed_hp_base": 5400,
+          "skills": [
+            952,
+            878,
+            955
+          ],
+          "config_attributes": {
+            "ID": "220",
+            "picID": "",
+            "SpineId": "",
+            "Name": "青州兵",
+            "shili": "0",
+            "Prefession": "2",
+            "Female": "",
+            "Rare": "2",
+            "maxstar": "3",
+            "AT": "125",
+            "HP": "640",
+            "APL": "3",
+            "HPL": "40",
+            "Pre": "2",
+            "cost": "10",
+            "exp": "3000",
+            "growexp": "3",
+            "gold": "1500",
+            "type": "0",
+            "desc": "经看守所捡肥皂等再教育后的小混混，被曹土豪收编训练成职业帮派成员，在群战中作为高级爆破炮灰使用。"
+          },
+          "scope": "packaged formula evaluated with independently observed source level; no aura included"
+        },
+        {
+          "card_id": 10,
+          "name": "诸葛亮",
+          "source_level": 70,
+          "requested_star": 5,
+          "effective_star": 5,
+          "config_stats": {
+            "AT": 166,
+            "HP": 843,
+            "APL": 6,
+            "HPL": 73
+          },
+          "computed_attack_base": 580,
+          "computed_hp_base": 5880,
+          "skills": [
+            135,
+            140,
+            145,
+            1660
+          ],
+          "config_attributes": {
+            "ID": "10",
+            "picID": "",
+            "SpineId": "",
+            "Name": "诸葛亮",
+            "shili": "1",
+            "Prefession": "1",
+            "Female": "",
+            "Rare": "4",
+            "maxstar": "5",
+            "AT": "166",
+            "HP": "843",
+            "APL": "6",
+            "HPL": "73",
+            "Pre": "3",
+            "cost": "19",
+            "exp": "50000",
+            "growexp": "1",
+            "gold": "25000",
+            "type": "0",
+            "desc": "西蜀大学本硕博连读保送学霸，本和小女友在校过着平淡生活，结果被刘备带人在茅房蹲坑堵了三次强迫入了伙。"
+          },
+          "scope": "packaged formula evaluated with independently observed source level; no aura included"
+        }
+      ],
+      "limit": "These examples are package-derived bases before aura/status/entry effects; current server may replace configuration. p4 description/legacy intent is not inferred from its unused current callsite."
+    },
+    {
+      "id": "native:summon94_capacity",
+      "confidence": "high_static",
+      "functions": [
+        "0x9f537c"
+      ],
+      "confirmed": [
+        "Let maxMatching=p5//10 and perCast=p5%10. Count existing getAllConjureCardsInField(source,p2). New summon count=min(maxMatching-existingMatching,perCast,5-fieldCount), with nonpositive count returning.",
+        "Thus tiger-head1280 p5=42 permits two per cast and at most four matching summons from that source; recommendation2784 p5=41 permits one per cast and at most four.",
+        "Each produced unit uses CardID/star parameters and inherited owner level, rather than the skill-name numerical level as a direct stat multiplier."
+      ],
+      "instruction_anchors": [
+        "0x9f53e4..0x9f5408:divide/remainder10",
+        "0x9f5410:getAllConjureCardsInField",
+        "0x9f5424..0x9f543c:three-way minimum"
+      ]
+    },
+    {
+      "id": "native:conjure_pool11",
+      "confidence": "high_static",
+      "functions": [
+        "0xa39a48",
+        "0x9d5280",
+        "0x9d5900"
+      ],
+      "confirmed": [
+        "For Prototype98 p2>9, getBattleRandomCard uses CardPool.getConjureCards(p2), looks up those CardConfigs, and selects one indexed by getRandomValue(100,1) modulo candidate count.",
+        "Google APK assets/config/CardPool.xml has an explicit Conjure type11 listing IDs4,58,107,220 in that order. Pool12 separately lists10,16,109,207.",
+        "For8020 params100/11/0/2/5/0, pool11 fixes membership; star5 is separately clamped to each chosen card maximum. p3/p4 do not filter members of this p2>9 branch."
+      ],
+      "normalized_xml_excerpt": "<Conjure type=\"11\">\n\t\t<Card id=\"4\" />\n\t\t<Card id=\"58\" />\n\t\t<Card id=\"107\" />\n\t\t<Card id=\"220\" />\n\t</Conjure>",
+      "asset_sha256": "10f98660aeceed79be9c0024a1eac7cc3a4fdd00a194111e0d77d5b0840aae35",
+      "instruction_anchors": [
+        "0xa39a94..0xa39ad0:p2>9 branch",
+        "0xa39ae8:CardPool.getConjureCards",
+        "0xa39ca8..0xa39ce4:random-value modulo candidate count and ID lookup"
+      ],
+      "limit": "Exact PRNG algorithm/seed equivalence is not established. The explicit four-member pool has equal residue counts if random values1..100 are uniform."
+    }
+  ],
+  "constructor_priorities": [
+    {
+      "prototype": 1,
+      "constructor": "ActiveSkillSingleDamage::ActiveSkillSingleDamage(BattleCard*)",
+      "va": "0x9e4f40",
+      "size": 76,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e4f80:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "0e63fef6e5ef42ae77772af5ad604c6e1982b7ca93685e53c507e15ada21bddb"
+    },
+    {
+      "prototype": 2,
+      "constructor": "ActiveSkillMultiDamage::ActiveSkillMultiDamage(BattleCard*)",
+      "va": "0x9e530c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e5350:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "d17f335a6fa01426b6a1d69c085cadf2b92e0f19e1a32af3ab77fb348b73c114"
+    },
+    {
+      "prototype": 3,
+      "constructor": "ActiveSkillFire::ActiveSkillFire(BattleCard*)",
+      "va": "0x9e56e4",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e5728:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "98c73ac057fc861b426d37c2288a84131f0797efd0329970a93e2bff1511fee8"
+    },
+    {
+      "prototype": 4,
+      "constructor": "ActiveSkillStun::ActiveSkillStun(BattleCard*)",
+      "va": "0x9e5a34",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e5a78:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "ce265869718e5b27349331589595a0a5b81e0d3fe1a532d0cca5464eec3e3b61"
+    },
+    {
+      "prototype": 5,
+      "constructor": "ActiveSkillNoAttack::ActiveSkillNoAttack(BattleCard*)",
+      "va": "0x9e5db4",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e5df8:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "d7de47cbf43873b4e078c6547bc0ee8735f3096a28981d4f8ee2c30738d8f5a8"
+    },
+    {
+      "prototype": 6,
+      "constructor": "ActiveSkillDamageAll::ActiveSkillDamageAll(BattleCard*)",
+      "va": "0x9e6148",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e618c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "cf41d0ff06663075990773a999582670f2a33aedf77df4b4575af2c34f92470a"
+    },
+    {
+      "prototype": 7,
+      "constructor": "ActiveSkillAttackDown::ActiveSkillAttackDown(BattleCard*)",
+      "va": "0x9e644c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e6490:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "fc38726db345c0a04b07e5f64badb6e4fdf4b447e38b8564f02c6c146a234b0e"
+    },
+    {
+      "prototype": 8,
+      "constructor": "ActiveSkillAttackDownAll::ActiveSkillAttackDownAll(BattleCard*)",
+      "va": "0x9e682c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e6870:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "0633200593140c53defdbc4888e5b2bb39a1ea1d06ce99f02b291ed9a6eeaab7"
+    },
+    {
+      "prototype": 9,
+      "constructor": "ActiveSkillNoMagic::ActiveSkillNoMagic(BattleCard*)",
+      "va": "0x9e6b0c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e6b50:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "394ced88fbe62a034f506a33854a50252202f6d3be82d51429ab8dc8310f4a0b"
+    },
+    {
+      "prototype": 10,
+      "constructor": "ActiveSkillAlienate::ActiveSkillAlienate(BattleCard*)",
+      "va": "0x9e6ea0",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e6ee4:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "7ed63f7df13172cf15ad36ffa7e6e03def9c5a313d206e49f908de66b5a3b439"
+    },
+    {
+      "prototype": 11,
+      "constructor": "ActiveSkillSendBack::ActiveSkillSendBack(BattleCard*)",
+      "va": "0x9e7684",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e76c8:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "0986d382d84422ab2f2c89aede12dbf2da9a6239f39976d7c7b1c53c541cbdd1"
+    },
+    {
+      "prototype": 12,
+      "constructor": "ActiveSkillDivineDamage::ActiveSkillDivineDamage(BattleCard*)",
+      "va": "0x9e792c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e7970:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "182dcc7cf82b2dbddd44241d88423901ef1213db97b057f3979329585eb890c6"
+    },
+    {
+      "prototype": 13,
+      "constructor": "ActiveSkillPoison::ActiveSkillPoison(BattleCard*)",
+      "va": "0x9e7d7c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e7dc0:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "9885077f6f0feebd80a59f60529cdd159584c0536632a65ad59bf696d685f94f"
+    },
+    {
+      "prototype": 14,
+      "constructor": "ActiveSkillExcute::ActiveSkillExcute(BattleCard*)",
+      "va": "0x9e8130",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e8174:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "cb21739d37ab7cc0ca29ee30ff3121844d7e045597bc70b84baf8898dc8a6148"
+    },
+    {
+      "prototype": 15,
+      "constructor": "ActiveSkillTerror::ActiveSkillTerror(BattleCard*)",
+      "va": "0x9e8594",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e85d8:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "1fa9073fb4291fc71c255a04be1eb1b8519fa6330517dfda03681fd8d70a6e92"
+    },
+    {
+      "prototype": 16,
+      "constructor": "ActiveSkillAttackDown2::ActiveSkillAttackDown2(BattleCard*)",
+      "va": "0x9e8a8c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e8ad0:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "645563137258ea45191728e1f42be9d7463c3fedff0b6fca0cbf1b5fa22c234c"
+    },
+    {
+      "prototype": 17,
+      "constructor": "ActiveSkillAfflication::ActiveSkillAfflication(BattleCard*)",
+      "va": "0x9e8dc4",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e8e08:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "096012baa2c7da9016fa504ce67d02aec06fa00c01220fd338aebcce116fa30b"
+    },
+    {
+      "prototype": 18,
+      "constructor": "ActiveSkillPsychicDamage::ActiveSkillPsychicDamage(BattleCard*)",
+      "va": "0x9e939c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e93e0:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "4b08042f79cc25dc5ad85b9fe872243120ded9c822d20933a5ded40709611582"
+    },
+    {
+      "prototype": 40,
+      "constructor": "ActiveSkillCritical::ActiveSkillCritical(BattleCard*)",
+      "va": "0x9e9808",
+      "size": 84,
+      "priority_at_0xc": 100,
+      "store_evidence": [
+        "9e9854:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "fd89cf71e9ac0bdb21adc2d179d5563b713575b01678bad212437f4cb9b698c7"
+    },
+    {
+      "prototype": 41,
+      "constructor": "ActiveSkillSiege::ActiveSkillSiege(BattleCard*)",
+      "va": "0x9e9bc4",
+      "size": 84,
+      "priority_at_0xc": 100,
+      "store_evidence": [
+        "9e9c10:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "cf601c8e11ffbca12642bd6f5fabc21a7462c1a70f6b24e4bfd1cf130fdbd0ac"
+    },
+    {
+      "prototype": 42,
+      "constructor": "ActiveSkillSuppress::ActiveSkillSuppress(BattleCard*)",
+      "va": "0x9e9f74",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9e9fb8:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "0f56a328fa60442328025b57e6f04c8dc561b2697d6cf82aad3ce333ef2b2150"
+    },
+    {
+      "prototype": 43,
+      "constructor": "ActiveSkillPowerup::ActiveSkillPowerup(BattleCard*)",
+      "va": "0x9ea27c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9ea2c0:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "d47e599d68585308eca9562485b6261e2403ac29efbb0011033d5ed0c884f680"
+    },
+    {
+      "prototype": 44,
+      "constructor": "ActiveSkillPowerupByHP::ActiveSkillPowerupByHP(BattleCard*)",
+      "va": "0x9ea820",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9ea864:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "26090dd16214084e821b2dd596037deb5c81a92afa9454cd5b5e93478b1a795d"
+    },
+    {
+      "prototype": 50,
+      "constructor": "ActiveSkillSingleHeal::ActiveSkillSingleHeal(BattleCard*)",
+      "va": "0x9eae58",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9eae9c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "85fe4e11d66a2bd162d30407e23294f642c69be71a8922ad1e1961ddbfdde29a"
+    },
+    {
+      "prototype": 51,
+      "constructor": "ActiveSkillHealAll::ActiveSkillHealAll(BattleCard*)",
+      "va": "0x9eb2c8",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9eb30c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "886adbf91110d96c1f1dc2cfc83d65affebcdc4115bad30cc4c51dc320339371"
+    },
+    {
+      "prototype": 52,
+      "constructor": "ActiveSkillHealSelf::ActiveSkillHealSelf(BattleCard*)",
+      "va": "0x9eba08",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9eba4c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "0f7cce0e1639e6a292647a49939d366f9aea3f307f8ee2946e5bade3eb3ee00f"
+    },
+    {
+      "prototype": 53,
+      "constructor": "ActiveSkillReviveToDeck::ActiveSkillReviveToDeck(BattleCard*)",
+      "va": "0x9ebde4",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9ebe28:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "bbd62e9c77cb2c20c04b1d0e22fb2495a762baa16cee2ad9c5220fbf54823a26"
+    },
+    {
+      "prototype": 54,
+      "constructor": "ActiveSkillRecover::ActiveSkillRecover(BattleCard*)",
+      "va": "0x9ec434",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9ec478:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "d1d97114985719fdbf36bdebf0b0e970633ba127696888043eb9fc98024404a5"
+    },
+    {
+      "prototype": 55,
+      "constructor": "ActiveSkillRepair::ActiveSkillRepair(BattleCard*)",
+      "va": "0x9ec8e8",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9ec92c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "6e960f8500c0f46f1cfd7e097730f751da38b726665dc8e648fd29a975f3d8d4"
+    },
+    {
+      "prototype": 56,
+      "constructor": "ActiveSkillAttackWall::ActiveSkillAttackWall(BattleCard*)",
+      "va": "0x9ecbe4",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9ecc28:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "07223fb3734b19646c148ecda9af3fc58a3fa26dc3198afebd9432c0b2264168"
+    },
+    {
+      "prototype": 57,
+      "constructor": "ActiveSkillBerserk::ActiveSkillBerserk(BattleCard*)",
+      "va": "0x9ecf7c",
+      "size": 84,
+      "priority_at_0xc": 100,
+      "store_evidence": [
+        "9ecfc8:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "67a0ac5ce238f22e7dfadc7ad00dc2019b3d6f1f73bf26ab7afe0deba9363ccd"
+    },
+    {
+      "prototype": 58,
+      "constructor": "ActiveSkillPowerupByTomb::ActiveSkillPowerupByTomb(BattleCard*)",
+      "va": "0x9ed2c4",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9ed308:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "44969e865263877a76e5bc8b33aae97bda30035360e235e4aff3cbcf9081ff6a"
+    },
+    {
+      "prototype": 59,
+      "constructor": "ActiveSkillCriticalByHp::ActiveSkillCriticalByHp(BattleCard*)",
+      "va": "0x9ed9c4",
+      "size": 84,
+      "priority_at_0xc": 100,
+      "store_evidence": [
+        "9eda10:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "edc7993d875735c4e927a417c9fbc07cbc92171ed7b9b334680740ba21a68ddc"
+    },
+    {
+      "prototype": 60,
+      "constructor": "ActiveSkillMultiDamageEx::ActiveSkillMultiDamageEx(BattleCard*)",
+      "va": "0x9edcf8",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9edd3c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "72c09ea21e47d9e28bd503c13c57eb7b77e88681aba2526d317a621720fb2069"
+    },
+    {
+      "prototype": 61,
+      "constructor": "ActiveSkillMultiHealEx::ActiveSkillMultiHealEx(BattleCard*)",
+      "va": "0x9ee29c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9ee2e0:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "adbb080ba95450cca590a9b0cc442b4a85846bfd1cfaf115960056aafe8129af"
+    },
+    {
+      "prototype": 62,
+      "constructor": "ActiveSkillCdReduce::ActiveSkillCdReduce(BattleCard*)",
+      "va": "0x9ee6b8",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9ee6fc:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "7916b457d758711bb0be4cf2b0d97046ba0788b1f849bc454ea3014cd21074f2"
+    },
+    {
+      "prototype": 63,
+      "constructor": "ActiveSkillCdIncrease::ActiveSkillCdIncrease(BattleCard*)",
+      "va": "0x9eec2c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9eec70:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "ca5d4e0c7187d033a7fee7926766c0f191024bf654ab491e8d711682ee46d434"
+    },
+    {
+      "prototype": 64,
+      "constructor": "ActiveSkillCopyAttribute::ActiveSkillCopyAttribute(BattleCard*)",
+      "va": "0x9ef0d0",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9ef114:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "2df991901db056d7f58c54bab5bd0a29f29704eada56b43c8957536350303bb8"
+    },
+    {
+      "prototype": 65,
+      "constructor": "ActiveSkillCopySkill::ActiveSkillCopySkill(BattleCard*)",
+      "va": "0x9ef7bc",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9ef800:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "2adadd46030dc4807ad19e412fbb5a20906097e19a70f921410dc2a59d2eea7a"
+    },
+    {
+      "prototype": 66,
+      "constructor": "ActiveSkillPowerdownByTomb::ActiveSkillPowerdownByTomb(BattleCard*)",
+      "va": "0x9ed6d4",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9ed718:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "9bb01183c8ceaf030558e38092e8efa0cb604f0d0b601075215cfbbb2aa5ddf0"
+    },
+    {
+      "prototype": 68,
+      "constructor": "ActiveSkillChainLighting::ActiveSkillChainLighting(BattleCard*)",
+      "va": "0x9efe90",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9efed4:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "cca61d6c79041ce437d6a166f2c5dd0d89d516836edca83bd53a858cb8cd09c1"
+    },
+    {
+      "prototype": 69,
+      "constructor": "ActiveSkillNoPassive::ActiveSkillNoPassive(BattleCard*)",
+      "va": "0x9f0a1c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f0a60:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "bdb74ccd026b3106465e8b016de02c8551bab48ad4298c543581ddf84ca5fe30"
+    },
+    {
+      "prototype": 70,
+      "constructor": "ActiveSkillBerserk2::ActiveSkillBerserk2(BattleCard*)",
+      "va": "0x9f0d18",
+      "size": 84,
+      "priority_at_0xc": 100,
+      "store_evidence": [
+        "9f0d64:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "b2072b01792a488b3de94aaab348c1359793cc33f339e41453583723abc69de8"
+    },
+    {
+      "prototype": 71,
+      "constructor": "ActiveSkillCombo::ActiveSkillCombo(BattleCard*)",
+      "va": "0x9f1088",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f10cc:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "2fdb5400089cb8616c35887ee6b11121d5198c495252037e893a56c815561806"
+    },
+    {
+      "prototype": 73,
+      "constructor": "ActiveSkillShotAndDrain::ActiveSkillShotAndDrain(BattleCard*)",
+      "va": "0x9f1520",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f1564:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "c3d49ae55f5c6a8243bc7dacb2537adc77a9b7665ed037b28c9f396596600e74"
+    },
+    {
+      "prototype": 74,
+      "constructor": "ActiveSkillBomb::ActiveSkillBomb(BattleCard*)",
+      "va": "0x9f19e8",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f1a2c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "e9b91e4c12f2437c7ffa9657e4783bbd477f826e76f67a97a6e2a729e9e32317"
+    },
+    {
+      "prototype": 75,
+      "constructor": "ActiveSkillLuckPower::ActiveSkillLuckPower(BattleCard*)",
+      "va": "0x9f1de4",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f1e28:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "7269360c0f69833832b0d12dfe5717cffa3791c48b416ad99c12ddf80195c0ea"
+    },
+    {
+      "prototype": 76,
+      "constructor": "ActiveSkillUnluckPower::ActiveSkillUnluckPower(BattleCard*)",
+      "va": "0x9f2280",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f22c4:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "7357a5620c72aa5afd14e90db1cfa657a3d5781f96448c9378e737b84514c324"
+    },
+    {
+      "prototype": 77,
+      "constructor": "ActiveSkillStealth::ActiveSkillStealth(BattleCard*)",
+      "va": "0x9f2724",
+      "size": 84,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f276c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "335dd32e8798037692aebc29a96319ecbe8bd55761b38b8956360964c61cd0b9"
+    },
+    {
+      "prototype": 79,
+      "constructor": "ActiveSkillPowerupUnity::ActiveSkillPowerupUnity(BattleCard*)",
+      "va": "0x9f2cf8",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f2d3c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "18646cac5d518358015b7ca6e71106c6b11cbdd093edfa270dadcc0e5d130ddd"
+    },
+    {
+      "prototype": 80,
+      "constructor": "ActiveSkillAddShield::ActiveSkillAddShield(BattleCard*)",
+      "va": "0x9f334c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f3390:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "60002481653630332d013abb0ad66847f76254fbc56a7b82ce99267f2c43c2ee"
+    },
+    {
+      "prototype": 81,
+      "constructor": "ActiveSkillCriticalWhenDebuff::ActiveSkillCriticalWhenDebuff(BattleCard*)",
+      "va": "0x9f382c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f3870:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "93cd7bbd65baac5d2a78c4237246c4a6a2b57f6e0cfe77c80e7de86bca341852"
+    },
+    {
+      "prototype": 84,
+      "constructor": "ActiveSkillPowerupByNum::ActiveSkillPowerupByNum(BattleCard*)",
+      "va": "0x9f3b14",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f3b58:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "7dd190bcbef3314c92e289609f3ab4d19fe84ea3e1a66230320e85c4290595d1"
+    },
+    {
+      "prototype": 85,
+      "constructor": "ActiveSkillDrainAttribute::ActiveSkillDrainAttribute(BattleCard*)",
+      "va": "0x9f3f10",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f3f54:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "f598331ca742c339e7485ce95d6176e1d77746c0828c4ddd960f04604585a54b"
+    },
+    {
+      "prototype": 91,
+      "constructor": "ActiveSkillExcutWeakThanSelf::ActiveSkillExcutWeakThanSelf(BattleCard*)",
+      "va": "0x9f4508",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f454c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "2fc3abea22b2ea195b31afe04b02c16594ba7ae4fab533b77d59d73535402322"
+    },
+    {
+      "prototype": 92,
+      "constructor": "ActiveSkillCriticalByMale::ActiveSkillCriticalByMale(BattleCard*)",
+      "va": "0x9f4930",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f4974:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "6570062157666bae9c16217fd1f11cc3e84dfd5942aa29d0223b2b67d3e44af5"
+    },
+    {
+      "prototype": 93,
+      "constructor": "ActiveSkillSacrifice::ActiveSkillSacrifice(BattleCard*)",
+      "va": "0x9f4c60",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f4ca4:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "bfc2ba9c50458f4191018e0275952586fc8c06bf2bd83eeac0f1ded014530a93"
+    },
+    {
+      "prototype": 94,
+      "constructor": "ActiveSkillConjure::ActiveSkillConjure(BattleCard*)",
+      "va": "0x9f532c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f5370:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "0dfb177c412b7c92c88bd6449bd52115c53190e1254d628b07d9984a213e60ad"
+    },
+    {
+      "prototype": 95,
+      "constructor": "ActiveSkillAttackIgnoreShieldEx::ActiveSkillAttackIgnoreShieldEx(BattleCard*)",
+      "va": "0x9f59a8",
+      "size": 88,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f59e8:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12"
+    },
+    {
+      "prototype": 96,
+      "constructor": "ActiveSkillEat::ActiveSkillEat(BattleCard*)",
+      "va": "0x9f5cf0",
+      "size": 84,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f5d38:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "78db4ea8e64a10b875e72d8b3eb798351afb33ee55fa4880862a5eaa2bfba5e7"
+    },
+    {
+      "prototype": 97,
+      "constructor": "ActiveSkillAssistAttack::ActiveSkillAssistAttack(BattleCard*)",
+      "va": "0x9f648c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f64d0:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "3d80a80594dd22f05ea44f7e44693207b8f39de9fe5cf65050468eca08c4a775"
+    },
+    {
+      "prototype": 98,
+      "constructor": "ActiveSkillConjureRandom::ActiveSkillConjureRandom(BattleCard*)",
+      "va": "0x9f6de4",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f6e28:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "654cb78a2bd5b0a3d6cdc54d5bcf7d3c09b9813198ab8fd0b888d49b8b571675"
+    },
+    {
+      "prototype": 99,
+      "constructor": "ActiveSkillConjureRandomDied::ActiveSkillConjureRandomDied(BattleCard*)",
+      "va": "0x9f73f4",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f7438:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "50d00a9646711a9d0972c012d3efeabc97d80c7c5881be0692340daa0fa33917"
+    },
+    {
+      "prototype": 100,
+      "constructor": "ActiveSkillConjureRandomEnemyField::ActiveSkillConjureRandomEnemyField(BattleCard*)",
+      "va": "0x9f77b4",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f77f8:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "103a4281b1a8b83241c5fb9ffc01c9f960ebe346e6e6d18e3a83bf4fb8d729ca"
+    },
+    {
+      "prototype": 101,
+      "constructor": "ActiveSkillDoubleSkill::ActiveSkillDoubleSkill(BattleCard*)",
+      "va": "0x9f7d10",
+      "size": 84,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f7d58:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "4c9ce46697bbcaf0b463770b9171658d9457be0f5c6ff9b89ccdb41f1b710e79"
+    },
+    {
+      "prototype": 102,
+      "constructor": "ActiveSkillCriticalByConjure::ActiveSkillCriticalByConjure(BattleCard*)",
+      "va": "0x9f7e98",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f7edc:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "5b98729bc0bedca8d740c7647ba59ca27ea0ff7dfa854e15da087e9bfe11c4fa"
+    },
+    {
+      "prototype": 103,
+      "constructor": "ActiveSkillPowerupByConjure::ActiveSkillPowerupByConjure(BattleCard*)",
+      "va": "0x9f81b4",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f81f8:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "a6738658173408d5fc50a5612d3787331dcfe2ee4639a06c5d64cc14b9ecb274"
+    },
+    {
+      "prototype": 104,
+      "constructor": "ActiveSkillMultiDamageByConjure::ActiveSkillMultiDamageByConjure(BattleCard*)",
+      "va": "0x9f881c",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f8860:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "3631805d7dd8325a550e5a8249ba39c20d7f9baabf5591f7d0858bddc6225410"
+    },
+    {
+      "prototype": 105,
+      "constructor": "ActiveSkillConjureForEnemy::ActiveSkillConjureForEnemy(BattleCard*)",
+      "va": "0x9f8db8",
+      "size": 80,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f8dfc:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "958e01aa51218068abd228d487651221c0f4f0521a988e010ad7fb759212852c"
+    },
+    {
+      "prototype": 200,
+      "constructor": "PassiveSkillReduceNormalDamage::PassiveSkillReduceNormalDamage(BattleCard*)",
+      "va": "0x9f9658",
+      "size": 128,
+      "priority_at_0xc": 100,
+      "store_evidence": [
+        "9f96d0:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "69c6d78a5c284309af03bb868eabeaafeeab8442e69438acb2f0828aa5be36a1"
+    },
+    {
+      "prototype": 202,
+      "constructor": "PassiveSkillRevive::PassiveSkillRevive(BattleCard*)",
+      "va": "0x9f9a50",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9f9ac0:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "02802b5ef1276f7df60655a6118d64ec2179db001e4aef20bb4aa676b115a636"
+    },
+    {
+      "prototype": 203,
+      "constructor": "PassiveSkillDodge::PassiveSkillDodge(BattleCard*)",
+      "va": "0x9f9df4",
+      "size": 124,
+      "priority_at_0xc": -100,
+      "store_evidence": [
+        "9f9e60:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "10a0697bf0a28580af5381b180fcf90aab8357c9f9970f65720acd1124d6044c"
+    },
+    {
+      "prototype": 204,
+      "constructor": "PassiveSkillRevengeCounter::PassiveSkillRevengeCounter(BattleCard*)",
+      "va": "0x9f9fe4",
+      "size": 128,
+      "priority_at_0xc": 100,
+      "store_evidence": [
+        "9fa05c:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "1d3308669f4bd76891e467daa06c719bbc85aadf9352b55a60a2493e6b7653f2"
+    },
+    {
+      "prototype": 205,
+      "constructor": "PassiveSkillRevengeReflect::PassiveSkillRevengeReflect(BattleCard*)",
+      "va": "0x9fa4e8",
+      "size": 132,
+      "priority_at_0xc": 100,
+      "store_evidence": [
+        "9fa560:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "5319162d7e50c18a02ce0ae9a4c801dbad7fa49099ac8d05af93d67253dcceee"
+    },
+    {
+      "prototype": 206,
+      "constructor": "PassiveSkillReduceNormalDamageFix::PassiveSkillReduceNormalDamageFix(BattleCard*)",
+      "va": "0x9fab90",
+      "size": 128,
+      "priority_at_0xc": 200,
+      "store_evidence": [
+        "9fac08:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "f572e285bc73b4108361dea802da065bf785123da071ecafd75d12fedddafe98"
+    },
+    {
+      "prototype": 207,
+      "constructor": "PassiveSkillReduceNormalDamageLimit::PassiveSkillReduceNormalDamageLimit(BattleCard*)",
+      "va": "0x9faf50",
+      "size": 128,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9fafc8:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "45ed6714f57ae108adba42b8f94adbcba6fad874fa502f20460567acebc06450"
+    },
+    {
+      "prototype": 208,
+      "constructor": "PassiveSkillDamagedPowerupSelf::PassiveSkillDamagedPowerupSelf(BattleCard*)",
+      "va": "0x9fb314",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9fb384:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "e8110cf8114e2775811f37c5d928c97fd4d1cc6c7a4be5e3a2f8591e6aa0644e"
+    },
+    {
+      "prototype": 220,
+      "constructor": "PassiveSkillCover::PassiveSkillCover(BattleCard*)",
+      "va": "0x9fb6f8",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9fb768:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "f39980e0e55584e0aca78f219f75fa0d35fbb1b3066ce930cb81d50be822371e"
+    },
+    {
+      "prototype": 221,
+      "constructor": "PassiveSkillCoverLink::PassiveSkillCoverLink(BattleCard*)",
+      "va": "0x9fbcd8",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9fbd48:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "81ed6a709a5c1a503b3860a17cb2e85a2f3395e936abb8f5417d4bb069f99d0e"
+    },
+    {
+      "prototype": 230,
+      "constructor": "PassiveSkillAntiMagic::PassiveSkillAntiMagic(BattleCard*)",
+      "va": "0x9fc318",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9fc388:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "6789f0d74e86e65b01ccabff7a55c76d20dcc5af9ecf1a8a6a55cb67067dc1f4"
+    },
+    {
+      "prototype": 231,
+      "constructor": "PassiveSkillMagicDodge::PassiveSkillMagicDodge(BattleCard*)",
+      "va": "0x9fc6d4",
+      "size": 128,
+      "priority_at_0xc": -100,
+      "store_evidence": [
+        "9fc74c:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "e3d97f57a77c4d74c47f7c3842af8500e7a039f23931e391a184479b0c7d390a"
+    },
+    {
+      "prototype": 232,
+      "constructor": "PassiveSkillMagicReflect::PassiveSkillMagicReflect(BattleCard*)",
+      "va": "0x9fc858",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9fc8c8:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "3b26cd5a0638056d7245a29e6599f2939580a4c30217cb2e45e29269d62f827b"
+    },
+    {
+      "prototype": 233,
+      "constructor": "PassiveSkillReduceMagicDamageFix::PassiveSkillReduceMagicDamageFix(BattleCard*)",
+      "va": "0x9fcdd4",
+      "size": 128,
+      "priority_at_0xc": 200,
+      "store_evidence": [
+        "9fce4c:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "a789aa06da8f1bb7cd827e4d07ce390d6b299260b14da94162aed47046171119"
+    },
+    {
+      "prototype": 234,
+      "constructor": "PassiveSkillIncreaseNormalDamage::PassiveSkillIncreaseNormalDamage(BattleCard*)",
+      "va": "0x9fd1b4",
+      "size": 128,
+      "priority_at_0xc": 200,
+      "store_evidence": [
+        "9fd22c:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "ca1b8ede5abec0b612dfb65c8b825e83cdbf29e73bb8f7bcac3ce41d91830016"
+    },
+    {
+      "prototype": 235,
+      "constructor": "PassiveSkillIncreaseMagicDamage::PassiveSkillIncreaseMagicDamage(BattleCard*)",
+      "va": "0x9fd380",
+      "size": 128,
+      "priority_at_0xc": 200,
+      "store_evidence": [
+        "9fd3f8:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "3f465985fa8bc46fd00b261988fe034e5d694d0d8869e0e66d6c1aa05b0473b4"
+    },
+    {
+      "prototype": 236,
+      "constructor": "PassiveSkillMagicDrainHP::PassiveSkillMagicDrainHP(BattleCard*)",
+      "va": "0x9fd54c",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9fd5bc:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "f732da4c68b9990e3db502022ef6c7d6625efcb9c3fc103aca7026d06aaf1c90"
+    },
+    {
+      "prototype": 237,
+      "constructor": "PassiveSkillMagicPowerup::PassiveSkillMagicPowerup(BattleCard*)",
+      "va": "0x9fdb98",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9fdc08:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "cd4fce9ac5f6bead09456a9df8bfc117edffb5f4bc534d30af9e78a55c1d8835"
+    },
+    {
+      "prototype": 238,
+      "constructor": "PassiveSkillIncreaseDivineDamage::PassiveSkillIncreaseDivineDamage(BattleCard*)",
+      "va": "0x9fdccc",
+      "size": 128,
+      "priority_at_0xc": 200,
+      "store_evidence": [
+        "9fdd44:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "2e76eb6341a3b2a7fc8d52c303bfc046f2182ffe794acd4ee26dbfc7b0d93ed7"
+    },
+    {
+      "prototype": 240,
+      "constructor": "PassiveSkillAntiAfflictionMagic::PassiveSkillAntiAfflictionMagic(BattleCard*)",
+      "va": "0x9fde98",
+      "size": 128,
+      "priority_at_0xc": 200,
+      "store_evidence": [
+        "9fdf10:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "a144f16e5db5068bd074e1e4f3c4777f0cb10e5eff6ef005393fe7a2c16974cb"
+    },
+    {
+      "prototype": 241,
+      "constructor": "PassiveSkillAntiAffliction::PassiveSkillAntiAffliction(BattleCard*)",
+      "va": "0x9fdfe0",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9fe050:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "a13975caba605c5c5eb0002c6afb2271523d3ad19b64268213e66f7e03ec3422"
+    },
+    {
+      "prototype": 250,
+      "constructor": "PassiveSkillAttackDrainHP::PassiveSkillAttackDrainHP(BattleCard*)",
+      "va": "0x9fe504",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9fe574:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "2d328d500951d6be17d847ee15129efc3d5b1d1d4ac895b7d57ba6df36c93965"
+    },
+    {
+      "prototype": 251,
+      "constructor": "PassiveSkillAttackPierce::PassiveSkillAttackPierce(BattleCard*)",
+      "va": "0x9feb50",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9febc0:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "ebe6305d12f2e7c69c69305c6d272cf94a28810d8486586f0460a5717efc2945"
+    },
+    {
+      "prototype": 252,
+      "constructor": "PassiveSkillAttackPowerupSelf::PassiveSkillAttackPowerupSelf(BattleCard*)",
+      "va": "0x9fef0c",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9fef7c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "98fd2e154499301a283265e16dc1433244f59ab3353dbabb2b02c1e9551805df"
+    },
+    {
+      "prototype": 253,
+      "constructor": "PassiveSkillAttackAffliction::PassiveSkillAttackAffliction(BattleCard*)",
+      "va": "0x9ff2f0",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9ff360:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "ce3c4e669c75795de0a919874a377c0a6fe17ed2046fcc69dbf512e037a13fb2"
+    },
+    {
+      "prototype": 260,
+      "constructor": "PassiveSkillDoubleAttack::PassiveSkillDoubleAttack(BattleCard*)",
+      "va": "0x9ff620",
+      "size": 128,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9ff694:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "ab5a25468677b620181a7f99ae2e9985cf937d15e37df16b50335d448b72d411"
+    },
+    {
+      "prototype": 261,
+      "constructor": "PassiveSkillHealAfterAttack::PassiveSkillHealAfterAttack(BattleCard*)",
+      "va": "0x9ff7a4",
+      "size": 128,
+      "priority_at_0xc": -100,
+      "store_evidence": [
+        "9ff81c:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "32309aab5ca30075bf8c514a42f578ef2de68a03fdf428da6f13a34ad2dc6e3e"
+    },
+    {
+      "prototype": 262,
+      "constructor": "PassiveSkillTripleAttack::PassiveSkillTripleAttack(BattleCard*)",
+      "va": "0xa05af4",
+      "size": 128,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a05b68:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "3efdbba7a1c2639da689fdede57d0dc1a35b20d7bb0450745a80e8de45670b4d"
+    },
+    {
+      "prototype": 270,
+      "constructor": "PassiveSkillSplashAttack::PassiveSkillSplashAttack(BattleCard*)",
+      "va": "0x9ffb44",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "9ffbb4:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "dfd406271d792bdb5e71c41aaaf73e9a43b81ee8be96ad3aedabe4af5bcc66e0"
+    },
+    {
+      "prototype": 300,
+      "constructor": "PassiveSkillAuraAttackUp::PassiveSkillAuraAttackUp(BattleCard*)",
+      "va": "0xa005a8",
+      "size": 128,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a0061c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "6e367f4e43fe6b852c0546d46ec5ef9b76b49e3143dac80845e301e3374bb76c"
+    },
+    {
+      "prototype": 301,
+      "constructor": "PassiveSkillAuraHpUp::PassiveSkillAuraHpUp(BattleCard*)",
+      "va": "0xa00e78",
+      "size": 128,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a00eec:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "773f33a0d1c6268b9ee7ce2d9ebd6567266957c951e33268887c2a83189555d6"
+    },
+    {
+      "prototype": 302,
+      "constructor": "PassiveSkillAuraAttackEffect::PassiveSkillAuraAttackEffect(BattleCard*)",
+      "va": "0xa01754",
+      "size": 128,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a017c8:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "d9b0fa4c8a481e8b1e55a1a965d8bef56bb78a82038ec5978509b642caf05cfe"
+    },
+    {
+      "prototype": 303,
+      "constructor": "PassiveSkillAuraLucky::PassiveSkillAuraLucky(BattleCard*)",
+      "va": "0xa01920",
+      "size": 128,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a01994:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "1ad511f7f39c31f548ee4e0c1600c28769dd2c0efc3bcc0e876fa9baada21c60"
+    },
+    {
+      "prototype": 304,
+      "constructor": "PassiveSkillAuraSkillsEffect::PassiveSkillAuraSkillsEffect(BattleCard*)",
+      "va": "0xa01dcc",
+      "size": 128,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a01e40:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "d32ba313354506ab5b485a0a98a7189ad6d9f685fc118def3a0bcbd9e20b6db9"
+    },
+    {
+      "prototype": 310,
+      "constructor": "PassiveSkillAuraWallProtect::PassiveSkillAuraWallProtect(BattleCard*)",
+      "va": "0xa02374",
+      "size": 132,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a023ec:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "191f18a04c841d1939135ad4f43689e7357e5bc052adc667a040ccd9099e97d7"
+    },
+    {
+      "prototype": 311,
+      "constructor": "PassiveSkillAuraSummon::PassiveSkillAuraSummon(BattleCard*)",
+      "va": "0xa057bc",
+      "size": 132,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a05834:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "77048e511601aebfb6175294e77b501e99524bca7640a03bd34621ebca70619f"
+    },
+    {
+      "prototype": 330,
+      "constructor": "PassiveSkillNormalDamageAbsorb::PassiveSkillNormalDamageAbsorb(BattleCard*)",
+      "va": "0xa024b4",
+      "size": 120,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a02520:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "5190324f71eb50d73babbd61ed515d25d7a284ff2f71262ef203474e3d471e92"
+    },
+    {
+      "prototype": 331,
+      "constructor": "PassiveSkillMagicDamageAbsorb::PassiveSkillMagicDamageAbsorb(BattleCard*)",
+      "va": "0xa02904",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a02974:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "502b5725d2513a5fd3ad4a3fbeca08097f7303252b2ed4e393a2ccf9a7c3dc0f"
+    },
+    {
+      "prototype": 332,
+      "constructor": "PassiveSkillAttackWound::PassiveSkillAttackWound(BattleCard*)",
+      "va": "0xa02dac",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a02e1c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "cc1435345d2868ab1c24f5422bf3e46c720357adbed5a9495a27ede8e8352817"
+    },
+    {
+      "prototype": 334,
+      "constructor": "PassiveSkillAttackIgnoreShield::PassiveSkillAttackIgnoreShield(BattleCard*)",
+      "va": "0xa03068",
+      "size": 128,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a030d0:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "af6b42caa180456386f3f4134ad3eda60b52478c4a889a1f8f8ab8857b4edf6d"
+    },
+    {
+      "prototype": 336,
+      "constructor": "PassiveSkillAttackCurse::PassiveSkillAttackCurse(BattleCard*)",
+      "va": "0xa031e0",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a03250:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "93b073efff31305a4cc258821578061f64ee2d86d60482a2da8dee84fe39e977"
+    },
+    {
+      "prototype": 337,
+      "constructor": "PassiveSkillDamageWhenDie::PassiveSkillDamageWhenDie(BattleCard*)",
+      "va": "0xa03490",
+      "size": 128,
+      "priority_at_0xc": -100,
+      "store_evidence": [
+        "a03508:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "cf3fc1b4b9240e1231fe2ddf2ea433b431c68e077c507ca1c05d4eaa096b0b1e"
+    },
+    {
+      "prototype": 338,
+      "constructor": "PassiveSkillFakeDie::PassiveSkillFakeDie(BattleCard*)",
+      "va": "0xa03980",
+      "size": 144,
+      "priority_at_0xc": -500,
+      "store_evidence": [
+        "a039ec:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "2547d54441f6200f66c826aa87db0340c7e2437ab135dca667aa564210dc64af"
+    },
+    {
+      "prototype": 339,
+      "constructor": "PassiveSkillHelp::PassiveSkillHelp(BattleCard*)",
+      "va": "0xa03da8",
+      "size": 128,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a03e20:      \tstr\td0, [x0, #0x8]"
+      ],
+      "sha256": "5a240c598945bcaa4413772bc580edf0763242b1b7c75572bb142707e002e771"
+    },
+    {
+      "prototype": 340,
+      "constructor": "PassiveSkillPercentDefence::PassiveSkillPercentDefence(BattleCard*)",
+      "va": "0xa03eac",
+      "size": 120,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a03f18:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "0216201ee60543c6d0e07ede5a02e237a869df691ed91b5af0371e3458a329d8"
+    },
+    {
+      "prototype": 341,
+      "constructor": "PassiveSkillPowerupDie::PassiveSkillPowerupDie(BattleCard*)",
+      "va": "0xa03f24",
+      "size": 128,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a03f98:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "30d57c1653f1dbef05c4e4c32605fb308c43728f687f7154893d51f26da9c25c"
+    },
+    {
+      "prototype": 342,
+      "constructor": "PassiveSkillWallCover::PassiveSkillWallCover(BattleCard*)",
+      "va": "0xa04514",
+      "size": 128,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a04588:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "50d82de39457056be4f462b3bc75dad0712e6a5e2cc9a7a1bdae1d90fbcff3b8"
+    },
+    {
+      "prototype": 343,
+      "constructor": "PassiveSkillAttackDrainHpToWall::PassiveSkillAttackDrainHpToWall(BattleCard*)",
+      "va": "0xa0498c",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a049fc:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "1dbb2b7859be1f893af9babdfafc2bc561bfb1380a0c2121e11e4f5185c4a32e"
+    },
+    {
+      "prototype": 344,
+      "constructor": "PassiveSkillDoubleSkill::PassiveSkillDoubleSkill(BattleCard*)",
+      "va": "0xa04d74",
+      "size": 128,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a04de8:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "48bae2f09a71c06fcd20e7fd7e7f0ccd0a5722c6ce8941f6c677a1ccbc1f8d8b"
+    },
+    {
+      "prototype": 345,
+      "constructor": "PassiveSkillReflectAffliction::PassiveSkillReflectAffliction(BattleCard*)",
+      "va": "0xa04f7c",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a04fec:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "d28be792c7b1cd9638ad4be0c7fdab46423da7862d420427ecd531e6480fc7ff"
+    },
+    {
+      "prototype": 346,
+      "constructor": "PassiveSkillDieConjure::PassiveSkillDieConjure(BattleCard*)",
+      "va": "0xa05538",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a055a8:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "9083e7b793c00fb8fa92de07ae621ccec9b94791b420142f37206839b884a919"
+    },
+    {
+      "prototype": 347,
+      "constructor": "PassiveSkillAfterNormalDamagedSkill::PassiveSkillAfterNormalDamagedSkill(BattleCard*)",
+      "va": "0xa05d28",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a05d98:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "a0e7d6d94c3f23f4c9a77c2893591f890e4debb4f2890d2d6c146186fdf844d6"
+    },
+    {
+      "prototype": 348,
+      "constructor": "PassiveSkillAfterMagicDamagedSkill::PassiveSkillAfterMagicDamagedSkill(BattleCard*)",
+      "va": "0xa06010",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a06080:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "bf0031c9f1a2f656b43e489ff7b649ba618291669adc28e60874931b50e55de1"
+    },
+    {
+      "prototype": 349,
+      "constructor": "PassiveSkillAttackIgnoreRevengeCounter::PassiveSkillAttackIgnoreRevengeCounter(BattleCard*)",
+      "va": "0xa030e8",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a03158:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "686897a66ed85d97f3107210973642f8c0cf6a226e31bff5693def64ef64a410"
+    },
+    {
+      "prototype": 350,
+      "constructor": "PassiveSkillAttackIgnoreRevengeReflect::PassiveSkillAttackIgnoreRevengeReflect(BattleCard*)",
+      "va": "0xa03164",
+      "size": 124,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a031d4:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "cc7e1952251d186628cc4963d1c41b7c2c5aa2ca39ce82df1ee0a0ab8a2105d5"
+    },
+    {
+      "prototype": 351,
+      "constructor": "PassiveSkillAfteSomeOneDieSkill::PassiveSkillAfteSomeOneDieSkill(BattleCard*)",
+      "va": "0xa062f8",
+      "size": 128,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a0636c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "d40937e669f2afe4de4b2ba76abc552da79fb4dbec7dc7fe25e2de10d97e326c"
+    },
+    {
+      "prototype": 500,
+      "constructor": "PassiveSkillCountryCondition::PassiveSkillCountryCondition(BattleCard*)",
+      "va": "0xa06630",
+      "size": 120,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a0669c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "d80519e2ceb3e0088f0b2574f58eec13d3157845d8df705cf9419210401b3c10"
+    },
+    {
+      "prototype": 501,
+      "constructor": "PassiveSkillSexCondition::PassiveSkillSexCondition(BattleCard*)",
+      "va": "0xa066a8",
+      "size": 120,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a06714:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "ffb2ed62fab943e31f4e752cad90fac1851f4b24a92b7c8077380bab7180e38b"
+    },
+    {
+      "prototype": 502,
+      "constructor": "PassiveSkillArbitrarilyCondition::PassiveSkillArbitrarilyCondition(BattleCard*)",
+      "va": "0xa06720",
+      "size": 120,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a0678c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "f4cb533a2c847e0add8b5acb36a3cdb4b9d339a0690667562731d66d96393003"
+    },
+    {
+      "prototype": 503,
+      "constructor": "PassiveSkillCountryChange::PassiveSkillCountryChange(BattleCard*)",
+      "va": "0xa06798",
+      "size": 120,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a06804:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "785da096c3ec855a44ffa96be45741afc0bb56451e9af3006c5391903e5c1277"
+    },
+    {
+      "prototype": 504,
+      "constructor": "PassiveSkillSexChange::PassiveSkillSexChange(BattleCard*)",
+      "va": "0xa06810",
+      "size": 120,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a0687c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "cf43736f37e9d5842f84ba138badc0ba445dc183459fecdb8e09abdc228815a9"
+    },
+    {
+      "prototype": 505,
+      "constructor": "PassiveSkillSpeedChange::PassiveSkillSpeedChange(BattleCard*)",
+      "va": "0xa06888",
+      "size": 120,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a068f4:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "c1b4f522f094b3805eea857b9d825b5a6d2bf2cf8c02b5e3485ad4b54555a88c"
+    },
+    {
+      "prototype": 506,
+      "constructor": "PassiveSkillBaseAtkHP::PassiveSkillBaseAtkHP(BattleCard*)",
+      "va": "0xa06900",
+      "size": 120,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a0696c:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "5ab7305433729504bdd9249a92148eb164148a44b6fbdfec93052719f51c3852"
+    },
+    {
+      "prototype": 507,
+      "constructor": "PassiveSkillReduceCost::PassiveSkillReduceCost(BattleCard*)",
+      "va": "0xa06978",
+      "size": 120,
+      "priority_at_0xc": 0,
+      "store_evidence": [
+        "a069e4:      \tstur\td0, [x0, #0xc]"
+      ],
+      "sha256": "48fad237298c6a257c72a9dfdbd3b4ed0cd7ecde85a8fa137ba3aa970efc7858"
+    }
+  ],
+  "unresolved": [
+    "Live0.43.3.18/server equivalence.",
+    "Visible-round mapping and actual mode maxTurn values; raw counter is per player turn.",
+    "Stable tie behavior for equal-priority active skills across vector sizes.",
+    "Every named summon/revive/copy skill input and stat inheritance.",
+    "Full skill parameter semantics beyond the listed functions.",
+    "Fake-death counter reset lifecycle and heal suppression.",
+    "Actual deck randomization occurs outside drawCardFromDeck and is not reconstructed here.",
+    "Remaining normal/magic/divine damage modifiers and wall redirection order beyond the listed cap and percent paths."
+  ],
+  "interpretation_policy": "Static bytes support packaged implementations. Engine defaults may adopt these with source attribution, but assumptions and empirical validation remain separate."
+}

@@ -1,0 +1,1012 @@
+{
+  "schema_version": "1.0",
+  "id": "evidence:catalog-model-check-20261031",
+  "kind": "catalog_ui_model_input_check",
+  "recorded_at": "2026-10-31T16:26:25+08:00",
+  "timezone": "Asia/Taipei",
+  "status": "Reported_UI_catalog_and_operator_session",
+  "scope": {
+    "platform": "android",
+    "package": "org.longs.cardgame.google",
+    "apk_version": "0.43.3",
+    "apk_version_code": 102,
+    "visible_login_version": "0.43.3.18",
+    "server": "28區排眾議",
+    "mode": "card_catalog_preview"
+  },
+  "source_index": {
+    "file": "outputs/model-catalog-20261031/catalog-sample-index.json",
+    "bytes": 19031,
+    "sha256": "6396107fbdbd3f12442ae6a49885199e894d557d4e78ad42876d197af5bccc1f",
+    "availability": "local_only",
+    "before_annotation_correction_sha256": "85a345ea7b08b199b791e612ebbc988f33d365218cbc530fa167ef2d33a49689",
+    "after_annotation_correction_sha256": "6396107fbdbd3f12442ae6a49885199e894d557d4e78ad42876d197af5bccc1f"
+  },
+  "capture_time_range": {
+    "first": "2026-10-31T16:00:44+08:00",
+    "last": "2026-10-31T16:07:38+08:00"
+  },
+  "entry": {
+    "path": [
+      "首頁",
+      "菜單",
+      "卡牌圖鑑"
+    ],
+    "menu_other_catalogs": [
+      "銘文圖鑑",
+      "符文圖鑑",
+      "皮膚圖鑑"
+    ],
+    "catalog_filters": [
+      "全部",
+      "魏國",
+      "蜀國",
+      "吳國",
+      "群雄"
+    ],
+    "search_field": "未在已檢視畫面發現",
+    "catalog_layout": "5欄垂直捲動列表；關閉單卡詳情保留列表捲動位置",
+    "details_inputs": [
+      "星數",
+      "等級"
+    ],
+    "rank_input": "未發現；本次四卡預覽均顯示階位1/8",
+    "hidden_skill_view": "本次四卡詳情只顯示明文技能，沒有獨立隱藏技能列表或數值",
+    "summon_templates": "已在一般圖鑑找到虎豹騎、青州兵；不代表證明敵方召喚的出生/繼承規則",
+    "enemy_only_templates": "未完成全目錄枚舉；未發現敵方專用分類；不可聲稱魔王專用卡必不存在"
+  },
+  "entry_evidence": {
+    "home": "outputs/model-catalog-20261031/003-home-local-only.png",
+    "menu": "outputs/model-catalog-20261031/004-menu.png",
+    "catalog": "outputs/model-catalog-20261031/005-card-catalog.png",
+    "filter": "outputs/model-catalog-20261031/006-catalog-filter.png"
+  },
+  "examples": [
+    {
+      "name": "諸葛亮",
+      "status": "Reported",
+      "stars": 5,
+      "level": 70,
+      "rank": "1/8",
+      "attack": 580,
+      "hp": 5880,
+      "wait": 3,
+      "flag": 19,
+      "top": "outputs/model-catalog-20261031/013-zhuge-five-seventy-top.png",
+      "bottom": "outputs/model-catalog-20261031/014-zhuge-five-seventy-bottom.png",
+      "skills": [
+        "狂雷5：[主動]對4個敵人造成750+18%攻擊點法術傷害",
+        "審判5：[主動]對1個敵人審判，造成900+110%*攻擊點真實傷害",
+        "七星5：[主動]諸葛亮專屬技，每回合50%恢復自身全部生命，受到致死傷害時將觸發1次假死效果"
+      ],
+      "limit": "一般圖鑑模板；沒有顯示隱藏1660的恢復HP=200；不證召喚繼承。",
+      "panel_context": "card_catalog_preview",
+      "values_are": "圖鑑指定星數/等級下的顯示值；不是戰鬥當下或敵方召喚出生狀態的直接證據"
+    },
+    {
+      "name": "夏侯霸",
+      "status": "Reported",
+      "stars": 4,
+      "level": 120,
+      "rank": "1/8",
+      "attack": 2253,
+      "hp": 10570,
+      "wait": 4,
+      "flag": 15,
+      "top": "outputs/model-catalog-20261031/025-xiahouba-four-120-top.png",
+      "bottom": "outputs/model-catalog-20261031/026-xiahouba-four-120-bottom.png",
+      "skills": [
+        "斬馬4：[被動]忽視敵人所有物理減傷和閃避技能，並攻擊該類敵人時攻擊額外提升60%",
+        "刃甲5：[被動]受到敵人物攻時反彈敵人傷害*85%真實傷害",
+        "投奔：[被動]抵抗封印、減攻、送還、緩步類技能"
+      ],
+      "limit": "一般圖鑑HP10570與先前戰鬥當下8738分開；未證敵方召從等價。",
+      "panel_context": "card_catalog_preview",
+      "values_are": "圖鑑指定星數/等級下的顯示值；不是戰鬥當下或敵方召喚出生狀態的直接證據"
+    },
+    {
+      "name": "虎豹騎",
+      "status": "Reported",
+      "stars": 3,
+      "level": 200,
+      "rank": "1/8",
+      "attack": 1145,
+      "hp": 13487,
+      "wait": 3,
+      "flag": 10,
+      "top": "outputs/model-catalog-20261031/032-hubaoqi-three-200-top.png",
+      "bottom": "outputs/model-catalog-20261031/033-hubaoqi-three-200-bottom.png",
+      "skills": [
+        "鐵騎3：[主動]對3個敵人造成200點法術傷害，並15%幾率昏迷1回合",
+        "軍威3：[光環]增加場上全體己方卡牌500點生命上限",
+        "殺氣3：[主動]自身每回合增加攻擊100點"
+      ],
+      "limit": "一般圖鑑模板；先前戰鬥當下1245/14487不可當作此圖鑑base。",
+      "panel_context": "card_catalog_preview",
+      "values_are": "圖鑑指定星數/等級下的顯示值；不是戰鬥當下或敵方召喚出生狀態的直接證據"
+    },
+    {
+      "name": "青州兵",
+      "status": "Reported",
+      "stars": 3,
+      "level": 120,
+      "rank": "1/8",
+      "attack": 482,
+      "hp": 5400,
+      "wait": 2,
+      "flag": 10,
+      "top": "outputs/model-catalog-20261031/038-qingzhou-three-120-top.png",
+      "bottom": "outputs/model-catalog-20261031/039-qingzhou-three-120-bottom.png",
+      "skills": [
+        "恐襲3：[主動]消耗自身99%當前生命，對1個敵人造成120%消耗值法術傷害（單次傷害上限值6000）",
+        "假死3：[被動]受到致死傷害時立即恢復1500點生命，並該回合不會死亡（每次上場只能觸發1次）",
+        "自爆3：[被動]進入墓地時對生命最低敵人造成1400點法術傷害"
+      ],
+      "limit": "一般圖鑑HP5400；技能名為恐襲3，與既有084原圖、正式claim及模型一致。此前本索引的來源差異註記為本次派生註解誤讀，現予訂正；不是遊戲資料修正。",
+      "panel_context": "card_catalog_preview",
+      "values_are": "圖鑑指定星數/等級下的顯示值；不是戰鬥當下或敵方召喚出生狀態的直接證據"
+    }
+  ],
+  "media_verification": {
+    "method": "逐檔讀取39張原PNG及39份capture manifest，核對實際bytes與SHA-256同時等於local index及manifest宣告值；另外計算每份manifest自身SHA-256。",
+    "png_count": 39,
+    "capture_manifest_count": 39,
+    "all_pngs_accessible": true,
+    "all_capture_manifests_accessible": true,
+    "all_index_and_manifest_hashes_match": true,
+    "all_pngs_1080x1920_per_capture_validation": true,
+    "original_capture_manifest_review_flags_preserved": true,
+    "no_png_or_capture_manifest_writes": true,
+    "all_78_raw_files_unchanged_after_index_annotation_correction": true
+  },
+  "media": [
+    {
+      "id": "capture:63b8ce8cfede479ab70053e5f0734b5b",
+      "file": "outputs/model-catalog-20261031/001-launch.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1369295,
+      "sha256": "e36b2a4d052c37b9dd113ca96042f9a4096b11ae55d6d77c0f83fa5b0da13040",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:00:44+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/001-launch.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1606,
+        "sha256": "01123bc21360546ee842868b56a6cee3a8674d180f00295a8d216024b4b7cbb7"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:d444bc14da8a4ddfb00fea3a2a6cb5b1",
+      "file": "outputs/model-catalog-20261031/002-title.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 2167171,
+      "sha256": "07e6b5e5d92638ae275ca01cf4e6e9a32bf40568502bd850a0eaf2276bb8f039",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:00:54+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/002-title.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1605,
+        "sha256": "cf9f39fb9a269b8c264ff3a22078cbfa93f8cc757a5c8561cb38049234c6b09f"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:4d86edb9dddc42e5b9dc5120cc649800",
+      "file": "outputs/model-catalog-20261031/003-home-local-only.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 2174806,
+      "sha256": "49cd9ef271eb52a6e567682351fedd46c08656185e1901486fec7490676422a7",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:01:08+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/003-home-local-only.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1615,
+        "sha256": "fbbff2d068c8c602267fef4dbf47ded8fc39cfb9de5dddebbe88c616ad940fc0"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:7e450f2e8b8e40719a21c2a3179d0812",
+      "file": "outputs/model-catalog-20261031/004-menu.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1637395,
+      "sha256": "6a583f38e670b382c70be6f72ba07b36f95ef07e55b708ce99faa47db4763b76",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:01:15+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/004-menu.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1604,
+        "sha256": "0bb3331bc0712c8fdde20334a666a501bf96a686cb3d7cc52aa16ed74969e629"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:9a2b13015e3941d8b52a33d863e28312",
+      "file": "outputs/model-catalog-20261031/005-card-catalog.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 2194435,
+      "sha256": "776d326a2011803fd194f025af227b922df561d5af1b1d29538abac29b0602b7",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:01:24+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/005-card-catalog.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1612,
+        "sha256": "36cad9358ff3da2c15e8729a877181a06f3b80e3067e0fc3ec5f75051808e9d4"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:46d1e8548a19432fb2678de4310da325",
+      "file": "outputs/model-catalog-20261031/006-catalog-filter.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1604028,
+      "sha256": "c712dfe29fdffb4e87611d93667a8751d49acaaf0ccadca70623d1cc01f42884",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:01:34+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/006-catalog-filter.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1614,
+        "sha256": "da224f8f4c8e2ffebf179ae3e7488e59e89edaeba6640aea15a876984a805203"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:547ecb4debfc43d9b5a09ccf91721fc8",
+      "file": "outputs/model-catalog-20261031/007-all-restored.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 2198346,
+      "sha256": "87eb17a797c37e8d01ad1a844aba5e2d5a45f575add27adbd43441839c11112f",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:01:42+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/007-all-restored.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1612,
+        "sha256": "1bde4e31b8f3895158521f48a97588c0688a9bc9629dd945c0c6f013c6ebee69"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:387da8f3935a4b0eb0b7990655a8b2a8",
+      "file": "outputs/model-catalog-20261031/008-zhuge-default.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1930569,
+      "sha256": "fc0121ef63a837352fe47ccd54331f9495ff72a8e2ce8e2635856ebbd7b167f3",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:01:50+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/008-zhuge-default.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1613,
+        "sha256": "7d0399bf3f4324bdf5ddf7d99f815b752ab8a1a372a0f05dab16ac9b2bbae6f0"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:f056e4ccdfbd492ab0ffe01b476d5c32",
+      "file": "outputs/model-catalog-20261031/009-star-field.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1215050,
+      "sha256": "303d1d7bb233fa5feda1dc0737b0bd6936f1ea047239e8845ecc495cb2e99793",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:02:02+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/009-star-field.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1610,
+        "sha256": "347072521478e8d183105711eb9b1bc5255d2a86fe0746c76040f51c018b8c6b"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:2431c8e4a4e0458798c992dc638283aa",
+      "file": "outputs/model-catalog-20261031/010-star-five-entry.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1931068,
+      "sha256": "bd3bf046fa5354b57440b3bf08c8e4c7178e923e0f505a23213a5c05934f7b13",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:02:11+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/010-star-five-entry.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1615,
+        "sha256": "a9ee8ece73a72e7f393467c9dc85c31a88fc579138a1e8277878daaebaeb2536"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:ffc72d16422b42efa771c785fbfbbf22",
+      "file": "outputs/model-catalog-20261031/011-level-field.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1215658,
+      "sha256": "b664282f4d79594476d25e73fcb7e98cd76f50c278685bf347f8348a49870364",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:02:19+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/011-level-field.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1611,
+        "sha256": "8464123f178794f4bfa9ba698edd6183ff442b3a3a2fed8713811f81c5c1238b"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:1a342da7398a407f8384596817d470a1",
+      "file": "outputs/model-catalog-20261031/012-five-seventy-input.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1932610,
+      "sha256": "99d6fcde37a6ac0509280d15bdfe7442ead95b6b0c26310664cab639832ad838",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:02:28+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/012-five-seventy-input.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1618,
+        "sha256": "23f3c9c0bedee0e3e9512729e0e20a32d6e1172b6d1e68366837e11aeb3894ab"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:6d91ef73a9cf4020ba0c7bb1e82e9047",
+      "file": "outputs/model-catalog-20261031/013-zhuge-five-seventy-top.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1941922,
+      "sha256": "916761191b703c0e9ebc929db5b9c0816ee22ee9ed75c1ae6f08a81020436418",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:02:35+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/013-zhuge-five-seventy-top.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1622,
+        "sha256": "95369678e0912af5c5114d6bd24ff7e01808b7a7e0b8425dbe54649708b1cd53"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:e3131e350ef84f2c9c4f0d02341e3f37",
+      "file": "outputs/model-catalog-20261031/014-zhuge-five-seventy-bottom.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1929208,
+      "sha256": "db23ceb448f0ce86c7b6b8de4f4c984a5ec5a9ace0d37ba86fdae83682970c37",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:02:44+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/014-zhuge-five-seventy-bottom.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1625,
+        "sha256": "62da7862c02e60fd753cdc6eb5cb2a234ba6619b5bb2824abf0c2c672d145793"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:5154f976af4244f6a6aa2b84b3e46065",
+      "file": "outputs/model-catalog-20261031/015-catalog-return.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 2190248,
+      "sha256": "1a6739ee588061f29af88c8f00355ef40135a7691711641d4e2d49d953c20035",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:02:55+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/015-catalog-return.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1614,
+        "sha256": "8bcd922686fd02ef64a5d4e0a6ab410c91ce9406a57509ac3b0090a37ac79415"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:dbc45716a14d44f7a142c2a9473cba86",
+      "file": "outputs/model-catalog-20261031/016-catalog-scroll-one.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 2197545,
+      "sha256": "74b4b062f8b4b9a9e2a5fe8bbacb8063c6f8ab5ad26a5d0969efb04ef1a0cc0a",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:03:05+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/016-catalog-scroll-one.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1618,
+        "sha256": "7542cdbee4ec0d930f4105bcc8df2bb64d6d8fda9e4bd8c4389f0d0fc2709695"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:aeb913b4569f44698dc562acc2382560",
+      "file": "outputs/model-catalog-20261031/017-catalog-scroll-two.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 2162716,
+      "sha256": "901b35a55b5fe156483e863ba968f5022f5d62ab18a9adb7593e29206cd3900d",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:03:14+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/017-catalog-scroll-two.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1618,
+        "sha256": "cdfbb6452a729c401b24649c1a4722492a767c5dbe0c4b03335bfa2bdf6738cd"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:30e8bef284f7474abb18bd494ae96685",
+      "file": "outputs/model-catalog-20261031/018-catalog-scroll-three.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 2191102,
+      "sha256": "8d68de9d6d4390a2bd5d253f244f978b8e18aa5727327542914f6c70fe433dc8",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:03:41+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/018-catalog-scroll-three.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1620,
+        "sha256": "18f15fa1317856b80aa279c19106edea72faf1948ca1b097bb78875265370269"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:b0c1ceec066f4ce3bd8b173af1d58bc4",
+      "file": "outputs/model-catalog-20261031/019-catalog-scroll-four.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 2028142,
+      "sha256": "e049c83fc999a2364b50a51801c1c3d20c9d72c9e6f830ca59f7e994ec300521",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:03:56+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/019-catalog-scroll-four.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1619,
+        "sha256": "7a7a37011b69ad27db4ac15a358b493a4f950955bee24e0bd2e1860c874844e5"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:a67fb5ce98a243099f86f652eab86e27",
+      "file": "outputs/model-catalog-20261031/020-catalog-scroll-five.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1808337,
+      "sha256": "caf7484bc66767fae1ab9e8f4f0b0e0dd10cd3b6c1872e28f00cd3cb8d56c051",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:04:04+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/020-catalog-scroll-five.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1619,
+        "sha256": "d670fa9ef80df1740e340b38636907082b7921b2287aa1ef7607afb7e65d7f70"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:c2c33d4dba72418c86e7bc363577a168",
+      "file": "outputs/model-catalog-20261031/021-catalog-scroll-six.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1916819,
+      "sha256": "ff65be411c57b30f2929b53f89e8917d9b6b66604e5870e75eefcc0aa4234ab0",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:04:12+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/021-catalog-scroll-six.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1618,
+        "sha256": "818de89e702851497bc45010c05ccbac4dadf0af55ad456e903f202ed800b101"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:6101d58111634a0488e0eb64c072bff5",
+      "file": "outputs/model-catalog-20261031/022-catalog-scroll-seven.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 2179594,
+      "sha256": "3d28875fcfe8ac35e39e818f828b7e938f1a5d0a8dacf44e601cf22e93ffcdee",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:04:20+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/022-catalog-scroll-seven.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1620,
+        "sha256": "c8357c39e6b145b77fa44ee19b3082b60e68d6cd6b06f0dcb0f1e6fad86a1633"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:bd92f3c56a5b47dc982a6b7cdc9bae00",
+      "file": "outputs/model-catalog-20261031/023-xiahouba-default.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1875599,
+      "sha256": "87bf3a78f0f6f03e01d5a2f01761368c8843ff54052cae0cbe24468d12158fd7",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:04:36+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/023-xiahouba-default.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1616,
+        "sha256": "ff5520e1e90ced13e195c5261a7207598db340647979fc5ecaab3f9591b69c96"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:e5286822225246e69fb0a1e420296b4d",
+      "file": "outputs/model-catalog-20261031/024-xiahouba-four-120-input.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1878643,
+      "sha256": "230215a3fb039a658b7a524f4ff39798692c01f5cc3ba824b972981ca9c37b92",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:04:53+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/024-xiahouba-four-120-input.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1623,
+        "sha256": "d4f141f9ff5397d3979a26e70400302ff590cd05e8a7b36c15a7695a65821fd4"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:a5f08b5c3fd44c47819f60e7fe87aea1",
+      "file": "outputs/model-catalog-20261031/025-xiahouba-four-120-top.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1897383,
+      "sha256": "b38764005442f83f6a5b79666c4d18163a5eaf789be6e657108c99f5837db72d",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:05:00+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/025-xiahouba-four-120-top.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1621,
+        "sha256": "771119b0c39903e738e658c3506bd4a767574cc56dc517af6e70db9ac908126c"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:1f54344e4af54207a4220091b9992cbd",
+      "file": "outputs/model-catalog-20261031/026-xiahouba-four-120-bottom.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1787803,
+      "sha256": "859fa86a4ea6cd2088a0477346677779eb6c5022e0e2e8d49053888eadeb0b27",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:05:15+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/026-xiahouba-four-120-bottom.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1624,
+        "sha256": "20bb1d8689f7c783277acf94a4900c4a1ab7d76a451e617b182d5b8c5ceb8629"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:2dc75e0b390b4a4483da57ac5f10378d",
+      "file": "outputs/model-catalog-20261031/027-catalog-return-later.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 2178504,
+      "sha256": "17dbf1e680e41527e1e79685f892c317069ea8e57e0e585006b5f71aeade41f7",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:05:24+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/027-catalog-return-later.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1620,
+        "sha256": "777245a694caf26ee00ceb1b1efa5db37f216099817369dd268b15a4a81417c8"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:e078d092e7924b079333fcb6a61190bb",
+      "file": "outputs/model-catalog-20261031/028-catalog-scroll-eight.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 2155165,
+      "sha256": "2b958de1794961cb2bafaf56fdb581d6babd10af7efa851670e3c4098bf495cf",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:05:32+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/028-catalog-scroll-eight.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1620,
+        "sha256": "76340eca9e57028b970e380f012802be73f8ea8debf6265e4d86b33d4e68c31b"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:cbab4d936ffb410e8511d292f5211497",
+      "file": "outputs/model-catalog-20261031/029-catalog-scroll-nine.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 2162501,
+      "sha256": "0a1d0f11e9c77cea04a31ba1eb5c6c934d79901e7eb3cc164217be77f02e9b7e",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:05:41+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/029-catalog-scroll-nine.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1619,
+        "sha256": "cde560bad6bc0058d465ad34e262b0a9abe7dd571d0ecbfaf9daf331c7af76dc"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:e65a63ef67e1446383b11c85cbc8a15c",
+      "file": "outputs/model-catalog-20261031/030-hubaoqi-default.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1865198,
+      "sha256": "c061f5405d2badcb88e6d1611d97ac43cc703eb925bd1076a2127a9216a9ef30",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:06:02+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/030-hubaoqi-default.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1615,
+        "sha256": "f3fceccff4fede145854929ddd5a50baeca990a401ad1bfce69140cebd40dd7b"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:0358b54d228d4a77a938b9ff281ca734",
+      "file": "outputs/model-catalog-20261031/031-hubaoqi-three-200-input.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1868532,
+      "sha256": "a86f8af84d9210baaa8d10718bfb134dfb472ba4c0186d99e4c3763d00e867c0",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:06:15+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/031-hubaoqi-three-200-input.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1623,
+        "sha256": "5fa4d28baad71dd85a49691dc89f14e48c3fcf6e9886b4fd118c2b5f471446a8"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:ab90e155f018441da94a824a550f1e7f",
+      "file": "outputs/model-catalog-20261031/032-hubaoqi-three-200-top.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1882114,
+      "sha256": "38738729838ceb1b8be4602f27d568f182f526363d7a5ab21d1913c8af78e4cd",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:06:23+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/032-hubaoqi-three-200-top.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1621,
+        "sha256": "ce05b54f1c14c5091f68e03829b53d4cdff20614cf06ae2221e37a20980cfbb6"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:e75371acc58f44c8861d586d57c29de8",
+      "file": "outputs/model-catalog-20261031/033-hubaoqi-three-200-bottom.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1799633,
+      "sha256": "9744dc0a0af34ed72f480cf17040d34cd157144ccac210187b5ab997def2344a",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:06:33+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/033-hubaoqi-three-200-bottom.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1624,
+        "sha256": "7a7ddab52ffc4205ba0bba93dc2b7899e793847c3e44a8a577806390f21030ba"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:d686aa7feaf64788aff93e9bb6cf64d9",
+      "file": "outputs/model-catalog-20261031/034-catalog-return-b.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 2153597,
+      "sha256": "4a58178724d484dc7d043b8a7697ea0e98f4070c2c730460263e6512b7d08e7a",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:06:47+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/034-catalog-return-b.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1616,
+        "sha256": "a6409aaf76577d2f47509e7fd0052d312cb368bd87e9d22933acfa17a579a15b"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:8edccc7784734ef1bc2541a8b61ea73e",
+      "file": "outputs/model-catalog-20261031/035-catalog-scroll-ten.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 2124310,
+      "sha256": "13c098055826863e9d25439c728aa98ab7b52073726b996be210ca18077a60c0",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:06:56+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/035-catalog-scroll-ten.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1618,
+        "sha256": "cbfc6d1a9f4852f61c9e8232efcd614bd12341d374d0e86d79bb822e1dd26567"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:c9682d59c6064da6ba320daceb112bcd",
+      "file": "outputs/model-catalog-20261031/036-qingzhou-default.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1981972,
+      "sha256": "fc459c53f7372c8c1eb36c01fc3342f87aa390270629148ad6a4bb9238dbefca",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:07:05+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/036-qingzhou-default.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1616,
+        "sha256": "1b4ad64ea12bb710458ae30c348be576c3719e12f84e1ff51cdfe1911c61cc32"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:bc02284eb28f4e25a0e798c8e8e50993",
+      "file": "outputs/model-catalog-20261031/037-qingzhou-three-120-input.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1984954,
+      "sha256": "2561c7178bb8bc69c41c983fdf5dbecc2eff7493b4015dce49f6588a9d3195c8",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:07:20+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/037-qingzhou-three-120-input.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1624,
+        "sha256": "8a5ae507acb18c305f3dd1c7e5ffa8382847e9b33d745c6f3dfe7ace5a6e561b"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:9878fd60c0254ea887e0bd3e88768a75",
+      "file": "outputs/model-catalog-20261031/038-qingzhou-three-120-top.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1992785,
+      "sha256": "b23d8260e3a1cd9fc37f0e2f8045b44aff546c41e25d8415ff4b3c9f3ad218a8",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:07:29+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/038-qingzhou-three-120-top.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1622,
+        "sha256": "ddeb2d1c5f6bf7d6f0f974ccf6a1343d51a2f720b3320ce2a9a96a14d0e55fee"
+      },
+      "raw_source_mutated": false
+    },
+    {
+      "id": "capture:0359a29eed204e88b2a9ee98484c6767",
+      "file": "outputs/model-catalog-20261031/039-qingzhou-three-120-bottom.png",
+      "availability": "local_only",
+      "exists_at_check": true,
+      "bytes": 1900786,
+      "sha256": "787f07f2f93238fb8b3af4aee0ec25088f57e98ccd8da36afd7c5e0ec47b4883",
+      "matches_local_index": true,
+      "matches_capture_manifest": true,
+      "captured_at": "2026-10-31T16:07:38+08:00",
+      "capture_manifest": {
+        "file": "outputs/model-catalog-20261031/039-qingzhou-three-120-bottom.png.manifest.json",
+        "availability": "local_only",
+        "exists_at_check": true,
+        "bytes": 1625,
+        "sha256": "f9bd77fee0af5864ae02bbec632b5f17e358aafccf3eeb6c1904fec7cd4ebebb"
+      },
+      "raw_source_mutated": false
+    }
+  ],
+  "resource_and_session_state": {
+    "resources_spent": 0,
+    "battle_started": false,
+    "rewards_claimed": false,
+    "owned_cards_changed": false,
+    "inscriptions_changed": false,
+    "basis": [
+      {
+        "type": "operator_session_action_record",
+        "source_index_field": "actions",
+        "statement": "本次只啟動已安裝遊戲、按記住的登入繼續、讀取首頁/菜單/圖鑑、捲動及調整圖鑑預覽星數和等級；沒有戰鬥、領獎、購買、升級或改陣。"
+      },
+      {
+        "type": "visible_ui_balance_comparison",
+        "field": "元寶",
+        "before": 8075,
+        "after": 8075,
+        "before_media": "outputs/model-catalog-20261031/003-home-local-only.png",
+        "after_media": "outputs/model-catalog-20261031/039-qingzhou-three-120-bottom.png",
+        "limit": "相同可見餘額加上操作紀錄支持本次無花費，不是全帳號交易日誌審計。"
+      }
+    ],
+    "avd": {
+      "name": "SanguoResearch11",
+      "stop_result": "stopped",
+      "followup_device_state": "not-connected",
+      "source": {
+        "type": "same_session_existing_helper_command_results",
+        "commands": [
+          "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/research-emulator.ps1 stop",
+          "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/research-emulator.ps1 status"
+        ],
+        "observed_stop_fields": {
+          "Action": "stop",
+          "Result": "stopped",
+          "WaitedSeconds": 2.38
+        },
+        "observed_followup_status_fields": {
+          "Action": "status",
+          "DeviceState": "not-connected"
+        },
+        "local_index_field": "emulator",
+        "statement": "收據引用先前本次採集結束時已取得的helper輸出；建立收據期間沒有再次啟動或操作模擬器。"
+      }
+    }
+  },
+  "derived_annotation_correction": {
+    "type": "correction_of_this_collection_derived_note_only",
+    "changed_file": "outputs/model-catalog-20261031/catalog-sample-index.json",
+    "changed_field": "examples[name=青州兵].limit",
+    "before": "一般圖鑑HP5400；現行既有資料技能名空襲與圖鑑恐襲應保留來源差異待root審核。",
+    "after": "一般圖鑑HP5400；技能名為恐襲3，與既有084原圖、正式claim及模型一致。此前本索引的來源差異註記為本次派生註解誤讀，現予訂正；不是遊戲資料修正。",
+    "reason": "本次派生註解將既有技能名誤讀為空襲；既有資料並無該轉錄問題。",
+    "correct_label": "恐襲3",
+    "existing_evidence_unchanged": [
+      {
+        "file": "outputs/boss-owned-20261031/084-qingzhoubing-detail.png",
+        "sha256": "f9457d86a3ae4e0a3b228a62edd3b5e997dc7f000b8f0c9506781cccd5ee668c",
+        "bytes": 1979249,
+        "availability": "local_only",
+        "visual_check": "Root已在本次協作中親核084原圖；本收據另核對實際檔案SHA-256，未更動原圖。"
+      },
+      {
+        "file": "data/claims/boss-owned-summons-20261031.json",
+        "bytes": 50534,
+        "sha256": "884eb66d43ec6bf469683694bddf752c19c6578ab05a98ac75f295e751b79fdd",
+        "claim_id": "claim:boss-owned-summons-20261031:qingzhoubing-kongxi3-text",
+        "field": "value.skill_label",
+        "value": "恐襲3"
+      },
+      {
+        "file": "models/caozhi-owned-v1.json",
+        "bytes": 269556,
+        "sha256": "8338099ac8323180974dc0ec755cb4fd09827d2eb1ed4778918e1ced3a8ca17e",
+        "skill_id": "qingzhoubing.qingzhoubing-kongxi3-text.active",
+        "field": "name",
+        "value": "恐襲3"
+      }
+    ],
+    "game_data_correction": false,
+    "formal_claim_modified": false,
+    "model_modified_by_this_receipt": false,
+    "raw_media_or_manifests_modified": false
+  },
+  "hypotheses": [
+    {
+      "id": "qingzhou-64-after-two-hubao-auras",
+      "status": "待驗證假設",
+      "arithmetic": "(5400 + 500 + 500) * (1 - 0.99) = 64",
+      "meaning": "新圖鑑基值與兩個軍威3光環，可解釋先前64殘血的候選算例。沒有在此批重新進戰鬥核對因果。"
+    }
+  ],
+  "privacy": {
+    "raw_images": "local_only",
+    "contains_account_header_or_ticker": true,
+    "identifiers_transcribed": false,
+    "credentials_read": false,
+    "do_not_publish_raw_images": true
+  },
+  "limits": [
+    "四組數值是一般圖鑑預覽的Reported顯示值；不自動證明敵方召喚、複製、繼承或培養等價。",
+    "這批UI資料不驗證傷害公式、排序、假死實際結算或整場模型。",
+    "原manifest維持APK0.43.3/102、scope.server=null及raw_unreviewed；收據的0.43.3.18/28區上下文來自同批登入/操作觀測，不回寫原manifest。",
+    "四卡均顯示階位1/8；本次只測星數及等級輸入，沒有驗證可調階位或完整目錄涵蓋率。",
+    "39張原圖可能含帳號header或跑馬燈玩家，僅本機可用；此收據不轉錄帳密、角色名或角色ID。",
+    "本地outputs不是GitHub保存證明；收據建立後尚未由此子代理提交版本。"
+  ]
+}

@@ -1,6 +1,28 @@
 # 數值與機制核心
 
-目前已實作可測試的通用核心。正式遊戲的傷害公式、回合流程、目標選擇、技能順序與勝敗規則仍未接入；本核心目前不能預測《三國又如何》的勝率。
+目前已有可測試的通用核心，以及可執行、可搜尋、可與實戰比對的《三國又如何》候選戰鬥模型。候選模型已接入出場、技能、傷害、死亡、召喚與復活等機制，但尚未完成實戰校準，不能據此宣稱真實勝率或已驗證推薦。舊 `simulate` 的 Verified 適配器門檻仍保留；研究工作可直接使用 `model-run`、`model-search`、`model-compare`。
+
+## 可執行候選模型
+
+| 模組 | 目前用途 |
+| --- | --- |
+| `sanguo.roster_model` | 將持有卡、敵方、召喚出生值及包內技能候選編譯成帶來源與假設的 scenario；目前15個模板、65列技能 |
+| `sanguo.battle_model` | 執行候選回合、事件佇列、目標選擇、狀態及連鎖，保存逐事件因果、場面快照及結束原因 |
+| `sanguo.model_analysis` | 固定種子執行、牌序／選卡搜尋、來源約束比對；未完成或含未支援效果的候選不納入排名 |
+
+目前 scenario 為 [`models/caozhi-owned-v1.json`](../models/caozhi-owned-v1.json)，標記 `domain=hypothesis`；來源、使用方式與限制見[可執行模型](executable-model.md)及[包內原生機制](native-battle-mechanics.md)。下文另保留通用 `Engine` 的人工事件範例，用於獨立驗證軟體核心。
+
+```powershell
+$env:PYTHONPATH="src"
+python -m sanguo model-run --scenario models/caozhi-owned-v1.json --seed 0
+python -m sanguo model-search --seeds 0 1 2 --budget 4320 --objective boss_damage --variant skill_tie_reverse --candidate-strategy enumerate --top 5
+```
+
+本輪已完成六張持有卡的720種唯一牌序，每種使用相同3個種子及2個設定，共4,320次可用模擬；[執行收據](../evidence/executable-model-run-20261031.json)保留輸入、程式雜湊及完整本機結果位置。`boss_damage` 只計魔王本體實扣HP，`damage` 另包含隨從，兩者都未校準為UI積分。
+
+事後[排序證據](../evidence/native-skill-order-0433-20261031.json)支持包內非null、N≤30技能向量的同priority保序。原 `skill_tie_reverse` 結果保留為 **adversarial ordering stress**，不是另一套同等可能原生規則；跨設定的worst-profile排名只表示對人為反序干擾的穩健性。原 `declared-model` 仍是候選，因各卡的skin替換、祝福及glyph／extra技能向量尚未與模型列完整綁定。
+
+`model-compare --hud-as-wall` 明示將HUD映射為模型城牆HP的假設；`--ui-float32` 使用 `display_hp`／`display_attack` 對照卡面，保留來源真值與內部戰鬥值。seed0與正式D的首個可見差異仍在第16回合；64種子結束回合為13–40，沒有任何種子符合D全部約束。範圍包含30回合不是校準通過。
 
 ## 數值模型
 
@@ -20,7 +42,7 @@
 | `{"op":"add","args":["1","2"]}` | 有序運算樹；也支援 subtract/multiply/divide/min/max |
 | `{"op":"round","value":"2.5","places":0,"mode":"half_up"}` | 明確指定取整階段與方式 |
 
-## 事件模型
+## 通用事件核心（原有範例）
 
 `Engine(seed, max_events=10000, label="synthetic")` 使用明確的 `(time, priority, tie_order)` 排序。三者由呼叫端給定，程式不把任何數字解讀成遊戲回合、出場速度或技能優先權。重複排序鍵與往過去插入的事件會被拒絕，避免把輸入順序偷偷當作遊戲規則。
 
@@ -28,13 +50,13 @@
 
 輸出包含事件紀錄、種子、完成狀態、剩餘事件數，以及各單位的傷害、治療、護盾與技能觸發計數。這些計數由具體規則處理函數回報，核心不假定護盾或過量治療的遊戲算法。
 
-`completed` 表示事件佇列處理完畢，並不代表戰鬥勝利。達到安全事件上限時回傳 `incomplete / event_limit`，不是平手。處理函數失敗時回傳 `failed` 並保留已處理的紀錄；部分統計不可當作完整戰果。核心的 `battle_outcome` 固定為 `null`，直到未來的模式轉接器可依證據判定勝敗。
+`completed` 在此通用核心表示事件佇列處理完畢，並不代表戰鬥勝利。達到安全事件上限時回傳 `incomplete / event_limit`，不是平手。處理函數失敗時回傳 `failed` 並保留已處理的紀錄；部分統計不可當作完整戰果。通用核心的 `battle_outcome` 固定為 `null`；候選 `battle_model` 另以 `outcome` 保存其條件性結束結果。
 
 ## 正式遊戲啟用條件
 
-現在引擎只接受 `synthetic` 或 `hypothesis` 標記，拒絕 `official/game/verified` 等正式標記。`require_verified_rules` 是最低限度的狀態檢查，不能取代資料層的平台、版本、模式、衝突與證據檢查。即使有人手動把狀態改成 Verified，也仍需要開發並驗證遊戲轉接器。
+通用事件核心只接受 `synthetic` 或 `hypothesis` 標記，候選 `battle_model` 使用 `hypothesis`；兩者均不提供已驗證遊戲預測。`require_verified_rules` 是最低限度的狀態檢查，不能取代資料層的平台、版本、模式、衝突與證據檢查。即使有人手動把狀態改成 Verified，舊 `simulate` 也不會因此獲得已校準的適配器。
 
-後續轉接器需要明確提供：初始狀態、牌組合法性、出場時間、同時事件排序、選取目標、數值公式、狀態持續與疊加、死亡與連鎖處理、模式勝敗、隨機事件與回合上限。遇到沒有規則支持的事件，應停止並指出缺口。
+正式啟用仍須逐項核對：初始狀態、牌組合法性、出場時間、同時事件排序、選取目標、數值公式、狀態持續與疊加、死亡與連鎖處理、模式勝敗、隨機事件與回合上限。候選已能執行其中多項，不表示驗收完成；遇到未支援效果應停止並指出缺口。
 
 ## 軟體驗證與實戰驗證
 

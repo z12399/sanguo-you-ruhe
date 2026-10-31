@@ -29,7 +29,19 @@
 
 每個規則保留 value、來源、平台／版本／伺服器／模式、驗證方法、原始觀測與衝突。Unknown 必須是 null；多個假設分開建 Inferred 紀錄。不可用0、空效果、固定先手等值補掉未知規則。
 
-正式模擬須滿足必要規則完整、範圍一致、無未解衝突及通過保留實戰案例；目前 CLI 明確阻擋。軟體人工算例不會把這張表升為 Verified。
+正式模擬須滿足必要規則完整、範圍一致、無未解衝突及通過保留實戰案例；目前舊 CLI `simulate` 明確阻擋的是這項 Verified 適配器啟用。軟體人工算例不會把這張表升為 Verified。
+
+## 候選規格已可執行，正式規則狀態不變
+
+`sanguo.roster_model` 已將持有卡、當輪敵方與召喚候選編成15個模板、65列技能，交由 `sanguo.battle_model` 執行；`sanguo.model_analysis` 提供 `model-run`、`model-search`、`model-compare`。這些使用 `domain=hypothesis` 的獨立候選規格，不以0或空效果回填上述Unknown規則。詳見[可執行模型](executable-model.md)與[原生機制來源](native-battle-mechanics.md)。
+
+[完整搜尋收據](../evidence/executable-model-run-20261031.json)已保存720種六卡牌序、相同3個seed與2種設定的4,320次可用模擬，以及實戰約束差異。`completed`、無未支援效果及全枚舉是可執行覆蓋證據，不是規則校準通過，29項正式規則仍為Unknown。
+
+[原生排序補充證據](../evidence/native-skill-order-0433-20261031.json)支持包內非null且N≤30技能向量的同priority保序；因此反轉設定 `skill_tie_reverse` 已重分類為 **adversarial ordering stress**，不是另一套同等可能原生規則。`declared-model` 尚未完整綁定實卡skin、祝福及glyph／extra輸入技能向量，仍為候選。剩餘缺口是實卡輸入與現行版本的對應，不能僅由壓力測試改變排名推成原生排序有兩套等可能機制。
+
+徐庶八門技能的10%→100%更正來自重讀044原圖，見[轉錄修正收據](../evidence/model-transcription-correction-20261031.json)；這修正Reported文字及模型輸入，沒有把實際觸發機率或任何正式規則升為Verified。
+
+## 實戰觀測沿革
 
 2026-10-31已取得教學對等待回合數、正對目標、空位攻城牆與勝利條件的Reported說明，及兩份普通劇情重打的[可見事件觀測](../data/observations/campaign-baselines-20261031.json)。這些縮小調查範圍，但不足以涵蓋同回合排序、所有模式或隱藏效果，因此上表及地牢11項仍全部Unknown；同幀首次可見事件不強加先後。
 

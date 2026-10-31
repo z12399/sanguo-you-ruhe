@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0",
+  "id": "evidence:executable-model-integration-20261031",
+  "recorded_at": "2026-10-31T16:28:40+08:00",
+  "kind": "executable_candidate_integration_check",
+  "domain": "hypothesis",
+  "game_validated": false,
+  "base_repository_commit": "be212a59312f0ec755b0dbcdd299044edf892a27",
+  "software_checks": {
+    "unittest": {
+      "command": "python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "tests_run": 180,
+      "result": "OK",
+      "source": "current integration tool execution; 3.014 seconds"
+    },
+    "data_validation": {
+      "command": "python -m sanguo validate",
+      "exit_code": 0,
+      "valid": true,
+      "errors": []
+    },
+    "database_build": {
+      "command": "python -m sanguo build-db --output outputs/model-integration-20261031/game.sqlite",
+      "exit_code": 0,
+      "binary_committed": false
+    },
+    "readiness": {
+      "data_valid": true,
+      "real_game_ready": false,
+      "verified_game_adapter": false,
+      "executable_model_available": true,
+      "conditional_search": true
+    },
+    "formal_record_counts": {
+      "sources": 129,
+      "entities": 41,
+      "rules": 29,
+      "claims": 226,
+      "observations": 6
+    },
+    "search_inputs_unchanged_since_numeric_execution": [
+      {
+        "file": "models/caozhi-owned-v1.json",
+        "raw_match": true,
+        "lf_match": true
+      },
+      {
+        "file": "src/sanguo/battle_model.py",
+        "raw_match": true,
+        "lf_match": true
+      },
+      {
+        "file": "src/sanguo/roster_model.py",
+        "raw_match": true,
+        "lf_match": true
+      },
+      {
+        "file": "src/sanguo/model_analysis.py",
+        "raw_match": true,
+        "lf_match": true
+      },
+      {
+        "file": "src/sanguo/cli.py",
+        "raw_match": true,
+        "lf_match": true
+      },
+      {
+        "file": "data/observations/boss-owned-trials-20261031.json",
+        "raw_match": true,
+        "lf_match": true
+      }
+    ],
+    "privacy": {
+      "kind": "credential_and_role_text_scan",
+      "files_scanned": 177,
+      "violating_files": [],
+      "passed": true,
+      "allowed_account_context": "exact repository owner/repository reference only",
+      "raw_credentials_logged": false
+    }
+  },
+  "artifacts": [
+    {
+      "file": "models/caozhi-owned-v1.json",
+      "bytes": 269556,
+      "sha256": "8338099ac8323180974dc0ec755cb4fd09827d2eb1ed4778918e1ced3a8ca17e"
+    },
+    {
+      "file": "models/caozhi-status-ablation-v1.json",
+      "bytes": 270631,
+      "sha256": "c520370893b973f2c43831758de6c6d669c1220c8eda6d18846ab9e27993469e"
+    },
+    {
+      "file": "evidence/native-mechanics-0433-20261031.json",
+      "bytes": 120100,
+      "sha256": "92476f61d034f326534e3435e12daa63262f8da7574735ededd2e5f31aff94fb"
+    },
+    {
+      "file": "evidence/native-skill-order-0433-20261031.json",
+      "bytes": 10593,
+      "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+    },
+    {
+      "file": "evidence/catalog-model-check-20261031.json",
+      "bytes": 42584,
+      "sha256": "bf84b0893acf1fb9853050871e550077fbc35beb39077a41c1faac4ae742e12c"
+    },
+    {
+      "file": "evidence/model-transcription-correction-20261031.json",
+      "bytes": 885,
+      "sha256": "6ef9a69518412205c4ff6957ef05f5f80ec069625f7a891b015849c14c1ad7f7"
+    },
+    {
+      "file": "evidence/executable-model-run-20261031.json",
+      "bytes": 58853,
+      "sha256": "4c18f681f90b95e7decb055f078e238f63941a59effd37a331874fcf47413d0d"
+    }
+  ],
+  "actual_model_execution": {
+    "card_templates": 15,
+    "translated_skill_rows": 65,
+    "unique_deck_orders": 720,
+    "seeds_per_order": 3,
+    "profiles": 2,
+    "complete_usable_simulations": 4320,
+    "profile_interpretation": "declared-model is candidate input order; skill_tie_reverse is adversarial ordering stress, not an equally plausible native rule",
+    "formal_d_all_visible_constraints_matched_in_64_seeds": 0,
+    "score_mapping_implemented": false,
+    "game_recommendations": []
+  },
+  "catalog_session": {
+    "route": [
+      "首頁",
+      "菜單",
+      "卡牌圖鑑"
+    ],
+    "preview_base_stat_checks": 4,
+    "original_pngs_local_only": 39,
+    "capture_manifests_local_only": 39,
+    "source": "evidence/catalog-model-check-20261031.json",
+    "game_resources_spent_this_modeling_session": 0,
+    "cards_decomposed": false,
+    "existing_inscriptions_changed": false,
+    "emulator_final_state": "stopped_not_connected",
+    "operational_assertions_basis": "operator record and local UI/helper receipts referenced by catalog audit; no new shutdown or account operation during integration"
+  },
+  "limitations": [
+    "Software checks confirm implementation behavior, not current game equivalence.",
+    "Native evidence is packaged_not_live; live patch/server equality and complete account skill vectors remain unbound.",
+    "Only this 15-template slice is executable; whole-game cards, other bosses, inscriptions/runes and modes remain incomplete.",
+    "Historical observation case remains bound to its frozen commit; Xushu transcription correction does not promote a rule to Verified."
+  ]
+}

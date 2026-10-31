@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "id": "evidence:native-skill-order-google-0433-20261031",
+  "collected_at": "2026-10-31",
+  "platform": "Android Google international arm64-v8a",
+  "client_version": "0.43.3 /102",
+  "scope": "packaged_not_live",
+  "supersedes_limited_uncertainty": "Prior evidence native:skill_priority correctly stated std::sort is not generally stable; this follow-up resolves actual non-null short-vector implementation for N<=30. The frozen prior file is unchanged.",
+  "source": {
+    "prior_evidence": "evidence/native-mechanics-0433-20261031.json",
+    "prior_evidence_sha256": "92476f61d034f326534e3435e12daa63262f8da7574735ededd2e5f31aff94fb",
+    "library_local_path": "E:\\sanguo-you-ruhe-local\\apk-resources\\native-static-20261031-2m6aobg0\\libMyGame.so",
+    "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "tool": "existing Android NDK27.1 llvm-objdump/llvm-nm"
+  },
+  "functions": [
+    {
+      "name": "compSkill",
+      "va": "0x9da7e8",
+      "size_bytes": 36,
+      "sha256": "b197c6a5098ee487dde8587efa8fec36c7e73b4b59aff6a0ffcfe1cd2ccacaeb",
+      "first_32_bytes_hex": "e80300aa20008052c80000b4a10000b4080d40b9290c40b91f01096be0a79f1a"
+    },
+    {
+      "name": "BattleCard::initSkills",
+      "va": "0x9daba8",
+      "size_bytes": 500,
+      "sha256": "7e848b436a2252a1d68e61377248bfd8b13b9f3f2ef725e5adb744674be2aa5f",
+      "first_32_bytes_hex": "ff0302d1fc6f02a9fa6703a9f85f04a9f65705a9f44f06a9fd7b07a9fdc30191"
+    },
+    {
+      "name": "std::__ndk1::__sort<PrototypeSkill**>",
+      "va": "0x9dfb7c",
+      "size_bytes": 1304,
+      "sha256": "662897557ed7e0b557518170fd750f43bbd0f86c35140440abd34b3a26f23ae6",
+      "first_32_bytes_hex": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191f50302aa"
+    },
+    {
+      "name": "std::__ndk1::__insertion_sort_3<PrototypeSkill**>",
+      "va": "0x9e0320",
+      "size_bytes": 348,
+      "sha256": "fa1e88cd30667c55020cd0f99cbc15426ee4250b8d1a8c2107fc2b603c71a2a9",
+      "first_32_bytes_hex": "f90f1bf8f85f01a9f65702a9f44f03a9fd7b04a9fd030191f40300aa080040a9"
+    },
+    {
+      "name": "std::__ndk1::__sort4<PrototypeSkill**>",
+      "va": "0x9e0094",
+      "size_bytes": 388,
+      "sha256": "a8123fe1939ec277603a7d85c6107fa95548ddf8f8a1c9b7e10586b6cba9cbca",
+      "first_32_bytes_hex": "f85fbca9f65701a9f44f02a9fd7b03a9fdc30091f40300aaf30301aa880040f9"
+    },
+    {
+      "name": "internal five-element sort slice",
+      "va": "0x9e0218",
+      "size_bytes": 264,
+      "sha256": "134878126324f8cddbee13c5f26a30349cef5168d5915812857f314081d22fad",
+      "first_32_bytes_hex": "f90f1bf8f85f01a9f65702a9f44f03a9fd7b04a9fd030191f90304aae40305aa"
+    },
+    {
+      "name": "BattleCard::initExtraSkill",
+      "va": "0x9db620",
+      "size_bytes": 408,
+      "sha256": "0a486334ed761501b30d76a8c04e7a984e0601c429f684a82fb9969394118bc0",
+      "first_32_bytes_hex": "ffc301d1fc6f01a9fa6702a9f85f03a9f65704a9f44f05a9fd7b06a9fd830191"
+    },
+    {
+      "name": "BattleCard::initExtraAuraSkill",
+      "va": "0x9db7b8",
+      "size_bytes": 416,
+      "sha256": "f1c705641ef1d95073e63380319791a7ab4783dc716583c0042eea45065e2b84",
+      "first_32_bytes_hex": "ffc301d1fc6f01a9fa6702a9f85f03a9f65704a9f44f05a9fd7b06a9fd830191"
+    },
+    {
+      "name": "Card::getSkills",
+      "va": "0x9d3814",
+      "size_bytes": 1108,
+      "sha256": "421cf0ff7020bbd86813228467d5fcdf4efc006306bac9482321f27fe45280a5",
+      "first_32_bytes_hex": "ff8301d1f71300f9f65703a9f44f04a9fd7b05a9fd43019155d03bd5a91640f9"
+    },
+    {
+      "name": "ConfigManager::loadCardConfig",
+      "va": "0xa31db4",
+      "size_bytes": 9144,
+      "sha256": "26d87d88692ef4053e27307b4300a4638e9e6640f6246e99c53d8d9deb970196",
+      "first_32_bytes_hex": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191ff030fd1"
+    }
+  ],
+  "findings": [
+    {
+      "id": "native:short_skill_sort_is_stable",
+      "status": "confirmed_static",
+      "preconditions": [
+        "All vector entries non-null. initSkills and initExtraSkill skip null createSkill results.",
+        "Vector size N<=30; pointer width8 bytes.",
+        "Comparator is the packaged compSkill signed ascending priority at skill+0xc."
+      ],
+      "conclusion": "Equal-priority entries preserve their original relative order for this packaged short-vector implementation. Declared/input order is the supported tie behavior in this scope; reverse ties are an adversarial sensitivity stress, not a second native mechanism candidate.",
+      "branches": [
+        {
+          "va": "0x9dfbc8",
+          "instructions": [
+            "cmp x8,#5",
+            "b.ls0x9dff0c"
+          ],
+          "meaning": "N0..5 specialized dispatch"
+        },
+        {
+          "va": "0x9dfbd0",
+          "instructions": [
+            "cmp x9,#0xf7",
+            "b.le0x9dff40"
+          ],
+          "meaning": "For N>=6, byte length8*N<=247 means N<=30 uses insertion_sort_3"
+        },
+        {
+          "va": "0x9dff40..0x9dff64",
+          "meaning": "tailcall insertion_sort_3 at0x9e0320 via PLT0x689e20"
+        },
+        {
+          "va": "0x9e041c..0x9e0420",
+          "meaning": "New element is inserted only when comp(new,previous) is true; equal skips movement."
+        },
+        {
+          "va": "0x9e044c..0x9e0454",
+          "meaning": "Shift loop continues only while strict comp(item,previous) is true. Equal stops before crossing."
+        }
+      ],
+      "small_dispatch": {
+        "table_va": "0xf1533e",
+        "table_bytes_hex": "0000111b2b37",
+        "target_formula": "0x9dff24+entry*4",
+        "targets_by_N": [
+          "0x9dff24",
+          "0x9dff24",
+          "0x9dff68",
+          "0x9dff90",
+          "0x9dffd0",
+          "0x9e0000"
+        ]
+      },
+      "proof_outline": [
+        "N0/1 return; N2 swaps only on strict inversion.",
+        "N3 uses the inspected conditional three-element network: direct end swap occurs only for a strictly descending triple; all other inversions use adjacent strict swaps, preserving ties.",
+        "N4 sorts first3 then inserts fourth with adjacent strict comparisons; N5 sorts first4 then similarly inserts fifth.",
+        "N6..30 sorts first3 with the same network and inserts each later element, shifting only strictly greater predecessors. This maintains stable order by induction."
+      ],
+      "limits": [
+        "No stability claim for N>=31 quicksort/partition path.",
+        "No valid-order claim when null entries violate comparator strictness.",
+        "The initial XML/skin/glyph input ordering still must be identified for the particular card."
+      ]
+    },
+    {
+      "id": "native:xml_skill_order_preserved",
+      "status": "confirmed_static",
+      "functions": [
+        "0xa31db4",
+        "0x9d3814",
+        "0x9daba8"
+      ],
+      "conclusion": "For ordinary non-skin cards, input order is Skills_N child-node declaration order, followed by positive native blessing-slot IDs at Card+0x24 then Card+0x28; priority sorting preserves ties within N<=30.",
+      "anchors": [
+        "0xf177e2:string Skills_{}",
+        "0xa325d8..0xa32644:format Skills_1 through Skills_5",
+        "0xa326c4:load first child;0xa326d8:advance sibling to find Skills_N node",
+        "0xa326f4:load first skill child;0xa328fc:next sibling pointer+0x30",
+        "0xa328dc..0xa328ec:append parsed nonzero ID to list tail",
+        "0x9d3924..0x9d3978:select and copy Skills_star list in next-node order",
+        "0x9d3a2c..0x9d3a60:append first native blessing slot",
+        "0x9d3a64..0x9d3a98:append second native blessing slot",
+        "0x9dac18..0x9dac98:create and append skill objects in input list order",
+        "0x9dad34..0x9dad48:sort with compSkill"
+      ]
+    },
+    {
+      "id": "native:skin_and_extra_skill_order",
+      "status": "partly_confirmed_static",
+      "confirmed": [
+        "Card.skinID at+0x2c>0 obtains SkinConfig skill list at config+0x30 as the primary list instead of CardConfig.Skills_star. This is replacement, not simply appending all skin skills after normal ones.",
+        "Card.getSkills then appends positive blessing-slot IDs in fixed order+0x24,+0x28.",
+        "initExtraSkill appends each supplied vector ID in vector order, skipping null skill constructions, then sorts the entire accumulated skill vector with the same implementation.",
+        "initExtraAuraSkill likewise appends then sorts, while additionally setting metadata fields on those extra skills.",
+        "For N<=30, existing same-priority members remain before newly appended same-priority extras, and extras retain supplied-vector relative order."
+      ],
+      "anchors": [
+        "0x9d3850..0x9d3880:skinID branch and SkinConfig.skills source",
+        "0x9db6a0:add input iterator4;0x9db6b4..0x9db6dc:create and append",
+        "0x9db714..0x9db728:re-sort entire accumulated vector",
+        "0x9db834:add input iterator4;0x9db848..0x9db878:extra aura append",
+        "0x9db8b4..0x9db8c8:extra aura re-sort"
+      ],
+      "unknown": [
+        "The exact external glyph/inscription vector supplied for every owned account instance and call order between all extra-skill providers were not reconstructed.",
+        "Whether each actual live card uses a skin replacement list is not established by this static pass.",
+        "Dynamic skill-copy/add/remove paths could change accumulated vector length or ordering; those paths are not covered by this initialization proof."
+      ]
+    }
+  ],
+  "validation": {
+    "kind": "manual assembly-derived proof plus independent Python transcription checks; no ARM runtime execution",
+    "exhaustive_key_sequences": 88573,
+    "exhaustive_lengths": [
+      0,
+      10
+    ],
+    "key_alphabet": [
+      0,
+      1,
+      2
+    ],
+    "additional_seeded_cases": 5000,
+    "additional_lengths": [
+      11,
+      30
+    ],
+    "additional_key_alphabet": [
+      -500,
+      -100,
+      0,
+      100,
+      200
+    ],
+    "reference": "Python stable sorted by key; distinguish entries by original index",
+    "passed": true
+  },
+  "frozen_files_unchanged": {
+    "E:\\sanguo-you-ruhe\\evidence\\native-mechanics-0433-20261031.json": "92476f61d034f326534e3435e12daa63262f8da7574735ededd2e5f31aff94fb",
+    "E:\\sanguo-you-ruhe\\docs\\native-battle-mechanics.md": "89d8e336216b661ab683aa3c1c19d5b0b1c3422ab5bbe0f4b81b961ac14b010e"
+  }
+}

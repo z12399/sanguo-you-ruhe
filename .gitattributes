@@ -16,3 +16,23 @@ docs/rules.md text eol=lf
 docs/sources.md text eol=lf
 src/sanguo/capture_scrcpy.py text eol=lf
 tests/test_capture_scrcpy.py text eol=lf
+
+# Executable model and its frozen evidence use stable Git bytes.
+models/*.json text eol=lf
+src/sanguo/battle_model.py text eol=lf
+src/sanguo/roster_model.py text eol=lf
+src/sanguo/model_analysis.py text eol=lf
+src/sanguo/cli.py text eol=lf
+tests/test_battle_model.py text eol=lf
+tests/test_roster_model.py text eol=lf
+tests/test_model_analysis.py text eol=lf
+docs/executable-model.md text eol=lf
+docs/engine.md text eol=lf
+evidence/executable-model-run-*.json text eol=lf
+evidence/model-transcription-correction-*.json text eol=lf
+# Preserve original CRLF bytes already bound by the native receipts.
+docs/native-battle-mechanics.md -text whitespace=cr-at-eol
+evidence/native-mechanics-*.json -text whitespace=cr-at-eol
+evidence/native-skill-order-*.json -text whitespace=cr-at-eol
+evidence/catalog-model-check-*.json text eol=lf
+evidence/executable-model-integration-*.json text eol=lf
