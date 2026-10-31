@@ -1,0 +1,257 @@
+{
+  "kind": "independent_GuildInstance_formal_promotion_delta_review",
+  "checked_at_utc": "2026-10-31T18:37:23.324240+00:00",
+  "verdict": "PASS_minimal_eight_subject_promotion",
+  "manifest": {
+    "file": "outputs/native-guild-instance-promotion-20261101/formal-manifest001.public.json",
+    "bytes": 1984,
+    "sha256": "3f9e6d4fbf07741b8af3d06254e8277d3ead50c58162b97b81f60879d42d4681"
+  },
+  "QA": {
+    "file": "outputs/native-guild-instance-promotion-20261101/formal-QA001.public.json",
+    "bytes": 5074,
+    "sha256": "1305e3097ac343ee4f9e52c1d0f838bd2bf10d9b74882d3e92adab76541d9714"
+  },
+  "subjects": [
+    {
+      "file": "src/sanguo/native_guild_instance.py",
+      "bytes": 18429,
+      "sha256": "00b0204efed7fdc712a0e32e09908eca23b15cca74ea82208bac4bdab0e6565b"
+    },
+    {
+      "file": "tests/test_native_guild_instance.py",
+      "bytes": 14135,
+      "sha256": "4971ccce60107e84b150d1faa2298d7ad76a27bc916f06c423638e37a00a55e1"
+    },
+    {
+      "file": "docs/native-guild-instance.md",
+      "bytes": 7490,
+      "sha256": "db1f2bd858db95466134ad02acbdc2eaffd534e0d168b083ad82c8d67e00d144"
+    },
+    {
+      "file": "evidence/native-guild-instance-context-layout-0433-20261101.json",
+      "bytes": 43355,
+      "sha256": "eed78c723c27b150f30148d67b04bef7410553912ea1e15e411a0062a6434fdb"
+    },
+    {
+      "file": "evidence/native-guild-instance-context-20261101.json",
+      "bytes": 28449,
+      "sha256": "048f28a4970539e45b2cf2839fc9ad460f434b10d4a93e2a2e9d607cc76eb7fa"
+    },
+    {
+      "file": "evidence/native-guild-instance-fixtures/native-adapter002.py",
+      "bytes": 17688,
+      "sha256": "fa18d43a44ed3e8e19f3e6a05ca068a95a76a28787fa5b90ea286171275dbc74"
+    },
+    {
+      "file": "evidence/native-guild-instance-fixtures/accepted-divergence-and-CP.json.gz",
+      "bytes": 22421,
+      "sha256": "b36d3923e965584f5be622cceb771c6afbef2f93ad78f78c6faf7354bac0a2a7"
+    },
+    {
+      "file": "evidence/native-guild-instance-fixtures/config-and-request-records.json",
+      "bytes": 588473,
+      "sha256": "415778fedb7df521b073210cfc3c570bb6bfd590aaceb9f2c23407b5d9fc4209"
+    }
+  ],
+  "recursive_metadata_refs_verified": 20,
+  "exact_four_copies": [
+    {
+      "prior": {
+        "file": "outputs/boss-mode-producers-20261101/guild_instance_context004.py",
+        "bytes": 18429,
+        "sha256": "00b0204efed7fdc712a0e32e09908eca23b15cca74ea82208bac4bdab0e6565b"
+      },
+      "formal": {
+        "file": "src/sanguo/native_guild_instance.py",
+        "bytes": 18429,
+        "sha256": "00b0204efed7fdc712a0e32e09908eca23b15cca74ea82208bac4bdab0e6565b"
+      }
+    },
+    {
+      "prior": {
+        "file": "outputs/boss-mode-producers-20261101/guild_instance_context002.py",
+        "bytes": 17688,
+        "sha256": "fa18d43a44ed3e8e19f3e6a05ca068a95a76a28787fa5b90ea286171275dbc74"
+      },
+      "formal": {
+        "file": "evidence/native-guild-instance-fixtures/native-adapter002.py",
+        "bytes": 17688,
+        "sha256": "fa18d43a44ed3e8e19f3e6a05ca068a95a76a28787fa5b90ea286171275dbc74"
+      }
+    },
+    {
+      "prior": {
+        "file": "outputs/boss-mode-producers-20261101/guild-context-static001.public.json",
+        "bytes": 43355,
+        "sha256": "eed78c723c27b150f30148d67b04bef7410553912ea1e15e411a0062a6434fdb"
+      },
+      "formal": {
+        "file": "evidence/native-guild-instance-context-layout-0433-20261101.json",
+        "bytes": 43355,
+        "sha256": "eed78c723c27b150f30148d67b04bef7410553912ea1e15e411a0062a6434fdb"
+      }
+    },
+    {
+      "prior": {
+        "file": "outputs/boss-mode-producers-20261101/guild-native-run003/packaged/response-divergence-and-checkpoint.json.gz",
+        "bytes": 22421,
+        "sha256": "b36d3923e965584f5be622cceb771c6afbef2f93ad78f78c6faf7354bac0a2a7"
+      },
+      "formal": {
+        "file": "evidence/native-guild-instance-fixtures/accepted-divergence-and-CP.json.gz",
+        "bytes": 22421,
+        "sha256": "b36d3923e965584f5be622cceb771c6afbef2f93ad78f78c6faf7354bac0a2a7"
+      }
+    }
+  ],
+  "compact_fixture_checks": {
+    "saved_run_entire_equal_original": true,
+    "plan_frozen_sources_projection_equal_original": true,
+    "twelve_request_records_equal_original": true,
+    "two_configuration_strcasecmp_call_projections_equal_original": true,
+    "two_prior_failure_statuses_equal_original": true,
+    "complete_saved_battle_and_CP_gzip_exact": true
+  },
+  "AST_checks": {
+    "current_module_whole_AST_exact": true,
+    "eight_test_methods_exact": [
+      "test_selected_ids_are_native_ids_not_ordinal",
+      "test_forty_saved_negative_inputs_failed_without_usable_battle",
+      "test_different_XML_and_response_values_preserved",
+      "fake",
+      "test_current_tokens_bind_issuer_body_and_sequence",
+      "test_current_callback_ID_does_not_come_from_request_ID",
+      "test_callback_selector_required_and_strict_domain",
+      "test_ASCII_c_runtime_reference_and_NUL_prefix_domain"
+    ],
+    "other_test_methods": "reviewed locator/compactfixture changes only, all actual math/temporal/negative assertions retained"
+  },
+  "source_epochs": {
+    "native002_runner003_results_unchanged": true,
+    "new_native_evidence_structure_exact": true,
+    "new_pure_evidence_structure_exact": true,
+    "current004_formal_source_native_rerun": false,
+    "complete_B_server_mode20_false_increment0": true
+  },
+  "pure_portability_checks": {
+    "formal_import_and_tests": 12,
+    "passed": 12,
+    "log": {
+      "file": "outputs/guild-instance-context-peer-20261101/formal-pure002.log",
+      "bytes": 2015,
+      "sha256": "0299cd1edd5b5ff8f1038210e80bf6ab161fd18a56c22455ed8591ec95504456"
+    },
+    "outputs_file_reads": 0,
+    "NativeOracle_and_NativeBattle_constructors_forbidden": true,
+    "VM_instances": 0
+  },
+  "doc_review": "formalimport/relative links/portable fixtures sourceepoch additions only; independent callback ID/serverUnknown/onecase67steps+CP remain clear",
+  "reviewer_operations": {
+    "authorfiles_modified": false,
+    "new_VM": 0,
+    "ADB_UI_account_Git": false
+  },
+  "verified_refs": [
+    {
+      "file": "src/sanguo/native_guild_instance.py",
+      "bytes": 18429,
+      "sha256": "00b0204efed7fdc712a0e32e09908eca23b15cca74ea82208bac4bdab0e6565b"
+    },
+    {
+      "file": "tests/test_native_guild_instance.py",
+      "bytes": 14135,
+      "sha256": "4971ccce60107e84b150d1faa2298d7ad76a27bc916f06c423638e37a00a55e1"
+    },
+    {
+      "file": "docs/native-guild-instance.md",
+      "bytes": 7490,
+      "sha256": "db1f2bd858db95466134ad02acbdc2eaffd534e0d168b083ad82c8d67e00d144"
+    },
+    {
+      "file": "evidence/native-guild-instance-context-layout-0433-20261101.json",
+      "bytes": 43355,
+      "sha256": "eed78c723c27b150f30148d67b04bef7410553912ea1e15e411a0062a6434fdb"
+    },
+    {
+      "file": "evidence/native-guild-instance-context-20261101.json",
+      "bytes": 28449,
+      "sha256": "048f28a4970539e45b2cf2839fc9ad460f434b10d4a93e2a2e9d607cc76eb7fa"
+    },
+    {
+      "file": "evidence/native-guild-instance-fixtures/native-adapter002.py",
+      "bytes": 17688,
+      "sha256": "fa18d43a44ed3e8e19f3e6a05ca068a95a76a28787fa5b90ea286171275dbc74"
+    },
+    {
+      "file": "evidence/native-guild-instance-fixtures/accepted-divergence-and-CP.json.gz",
+      "bytes": 22421,
+      "sha256": "b36d3923e965584f5be622cceb771c6afbef2f93ad78f78c6faf7354bac0a2a7"
+    },
+    {
+      "file": "evidence/native-guild-instance-fixtures/config-and-request-records.json",
+      "bytes": 588473,
+      "sha256": "415778fedb7df521b073210cfc3c570bb6bfd590aaceb9f2c23407b5d9fc4209"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/formal-promotion-plan001.public.json",
+      "bytes": 4155,
+      "sha256": "0a8d84be112d86c7e1ececa4fa5d1efbb6d3c197f0dde7457c050deb4fd76fbd"
+    },
+    {
+      "file": "outputs/native-guild-instance-promotion-20261101/formal-manifest001.public.json",
+      "bytes": 1984,
+      "sha256": "3f9e6d4fbf07741b8af3d06254e8277d3ead50c58162b97b81f60879d42d4681"
+    },
+    {
+      "file": "outputs/native-guild-instance-promotion-20261101/formal-regression001.public.json",
+      "bytes": 995,
+      "sha256": "18327e7f4ab6fa1e73bd4ff244b53a68ea86ffd9ddbf58b4e6a4d4efc482396c"
+    },
+    {
+      "file": "outputs/native-guild-instance-promotion-20261101/preflight001.public.json",
+      "bytes": 2614,
+      "sha256": "fee76a9ea8f2d21a05437269a37fa59748d17afebc320ac017fa28275066556e"
+    },
+    {
+      "file": "outputs/native-guild-instance-promotion-20261101/promote001.py",
+      "bytes": 12422,
+      "sha256": "4e78a1fcd1ad97dc71f5cd36e79e3cec01e37ffaa525ef2690135483aa7322d5"
+    },
+    {
+      "file": "outputs/native-guild-instance-promotion-20261101/verify001.py",
+      "bytes": 11395,
+      "sha256": "f15c45fcf6a2b15809fa2657e178ab8d36be4b28bd02ad4e2962c0a17cdac71f"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild_instance_context004.py",
+      "bytes": 18429,
+      "sha256": "00b0204efed7fdc712a0e32e09908eca23b15cca74ea82208bac4bdab0e6565b"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild_instance_context002.py",
+      "bytes": 17688,
+      "sha256": "fa18d43a44ed3e8e19f3e6a05ca068a95a76a28787fa5b90ea286171275dbc74"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-context-static001.public.json",
+      "bytes": 43355,
+      "sha256": "eed78c723c27b150f30148d67b04bef7410553912ea1e15e411a0062a6434fdb"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run003/packaged/response-divergence-and-checkpoint.json.gz",
+      "bytes": 22421,
+      "sha256": "b36d3923e965584f5be622cceb771c6afbef2f93ad78f78c6faf7354bac0a2a7"
+    },
+    {
+      "file": "outputs/native-guild-instance-promotion-20261101/tests-path-fixture-delta001.diff",
+      "bytes": 5810,
+      "sha256": "5cc9b20b0e57fe10051bed2ec3f541ed20ab9be08e2c814a096b09ebbea482b6"
+    },
+    {
+      "file": "outputs/native-guild-instance-promotion-20261101/documentation-delta001.diff",
+      "bytes": 3067,
+      "sha256": "cd9cdd776258580b24502276323c021d61801ff461dc2e0303b0bf490c24bd8f"
+    }
+  ]
+}

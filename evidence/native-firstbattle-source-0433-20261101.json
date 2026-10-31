@@ -1,0 +1,233 @@
+{
+  "kind": "FirstBattle_original_producer_and_conditional_bootstrap_QA",
+  "status": "passed_ready_for_independent_partial_peer",
+  "manifest": {
+    "file": "outputs/legacy-producer-readable-20261101/firstbattle-manifest001.public.json",
+    "bytes": 8813,
+    "sha256": "c0794a0f74d84814ccd47a1ee8ed7aa25809a1189efcc7581091ec518806ee8e"
+  },
+  "spec": {
+    "file": "outputs/legacy-producer-readable-20261101/firstbattle-source-spec001.public.json",
+    "bytes": 7805,
+    "sha256": "fdb728cdc10bdd0ca2b4963402f3e8c836edf6d6ac46e2ec4f30e3a69837acab"
+  },
+  "doc": {
+    "file": "outputs/legacy-producer-readable-20261101/firstbattle-readable001.md",
+    "bytes": 6133,
+    "sha256": "8cf9a065295065144fe8ed47b124a157c656f830f1ec0a9e04a3df41dbb831c6"
+  },
+  "tests": {
+    "source": {
+      "file": "outputs/legacy-producer-readable-20261101/test_firstbattle_saved001.py",
+      "bytes": 6840,
+      "sha256": "0b4a01c4289b8ba058f90417f5063aa8ca7b9d491389854bc64571af529b72a4"
+    },
+    "log": {
+      "file": "outputs/legacy-producer-readable-20261101/saved-tests001.log",
+      "bytes": 1064,
+      "sha256": "62ba67842b12396cc32ccb8e1f875ed22e94e4ed6638899ee9526fd47be82b94"
+    },
+    "exit_code": 0,
+    "pure_test_count": 7
+  },
+  "original_full_functions_ELF_and_symbol_verified": [
+    {
+      "name": "LoginLayer::enterGame()",
+      "va": "0x6f8d54",
+      "bytes": 1356,
+      "sha256": "e737327a38690c22569dffeeac79bdc7ecbfc37efe812dce87f00f60dc278f77"
+    },
+    {
+      "name": "BattleReplay::load(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>> const&)",
+      "va": "0x9d0460",
+      "bytes": 360,
+      "sha256": "dde5cd9df96ffd9bceeb57240eec8435b37a42d8a9bba2de7fef9919c0adc7ea"
+    },
+    {
+      "name": "BattleReplay::loadPlayerInfo(BattlePlayerInfo&, tinyxml2::XMLElement const*)",
+      "va": "0x9d05c8",
+      "bytes": 648,
+      "sha256": "58413a82390c500657114df3ba3266625b8202e52eb78f504ab2035d99beb9f9"
+    },
+    {
+      "name": "BattleReplay::loadRandomInfo(tinyxml2::XMLElement const*)",
+      "va": "0x9d0850",
+      "bytes": 344,
+      "sha256": "c1112695b53b55f98d22a55ad6161af226f73ee69412014a897a351c9d1d8afb"
+    },
+    {
+      "name": "BattleReplay::loadSpecialInfo(tinyxml2::XMLElement const*)",
+      "va": "0x9d09a8",
+      "bytes": 68,
+      "sha256": "2ac42ec0c549337452c132296d27bc0c30dc64fb8a01aa8bf1fa935234cb5113"
+    },
+    {
+      "name": "BattleReplay::loadListStrategy(tinyxml2::XMLElement const*)",
+      "va": "0x9d09ec",
+      "bytes": 268,
+      "sha256": "6b41f1bda9126da9d1e21caba0b0297921ab5af9a3e438b7d4df5893a5d24d02"
+    },
+    {
+      "name": "Card::Card()",
+      "va": "0x9d2a7c",
+      "bytes": 20,
+      "sha256": "4e4fed5422b303fc8b2a35afbc0130b13176db61a07dbd2999e78bbc7aa70d57"
+    },
+    {
+      "name": "Card::makeInfo(int, int, int, int, int, int)",
+      "va": "0x9d2aa4",
+      "bytes": 276,
+      "sha256": "82e14f29b57e5d8baa2db2f2035b74c7c8a29e13f179b0c827f21d958846ca14"
+    }
+  ],
+  "native_literal_bindings": [
+    {
+      "va": "0xee6958",
+      "text": "config/FirstBattle.xml",
+      "bytes_including_NUL": 23,
+      "sha256": "aa231ef0986742d0bdfbba53dfb84848aea3694b9efafabf9c1f2022624e0cbf"
+    },
+    {
+      "va": "0xf15073",
+      "text": "Player1",
+      "bytes_including_NUL": 8,
+      "sha256": "faecc854a02fda0eb2963644b58934b3f48a46f68ab5d01cc84f9dd20868b3b1"
+    },
+    {
+      "va": "0xf1507b",
+      "text": "Player2",
+      "bytes_including_NUL": 8,
+      "sha256": "d395558fcc1ec94825df5ad9c6789f1ac66458eb7611806feb2962af273e87c6"
+    },
+    {
+      "va": "0xf15083",
+      "text": "RandInfo",
+      "bytes_including_NUL": 9,
+      "sha256": "6c04248146b190ed36903f5e7f6a4f618f02f74babf9ac4f570bd5e01d7b7ed0"
+    },
+    {
+      "va": "0xf1508c",
+      "text": "SpecialInfo",
+      "bytes_including_NUL": 12,
+      "sha256": "837032c39e0af702a13ce8ca5c53ef03af56a8209c1ad3fe7e3d9bcedf2f8117"
+    },
+    {
+      "va": "0xf15098",
+      "text": "ListStr",
+      "bytes_including_NUL": 8,
+      "sha256": "0d5ac6e32ba8ca526ec5ce1d844d2a10b368882ac4882d81bac5fbfb9886b562"
+    },
+    {
+      "va": "0xf150a0",
+      "text": "StrategyID",
+      "bytes_including_NUL": 11,
+      "sha256": "de401c7e026ccde05c9c59fcf7574d633adc97616f61fbbd65a62a28615e2b01"
+    },
+    {
+      "va": "0xf150ab",
+      "text": "StrategyLevel",
+      "bytes_including_NUL": 14,
+      "sha256": "3ecf71a9b93c94dddc42061cf236b251120cb962fc3af7687a2333fa27129c66"
+    },
+    {
+      "va": "0xf20be6",
+      "text": "id",
+      "bytes_including_NUL": 3,
+      "sha256": "b1f1e1efa0422888346cb01744e905f325be96a2431ec34557ddc5eb50ef82f8"
+    },
+    {
+      "va": "0xee5b09",
+      "text": "level",
+      "bytes_including_NUL": 6,
+      "sha256": "6716e3831c67895640232f6161bd163d699b36d11df3f6e80130dd2521eb6926"
+    },
+    {
+      "va": "0xf1647e",
+      "text": "star",
+      "bytes_including_NUL": 5,
+      "sha256": "4d4332eb79ea2fd78b7630d028e4fa876d3e411a89a9ac0c8bd3a6bd0666db92"
+    },
+    {
+      "va": "0xefb1f8",
+      "text": "inscription",
+      "bytes_including_NUL": 12,
+      "sha256": "d52ca34b6482cb7ac98b4e5657913f5fde20b04449f5b7ae432058c40ee2ca8a"
+    },
+    {
+      "va": "0xefdb84",
+      "text": "rune",
+      "bytes_including_NUL": 5,
+      "sha256": "0215c1a5198d09851519549875e8219bec2d8b179f929ee8e5310c2889ed2cac"
+    },
+    {
+      "va": "0xf16498",
+      "text": "skin",
+      "bytes_including_NUL": 5,
+      "sha256": "940675fb3e6a75ec841e5197fb36e25c1af8dc3ef6eb9af453ec08694980336e"
+    },
+    {
+      "va": "0xf164a2",
+      "text": "Card",
+      "bytes_including_NUL": 5,
+      "sha256": "fff45e96fe116eb8cc72f73aec22231cceb4d29cbecbeff22c0361956702791e"
+    }
+  ],
+  "counts": {
+    "profiles": 2,
+    "parser_stage_load_calls_including_CP": 4,
+    "parser_CP_pairs": 2,
+    "adapter_additional_load_calls": 2,
+    "conditional_initializations_including_CP": 4,
+    "initialization_CP_pairs": 2,
+    "negative_contexts_failed_closed": 6,
+    "native_battle_steps": 0,
+    "native_battle_ends": 0,
+    "new_full_Prototype_families": 0
+  },
+  "source_scope": {
+    "native_ELF_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "manifest_and_XML": [
+      {
+        "manifest": {
+          "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+          "bytes": 19777,
+          "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+        },
+        "original_xml": {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/FirstBattle.xml",
+          "bytes": 4850,
+          "sha256": "aebe7269f3c7a11d365a7711a67da5cfdf98276a5ccf8c99f6741cf57df7d39b"
+        },
+        "member": "assets/config/FirstBattle.xml"
+      },
+      {
+        "manifest": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+          "bytes": 31908,
+          "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+        },
+        "original_xml": {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/FirstBattle.xml",
+          "bytes": 4850,
+          "sha256": "aebe7269f3c7a11d365a7711a67da5cfdf98276a5ccf8c99f6741cf57df7d39b"
+        },
+        "member": "assets/config/FirstBattle.xml"
+      }
+    ],
+    "actual_Login_UI_policy_verified": false,
+    "server_equivalence_verified": false,
+    "legacy972_execution_ready_changed": false,
+    "formal_data_counts_changed": false
+  },
+  "remaining": [
+    "actual Login/UI Replay selector and default maxTurn policy",
+    "Dialog UI pauses/tutorial controls",
+    "actual player commands after initial empty list",
+    "FirstBattle full-end/live calibration",
+    "972legacy server or other actual CardLevelInfo->Card producer",
+    "legacy270rune sites and authoritative initializationrand history"
+  ],
+  "VM_reexecuted_by_this_QA": false,
+  "new_ADB_UI_account_Git_operations": 0,
+  "independent_review": "pending; not a full-game or actual tutorial-flow acceptance"
+}

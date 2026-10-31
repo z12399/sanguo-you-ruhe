@@ -1,0 +1,221 @@
+{
+  "kind": "typed_original_FirstBattle_XML_producer_readable_spec",
+  "schema_version": 1,
+  "source_identity": "encounter:FirstBattle:/Replay[1]",
+  "producer_kind": "native_configured_Replay_XML_not_legacy_CardLevelInfo",
+  "evidence_status": "original_native_source_producer_readback_passed_conditional_bootstrap_passed",
+  "scope": {
+    "native_ELF_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "manifest_and_XML": [
+      {
+        "manifest": {
+          "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+          "bytes": 19777,
+          "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+        },
+        "original_xml": {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/FirstBattle.xml",
+          "bytes": 4850,
+          "sha256": "aebe7269f3c7a11d365a7711a67da5cfdf98276a5ccf8c99f6741cf57df7d39b"
+        },
+        "member": "assets/config/FirstBattle.xml"
+      },
+      {
+        "manifest": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+          "bytes": 31908,
+          "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+        },
+        "original_xml": {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/FirstBattle.xml",
+          "bytes": 4850,
+          "sha256": "aebe7269f3c7a11d365a7711a67da5cfdf98276a5ccf8c99f6741cf57df7d39b"
+        },
+        "member": "assets/config/FirstBattle.xml"
+      }
+    ],
+    "actual_Login_UI_policy_verified": false,
+    "server_equivalence_verified": false,
+    "legacy972_execution_ready_changed": false,
+    "formal_data_counts_changed": false
+  },
+  "true_static_caller": {
+    "function": "LoginLayer::enterGame()",
+    "callsite": "0x6f8fe0",
+    "filename_literal": "config/FirstBattle.xml",
+    "destination": "Client+0x1908 BattleReplay",
+    "gate": "Client+0x168==0 after earlier positive+0x40 branch; gate names remain raw",
+    "writes_before_load": [
+      "Client+0x168=1",
+      "Client+0x15f4=1"
+    ],
+    "load_return_checked_by_caller": false,
+    "UI_function_executed_in_probe": false
+  },
+  "native_load_return": {
+    "observed": 0,
+    "not_replaced_or_normalized": true,
+    "source_reason": "FirstBattle original XML has no ListStr; loadListStrategy clears its list then returnsfalse; outerload propagatesfalse after constructing prior source fields",
+    "accepted_scope": "exact frozen XML and full readbacks only; no genericfalse-loader success rule"
+  },
+  "typed_transformation": {
+    "BP_mapping": "Player1->Replay+0;Player2->Replay+0x68",
+    "BP_fields": {
+      "level": "+0x1c",
+      "icon": "+0x20",
+      "HP": "+0x24",
+      "StrategyID": "+0x38",
+      "StrategyLevel": "+0x3c",
+      "StrategyStartTurn": "+0x28"
+    },
+    "Card_source": "each Card child: original Card ctor then native makeInfo(id,level,star,inscription,rune,skin)",
+    "missing_sixfield_attribute_policy": "native IntAttribute(key,0), only this true XML producer; not a host default or server/legacy alias",
+    "other_known_fields": "Card ctor clears first60B; native makeInfo writes identity/config fields and clamps star to maxstar; no assertion that native tail4 is padding",
+    "raw_AT_HP": "native Card base getter -> AArch64 SCVTF float32 -> fields+0xc/+0x10",
+    "script_Card603": {
+      "id": 603,
+      "level": 60,
+      "stars": 5,
+      "AT": 1200,
+      "HP": 7500,
+      "native_getMaxLevel": 20,
+      "evolve": 0,
+      "player_legality_inferred": false
+    },
+    "tape": "original loadRandomInfo: r.v copied with STRB;256 exact source bytes, no generated seed or libc rand substitution",
+    "Special": {
+      "Dialog": 21000,
+      "extra_up": [
+        600,
+        601,
+        602
+      ],
+      "extra_down": [
+        604,
+        605,
+        606,
+        607
+      ]
+    },
+    "commands": "empty list after ListStr absent; no source Auto/manual policy invented",
+    "DateTime": "eight original constructor shorts observed0; not a live timestamp"
+  },
+  "conditional_initialization": {
+    "API": "NativeFirstBattle.initialize_configured_firstbattle",
+    "required_route": "conditional_ordinary_false_stats",
+    "max_native_turns": 80,
+    "command_policy": "preserve_original_empty_list_native_default",
+    "state": {
+      "turn_internal": 0,
+      "phase": 0,
+      "current_side": "down",
+      "wall_HP": [
+        25000,
+        25000
+      ],
+      "down_deck": [],
+      "up_deck": [
+        603
+      ],
+      "down_field": [
+        604,
+        605,
+        606,
+        607
+      ],
+      "up_field": [
+        600,
+        601,
+        602
+      ],
+      "strategy_ids": [
+        1,
+        2
+      ],
+      "strategy_levels": [
+        60,
+        60
+      ],
+      "strategy_gates": [
+        0,
+        0
+      ],
+      "RNG_position": 0
+    },
+    "source_card64_vectors_equal_before_original_initPlayers": true,
+    "native_player_ctor_W3_observed": [
+      0,
+      0
+    ],
+    "Dialog_UI_executed": false,
+    "actual_first_Login_initializer_equivalence_claimed": false
+  },
+  "counts": {
+    "profiles": 2,
+    "parser_stage_load_calls_including_CP": 4,
+    "parser_CP_pairs": 2,
+    "adapter_additional_load_calls": 2,
+    "conditional_initializations_including_CP": 4,
+    "initialization_CP_pairs": 2,
+    "negative_contexts_failed_closed": 6,
+    "native_battle_steps": 0,
+    "native_battle_ends": 0,
+    "new_full_Prototype_families": 0
+  },
+  "remaining": [
+    "actual Login/UI Replay selector and default maxTurn policy",
+    "Dialog UI pauses/tutorial controls",
+    "actual player commands after initial empty list",
+    "FirstBattle full-end/live calibration",
+    "972legacy server or other actual CardLevelInfo->Card producer",
+    "legacy270rune sites and authoritative initializationrand history"
+  ],
+  "source_refs": [
+    {
+      "file": "outputs/legacy-producer-readable-20261101/firstbattle-static-cut003.public.json",
+      "bytes": 12703,
+      "sha256": "f84ff3cefb1fe0bcfa5dee558f6c67037ff29df728a9e861d284068efc6497f6"
+    },
+    {
+      "file": "outputs/legacy-producer-readable-20261101/firstbattle-parser-prereg001.public.json",
+      "bytes": 3243,
+      "sha256": "4107c210e35c5ead07aa5474f27664dab86b3bb1953224107637fa33695ad9f9"
+    },
+    {
+      "file": "outputs/legacy-producer-readable-20261101/parser-native-run001/summary.public.json",
+      "bytes": 1045,
+      "sha256": "3b45032e28767577890262c846bd086cc9be459d525a779266077c587ab1cd27"
+    },
+    {
+      "file": "outputs/legacy-producer-readable-20261101/firstbattle-bootstrap-prereg001.public.json",
+      "bytes": 4290,
+      "sha256": "a52a605e9b92470af8abca212d215db14fc5bc7129099b4e093d81d97336e912"
+    },
+    {
+      "file": "outputs/legacy-producer-readable-20261101/bootstrap-native-run001/summary.public.json",
+      "bytes": 1273,
+      "sha256": "8389cd614ebe126abc675080c408e954c8870e8eac5d4060c8c5fd2cf96efae0"
+    },
+    {
+      "file": "outputs/legacy-producer-readable-20261101/draft_native_firstbattle001.py",
+      "bytes": 9878,
+      "sha256": "abe4e5282e06d5d87414432fae39ce78a16d1abf7b9ec9d0b3979e22b1636da8"
+    },
+    {
+      "file": "evidence/native-player-initialization-0433-20261031.json",
+      "bytes": 25748,
+      "sha256": "019d22e58db921aeb47a79029a3c89d5b986617f9706372880c7277d004f6f17"
+    },
+    {
+      "file": "evidence/native-replay-0433-20261031.json",
+      "bytes": 30208,
+      "sha256": "4d0b4c7d38225113fdd02fe82b948aee99280ab638473ad8722046f26d531798"
+    },
+    {
+      "file": "evidence/native-legacy-encounter-producer-static-0433-20261031.json",
+      "bytes": 43155,
+      "sha256": "a35268364b7ea1e2a2f6fdf0aef6344877fb89888b30075ad3d98e0d6735116e"
+    }
+  ],
+  "new_ADB_UI_account_Git_operations": 0
+}

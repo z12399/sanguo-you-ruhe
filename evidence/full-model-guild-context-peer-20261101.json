@@ -1,0 +1,403 @@
+{
+  "kind": "independent_GuildInstance_receiver_context_review",
+  "checked_at_utc": "2026-10-31T18:26:42.548521+00:00",
+  "verdict": "PASS_bounded_receiver_contract_no_blocker",
+  "subjects": [
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-context-manifest001.public.json",
+      "bytes": 2420,
+      "sha256": "dca0adb2b4482888b87a3d76620f7daf33216bd8cf90685c26bec268a75fba32"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-context-QA002.public.json",
+      "bytes": 12738,
+      "sha256": "5d1534761f8cc85a8faa9c6d10f96519e44753680f703a5721c4e87931628d2c"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild_instance_context004.py",
+      "bytes": 18429,
+      "sha256": "00b0204efed7fdc712a0e32e09908eca23b15cca74ea82208bac4bdab0e6565b"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/test_guild_context006.py",
+      "bytes": 14229,
+      "sha256": "17ffc4211c3149ac6c9f35e4ccccb2f86d9f44280da4ce13479cde2b2cbc2907"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-context-spec001.public.json",
+      "bytes": 23435,
+      "sha256": "5652d54c6f925a15fd09feb43706efb0441057c6c3a24947e81569bb4abaf153"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-context-readable001.md",
+      "bytes": 6353,
+      "sha256": "c7b420189a60411bfa93449fa38650db35105bec6534d6fdd952530a9ab5ba6a"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-context-static001.public.json",
+      "bytes": 43355,
+      "sha256": "eed78c723c27b150f30148d67b04bef7410553912ea1e15e411a0062a6434fdb"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/host-delta004.public.json",
+      "bytes": 3583,
+      "sha256": "4db20b608f7672c6ec18ae3647b5eadd0c90279ad8d8d723636642f27d34c44b"
+    }
+  ],
+  "file_ref_checks": {
+    "QA_direct_refs": 49,
+    "unique_recursive_verified": 51,
+    "all_match": true
+  },
+  "native_static_checks": {
+    "full_functions": 14,
+    "anchors": 15,
+    "NUL_literals": 4,
+    "strcasecmp_BL_callsites": 28,
+    "object_symbols": 2,
+    "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "ELF_bytes_dynsym_sizes_BL_targets_all_match": true
+  },
+  "saved_native_checks": {
+    "profiles": [
+      {
+        "profile": "packaged",
+        "config_rows": 6,
+        "request_roundtrips": 6,
+        "negative_cases": 21,
+        "strcasecmp_observations": 1530,
+        "distinct_observed_return_sites": 23,
+        "native_end_cases": 1
+      },
+      {
+        "profile": "runtime_candidate",
+        "config_rows": 6,
+        "request_roundtrips": 6,
+        "negative_cases": 19,
+        "strcasecmp_observations": 1530,
+        "distinct_observed_return_sites": 23,
+        "native_end_cases": 0
+      }
+    ],
+    "distinct_battle_inputs": 1,
+    "ended_runs_including_CP": 2,
+    "saved_result_exact_CP_equal": true,
+    "microsteps_each": 67,
+    "configuration_not_final_runtime_source": {
+      "XML_ID": 1100,
+      "XML_baseHP": 5000000,
+      "XML_bossPos": 4,
+      "response_tuple": [
+        0,
+        7777,
+        222
+      ],
+      "Card220_runtime": [
+        131,
+        222,
+        720
+      ],
+      "enemy_wall_hp": 2500
+    },
+    "actual_native_adapter": {
+      "file": "outputs/boss-mode-producers-20261101/guild_instance_context002.py",
+      "bytes": 17688,
+      "sha256": "fa18d43a44ed3e8e19f3e6a05ca068a95a76a28787fa5b90ea286171275dbc74"
+    },
+    "actual_native_runner": {
+      "file": "outputs/boss-mode-producers-20261101/run_guild_context003.py",
+      "bytes": 11614,
+      "sha256": "2cb43d520d95f3aba54a54fc8d976bd82dde171e30f68e5222748a944b5787e9"
+    }
+  },
+  "pure_review": {
+    "tests": 12,
+    "passed": 12,
+    "reported_test_wall_seconds": 0.107,
+    "executed_current_test_file": {
+      "file": "outputs/boss-mode-producers-20261101/test_guild_context006.py",
+      "bytes": 14229,
+      "sha256": "17ffc4211c3149ac6c9f35e4ccccb2f86d9f44280da4ce13479cde2b2cbc2907"
+    },
+    "VM_instances_created": 0
+  },
+  "semantic_findings": [
+    "request mode10 and request-time Client+15d8 -> request+28 are original-caller bound",
+    "callback independently re-reads Client+15d8; current004 requires this separately instead of inventing temporal equality",
+    "positive row.limitTurn40 doubles to80; row.baseHP/bossPos/Card candidates never substitute finalresponse",
+    "request command610 complete native parse/write byte roundtrip and full response BP/Card64/rune/strategy/RNG/tuple remain required",
+    "current004 UUID/bodyhash and callback-selector composition are host deltas; native002/runner003 results are not relabelled current004",
+    "ASCII strcasecmp is state/window/LR bounded and truly compares; 1530 actual calls/profile,23 observed sites,28 statically allowed sites",
+    "unknown import/wrongID1..6/zero-tests failure sources retained; later successes do not overwrite those failures"
+  ],
+  "limits": [
+    "full Cocos onWeb callback was not run",
+    "response-time selector1101 differing from request1100 has static plus pure-spy evidence only; no new native ended case",
+    "server card/HP/rune/evolve/tape generator, source authentication/same-event association, realaccount legality, scoring/rewards and other14modes remain Unknown",
+    "B and full20-mode completion remain false; no matrix completion increment",
+    "checkpoint equality is complete saved result equality, not allVM memory or per-PC trace",
+    "native runtime_candidate profile has config/codecs/rejections but no distinct newbattle end"
+  ],
+  "actions": {
+    "author_files_modified": false,
+    "new_native_VM": 0,
+    "ADB_UI_account_Git": false
+  },
+  "verified_file_refs": [
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-context-manifest001.public.json",
+      "bytes": 2420,
+      "sha256": "dca0adb2b4482888b87a3d76620f7daf33216bd8cf90685c26bec268a75fba32"
+    },
+    {
+      "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+      "bytes": 19777,
+      "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    {
+      "file": "evidence/native-boss-initialization-0433-20261031.json",
+      "bytes": 139739,
+      "sha256": "1e215a3a65b98f6f568888ab6441c257a52ce660c1cbc6c0038e907e3313cff7"
+    },
+    {
+      "file": "evidence/native-response-producer-0433-20261031.json",
+      "bytes": 179225,
+      "sha256": "6131a14e4cab81730c9cc0ed8d2b681b4deac0a71ae1066f45cf12426834226a"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/7ba694.txt",
+      "bytes": 80629,
+      "sha256": "96b3d282273e0e487d5f3cfb5198fd2f10692f16eebb760b589f91d80951d6f4"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/7c87c0.txt",
+      "bytes": 47947,
+      "sha256": "f73fb9f08dcd1649c83b6f437c8171de29dd06d32d138b164c70a74a098bc220"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/97ae98.txt",
+      "bytes": 4510,
+      "sha256": "bdd8f6ee55d4fa9fd5b9d066c2d0629e9c641efea6488820b41b02924c6b1377"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/a228bc.txt",
+      "bytes": 16448,
+      "sha256": "64cf58cab9e55442c2a7444ba529f532d33cac12e5a8f2ae2845ff0294e69095"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/a22e1c.txt",
+      "bytes": 13439,
+      "sha256": "0fd1a8a7e2662402c31f99173604b4e4eda1ec1c4086f99ed8d09702a4a6a57c"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/a23138.txt",
+      "bytes": 1124,
+      "sha256": "5f04e53fd747b7af0e0ae768cd7142c93ac9c39fc9599e21b61e5f4a35382c57"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/a71a60.txt",
+      "bytes": 513,
+      "sha256": "65decd375b41401f0a6e010a3a41b25d9bf483be7b6b8129c22d3991f92c593e"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/a71a7c.txt",
+      "bytes": 2419,
+      "sha256": "c7ec0d7b8315289a4c87308e047a905e6bb5e2024fbadcaae9bb8d6d705b9421"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/a71b28.txt",
+      "bytes": 1919,
+      "sha256": "6a1609d0cd9ae32bc6ad78a5ceb1c28e1a62b48974608f9a1ac78ef20113b776"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/a71cc0.txt",
+      "bytes": 3443,
+      "sha256": "a08ee76081765f36f08bcb11c6f102b607db2c5825690334ed64a5b571fbf073"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/current-pure004.log",
+      "bytes": 1514,
+      "sha256": "b94665290865f94196ec68d352506269e0495c6d27b90ea595dbbd3862ef4089"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/current-pure005.log",
+      "bytes": 1681,
+      "sha256": "384f510f00ac9e25d0e37a20a30654fc6afb26d669bd06e9083cb2287e16ebda"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/current-pure006.log",
+      "bytes": 1852,
+      "sha256": "9bef39e6df88eb8615ac8eb47c16147c012766faa7349db3f79a55331c267003"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/dependency-pure002.log",
+      "bytes": 827,
+      "sha256": "5980968a27c69a030aa2528e5df6a7159058145cd54d04470daf01f0cad01796"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-context-prereg003.public.json",
+      "bytes": 12464,
+      "sha256": "2a243550b36fb348ccca4fbae251cc0bb626da4f11930301b2ffa645b4c5e013"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-context-readable001.md",
+      "bytes": 6353,
+      "sha256": "c7b420189a60411bfa93449fa38650db35105bec6534d6fdd952530a9ab5ba6a"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-context-spec001.public.json",
+      "bytes": 23435,
+      "sha256": "5652d54c6f925a15fd09feb43706efb0441057c6c3a24947e81569bb4abaf153"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-context-static001.public.json",
+      "bytes": 43355,
+      "sha256": "eed78c723c27b150f30148d67b04bef7410553912ea1e15e411a0062a6434fdb"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run001.stdout.log",
+      "bytes": 2356,
+      "sha256": "d97763b28c8a651966bc36067c16bc5674a5e75c89bb892db0bd093b6b8e4891"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run001/last-receipt.public.json",
+      "bytes": 38108,
+      "sha256": "c7c2943afd65f6e5b4d96fd1eb87771fa88910857b7426a0417ee94b97ef2630"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run001/summary.public.json",
+      "bytes": 3339,
+      "sha256": "f296d591a7f96d7cc95c2e37ab62b9b3e78ec776c02b067223b94f9165daa113"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run002.stdout.log",
+      "bytes": 328,
+      "sha256": "029be3bf75da9a4e71d503a6b943ead2d5548f7252d05df76a4f52d82a8bb715"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run002/last-receipt.public.json",
+      "bytes": 276061,
+      "sha256": "bfc94f10cfeff4ffc7f905db055032f68aadcf73c469dbdf55c74f46342c7332"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run002/summary.public.json",
+      "bytes": 1179,
+      "sha256": "92bb4b58cfc64c54055a48ba0ee0508754424e9b066ed6056834ffb44da74d58"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run003.stdout.log",
+      "bytes": 167,
+      "sha256": "9fbe64e30d95aaf5f355b943eb1e76e23305ef53332b86d124680a55359b84e6"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run003/packaged/configuration.public.json",
+      "bytes": 288540,
+      "sha256": "17bddcc51bfa83181b9ec044137fe0a874fa3a4d62b9dacdcfa354dca059d133"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run003/packaged/request-roundtrips.public.json",
+      "bytes": 9649,
+      "sha256": "6e1100b48d0170b79b93301352435914d4730a1baa90f48c84f833680f11c103"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run003/packaged/response-divergence-and-checkpoint.json.gz",
+      "bytes": 22421,
+      "sha256": "b36d3923e965584f5be622cceb771c6afbef2f93ad78f78c6faf7354bac0a2a7"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run003/runtime_candidate/configuration.public.json",
+      "bytes": 293073,
+      "sha256": "38d1b0a09867cca0b99fde24adbdb0a201f3f8ab306d29f5315040d498d62c65"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run003/runtime_candidate/request-roundtrips.public.json",
+      "bytes": 9649,
+      "sha256": "30478495894342a6292f9ef9a843cc02ef67b1537174a8bfc4d3f5bde8df55af"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run003/summary.public.json",
+      "bytes": 21315,
+      "sha256": "8d598d20bf7bf7f0834f342de8bc626a71f0f478ddb69dec9d1f3ad9b09d83c5"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild_instance_context002.py",
+      "bytes": 17688,
+      "sha256": "fa18d43a44ed3e8e19f3e6a05ca068a95a76a28787fa5b90ea286171275dbc74"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild_instance_context003.py",
+      "bytes": 17900,
+      "sha256": "3498c84e5ea21c9e2e60f28d334ab95245894af0827376690c90f17af7343489"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild_instance_context004.py",
+      "bytes": 18429,
+      "sha256": "00b0204efed7fdc712a0e32e09908eca23b15cca74ea82208bac4bdab0e6565b"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/host-delta004.public.json",
+      "bytes": 3583,
+      "sha256": "4db20b608f7672c6ec18ae3647b5eadd0c90279ad8d8d723636642f27d34c44b"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/mode20-source-inventory001.public.json",
+      "bytes": 905260,
+      "sha256": "b8e56e6f623ccfae76d5726ccece3ec7cd3c2713488a208c457e57b264e36d2a"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/run_guild_context003.py",
+      "bytes": 11614,
+      "sha256": "2cb43d520d95f3aba54a54fc8d976bd82dde171e30f68e5222748a944b5787e9"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/scope001.public.json",
+      "bytes": 33264,
+      "sha256": "55d3080b2bea4e871105542618e66e8919ca3a3a68e6991138e4b3c044e1b683"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/test_dependency002.py",
+      "bytes": 2241,
+      "sha256": "cb081410a77313f1525a32f4026a0ee995cdfd0d39dfed9830f907e7af0160d9"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/test_guild_context004.py",
+      "bytes": 12843,
+      "sha256": "d3299179cd1365f2353e7187bcb54e49405885fcf532a21ec7c2f9956775fd4b"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/test_guild_context005.py",
+      "bytes": 12933,
+      "sha256": "574226b0f4abcad64693b2d459a71f7f562f1fbff2c209dd13ee7f30a6970413"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/test_guild_context006.py",
+      "bytes": 14229,
+      "sha256": "17ffc4211c3149ac6c9f35e4ccccb2f86d9f44280da4ce13479cde2b2cbc2907"
+    },
+    {
+      "file": "src/sanguo/encounter_model.py",
+      "bytes": 38396,
+      "sha256": "af58ea78d15660cefa32bfa960fa4cda4bea5abb3081c2b471c8b11e8d845733"
+    },
+    {
+      "file": "src/sanguo/native_boss.py",
+      "bytes": 14441,
+      "sha256": "60f045d298fe1332a5ea5f904f0725bbc85ded4622851970eaf7c99734532c6a"
+    },
+    {
+      "file": "src/sanguo/native_response.py",
+      "bytes": 28586,
+      "sha256": "142fdd8a380dba81214f22cdc668fe4e1acfed13c2611d1f56d9c7a438a080d9"
+    },
+    {
+      "file": "outputs/boss-mode-producers-20261101/guild-context-QA001.public.json",
+      "bytes": 11303,
+      "sha256": "82e9f99d29c14029e1b98ba5c96e7c860ff25b5cc5d8b5f125a7c54ee88045e6"
+    }
+  ]
+}

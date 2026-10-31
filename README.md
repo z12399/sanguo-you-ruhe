@@ -10,6 +10,8 @@
 
 完整選定族現有[Prototype55修復城牆](docs/native-prototype55-wall-repair.md)及[Prototype206格擋](docs/native-prototype206-block.md)，各通過12項獨立語義審核。55族18個選定ID累計80個接受案例與5次CP；206族11個選定ID新增23個接受案例與3次CP，並明確區分護盾全吸收與格擋減至0的不同受擊回呼。這個2／125不等於全遊戲C或實服驗收完成；[底帳](models/prototype-readable-acceptance-20261101.json)保留其他123族尚未整體驗收的狀態。
 
+[FirstBattle來源](docs/native-firstbattle-source.md)已接通固定原XML的真正Card producer與明示條件出生，保留原load回0；[軍團副本六個context](docs/native-guild-instance.md)已接通request／callback兩時間ID、config回合上限與必填完整response。新增可攜5＋12項純回歸，沒有為移位重跑native。這些只閉合指定來源／接收端，972個legacy及20個boss／mode的server生成、合法性與完整實服仍未完成。
+
 新增[統一查詢入口](docs/evidence-query.md)：`python -m sanguo.query`可連查精確CardID、各星技能、匿名持有快照、敵方raw覆寫與Card／CardPiece取得來源。正式29項規則保持Unknown，旁列9個版本化`native_confirmed`子條款；例如內部turn11→UI6、牌空與判勝順序已有有界證據，不再只留下未知問題。未綁狀態、同族其他技能及整體規則仍不自動升格。
 
 最新接續已取得327張持有卡的完整匿名實例，全部通過原生14欄解析及普通出生數值回查；477張Card／4332個唯一Skill的已載入選定欄位也與候選配置全量吻合。兩場受控魔王試打已完成條件對照，第二場在恢復自動戰鬥前固定預測並同步GitHub：第19回合、雙方城牆0／9960329、六次兵法與可見卡牌AT／HP吻合。這仍不是所有模式、逐事件或伺服端積分公式的整體驗收。見[實例模型](docs/owned-roster.md)及[試打校準](docs/live-boss-calibration.md)。

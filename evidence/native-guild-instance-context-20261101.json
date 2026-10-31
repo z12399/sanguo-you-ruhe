@@ -1,0 +1,778 @@
+{
+  "schema_version": 1,
+  "kind": "GuildInstance_six_context_receiver_spec",
+  "created_at_utc": "2026-10-31T18:20:58.596792+00:00",
+  "status": "native_derived_bounded_receiver_contract_with_explicit_server_inputs",
+  "server_generation_complete": false,
+  "complete_B_layer": false,
+  "complete_mode20_count_increment": 0,
+  "scope": {
+    "inventory20": {
+      "file": "outputs/boss-mode-producers-20261101/mode20-source-inventory001.public.json",
+      "bytes": 905260,
+      "sha256": "b8e56e6f623ccfae76d5726ccece3ec7cd3c2713488a208c457e57b264e36d2a"
+    },
+    "selected_resource": "GuildInstanceLevelInfo",
+    "selected_IDs": [
+      1100,
+      1101,
+      1102,
+      1103,
+      1104,
+      1105
+    ],
+    "config_manifests": [
+      {
+        "name": "packaged",
+        "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+      },
+      {
+        "name": "runtime_candidate",
+        "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+      }
+    ],
+    "raw_native_ELF_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "server_or_active_searchpath_equivalence_verified": false
+  },
+  "source_epochs": {
+    "actual_native_adapter": {
+      "file": "evidence/native-guild-instance-fixtures/native-adapter002.py",
+      "bytes": 17688,
+      "sha256": "fa18d43a44ed3e8e19f3e6a05ca068a95a76a28787fa5b90ea286171275dbc74"
+    },
+    "actual_native_runner": {
+      "file": "outputs/boss-mode-producers-20261101/run_guild_context003.py",
+      "bytes": 11614,
+      "sha256": "2cb43d520d95f3aba54a54fc8d976bd82dde171e30f68e5222748a944b5787e9"
+    },
+    "actual_native_prereg": {
+      "file": "outputs/boss-mode-producers-20261101/guild-context-prereg003.public.json",
+      "bytes": 12464,
+      "sha256": "2a243550b36fb348ccca4fbae251cc0bb626da4f11930301b2ffa645b4c5e013"
+    },
+    "actual_native_run": {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run003/summary.public.json",
+      "bytes": 21315,
+      "sha256": "8d598d20bf7bf7f0834f342de8bc626a71f0f478ddb69dec9d1f3ad9b09d83c5"
+    },
+    "current_adapter": {
+      "file": "src/sanguo/native_guild_instance.py",
+      "bytes": 18429,
+      "sha256": "00b0204efed7fdc712a0e32e09908eca23b15cca74ea82208bac4bdab0e6565b"
+    },
+    "current_pure_tests": {
+      "file": "tests/test_native_guild_instance.py",
+      "bytes": 14135,
+      "sha256": "4971ccce60107e84b150d1faa2298d7ad76a27bc916f06c423638e37a00a55e1"
+    },
+    "current_pure_log": {
+      "file": "outputs/native-guild-instance-promotion-20261101/formal-pure001.log",
+      "bytes": 1943,
+      "sha256": "85af43927423989470be735f29fbf7ba8289553a3264bb1e32d0ce9b61c89a7b"
+    },
+    "current_adapter_reexecuted_in_native_VM": false,
+    "actual_native_adapter_original_locator": {
+      "file": "outputs/boss-mode-producers-20261101/guild_instance_context002.py",
+      "bytes": 17688,
+      "sha256": "fa18d43a44ed3e8e19f3e6a05ca068a95a76a28787fa5b90ea286171275dbc74"
+    },
+    "historical_ignored_pure_tests": {
+      "file": "outputs/boss-mode-producers-20261101/test_guild_context006.py",
+      "bytes": 14229,
+      "sha256": "17ffc4211c3149ac6c9f35e4ccccb2f86d9f44280da4ce13479cde2b2cbc2907"
+    },
+    "historical_ignored_pure_log": {
+      "file": "outputs/boss-mode-producers-20261101/current-pure006.log",
+      "bytes": 1852,
+      "sha256": "9bef39e6df88eb8615ac8eb47c16147c012766faa7349db3f79a55331c267003"
+    }
+  },
+  "native_source": {
+    "file": "evidence/native-guild-instance-context-layout-0433-20261101.json",
+    "bytes": 43355,
+    "sha256": "eed78c723c27b150f30148d67b04bef7410553912ea1e15e411a0062a6434fdb"
+  },
+  "current_host_delta": {
+    "file": "outputs/boss-mode-producers-20261101/host-delta004.public.json",
+    "bytes": 3583,
+    "sha256": "4db20b608f7672c6ec18ae3647b5eadd0c90279ad8d8d723636642f27d34c44b"
+  },
+  "source_transform": [
+    {
+      "from": "request-time Client15f0==10 and Client15d8",
+      "to": "MessageGuildInstanceStart nativecommand610, field+28",
+      "source_PC": "7bab1c..7bab3c",
+      "status": "static_original_caller_and_native_request_codec"
+    },
+    {
+      "from": "actual complete request body",
+      "to": "ownedrequest token withfullroundtrip, rawu16+20/rawi32+24/preserved selectedID",
+      "status": "12 nativecodecs, currenttokenidentity strengthened bypuretest"
+    },
+    {
+      "from": "callback-time Client15d8",
+      "to": "GuildInstanceConfig.getInstanceById -> selected+38limitTurn",
+      "source_PC": "7c8a34..7c8a44",
+      "status": "staticcaller +12 nativeconfigrow checks; currentcallback inputexplicit required"
+    },
+    {
+      "from": "positive selectedlimitTurn40",
+      "to": "signed32 leftshift1 -> originalsetMaxTurn80",
+      "source_PC": "7c8a44..7c8a58",
+      "status": "native setter andprestart readbacks; allsix selectedrowspositive40"
+    },
+    {
+      "from": "actual parsed response14/18/1c",
+      "to": "initPlayers position/gate/HP; HPBase override, notMaxHP",
+      "source_PC": "7c8a04..7c8a18",
+      "status": "existingfrozen initializer plusnewdivergence input"
+    },
+    {
+      "from": "actual parsed responseBP1f0 /Cards238 /RNG258",
+      "to": "runtime enemy full64B Cardvector, BP fields/strategy and tape",
+      "status": "existingfrozen parser/readback plusnewCard220/rune6756case"
+    }
+  ],
+  "native_configuration_readbacks": [
+    {
+      "profile": "packaged",
+      "rows": [
+        {
+          "selected_config_ID": 1100,
+          "native_fields": {
+            "id": 1100,
+            "limitTurn": 40,
+            "baseHP": 5000000,
+            "bossPos": 4
+          },
+          "native_max_turns": 80,
+          "source": {
+            "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "member_bytes": 8513,
+            "member_sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[1]"
+          },
+          "XML_baseHP_not_response_HP": true,
+          "XML_bossPos_not_response_position": true
+        },
+        {
+          "selected_config_ID": 1101,
+          "native_fields": {
+            "id": 1101,
+            "limitTurn": 40,
+            "baseHP": 7500000,
+            "bossPos": 4
+          },
+          "native_max_turns": 80,
+          "source": {
+            "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "member_bytes": 8513,
+            "member_sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[2]"
+          },
+          "XML_baseHP_not_response_HP": true,
+          "XML_bossPos_not_response_position": true
+        },
+        {
+          "selected_config_ID": 1102,
+          "native_fields": {
+            "id": 1102,
+            "limitTurn": 40,
+            "baseHP": 10000000,
+            "bossPos": 4
+          },
+          "native_max_turns": 80,
+          "source": {
+            "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "member_bytes": 8513,
+            "member_sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[3]"
+          },
+          "XML_baseHP_not_response_HP": true,
+          "XML_bossPos_not_response_position": true
+        },
+        {
+          "selected_config_ID": 1103,
+          "native_fields": {
+            "id": 1103,
+            "limitTurn": 40,
+            "baseHP": 15000000,
+            "bossPos": 4
+          },
+          "native_max_turns": 80,
+          "source": {
+            "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "member_bytes": 8513,
+            "member_sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[4]"
+          },
+          "XML_baseHP_not_response_HP": true,
+          "XML_bossPos_not_response_position": true
+        },
+        {
+          "selected_config_ID": 1104,
+          "native_fields": {
+            "id": 1104,
+            "limitTurn": 40,
+            "baseHP": 20000000,
+            "bossPos": 0
+          },
+          "native_max_turns": 80,
+          "source": {
+            "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "member_bytes": 8513,
+            "member_sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[5]"
+          },
+          "XML_baseHP_not_response_HP": true,
+          "XML_bossPos_not_response_position": true
+        },
+        {
+          "selected_config_ID": 1105,
+          "native_fields": {
+            "id": 1105,
+            "limitTurn": 40,
+            "baseHP": 50000000,
+            "bossPos": 0
+          },
+          "native_max_turns": 80,
+          "source": {
+            "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "member_bytes": 8513,
+            "member_sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[6]"
+          },
+          "XML_baseHP_not_response_HP": true,
+          "XML_bossPos_not_response_position": true
+        }
+      ],
+      "absent_IDs_return0": {
+        "0": 0,
+        "7": 0
+      }
+    },
+    {
+      "profile": "runtime_candidate",
+      "rows": [
+        {
+          "selected_config_ID": 1100,
+          "native_fields": {
+            "id": 1100,
+            "limitTurn": 40,
+            "baseHP": 5000000,
+            "bossPos": 4
+          },
+          "native_max_turns": 80,
+          "source": {
+            "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "member_bytes": 8513,
+            "member_sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[1]"
+          },
+          "XML_baseHP_not_response_HP": true,
+          "XML_bossPos_not_response_position": true
+        },
+        {
+          "selected_config_ID": 1101,
+          "native_fields": {
+            "id": 1101,
+            "limitTurn": 40,
+            "baseHP": 7500000,
+            "bossPos": 4
+          },
+          "native_max_turns": 80,
+          "source": {
+            "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "member_bytes": 8513,
+            "member_sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[2]"
+          },
+          "XML_baseHP_not_response_HP": true,
+          "XML_bossPos_not_response_position": true
+        },
+        {
+          "selected_config_ID": 1102,
+          "native_fields": {
+            "id": 1102,
+            "limitTurn": 40,
+            "baseHP": 10000000,
+            "bossPos": 4
+          },
+          "native_max_turns": 80,
+          "source": {
+            "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "member_bytes": 8513,
+            "member_sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[3]"
+          },
+          "XML_baseHP_not_response_HP": true,
+          "XML_bossPos_not_response_position": true
+        },
+        {
+          "selected_config_ID": 1103,
+          "native_fields": {
+            "id": 1103,
+            "limitTurn": 40,
+            "baseHP": 15000000,
+            "bossPos": 4
+          },
+          "native_max_turns": 80,
+          "source": {
+            "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "member_bytes": 8513,
+            "member_sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[4]"
+          },
+          "XML_baseHP_not_response_HP": true,
+          "XML_bossPos_not_response_position": true
+        },
+        {
+          "selected_config_ID": 1104,
+          "native_fields": {
+            "id": 1104,
+            "limitTurn": 40,
+            "baseHP": 20000000,
+            "bossPos": 0
+          },
+          "native_max_turns": 80,
+          "source": {
+            "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "member_bytes": 8513,
+            "member_sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[5]"
+          },
+          "XML_baseHP_not_response_HP": true,
+          "XML_bossPos_not_response_position": true
+        },
+        {
+          "selected_config_ID": 1105,
+          "native_fields": {
+            "id": 1105,
+            "limitTurn": 40,
+            "baseHP": 50000000,
+            "bossPos": 0
+          },
+          "native_max_turns": 80,
+          "source": {
+            "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+            "member": "assets/config/GuildInstanceLevelInfo.xml",
+            "member_bytes": 8513,
+            "member_sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc",
+            "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[6]"
+          },
+          "XML_baseHP_not_response_HP": true,
+          "XML_bossPos_not_response_position": true
+        }
+      ],
+      "absent_IDs_return0": {
+        "0": 0,
+        "7": 0
+      }
+    }
+  ],
+  "input_contract": {
+    "request": "Complete uncompressedbody includingcommand610, mode_selector exactlyint10, ownedlocaltoken; no publicname/UID field inferred fromheader.",
+    "callback": "Separate response_time_selected_config_ID in the loaded six actualIDset. Missing value is an error; equality withrequest is not assumed.",
+    "response": "Owned native guild_instance_start parsedcompletebody, successresult, exactroundtrip, finiteCardfloats andnonempty1..100 tape, required3tuple; finalserver data never generated here.",
+    "player": "Explicitowned Cardpointers, playerwallHP andstrategy throughunchangedNativeResponse/nativecore. Noaccountlegality claim.",
+    "provenance": "Exact bounded kind/source_ref; syntheticpair cannot be relabelled external. Externalpair/source authenticity andeventassociation remaincallerassertions.",
+    "bypass": "Generic initialize_battle/initialize_from_response rejected; maxturn not caller-overridable in this receiver path."
+  },
+  "libc_dependency": {
+    "name": "strcasecmp",
+    "scope": "ASCII C strings only; manualA-Z folding, prefix/NUL/signed order; nonASCII prefix and nonmatchingcaller/loadingphase failclosed",
+    "original_consumer": "GeneralRewardInfo.load0xa8a9cc, exactly28BLcallsites toPLT6871d0",
+    "actual_inputs": [
+      {
+        "profile": "packaged",
+        "calls": 1530,
+        "left_XML_tag_domain": [
+          "Card",
+          "CardEvolvePill",
+          "CardPiece",
+          "Contribute",
+          "Gold",
+          "GuildStone",
+          "GuildWood",
+          "Inscription",
+          "Money",
+          "Pool",
+          "Token"
+        ],
+        "right_type_literal_domain": [
+          "AP",
+          "Card",
+          "CardEvolvePill",
+          "CardPiece",
+          "Contribute",
+          "Crystal",
+          "Dragon",
+          "Exp",
+          "Ganoderma",
+          "Ginseng",
+          "Gold",
+          "GuildStone",
+          "GuildWood",
+          "Honor",
+          "Inscription",
+          "Jade",
+          "Money",
+          "Pool",
+          "Strategy",
+          "StrategyPiece",
+          "Ticket",
+          "Tiger",
+          "Token"
+        ],
+        "allowed_original_return_VAs": [
+          "0xa8a9f8",
+          "0xa8aa10",
+          "0xa8aa28",
+          "0xa8aa40",
+          "0xa8aa58",
+          "0xa8aa70",
+          "0xa8aa88",
+          "0xa8aaa0",
+          "0xa8aab8",
+          "0xa8aad0",
+          "0xa8aae8",
+          "0xa8ab00",
+          "0xa8ab18",
+          "0xa8ab30",
+          "0xa8ab48",
+          "0xa8ab60",
+          "0xa8ab78",
+          "0xa8ab90",
+          "0xa8aba8",
+          "0xa8abc0",
+          "0xa8abd8",
+          "0xa8abf0",
+          "0xa8ac08"
+        ],
+        "all_ASCII": true
+      },
+      {
+        "profile": "runtime_candidate",
+        "calls": 1530,
+        "left_XML_tag_domain": [
+          "Card",
+          "CardEvolvePill",
+          "CardPiece",
+          "Contribute",
+          "Gold",
+          "GuildStone",
+          "GuildWood",
+          "Inscription",
+          "Money",
+          "Pool",
+          "Token"
+        ],
+        "right_type_literal_domain": [
+          "AP",
+          "Card",
+          "CardEvolvePill",
+          "CardPiece",
+          "Contribute",
+          "Crystal",
+          "Dragon",
+          "Exp",
+          "Ganoderma",
+          "Ginseng",
+          "Gold",
+          "GuildStone",
+          "GuildWood",
+          "Honor",
+          "Inscription",
+          "Jade",
+          "Money",
+          "Pool",
+          "Strategy",
+          "StrategyPiece",
+          "Ticket",
+          "Tiger",
+          "Token"
+        ],
+        "allowed_original_return_VAs": [
+          "0xa8a9f8",
+          "0xa8aa10",
+          "0xa8aa28",
+          "0xa8aa40",
+          "0xa8aa58",
+          "0xa8aa70",
+          "0xa8aa88",
+          "0xa8aaa0",
+          "0xa8aab8",
+          "0xa8aad0",
+          "0xa8aae8",
+          "0xa8ab00",
+          "0xa8ab18",
+          "0xa8ab30",
+          "0xa8ab48",
+          "0xa8ab60",
+          "0xa8ab78",
+          "0xa8ab90",
+          "0xa8aba8",
+          "0xa8abc0",
+          "0xa8abd8",
+          "0xa8abf0",
+          "0xa8ac08"
+        ],
+        "all_ASCII": true
+      }
+    ],
+    "pre_native_dependency_tests": {
+      "source": {
+        "file": "outputs/boss-mode-producers-20261101/test_dependency002.py",
+        "bytes": 2241,
+        "sha256": "cb081410a77313f1525a32f4026a0ee995cdfd0d39dfed9830f907e7af0160d9"
+      },
+      "log": {
+        "file": "outputs/boss-mode-producers-20261101/dependency-pure002.log",
+        "bytes": 827,
+        "sha256": "5980968a27c69a030aa2528e5df6a7159058145cd54d04470daf01f0cad01796"
+      },
+      "test_count": 6,
+      "seconds": 0.058,
+      "independent_C_runtime_ASCII_pair_comparisons": 16384
+    },
+    "new_game_mechanic_coverage": false
+  },
+  "new_native_evidence": {
+    "summary": {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run003/summary.public.json",
+      "bytes": 21315,
+      "sha256": "8d598d20bf7bf7f0834f342de8bc626a71f0f478ddb69dec9d1f3ad9b09d83c5"
+    },
+    "config_rows": 12,
+    "request_complete_roundtrips": 12,
+    "negative_inputs": 40,
+    "distinct_divergence_battle_inputs": 1,
+    "native_ends": 2,
+    "full_saved_result_checkpoint_equal": true,
+    "microsteps_each": 67,
+    "max_native_turns": 80,
+    "claim_not_full_VM_memory_or_PC_trace": true
+  },
+  "new_pure_evidence": {
+    "source": {
+      "file": "outputs/boss-mode-producers-20261101/test_guild_context006.py",
+      "bytes": 14229,
+      "sha256": "17ffc4211c3149ac6c9f35e4ccccb2f86d9f44280da4ce13479cde2b2cbc2907"
+    },
+    "log": {
+      "file": "outputs/boss-mode-producers-20261101/current-pure006.log",
+      "bytes": 1852,
+      "sha256": "9bef39e6df88eb8615ac8eb47c16147c012766faa7349db3f79a55331c267003"
+    },
+    "tests": 12,
+    "seconds": 0.073,
+    "scope": "Saved data/source checks plus currenthostUUID/bodyhash/callbackID validation and nativeparentinput-equivalence; no newnativeexecution."
+  },
+  "concrete_divergence": {
+    "source": {
+      "file": "evidence/native-guild-instance-fixtures/accepted-divergence-and-CP.json.gz",
+      "bytes": 22421,
+      "sha256": "b36d3923e965584f5be622cceb771c6afbef2f93ad78f78c6faf7354bac0a2a7"
+    },
+    "selected_config_ID": 1100,
+    "XML_candidate": {
+      "bossPos": 4,
+      "baseHP": 5000000,
+      "Card_count": 5,
+      "Card_IDs": [
+        521,
+        521,
+        521,
+        521,
+        520
+      ]
+    },
+    "explicit_response": {
+      "position": 0,
+      "gate": 7777,
+      "HP": 222,
+      "Card_count": 1,
+      "Card_IDs": [
+        220
+      ],
+      "rune": 6756,
+      "side_HP": 2500
+    },
+    "runtime_before_start": {
+      "CardID": 220,
+      "AT": 131,
+      "HP": 222,
+      "HPBase": 222,
+      "MaxHP": 720,
+      "skills_retained": [
+        950,
+        876,
+        953,
+        6756
+      ]
+    },
+    "not_inferred": "No claimedrealserverGuildInstance composition/HP/ownership/equipmentlegality; all differing values intentionallysynthetic.",
+    "original_locator": {
+      "file": "outputs/boss-mode-producers-20261101/guild-native-run003/packaged/response-divergence-and-checkpoint.json.gz",
+      "bytes": 22421,
+      "sha256": "b36d3923e965584f5be622cceb771c6afbef2f93ad78f78c6faf7354bac0a2a7"
+    }
+  },
+  "historical_failures": [
+    {
+      "source": {
+        "file": "outputs/boss-mode-producers-20261101/guild-native-run001/summary.public.json",
+        "bytes": 3339,
+        "sha256": "f296d591a7f96d7cc95c2e37ab62b9b3e78ec776c02b067223b94f9165daa113"
+      },
+      "reason": "Unknownstrcasecmp import failed beforemode rows/context/battle; nativeVM unusable, no resultaccepted."
+    },
+    {
+      "source": {
+        "file": "outputs/boss-mode-producers-20261101/guild-native-run002/summary.public.json",
+        "bytes": 1179,
+        "sha256": "92bb4b58cfc64c54055a48ba0ee0508754424e9b066ed6056834ffb44da74d58"
+      },
+      "reason": "Native configloaded1100..1105 correctly; runnerwrongordinal1..6expectation failed beforefirstrequest. Old6 readbacks preserved asfailedrun evidence, notadditional acceptedcoverage."
+    },
+    {
+      "source": {
+        "file": "outputs/boss-mode-producers-20261101/test_guild_context004.py",
+        "bytes": 12843,
+        "sha256": "d3299179cd1365f2353e7187bcb54e49405885fcf532a21ec7c2f9956775fd4b"
+      },
+      "log": {
+        "file": "outputs/boss-mode-producers-20261101/current-pure004.log",
+        "bytes": 1514,
+        "sha256": "b94665290865f94196ec68d352506269e0495c6d27b90ea595dbbd3862ef4089"
+      },
+      "reason": "Pureharness cls.run dictshadowed unittest.run, no tests completed.005renamed tosaved_run andpassed11;006adds old/currentstable-selector equivalence,passed12."
+    }
+  ],
+  "remaining_server_dependencies": [
+    "Real finalresponseBP/Card14/rune/evolve/HP/tuple/tape for anycurrentserverevent",
+    "Callback-time selectedID andrequest/response temporalassociation fromactualsource",
+    "Serverconfigchoice/calendar/scaling andmodeHPgenerator",
+    "Modeadditional effects,score/reward/serverfinalization,accountlegality",
+    "SpecialBoss12 andGuildBoss2 contextbindings remainseparate; no extrapolation fromthese6"
+  ],
+  "outside_selected_source": [
+    "Hypothetical nonpositive/overflowlimitTurn andduplicateconfigurationID files",
+    "Malformedrequests outside boundedbody orsemanticmeaning ofu16+20/i32+24",
+    "CallingfullCocosUIonWebcallback inVM; thisadapter composes provenoriginalnativehelpers andstrictABIinputs"
+  ],
+  "operations": {
+    "ADB": false,
+    "UI": false,
+    "Git": false,
+    "real_process_or_account": false,
+    "frozen_core_files_changed": false
+  },
+  "formal_promotion": {
+    "created_at_utc": "2026-10-31T18:35:38.472576+00:00",
+    "source_receipt": {
+      "file": "outputs/boss-mode-producers-20261101/guild-context-spec001.public.json",
+      "bytes": 23435,
+      "sha256": "5652d54c6f925a15fd09feb43706efb0441057c6c3a24947e81569bb4abaf153"
+    },
+    "authorized_mapping": {
+      "file": "outputs/boss-mode-producers-20261101/formal-promotion-plan001.public.json",
+      "bytes": 4155,
+      "sha256": "0a8d84be112d86c7e1ececa4fa5d1efbb6d3c197f0dde7457c050deb4fd76fbd"
+    },
+    "pre_promotion_independent_peer": {
+      "file": "outputs/guild-instance-context-peer-20261101/independent-review001.public.json",
+      "bytes": 16262,
+      "sha256": "b5e8fe31a4218ea6c22006d53821ca904535fe1e1b86e8d5a875e1c33e72c5e8"
+    },
+    "exact_copies": [
+      {
+        "prior": {
+          "file": "outputs/boss-mode-producers-20261101/guild_instance_context004.py",
+          "bytes": 18429,
+          "sha256": "00b0204efed7fdc712a0e32e09908eca23b15cca74ea82208bac4bdab0e6565b"
+        },
+        "formal": {
+          "file": "src/sanguo/native_guild_instance.py",
+          "bytes": 18429,
+          "sha256": "00b0204efed7fdc712a0e32e09908eca23b15cca74ea82208bac4bdab0e6565b"
+        }
+      },
+      {
+        "prior": {
+          "file": "outputs/boss-mode-producers-20261101/guild-context-static001.public.json",
+          "bytes": 43355,
+          "sha256": "eed78c723c27b150f30148d67b04bef7410553912ea1e15e411a0062a6434fdb"
+        },
+        "formal": {
+          "file": "evidence/native-guild-instance-context-layout-0433-20261101.json",
+          "bytes": 43355,
+          "sha256": "eed78c723c27b150f30148d67b04bef7410553912ea1e15e411a0062a6434fdb"
+        }
+      },
+      {
+        "prior": {
+          "file": "outputs/boss-mode-producers-20261101/guild_instance_context002.py",
+          "bytes": 17688,
+          "sha256": "fa18d43a44ed3e8e19f3e6a05ca068a95a76a28787fa5b90ea286171275dbc74"
+        },
+        "formal": {
+          "file": "evidence/native-guild-instance-fixtures/native-adapter002.py",
+          "bytes": 17688,
+          "sha256": "fa18d43a44ed3e8e19f3e6a05ca068a95a76a28787fa5b90ea286171275dbc74"
+        }
+      },
+      {
+        "prior": {
+          "file": "outputs/boss-mode-producers-20261101/guild-native-run003/packaged/response-divergence-and-checkpoint.json.gz",
+          "bytes": 22421,
+          "sha256": "b36d3923e965584f5be622cceb771c6afbef2f93ad78f78c6faf7354bac0a2a7"
+        },
+        "formal": {
+          "file": "evidence/native-guild-instance-fixtures/accepted-divergence-and-CP.json.gz",
+          "bytes": 22421,
+          "sha256": "b36d3923e965584f5be622cceb771c6afbef2f93ad78f78c6faf7354bac0a2a7"
+        }
+      }
+    ],
+    "derived_fixture": {
+      "file": "evidence/native-guild-instance-fixtures/config-and-request-records.json",
+      "bytes": 588473,
+      "sha256": "415778fedb7df521b073210cfc3c570bb6bfd590aaceb9f2c23407b5d9fc4209"
+    },
+    "current_documentation": {
+      "file": "docs/native-guild-instance.md",
+      "bytes": 7490,
+      "sha256": "db1f2bd858db95466134ad02acbdc2eaffd534e0d168b083ad82c8d67e00d144"
+    },
+    "current_tests": {
+      "file": "tests/test_native_guild_instance.py",
+      "bytes": 14135,
+      "sha256": "4971ccce60107e84b150d1faa2298d7ad76a27bc916f06c423638e37a00a55e1"
+    },
+    "derivation": "Runtime module, historical adapter002, static layout and raw gzip are exact copies. Test changes only import/path/fixture access; extracted records preserve original values. Documentation and this receipt rebind formal locators and explicitly retain prior source epochs.",
+    "historical_new_pure_evidence_not_relabelled": true,
+    "native_VM_or_battle_reexecuted": false,
+    "formal_import_and_12_pure_result": {
+      "file": "outputs/native-guild-instance-promotion-20261101/formal-regression001.public.json",
+      "bytes": 995,
+      "sha256": "18327e7f4ab6fa1e73bd4ff244b53a68ea86ffd9ddbf58b4e6a4d4efc482396c"
+    },
+    "scope_unchanged": {
+      "server_generation_complete": false,
+      "complete_B_layer": false,
+      "complete_mode20_count_increment": 0
+    }
+  }
+}
