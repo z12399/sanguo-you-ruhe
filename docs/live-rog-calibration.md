@@ -81,3 +81,8 @@ context持續標示 `DerivedVerified=False`、`server_response_received_verified
 ## 第二場地牢條件預測（2026-10-31）
 
 新增[第二場地牢條件預測](live-rog-stage002-conditional.md)：預測先推送後，實際UI12勝利、城牆16843／2130、四場位AT／HP與四次兵法序列吻合。遊戲自然停在首個兵法點後才按Auto，字面不中斷政策未成立；max80未成功實讀、完整G仍未通過。成功後觀察到進度0→1及下一關銘文popup，尚未選取銘文。完整[來源、失敗與獨立審核](../evidence/live-rog-stage002-calibration-20261031.json)另批保存，不回寫前戰或第一場posthoc的截止點。
+
+
+## 地牢銘文候選有源模型（2026-10-31）
+
+新增[地牢銘文候選模型](live-rog-inscription-choice.md)：唯讀取得五個Inscription ID並由原生consumer接回名稱與技能配置；首份torn保留、第二份穩定。第一項修葺4顯示1040，尚未確認或賦予，未操作主帳既有銘文；1618／1620／1621的候選與模式池路徑仍與server產生器及實際效果驗收分開。[來源與整合](../evidence/full-model-rog-inscription-choice-integration-20261031.json)保留失敗、靜態／純測試與實讀各自截止點。

@@ -24,6 +24,8 @@
 
 新增[一般關卡context綁定](ordinary-context.md)：以真正開戰的Story ID與Difficulty零基索引，嚴格對回兩份配置各552個既有encounter來源及原XML片段。10項純測試與1104個來源身分回查通過；這只閉合來源身分，XML到最終敵Card、rune、初始化抽樣及server response關聯仍未知，972個legacy關卡未因此解除阻擋。
 
+新增[地牢銘文候選模型](live-rog-inscription-choice.md)：唯讀取得五個Inscription ID並由原生consumer接回名稱與技能配置；首份torn保留、第二份穩定。第一項修葺4顯示1040，尚未確認或賦予，未操作主帳既有銘文；1618／1620／1621的候選與模式池路徑仍與server產生器及實際效果驗收分開。
+
 審計日期：2026-10-31。範圍是凍結0.43.3／102 XML與現有程式，不代表0.43.3.18熱更新或伺服器完整規則。機器可讀矩陣見[全域差距審計](../evidence/full-model-gap-audit-20261031.json)；既有可運算案例見[可執行模型](executable-model.md)，原生依據見[機制證據](native-battle-mechanics.md)。
 
 本契約涵蓋全快照的472筆卡牌模板、4,261筆技能及125個Prototype族。472含同名、敵方、召喚及特殊記錄，不能當作472名玩家可用武將。原始type代碼0／2／3分別有194／32／246筆，角色分類仍須來源綁定。
