@@ -92,11 +92,13 @@ class ManifestReadableGameQuery(ReadableGameQuery):
   for item in additional:
    require(isinstance(item,dict)and set(item)=={'prototype','source','configuration_manifests','independent_review','selection_mode','source_policy_evidence'},'unsupported_additional_family_binding_fields')
    prototype=item['prototype'];require(type(prototype)is int and prototype not in additions and prototype not in self.parent_readable.accepted,'invalid_duplicate_or_parent_additional_family')
-   # This registry currently supports the independently accepted C64 schema.
+   # Explicit independent C64 and C240 schemas share this single registry.
    # Future typed handlers go here; no new wrapper layer or name-based guess.
-   require(prototype==64 and item['selection_mode']==domains.MODE,'unsupported_additional_family_mode')
+   require(type(item['selection_mode'])is str,'unsupported_additional_family_mode')
+   selector=(prototype,item['selection_mode'])
+   require(selector in domains.DOMAIN_HANDLERS,'unsupported_additional_family_mode')
    descriptor={'schema_version':'1.1-readable-per-manifest','kind':'per_manifest_selected_definition_descriptor',**deepcopy(item)}
-   domain=domains.domains_from_descriptor(root,descriptor);domain.validate_catalog(catalog)
+   domain=domains.DOMAIN_HANDLERS[selector](root,descriptor);domain.validate_catalog(catalog)
    additions[prototype]={'binding':deepcopy(item),'domain':domain}
   self.readable=CombinedReadableIndex(self.parent_readable,ledger,additions,catalog)
   self.manifest_extension_bindings=deepcopy(binding);self.manifest_extension_source={'file':bindings_path,'bytes':len(raw),'sha256':sha256(raw).hexdigest()}

@@ -1,3 +1,44 @@
+# 完整 selected 規格與每版本來源查詢
+
+目前 `python -m sanguo.query` 使用 [bindings-v4](../models/native-readable-query-bindings-20261101-v4.json)，固定綁定 [immutable ledger-v5](../models/prototype-readable-acceptance-20261101-v5.json)。完整 selected-family 為 **5／125**：55、64、206、207、240；完整 C 與 A–H 仍未驗收。
+
+| 目前適用範圍 | 原包 manifest | 快取候選 manifest |
+| --- | ---: | ---: |
+| 原三族55／206／207 | 77 IDs | 77 IDs |
+| C64 | 52 IDs | 54 IDs |
+| C240 | 4 IDs | 4 IDs |
+| 五族當版本適用 | 133 IDs | 135 IDs |
+| 五族 distinct ID 聯集 | 135 | 135 |
+
+135是跨兩份 manifest 的索引聯集。6623、7063僅在快取候選有 C64 配置；原包回具體 Unknown 且不補 configuration。其他120族仍 Unknown。完整 spec 原樣保留兩版 rows，另外列目前 manifest 適用 IDs，不刪列求交集或用聯集補另一版本。
+
+## 豪氣240的有型別接點
+
+[240 descriptor](../models/prototype240-manifest-selection-0433-v1.json)只連接兩版的176、2200、3221、6756及已接受的[完整規格](../models/prototype240-readable-spec-0433-v1.json)／[獨立完整 peer](../evidence/native-prototype240-full-selected-review-20261101.json)。原始字串 id／prototype、attributes、children、params={}與來源 node 都保留，只附內部 identity／children 別名。3221的 Name與Description仍空；NE「豪气」沒有被補成可見名稱。
+
+豪氣的簡短 exec 並非 noop，抵抗判斷在同步 onTrigger；查詢呈現的是完整機制規格與精確來源範圍。240的 ELF 由其接受 spec 的明示 scope 讀取，policy ref 就是該 exact spec；C64沿用它已接受的[歷史來源 policy](../evidence/native-prototype64-prior-partial-source-20261101.json)。缺少欄位時不以另一族或常數補值。
+
+兩族仍在同一 [typed-domain registry](../src/sanguo/manifest_domains.py)，由一層 [composition](../src/sanguo/manifest_readable_query.py)直接使用固定 query3／[v2 parent](../models/native-readable-query-bindings-20261101-v2.json)。原64 handler完整 bytes 保留；沒有將 query4 再串成父 wrapper。每個新增族均核 ledger.accepted_full_spec 與 binding.source 的完整 file／bytes／SHA 等值，並核 exact peer schema、12條件、manifest、原始有序參數及 ELF；不支援的 mode／family、recursive parent或範圍矛盾會拒答。
+
+```powershell
+$env:PYTHONPATH = 'src'
+$env:PYTHONIOENCODING = 'utf-8'
+python -m sanguo.query prototype 240
+python -m sanguo.query skill 2200
+python -m sanguo.query skill 3221 --manifest evidence/client-resources/game-google-0.43.3/manifest.json
+python -m sanguo.query prototype 64
+python -m unittest discover -s tests -p test_manifest_readable_query240.py -v
+```
+
+正式新測試15項全通（13.781秒），新時期真正 `python -m sanguo.query` 完成兩manifest的11次 child CLI（8答案／3拒絕）。另以兩個 fresh child 每版查10個入口，ignored讀取、ELF、optional VM、VM constructor、process／network及檔案寫入嘗試均0。原生案例沒有重跑；草稿15項、草稿peer及13次fresh CLI仍屬自己的來源時期，不回標成正式執行。
+
+原 `readable_query.py`、v2／v3 bindings與舊測試 bytes 不改；原77 IDs、取得來源v8、9項native_confirmed子條款與29項正式Unknown/null保持原證據單位。本文與新查詢不驗證server等價、玩家持有／合法養成、有效runtime技能向量或所有互動組合。
+
+下方完整保留 query4 文件的原13418B時點，內含其 query3／query2 歷史、舊預設binding與計數。這些歷史數字不作目前五族的執行結果。
+
+<details>
+<summary>query4原文：4族／原包129／快取131，完整13418B時期</summary>
+
 # 完整selected規格與每版本來源查詢
 
 目前`python -m sanguo.query`使用[bindings-v3](../models/native-readable-query-bindings-20261101-v3.json)，在固定[query3 parent](../models/native-readable-query-bindings-20261101-v2.json)之上，只增加已獨立接受的[C64](../models/prototype64-readable-spec-0433-v1.json)與[immutable ledger-v4](../models/prototype-readable-acceptance-20261101-v4.json)。完整selected-family為4／125；完整C與A–H仍未驗收。
@@ -111,6 +152,8 @@ v8的7個正銘文ID只因真正`GeneralRewardInfo+90 → getSkillConfig`consume
 最終16項純測試涵蓋兩manifest完整規格／精確SkillID、未選同族、900影子、第三版本／錯ELF、配置attrs／params改變、source hash與獨立review錯配、部分族及ledger漏綁、9子條款／29Unknown不變、Card與CardPiece、名字接點不升效果、返回值不污染來源、拒未使用選項、CLI拒覆寫／正式data路徑，以及空parent來源清單不能繞過指紋。草稿003的16項純測試全通，13.834秒；正式提升另跑16項，12.298秒，並完成10個正式CLI實問／拒絕案例。兩個執行時期各自保留來源及收據，沒有回標或為文字修正重跑。查詢實例只讀本機來源，不需libMyGame.so或Unicorn。
 
 正式提升新增`src/sanguo/readable_query.py`、獨立bindings、正式16項純測試與本頁；既有`query.py`只換新class import、加入prototype整數選項及選用新bindings。舊`query_facade.GameQuery`保留v1父類，`native_evidence.py`、base bindings、data、主CLI與readiness原樣。正式來源／路徑／CLI與bindings時期另存收據，未將草稿答案回標為正式新版執行。
+
+</details>
 
 </details>
 

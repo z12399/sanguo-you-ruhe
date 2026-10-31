@@ -1,0 +1,240 @@
+{
+  "kind": "independent_C240_complete_selected4_twelve_criteria_full_acceptance",
+  "reviewed_at_utc": "2026-10-31T20:23:17.974640+00:00",
+  "status": "PASS_FULL_SELECTED4_BOTH_MANIFESTS_TWELVE_CRITERIA",
+  "prototype": 240,
+  "full_selected_scope_accepted": true,
+  "accepted_subjects": {
+    "prototype240-spec009.public.json": {
+      "file": "outputs/prototype240-readable-spec-20261101/prototype240-spec009.public.json",
+      "bytes": 87407,
+      "sha256": "4b74cafcbd079e60064af15d723238e75240e878ea89ef2c291aeff85f54952a"
+    },
+    "prototype240-readable009.md": {
+      "file": "outputs/prototype240-readable-spec-20261101/prototype240-readable009.md",
+      "bytes": 6734,
+      "sha256": "580313fc1742aeb5b71a9bb923f4d83ae471d751840f5f287641e9309395cdd1"
+    },
+    "prototype240-matrix009.public.json": {
+      "file": "outputs/prototype240-readable-spec-20261101/prototype240-matrix009.public.json",
+      "bytes": 48160,
+      "sha256": "1d724d158d7ff569eca54bc0953dccf89355329236e927aa072fb14f3256343e"
+    },
+    "prototype240-final-manifest010.public.json": {
+      "file": "outputs/prototype240-readable-spec-20261101/prototype240-final-manifest010.public.json",
+      "bytes": 23072,
+      "sha256": "60234fe27db71f9b665164ba315dcc3a49fd589f48884c3c312aefab8a88743b"
+    },
+    "prototype240-final-QA010.public.json": {
+      "file": "outputs/prototype240-readable-spec-20261101/prototype240-final-QA010.public.json",
+      "bytes": 3927,
+      "sha256": "a3cb93f6f48fa7ff81e19564fdb86f96e3e2b3c668f1919396f3593d664f32b1"
+    },
+    "prototype240-final-handoff010.public.json": {
+      "file": "outputs/prototype240-readable-spec-20261101/prototype240-final-handoff010.public.json",
+      "bytes": 1360,
+      "sha256": "2e5b731a094f13a6a1de0260046527ca8afb3d08d43a480401a0e321c30c6b0e"
+    }
+  },
+  "subject_manifest": {
+    "file": "outputs/prototype240-readable-spec-20261101/prototype240-final-manifest010.public.json",
+    "bytes": 23072,
+    "sha256": "60234fe27db71f9b665164ba315dcc3a49fd589f48884c3c312aefab8a88743b"
+  },
+  "source_and_saved_checks": {
+    "file": "outputs/prototype240-peer-20261101/saved-checks002.public.json",
+    "bytes": 43682,
+    "sha256": "970bdd14c1330064c45d4b991a303dff757f30b38518f76acf5ea237a57a0768"
+  },
+  "criteria": {
+    "version_and_selected_ID_scope": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "從兩固定 GameCatalog／原XML逐列回查，各只有176／2200／3221／6756四個C240；attrs、有序children、空params／Condition／ConditionStar／Summon完全保存。3221空Name／Description與NE豪气並存，不補noop。兩版內容等價但原節點位置及manifest身分分開。",
+      "remaining_blockers": []
+    },
+    "constructor_and_initialization": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "原128B constructor與rodata literal綁Prototype240、priority200、counter99999、type11、magic14=false、88／89=false。四ID實際原生建構、原Card13與64技能多重集及人工slot2200／6756皆回查；沒有刪原技能，也不據此宣告玩家雙槽合法。",
+      "remaining_blockers": []
+    },
+    "trigger_and_queue_order": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "完整checkCanBeMagic及triggerPassiveSkill與240.onTrigger／exec證：同步virtual onTrigger（LR9d8b1c）先將88置true，原gate即讀88作抵抗；type11才進原queue。三重複240全被查詢／全入queue，exec稍後LR9d77d0設89、只負責名稱播放。saved事件逐序證gate窗口沒有exec，不能用exec計數作抵抗發生點。",
+      "remaining_blockers": []
+    },
+    "conditions_and_ConditionStar": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "四個定義無Condition／ConditionStar；checkSkillCondition空條件成功路徑在9e4804寫counter0，240本體不檢counter也不在入口清88。原counter99999經自然計數可到100000，成功後0；已0的同instance仍能再抵抗。未虛構本域不存在的條件、星級加成或機率。",
+      "remaining_blockers": []
+    },
+    "targets_and_source_identity": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "240每次清舊目標list，把incoming Card*存+60，唯一effect目標為skill.owner，來源可null。原Card64／2868真正100 caller重建新Card13／176／up owner；fresh counter99999、88／89 false，源Curse7不繼承，之後新owner自行通過原gate抵抗。既有Card與skill alias保持分開。",
+      "remaining_blockers": []
+    },
+    "all_selected_params_and_numeric_policy": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "四列params均空，C240自己不計傷害、比例或RNG；所有數值分域在receiver的signed32 incoming符號與C++bool bypass。18個typed直接gate site的完整原caller、BL→PLT→GOT／relocation與參數資料流已核。14／85／91／96旁路是其原參數，不冒作240參數；版本差及缺p7預設false照原碼保留。",
+      "remaining_blockers": []
+    },
+    "duration_expiry_reentry_and_stacking": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "C240是技能而非Affliction slot，沒有獨立回合期限。原dieCard→reviveCard保存同Card／普通skill alias；原reset重設counter99999而可保88／89，自然再入場後下一空條件query再置0／true。三個獨立240不去重；真SendBack允許後的reset／牌庫／再入場再次抵抗也有實例。API死復介入與自然致死明確區別。",
+      "remaining_blockers": []
+    },
+    "resistance_bypass_dispel_and_cross_effects": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "原receiver先stealth>0 false，再NoPassive8.value>0 true，兩者都不查240。非負incoming排240；負值只230及bypass=false的240，allowed被每個候選!88覆寫到結尾。新真14／85／96正反與1200法傷、晚給NoPassive兩個真送還gate皆吻合；230／340及checked／unchecked／direct路由沿已審共用來源分層，不稱通用免疫或穿透全部防護。",
+      "remaining_blockers": []
+    },
+    "randomness_and_candidate_order": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "原240 ctor／onTrigger／exec和receiver本體無RNG；全部saved gate前後position相等。固定owner無抽樣，compSkill signed priority排序，240=200、230=0，240重複項全處理；沒有將negative fold換成any。其他caller候選與RNG仍按其原碼／真tape1，僅作有源分支見證，不驗其他族整體。",
+      "remaining_blockers": []
+    },
+    "native_differential_branch_cases": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "18個符合oracle的真終局涵蓋四ID、三重複／死復、真100新owner、送還首次擋及NoPassive兩gate、14兩p3、真1200非負法傷、85同ID跨版p6、96同ID缺p7／p7=1。85另獨立從trace核1060→976／1493→1577=84，原包兩值不變；96原caller實選己方13，沒有按名字猜敵方。6個前置反例完整保存、不算合格。",
+      "remaining_blockers": []
+    },
+    "complete_battle_and_checkpoint_regression": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "逐讀18份gzip均真native_battle_end、最後完整native snapshot與terminal相等、microsteps+1等於trace長度。4個八表載入後／初始化前的config checkpoint，各first／second整結構及對原saved run逐值相等；不是中途pending queue CP或完整VM byte equivalence。凍結core及101owned檔前後完全未改。",
+      "remaining_blockers": []
+    },
+    "independent_full_scope_review": {
+      "status": "accepted_complete_selected_scope",
+      "assessment": "本審獨立核原ELF46完整函式及dynsym、18typed BL與PLT／GOT、兩版四列、三worker唯讀observer與原技能多重集、18主／4CP／6反例完整saved資料，另8pure通。依選定定義的完整演算法與可達輸入分割判定12條閉合，而非僅4／4計數；沒有以全遊戲交互笛卡兒積加門檻。",
+      "remaining_blockers": []
+    }
+  },
+  "selected_manifest_domain": [
+    {
+      "profile": "packaged",
+      "manifest": {
+        "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+        "bytes": 19777,
+        "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+      },
+      "selected_skill_ids": [
+        176,
+        2200,
+        3221,
+        6756
+      ]
+    },
+    {
+      "profile": "cache",
+      "manifest": {
+        "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+        "bytes": 31908,
+        "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+      },
+      "selected_skill_ids": [
+        176,
+        2200,
+        3221,
+        6756
+      ]
+    }
+  ],
+  "counts": {
+    "selected_skill_ids_union": 4,
+    "selected_definitions_per_manifest": [
+      4,
+      4
+    ],
+    "new_accepted_main_native_ends": 18,
+    "new_configuration_CP_replay_ends": 4,
+    "preserved_precondition_counterexample_native_ends": 6,
+    "new_native_ends_total_in_author_runs": 28,
+    "reused_old_status_cells_not_rerun": 180,
+    "reused_old_native_ends_not_rerun": 8,
+    "exact_file_refs_independently_checked": 114,
+    "complete_functions_independently_ELF_and_dynsym_checked": 46,
+    "typed_direct_BL_gate_sites_checked": 18
+  },
+  "source_factoring_verdict": {
+    "accepted": true,
+    "reason": "4個selected定義同一零參數／空Condition handler，沒有SkillID值分支。接收端sign、stealth、NoPassive與bypass分割完整原碼可讀；代表真caller與各原參數旁路差分覆蓋新未驗分支，共用checked／unchecked／direct／230／340來源重用已審epoch。不要求其他傷害／反抗族全笛卡兒積才接受240。",
+    "source_policy": "僅兩固定manifest及SHA31ee原生ELF，完整原row identity不裁切、不將缺字定義視noop；其他manifest同名／同Prototype不繼承。"
+  },
+  "new_identity_lifetime_and_failure_boundaries": {
+    "initial_extra_skill_ids": "仍不在本批能力域；沒有改initial extra guard或手填current iterator。slot2200／6756由原六欄Card建構／getSkills，不是initial extra bypass。",
+    "copy65": "兩magic selector依原magic14=false排240；原碼不可達，未捏造copy65的240 true例。",
+    "copy100": "真正100 caller先重建新Card13與新176；fresh flag／counter／owner／源Curse不繼承皆已讀，不搬舊物件。新child再由明示原gate API探查，分層標示。",
+    "NoPassive": "早裝1000經原NoPassive.exec回true、common tick D0刪除，不是1000回合或value0。晚裝移至source原生入場／首次主動前，未改wait／flags／原技能。兩個真送還gate允許後reset清slot，自然再入場又阻擋。",
+    "preserved_counterexamples": "6個完整native end前置不足：敵方不符合4191己方selector兩格、己方13尚hand兩格、NoPassive已自然消失兩格。均未算accepted，不從raw刪除。",
+    "preserved_author_helper_failures": "validator006錯期待counter99999、source004誤註NoPassive.exec寫value0、assembler008錯期待params[]；更正只在後續metadata／validator，不改原raw，不新增VM。",
+    "not_unchanged_natural_combat": "傷目標與死復／狀態準備使用明示原API；真正技能caller、原draw／entry與原有限battle loop照原生執行，未將API準備說成合法帳號自然對局。"
+  },
+  "independent_saved_pure_tests": {
+    "receipt": {
+      "file": "outputs/prototype240-peer-20261101/independent-pure001.public.json",
+      "bytes": 198,
+      "sha256": "fe016119e57facbfe68cb899545917ca0f098c01fc43ad91483f63151a2dfb59"
+    },
+    "log": {
+      "file": "outputs/prototype240-peer-20261101/independent-pure001.log",
+      "bytes": 1088,
+      "sha256": "dc006095aa56ed2922c9398e8a9d5f43e3cf79cef274b99074fcc2dd140e008d"
+    },
+    "count": 8,
+    "seconds": 0.42976070003351197,
+    "new_VM": 0
+  },
+  "retained_peer_helper_failures": [
+    {
+      "file": {
+        "file": "outputs/prototype240-peer-20261101/audit240_saved001.py",
+        "bytes": 17037,
+        "sha256": "07f7d18355d9448bfdd52ffdfdb8f679dc5d05e95e956f253d74cc56c3631ab2"
+      },
+      "log": {
+        "file": "outputs/prototype240-peer-20261101/saved-checks001.log",
+        "bytes": 351,
+        "sha256": "a3e22b3ae7100199bb6777a2e989c109dbb75469450f442e08af38f65e85a6ac"
+      },
+      "reason": "本審helper將來源profile runtime_candidate直接用作native saved profile cache的key，KeyError；002只明示profile-name mapping，作者來源無錯。"
+    },
+    {
+      "file": {
+        "file": "outputs/prototype240-peer-20261101/audit240_saved002.py",
+        "bytes": 17091,
+        "sha256": "3637de17268ebd18200748b1a105652118240f522a9bd76c6b5a7ea47992220a"
+      },
+      "log": {
+        "file": "outputs/prototype240-peer-20261101/saved-checks002.log",
+        "bytes": 124,
+        "sha256": "28634104086b4121e71cdf5c220314b766eec78690d71601b05b9b248f879dc3"
+      },
+      "status": "PASS，未更動001。"
+    },
+    {
+      "reason": "早期inline檢視使用不存在的disasm/readable猜測檔名、stdout cp950與一個else空白SyntaxError；只在工具歷史中留下失敗，未改來源或重跑native。正式審核用實際檔名與UTF8 source，無此失敗。"
+    }
+  ],
+  "acceptance_recommendation": {
+    "complete_selected_family_accepted": true,
+    "family_numerator_increment_approved": 1,
+    "denominator": 125,
+    "remaining_blockers": [],
+    "ledger_modified_by_reviewer": false,
+    "current_author_candidate_stays_frozen_pending_separate_accepted_derivation": true
+  },
+  "limits": [
+    "完整接受的是這兩個精確版本的四個240定義／原native語義；不是server、實服、持有／裝備合法性或任意第三版本。",
+    "不使230／340／14／85／91／96整族、A–H整體C、29正式Unknown或全遊戲模型自動完成。",
+    "counter0與active88／executed89是原欄位，後者不是isActiveSkill()分類或所有被動通用getter。",
+    "4CP只有保存的結果／trace／事件整結構相等，不冒稱全VM、原process或中途queue checkpoint。",
+    "完整18真caller主案例與4CP／6前置反例分開，沒有新跑舊180格／8終局或成功矩陣。"
+  ],
+  "operations": {
+    "new_native_runs": 0,
+    "new_VM": 0,
+    "ADB_UI_account": 0,
+    "Git": 0,
+    "author_or_formal_file_changes": 0
+  },
+  "current_candidate_not_self_modified": true
+}

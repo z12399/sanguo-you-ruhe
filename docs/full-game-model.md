@@ -10,7 +10,7 @@
 | --- | ---: | --- | --- |
 | A：來源與目錄 | 0／1 | 兩份52表已索引；快取477張Card、4333原始Skill列／4332唯一ID；已載Card／Skill選定欄位全量吻合 | 完整引用閉包、非戰鬥／占位分類、跨表及伺服器來源範圍仍須總驗收；原始目錄數不是語義完成數 |
 | B：玩家與敵方實例 | 0／1 | 初次327／327匿名持有實例完成原生14欄解析；後續唯讀捕捉338張，原327張完整64B未改；普通牌組cost166／8槽與繼續升階UI閾值7已有獨立唯讀來源；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通 | **最終producer已閉合0／972個legacy、0／20個boss／mode**；給定完整response的client context另為6／20，不能加入server主分子。完整模式覆寫、持有／裝備／布陣合法性未閉合 |
-| C：明文與隱藏效果 | 0／1 | 243／243圖鑑Card各有一次原生終局；Python IR為1034 supported原始列；完整可讀規格獨立接受55／64／206／207，原包129／快取131個選定SkillID | **完整人類可讀規格審核通過4／125個選定Prototype族**；每族仍須依manifest列觸發、條件、目標、數值／取整、到期及互動並差分；oracle可執行不代替理解 |
+| C：明文與隱藏效果 | 0／1 | 243／243圖鑑Card各有一次原生終局；Python IR為1034 supported原始列；完整可讀規格獨立接受55／64／206／207／240，原包133／快取135個選定SkillID | **完整人類可讀規格審核通過5／125個選定Prototype族**；逐族覆蓋觸發、條件、目標、數值／取整、到期及互動；oracle可執行不代替理解 |
 | D：基礎流程 | 0／1 | 已有抽牌／等待／入場佇列、死亡／復活／複製、勝負與UI回合映射的指定版本證據 | 尚無覆蓋契約全部流程分支的封閉清單及整體驗收；個別時序回歸保持各自範圍 |
 | E：抗性與互動 | 0／1 | 豪氣、異常、神速、物理／法術傷害、治療／吸血、反彈、復活／複製與304／311附加光環已有指定案例 | 每種效果的允許／免疫／bypass／驅散／到期／重入／疊加矩陣未齊；任意initial extra入口仍阻擋 |
 | F：隨機與取整 | 0／1 | byte亂數帶、選取分支、部分float32及有號取整鏈已有原生差分 | 初始化隨機與戰鬥亂數來源須完整分開；全部算法的零、負、邊界、大值及分支域尚未封閉 |
@@ -19,7 +19,7 @@
 
 B的[主分子定義與20項對照](native-encounter-producer-closure.md)固定原清單身分及兩版來源。閉合須由該來源真正producer輸入到完整最終Card／BP／兵法／RNG及覆寫，含缺省、未消費欄與模式／config選擇，再有可追溯差分。原CardLevelInfo helper、XML候選、原response接收或人工對局成功都不足以證server生成。FirstBattle是獨立本地來源，不屬972或20；6個GuildInstance只計給定response的client context子域。接收端進展不能讓兩個主分子自行增加。
 
-125是指定選取結果的Prototype族分母；快取原始節點的126種Prototype另含被遮蔽定義，兩者不混用。「完整規格4／125」只計依上述清單及獨立語義審核接受的整族，目前為55／64／206／207；其他121族的既有子域證據保留。C64原包52／快取54，完整accepted SkillID合計129／131，聯集131不能當兩版通用。機器可查[底帳](../models/prototype-readable-acceptance-20261101.json)保存各族12項狀態；[不可變v4](../models/prototype-readable-acceptance-20261101-v4.json)供當前查詢精確綁定。
+125是指定選取結果的Prototype族分母；快取原始節點的126種Prototype另含被遮蔽定義，兩者不混用。「完整規格5／125」只計依清單及獨立語義審核接受的整族，目前55／64／206／207／240；其他120族的既有子域不歸零。C64原包52／快取54，C240兩版各4；完整SkillID合計133／135，聯集135不能當兩版通用。機器[底帳](../models/prototype-readable-acceptance-20261101.json)保存12項狀態，[不可變v5](../models/prototype-readable-acceptance-20261101-v5.json)供查詢精確綁定。
 
 目前排序：週六魔王四卡條件整理、V6／2888身分及幻境商店／實際寶庫當期來源已交付；獨立「寶庫」入口及完整未來池仍待定位。主推B的producer及必要server輸入，C的逐族可讀規格並行，將已有成果接入正式統一查詢。正式版本化證據層及搜尋吞吐初測已完成指定子域。每批在下方變更紀錄指明推動的門檻、增加的子域與未變的整體狀態；未推動門檻的延伸工作降優先。
 
@@ -118,6 +118,14 @@ root終審重現一份只改accepted_full_spec SHA並重pin的矛盾底帳原先
 正式source／capture exactcopy，callback只換SOURCE locator，原11test methods與Memory AST保留，另11項正式fresh pure禁止ignored／ELF／VM／process／network仍通。原observer hash指原採集時期，不回標成新formal模組；完整raw callback journal只留私有本機。源、資料與正式提升都有獨立peer，見[整合收據](../evidence/full-model-player-ui-limits-integration-20261101.json)。
 
 這批增加三個有源玩家UI限制欄，不閉合登入session、CommonLoad／有效manifest、持有／裝備成本／衝突／全模式合法性，player_legal保持null。現有統一查詢的持有／binding不偷偷更新，後續需明示資料provider接入；B主0／972、0／20及給定response6／20、C4／125、9子條款／29正式Unknown保持。
+
+### 2026-11-01第五族豪氣與查詢：推進C至5／125及H，整體0／8不變
+
+[240豪氣](native-prototype240-hao-qi.md)兩固定manifest各4個原始定義176／2200／3221／6756已通過12項完整語義接受。同步type11 onTrigger先重建owner目標、共用條件重設counter0並設active88，當下gate已會抵抗；稍後簡短exec只更新89／顯示，不是noop。stealth、正NoPassive、非負incoming、negative的240／230序列及只略240的bypass各有原碼與有界caller。原包／快取吸攻4126、吞噬4191參數差異不可合併為一張免疫表。
+
+18合格主案例＋4個config checkpoint完整結果重播與6個前置反例分域；舊180API／8終局保持原時期。65非magic排除、100真正新owner、同alias死復／再入場與真正送還兩gate／NoPassive清除均有來源。原NoPassive1000前置失效、4191己方target未到位、counter99999錯checker等保原稿／raw，修oracle不重VM。空Name／Description的3221不補空效果，附身等其他狀態不繼承。
+
+同一registry增加typed240並綁自己已接受spec的ELF來源，不借64的partial policy或串wrapper；五族原包133／快取135、聯集135及其他120 Unknown分開。原64完整11755B前綴、全族完整accepted_full_spec ref守門、親代三族／v2binding／舊tests／v8／9／29不變。15項新formal純測、11個CLI及兩版fresh通，無新VM／UI／帳號操作；current鏡像與不可變v5／新binding default同批發布，見[整合收據](../evidence/full-model-prototype240-query5-integration-20261101.json)。B主0／972、0／20與給定response6／20不變，166／8／7玩家UI來源仍不等於全合法。
 
 ## 模型如何執行
 
