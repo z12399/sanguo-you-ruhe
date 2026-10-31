@@ -1,0 +1,128 @@
+{
+  "kind": "independent_root_card_evolve_integration_scope_peer",
+  "reviewed_at_utc": "2026-10-31T19:47:34.559657+00:00",
+  "status": "PASS_NO_BLOCKERS",
+  "root_integration": {
+    "file": "evidence/full-model-card-evolve-integration-20261101.json",
+    "bytes": 12348,
+    "sha256": "9771e99513093ebea932b1c6d586a23367df696290c65acbd3725b09b22dc07c"
+  },
+  "root_refs_checked": 35,
+  "formal_subjects_checked": [
+    {
+      "file": "src/sanguo/native_card_evolve.py",
+      "bytes": 13310,
+      "sha256": "9f491bf1b1ab8280b80f84e588bd54e950245534231efb507ab4bd150149f521"
+    },
+    {
+      "file": "models/native-card-evolve-source-0433-v1.json",
+      "bytes": 13675,
+      "sha256": "34a81f5486d1d37c464cb1b399427b9febda4a006eb669f145ccacc28010c923"
+    },
+    {
+      "file": "evidence/native-card-evolve-source-0433-20261101.json",
+      "bytes": 63653,
+      "sha256": "4b6ff3c1b34df36e1e09df5137d769de8de130cbef48d63f9278d38c09755955"
+    },
+    {
+      "file": "evidence/native-card-evolve-codec-0433-20261101.json",
+      "bytes": 16919,
+      "sha256": "87b573225c8bb400fe29e25e93d111e56fffe9c22122d032da936ae5bbfaaef5"
+    },
+    {
+      "file": "evidence/native-card-evolve-full-review-20261101.json",
+      "bytes": 28316,
+      "sha256": "b2ed50f5c309bb93fc4eaae2b63b7bb5805ef3dcfed71a434b197fde0216eb76"
+    },
+    {
+      "file": "models/native-card-evolve-fixtures-0433-v1.json",
+      "bytes": 199172,
+      "sha256": "9c52a56ef333c12d3ed0071d12ddce8a1c651ef8ff4a0b00b73663a36cc6165f"
+    },
+    {
+      "file": "tests/test_native_card_evolve.py",
+      "bytes": 8672,
+      "sha256": "b99b11c08ec3ddece020ff62023fb61032ffaecaa90498cef493ef76ca5b112b"
+    },
+    {
+      "file": "docs/native-card-evolve.md",
+      "bytes": 6558,
+      "sha256": "d5eef9bef67a1955a8cea58da0830892682dc974f67bbe916253fc43f28eb75a"
+    },
+    {
+      "file": "evidence/native-card-evolve-0433-20261101.json",
+      "bytes": 9708,
+      "sha256": "3bcdcf9ab72a8d8d69bbbb2f5997ba1bc68dcaa0205c018e185b9b3bdc980808"
+    }
+  ],
+  "promotion_peer_exact_copy": {
+    "file": "evidence/full-model-card-evolve-promotion-peer-20261101.json",
+    "bytes": 12230,
+    "sha256": "2273cf64e8f6edfffce2d0bfbe3911990bb1d99a1ffeb407215977165534b69e"
+  },
+  "central_current_paragraphs_checked": [
+    {
+      "file": "README.md",
+      "bytes": 15723,
+      "sha256": "a001ed4e2fb22f180f8dc1326a503283101473c702c63df83815ab1e7083b9ab"
+    },
+    {
+      "file": "docs/full-game-model.md",
+      "bytes": 47536,
+      "sha256": "61955b56583131af9f593a81b0550620919436a3ea357f90b4a5926f6a18f6c3"
+    },
+    {
+      "file": "docs/rules.md",
+      "bytes": 11205,
+      "sha256": "855e03e0ceddf797da28829170f6a37400dcef6c8df2be4e97812968aec2e3b1"
+    },
+    {
+      "file": "docs/sources.md",
+      "bytes": 33949,
+      "sha256": "d6fa8997ea5b5304bf653da1391570d95aabcd2d326166474ba8bda3c5daee9c"
+    }
+  ],
+  "scope": {
+    "fixed_manifests": 2,
+    "synthetic_main_exchanges": 4,
+    "checkpoint_redecode": 1,
+    "negative_inputs": 20,
+    "reject_reuse_after_failure": 20,
+    "original_definition_pure_tests": 4,
+    "original_saved_receipt_pure_tests": 5,
+    "formal_portable_pure_tests": 9,
+    "request_command": 238,
+    "request_wire_bytes": 32,
+    "response_command": 239,
+    "response_wire_bytes": 84,
+    "Card_payload_bytes": 60,
+    "Card_u16_at_0x3a_preserved": true,
+    "tail4_not_inferred_or_reconstructed": true,
+    "independent_request_and_response_UIDs_retained": true,
+    "actual_battle_initializations_and_ends": 0,
+    "Cocos_callbacks": 0,
+    "inventory_updates": 0,
+    "UI_ADB_network_account_operations": 0,
+    "new_native_executions_for_formal_promotion": 0,
+    "C_accepted_count_unchanged": 2,
+    "C_total": 125,
+    "A_H_passed": 0,
+    "A_H_total": 8,
+    "formal_29Unknown_unchanged": true
+  },
+  "findings": [
+    "Five original copies and full portable synthetic fixture remain exact to the promotion already independently peered.",
+    "Four original exchanges plus one extracted CP,20 negative inputs and20 reuse rejections are not battles or live upgrades.",
+    "32B request includes common opaque header fields; client-onlyUID wording refers to the Card-specific request payload, not an assertion that the entire body is8B.",
+    "Response retained Card14/evolve/u16+3a and60B wire vs64B object; tail4 not reconstructed. Different request/response syntheticUID values are preserved without authentication claims.",
+    "Original4definition/5saved, formal9pure and independent promotion9pure retain separate epochs; this root integration peer does not rerun any suite or original24functions/VM.",
+    "Central legality/server/ownership/Common gaps and29Unknown remain, with noC/A-H count increment. Current2/125 is the root integration epoch and not retrospectively relabelled by later207/64 peer decisions."
+  ],
+  "operations": {
+    "VM": false,
+    "ADB_UI_account": false,
+    "Git": false,
+    "test_CLI_or_original_function_rerun": false,
+    "author_or_root_file_changes": false
+  }
+}

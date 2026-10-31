@@ -1,0 +1,347 @@
+{
+  "kind": "bounded_native_Evolve238_239_codec_getter_specification",
+  "created_at_utc": "2026-10-31T19:16:11.015185+00:00",
+  "status": "partial_codec_getter_source_closed_within_explicit_synthetic_domain",
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "manifest_scope": [
+    {
+      "profile": "packaged",
+      "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+    },
+    {
+      "profile": "runtime_candidate",
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    }
+  ],
+  "source_epochs": {
+    "static_proposal": {
+      "file": "outputs/player-legality-producers-20261101/static-cut001.public.json",
+      "bytes": 63653,
+      "sha256": "4b6ff3c1b34df36e1e09df5137d769de8de130cbef48d63f9278d38c09755955"
+    },
+    "manual_inputs_before_VM": {
+      "file": "outputs/player-legality-producers-20261101/codec-inputs001.public.json",
+      "bytes": 1934,
+      "sha256": "5f28927df3bd4c1799d30d393ef0793b94c1c0e8a4a8f10c913bc30fb2f86efd"
+    },
+    "preregistration_before_VM": {
+      "file": "outputs/player-legality-producers-20261101/codec-prereg001.public.json",
+      "bytes": 4049,
+      "sha256": "53defeae3c9191f2c9c4b0bfbd0616b99d0c7279966fdfd4ddfd7978a277e48e"
+    },
+    "actual_native_module": {
+      "file": "outputs/player-legality-producers-20261101/native_evolve_exchange001.py",
+      "bytes": 13310,
+      "sha256": "9f491bf1b1ab8280b80f84e588bd54e950245534231efb507ab4bd150149f521"
+    },
+    "actual_native_runner": {
+      "file": "outputs/player-legality-producers-20261101/run_evolve_codec001.py",
+      "bytes": 8683,
+      "sha256": "815e5a4a7a05f6acbb7c74779aca3225852be0f83c5db369ea4a4940a438d09f"
+    },
+    "actual_native_summary": {
+      "file": "outputs/player-legality-producers-20261101/codec-native-run001/summary.public.json",
+      "bytes": 16919,
+      "sha256": "87b573225c8bb400fe29e25e93d111e56fffe9c22122d032da936ae5bbfaaef5"
+    },
+    "definition_pure_tests": {
+      "file": "outputs/player-legality-producers-20261101/test_evolve_codec_definition001.py",
+      "bytes": 2813,
+      "sha256": "7807f300b23adcd1d66b9e5d2258f32e79ebf27abf471d9f8e20dc73da25c5d0"
+    },
+    "definition_pure_log": {
+      "file": "outputs/player-legality-producers-20261101/definition-pure001.log",
+      "bytes": 600,
+      "sha256": "1706efc4f3f20b14994b60326b22dcc1a318ebea8a000d61721d36d28e09e2b3"
+    },
+    "post_run_saved_receipt_tests": {
+      "file": "outputs/player-legality-producers-20261101/test_evolve_codec_saved001.py",
+      "bytes": 4435,
+      "sha256": "a54ee7d718c16d5df087dff46b2f528d3e4097c84200be45f41d7eb5e3d0125c"
+    },
+    "post_run_saved_receipt_log": {
+      "file": "outputs/player-legality-producers-20261101/saved-pure001.log",
+      "bytes": 772,
+      "sha256": "d0ae102ff07b42209e52176e30132a14beac80bac9716a44c7304e270c62baaf"
+    },
+    "old_static_proposal_not_relabelled_as_results": {
+      "file": "outputs/player-legality-producers-20261101/README.static-cut001.md",
+      "bytes": 5890,
+      "sha256": "db061dee31daa9c1835806cd6f3fd85cd4455a343031ca69a1746badc96d38b9"
+    }
+  },
+  "source_association_contract": {
+    "accepted_input_kind": "synthetic_offline_fixture",
+    "source_ref_required": true,
+    "request_UID_and_response_Card_UID_separate": true,
+    "native_callback_has_UID_equality_guard": false,
+    "different_UID_response_allowed": true,
+    "old_Card_evolve_or_evolve_plus_one_not_inferred": true,
+    "authenticated_server_transition": false
+  },
+  "native_data_contract": {
+    "request_command": 238,
+    "request_body_bytes": 32,
+    "request_order": "six i32 header fields including command, then u64 UID",
+    "response_command": 239,
+    "response_body_bytes": 84,
+    "response_order": "three i32 headers; original Card.create(60 bytes); CardEvolvePill.create(8 bytes); opaque i32 from object+0x14",
+    "Card_fields": [
+      "uid",
+      "id",
+      "attack",
+      "hp",
+      "level",
+      "exp",
+      "stars",
+      "bless",
+      "inscription",
+      "rune",
+      "skin",
+      "evolve",
+      "lucky",
+      "locked"
+    ],
+    "Card_u16_3a": "separately retained unsigned16 source field; no invented semantic name",
+    "Card_payload_bytes": 60,
+    "Card_object_stride": 64,
+    "Card_untransmitted_tail": "object+0x3c..0x3f: not serialized, not called padding, no raw value or individual hash exported",
+    "tail_observation": "native parser read-only write-hook observed zero writes; before/after equality within each tested response",
+    "fixture_copy": "only declared60-byte source payload plus explicit source +3a/header/Pill; no BattleCard or runtime iterator writes",
+    "Pill_raw": "original two signed32 fields id/count, preserving source values without an expenditure/ownership claim",
+    "raw_scalar_14": "original signed32 value, opaque semantic; includes explicit negative fixture",
+    "native_getMaxLevel": "original 0x9d341c reads returned Card.evolve and computes20+10*evolve; no host substitute",
+    "callback_source_only": "0x831868 statically copies60 bytes to inventory/animation; Cocos callback is not executed by this adapter"
+  },
+  "results": [
+    {
+      "profile": "packaged",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "case": "same_uid_returned_evolve5",
+      "capture": {
+        "file": "outputs/player-legality-producers-20261101/codec-native-run001/packaged/same_uid_returned_evolve5.public.json",
+        "bytes": 59490,
+        "sha256": "5c600d4aa1b92fe2bba460f686f5b0cec310e5b3e131cc0b04592137dcfad511"
+      },
+      "request_UID": 1,
+      "returned_UID": 1,
+      "UID_values_equal": true,
+      "returned_evolve": 5,
+      "native_getMaxLevel": 70,
+      "Card_u16_3a": 17,
+      "Pill_raw": {
+        "id": 1,
+        "count": 8
+      },
+      "raw_scalar_14": 777,
+      "all_fourteen_fields_exact": true,
+      "request_response_wire_bytes": [
+        32,
+        84
+      ],
+      "both_complete_original_roundtrips_equal": true,
+      "Card_parser_tail_write_events": 0,
+      "tail4_unchanged": true,
+      "checkpoint_second_extracted_result_and_receipt_equal": true
+    },
+    {
+      "profile": "packaged",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "case": "different_uid_returned_evolve7",
+      "capture": {
+        "file": "outputs/player-legality-producers-20261101/codec-native-run001/packaged/different_uid_returned_evolve7.public.json",
+        "bytes": 30360,
+        "sha256": "d7ced72f3d3a7615c22cf2140ba2ae7987c0b55c06bdf7a3cd57ad98b02d1330"
+      },
+      "request_UID": 1,
+      "returned_UID": 2,
+      "UID_values_equal": false,
+      "returned_evolve": 7,
+      "native_getMaxLevel": 90,
+      "Card_u16_3a": 65535,
+      "Pill_raw": {
+        "id": 2,
+        "count": 6
+      },
+      "raw_scalar_14": -777,
+      "all_fourteen_fields_exact": true,
+      "request_response_wire_bytes": [
+        32,
+        84
+      ],
+      "both_complete_original_roundtrips_equal": true,
+      "Card_parser_tail_write_events": 0,
+      "tail4_unchanged": true,
+      "checkpoint_second_extracted_result_and_receipt_equal": null
+    },
+    {
+      "profile": "runtime_candidate",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "case": "same_uid_returned_evolve5",
+      "capture": {
+        "file": "outputs/player-legality-producers-20261101/codec-native-run001/runtime_candidate/same_uid_returned_evolve5.public.json",
+        "bytes": 33110,
+        "sha256": "265253579883c86f736e729d4b49a883511baa02c7aef889f133fdcd0d8988a0"
+      },
+      "request_UID": 1,
+      "returned_UID": 1,
+      "UID_values_equal": true,
+      "returned_evolve": 5,
+      "native_getMaxLevel": 70,
+      "Card_u16_3a": 17,
+      "Pill_raw": {
+        "id": 1,
+        "count": 8
+      },
+      "raw_scalar_14": 777,
+      "all_fourteen_fields_exact": true,
+      "request_response_wire_bytes": [
+        32,
+        84
+      ],
+      "both_complete_original_roundtrips_equal": true,
+      "Card_parser_tail_write_events": 0,
+      "tail4_unchanged": true,
+      "checkpoint_second_extracted_result_and_receipt_equal": null
+    },
+    {
+      "profile": "runtime_candidate",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "case": "different_uid_returned_evolve7",
+      "capture": {
+        "file": "outputs/player-legality-producers-20261101/codec-native-run001/runtime_candidate/different_uid_returned_evolve7.public.json",
+        "bytes": 33208,
+        "sha256": "a8fcfb5119961013c00f543e6d05c330fe8b6d3652235b6f96c73e79a99743d7"
+      },
+      "request_UID": 1,
+      "returned_UID": 2,
+      "UID_values_equal": false,
+      "returned_evolve": 7,
+      "native_getMaxLevel": 90,
+      "Card_u16_3a": 65535,
+      "Pill_raw": {
+        "id": 2,
+        "count": 6
+      },
+      "raw_scalar_14": -777,
+      "all_fourteen_fields_exact": true,
+      "request_response_wire_bytes": [
+        32,
+        84
+      ],
+      "both_complete_original_roundtrips_equal": true,
+      "Card_parser_tail_write_events": 0,
+      "tail4_unchanged": true,
+      "checkpoint_second_extracted_result_and_receipt_equal": null
+    }
+  ],
+  "counts": {
+    "main_native_exchanges": 4,
+    "additional_checkpoint_redecode_pairs": 1,
+    "negative_case_kinds": 10,
+    "negative_records": 20,
+    "resume_without_restore_rejection_checks": 20,
+    "pre_execution_definition_pure_tests": 4,
+    "post_execution_saved_receipt_pure_tests": 5,
+    "new_battle_initializations": 0,
+    "new_battle_ends": 0,
+    "Cocos_callbacks_or_inventory_updates": 0
+  },
+  "negative_domain": {
+    "cases": [
+      "request_wrong_command",
+      "response_truncated",
+      "response_trailing",
+      "response_nan_attack",
+      "response_inf_hp",
+      "response_error_result",
+      "missing_source",
+      "missing_Card_evolve",
+      "u16_3a_overflow",
+      "bool_request_UID"
+    ],
+    "all_failed_closed": true,
+    "meaning": "expected strict negative inputs, not erased unexpected native failures; restore is required for a new attempt",
+    "unexpected_native_execution_failure": null
+  },
+  "checkpoint_scope": "packaged sameUID case before originalparsers; complete extractedexchange plus publicreceipt equality, not allVMmemory/UIstate",
+  "elapsed_observations_seconds": {
+    "whole_worker_wall_clock": 86.45299999997951,
+    "profiles_wall_clock": {
+      "packaged": 39.79699999996228,
+      "runtime_candidate": 46.03200000000652
+    },
+    "definition_pure_suite": 0.008,
+    "saved_receipt_pure_suite": 0.055,
+    "scope": "observed wall clocks; includes config and host work within runner, no CPU/config/codec timing split or speed claim"
+  },
+  "budgets": {
+    "whole_between_operations_elapsed_seconds": 420,
+    "profile_between_operations_elapsed_seconds": 180,
+    "native_codec_parser_instruction_limit": 1000000,
+    "other_native_call_default_instruction_limit": 2000000,
+    "existing_eighttable_loaders_own_instruction_limits": "unchanged frozenmodule limits; no newCommonLoad or broadmatrix",
+    "wall_time_budget_is_not_OS_hard_kill": true
+  },
+  "frozen_parent_sources": [
+    {
+      "file": "src/sanguo/native_oracle.py",
+      "bytes": 17738,
+      "sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+    },
+    {
+      "file": "src/sanguo/native_battle.py",
+      "bytes": 70273,
+      "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+    },
+    {
+      "file": "src/sanguo/native_player.py",
+      "bytes": 17030,
+      "sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0"
+    },
+    {
+      "file": "src/sanguo/native_response.py",
+      "bytes": 28586,
+      "sha256": "142fdd8a380dba81214f22cdc668fe4e1acfed13c2611d1f56d9c7a438a080d9"
+    },
+    {
+      "file": "src/sanguo/native_boss.py",
+      "bytes": 14441,
+      "sha256": "60f045d298fe1332a5ea5f904f0725bbc85ded4622851970eaf7c99734532c6a"
+    }
+  ],
+  "dependency_boundary": {
+    "loaded_eight_combat_tables": [
+      "CardBaseInfo.xml",
+      "CardSkill.xml",
+      "Skin.xml",
+      "NumberConfig.xml",
+      "Strategy.xml",
+      "StrategyExpConfig.xml",
+      "CardPool.xml",
+      "Inscription.xml"
+    ],
+    "CommonConfig_Load_executed": false,
+    "Common_unknown_mutex_locale_closure_still_blocked": true,
+    "no_added_constant_success_import_or_Common_value": true,
+    "NativePlayer_source_pin": "checked before VM constructor and by prereg frozen_parent_sources; frozen parent executor_sources does not itself append NativePlayer hash"
+  },
+  "still_unknown": [
+    "server validates selected Card/UID, ownership, evolved value, price, materials and replay resistance",
+    "full Cocos request dispatch/callback/inventory mutation and retained inventory-tail behavior beyond static producer evidence",
+    "full login CommonInfo/Role payload and live dynamic account cap provenance",
+    "raw scalar+0x14 semantic, full Pill resource legality, equipment/skin transition legality",
+    "CommonConfig fullLoad with correct mutex/locale closure and present server policy",
+    "other manifests, malicious arbitrary body safety beyond the declared bounded tests"
+  ],
+  "acceptance_axes": {
+    "codec_getter_bounded": true,
+    "player_legal": null,
+    "server_legal": null,
+    "complete_player_legality_model": false,
+    "complete_login_or_Cocos": false,
+    "A_H_complete": false,
+    "formal_Unknown_or_Verified_changed": false
+  },
+  "independent_review": "pending; author does not self-upgrade complete player legality"
+}

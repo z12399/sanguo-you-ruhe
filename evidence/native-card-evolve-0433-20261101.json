@@ -1,0 +1,238 @@
+{
+  "kind": "native_card_evolve_formal_source_promotion",
+  "created_at_utc": "2026-10-31T19:25:27.633913+00:00",
+  "status": "formal_pure_QA_passed_promotion_peer_pending",
+  "original_native_execution": {
+    "source_module": {
+      "file": "outputs/player-legality-producers-20261101/native_evolve_exchange001.py",
+      "bytes": 13310,
+      "sha256": "9f491bf1b1ab8280b80f84e588bd54e950245534231efb507ab4bd150149f521"
+    },
+    "promoted_exact_module": {
+      "file": "src/sanguo/native_card_evolve.py",
+      "bytes": 13310,
+      "sha256": "9f491bf1b1ab8280b80f84e588bd54e950245534231efb507ab4bd150149f521"
+    },
+    "preregistration": {
+      "file": "outputs/player-legality-producers-20261101/codec-prereg001.public.json",
+      "bytes": 4049,
+      "sha256": "53defeae3c9191f2c9c4b0bfbd0616b99d0c7279966fdfd4ddfd7978a277e48e"
+    },
+    "original_summary": {
+      "file": "outputs/player-legality-producers-20261101/codec-native-run001/summary.public.json",
+      "bytes": 16919,
+      "sha256": "87b573225c8bb400fe29e25e93d111e56fffe9c22122d032da936ae5bbfaaef5"
+    },
+    "formal_exact_summary": {
+      "file": "evidence/native-card-evolve-codec-0433-20261101.json",
+      "bytes": 16919,
+      "sha256": "87b573225c8bb400fe29e25e93d111e56fffe9c22122d032da936ae5bbfaaef5"
+    },
+    "main_exchanges": 4,
+    "additional_checkpoint_pairs": 1,
+    "negative_records": 20,
+    "resume_rejection_checks": 20,
+    "new_native_execution_during_promotion": 0,
+    "new_battle_ends": 0,
+    "source_epoch_policy": "exact source module moved; saved VM execution remains the original ignored runner/prereg epoch; formal tests do not claim new native execution"
+  },
+  "formal_pure_epoch": {
+    "tests": {
+      "file": "tests/test_native_card_evolve.py",
+      "bytes": 8672,
+      "sha256": "b99b11c08ec3ddece020ff62023fb61032ffaecaa90498cef493ef76ca5b112b"
+    },
+    "passed": 9,
+    "elapsed_seconds": 0.015000000013969839,
+    "guards": {
+      "ignored_open_attempts": 0,
+      "ELF_open_attempts": 0,
+      "optional_VM_import_attempts": 0,
+      "Oracle_or_Battle_constructor_attempts": 0,
+      "formal_open_events": 40
+    },
+    "guard_receipt": {
+      "file": "outputs/native-card-evolve-promotion-20261101/formal-portability001.public.json",
+      "bytes": 479,
+      "sha256": "6ad20b0c53bab814b6a394688902c73fc5a73ff707af3fd359c3a3cf8ce14b8c"
+    },
+    "stdout": {
+      "file": "outputs/native-card-evolve-promotion-20261101/formal-pure001.stdout.log",
+      "bytes": 415,
+      "sha256": "22d1981980c7b2d4cc51e4de2125a54f1897fdcecc576228f06ae5350fc46f67"
+    },
+    "stderr": {
+      "file": "outputs/native-card-evolve-promotion-20261101/formal-pure001.stderr.log",
+      "bytes": 1521,
+      "sha256": "4eaab8e77a0da73880965e93c7ac292eb913db92f12de8e65815800e8bd9635f"
+    },
+    "scope": "4 definition domains and5 saved-result domains; independent original32/84B wire order decoding added inside saved input test; no VM construction, optionalVM import, ELF access or ignored read",
+    "not_relabelled_as_prior_execution": true
+  },
+  "formal_sources": [
+    {
+      "formal": {
+        "file": "src/sanguo/native_card_evolve.py",
+        "bytes": 13310,
+        "sha256": "9f491bf1b1ab8280b80f84e588bd54e950245534231efb507ab4bd150149f521"
+      },
+      "original": {
+        "file": "outputs/player-legality-producers-20261101/native_evolve_exchange001.py",
+        "bytes": 13310,
+        "sha256": "9f491bf1b1ab8280b80f84e588bd54e950245534231efb507ab4bd150149f521"
+      },
+      "delta": "exact bytes; historical locators retained, not runtime dependencies"
+    },
+    {
+      "formal": {
+        "file": "models/native-card-evolve-source-0433-v1.json",
+        "bytes": 13675,
+        "sha256": "34a81f5486d1d37c464cb1b399427b9febda4a006eb669f145ccacc28010c923"
+      },
+      "original": {
+        "file": "outputs/player-legality-producers-20261101/codec-result-spec001.public.json",
+        "bytes": 13675,
+        "sha256": "34a81f5486d1d37c464cb1b399427b9febda4a006eb669f145ccacc28010c923"
+      },
+      "delta": "exact bytes; historical locators retained, not runtime dependencies"
+    },
+    {
+      "formal": {
+        "file": "evidence/native-card-evolve-source-0433-20261101.json",
+        "bytes": 63653,
+        "sha256": "4b6ff3c1b34df36e1e09df5137d769de8de130cbef48d63f9278d38c09755955"
+      },
+      "original": {
+        "file": "outputs/player-legality-producers-20261101/static-cut001.public.json",
+        "bytes": 63653,
+        "sha256": "4b6ff3c1b34df36e1e09df5137d769de8de130cbef48d63f9278d38c09755955"
+      },
+      "delta": "exact bytes; historical locators retained, not runtime dependencies"
+    },
+    {
+      "formal": {
+        "file": "evidence/native-card-evolve-codec-0433-20261101.json",
+        "bytes": 16919,
+        "sha256": "87b573225c8bb400fe29e25e93d111e56fffe9c22122d032da936ae5bbfaaef5"
+      },
+      "original": {
+        "file": "outputs/player-legality-producers-20261101/codec-native-run001/summary.public.json",
+        "bytes": 16919,
+        "sha256": "87b573225c8bb400fe29e25e93d111e56fffe9c22122d032da936ae5bbfaaef5"
+      },
+      "delta": "exact bytes; historical locators retained, not runtime dependencies"
+    },
+    {
+      "formal": {
+        "file": "evidence/native-card-evolve-full-review-20261101.json",
+        "bytes": 28316,
+        "sha256": "b2ed50f5c309bb93fc4eaae2b63b7bb5805ef3dcfed71a434b197fde0216eb76"
+      },
+      "original": {
+        "file": "outputs/player-legality-evolve-peer-20261101/independent-codec-review002.public.json",
+        "bytes": 28316,
+        "sha256": "b2ed50f5c309bb93fc4eaae2b63b7bb5805ef3dcfed71a434b197fde0216eb76"
+      },
+      "delta": "exact bytes; historical locators retained, not runtime dependencies"
+    }
+  ],
+  "formal_derived": [
+    {
+      "formal": {
+        "file": "models/native-card-evolve-fixtures-0433-v1.json",
+        "bytes": 199172,
+        "sha256": "9c52a56ef333c12d3ed0071d12ddce8a1c651ef8ff4a0b00b73663a36cc6165f"
+      },
+      "source": "four original native captures+manual input+prereg+summary+eight original native bodies",
+      "delta": "exact UTF8/body byte embedding; no ignored reads required"
+    },
+    {
+      "formal": {
+        "file": "tests/test_native_card_evolve.py",
+        "bytes": 8672,
+        "sha256": "b99b11c08ec3ddece020ff62023fb61032ffaecaa90498cef493ef76ca5b112b"
+      },
+      "source": "original4 definition+5saved tests",
+      "delta": "formal imports/ROOT and fixture reading; same9 domains plus independent saved-wire order decode; no VM"
+    },
+    {
+      "formal": {
+        "file": "docs/native-card-evolve.md",
+        "bytes": 6558,
+        "sha256": "d5eef9bef67a1955a8cea58da0830892682dc974f67bbe916253fc43f28eb75a"
+      },
+      "source": {
+        "file": "outputs/player-legality-producers-20261101/README.codec-result001.md",
+        "bytes": 5430,
+        "sha256": "c0b34e59eb1b25894371bcb094edfc925ac4cbe4eb64e4ec1e4ae2f894999e8e"
+      },
+      "delta": "formal introduction and5 relative locator replacements; original result body otherwise exact"
+    }
+  ],
+  "fixture_portability": {
+    "source": {
+      "file": "models/native-card-evolve-fixtures-0433-v1.json",
+      "bytes": 199172,
+      "sha256": "9c52a56ef333c12d3ed0071d12ddce8a1c651ef8ff4a0b00b73663a36cc6165f"
+    },
+    "original_UTF8_byte_records": 7,
+    "original_body_byte_records": 8,
+    "embedded_original_bytes_checked_equal": true,
+    "history_locator_policy": "embedded file/source locators preserve original capture provenance; runtime/pure code does not resolve them",
+    "CP_scope": "one original packaged fixture: complete extracted exchange and public receipt equality; not all VM/UI memory"
+  },
+  "scope": {
+    "two_fixed_manifests": [
+      "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    ],
+    "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "input_kind": "synthetic_offline_fixture",
+    "request_UID_may_differ_from_response_Card_UID": true,
+    "Card_payload_bytes": 60,
+    "Card_object_stride": 64,
+    "u16_3a_retained": true,
+    "untransmitted_tail4_not_exported_or_called_padding": true,
+    "Card_returned_evolve_is_not_old_plus_one": true,
+    "no_Cocos_or_inventory_update": true,
+    "no_CommonConfig_Load_or_constant_import": true,
+    "player_legal": null,
+    "server_legality": null,
+    "complete_account_or_login_model": false,
+    "formal29Unknown_or_Verified_changed": false
+  },
+  "frozen_parents_unchanged": [
+    {
+      "file": "src/sanguo/native_oracle.py",
+      "bytes": 17738,
+      "sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+    },
+    {
+      "file": "src/sanguo/native_battle.py",
+      "bytes": 70273,
+      "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+    },
+    {
+      "file": "src/sanguo/native_player.py",
+      "bytes": 17030,
+      "sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0"
+    },
+    {
+      "file": "src/sanguo/native_response.py",
+      "bytes": 28586,
+      "sha256": "142fdd8a380dba81214f22cdc668fe4e1acfed13c2611d1f56d9c7a438a080d9"
+    },
+    {
+      "file": "src/sanguo/native_boss.py",
+      "bytes": 14441,
+      "sha256": "60f045d298fe1332a5ea5f904f0725bbc85ded4622851970eaf7c99734532c6a"
+    }
+  ],
+  "original_independent_review": {
+    "file": "evidence/native-card-evolve-full-review-20261101.json",
+    "bytes": 28316,
+    "sha256": "b2ed50f5c309bb93fc4eaae2b63b7bb5805ef3dcfed71a434b197fde0216eb76"
+  },
+  "promotion_independent_review": "pending",
+  "new_ADB_UI_account_Git_operations": 0
+}

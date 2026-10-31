@@ -14,6 +14,8 @@
 
 後續[FirstBattle真XML producer](native-firstbattle-source.md)及[軍團副本六個接收端](native-guild-instance.md)增加有源輸入轉換；前者保留原false返回與條件性初始化，後者分開request／callback-time ID並要求完整server response。它們沒有提供一般關卡或所有模式的server生成規則，29項Unknown不因此升格。
 
+[升階來源codec](native-card-evolve.md)另證明client只發原Card UID，收到Card決定evolve／MaxLevel；不同UID可被原codec保留，不能自加相等檢查或evolve+1。4組人工exchange／CP與20拒絕並非實際玩家升階；server持有／價格／耗材、動態cap及完整裝備合法性仍未知，未改本頁規則狀態。
+
 接續加入[原生關卡生成](native-encounters.md)、[魔王response覆寫](native-boss-initialization.md)及[玩家養成／裝備約束](native-loadout-legality.md)。972關的descriptor已可執行，但最終producer、部分rune及實際response仍有缺口。魔王第三值覆寫currentHP與HPBase，並非maxHP；玩家evolve來源、滿星與兩類裝備門檻分開建模。這些指定版本的原生／配置證據沒有自動驗證實服、持有卡或配隊合法性。
 
 最新[完整Card／Replay](native-replay.md)及[327張持有實例](owned-roster.md)補上帳號實卡來源；[兩場試打](live-boss-calibration.md)包含首場初期完整解碼state對照，以及第二場先固定預測再恢復Auto的保留條件驗證。所列可見約束吻合，仍未通過全分支、逐事件與跨模式整體驗收；以下29項正式Unknown狀態不自動升格，伺服端damage→pts也保持未知。

@@ -77,6 +77,14 @@ v6勢力139整卡／40共用卡魂、VIP差集及過期日期均原樣保留；�
 
 另只澄清206文件一句：減傷請求、raw HP欄變化、receiver回傳／callback傷害要分開，避免「截斷致死」被誤解為raw HP必夾0；其公式／機器規格／原案例及接受數不變，未重跑VM。
 
+### 2026-11-01升階真來源codec：推進B子域，整體0／8、C2／125不變
+
+[升階238／239](native-card-evolve.md)以原writer／parser完整往返32／84B；response順序為3個i32 header、Card60B、Pill8B，最後opaque scalar。兩版各2組人工來源，保留UID1→1／evolve5與UID1→2／evolve7，原getMaxLevel回70／90。client發原UID，server回完整Card；原callback不比較兩UID、不自行加evolve。Card stride64與payload60B分開，含`+3a`，尾4B未被parser寫入／不由wire重建，沒有假命名padding。
+
+4個主exchange加1次CP重解碼，20負例與失敗後20次拒續用有源；0battle初始化／終局、0Cocos callback／庫存更新，不能加為5場戰鬥。原前置4pure、事後5saved及正式9pure分時期保存；正式fixture內只有人工UID1／2，fresh guard禁止ignored／ELF／VM建構仍通。移位未新跑native，原24函數／source與獨立peer保留，見[整合收據](../evidence/full-model-card-evolve-integration-20261101.json)。
+
+這個入口只接受明示synthetic離線來源；server持有／價格／消耗／實際升階值、完整登入cap、Common全載入、Pill所有權及裝備合法性仍Unknown。它增加有源資料轉換，不增加完整Prototype族或29項正式規則的Verified狀態。
+
 ## 模型如何執行
 
 主要後端現在是 [native_battle.py](../src/sanguo/native_battle.py)：在隔離的AArch64 CPU模擬器內執行已凍結 `libMyGame.so` 的原始戰鬥函數。卡牌、技能、狀態、目標選擇、數值、出場、死亡／墓地、召喚、複製、復活、兵法及判勝由原生程式處理，沒有把未翻譯的Python效果替換為空效果。
