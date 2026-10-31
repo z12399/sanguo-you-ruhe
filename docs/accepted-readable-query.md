@@ -1,3 +1,35 @@
+# 完整選定規格：七族與精確來源查詢
+
+目前 default [readable bindings-v6](../models/native-readable-query-bindings-20261101-v6.json)固定綁[immutable ledger-v7](../models/prototype-readable-acceptance-20261101-v7.json)，最外[玩家輸入bindings-v2](../models/observed-player-inputs-bindings-20261101-v2.json)保留原338成本及限制來源。完整接受族為 **7／125**：40／55／62／64／206／207／240；其他118族保持Unknown，A–H整體仍0／8。
+
+| 來源適用定義 | 原包manifest | 快取候選manifest |
+| --- | ---: | ---: |
+| 原六族 | 178 | 181 |
+| 新40暴擊／無劍 | 71 | 71 |
+| 七族適用SkillID | 249 | 252 |
+| 跨manifest distinct ID聯集 | 252 | 252 |
+
+252是聯集，不是兩版共用數。40的71列雖attributes／ordered children相同，來源node仍各自保存；62的45／46與6302、6303差異、64的52／54仍分域。900保留真選取Prototype58，不將遮蔽定義或同名技能補成已接受。
+
+同一typed registry追加40，原六族37551B前綴exact；composition／ApplicationQuery／ObservedPlayerInputs原bytes維持。新族核真正peer schema、12criteria、完整spec／ledger ref、ELF、canonical ID及每版原row／有序參數，不替peer造欄位。最外binding只更新readable ref與實際code refs；CLI只改一個binding字串，player_constraints仍可查。舊outer-v1釘住舊Domain完整hash，不能宣稱在新程式仍通；舊六族readable資料及玩家成本provider可分開作有界比較。
+
+[40的人類規格](native-prototype40-critical.md)明示101為counter門檻、成功後暫時AT的float32鏈與phase2清除；334忽略旗標另計，不以無劍名義聲稱真傷或穿全部盾。接受可讀規格不是實服／合法裝備／最優陣容驗收。9項native_confirmed子條款、29正式Unknown、取得v8與匿名持有各時點保持。
+
+```powershell
+$env:PYTHONPATH = 'src'
+$env:PYTHONIOENCODING = 'utf-8'
+python -m sanguo.query prototype 40
+python -m sanguo.query skill 2898
+python -m sanguo.query player_constraints standard
+python -m unittest discover -s tests -p test_manifest_readable_query40.py -v
+python -m unittest discover -s tests -p test_observed_player_inputs.py -v
+```
+
+正式提升的純測試、實際CLI及兩版zeroignored fresh由[整合收據](../evidence/full-model-prototype40-query7-integration-20261101.json)逐項記錄；候選18pure／10答3拒／兩版各6 fresh是不同來源時期。沒有新增native或遊戲對局。下方完整保留query6原文bytes（含更早歷史），各期分子與預設binding不回標為現在。
+
+<details>
+<summary>query6完整歷史：六族／原包178快取181</summary>
+
 # 完整selected規格：六族與每版本精確來源查詢
 
 目前default [bindings-v5](../models/native-readable-query-bindings-20261101-v5.json)固定綁[immutable ledger-v6](../models/prototype-readable-acceptance-20261101-v6.json)。完整選定族為 **6／125**：55／62／64／206／207／240；整體C與A–H仍未驗收。新增[神速／加速62](native-prototype62-haste.md)由獨立完整語義peer接受，不把「附身」或同名字技能補成相同效果。
@@ -184,6 +216,8 @@ v8的7個正銘文ID只因真正`GeneralRewardInfo+90 → getSkillConfig`consume
 最終16項純測試涵蓋兩manifest完整規格／精確SkillID、未選同族、900影子、第三版本／錯ELF、配置attrs／params改變、source hash與獨立review錯配、部分族及ledger漏綁、9子條款／29Unknown不變、Card與CardPiece、名字接點不升效果、返回值不污染來源、拒未使用選項、CLI拒覆寫／正式data路徑，以及空parent來源清單不能繞過指紋。草稿003的16項純測試全通，13.834秒；正式提升另跑16項，12.298秒，並完成10個正式CLI實問／拒絕案例。兩個執行時期各自保留來源及收據，沒有回標或為文字修正重跑。查詢實例只讀本機來源，不需libMyGame.so或Unicorn。
 
 正式提升新增`src/sanguo/readable_query.py`、獨立bindings、正式16項純測試與本頁；既有`query.py`只換新class import、加入prototype整數選項及選用新bindings。舊`query_facade.GameQuery`保留v1父類，`native_evidence.py`、base bindings、data、主CLI與readiness原樣。正式來源／路徑／CLI與bindings時期另存收據，未將草稿答案回標為正式新版執行。
+
+</details>
 
 </details>
 

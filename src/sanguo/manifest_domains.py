@@ -389,3 +389,133 @@ def c62_domains_from_descriptor(root,descriptor):
 
 
 DOMAIN_HANDLERS={(64,MODE):domains_from_descriptor,(240,MODE240):c240_domains_from_descriptor,(62,MODE62):c62_domains_from_descriptor}
+
+
+# C40 exact accepted source schema; six-family prefix above remains original bytes.
+MODE40='raw_selected_C40_skill_rows_two_profiles_v1'
+CRITERIA40={'version_and_selected_ID_scope','constructor_and_initialization','trigger_and_queue_order','conditions_and_ConditionStar','targets_and_source_identity','all_selected_params_and_numeric_policy','duration_expiry_reentry_and_stacking','resistance_bypass_dispel_and_cross_effects','randomness_and_candidate_order','native_differential_branch_cases','complete_battle_and_checkpoint_regression','independent_full_scope_review'}
+C40_PEER_PROFILE={next(k for k,v in PROFILES.items()if v=='packaged'):'packaged',next(k for k,v in PROFILES.items()if v=='runtime_candidate'):'cache'}
+
+def c40_review_accepted(spec,peer):
+ if not isinstance(spec,dict)or not isinstance(peer,dict):return False
+ rows=peer.get('criteria');expected=spec.get('criteria')
+ return(peer.get('kind')=='independent_C40_complete_selected71_by_two_manifests_twelve_criteria_full_acceptance'
+  and peer.get('status')=='PASS_FULL_SELECTED71_BOTH_MANIFESTS_TWELVE_CRITERIA'
+  and type(peer.get('prototype'))is int and peer['prototype']==40
+  and peer.get('full_selected_scope_accepted')is True
+  and isinstance(rows,dict)and isinstance(expected,dict)and set(rows)==set(expected)==CRITERIA40
+  and all(isinstance(v,dict)and v.get('status')=='Accepted_full_scope' and v.get('remaining_blockers')==[]for v in rows.values()))
+
+class C40DefinitionDomains:
+ """C40's original id/children dictionaries; raw spec is never reshaped."""
+ def __init__(self,spec,peer,policy,manifest_refs):
+  require(isinstance(spec,dict)and isinstance(peer,dict)and isinstance(policy,dict),'C40_typed_source_objects_required')
+  require(type(spec.get('prototype'))is int and spec['prototype']==40 and spec.get('schema_version')=='1.0','unsupported_C40_spec_schema')
+  require(spec.get('full_spec_accepted')is True and spec.get('spec_status')=='accepted_full_scope','C40_full_selected_spec_required')
+  criteria=spec.get('criteria')
+  require(isinstance(criteria,dict)and set(criteria)==CRITERIA40 and all(isinstance(x,dict)and x.get('status')=='Accepted_full_scope'and x.get('remaining')==[]for x in criteria.values()),'C40_twelve_accepted_criteria_required')
+  require(c40_review_accepted(spec,peer),'C40_exact_independent_review_schema_required')
+  require(policy==spec,'C40_policy_must_be_this_exact_accepted_spec')
+  scope=spec.get('scope');require(isinstance(scope,dict)and scope.get('native_ELF_sha256')==LIBRARY,'C40_explicit_accepted_scope_ELF_required')
+  require(isinstance(manifest_refs,list)and len(manifest_refs)==2 and all(isinstance(x,dict)and set(x)=={'file','bytes','sha256'}for x in manifest_refs),'C40_two_typed_manifest_refs_required')
+  refs={x['sha256']:deepcopy(x)for x in manifest_refs};require(set(refs)==set(PROFILES),'C40_exact_manifest_refs_required')
+  require(scope.get('manifest')==refs[next(k for k,v in PROFILES.items()if v=='runtime_candidate')],'C40_primary_runtime_manifest_ref_mismatch')
+  self.index_ids=ids(scope.get('selected_skill_ids'),'C40_invalid_family_index_IDs')
+  peer_groups=peer.get('selected_manifest_domain');require(isinstance(peer_groups,list)and len(peer_groups)==2,'C40_two_peer_domains_required')
+  peer_domains={}
+  for group in peer_groups:
+   require(isinstance(group,dict)and set(group)=={'profile','manifest','selected_count','selected_skill_ids'},'C40_exact_peer_domain_schema_required')
+   origin=group['manifest'];require(isinstance(origin,dict),'C40_peer_manifest_ref_required');digest=origin.get('sha256')
+   require(digest in refs and digest not in peer_domains and origin==refs[digest]and group['profile']==C40_PEER_PROFILE[digest],'C40_peer_profile_manifest_mismatch')
+   peer_domains[digest]=ids(group['selected_skill_ids'],'C40_peer_selected_IDs_invalid')
+   require(type(group['selected_count'])is int and group['selected_count']==len(peer_domains[digest]),'C40_peer_count_mismatch')
+  require(set(peer_domains)==set(refs),'C40_peer_manifest_set_mismatch')
+  groups=scope.get('manifests');require(isinstance(groups,list)and len(groups)==2,'C40_two_raw_profile_groups_required')
+  domains={}
+  for group in groups:
+   require(isinstance(group,dict)and set(group)=={'name','manifest','selected_skill_ids','selected_count','raw_selected_rows_unchanged'},'C40_exact_raw_group_schema_required')
+   origin=group['manifest'];require(isinstance(origin,dict),'C40_manifest_ref_required');digest=origin.get('sha256')
+   require(digest in refs and digest not in domains and origin==refs[digest]and group['name']==C40_PEER_PROFILE[digest],'C40_spec_profile_manifest_mismatch')
+   selected=ids(group['selected_skill_ids'],'C40_selected_IDs_invalid')
+   require(selected==peer_domains[digest],'C40_peer_spec_ID_order_or_domain_mismatch')
+   raw=group['raw_selected_rows_unchanged']
+   require(type(group['selected_count'])is int and group['selected_count']==len(selected)and isinstance(raw,list)and len(raw)==len(selected),'C40_selected_row_count_mismatch')
+   rows={}
+   for source in raw:
+    require(isinstance(source,dict),'C40_raw_row_required');raw_id=source.get('id')
+    require(isinstance(raw_id,str)and re.fullmatch(r'[1-9][0-9]*',raw_id,flags=re.ASCII)is not None,'C40_canonical_source_ID_required')
+    identifier=int(raw_id);require(0<identifier<1<<31 and identifier not in rows,'C40_invalid_or_duplicate_row_ID')
+    attrs=source.get('attributes');children=source.get('children')
+    require(isinstance(attrs,dict)and attrs.get('ID')==raw_id and attrs.get('Prototype')=='40'and source.get('prototype')=='40','C40_raw_identity_or_prototype_mismatch')
+    require(isinstance(children,list)and len(children)==2,'C40_two_ordered_param_children_required')
+    require([x.get('tag')for x in children if isinstance(x,dict)]==['param1','param2'],'C40_exact_param_order_required')
+    for child in children:require(set(child)=={'tag','attributes'}and isinstance(child['attributes'],dict)and set(child['attributes'])=={'Value'},'C40_exact_param_child_schema_required')
+    params=source.get('params');require(isinstance(params,dict)and params=={x['tag']:x['attributes']['Value']for x in children},'C40_raw_params_children_mismatch')
+    domains_allowed=[{5,6,7,8,10,20,25,30,40,50,55,60,65,70,75,80,90,100,101},{10,15,20,25,30,35,40,45,50,60,65,70,80,90,95,100,110,120,125,140,150,160,180,400,500}]
+    for child,allowed in zip(children,domains_allowed):
+     value=child['attributes']['Value'];require(isinstance(value,str)and re.fullmatch(r'0|[1-9][0-9]*',value,flags=re.ASCII)is not None and int(value)in allowed,'C40_selected_param_literal_domain_required')
+    require(attrs.get('Condition')in {'','a23','a100','d2','d3','d4','d5'}and attrs.get('ConditionStar')==attrs.get('Summon')=='','C40_declared_condition_and_Summon_domain_required')
+    require(not set(source)&{'skill_id','raw_children','ordered_param_nodes'},'C40_ambiguous_existing_alias')
+    row=deepcopy(source);row['skill_id']=identifier;row['raw_children']=deepcopy(children);row['ordered_param_nodes']=deepcopy(children);rows[identifier]=row
+   require(list(rows)==selected,'C40_raw_rows_order_or_IDs_mismatch')
+   domains[digest]={'manifest':deepcopy(origin),'profile':group['name'],'selected_ids':selected,'rows':rows}
+  require(set(domains)==set(refs)and set().union(*(set(v['selected_ids'])for v in domains.values()))==set(self.index_ids),'C40_family_union_or_manifest_set_mismatch')
+  require([len(domains[d]['selected_ids'])for d in PROFILES]==[71,71],'C40_fixed71_71_domain_count_mismatch')
+  require(spec.get('rows')==next(g['raw_selected_rows_unchanged']for g in groups if g['name']=='cache'),'C40_primary_rows_not_cache_raw_rows')
+  self.spec=deepcopy(spec);self.domains=domains;self.manifest_refs=refs;self.library_sha256=scope['native_ELF_sha256']
+ def applicability(self,manifest_sha256,library_sha256):
+  if manifest_sha256 not in self.domains:return unknown('此manifest未在C40的兩份已接受定義域，不能用聯集或鄰近版本補列',prototype=40)
+  if library_sha256!=self.library_sha256:return unknown('原生ELF不同，不能沿用C40可讀規格範圍',prototype=40)
+  domain=self.domains[manifest_sha256]
+  return {'status':'definition_scope_validated_not_ledger_acceptance','prototype':40,'manifest':deepcopy(domain['manifest']),'configuration_manifest':deepcopy(domain['manifest']),'native_ELF_sha256':self.library_sha256,'selected_skill_count':len(domain['selected_ids']),'selected_skill_ids':list(domain['selected_ids']),'family_index_union_count':len(self.index_ids),'server_equivalence_verified':False,'effective_runtime_skill_vector_verified':False,'ledger_checked':False}
+
+ def skill(self,identifier,manifest_sha256,library_sha256):
+  require(type(identifier)is int and 0<identifier<1<<31,'positive_integer_SkillID_required')
+  scope=self.applicability(manifest_sha256,library_sha256)
+  if scope.get('status')=='Unknown':return {**scope,'skill_id':identifier}
+  domain=self.domains[manifest_sha256]
+  if identifier not in domain['rows']:
+   reason='此ID只在其他已列manifest定義域，不適用目前版本'if identifier in self.index_ids else'此SkillID不在已接受C40 selected索引'
+   return unknown(reason,skill_id=identifier,prototype=40,applicable_manifest=deepcopy(domain['manifest']),known_in_other_manifest=identifier in self.index_ids)
+  return {'status':'definition_scope_validated_not_ledger_acceptance','skill_id':identifier,'prototype':40,'selected_definition':deepcopy(domain['rows'][identifier]),'scope':scope,'ledger_checked':False}
+
+ def prototype(self,manifest_sha256,library_sha256):
+  scope=self.applicability(manifest_sha256,library_sha256)
+  if scope.get('status')=='Unknown':return scope
+  return {'status':'definition_scope_validated_not_ledger_acceptance','prototype':40,'applicable_scope':scope,'full_specification':deepcopy(self.spec),'full_specification_not_trimmed':True,'ledger_checked':False}
+
+ def validate_catalog(self,catalog):
+  digest=catalog.provenance['manifest_sha256'];scope=self.applicability(digest,catalog.native['source']['lib_sha256'])
+  if scope.get('status')=='Unknown':return scope
+  domain=self.domains[digest]
+  actual={int(i)for i,row in catalog.skills.items()if row['attributes'].get('Prototype')=='40'}
+  require(actual==set(domain['selected_ids']),'C40_catalog_family_ID_domain_mismatch')
+  for identifier,row in domain['rows'].items():
+   current=catalog.skills[str(identifier)]
+   require(current['attributes']==row['attributes']and current['children']==row['raw_children'],'C40_catalog_selected_definition_mismatch')
+   original={k:v for k,v in row.items()if k not in {'skill_id','raw_children','ordered_param_nodes'}}
+   require(catalog.skill(identifier)==original,'C40_catalog_complete_original_row_mismatch')
+  return {'status':'definition_scope_validated_not_ledger_acceptance','manifest_sha256':digest,'validated_rows':len(actual),'ledger_checked':False}
+
+
+def c40_domains_from_descriptor(root,descriptor):
+ root=Path(root).resolve()
+ require(isinstance(descriptor,dict)and set(descriptor)=={'schema_version','kind','prototype','selection_mode','source','independent_review','source_policy_evidence','configuration_manifests'},'unsupported_C40_descriptor_fields')
+ require(descriptor['schema_version']=='1.1-readable-per-manifest'and descriptor['kind']=='per_manifest_selected_definition_descriptor'and type(descriptor['prototype'])is int and descriptor['prototype']==40 and descriptor['selection_mode']==MODE40,'unsupported_C40_descriptor')
+ require(descriptor['source_policy_evidence']==descriptor['source'],'C40_policy_ref_must_equal_accepted_spec_ref')
+ spec=strict_json(verified_bytes(root,descriptor['source']));peer=strict_json(verified_bytes(root,descriptor['independent_review']))
+ policy=strict_json(verified_bytes(root,descriptor['source_policy_evidence']))
+ acceptance=spec.get('acceptance');require(isinstance(acceptance,dict)and acceptance.get('full_selected_family_accepted')is True,'C40_accepted_metadata_required')
+ proof=acceptance.get('independent_peer');require(isinstance(proof,dict)and proof.get('bytes')==descriptor['independent_review']['bytes']and proof.get('sha256')==descriptor['independent_review']['sha256'],'C40_independent_full_peer_ref_not_bound')
+ require(isinstance(spec.get('source_refs'),list),'C40_typed_accepted_source_refs_required')
+ require(any(isinstance(x,dict)and x.get('bytes')==proof.get('bytes')and x.get('sha256')==proof.get('sha256')for x in spec['source_refs']),'C40_full_peer_missing_from_accepted_source_closure')
+ metadata=spec.get('accepted_update023');require(isinstance(metadata,dict)and metadata.get('kind')=='C40_only_acceptance_metadata_after_independent_full_peer','C40_exact_accepted_metadata_required')
+ require(metadata.get('full_peer')==proof,'C40_accepted_metadata_peer_mismatch')
+ prior=metadata.get('prior_pending_spec');subjects=peer.get('accepted_subjects')
+ require(isinstance(prior,dict)and isinstance(prior.get('file'),str)and isinstance(subjects,dict)and subjects.get(Path(prior['file']).name)==prior,'C40_peer_not_bound_to_exact_pending_predecessor')
+ require(isinstance(descriptor['configuration_manifests'],list),'C40_typed_configuration_manifest_refs_required')
+ for item in descriptor['configuration_manifests']:verified_bytes(root,item)
+ return C40DefinitionDomains(spec,peer,policy,descriptor['configuration_manifests'])
+
+
+DOMAIN_HANDLERS={**DOMAIN_HANDLERS,(40,MODE40):c40_domains_from_descriptor}

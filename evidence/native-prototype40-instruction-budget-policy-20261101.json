@@ -1,0 +1,38 @@
+{
+  "kind": "C40_preregistered_instruction_budget_scope_metadata005",
+  "written_at_utc": "2026-10-31T22:18:02.276106+00:00",
+  "status": "PREEXECUTION_METADATA_CORRECTION_NO_VM",
+  "original_prereg": {
+    "file": "outputs/prototype40-readable-spec-20261101/execution003/prereg003.public.json",
+    "bytes": 19325,
+    "sha256": "0c1dd16b4145a9df24c19869e6afe70e08fb52ff915f7f519e6ad95938e4624f"
+  },
+  "unchanged_worker": {
+    "file": "outputs/prototype40-readable-spec-20261101/execution003/run40_probe003.py",
+    "bytes": 17401,
+    "sha256": "04d32a75dabd997625a33fab708691b6c7799117ee2b238bdac8749d76773d49"
+  },
+  "effective_used_budgets": {
+    "each_of_eight_native_XML_loader_calls": 100000000,
+    "ordinary_initialization_readback_step_and_explicit_API_default": 2000000,
+    "compact_loop_wall_seconds_after_initialization": 180,
+    "max_microsteps": 3000,
+    "max_native_turns": 32
+  },
+  "source": {
+    "native_oracle": {
+      "file": "src/sanguo/native_oracle.py",
+      "bytes": 17738,
+      "sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+    },
+    "native_battle": {
+      "file": "src/sanguo/native_battle.py",
+      "bytes": 70273,
+      "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+    }
+  },
+  "supersedes_only": "Overbroad global reading of prereg003.native_instruction_limit_per_call and the one README sentence; the original field remains unchanged and is never read by the worker.",
+  "not_used_in_this_worker": "Frozen load_special_info also has a separate100m source cap, but this worker supplies no SpecialInfo XML and does not call it.",
+  "no_algorithm_fixture_observer_or_oracle_changes": true,
+  "new_native_or_tests": 0
+}

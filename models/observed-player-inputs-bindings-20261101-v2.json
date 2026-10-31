@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0-observed-player-inputs",
+  "kind": "observed_player_inputs_application_bindings",
+  "mode": "observed_current_cost_capture_v1",
+  "readable_query_binding": {
+    "file": "models/native-readable-query-bindings-20261101-v6.json",
+    "bytes": 6597,
+    "sha256": "61c4f038d75d378d52cfd7685aca696d68fa88d026f50fe53b207dd6aca5a40c"
+  },
+  "implementation_sources": [
+    {
+      "file": "src/sanguo/manifest_domains.py",
+      "bytes": 50961,
+      "sha256": "8f13cf886eedfcd452a0f3dfa9e87ec753a9d6759a070c77ec26426c38bdca62"
+    },
+    {
+      "file": "src/sanguo/manifest_readable_query.py",
+      "bytes": 10706,
+      "sha256": "83e2d453341f27ff9cd5cd814c404cabd47351ae08c6819714ad3166d81987fa"
+    },
+    {
+      "file": "src/sanguo/readable_query.py",
+      "bytes": 14574,
+      "sha256": "abea9d8726e94f7d7b9dc37e8dc59d5c3536ee79cd5d9ce669b16dea2d2be984"
+    },
+    {
+      "file": "src/sanguo/query_facade.py",
+      "bytes": 13547,
+      "sha256": "b73758464f609a66918eef0a26ca9919b4c12a5f69b5ea7e36278a491372c54d"
+    },
+    {
+      "file": "src/sanguo/native_evidence.py",
+      "bytes": 10232,
+      "sha256": "dfeda2ecbe2184b591ecfd31ebac99bb0dea490c7475575c5b2b4fc76b90a2dc"
+    },
+    {
+      "file": "src/sanguo/application_query.py",
+      "bytes": 2535,
+      "sha256": "405e63edbdad17135197ba9255817438d4c3bc5dc3b76cd079fcd5719d53b3bd"
+    },
+    {
+      "file": "src/sanguo/observed_player_inputs.py",
+      "bytes": 22944,
+      "sha256": "9f03fbfbeb515d3b2ad9dc04ea07ece6370f4fa2b7ba7bfb99730c784f36ac78"
+    }
+  ],
+  "native_library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "sources": {
+    "capture": {
+      "file": "evidence/live-player-current-cost-and-ui-limits-20261101.json",
+      "bytes": 233057,
+      "sha256": "0d12ff62e30745306ed0c3c8a0b0bc49c7829db9305f2a0e03a76d78ee0eed12"
+    },
+    "native_api": {
+      "file": "evidence/native-player-current-cost-api-0433-20261101.json",
+      "bytes": 53066,
+      "sha256": "3ad46370d0c902fd2084014593dc69bc0dbe2b37eb25d91b68e9d75410128c85"
+    },
+    "native_api_review": {
+      "file": "evidence/native-player-current-cost-result-review-20261101.json",
+      "bytes": 6563,
+      "sha256": "fbc751cc453f9e67b14a4b883d9e625cb54b13b7cb7eb886c28e313ba4315f86"
+    },
+    "identity": {
+      "file": "evidence/live-owned-current327-to338-20261101.json",
+      "bytes": 69232,
+      "sha256": "e5ade0006b0050bad7505ddf1c06d823e0eebe36f6567f32ca181f6b3376946b"
+    },
+    "identity_review": {
+      "file": "evidence/live-owned-current327-to338-review-20261101.json",
+      "bytes": 3429,
+      "sha256": "38d967879d3138136b1d2dcb4b5cf6d7a3fdf01aebc3e606909334ac962597e9"
+    },
+    "prior_roster": {
+      "file": "models/owned-roster-20261031.json",
+      "bytes": 391171,
+      "sha256": "30a6e4b5a763c3becaa81de5262899ed104b1d0fc57137b8d74f18c10be571b6"
+    },
+    "prior_resolved": {
+      "file": "models/owned-roster-resolved-20261031.json",
+      "bytes": 505202,
+      "sha256": "d580c0ac811f213018a2edb5753edc9c4563490db6430ba1d41179eedc9a9d6a"
+    }
+  },
+  "copy_policy": "exact_bytes_formal_copy_with_historical_locator_metadata",
+  "limits": [
+    "Original six-family and owned327 birth sources remain unchanged; typed C40 added in the one readable registry.",
+    "This338 cost capture has187 inscriptions rare1..6 and zeroRune; no API rare7..9/Rune507 coverage.",
+    "Manifest matches are per-instance required fields only; Common48 comes from the capture, not Common XML.",
+    "Cross-epoch identity uses only the separately reviewed explicit mapping; ordinal coincidence is never identity.",
+    "New11 birth is outside this cost provider; earlier327 retains its original frozen profile/epoch.",
+    "Player_legal=null; wholemanifest/session/server/allmode legality and B main are not accepted."
+  ]
+}

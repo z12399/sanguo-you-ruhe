@@ -1,0 +1,2290 @@
+{
+  "kind": "formal_C7_query_QA",
+  "at_utc": "2026-10-31T23:54:24.459966+00:00",
+  "status": "PASS",
+  "sources": [
+    {
+      "file": "tests/test_manifest_readable_query40.py",
+      "bytes": 10639,
+      "sha256": "7cdf115609a04597eb02e2cb8b6c44e815325ea7dc36c2b91217fd304bb4c6f5"
+    },
+    {
+      "file": "tests/test_observed_player_inputs.py",
+      "bytes": 12656,
+      "sha256": "64b7a011d04cdacac0cc3687e186b4a4cf7462a85a2ab8448893fb322a38a7b4"
+    },
+    {
+      "file": "src/sanguo/manifest_domains.py",
+      "bytes": 50961,
+      "sha256": "8f13cf886eedfcd452a0f3dfa9e87ec753a9d6759a070c77ec26426c38bdca62"
+    },
+    {
+      "file": "src/sanguo/manifest_readable_query.py",
+      "bytes": 10706,
+      "sha256": "83e2d453341f27ff9cd5cd814c404cabd47351ae08c6819714ad3166d81987fa"
+    },
+    {
+      "file": "src/sanguo/application_query.py",
+      "bytes": 2535,
+      "sha256": "405e63edbdad17135197ba9255817438d4c3bc5dc3b76cd079fcd5719d53b3bd"
+    },
+    {
+      "file": "src/sanguo/observed_player_inputs.py",
+      "bytes": 22944,
+      "sha256": "9f03fbfbeb515d3b2ad9dc04ea07ece6370f4fa2b7ba7bfb99730c784f36ac78"
+    },
+    {
+      "file": "src/sanguo/query.py",
+      "bytes": 2754,
+      "sha256": "427a358caff5db961b4ca9585253aeff72a6e99a932064485cf570ce489b01f9"
+    },
+    {
+      "file": "models/native-readable-query-bindings-20261101-v6.json",
+      "bytes": 6597,
+      "sha256": "61c4f038d75d378d52cfd7685aca696d68fa88d026f50fe53b207dd6aca5a40c"
+    },
+    {
+      "file": "models/observed-player-inputs-bindings-20261101-v2.json",
+      "bytes": 3859,
+      "sha256": "052bdb09614220b66803112cab941caad635c1f22111ace25f71a2ac364f99ff"
+    }
+  ],
+  "pure_test_logs": [
+    {
+      "source": {
+        "file": "outputs/prototype40-root-review-20261101/formal18-test008.log",
+        "bytes": 2834,
+        "sha256": "18857efa264537a65a178c39744db0ca28f7e887da866f51f3fa13f665bc9912"
+      },
+      "UTF8_text": "test_2898_counter101_is_exact_not_description_inference (test_manifest_readable_query40.Query7Tests.test_2898_counter101_is_exact_not_description_inference) ... ok\ntest_900_shadow_738_and_other118_families_not_promoted (test_manifest_readable_query40.Query7Tests.test_900_shadow_738_and_other118_families_not_promoted) ... ok\ntest_CLI_data_and_overwrite_refused (test_manifest_readable_query40.Query7Tests.test_CLI_data_and_overwrite_refused) ... ok\ntest_binding_private_path_rejected_before_read (test_manifest_readable_query40.Query7Tests.test_binding_private_path_rejected_before_read) ... ok\ntest_canonicalID_and_typed_identity_rejected (test_manifest_readable_query40.Query7Tests.test_canonicalID_and_typed_identity_rejected) ... ok\ntest_condition_literal_and_primary_rows_cannot_change (test_manifest_readable_query40.Query7Tests.test_condition_literal_and_primary_rows_cannot_change) ... ok\ntest_cost_and_player_constraints_sources_unchanged (test_manifest_readable_query40.Query7Tests.test_cost_and_player_constraints_sources_unchanged) ... ok\ntest_exact_six_family_prefix_unchanged (test_manifest_readable_query40.Query7Tests.test_exact_six_family_prefix_unchanged) ... ok\ntest_full_raw_spec_and_71_individual_IDs_in_both_versions (test_manifest_readable_query40.Query7Tests.test_full_raw_spec_and_71_individual_IDs_in_both_versions) ... ok\ntest_manifest_counts249_252_and_seven_families (test_manifest_readable_query40.Query7Tests.test_manifest_counts249_252_and_seven_families) ... ok\ntest_original_six_prototype_payloads_unchanged (test_manifest_readable_query40.Query7Tests.test_original_six_prototype_payloads_unchanged) ... ok\ntest_param_order_and_literal_cannot_repin_a_new_rule (test_manifest_readable_query40.Query7Tests.test_param_order_and_literal_cannot_repin_a_new_rule) ... ok\ntest_peer_full_flag_status_or_prototype_cannot_be_faked (test_manifest_readable_query40.Query7Tests.test_peer_full_flag_status_or_prototype_cannot_be_faked) ... ok\ntest_peer_missing_criterion_or_blocker_rejected (test_manifest_readable_query40.Query7Tests.test_peer_missing_criterion_or_blocker_rejected) ... ok\ntest_policy_or_descriptor_hash_tamper_rejected (test_manifest_readable_query40.Query7Tests.test_policy_or_descriptor_hash_tamper_rejected) ... ok\ntest_source_full_flag_status_and_criteria_rejected (test_manifest_readable_query40.Query7Tests.test_source_full_flag_status_and_criteria_rejected) ... ok\ntest_third_manifest_and_ELF_are_not_inherited (test_manifest_readable_query40.Query7Tests.test_third_manifest_and_ELF_are_not_inherited) ... ok\ntest_whole_ledger_fullref_guard_preserved_for_new40 (test_manifest_readable_query40.Query7Tests.test_whole_ledger_fullref_guard_preserved_for_new40) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 7.380s\n\nOK\n",
+      "tests": 18,
+      "seconds": 7.38
+    },
+    {
+      "source": {
+        "file": "outputs/prototype40-root-review-20261101/formal23-cost-test008.log",
+        "bytes": 3878,
+        "sha256": "cfcd178012677a94c1e8ecd6aae98bb7ac9fd37adcfe507a091494a24b217505"
+      },
+      "UTF8_text": "test_Common_observed_L9_zero_and_ordered_signed_arithmetic (test_observed_player_inputs.ProviderTests.test_Common_observed_L9_zero_and_ordered_signed_arithmetic) ... ok\ntest_Rune507_first_ordered_param_not_name_or_dict_guess (test_observed_player_inputs.ProviderTests.test_Rune507_first_ordered_param_not_name_or_dict_guess) ... ok\ntest_absent_template_and_wrong_ELF_stay_Unknown (test_observed_player_inputs.ProviderTests.test_absent_template_and_wrong_ELF_stay_Unknown) ... ok\ntest_ambiguous_required_record_unknown (test_observed_player_inputs.ProviderTests.test_ambiguous_required_record_unknown) ... ok\ntest_binding_private_or_unapproved_ignored_path_rejected_before_read (test_observed_player_inputs.ProviderTests.test_binding_private_or_unapproved_ignored_path_rejected_before_read) ... ok\ntest_both_profile_fields_match_but_only_one_API_manifest_executed (test_observed_player_inputs.ProviderTests.test_both_profile_fields_match_but_only_one_API_manifest_executed) ... ok\ntest_complete338_API_and327identity_are_distinct_from_birth (test_observed_player_inputs.ProviderTests.test_complete338_API_and327identity_are_distinct_from_birth) ... ok\ntest_constraints_semantics_and_unknown_modes (test_observed_player_inputs.ProviderTests.test_constraints_semantics_and_unknown_modes) ... ok\ntest_contradictory_original_API_flags_and_peer_source_checks_block (test_observed_player_inputs.ProviderTests.test_contradictory_original_API_flags_and_peer_source_checks_block) ... ok\ntest_field_mismatch_can_block_only_equipped_instances (test_observed_player_inputs.ProviderTests.test_field_mismatch_can_block_only_equipped_instances) ... ok\ntest_formula_or_anonymous_uid_tamper_rejected (test_observed_player_inputs.ProviderTests.test_formula_or_anonymous_uid_tamper_rejected) ... ok\ntest_missing_Card_or_equipment_never_defaults_zero (test_observed_player_inputs.ProviderTests.test_missing_Card_or_equipment_never_defaults_zero) ... ok\ntest_missing_independent_native_or_identity_review_rejected (test_observed_player_inputs.ProviderTests.test_missing_independent_native_or_identity_review_rejected) ... ok\ntest_native_API_incomplete_or_wrong_signed_value_rejected (test_observed_player_inputs.ProviderTests.test_native_API_incomplete_or_wrong_signed_value_rejected) ... ok\ntest_no_new_family_wrapper_or_generic_source_change (test_observed_player_inputs.ProviderTests.test_no_new_family_wrapper_or_generic_source_change) ... ok\ntest_ordinal_similarity_cannot_replace_identity_mapping (test_observed_player_inputs.ProviderTests.test_ordinal_similarity_cannot_replace_identity_mapping) ... ok\ntest_original_card_owned_and_six_family_answer_preserved (test_observed_player_inputs.ProviderTests.test_original_card_owned_and_six_family_answer_preserved) ... ok\ntest_private_join_flag_and_full64_scope_are_required (test_observed_player_inputs.ProviderTests.test_private_join_flag_and_full64_scope_are_required) ... ok\ntest_promoted_capture_flags_and_nonfinite_data_rejected (test_observed_player_inputs.ProviderTests.test_promoted_capture_flags_and_nonfinite_data_rejected) ... ok\ntest_resolved_source_path_cannot_escape_formal_public_roots (test_observed_player_inputs.ProviderTests.test_resolved_source_path_cannot_escape_formal_public_roots) ... ok\ntest_returned_values_are_copies_and_no_private_payload (test_observed_player_inputs.ProviderTests.test_returned_values_are_copies_and_no_private_payload) ... ok\ntest_same64_mapping_requires_current14_equal_prior_except_anonymous_uid (test_observed_player_inputs.ProviderTests.test_same64_mapping_requires_current14_equal_prior_except_anonymous_uid) ... ok\ntest_unknown_mode_and_private_source_ref_rejected (test_observed_player_inputs.ProviderTests.test_unknown_mode_and_private_source_ref_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 23 tests in 3.252s\n\nOK\n",
+      "tests": 23,
+      "seconds": 3.252
+    }
+  ],
+  "actual_CLI": {
+    "kind": "C40_query7_actual_pure_CLI010",
+    "CLI": {
+      "file": "src/sanguo/query.py",
+      "bytes": 2754,
+      "sha256": "427a358caff5db961b4ca9585253aeff72a6e99a932064485cf570ce489b01f9"
+    },
+    "calls": [
+      {
+        "name": "packaged-prototype-40",
+        "arguments": [
+          "prototype",
+          "40",
+          "--manifest",
+          "evidence/client-resources/game-google-0.43.3/manifest.json"
+        ],
+        "expected_returncode": 0,
+        "actual_returncode": 0,
+        "wall_seconds": 1.4679999999934807,
+        "stdout": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-packaged-prototype-40.stdout.json",
+          "bytes": 523675,
+          "sha256": "6acdd1563b0205cf86d96423b0aaa4f838754614e066eede929ef5477702dd2c"
+        },
+        "stderr": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-packaged-prototype-40.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "packaged-skill-2898",
+        "arguments": [
+          "skill",
+          "2898",
+          "--manifest",
+          "evidence/client-resources/game-google-0.43.3/manifest.json"
+        ],
+        "expected_returncode": 0,
+        "actual_returncode": 0,
+        "wall_seconds": 1.4689999999827705,
+        "stdout": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-packaged-skill-2898.stdout.json",
+          "bytes": 56711,
+          "sha256": "491b9db7aed70e9838dfee5033e7c8fd5f28b773750be324e194563b64a57a17"
+        },
+        "stderr": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-packaged-skill-2898.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "packaged-card-65",
+        "arguments": [
+          "card",
+          "65",
+          "--star",
+          "5",
+          "--manifest",
+          "evidence/client-resources/game-google-0.43.3/manifest.json"
+        ],
+        "expected_returncode": 0,
+        "actual_returncode": 0,
+        "wall_seconds": 1.5780000000377186,
+        "stdout": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-packaged-card-65.stdout.json",
+          "bytes": 298920,
+          "sha256": "e156ba7e685864e77172c404c7eb04a223a11c148b15b4cbfd3ec4941ac194c1"
+        },
+        "stderr": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-packaged-card-65.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "packaged-player_constraints-standard",
+        "arguments": [
+          "player_constraints",
+          "standard",
+          "--manifest",
+          "evidence/client-resources/game-google-0.43.3/manifest.json"
+        ],
+        "expected_returncode": 0,
+        "actual_returncode": 0,
+        "wall_seconds": 1.4690000000409782,
+        "stdout": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-packaged-player_constraints-standard.stdout.json",
+          "bytes": 7413,
+          "sha256": "e45e5beab06298d7671cf121fbceaa272f4ab9973e78ac2227092826ea01812c"
+        },
+        "stderr": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-packaged-player_constraints-standard.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "cache-prototype-40",
+        "arguments": [
+          "prototype",
+          "40",
+          "--manifest",
+          "evidence/client-resources/runtime-cache-google-20261031/manifest.json"
+        ],
+        "expected_returncode": 0,
+        "actual_returncode": 0,
+        "wall_seconds": 1.5619999999762513,
+        "stdout": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-cache-prototype-40.stdout.json",
+          "bytes": 524587,
+          "sha256": "b929aa26437e70a188677402094588888d50cbc30c16dc5abf7a37d1fd0e73ff"
+        },
+        "stderr": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-cache-prototype-40.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "cache-skill-2898",
+        "arguments": [
+          "skill",
+          "2898",
+          "--manifest",
+          "evidence/client-resources/runtime-cache-google-20261031/manifest.json"
+        ],
+        "expected_returncode": 0,
+        "actual_returncode": 0,
+        "wall_seconds": 1.5310000000172295,
+        "stdout": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-cache-skill-2898.stdout.json",
+          "bytes": 57717,
+          "sha256": "bb6bd89f6b250d4cf753229131b5da6eaec963bb30af544779a797c80789edd1"
+        },
+        "stderr": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-cache-skill-2898.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "cache-card-65",
+        "arguments": [
+          "card",
+          "65",
+          "--star",
+          "5",
+          "--manifest",
+          "evidence/client-resources/runtime-cache-google-20261031/manifest.json"
+        ],
+        "expected_returncode": 0,
+        "actual_returncode": 0,
+        "wall_seconds": 1.5149999999557622,
+        "stdout": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-cache-card-65.stdout.json",
+          "bytes": 303880,
+          "sha256": "a9e5e51011723d9f243790c53ca923415f86801295814c8a3eaf9869525dfa60"
+        },
+        "stderr": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-cache-card-65.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "cache-player_constraints-standard",
+        "arguments": [
+          "player_constraints",
+          "standard",
+          "--manifest",
+          "evidence/client-resources/runtime-cache-google-20261031/manifest.json"
+        ],
+        "expected_returncode": 0,
+        "actual_returncode": 0,
+        "wall_seconds": 1.5,
+        "stdout": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-cache-player_constraints-standard.stdout.json",
+          "bytes": 8281,
+          "sha256": "840c10dbf3d5d74d46dad5d2633f93ec46d28965ecbdd9af07df2caf4c9e0aff"
+        },
+        "stderr": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-cache-player_constraints-standard.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "cache-unknown-prototype93",
+        "arguments": [
+          "prototype",
+          "93"
+        ],
+        "expected_returncode": 0,
+        "actual_returncode": 0,
+        "wall_seconds": 1.4530000000377186,
+        "stdout": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-cache-unknown-prototype93.stdout.json",
+          "bytes": 6170,
+          "sha256": "779791abd290a62d79cb7099cb4a50a1cbb423e0543e3392c1cca193f7f61d9e"
+        },
+        "stderr": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-cache-unknown-prototype93.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "cache-shadow900",
+        "arguments": [
+          "skill",
+          "900"
+        ],
+        "expected_returncode": 0,
+        "actual_returncode": 0,
+        "wall_seconds": 1.625,
+        "stdout": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-cache-shadow900.stdout.json",
+          "bytes": 11784,
+          "sha256": "2fbff0d1d24d79c0a1afe112b14f2dfb3e5aaa13a21e0ddd82b754b3c5d0aaa6"
+        },
+        "stderr": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-cache-shadow900.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "refuse-noncanonical-ID",
+        "arguments": [
+          "skill",
+          "02898"
+        ],
+        "expected_returncode": 2,
+        "actual_returncode": 2,
+        "wall_seconds": 0.3130000000237487,
+        "stdout": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-refuse-noncanonical-ID.stdout.json",
+          "bytes": 115,
+          "sha256": "3f6461642bf13f84d006d95907cc81a1d665c62e8e2f5039d2dd629c6aa971d8"
+        },
+        "stderr": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-refuse-noncanonical-ID.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "refuse-data-output",
+        "arguments": [
+          "skill",
+          "2898",
+          "--output",
+          "E:\\sanguo-you-ruhe\\data\\query7-forbidden-cli010.json"
+        ],
+        "expected_returncode": 2,
+        "actual_returncode": 2,
+        "wall_seconds": 1.4839999999967404,
+        "stdout": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-refuse-data-output.stdout.json",
+          "bytes": 111,
+          "sha256": "850a956df6751963e80b432fd780105113563eb71e5ee1c555e1e041494c5c63"
+        },
+        "stderr": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-refuse-data-output.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "refuse-overwrite",
+        "arguments": [
+          "skill",
+          "2898",
+          "--output",
+          "E:\\sanguo-you-ruhe\\outputs\\prototype40-root-review-20261101\\CLI010-existing-output.json"
+        ],
+        "expected_returncode": 2,
+        "actual_returncode": 2,
+        "wall_seconds": 1.702999999979511,
+        "stdout": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-refuse-overwrite.stdout.json",
+          "bytes": 195,
+          "sha256": "0c8d9d703d026fd099877c408ab6e0f717b24f67a96b68a2e4f3d527ba016d04"
+        },
+        "stderr": {
+          "file": "outputs/prototype40-root-review-20261101/CLI010-refuse-overwrite.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "counts": {
+      "answers": 10,
+      "refusals": 3
+    },
+    "output_guards": {
+      "no_data_output": true,
+      "overwrite_retained": true
+    },
+    "epoch": "Actual formal modules/outer-v2/readable-v6/v7. Original candidate006 not relabelled.",
+    "operations": {
+      "native_VM_ELF_ADB_UI_Git_network": 0,
+      "parent_spawned_pure_Python_CLI_children": 13
+    }
+  },
+  "fresh_runs": [
+    {
+      "profile": "packaged",
+      "original_full_result_local": {
+        "file": "outputs/prototype40-root-review-20261101/fresh-formal009-packaged.public.json",
+        "bytes": 1039473,
+        "sha256": "aa146b0db5f505d34a1bd77d3bd373e59894d893a6b1beb366e7660529ed871d"
+      },
+      "queries": [
+        {
+          "kind": "prototype",
+          "identifier": 40,
+          "options": {},
+          "canonical_answer_sha256": "b2838692ba663f92ba7933b63bf0d0d6476453b353ac534878fd60dce89f460a"
+        },
+        {
+          "kind": "skill",
+          "identifier": 2898,
+          "options": {},
+          "canonical_answer_sha256": "4dfeae8e30b9296954b2e18a8f0e12a7629df0d91bdf02f796057ce8a4644a44"
+        },
+        {
+          "kind": "card",
+          "identifier": 65,
+          "options": {
+            "star": 5
+          },
+          "canonical_answer_sha256": "57de0ced4de5100aa6bf21b31af77e40e486b7074a6db7316366a429b57089d3"
+        },
+        {
+          "kind": "player_constraints",
+          "identifier": "standard",
+          "options": {},
+          "canonical_answer_sha256": "47451019e07bd1baaffa5eb6de860905f04e8d2d4c91777affe76dd70e7b6c82"
+        },
+        {
+          "kind": "skill",
+          "identifier": 900,
+          "options": {},
+          "canonical_answer_sha256": "6a2e3c0a664b7b5de85957720a14fc54fd8552f5dc9385975599837e9b490902"
+        },
+        {
+          "kind": "prototype",
+          "identifier": 93,
+          "options": {},
+          "canonical_answer_sha256": "546d052b15b7b692c28cf7ae4f69afa0b51d68f0f7f730297d9410d161c25f34"
+        }
+      ],
+      "project_open_attempts_existing_files": [
+        {
+          "file": "data/claims/boss-owned-enemy-20261031.json",
+          "bytes": 38974,
+          "sha256": "92fddaa89edb24b785965da6fdd2145cd62899b3a063475e100baa63c5225e8d"
+        },
+        {
+          "file": "data/claims/boss-owned-inspections-e-20261031.json",
+          "bytes": 39948,
+          "sha256": "035394c294d9261a94550a9dcb2ae731b3f3310397c9ff44079e19b3f5a3fbe8"
+        },
+        {
+          "file": "data/claims/boss-owned-player-20261031.json",
+          "bytes": 81533,
+          "sha256": "16ec349f7f49883ed2281fb42920fba7fc65a47eaaf4e0af984c298ef50bf74f"
+        },
+        {
+          "file": "data/claims/boss-owned-summons-20261031.json",
+          "bytes": 50534,
+          "sha256": "884eb66d43ec6bf469683694bddf752c19c6578ab05a98ac75f295e751b79fdd"
+        },
+        {
+          "file": "data/claims/boss-packaged-20261031.json",
+          "bytes": 524668,
+          "sha256": "92ed306e0fffa4da6b2b87adeba3077233e2488fbb84105e2cfc7e90844ea0c6"
+        },
+        {
+          "file": "data/claims/boss-ui-20261031.json",
+          "bytes": 43862,
+          "sha256": "a75d1f9656f0a0e5a8bf9642bb63c0f6773879c2fc1aa175d32f549663e8294b"
+        },
+        {
+          "file": "data/claims/client-0433-20261030.json",
+          "bytes": 41908,
+          "sha256": "04c81b66018858101d5c1388793fbac2e9230a793332988f3f979f99cd407ae3"
+        },
+        {
+          "file": "data/claims/client-resources-20261030.json",
+          "bytes": 4283,
+          "sha256": "3a98374693713dd67e03b3deb03ee7606f219f8d4aaa1c753cf74903c91b2417"
+        },
+        {
+          "file": "data/claims/dungeon-20261030.json",
+          "bytes": 10545,
+          "sha256": "2190bb3c358aa7c105272e9de34d47435930f0a9e4ef4c718419305df71d4ce7"
+        },
+        {
+          "file": "data/claims/general-release-candidates-20261030.json",
+          "bytes": 6919,
+          "sha256": "477f38c291e0c3fed2c09cc32e96ca8a12ee871d05684356eb2fd524ad8d6955"
+        },
+        {
+          "file": "data/claims/international-ui-20261031.json",
+          "bytes": 26965,
+          "sha256": "c7e74673aa5231a3f1735ea7fa20f36643a67959639e7bc0a066acd77ac6f0bf"
+        },
+        {
+          "file": "data/claims/jushou-panel-20261030.json",
+          "bytes": 12530,
+          "sha256": "0da5802c9f43d071b0e7ba43a10210a86f2bcd3de7227828d34228a44281b34d"
+        },
+        {
+          "file": "data/claims/public-research-20261030.json",
+          "bytes": 9058,
+          "sha256": "b30b4554791c5111628343f534727357bfb0bea3fddb80b60e51dbd9133d3fcb"
+        },
+        {
+          "file": "data/entities/bonds.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/boss-20261031.json",
+          "bytes": 7068,
+          "sha256": "1e0155dbe83a0f1dedfa2375b099e27d2f456448677d0b304bea5c3faf4c3690"
+        },
+        {
+          "file": "data/entities/boss-owned-enemy-20261031.json",
+          "bytes": 2982,
+          "sha256": "c5d39c8ef36327b59df7389e4a6f8bd55ece46ae6c0e169859230589317bef97"
+        },
+        {
+          "file": "data/entities/boss-owned-inspections-e-20261031.json",
+          "bytes": 2139,
+          "sha256": "8406c104c417aaa5f57fa66677b1fefc496660831055bf71a069a0bf5b29b431"
+        },
+        {
+          "file": "data/entities/boss-owned-player-20261031.json",
+          "bytes": 6429,
+          "sha256": "6bb4952d1708f787c90dd2154ccb2e8ad4edc389c96eb01a44b9d3b15a8ecadc"
+        },
+        {
+          "file": "data/entities/boss-owned-summons-20261031.json",
+          "bytes": 2239,
+          "sha256": "558df276623ed7bfad1a74eb0c539f7a9d6cdbecac1d1a87e5fee4eb2cb1afe3"
+        },
+        {
+          "file": "data/entities/game.json",
+          "bytes": 1032,
+          "sha256": "dae224328f050329fc5ed805d165abc6dfc44f4db7afaa36eb609956c5d57d28"
+        },
+        {
+          "file": "data/entities/generals.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/inscriptions.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/military_treatises.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/modes.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/owned_instances.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/progression.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/research-candidates-20261030.json",
+          "bytes": 4618,
+          "sha256": "aedb0243b41932012df9e5a11225c592dbc7b57a8c5ceeb5ae4b0b3d7c740573"
+        },
+        {
+          "file": "data/entities/runes.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/skills.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/status_effects.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/observations/boss-owned-trials-20261031.json",
+          "bytes": 56111,
+          "sha256": "78e94e642aaf8346656a842c3c4c6058935ab39754f7891488707851ca1430f1"
+        },
+        {
+          "file": "data/observations/campaign-baselines-20261031.json",
+          "bytes": 33482,
+          "sha256": "370a9d53d6a871367fc5a0052da5bfa1142398c4be84c89c7d4dbcbdf4ded80f"
+        },
+        {
+          "file": "data/rules/core.json",
+          "bytes": 11429,
+          "sha256": "96253b3503a72ec93ef79897efd4aeaf5bc27676b0c6f79039d29069603c60b9"
+        },
+        {
+          "file": "data/rules/dungeon-20261030.json",
+          "bytes": 8330,
+          "sha256": "af614a4975e6f3cb22b49183ba1f20cb25ff6786c0ebc171cd7936f82facbe5b"
+        },
+        {
+          "file": "data/sources/boss-owned-enemy-20261031.json",
+          "bytes": 16742,
+          "sha256": "946fa50abfbc468b6aec1754beb51d3f5d95e6e2931a0f391d5d55e1fdb7045c"
+        },
+        {
+          "file": "data/sources/boss-owned-inspections-e-20261031.json",
+          "bytes": 10172,
+          "sha256": "44d4bd42667be13858e0b5cd71e8fc271ec8fffbd6662bc3a8bc3b424144ff61"
+        },
+        {
+          "file": "data/sources/boss-owned-player-20261031.json",
+          "bytes": 28598,
+          "sha256": "268222a23f44cf469790987b26a2b90b307f81febc54d0631294db13dbb32645"
+        },
+        {
+          "file": "data/sources/boss-owned-summons-20261031.json",
+          "bytes": 15150,
+          "sha256": "5046e37333e1687d30b9585403d5390e0dc95f600d4674e8b9bef314e544cff8"
+        },
+        {
+          "file": "data/sources/boss-owned-trials-20261031.json",
+          "bytes": 6701,
+          "sha256": "34d1c9ac1d1449ff230d023aa3142681a11f17c8ca71904a7dd36c3bd78e2ca4"
+        },
+        {
+          "file": "data/sources/boss-packaged-20261031.json",
+          "bytes": 11758,
+          "sha256": "f5f26b1e68849319d96bd163fa152b1dfa2cd381a8be4cd8e46beb290c939e80"
+        },
+        {
+          "file": "data/sources/boss-ui-20261031.json",
+          "bytes": 34750,
+          "sha256": "516cea6ed0ea07973585e9a33483b83c0c3574ff4cd6eda6442b62bbf6fd4998"
+        },
+        {
+          "file": "data/sources/campaign-baselines-20261031.json",
+          "bytes": 8529,
+          "sha256": "c3dd8bb2296e0be96d3b62d8e466d30201ce85333efdf72d6dae4256debb3bac"
+        },
+        {
+          "file": "data/sources/client-0433-20261030.json",
+          "bytes": 4783,
+          "sha256": "f5647d28f4725f513c363423aa104af8ebf93e510d9d672e5ab72d419cc5b5a3"
+        },
+        {
+          "file": "data/sources/client-resources-20261030.json",
+          "bytes": 1989,
+          "sha256": "439d01e267ead44c6300440f8f6057492fa647f00ad561580dfe915ee83e352a"
+        },
+        {
+          "file": "data/sources/dungeon-20261030.json",
+          "bytes": 5056,
+          "sha256": "61d05f831eb47477b35fcdf4ece19100d7e18c9443c0290c9cbcec65474e9c6f"
+        },
+        {
+          "file": "data/sources/general-release-candidates-20261030.json",
+          "bytes": 2047,
+          "sha256": "edfc1f7d1cc51b7377817da73c6fcd2cab94a943053f9f1421265aa56c844acc"
+        },
+        {
+          "file": "data/sources/international-ui-20261031.json",
+          "bytes": 19933,
+          "sha256": "aaad6190e0e1d893013747cab011c99511a43bc771d85f2e3f45d4610776f088"
+        },
+        {
+          "file": "data/sources/jushou-panel-20261030.json",
+          "bytes": 1050,
+          "sha256": "62b2ebf0a223c5d26de3c80b0e9d9c616127d9508364580ce99b64df13898062"
+        },
+        {
+          "file": "data/sources/public-research-20261030.json",
+          "bytes": 6052,
+          "sha256": "f8ed13ec3a65048c4122e2658efa00d615d2bb10bb479f1efe14cc93fa711360"
+        },
+        {
+          "file": "docs/native-haste.md",
+          "bytes": 6488,
+          "sha256": "e49168201fb685d99e37bcb723fc7877bb635e04d8910f9d15f1e4257227efa8"
+        },
+        {
+          "file": "evidence/client-resources/boss-google-0.43.3/assets/config/CommonConfig.xml",
+          "bytes": 4731,
+          "sha256": "921a2f2c1ea969208454bb2b061f61b8a74e79842d991e4919a438219aab8f1a"
+        },
+        {
+          "file": "evidence/client-resources/boss-google-0.43.3/assets/config/GuildBossLevelInfo.xml",
+          "bytes": 4552,
+          "sha256": "ff249a6094849f2caa064804b84c8ade26d01249a97d9be4a2340623f9d37a22"
+        },
+        {
+          "file": "evidence/client-resources/boss-google-0.43.3/assets/config/GuildConfig.xml",
+          "bytes": 8809,
+          "sha256": "aea95f9c823dc7a1972381e5966c4b9ae995e0f1eced9a82642b7bfbaa2fae44"
+        },
+        {
+          "file": "evidence/client-resources/boss-google-0.43.3/assets/config/SpecialBossLevelInfo.xml",
+          "bytes": 20188,
+          "sha256": "3471c9ae13a066f88d77d9ac30f65eb20b8cc740c69282cca9dfac228e20756e"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/Bag.xml",
+          "bytes": 2460,
+          "sha256": "6337488b8462ec944b586d8010178b48aff58a3286f67c25c1547001718197eb"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/Billboard.xml",
+          "bytes": 632,
+          "sha256": "9d476744d95750aebd54f1b211fef692856a2c7f0f7db037d157e6bc0aac79b6"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/Billboard1.xml",
+          "bytes": 633,
+          "sha256": "13cc9085e5336ef55bc95296cbb4160ec424be8e41d83bac1c23813291ffbb7e"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/Billboard2.xml",
+          "bytes": 874,
+          "sha256": "9c400a2a4dffa9884611e4423e45382c7d1cd0ac9286e00adf16e15ffe1d63fe"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/CardEvolveConfig.xml",
+          "bytes": 2805,
+          "sha256": "8ce0f48dca2e12592892f0f12c44cd27e569a0645c665bf7e84b955ae5da9b5e"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/CardExpConfig.xml",
+          "bytes": 24088,
+          "sha256": "c32c556a8481b3595c79fb034a6fc0ae8fd86fe049e0a834061c1c5891199b1a"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/CardGuide.xml",
+          "bytes": 4527,
+          "sha256": "6451a3b1d0a5c64cee02b891b17fb63e9ea78e8ff021297c710eaf8e838e2385"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/CardPool.xml",
+          "bytes": 12923,
+          "sha256": "10f98660aeceed79be9c0024a1eac7cc3a4fdd00a194111e0d77d5b0840aae35"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/ChestBox.xml",
+          "bytes": 32850,
+          "sha256": "cc5c7e30f168b49aa12c0396d90ab3b2c0abfca61422d30ea09b3d52dcbaa47a"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/Compete.xml",
+          "bytes": 4047,
+          "sha256": "67879483b37c460645aeec3ab861be36a2e1877ff3103a50c87ec5a9a0446150"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/DeleteAccountPolicy.xml",
+          "bytes": 882,
+          "sha256": "a62fd157ec993cb236468fdd34b2be4075d2b81441fa17635d58959029c88a32"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/DialogText.xml",
+          "bytes": 28962,
+          "sha256": "711f3e16de53070b35ac35dc7e2e3951d6517c00ed4abc38d409f81f56711bee"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/EffectTest.xml",
+          "bytes": 90,
+          "sha256": "e40a382a69d47e66e6c4d89fb329eb8e9c0c26707fc8b7b95774d3680f7bceec"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/EntireCompete.xml",
+          "bytes": 4022,
+          "sha256": "89e14a61e4f165be9c62cb1e90fe5b4b77e9b70f8d9d09c6e474cbd573579f62"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/ExpConfig.xml",
+          "bytes": 9287,
+          "sha256": "3967802e3e4185606d90468d840e88e6735488fb4dcc0fd878817e942120ae7f"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/ExpeditionInfo.xml",
+          "bytes": 135910,
+          "sha256": "d06e215acd36557f4d63627cfde8d50817ce373df6214cc302adbafaf99b9dc6"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/FirstBattle.xml",
+          "bytes": 4850,
+          "sha256": "aebe7269f3c7a11d365a7711a67da5cfdf98276a5ccf8c99f6741cf57df7d39b"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/GuildInstanceLevelInfo.xml",
+          "bytes": 8513,
+          "sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/InsLuckyInfo.xml",
+          "bytes": 1584,
+          "sha256": "b05831b5908f18178bb49b7f00785a04e09be57a0b13fc14fe1a66fb9c22f789"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/InscriptionGuide.xml",
+          "bytes": 8379,
+          "sha256": "ddaef7e3269bcdc7a2d219499e5304add7b112d339bdc3a76e52443ee7cbd22f"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/InviteConfig.xml",
+          "bytes": 1811,
+          "sha256": "495f4f602959bed9403b77ff9d5be1dedde66a85e40e4b78b32badc19a9c990b"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/LevelInfo.xml",
+          "bytes": 500820,
+          "sha256": "d65875d92139d286201dc2b753cf1def068852108d4c55b9617d711a97c6fe8a"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/NumberConfig.xml",
+          "bytes": 26581,
+          "sha256": "f244bb4ea879fc90f14042f46d7f41abe225c40d785339eeaa01588d1d22a580"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/PVPLevelInfo.xml",
+          "bytes": 3834,
+          "sha256": "89d733a073513c4ebfa4c22b372260e0531c47de214b0ee6f94987316e72f9a6"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/Pay.xml",
+          "bytes": 1953,
+          "sha256": "1be0e2f5b3a8cea8ad99cd25580a61b2eeb52f58f3f0836ddab481a7b746831b"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/PrivatePolicy.xml",
+          "bytes": 9628,
+          "sha256": "4fcb53ba171dd44a2a267f0022ef996b86d735c957be7732ec88239740192572"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/PrivatePolicy2.xml",
+          "bytes": 8642,
+          "sha256": "92087fe08bcd4bd39000bf06abcf324dfaaff1bb7651372a3038cb3a3e93b3b1"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/RandomBox.xml",
+          "bytes": 38229,
+          "sha256": "fa266b384ac9751a00438dccc889b9cc02bd9be5541bd02c536ff4a4d66bc28e"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/RandomCard.xml",
+          "bytes": 10127,
+          "sha256": "ee22960728742882e123b5fbdc2a6553c0ba6d1522d92d230e55a1655a4f3b6f"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/Rewards.xml",
+          "bytes": 102023,
+          "sha256": "7c674a55292475fef6b098c63a274621808e4b69012b31c514bafa04da14601d"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/RuneGuide.xml",
+          "bytes": 655,
+          "sha256": "8ef78f88a0809cbc24a4934dba27551c073c8c93500918c77839f944a313c847"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/ShopLookupInfo.xml",
+          "bytes": 5206,
+          "sha256": "416b81e03c684736c7d60b35eff36684585acb9bf47f819c6112be3a1a001312"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/Skin.xml",
+          "bytes": 1192,
+          "sha256": "4a8be10781317090bb0a56fc8c70c443aac65608d3fe1bd3ff67594935f630f8"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/SkinGuide.xml",
+          "bytes": 72,
+          "sha256": "5277780434be5efba918734d0dfb0c068fdce8d4e0af58257fc48bba50b096a3"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/SmashInfo.xml",
+          "bytes": 71409,
+          "sha256": "a9f317174ba4b114070991ba389eb03a48d11f54c75e4a9c4453ad622a683ec9"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/Smelting.xml",
+          "bytes": 302,
+          "sha256": "a0d473e4cd0281ae171ee1a11a699cf71aa94e456ca467b4540a4561a7a736be"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/SpecialReward.xml",
+          "bytes": 33066,
+          "sha256": "3c518e06c75de9235b1abb9ebf24f7fbdf3254f772afd12e1375045e625ba500"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/StrategyExpConfig.xml",
+          "bytes": 3013,
+          "sha256": "0ff8ab4fa537ed389da2cb79b6a2cf0f5b071029c9d2667a6fc28db8e43bf9cb"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/TowerInfo.xml",
+          "bytes": 84230,
+          "sha256": "9e60fc74f4eab83a8a807d80865e7518fbbb0e3d7dadaed1771c26c2d5faaa31"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/TutorialInfo.xml",
+          "bytes": 9330,
+          "sha256": "58a516447b727cbe760a2fbd0e35a44e5d91fce534b252c3a7d002d076351979"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/VipLevelInfo.xml",
+          "bytes": 23253,
+          "sha256": "47544f4b52c7600853760e7b01d3b1f20352b2df9ee5848309d2fb85ec8d118a"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/VipReward.xml",
+          "bytes": 17547,
+          "sha256": "10f68ace9d8f7fceb3f9bbc49bb0dd93e7179f44dc134e5e58099e1fd0b2d441"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+          "bytes": 19777,
+          "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+          "bytes": 31908,
+          "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+        },
+        {
+          "file": "evidence/client-resources/taptap-0.43.3/assets/config/CardBaseInfo.xml",
+          "bytes": 480347,
+          "sha256": "6e053aff02325456abddbefd30bf4e9aa51907b4da6e86d42ee828c5b7b14491"
+        },
+        {
+          "file": "evidence/client-resources/taptap-0.43.3/assets/config/CardSkill.xml",
+          "bytes": 1557543,
+          "sha256": "4c5ca0b9d341bee58aedd6920dafa81fc94d67087bab1f9efe7d2940cc1fc060"
+        },
+        {
+          "file": "evidence/client-resources/taptap-0.43.3/assets/config/Inscription.xml",
+          "bytes": 16728,
+          "sha256": "7bb90a297081c634d097fbeaeefd98ed44a4ba14742c6a2e363c4813f174ac83"
+        },
+        {
+          "file": "evidence/client-resources/taptap-0.43.3/assets/config/RogInfo.xml",
+          "bytes": 71024,
+          "sha256": "dbb36e73db2367ea9921c1035123612e3459077ffaf233abf4530889a636fe69"
+        },
+        {
+          "file": "evidence/client-resources/taptap-0.43.3/assets/config/Rune.xml",
+          "bytes": 1677,
+          "sha256": "5eadcfcac701b11a860062a5e17825d7a9c18b9230acfa80e019ff0289f53d42"
+        },
+        {
+          "file": "evidence/client-resources/taptap-0.43.3/assets/config/Strategy.xml",
+          "bytes": 4420,
+          "sha256": "9f820079540b5a9464068557d9ae4bf5101867d34e3bb33b025ed0ffc8cbcb23"
+        },
+        {
+          "file": "evidence/live-owned-current327-to338-20261101.json",
+          "bytes": 69232,
+          "sha256": "e5ade0006b0050bad7505ddf1c06d823e0eebe36f6567f32ca181f6b3376946b"
+        },
+        {
+          "file": "evidence/live-owned-current327-to338-review-20261101.json",
+          "bytes": 3429,
+          "sha256": "38d967879d3138136b1d2dcb4b5cf6d7a3fdf01aebc3e606909334ac962597e9"
+        },
+        {
+          "file": "evidence/live-player-current-cost-and-ui-limits-20261101.json",
+          "bytes": 233057,
+          "sha256": "0d12ff62e30745306ed0c3c8a0b0bc49c7829db9305f2a0e03a76d78ee0eed12"
+        },
+        {
+          "file": "evidence/native-haste-and-possession-0433-20261031.json",
+          "bytes": 302318,
+          "sha256": "dc4cd7e0479294b7ff135ce843bcfc6cff9942ada2f505ee2272383da3e14868"
+        },
+        {
+          "file": "evidence/native-mechanics-0433-20261031.json",
+          "bytes": 120100,
+          "sha256": "92476f61d034f326534e3435e12daa63262f8da7574735ededd2e5f31aff94fb"
+        },
+        {
+          "file": "evidence/native-player-current-cost-api-0433-20261101.json",
+          "bytes": 53066,
+          "sha256": "3ad46370d0c902fd2084014593dc69bc0dbe2b37eb25d91b68e9d75410128c85"
+        },
+        {
+          "file": "evidence/native-player-current-cost-result-review-20261101.json",
+          "bytes": 6563,
+          "sha256": "fbc751cc453f9e67b14a4b883d9e625cb54b13b7cb7eb886c28e313ba4315f86"
+        },
+        {
+          "file": "evidence/native-prototype206-full-selected-review-20261101.json",
+          "bytes": 25156,
+          "sha256": "99d061e902ddb245bbe6d505bf636501a77fa37cf03258b9ef52a2283ad0f8d8"
+        },
+        {
+          "file": "evidence/native-prototype207-full-selected-review-20261101.json",
+          "bytes": 14932,
+          "sha256": "a3e572210ad63ef2aebcd0b6572bcd83fbe1e7e7bf7881ec36632eb6adc3ceb3"
+        },
+        {
+          "file": "evidence/native-prototype240-full-selected-review-20261101.json",
+          "bytes": 14627,
+          "sha256": "5543785c53cf4ae24699243dbca7042dd1d0acd62ddab50a7bd00469779f1b8d"
+        },
+        {
+          "file": "evidence/native-prototype40-full-selected-review-20261101.json",
+          "bytes": 58249,
+          "sha256": "7e0ce86bde6cd8e206a0f0325dcd480a0eeba7832535e60c5499aca64734953d"
+        },
+        {
+          "file": "evidence/native-prototype55-full-selected-review-20261101.json",
+          "bytes": 11028,
+          "sha256": "0ae0a9af401da0b912817c6b6e57c7c06c4d3bc1e4359437d8c30bd962cab427"
+        },
+        {
+          "file": "evidence/native-prototype62-full-selected-review-20261101.json",
+          "bytes": 20063,
+          "sha256": "2e0f9c552b50c4df1fa7bcca4ef66a86e59ee9c100624599910e6902d4448abb"
+        },
+        {
+          "file": "evidence/native-prototype64-full-selected-review-20261101.json",
+          "bytes": 29501,
+          "sha256": "84eeff036caa4fa32a435017357b248107ddf48b11087797eb3183d4a771a431"
+        },
+        {
+          "file": "evidence/native-prototype64-prior-partial-source-20261101.json",
+          "bytes": 73475,
+          "sha256": "ed0b8cbb0ca0d4e9a4bfbd856eb7a3abb59b26a840307b1ec683264bf6956bac"
+        },
+        {
+          "file": "evidence/native-skill-order-0433-20261031.json",
+          "bytes": 10593,
+          "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+        },
+        {
+          "file": "evidence/native-victory-0433-20261031.json",
+          "bytes": 28865,
+          "sha256": "6a4440b137bc0a366f74043cc71e97b7bb762351d635f35eaa23d769bf1bf4c1"
+        },
+        {
+          "file": "models/native-query-bindings-20261101-v1.json",
+          "bytes": 867,
+          "sha256": "87e6ba54962d763b603cecb861b26b3a41a64def925cbba6e8371c6801cd86ea"
+        },
+        {
+          "file": "models/native-readable-query-bindings-20261101-v2.json",
+          "bytes": 4523,
+          "sha256": "9ef9cfa86a320f30e4f516b71de830e848b9d54562056fa650d35e7a957a2022"
+        },
+        {
+          "file": "models/native-readable-query-bindings-20261101-v5.json",
+          "bytes": 5166,
+          "sha256": "566befc63da0ba9b93409532aa8524384eda25c0be2f7b05d379b45ad529529c"
+        },
+        {
+          "file": "models/native-readable-query-bindings-20261101-v6.json",
+          "bytes": 6597,
+          "sha256": "61c4f038d75d378d52cfd7685aca696d68fa88d026f50fe53b207dd6aca5a40c"
+        },
+        {
+          "file": "models/native-rule-subclauses-0433-20261101-v1.json",
+          "bytes": 36918,
+          "sha256": "9809d2702139614cef34de11980b514c8e0b81a32e52fcbef5717c28e102242f"
+        },
+        {
+          "file": "models/observed-player-inputs-bindings-20261101-v1.json",
+          "bytes": 3810,
+          "sha256": "b445915fdcbf55d60c9890ba34a92aaa031087ab5fd49baf961e2636fc26263f"
+        },
+        {
+          "file": "models/observed-player-inputs-bindings-20261101-v2.json",
+          "bytes": 3859,
+          "sha256": "052bdb09614220b66803112cab941caad635c1f22111ace25f71a2ac364f99ff"
+        },
+        {
+          "file": "models/owned-roster-20261031.json",
+          "bytes": 391171,
+          "sha256": "30a6e4b5a763c3becaa81de5262899ed104b1d0fc57137b8d74f18c10be571b6"
+        },
+        {
+          "file": "models/owned-roster-resolved-20261031.json",
+          "bytes": 505202,
+          "sha256": "d580c0ac811f213018a2edb5753edc9c4563490db6430ba1d41179eedc9a9d6a"
+        },
+        {
+          "file": "models/prototype-readable-acceptance-20261101-v3.json",
+          "bytes": 720147,
+          "sha256": "392874ada7ff9a1087315f3972861ddc0452b3ddd8f7b44423b1d80fc4a925cc"
+        },
+        {
+          "file": "models/prototype-readable-acceptance-20261101-v7.json",
+          "bytes": 1484472,
+          "sha256": "e0de542fc3e916341ca048ddd05f41dbcb046131b533026b4cd749b4912beaaa"
+        },
+        {
+          "file": "models/prototype206-readable-spec-0433-v1.json",
+          "bytes": 72368,
+          "sha256": "624f69336d31700ce145aa88c5b235dc2f5922487244ce43912fc8eaf1ad7746"
+        },
+        {
+          "file": "models/prototype207-readable-spec-0433-v1.json",
+          "bytes": 232182,
+          "sha256": "5a5c19512d815186fa9316c0c27c659ecc6282b1ca2d7df99fd38d9c4c57c70c"
+        },
+        {
+          "file": "models/prototype240-readable-spec-0433-v1.json",
+          "bytes": 101815,
+          "sha256": "8f4d391ed9565c92f4ad41d292f018fb8f9b140d180f6913db3e69f9a30f1bf6"
+        },
+        {
+          "file": "models/prototype40-readable-spec-0433-v1.json",
+          "bytes": 448150,
+          "sha256": "6b0f190cb47a939dec8bf7acf58e0be251bac7e8b7b593e44f040eb334f6a9d8"
+        },
+        {
+          "file": "models/prototype55-readable-spec-0433-v1.json",
+          "bytes": 104372,
+          "sha256": "4b5a4d006d9940877575676a297379a3467f0f159f4582c9792c6e5f404130e0"
+        },
+        {
+          "file": "models/prototype62-readable-spec-0433-v1.json",
+          "bytes": 326963,
+          "sha256": "63e3b33e7abda63b5367cf590b02f0f92859cc281d7c35fb0967e6c3318bcad1"
+        },
+        {
+          "file": "models/prototype64-readable-spec-0433-v1.json",
+          "bytes": 397836,
+          "sha256": "f47737193f4e2ea4edc658500ee2d8bc258f795b4701cd9fbc46757c91a0c3af"
+        },
+        {
+          "file": "models/saturday-boss-acquisition-20261101-v6.json",
+          "bytes": 972552,
+          "sha256": "ad0e2c2f0a768f216b89ae917e6c42051152afb8d890a4a443703c91fbfcce41"
+        },
+        {
+          "file": "models/saturday-boss-acquisition-20261101-v8.json",
+          "bytes": 1119127,
+          "sha256": "6206354d931dea355858db9fce212add6c3144de8cf4f145ea8f5706594cf3fc"
+        },
+        {
+          "file": "src/sanguo/__pycache__/__init__.cpython-312.pyc",
+          "bytes": 263,
+          "sha256": "c284267535a02942f15f9739725d44e050a7516258870445e8c9c44f28887fa4"
+        },
+        {
+          "file": "src/sanguo/__pycache__/data.cpython-312.pyc",
+          "bytes": 31823,
+          "sha256": "f089bcbe8a4acc7ae10f3add32bc2c5796895b683b6c9378bdefc4cfb926c148"
+        },
+        {
+          "file": "src/sanguo/__pycache__/game_catalog.cpython-312.pyc",
+          "bytes": 52577,
+          "sha256": "8aaac716df2a44412b99a7471976b070cf9178313db7cf652bdec2ee5e6e3ab1"
+        },
+        {
+          "file": "src/sanguo/__pycache__/manifest_domains.cpython-312.pyc",
+          "bytes": 42853,
+          "sha256": "e132642351f448a44dd8ddf7f365e9f2da02de6d15536c2df388d5da62caf744"
+        },
+        {
+          "file": "src/sanguo/__pycache__/manifest_readable_query.cpython-312.pyc",
+          "bytes": 19385,
+          "sha256": "faaf4c7ef96b57fb0a3d827f989f157f55bdd59a68af8030d9971c07e42f3b8e"
+        },
+        {
+          "file": "src/sanguo/__pycache__/native_evidence.cpython-312.pyc",
+          "bytes": 13561,
+          "sha256": "96e41888e4fec3f99bfbe96bf1e738c12fe79511f5e691aa5d9de36c77f48d86"
+        },
+        {
+          "file": "src/sanguo/__pycache__/query_facade.cpython-312.pyc",
+          "bytes": 17270,
+          "sha256": "6a2ac31e554c6049ade546f4015352996310af6b831de02282e1f51b79ada079"
+        },
+        {
+          "file": "src/sanguo/__pycache__/readable_query.cpython-312.pyc",
+          "bytes": 23803,
+          "sha256": "8ae8ee9c223b1b043f9c00d865359e338bddaf7fc1921684d86670dd7110e813"
+        },
+        {
+          "file": "src/sanguo/application_query.py",
+          "bytes": 2535,
+          "sha256": "405e63edbdad17135197ba9255817438d4c3bc5dc3b76cd079fcd5719d53b3bd"
+        },
+        {
+          "file": "src/sanguo/manifest_domains.py",
+          "bytes": 50961,
+          "sha256": "8f13cf886eedfcd452a0f3dfa9e87ec753a9d6759a070c77ec26426c38bdca62"
+        },
+        {
+          "file": "src/sanguo/manifest_readable_query.py",
+          "bytes": 10706,
+          "sha256": "83e2d453341f27ff9cd5cd814c404cabd47351ae08c6819714ad3166d81987fa"
+        },
+        {
+          "file": "src/sanguo/native_evidence.py",
+          "bytes": 10232,
+          "sha256": "dfeda2ecbe2184b591ecfd31ebac99bb0dea490c7475575c5b2b4fc76b90a2dc"
+        },
+        {
+          "file": "src/sanguo/observed_player_inputs.py",
+          "bytes": 22944,
+          "sha256": "9f03fbfbeb515d3b2ad9dc04ea07ece6370f4fa2b7ba7bfb99730c784f36ac78"
+        },
+        {
+          "file": "src/sanguo/query_facade.py",
+          "bytes": 13547,
+          "sha256": "b73758464f609a66918eef0a26ca9919b4c12a5f69b5ea7e36278a491372c54d"
+        },
+        {
+          "file": "src/sanguo/readable_query.py",
+          "bytes": 14574,
+          "sha256": "abea9d8726e94f7d7b9dc37e8dc59d5c3536ee79cd5d9ce669b16dea2d2be984"
+        }
+      ],
+      "project_open_attempts_missing_paths": [
+        "src/sanguo/__pycache__/application_query.cpython-312.pyc",
+        "src/sanguo/__pycache__/observed_player_inputs.cpython-312.pyc"
+      ],
+      "query_count": 6,
+      "forbidden_attempts": [],
+      "ignored_private_ELF_VM_process_network_or_writes_during_queries": 0,
+      "allowed_ignored_data_or_code_during_queries": [],
+      "old_application_v1_implementation_guard": {
+        "status": "rejected_as_required",
+        "reason": "source_fingerprint_mismatch"
+      }
+    },
+    {
+      "profile": "cache",
+      "original_full_result_local": {
+        "file": "outputs/prototype40-root-review-20261101/fresh-formal009-cache.public.json",
+        "bytes": 1054343,
+        "sha256": "6d65a00b04f5cc70156234972f488633c9d7bfd40f1edefa0faf80a5ece68ca7"
+      },
+      "queries": [
+        {
+          "kind": "prototype",
+          "identifier": 40,
+          "options": {},
+          "canonical_answer_sha256": "a8ab5f048dd5ae48d7531372fc271db6cc453805d027f3389317741ebce7f47a"
+        },
+        {
+          "kind": "skill",
+          "identifier": 2898,
+          "options": {},
+          "canonical_answer_sha256": "8ce2294cdd3e212e8514135584222e076f11421f776e944da468af203b11b59c"
+        },
+        {
+          "kind": "card",
+          "identifier": 65,
+          "options": {
+            "star": 5
+          },
+          "canonical_answer_sha256": "8f37bb7cf31eba870785884661eff5c89207981768e2e0456045d0861572ec73"
+        },
+        {
+          "kind": "player_constraints",
+          "identifier": "standard",
+          "options": {},
+          "canonical_answer_sha256": "3b05ab6bec00296590be7a704d6fe1455be0c00dde04462206917f1d736f2793"
+        },
+        {
+          "kind": "skill",
+          "identifier": 900,
+          "options": {},
+          "canonical_answer_sha256": "5387b3894e8059e9b5d0ef7c0fdb8f8567cdbbe09fcc9ff75036936d2506b7b0"
+        },
+        {
+          "kind": "prototype",
+          "identifier": 93,
+          "options": {},
+          "canonical_answer_sha256": "bb9efe2819716cdea0b3938a369b6cdede24fab0e44ab6578e007a42e6d19a80"
+        }
+      ],
+      "project_open_attempts_existing_files": [
+        {
+          "file": "data/claims/boss-owned-enemy-20261031.json",
+          "bytes": 38974,
+          "sha256": "92fddaa89edb24b785965da6fdd2145cd62899b3a063475e100baa63c5225e8d"
+        },
+        {
+          "file": "data/claims/boss-owned-inspections-e-20261031.json",
+          "bytes": 39948,
+          "sha256": "035394c294d9261a94550a9dcb2ae731b3f3310397c9ff44079e19b3f5a3fbe8"
+        },
+        {
+          "file": "data/claims/boss-owned-player-20261031.json",
+          "bytes": 81533,
+          "sha256": "16ec349f7f49883ed2281fb42920fba7fc65a47eaaf4e0af984c298ef50bf74f"
+        },
+        {
+          "file": "data/claims/boss-owned-summons-20261031.json",
+          "bytes": 50534,
+          "sha256": "884eb66d43ec6bf469683694bddf752c19c6578ab05a98ac75f295e751b79fdd"
+        },
+        {
+          "file": "data/claims/boss-packaged-20261031.json",
+          "bytes": 524668,
+          "sha256": "92ed306e0fffa4da6b2b87adeba3077233e2488fbb84105e2cfc7e90844ea0c6"
+        },
+        {
+          "file": "data/claims/boss-ui-20261031.json",
+          "bytes": 43862,
+          "sha256": "a75d1f9656f0a0e5a8bf9642bb63c0f6773879c2fc1aa175d32f549663e8294b"
+        },
+        {
+          "file": "data/claims/client-0433-20261030.json",
+          "bytes": 41908,
+          "sha256": "04c81b66018858101d5c1388793fbac2e9230a793332988f3f979f99cd407ae3"
+        },
+        {
+          "file": "data/claims/client-resources-20261030.json",
+          "bytes": 4283,
+          "sha256": "3a98374693713dd67e03b3deb03ee7606f219f8d4aaa1c753cf74903c91b2417"
+        },
+        {
+          "file": "data/claims/dungeon-20261030.json",
+          "bytes": 10545,
+          "sha256": "2190bb3c358aa7c105272e9de34d47435930f0a9e4ef4c718419305df71d4ce7"
+        },
+        {
+          "file": "data/claims/general-release-candidates-20261030.json",
+          "bytes": 6919,
+          "sha256": "477f38c291e0c3fed2c09cc32e96ca8a12ee871d05684356eb2fd524ad8d6955"
+        },
+        {
+          "file": "data/claims/international-ui-20261031.json",
+          "bytes": 26965,
+          "sha256": "c7e74673aa5231a3f1735ea7fa20f36643a67959639e7bc0a066acd77ac6f0bf"
+        },
+        {
+          "file": "data/claims/jushou-panel-20261030.json",
+          "bytes": 12530,
+          "sha256": "0da5802c9f43d071b0e7ba43a10210a86f2bcd3de7227828d34228a44281b34d"
+        },
+        {
+          "file": "data/claims/public-research-20261030.json",
+          "bytes": 9058,
+          "sha256": "b30b4554791c5111628343f534727357bfb0bea3fddb80b60e51dbd9133d3fcb"
+        },
+        {
+          "file": "data/entities/bonds.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/boss-20261031.json",
+          "bytes": 7068,
+          "sha256": "1e0155dbe83a0f1dedfa2375b099e27d2f456448677d0b304bea5c3faf4c3690"
+        },
+        {
+          "file": "data/entities/boss-owned-enemy-20261031.json",
+          "bytes": 2982,
+          "sha256": "c5d39c8ef36327b59df7389e4a6f8bd55ece46ae6c0e169859230589317bef97"
+        },
+        {
+          "file": "data/entities/boss-owned-inspections-e-20261031.json",
+          "bytes": 2139,
+          "sha256": "8406c104c417aaa5f57fa66677b1fefc496660831055bf71a069a0bf5b29b431"
+        },
+        {
+          "file": "data/entities/boss-owned-player-20261031.json",
+          "bytes": 6429,
+          "sha256": "6bb4952d1708f787c90dd2154ccb2e8ad4edc389c96eb01a44b9d3b15a8ecadc"
+        },
+        {
+          "file": "data/entities/boss-owned-summons-20261031.json",
+          "bytes": 2239,
+          "sha256": "558df276623ed7bfad1a74eb0c539f7a9d6cdbecac1d1a87e5fee4eb2cb1afe3"
+        },
+        {
+          "file": "data/entities/game.json",
+          "bytes": 1032,
+          "sha256": "dae224328f050329fc5ed805d165abc6dfc44f4db7afaa36eb609956c5d57d28"
+        },
+        {
+          "file": "data/entities/generals.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/inscriptions.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/military_treatises.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/modes.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/owned_instances.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/progression.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/research-candidates-20261030.json",
+          "bytes": 4618,
+          "sha256": "aedb0243b41932012df9e5a11225c592dbc7b57a8c5ceeb5ae4b0b3d7c740573"
+        },
+        {
+          "file": "data/entities/runes.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/skills.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/entities/status_effects.json",
+          "bytes": 74,
+          "sha256": "d82481c28bea1f3b3142bbd59e591d8a8c6c1854b358c5a0bb6982cb3027dd44"
+        },
+        {
+          "file": "data/observations/boss-owned-trials-20261031.json",
+          "bytes": 56111,
+          "sha256": "78e94e642aaf8346656a842c3c4c6058935ab39754f7891488707851ca1430f1"
+        },
+        {
+          "file": "data/observations/campaign-baselines-20261031.json",
+          "bytes": 33482,
+          "sha256": "370a9d53d6a871367fc5a0052da5bfa1142398c4be84c89c7d4dbcbdf4ded80f"
+        },
+        {
+          "file": "data/rules/core.json",
+          "bytes": 11429,
+          "sha256": "96253b3503a72ec93ef79897efd4aeaf5bc27676b0c6f79039d29069603c60b9"
+        },
+        {
+          "file": "data/rules/dungeon-20261030.json",
+          "bytes": 8330,
+          "sha256": "af614a4975e6f3cb22b49183ba1f20cb25ff6786c0ebc171cd7936f82facbe5b"
+        },
+        {
+          "file": "data/sources/boss-owned-enemy-20261031.json",
+          "bytes": 16742,
+          "sha256": "946fa50abfbc468b6aec1754beb51d3f5d95e6e2931a0f391d5d55e1fdb7045c"
+        },
+        {
+          "file": "data/sources/boss-owned-inspections-e-20261031.json",
+          "bytes": 10172,
+          "sha256": "44d4bd42667be13858e0b5cd71e8fc271ec8fffbd6662bc3a8bc3b424144ff61"
+        },
+        {
+          "file": "data/sources/boss-owned-player-20261031.json",
+          "bytes": 28598,
+          "sha256": "268222a23f44cf469790987b26a2b90b307f81febc54d0631294db13dbb32645"
+        },
+        {
+          "file": "data/sources/boss-owned-summons-20261031.json",
+          "bytes": 15150,
+          "sha256": "5046e37333e1687d30b9585403d5390e0dc95f600d4674e8b9bef314e544cff8"
+        },
+        {
+          "file": "data/sources/boss-owned-trials-20261031.json",
+          "bytes": 6701,
+          "sha256": "34d1c9ac1d1449ff230d023aa3142681a11f17c8ca71904a7dd36c3bd78e2ca4"
+        },
+        {
+          "file": "data/sources/boss-packaged-20261031.json",
+          "bytes": 11758,
+          "sha256": "f5f26b1e68849319d96bd163fa152b1dfa2cd381a8be4cd8e46beb290c939e80"
+        },
+        {
+          "file": "data/sources/boss-ui-20261031.json",
+          "bytes": 34750,
+          "sha256": "516cea6ed0ea07973585e9a33483b83c0c3574ff4cd6eda6442b62bbf6fd4998"
+        },
+        {
+          "file": "data/sources/campaign-baselines-20261031.json",
+          "bytes": 8529,
+          "sha256": "c3dd8bb2296e0be96d3b62d8e466d30201ce85333efdf72d6dae4256debb3bac"
+        },
+        {
+          "file": "data/sources/client-0433-20261030.json",
+          "bytes": 4783,
+          "sha256": "f5647d28f4725f513c363423aa104af8ebf93e510d9d672e5ab72d419cc5b5a3"
+        },
+        {
+          "file": "data/sources/client-resources-20261030.json",
+          "bytes": 1989,
+          "sha256": "439d01e267ead44c6300440f8f6057492fa647f00ad561580dfe915ee83e352a"
+        },
+        {
+          "file": "data/sources/dungeon-20261030.json",
+          "bytes": 5056,
+          "sha256": "61d05f831eb47477b35fcdf4ece19100d7e18c9443c0290c9cbcec65474e9c6f"
+        },
+        {
+          "file": "data/sources/general-release-candidates-20261030.json",
+          "bytes": 2047,
+          "sha256": "edfc1f7d1cc51b7377817da73c6fcd2cab94a943053f9f1421265aa56c844acc"
+        },
+        {
+          "file": "data/sources/international-ui-20261031.json",
+          "bytes": 19933,
+          "sha256": "aaad6190e0e1d893013747cab011c99511a43bc771d85f2e3f45d4610776f088"
+        },
+        {
+          "file": "data/sources/jushou-panel-20261030.json",
+          "bytes": 1050,
+          "sha256": "62b2ebf0a223c5d26de3c80b0e9d9c616127d9508364580ce99b64df13898062"
+        },
+        {
+          "file": "data/sources/public-research-20261030.json",
+          "bytes": 6052,
+          "sha256": "f8ed13ec3a65048c4122e2658efa00d615d2bb10bb479f1efe14cc93fa711360"
+        },
+        {
+          "file": "docs/native-haste.md",
+          "bytes": 6488,
+          "sha256": "e49168201fb685d99e37bcb723fc7877bb635e04d8910f9d15f1e4257227efa8"
+        },
+        {
+          "file": "evidence/client-resources/boss-google-0.43.3/assets/config/GuildBossLevelInfo.xml",
+          "bytes": 4552,
+          "sha256": "ff249a6094849f2caa064804b84c8ade26d01249a97d9be4a2340623f9d37a22"
+        },
+        {
+          "file": "evidence/client-resources/boss-google-0.43.3/assets/config/GuildConfig.xml",
+          "bytes": 8809,
+          "sha256": "aea95f9c823dc7a1972381e5966c4b9ae995e0f1eced9a82642b7bfbaa2fae44"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/Bag.xml",
+          "bytes": 2460,
+          "sha256": "6337488b8462ec944b586d8010178b48aff58a3286f67c25c1547001718197eb"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/CardEvolveConfig.xml",
+          "bytes": 2805,
+          "sha256": "8ce0f48dca2e12592892f0f12c44cd27e569a0645c665bf7e84b955ae5da9b5e"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/CardExpConfig.xml",
+          "bytes": 24088,
+          "sha256": "c32c556a8481b3595c79fb034a6fc0ae8fd86fe049e0a834061c1c5891199b1a"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/Compete.xml",
+          "bytes": 4047,
+          "sha256": "67879483b37c460645aeec3ab861be36a2e1877ff3103a50c87ec5a9a0446150"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/DeleteAccountPolicy.xml",
+          "bytes": 882,
+          "sha256": "a62fd157ec993cb236468fdd34b2be4075d2b81441fa17635d58959029c88a32"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/DialogText.xml",
+          "bytes": 28962,
+          "sha256": "711f3e16de53070b35ac35dc7e2e3951d6517c00ed4abc38d409f81f56711bee"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/EffectTest.xml",
+          "bytes": 90,
+          "sha256": "e40a382a69d47e66e6c4d89fb329eb8e9c0c26707fc8b7b95774d3680f7bceec"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/ExpConfig.xml",
+          "bytes": 9287,
+          "sha256": "3967802e3e4185606d90468d840e88e6735488fb4dcc0fd878817e942120ae7f"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/FirstBattle.xml",
+          "bytes": 4850,
+          "sha256": "aebe7269f3c7a11d365a7711a67da5cfdf98276a5ccf8c99f6741cf57df7d39b"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/GuildInstanceLevelInfo.xml",
+          "bytes": 8513,
+          "sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/InsLuckyInfo.xml",
+          "bytes": 1584,
+          "sha256": "b05831b5908f18178bb49b7f00785a04e09be57a0b13fc14fe1a66fb9c22f789"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/InviteConfig.xml",
+          "bytes": 1811,
+          "sha256": "495f4f602959bed9403b77ff9d5be1dedde66a85e40e4b78b32badc19a9c990b"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/NumberConfig.xml",
+          "bytes": 26581,
+          "sha256": "f244bb4ea879fc90f14042f46d7f41abe225c40d785339eeaa01588d1d22a580"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/Pay.xml",
+          "bytes": 1953,
+          "sha256": "1be0e2f5b3a8cea8ad99cd25580a61b2eeb52f58f3f0836ddab481a7b746831b"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/PrivatePolicy.xml",
+          "bytes": 9628,
+          "sha256": "4fcb53ba171dd44a2a267f0022ef996b86d735c957be7732ec88239740192572"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/PrivatePolicy2.xml",
+          "bytes": 8642,
+          "sha256": "92087fe08bcd4bd39000bf06abcf324dfaaff1bb7651372a3038cb3a3e93b3b1"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/RandomCard.xml",
+          "bytes": 10127,
+          "sha256": "ee22960728742882e123b5fbdc2a6553c0ba6d1522d92d230e55a1655a4f3b6f"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/ShopLookupInfo.xml",
+          "bytes": 5206,
+          "sha256": "416b81e03c684736c7d60b35eff36684585acb9bf47f819c6112be3a1a001312"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/SkinGuide.xml",
+          "bytes": 72,
+          "sha256": "5277780434be5efba918734d0dfb0c068fdce8d4e0af58257fc48bba50b096a3"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/Smelting.xml",
+          "bytes": 302,
+          "sha256": "a0d473e4cd0281ae171ee1a11a699cf71aa94e456ca467b4540a4561a7a736be"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/StrategyExpConfig.xml",
+          "bytes": 3013,
+          "sha256": "0ff8ab4fa537ed389da2cb79b6a2cf0f5b071029c9d2667a6fc28db8e43bf9cb"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/assets/config/TutorialInfo.xml",
+          "bytes": 9330,
+          "sha256": "58a516447b727cbe760a2fbd0e35a44e5d91fce534b252c3a7d002d076351979"
+        },
+        {
+          "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+          "bytes": 19777,
+          "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Billboard.xml",
+          "bytes": 11480,
+          "sha256": "cbe05b007373135e6492bfc59770c5081d7b1e2352e4394aa61b4233aa35b16d"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Billboard1.xml",
+          "bytes": 11427,
+          "sha256": "1e988d71a88d2ae5cc75654194c8a32cdc86c358055134b854ade80e6d3c2d84"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Billboard2.xml",
+          "bytes": 11676,
+          "sha256": "ae5400094b5f40a86fc2ab39bc914018f73b205bd2a049c27e29d53bfea1df6d"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+          "bytes": 487862,
+          "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardGuide.xml",
+          "bytes": 4565,
+          "sha256": "ac5f880154ceae855e14223b45a38ddb8c212941a6ab0e0a94c1bd37504e48d0"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardPool.xml",
+          "bytes": 15640,
+          "sha256": "eec5ad4b1081051308919326c1e5be9ea70510d664a8a0551266f78269c7db74"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+          "bytes": 1584964,
+          "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/ChestBox.xml",
+          "bytes": 34587,
+          "sha256": "892cf845dc6c3777456ae94c2cfa579dd34dd946b698853f386479544da3c917"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CommonConfig.xml",
+          "bytes": 4732,
+          "sha256": "fd859e1d57d328fb2486f218fed9df213017dd00538db225704e02ea26fccf3d"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/EntireCompete.xml",
+          "bytes": 4024,
+          "sha256": "7ed6d1195b624f74e57588131a8e8b30b136a9185096ff4935bfac365d67e5eb"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/ExpeditionInfo.xml",
+          "bytes": 147554,
+          "sha256": "b407f880972c59ed917b0ad8e1ed4acd07be4628ba807a8b5d7b6b63a43d76ed"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Inscription.xml",
+          "bytes": 17251,
+          "sha256": "7989d4885fbf58a16c59cc0739c328a5bbad19f6e67cf26f85f89c4c253b1df2"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/InscriptionGuide.xml",
+          "bytes": 8541,
+          "sha256": "699f2f075ad6ed041cc0e87da9d0e6ff77ac2cc3afc294583ebc3fabfefb39a9"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/LevelInfo.xml",
+          "bytes": 500844,
+          "sha256": "a69fc772b0ad10b3aebef586ba21eefb8d836e90efa1b343ffcdaaf3f63ad8a0"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/PVPLevelInfo.xml",
+          "bytes": 3834,
+          "sha256": "83a08ea00a8a1a82f5dacfe5c4a0dae3b1571f87858524b17ff46fa3dd3c99d7"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/RandomBox.xml",
+          "bytes": 42379,
+          "sha256": "d829f94d3d5192d0202fc13e875ec54025d4a45804d544379dd05fea7cb12f38"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Rewards.xml",
+          "bytes": 105020,
+          "sha256": "47ba81eb33c6510485a59db4d51d2789a6c0ea80c188a7ddc9af2a2f079482c0"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/RogInfo.xml",
+          "bytes": 74493,
+          "sha256": "bfbf86cd58b47e36ff6f936ac63131895bcbb82470956f6e86db17b64924d231"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Rune.xml",
+          "bytes": 1836,
+          "sha256": "8c018d798bc06ad0c64fe0ae878382108caf26db639a2bc1c0f1d60e69198162"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/RuneGuide.xml",
+          "bytes": 855,
+          "sha256": "bfa524c49268e456566ae1e1b52f7b220bd18ee4bcb6db63259cb852a2dfbdb8"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Skin.xml",
+          "bytes": 1238,
+          "sha256": "9bed798ce8aa06958bce2bac39f7b2393b5862140a30ee6ceba508b9d1ce1f8a"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SmashInfo.xml",
+          "bytes": 93599,
+          "sha256": "4c971f06d2642367c9948fe730dcabc7107b5680aff55fd3ccf5a51711f2067e"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+          "bytes": 18949,
+          "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialReward.xml",
+          "bytes": 33926,
+          "sha256": "5fe95e79de7d77e5c84810bb7c672b65417330beb80fcdc241d50251823e032e"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Strategy.xml",
+          "bytes": 4420,
+          "sha256": "81f1ffe7132c4d77ef04e0b277ec03301e246bc3e622e270444b54d8655ff097"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/TowerInfo.xml",
+          "bytes": 84230,
+          "sha256": "59c1177c99ffa2d5fe6285e41bd4c2aff4617ceb75dd9bfbdc752b19db04a4f8"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/VipLevelInfo.xml",
+          "bytes": 23253,
+          "sha256": "91f7b5501bde9aa28abf9142dd0a8fac6c347f69046c040c018ff1102c9a6dae"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/VipReward.xml",
+          "bytes": 17547,
+          "sha256": "1a9bc2301ce4d19fa25732ce9d96a72c466e1700e84e2c746a976204115d042d"
+        },
+        {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+          "bytes": 31908,
+          "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+        },
+        {
+          "file": "evidence/live-owned-current327-to338-20261101.json",
+          "bytes": 69232,
+          "sha256": "e5ade0006b0050bad7505ddf1c06d823e0eebe36f6567f32ca181f6b3376946b"
+        },
+        {
+          "file": "evidence/live-owned-current327-to338-review-20261101.json",
+          "bytes": 3429,
+          "sha256": "38d967879d3138136b1d2dcb4b5cf6d7a3fdf01aebc3e606909334ac962597e9"
+        },
+        {
+          "file": "evidence/live-player-current-cost-and-ui-limits-20261101.json",
+          "bytes": 233057,
+          "sha256": "0d12ff62e30745306ed0c3c8a0b0bc49c7829db9305f2a0e03a76d78ee0eed12"
+        },
+        {
+          "file": "evidence/native-config-key-resolution-0433-20261031.json",
+          "bytes": 2421,
+          "sha256": "9aa14b3a6330657b3264933b19f06269ccef419397d4d87772d9d66080241db1"
+        },
+        {
+          "file": "evidence/native-haste-and-possession-0433-20261031.json",
+          "bytes": 302318,
+          "sha256": "dc4cd7e0479294b7ff135ce843bcfc6cff9942ada2f505ee2272383da3e14868"
+        },
+        {
+          "file": "evidence/native-mechanics-0433-20261031.json",
+          "bytes": 120100,
+          "sha256": "92476f61d034f326534e3435e12daa63262f8da7574735ededd2e5f31aff94fb"
+        },
+        {
+          "file": "evidence/native-player-current-cost-api-0433-20261101.json",
+          "bytes": 53066,
+          "sha256": "3ad46370d0c902fd2084014593dc69bc0dbe2b37eb25d91b68e9d75410128c85"
+        },
+        {
+          "file": "evidence/native-player-current-cost-result-review-20261101.json",
+          "bytes": 6563,
+          "sha256": "fbc751cc453f9e67b14a4b883d9e625cb54b13b7cb7eb886c28e313ba4315f86"
+        },
+        {
+          "file": "evidence/native-prototype206-full-selected-review-20261101.json",
+          "bytes": 25156,
+          "sha256": "99d061e902ddb245bbe6d505bf636501a77fa37cf03258b9ef52a2283ad0f8d8"
+        },
+        {
+          "file": "evidence/native-prototype207-full-selected-review-20261101.json",
+          "bytes": 14932,
+          "sha256": "a3e572210ad63ef2aebcd0b6572bcd83fbe1e7e7bf7881ec36632eb6adc3ceb3"
+        },
+        {
+          "file": "evidence/native-prototype240-full-selected-review-20261101.json",
+          "bytes": 14627,
+          "sha256": "5543785c53cf4ae24699243dbca7042dd1d0acd62ddab50a7bd00469779f1b8d"
+        },
+        {
+          "file": "evidence/native-prototype40-full-selected-review-20261101.json",
+          "bytes": 58249,
+          "sha256": "7e0ce86bde6cd8e206a0f0325dcd480a0eeba7832535e60c5499aca64734953d"
+        },
+        {
+          "file": "evidence/native-prototype55-full-selected-review-20261101.json",
+          "bytes": 11028,
+          "sha256": "0ae0a9af401da0b912817c6b6e57c7c06c4d3bc1e4359437d8c30bd962cab427"
+        },
+        {
+          "file": "evidence/native-prototype62-full-selected-review-20261101.json",
+          "bytes": 20063,
+          "sha256": "2e0f9c552b50c4df1fa7bcca4ef66a86e59ee9c100624599910e6902d4448abb"
+        },
+        {
+          "file": "evidence/native-prototype64-full-selected-review-20261101.json",
+          "bytes": 29501,
+          "sha256": "84eeff036caa4fa32a435017357b248107ddf48b11087797eb3183d4a771a431"
+        },
+        {
+          "file": "evidence/native-prototype64-prior-partial-source-20261101.json",
+          "bytes": 73475,
+          "sha256": "ed0b8cbb0ca0d4e9a4bfbd856eb7a3abb59b26a840307b1ec683264bf6956bac"
+        },
+        {
+          "file": "evidence/native-skill-order-0433-20261031.json",
+          "bytes": 10593,
+          "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+        },
+        {
+          "file": "evidence/native-victory-0433-20261031.json",
+          "bytes": 28865,
+          "sha256": "6a4440b137bc0a366f74043cc71e97b7bb762351d635f35eaa23d769bf1bf4c1"
+        },
+        {
+          "file": "evidence/runtime-config-collection-20261031.json",
+          "bytes": 19344,
+          "sha256": "3ecd5dce71624517d37446ef3299472fdbd58b9d41959eb888f4fc4b47b5e7e2"
+        },
+        {
+          "file": "models/native-query-bindings-20261101-v1.json",
+          "bytes": 867,
+          "sha256": "87e6ba54962d763b603cecb861b26b3a41a64def925cbba6e8371c6801cd86ea"
+        },
+        {
+          "file": "models/native-readable-query-bindings-20261101-v2.json",
+          "bytes": 4523,
+          "sha256": "9ef9cfa86a320f30e4f516b71de830e848b9d54562056fa650d35e7a957a2022"
+        },
+        {
+          "file": "models/native-readable-query-bindings-20261101-v5.json",
+          "bytes": 5166,
+          "sha256": "566befc63da0ba9b93409532aa8524384eda25c0be2f7b05d379b45ad529529c"
+        },
+        {
+          "file": "models/native-readable-query-bindings-20261101-v6.json",
+          "bytes": 6597,
+          "sha256": "61c4f038d75d378d52cfd7685aca696d68fa88d026f50fe53b207dd6aca5a40c"
+        },
+        {
+          "file": "models/native-rule-subclauses-0433-20261101-v1.json",
+          "bytes": 36918,
+          "sha256": "9809d2702139614cef34de11980b514c8e0b81a32e52fcbef5717c28e102242f"
+        },
+        {
+          "file": "models/observed-player-inputs-bindings-20261101-v1.json",
+          "bytes": 3810,
+          "sha256": "b445915fdcbf55d60c9890ba34a92aaa031087ab5fd49baf961e2636fc26263f"
+        },
+        {
+          "file": "models/observed-player-inputs-bindings-20261101-v2.json",
+          "bytes": 3859,
+          "sha256": "052bdb09614220b66803112cab941caad635c1f22111ace25f71a2ac364f99ff"
+        },
+        {
+          "file": "models/owned-roster-20261031.json",
+          "bytes": 391171,
+          "sha256": "30a6e4b5a763c3becaa81de5262899ed104b1d0fc57137b8d74f18c10be571b6"
+        },
+        {
+          "file": "models/owned-roster-resolved-20261031.json",
+          "bytes": 505202,
+          "sha256": "d580c0ac811f213018a2edb5753edc9c4563490db6430ba1d41179eedc9a9d6a"
+        },
+        {
+          "file": "models/prototype-readable-acceptance-20261101-v3.json",
+          "bytes": 720147,
+          "sha256": "392874ada7ff9a1087315f3972861ddc0452b3ddd8f7b44423b1d80fc4a925cc"
+        },
+        {
+          "file": "models/prototype-readable-acceptance-20261101-v7.json",
+          "bytes": 1484472,
+          "sha256": "e0de542fc3e916341ca048ddd05f41dbcb046131b533026b4cd749b4912beaaa"
+        },
+        {
+          "file": "models/prototype206-readable-spec-0433-v1.json",
+          "bytes": 72368,
+          "sha256": "624f69336d31700ce145aa88c5b235dc2f5922487244ce43912fc8eaf1ad7746"
+        },
+        {
+          "file": "models/prototype207-readable-spec-0433-v1.json",
+          "bytes": 232182,
+          "sha256": "5a5c19512d815186fa9316c0c27c659ecc6282b1ca2d7df99fd38d9c4c57c70c"
+        },
+        {
+          "file": "models/prototype240-readable-spec-0433-v1.json",
+          "bytes": 101815,
+          "sha256": "8f4d391ed9565c92f4ad41d292f018fb8f9b140d180f6913db3e69f9a30f1bf6"
+        },
+        {
+          "file": "models/prototype40-readable-spec-0433-v1.json",
+          "bytes": 448150,
+          "sha256": "6b0f190cb47a939dec8bf7acf58e0be251bac7e8b7b593e44f040eb334f6a9d8"
+        },
+        {
+          "file": "models/prototype55-readable-spec-0433-v1.json",
+          "bytes": 104372,
+          "sha256": "4b5a4d006d9940877575676a297379a3467f0f159f4582c9792c6e5f404130e0"
+        },
+        {
+          "file": "models/prototype62-readable-spec-0433-v1.json",
+          "bytes": 326963,
+          "sha256": "63e3b33e7abda63b5367cf590b02f0f92859cc281d7c35fb0967e6c3318bcad1"
+        },
+        {
+          "file": "models/prototype64-readable-spec-0433-v1.json",
+          "bytes": 397836,
+          "sha256": "f47737193f4e2ea4edc658500ee2d8bc258f795b4701cd9fbc46757c91a0c3af"
+        },
+        {
+          "file": "models/saturday-boss-acquisition-20261101-v6.json",
+          "bytes": 972552,
+          "sha256": "ad0e2c2f0a768f216b89ae917e6c42051152afb8d890a4a443703c91fbfcce41"
+        },
+        {
+          "file": "models/saturday-boss-acquisition-20261101-v8.json",
+          "bytes": 1119127,
+          "sha256": "6206354d931dea355858db9fce212add6c3144de8cf4f145ea8f5706594cf3fc"
+        },
+        {
+          "file": "src/sanguo/__pycache__/__init__.cpython-312.pyc",
+          "bytes": 263,
+          "sha256": "c284267535a02942f15f9739725d44e050a7516258870445e8c9c44f28887fa4"
+        },
+        {
+          "file": "src/sanguo/__pycache__/data.cpython-312.pyc",
+          "bytes": 31823,
+          "sha256": "f089bcbe8a4acc7ae10f3add32bc2c5796895b683b6c9378bdefc4cfb926c148"
+        },
+        {
+          "file": "src/sanguo/__pycache__/game_catalog.cpython-312.pyc",
+          "bytes": 52577,
+          "sha256": "8aaac716df2a44412b99a7471976b070cf9178313db7cf652bdec2ee5e6e3ab1"
+        },
+        {
+          "file": "src/sanguo/__pycache__/manifest_domains.cpython-312.pyc",
+          "bytes": 42853,
+          "sha256": "e132642351f448a44dd8ddf7f365e9f2da02de6d15536c2df388d5da62caf744"
+        },
+        {
+          "file": "src/sanguo/__pycache__/manifest_readable_query.cpython-312.pyc",
+          "bytes": 19385,
+          "sha256": "faaf4c7ef96b57fb0a3d827f989f157f55bdd59a68af8030d9971c07e42f3b8e"
+        },
+        {
+          "file": "src/sanguo/__pycache__/native_evidence.cpython-312.pyc",
+          "bytes": 13561,
+          "sha256": "96e41888e4fec3f99bfbe96bf1e738c12fe79511f5e691aa5d9de36c77f48d86"
+        },
+        {
+          "file": "src/sanguo/__pycache__/query_facade.cpython-312.pyc",
+          "bytes": 17270,
+          "sha256": "6a2ac31e554c6049ade546f4015352996310af6b831de02282e1f51b79ada079"
+        },
+        {
+          "file": "src/sanguo/__pycache__/readable_query.cpython-312.pyc",
+          "bytes": 23803,
+          "sha256": "8ae8ee9c223b1b043f9c00d865359e338bddaf7fc1921684d86670dd7110e813"
+        },
+        {
+          "file": "src/sanguo/application_query.py",
+          "bytes": 2535,
+          "sha256": "405e63edbdad17135197ba9255817438d4c3bc5dc3b76cd079fcd5719d53b3bd"
+        },
+        {
+          "file": "src/sanguo/manifest_domains.py",
+          "bytes": 50961,
+          "sha256": "8f13cf886eedfcd452a0f3dfa9e87ec753a9d6759a070c77ec26426c38bdca62"
+        },
+        {
+          "file": "src/sanguo/manifest_readable_query.py",
+          "bytes": 10706,
+          "sha256": "83e2d453341f27ff9cd5cd814c404cabd47351ae08c6819714ad3166d81987fa"
+        },
+        {
+          "file": "src/sanguo/native_evidence.py",
+          "bytes": 10232,
+          "sha256": "dfeda2ecbe2184b591ecfd31ebac99bb0dea490c7475575c5b2b4fc76b90a2dc"
+        },
+        {
+          "file": "src/sanguo/observed_player_inputs.py",
+          "bytes": 22944,
+          "sha256": "9f03fbfbeb515d3b2ad9dc04ea07ece6370f4fa2b7ba7bfb99730c784f36ac78"
+        },
+        {
+          "file": "src/sanguo/query_facade.py",
+          "bytes": 13547,
+          "sha256": "b73758464f609a66918eef0a26ca9919b4c12a5f69b5ea7e36278a491372c54d"
+        },
+        {
+          "file": "src/sanguo/readable_query.py",
+          "bytes": 14574,
+          "sha256": "abea9d8726e94f7d7b9dc37e8dc59d5c3536ee79cd5d9ce669b16dea2d2be984"
+        }
+      ],
+      "project_open_attempts_missing_paths": [
+        "src/sanguo/__pycache__/application_query.cpython-312.pyc",
+        "src/sanguo/__pycache__/observed_player_inputs.cpython-312.pyc"
+      ],
+      "query_count": 6,
+      "forbidden_attempts": [],
+      "ignored_private_ELF_VM_process_network_or_writes_during_queries": 0,
+      "allowed_ignored_data_or_code_during_queries": [],
+      "old_application_v1_implementation_guard": {
+        "status": "rejected_as_required",
+        "reason": "source_fingerprint_mismatch"
+      }
+    }
+  ],
+  "source_archive": {
+    "file": "evidence/native-query7-C40-formal-QA-programs-20261101.json",
+    "bytes": 33342,
+    "sha256": "4b8cf5ca94f5dce97b1f2500cde920c82b58a103cf3e8807c755fe40e7856d5e"
+  },
+  "test_derivation": {
+    "kind": "query7_root_formal_test_derivatives011_not_yet_executed",
+    "query18": {
+      "source": {
+        "file": "outputs/query-prototype40-extension-20261101/test_query7_003.py",
+        "bytes": 10435,
+        "sha256": "a74ee03cdf949ec65a4947771e5cab12203eae7593802dbcbb91b1a2c61c37eb"
+      },
+      "derived": {
+        "file": "outputs/query-prototype40-extension-20261101/formal-tests011/test_manifest_readable_query40.py",
+        "bytes": 10639,
+        "sha256": "7cdf115609a04597eb02e2cb8b6c44e815325ea7dc36c2b91217fd304bb4c6f5"
+      },
+      "replacements": [
+        [
+          "R = H.parents[1]",
+          "R = H.parent"
+        ],
+        [
+          "import draft_manifest_domains001 as domains",
+          "from sanguo import manifest_domains as domains"
+        ],
+        [
+          "from draft_application_query003 import ApplicationQuery\n",
+          "from sanguo.application_query import ApplicationQuery\n"
+        ],
+        [
+          "from draft_query7_cli003 import main as cli",
+          "from sanguo.query import main as cli"
+        ],
+        [
+          "from sanguo.application_query import ApplicationQuery as OriginalApplicationQuery",
+          "from sanguo.manifest_readable_query import ManifestReadableGameQuery as HistoricalReadableQuery\nfrom sanguo.observed_player_inputs import ObservedPlayerInputs as HistoricalProvider"
+        ],
+        [
+          "\"outputs/query-prototype40-extension-20261101/application-bindings003.public.json\"",
+          "\"models/observed-player-inputs-bindings-20261101-v2.json\""
+        ],
+        [
+          "        cls.original = [OriginalApplicationQuery(c, R, \"models/observed-player-inputs-bindings-20261101-v1.json\") for c in cls.catalogs]",
+          "        cls.original = [HistoricalReadableQuery(c, R, \"models/native-readable-query-bindings-20261101-v5.json\") for c in cls.catalogs]\n        cls.original_provider = HistoricalProvider(R, json.loads((R / \"models/observed-player-inputs-bindings-20261101-v1.json\").read_bytes()))"
+        ],
+        [
+          "        for new, old in zip(self.queries, self.original):\n            self.assertEqual(new.query(\"card\", 65, star=5)[\"result\"][\"observed_current_cost\"],\n                             old.query(\"card\", 65, star=5)[\"result\"][\"observed_current_cost\"])\n            self.assertEqual(new.query(\"player_constraints\", \"standard\")[\"result\"],\n                             old.query(\"player_constraints\", \"standard\")[\"result\"])",
+          "        for new, old, catalog in zip(self.queries, self.original, self.catalogs):\n            self.assertEqual(new.query(\"card\", 65, star=5)[\"result\"][\"observed_current_cost\"],\n                             self.original_provider.card(catalog, 65))\n            self.assertEqual(new.query(\"player_constraints\", \"standard\")[\"result\"],\n                             self.original_provider.constraints(catalog, \"standard\"))"
+        ],
+        [
+          "(H / \"descriptor40-003.public.json\")",
+          "(R / \"models/prototype40-manifest-selection-0433-v1.json\")"
+        ],
+        [
+          "        old = (R / \"src/sanguo/manifest_domains.py\").read_bytes()\n        new = (H / \"draft_manifest_domains001.py\").read_bytes()",
+          "        new = (R / \"src/sanguo/manifest_domains.py\").read_bytes()\n        old = new[:37551]"
+        ],
+        [
+          "tempfile.TemporaryDirectory(dir=H)",
+          "tempfile.TemporaryDirectory(dir=R / \"outputs\")"
+        ]
+      ],
+      "baseline": "Actual immutable readable-v5 and unchanged provider with original-v1 DATA sources. Not old App-v1 implementation guard success.",
+      "full_inverse_bytes": true
+    },
+    "cost23": {
+      "source": {
+        "file": "tests/test_observed_player_inputs.py",
+        "bytes": 12648,
+        "sha256": "1749008902fbca78abe702f111a6c83d4c745371010ed1b31ec685b47ff348e8"
+      },
+      "derived": {
+        "file": "outputs/query-prototype40-extension-20261101/formal-tests011/test_observed_player_inputs.py",
+        "bytes": 12656,
+        "sha256": "64b7a011d04cdacac0cc3687e186b4a4cf7462a85a2ab8448893fb322a38a7b4"
+      },
+      "replacements": [
+        [
+          "models/observed-player-inputs-bindings-20261101-v1.json",
+          "models/observed-player-inputs-bindings-20261101-v2.json",
+          2
+        ],
+        [
+          "len(self.app.base.readable.accepted),6",
+          "len(self.app.base.readable.accepted),7",
+          1
+        ],
+        [
+          "(ROOT/'src/sanguo/manifest_domains.py').read_bytes()).hexdigest()",
+          "(ROOT/'src/sanguo/manifest_domains.py').read_bytes()[:37551]).hexdigest()",
+          1
+        ]
+      ],
+      "full_inverse_bytes": true,
+      "changed_methods": [
+        "setUpClass",
+        "test_original_card_owned_and_six_family_answer_preserved",
+        "test_no_new_family_wrapper_or_generic_source_change"
+      ],
+      "all_other_method_AST_exact": true
+    },
+    "archive": [
+      {
+        "file": "outputs/query-prototype40-extension-20261101/formal-tests011/prior-test_query7_003.py.txt",
+        "bytes": 10435,
+        "sha256": "a74ee03cdf949ec65a4947771e5cab12203eae7593802dbcbb91b1a2c61c37eb"
+      },
+      {
+        "file": "outputs/query-prototype40-extension-20261101/formal-tests011/prior-test_observed_player_inputs.py.txt",
+        "bytes": 12648,
+        "sha256": "1749008902fbca78abe702f111a6c83d4c745371010ed1b31ec685b47ff348e8"
+      }
+    ],
+    "targets_root_only": {
+      "outputs/query-prototype40-extension-20261101/formal-tests011/test_manifest_readable_query40.py": "tests/test_manifest_readable_query40.py",
+      "outputs/query-prototype40-extension-20261101/formal-tests011/test_observed_player_inputs.py": "tests/test_observed_player_inputs.py"
+    },
+    "execution": "Root will copy and run the actual formal18+23 in a new epoch. Candidate18/CLI/fresh outputs are never relabelled as formal.",
+    "operations": {
+      "formal_writes_tests_VM_Git_ADB_UI": 0
+    },
+    "builder": {
+      "file": "outputs/query-prototype40-extension-20261101/prepare_formal_tests011.py",
+      "bytes": 6272,
+      "sha256": "ff7e73540f26a2dd535adb2b348557052767598192ca46e3e2167ff41ac5ded6"
+    }
+  },
+  "doc_final_refs": [
+    {
+      "file": "README.md",
+      "bytes": 18164,
+      "sha256": "c447b16f31fa15883558355ab799c5d57503474b682ff1eebed1133c4094eb2b"
+    },
+    {
+      "file": "docs/accepted-readable-query.md",
+      "bytes": 22584,
+      "sha256": "30b662dbc35c48ce57829e57ae91cab36aae65207e7e6a7c0fe4733f1b55cbdb"
+    },
+    {
+      "file": "docs/full-game-model.md",
+      "bytes": 61790,
+      "sha256": "22a2c88b2a02467bba6847b33a765fe4c7310c3d5b919bbabafc195201ca070a"
+    },
+    {
+      "file": "docs/rules.md",
+      "bytes": 13538,
+      "sha256": "da9cbbed3eabd6a1aa4f96aae09c7b3b2e49e4210c8369b1379609a4a57e54fd"
+    },
+    {
+      "file": "docs/sources.md",
+      "bytes": 40694,
+      "sha256": "84238f458ac1780038ea48ebf1f1e8494764f7ed3f8a1eed760ee43ccb41f393"
+    }
+  ],
+  "central007_ref_scope": "central007 changes.after for docs/sources.md is the intermediate pre-append state, not final. Current final refs here include appended C40 paragraph and declared LF normalization.",
+  "declared_LF_documentation_normalization": [
+    {
+      "before": {
+        "file": "docs/accepted-readable-query.md",
+        "bytes": 22618,
+        "sha256": "eaa3c8ceee2e9596651d0a85113555c61d0694e9e592248393c18deefd9ac1ed"
+      },
+      "after": {
+        "file": "docs/accepted-readable-query.md",
+        "bytes": 22584,
+        "sha256": "30b662dbc35c48ce57829e57ae91cab36aae65207e7e6a7c0fe4733f1b55cbdb"
+      }
+    },
+    {
+      "before": {
+        "file": "docs/full-game-model.md",
+        "bytes": 61796,
+        "sha256": "9ed5d8099e96b26f7a35995e7905322596c650ba6fcec88e7fc244a798782cbd"
+      },
+      "after": {
+        "file": "docs/full-game-model.md",
+        "bytes": 61790,
+        "sha256": "22a2c88b2a02467bba6847b33a765fe4c7310c3d5b919bbabafc195201ca070a"
+      }
+    },
+    {
+      "before": {
+        "file": "docs/sources.md",
+        "bytes": 40700,
+        "sha256": "e332f180b24904233b0936571dc1b54642ed9558825271f1486fe02cac7d049e"
+      },
+      "after": {
+        "file": "docs/sources.md",
+        "bytes": 40694,
+        "sha256": "84238f458ac1780038ea48ebf1f1e8494764f7ed3f8a1eed760ee43ccb41f393"
+      }
+    }
+  ],
+  "complete_old_C6_doc_preserved_verbatim": true,
+  "historical_candidate_counts_not_relabelled": true,
+  "counts": {
+    "formal_pure": 41,
+    "CLI_answers": 10,
+    "CLI_refusals": 3,
+    "fresh_processes": 2,
+    "fresh_queries": 12,
+    "new_native_runs": 0,
+    "new_game_actions": 0
+  },
+  "boundaries": [
+    "18 new C40 pure regressions and 23 player-input regressions are new formal epoch; original candidate run and all native case matrices retain their own sources.",
+    "Fresh helper source loaded before audit; during imports/composition/queries all ignored reads/private/ELF/optional VM/process/network/writes are denied. Output serialization occurs after query guard ends.",
+    "Old outer-v1 rejects changed Domain full hash as required. Historical baseline uses immutable readable-v5 plus unchanged old cost DATA provider, no oldApp success claimed.",
+    "Full fresh JSON and CLI stdout remain local; this receipt publishes source refs, exact logs, actual CLI metadata and summaries, not duplicate megabyte answers.",
+    "C7/125 selected readable family acceptance, not all effects, player legality, B/G/server or whole-game completion."
+  ]
+}

@@ -10,7 +10,7 @@
 
 2026-11-01新增獨立[原生證據子條款與統一查詢](evidence-query.md)：9項有界子條款可由`python -m sanguo.query rule rule:victory`等入口取得，與原記錄的Unknown／null並存。每條都有版本、原函數及來源雜湊、已測範圍與未驗域；`native_confirmed`不是Verified別名，也不把其中一條已證子規則當成整項大問題完成。原始`data/rules`、四種正式status、readiness及simulate門檻維持原樣。
 
-再接[完整可讀規格查詢](accepted-readable-query.md)：55／62／64／206／207／240六族依精確manifest回accepted_readable，原包178／快取181個ID、其他119族不繼承。62的45／46、64的52／54與240每版4分開；新binding-v5固定immutable-v6，同一typed registry與完整ref守門不因增加62而放寬。原包6303仍是60，不從cache的62反推；9原生子條款／29正式Unknown、server／實服與全模式合法性不升。
+再接[完整可讀規格查詢](accepted-readable-query.md)：40／55／62／64／206／207／240七族依精確manifest回accepted_readable，原包249／快取252個ID、其他118族不繼承。40每版71、62的45／46、64的52／54與240每版4分開；readable binding-v6固定immutable-v7，最外玩家輸入v2保持成本來源，同一typed registry追加40且保留六族37551B前綴及完整ref守門。原包6303仍是60，40的101為counter條件；9原生子條款／29正式Unknown、server／實服與全模式合法性不升。
 
 後續[FirstBattle真XML producer](native-firstbattle-source.md)及[軍團副本六個接收端](native-guild-instance.md)增加有源輸入轉換；前者保留原false返回與條件性初始化，後者分開request／callback-time ID並要求完整server response。它們沒有提供一般關卡或所有模式的server生成規則，29項Unknown不因此升格。
 

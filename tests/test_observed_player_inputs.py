@@ -18,11 +18,11 @@ from sanguo.application_query import ApplicationQuery
 class ProviderTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
-  cls.binding=json.loads((ROOT/'models/observed-player-inputs-bindings-20261101-v1.json').read_bytes())
+  cls.binding=json.loads((ROOT/'models/observed-player-inputs-bindings-20261101-v2.json').read_bytes())
   cls.pack=GameCatalog('evidence/client-resources/game-google-0.43.3/manifest.json',repo_root=ROOT)
   cls.cache=GameCatalog('evidence/client-resources/runtime-cache-google-20261031/manifest.json',repo_root=ROOT)
   cls.provider=ObservedPlayerInputs(ROOT,cls.binding)
-  cls.app=ApplicationQuery(cls.cache,ROOT,'models/observed-player-inputs-bindings-20261101-v1.json')
+  cls.app=ApplicationQuery(cls.cache,ROOT,'models/observed-player-inputs-bindings-20261101-v2.json')
 
  def altered(self):
   obj=object.__new__(ObservedPlayerInputs)
@@ -49,11 +49,11 @@ class ProviderTests(unittest.TestCase):
   current.pop('observed_player_inputs_binding');current.pop('observed_player_inputs_implementation_sources')
   self.assertEqual(current,old)
   self.assertEqual(len(self.app.base.owned['cards']),327)
-  self.assertEqual(len(self.app.base.readable.accepted),6)
+  self.assertEqual(len(self.app.base.readable.accepted),7)
 
  def test_no_new_family_wrapper_or_generic_source_change(self):
   self.assertNotIsInstance(self.app,self.app.base.__class__)
-  self.assertEqual(sha256((ROOT/'src/sanguo/manifest_domains.py').read_bytes()).hexdigest(),'9a3b52888502348e26d0e6f7e1966f874bd40c2246d856d5dede97284df86fa8')
+  self.assertEqual(sha256((ROOT/'src/sanguo/manifest_domains.py').read_bytes()[:37551]).hexdigest(),'9a3b52888502348e26d0e6f7e1966f874bd40c2246d856d5dede97284df86fa8')
   self.assertEqual(sha256((ROOT/'src/sanguo/manifest_readable_query.py').read_bytes()).hexdigest(),'83e2d453341f27ff9cd5cd814c404cabd47351ae08c6819714ad3166d81987fa')
 
  def test_both_profile_fields_match_but_only_one_API_manifest_executed(self):

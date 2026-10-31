@@ -6,21 +6,21 @@
 
 **已接通原生戰鬥核心，243張圖鑑卡均完成一場原生運算，尚未完成全遊戲建模。** 目前主要後端在隔離的AArch64 CPU模擬器內執行凍結客戶端的原始戰鬥程式，涵蓋卡牌初始化、出場、攻擊、技能與狀態、目標、召喚、複製、死亡／墓地、復活、兵法和判勝。尚待閉合關卡生成、魔王覆寫、帳號實卡合法性與實服校準。詳見[完整模型進度與使用入口](docs/full-game-model.md)。
 
-2026-11-01新增使用者指定的[週六魔王條件整理](docs/saturday-boss-evaluation.md)：44個單槽替換條件加2個原始回歸，識別V6／2888快取方案相對勢力卡池的四張差集卡，並依固定隊伍評級。兩勢力包139個整卡ID與40個共用卡魂已分域列出；2888當次無顯示商品列，日期過窗是依採集日曆推導；四卡另有金券卡池，只能排除V6獨占，免費可得與真金付費專屬性仍未知。[幻境當期來源v8](docs/saturday-phantom-vault.md)已正常入庫採到：王越65／宋朝70各10魂、南華75／程昱166各6魂，與普通商店整卡分開。獨立「寶庫」入口及完整未來池仍Unknown；這份有界比較不等於全遊戲最佳配隊。A–H完整門檻目前0／8，逐族完整可讀規格驗收6／125，詳見全模型開頭儀表。
+2026-11-01新增使用者指定的[週六魔王條件整理](docs/saturday-boss-evaluation.md)：44個單槽替換條件加2個原始回歸，識別V6／2888快取方案相對勢力卡池的四張差集卡，並依固定隊伍評級。兩勢力包139個整卡ID與40個共用卡魂已分域列出；2888當次無顯示商品列，日期過窗是依採集日曆推導；四卡另有金券卡池，只能排除V6獨占，免費可得與真金付費專屬性仍未知。[幻境當期來源v8](docs/saturday-phantom-vault.md)已正常入庫採到：王越65／宋朝70各10魂、南華75／程昱166各6魂，與普通商店整卡分開。獨立「寶庫」入口及完整未來池仍Unknown；這份有界比較不等於全遊戲最佳配隊。A–H完整門檻目前0／8，逐族完整可讀規格驗收7／125，詳見全模型開頭儀表。
 
-完整選定族現有[55修復城牆](docs/native-prototype55-wall-repair.md)、[62神速](docs/native-prototype62-haste.md)、[64屬性複製](docs/native-prototype64-attribute-copy.md)、[206格擋](docs/native-prototype206-block.md)、[207物理傷害上限](docs/native-prototype207-physical-cap.md)及[240豪氣](docs/native-prototype240-hao-qi.md)，各經12項獨立完整語義審核。豪氣的抵抗在同步onTrigger即生效，簡短延後exec更新顯示；NoPassive、非負傷害、明示bypass及不同版本原caller分開。這個6／125不等於全遊戲C或實服完成；[底帳](models/prototype-readable-acceptance-20261101.json)保留其他119族的整體驗收缺口。
+完整選定族現有[40暴擊／無劍](docs/native-prototype40-critical.md)、[55修復城牆](docs/native-prototype55-wall-repair.md)、[62神速](docs/native-prototype62-haste.md)、[64屬性複製](docs/native-prototype64-attribute-copy.md)、[206格擋](docs/native-prototype206-block.md)、[207物理傷害上限](docs/native-prototype207-physical-cap.md)及[240豪氣](docs/native-prototype240-hao-qi.md)，各經12項獨立完整語義審核。豪氣的抵抗在同步onTrigger即生效，簡短延後exec更新顯示；NoPassive、非負傷害、明示bypass及不同版本原caller分開。這個7／125不等於全遊戲C或實服完成；[底帳](models/prototype-readable-acceptance-20261101.json)保留其他118族的整體驗收缺口。
 
 [FirstBattle來源](docs/native-firstbattle-source.md)已接通固定原XML的真正Card producer與明示條件出生，保留原load回0；[軍團副本六個context](docs/native-guild-instance.md)已接通request／callback兩時間ID、config回合上限與必填完整response。新增可攜5＋12項純回歸，沒有為移位重跑native。這些只閉合指定來源／接收端，972個legacy及20個boss／mode的server生成、合法性與完整實服仍未完成。
 
 [升階238／239來源](docs/native-card-evolve.md)已接通原生body codec、收到Card的evolve／MaxLevel與60B含`+3a`邊界；client不自行算evolve+1，也不要求request／response UID相等。兩版4組人工來源、1次CP與20負例通過，正式9項可攜純測試通過；沒有實際升階、庫存更新或server合法性結論。
 
-[統一查詢已接入完整可讀規格](docs/accepted-readable-query.md)：`prototype 55/62/64/206/207/240`可查六族完整規格，精確SkillID原包178／快取181，其他119族不自動升格；62自己的45／46及6302、6303版本差異，與64的52／54分域。新binding-v5綁immutable-v6，同一registry增加typed62，原五族完整前綴及通用完整ref守門不變；取得v8／9項原生子條款／29正式Unknown保持。本批18項正式pure、6答3拒CLI及兩版各3個fresh入口通，不執行對局或改帳號。
+[統一查詢已接入七族完整可讀規格](docs/accepted-readable-query.md)：`prototype 40/55/62/64/206/207/240`與精確SkillID可查原包249／快取252個已接受定義，其他118族不自動升格。40每版71列，62的45／46及6302、6303版本差異，與64的52／54分域。readable binding-v6綁immutable-v7，最外玩家輸入binding-v2保持338成本來源；同一registry追加typed40，原六族37551B前綴及完整ref守門不變。取得v8／9項原生子條款／29正式Unknown保持，查詢整合不新增對局或帳號操作。
 
 新增[統一查詢入口](docs/evidence-query.md)：`python -m sanguo.query`可連查精確CardID、各星技能、匿名持有快照、敵方raw覆寫與Card／CardPiece取得來源。正式29項規則保持Unknown，旁列9個版本化`native_confirmed`子條款；例如內部turn11→UI6、牌空與判勝順序已有有界證據，不再只留下未知問題。未綁狀態、同族其他技能及整體規則仍不自動升格。
 
 先前已取得327張持有卡的完整匿名實例，全部通過原生14欄解析及普通出生數值回查；477張Card／4332個唯一Skill的已載入選定欄位也與候選配置全量吻合。兩場受控魔王試打已完成條件對照，第二場在恢復自動戰鬥前固定預測並同步GitHub：第19回合、雙方城牆0／9960329、六次兵法與可見卡牌AT／HP吻合。這仍不是所有模式、逐事件或伺服端積分公式的整體驗收。見[實例模型](docs/owned-roster.md)及[試打校準](docs/live-boss-calibration.md)。
 
-新增[當次338卡輸入模型](docs/player-current-input-model.md)：共同12欄的固定profile出生結果來源綁定338，含327原完整14欄相同輸入沿用與11新原生出生／CP；舊327未保存的ATBase／HPBase不補。338成本原API及整份338 CP全等，同窗48B成本／166、8、7普通UI限制與111非零ID銘文記錄分域。`python -m sanguo.query player_constraints standard`可查限制，卡牌查詢旁列`observed_current_cost`，原327來源與六族不重標；完整合法性仍未閉合。
+新增[當次338卡輸入模型](docs/player-current-input-model.md)：共同12欄的固定profile出生結果來源綁定338，含327原完整14欄相同輸入沿用與11新原生出生／CP；舊327未保存的ATBase／HPBase不補。338成本原API及整份338 CP全等，同窗48B成本／166、8、7普通UI限制與111非零ID銘文記錄分域。`python -m sanguo.query player_constraints standard`可查限制，卡牌查詢旁列`observed_current_cost`，原327來源與既有規格不重標；完整合法性仍未閉合。
 
 - 243／243圖鑑卡跑到原生終局，0執行失敗，觀測到103種技能exec入口。每張只有明示人工測試條件，不等於所有技能分支、合法養成及實服結果均已驗證。
 - 八份必要配置逐列回查；未知import、錯誤輸入、未初始化或超預算均失敗，不回傳可用戰果。7組整合案例的完整狀態與觀測可由checkpoint一致重播。

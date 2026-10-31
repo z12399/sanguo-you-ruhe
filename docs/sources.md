@@ -6,7 +6,7 @@
 
 目前主要運算入口已擴為[原生全遊戲模型](full-game-model.md)。Google完整52表、更新快取候選與全圖鑑離線運算證據列於[本頁新增批次](#2026-10-31google全量配置與原生全圖鑑運算)，另存`evidence/`及`models/`；沒有藉此增加上述正式data計數或升格實戰Verified。
 
-2026-11-01新增首份[完整選定Prototype可讀規格](native-prototype55-wall-repair.md)：55族18個定義已經獨立逐條審核，當批主底帳為1／125。原生來源、80個接受案例／5次CP與保留失敗的界線見[整合收據](../evidence/full-model-prototype55-acceptance-20261101.json)。後續206及[207物理上限](native-prototype207-physical-cap.md)各通過12項獨立完整審核，當時為3／125；[207與查詢整合收據](../evidence/full-model-prototype207-query3-integration-20261101.json)記錄該版77個精確查詢ID。後續[64族](native-prototype64-attribute-copy.md)曾增至4／125、129／131個ID；當時再加[240豪氣](native-prototype240-hao-qi.md)至5／125、133／135；現再接[62神速](native-prototype62-haste.md)至6／125、178／181，見下方各時期批次。其餘族、實服與全遊戲門檻不隨之升格，正式data計數不變。
+2026-11-01新增首份[完整選定Prototype可讀規格](native-prototype55-wall-repair.md)：55族18個定義已經獨立逐條審核，當批主底帳為1／125。原生來源、80個接受案例／5次CP與保留失敗的界線見[整合收據](../evidence/full-model-prototype55-acceptance-20261101.json)。後續206及[207物理上限](native-prototype207-physical-cap.md)各通過12項獨立完整審核，當時為3／125；[207與查詢整合收據](../evidence/full-model-prototype207-query3-integration-20261101.json)記錄該版77個精確查詢ID。後續[64族](native-prototype64-attribute-copy.md)曾增至4／125、129／131個ID；當時再加[240豪氣](native-prototype240-hao-qi.md)至5／125、133／135；後接[62神速](native-prototype62-haste.md)至6／125、178／181，再接[40暴擊／無劍](native-prototype40-critical.md)至7／125、249／252，見下方各時期批次。其餘族、實服與全遊戲門檻不隨之升格，正式data計數不變。
 
 後續[幻境當期來源v8](saturday-phantom-vault.md)補普通商店與實際入庫的兩份typed商品向量，以及非零銘文ID的真正Name／SkillConfig consumer。30次普通抽取／gross4500到100%只是一輪有界實測；沒有寶庫抽取／刷新，不推未來完整池、指定卡機率或免費資源收入。獨立寶庫入口仍Unknown，正式data計數與Verified狀態不變。
 
@@ -246,3 +246,9 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 ## 2026-11-01 B可觀測來源契約與分群
 
 新增[黑箱驗收說明](native-encounter-blackbox.md)及[機器契約v1](../models/encounter-blackbox-contract-20261101-v1.json)：逐列來源表含runtime992與原包959個適用variant，直接按manifest成員實際path與XML獨立回查1951筆；33個原包缺列不補快取。當次來源分25群，25train／47heldout位置只是提出清單。Story0／1／2先固定，舊UI／leveling暴露及training0當次3AP／10次報價另存，實付未知。原48群／110位置草稿、兩個來源假設失敗、root獨立審核及原公共來源text epochs均保留精確bytes；監工inbox／replies內容及原識別媒體留本機。沒有新增VM或遊戲戰鬥，各新黑箱分子0、client6／20及正式data計數不變。
+
+## 暴擊／無劍40與七族查詢（2026-11-01）
+
+[40完整規格](native-prototype40-critical.md)由真正[完整語義peer](../evidence/native-prototype40-full-selected-review-20261101.json)接受，原包／快取各71列。34接受main／2 config CP與一個原錯oracle失敗分開，原014全文、71列原始來源、100清Rune校正與取整／生命周期來源均正式存檔；未因查詢提升重跑native。
+
+[查詢語義peer](../evidence/native-query7-C40-semantic-review-20261101.json)核245refs與18pure，保存的CLI／fresh另由[結果peer](../evidence/native-query7-C40-saved-query-review-20261101.json)回查。正式提升的測試衍生、zeroignored fresh及中央一致性見[整合收據](../evidence/full-model-prototype40-query7-integration-20261101.json)；歷史候選QA不是正式路徑新測。C完整族為7／125，兩manifest精確ID249／252、聯集252；其他118族、B／G及29正式Unknown不升格。

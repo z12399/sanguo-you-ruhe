@@ -31,7 +31,7 @@ def main(argv=None):
             if not re.fullmatch("0|[1-9][0-9]*", identifier):
                 raise NativeEvidenceError("canonical_decimal_integer_identifier_required")
             identifier = int(identifier)
-        bindings = "models/observed-player-inputs-bindings-20261101-v1.json"
+        bindings = "models/observed-player-inputs-bindings-20261101-v2.json"
         query = ApplicationQuery(GameCatalog(args.manifest, repo_root=ROOT), ROOT, bindings)
         answer = query.query(args.kind, identifier, **({"star": args.star} if args.kind == "card" else {}))
         raw = (json.dumps(answer, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8")
