@@ -1,0 +1,34 @@
+# B層：主分子與接收端子計量
+
+主分子維持 **0／972 legacy、0／20 boss／mode**。給定完整response的client context另為**6／20**；六筆均屬原20，不能算作server產生器完成。FirstBattle的本地XML producer另列，既不在972亦不在20。
+
+| 原20來源 | 真XML ID | 指定callback／必要server輸入 | client context | server producer |
+| --- | --- | --- | --- | --- |
+| `encounter:GuildBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]` | 1100 | `guild_boss_start`：完整BP/Card/Strategy/RNG及三int必填 | 時鐘／config context未閉合 | 未閉合 |
+| `encounter:GuildBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]` | 1101 | `guild_boss_start`：完整BP/Card/Strategy/RNG及三int必填 | 時鐘／config context未閉合 | 未閉合 |
+| `encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[1]/Battle[1]` | 1100 | `guild_instance_start`：完整BP/Card/Strategy/RNG及三int必填 | 已閉合給定response子域 | 未閉合 |
+| `encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[2]/Battle[1]` | 1101 | `guild_instance_start`：完整BP/Card/Strategy/RNG及三int必填 | 已閉合給定response子域 | 未閉合 |
+| `encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[3]/Battle[1]` | 1102 | `guild_instance_start`：完整BP/Card/Strategy/RNG及三int必填 | 已閉合給定response子域 | 未閉合 |
+| `encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[4]/Battle[1]` | 1103 | `guild_instance_start`：完整BP/Card/Strategy/RNG及三int必填 | 已閉合給定response子域 | 未閉合 |
+| `encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[5]/Battle[1]` | 1104 | `guild_instance_start`：完整BP/Card/Strategy/RNG及三int必填 | 已閉合給定response子域 | 未閉合 |
+| `encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[6]/Battle[1]` | 1105 | `guild_instance_start`：完整BP/Card/Strategy/RNG及三int必填 | 已閉合給定response子域 | 未閉合 |
+| `encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]` | 1000 | `boss_start`：完整BP/Card/Strategy/RNG及三int必填 | 時鐘／config context未閉合 | 未閉合 |
+| `encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]` | 1010 | `boss_start`：完整BP/Card/Strategy/RNG及三int必填 | 時鐘／config context未閉合 | 未閉合 |
+| `encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[3]/Battle[1]` | 1001 | `boss_start`：完整BP/Card/Strategy/RNG及三int必填 | 時鐘／config context未閉合 | 未閉合 |
+| `encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[4]/Battle[1]` | 1011 | `boss_start`：完整BP/Card/Strategy/RNG及三int必填 | 時鐘／config context未閉合 | 未閉合 |
+| `encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[5]/Battle[1]` | 1002 | `boss_start`：完整BP/Card/Strategy/RNG及三int必填 | 時鐘／config context未閉合 | 未閉合 |
+| `encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[6]/Battle[1]` | 1012 | `boss_start`：完整BP/Card/Strategy/RNG及三int必填 | 時鐘／config context未閉合 | 未閉合 |
+| `encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[7]/Battle[1]` | 1003 | `boss_start`：完整BP/Card/Strategy/RNG及三int必填 | 時鐘／config context未閉合 | 未閉合 |
+| `encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[8]/Battle[1]` | 1013 | `boss_start`：完整BP/Card/Strategy/RNG及三int必填 | 時鐘／config context未閉合 | 未閉合 |
+| `encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[9]/Battle[1]` | 1004 | `boss_start`：完整BP/Card/Strategy/RNG及三int必填 | 時鐘／config context未閉合 | 未閉合 |
+| `encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[10]/Battle[1]` | 1014 | `boss_start`：完整BP/Card/Strategy/RNG及三int必填 | 時鐘／config context未閉合 | 未閉合 |
+| `encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[11]/Battle[1]` | 1005 | `boss_start`：完整BP/Card/Strategy/RNG及三int必填 | 時鐘／config context未閉合 | 未閉合 |
+| `encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[12]/Battle[1]` | 1015 | `boss_start`：完整BP/Card/Strategy/RNG及三int必填 | 時鐘／config context未閉合 | 未閉合 |
+
+兩個manifest各20身分逐項相符；候選XML／配置值仍分版本保留。詳見[正式對照JSON](../models/encounter-producer-closure-20261101.json)每列完整manifest與XML bytes／hash。
+
+閉合要求真正producer輸入到runtime輸出、缺省／來源欄／模式覆寫與差分。原helper成功、原response codec及人工對局都不能代替未知server生成；下一有限manager／clock probe也不預先承諾主分子必定增加。
+
+此檔只做純檔案來源對照，沒有新VM、UI、ADB、帳號或Git操作。
+
+原清單身分、兩版XML及主分子定義的[獨立來源審核](../evidence/native-encounter-producer-closure-review-20261101.json)已通。原表只作來源盤點，沒有將未完成的manager／時鐘實驗提前納入；後續各批按其版本另記。

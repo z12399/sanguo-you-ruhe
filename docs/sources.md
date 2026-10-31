@@ -215,3 +215,7 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 ## 地牢銘文候選有源模型（2026-10-31）
 
 新增[地牢銘文候選模型](live-rog-inscription-choice.md)：唯讀取得五個Inscription ID並由原生consumer接回名稱與技能配置；首份torn保留、第二份穩定。第一項修葺4顯示1040，尚未確認或賦予，未操作主帳既有銘文；1618／1620／1621的候選與模式池路徑仍與server產生器及實際效果驗收分開。[來源與整合](../evidence/full-model-rog-inscription-choice-integration-20261031.json)保留失敗、靜態／純測試與實讀各自截止點。
+
+## 2026-11-01：實際地牢賦予及B閉合計數
+
+[實際2063／模式Card49](live-rog-inscription-choice.md)將事前計畫、原模式快照與去識別主帳不變量提升為正式證據，保留候選歷史全文及不同時點庫存差異；[獎勵收據](../evidence/full-model-rog-reward-actual-20261101.json)明示來源窗、私有配對及server限制。[B對照](native-encounter-producer-closure.md)按原20身分與兩版XML核對，主0／972、0／20及接收端6／20分層，FirstBattle在兩分母外。此批0新遊戲操作／VM，不增加正式129／226／29Unknown／6觀測或完整C／A–H通過數。

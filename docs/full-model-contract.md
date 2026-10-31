@@ -26,6 +26,8 @@
 
 新增[地牢銘文候選模型](live-rog-inscription-choice.md)：唯讀取得五個Inscription ID並由原生consumer接回名稱與技能配置；首份torn保留、第二份穩定。第一項修葺4顯示1040，尚未確認或賦予，未操作主帳既有銘文；1618／1620／1621的候選與模式池路徑仍與server產生器及實際效果驗收分開。
 
+2026-11-01更正後續實況：上述兩段「尚未選取／賦予」是原候選採集截點；00:18已賦予2063到地牢模式Card49。原文不回寫，當時主帳327卡完整64B及110筆銘文記錄0變動的範圍、raw0分類與未證server長期隔離，見[實際賦予](live-rog-inscription-choice.md)。[B主分子](native-encounter-producer-closure.md)目前為0／972 legacy、0／20 boss／mode；6／20給定response的client context另外計，FirstBattle不屬這兩分母。來源及軟體子域不代替完整B驗收。
+
 審計日期：2026-10-31。範圍是凍結0.43.3／102 XML與現有程式，不代表0.43.3.18熱更新或伺服器完整規則。機器可讀矩陣見[全域差距審計](../evidence/full-model-gap-audit-20261031.json)；既有可運算案例見[可執行模型](executable-model.md)，原生依據見[機制證據](native-battle-mechanics.md)。
 
 本契約涵蓋全快照的472筆卡牌模板、4,261筆技能及125個Prototype族。472含同名、敵方、召喚及特殊記錄，不能當作472名玩家可用武將。原始type代碼0／2／3分別有194／32／246筆，角色分類仍須來源綁定。

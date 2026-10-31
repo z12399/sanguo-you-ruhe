@@ -1,0 +1,163 @@
+{
+  "kind": "independent_actual_rog_grant_and_later_inventory_scope_review",
+  "reviewed_at_utc": "2026-10-31T19:56:03.672931+00:00",
+  "status": "PASS_NO_BLOCKER_IN_DECLARED_SCOPE",
+  "subjects": {
+    "receipt": {
+      "file": "outputs/rog-reward-actual-promotion-20261101/receipt001.public.json",
+      "bytes": 5767,
+      "sha256": "334da72227dd2203476c386c4b1f3b8f775bee64dc4ed7497ac2186442cef5a9"
+    },
+    "proposed_doc002": {
+      "file": "outputs/rog-reward-actual-promotion-20261101/proposed-doc002.md",
+      "bytes": 7270,
+      "sha256": "d01d8569c9d09ee54a44557ef3df88594b89b50861edf5063c4b535d3569fddf"
+    },
+    "preserved_original_doc": {
+      "file": "docs/live-rog-inscription-choice.md",
+      "bytes": 4520,
+      "sha256": "f8577c3ccb4340a19c433865408ab8f79a74334918d8a767cd2d07175bc4fc2c"
+    }
+  },
+  "five_public_source_copies_exact": [
+    {
+      "source": {
+        "file": "outputs/rog-inscription-choice-live-20261031/grant-plan001.public.json",
+        "bytes": 1240,
+        "sha256": "7cec318ef11aadc514bef59f9db2724234d61959455bc1953ea749291455ae29"
+      },
+      "final": {
+        "file": "evidence/live-rog-grant-plan-20261101.json",
+        "bytes": 1240,
+        "sha256": "7cec318ef11aadc514bef59f9db2724234d61959455bc1953ea749291455ae29"
+      },
+      "mode": "exact_public_copy"
+    },
+    {
+      "source": {
+        "file": "outputs/continuous-model-20261031/rog-live-pregrant001/cache.public.json",
+        "bytes": 11895,
+        "sha256": "5aa74859fa1541f5bb9f77a119f14184e0483e0ad703fc349a4fcf477091f857"
+      },
+      "final": {
+        "file": "evidence/live-rog-mode-pregrant-20261101.json",
+        "bytes": 11895,
+        "sha256": "5aa74859fa1541f5bb9f77a119f14184e0483e0ad703fc349a4fcf477091f857"
+      },
+      "mode": "exact_public_copy"
+    },
+    {
+      "source": {
+        "file": "outputs/continuous-model-20261031/rog-live-postgrant001/cache.public.json",
+        "bytes": 11898,
+        "sha256": "531146ad03c712c83c038e4c8afe6bfff83c394768bc42fba813e0649cc27bbe"
+      },
+      "final": {
+        "file": "evidence/live-rog-mode-postgrant-20261101.json",
+        "bytes": 11898,
+        "sha256": "531146ad03c712c83c038e4c8afe6bfff83c394768bc42fba813e0649cc27bbe"
+      },
+      "mode": "exact_public_copy"
+    },
+    {
+      "source": {
+        "file": "outputs/rog-inventory-invariant-20261031/v3-zero-record/comparison001/comparison.public.json",
+        "bytes": 1661,
+        "sha256": "b133fc1c793177e22da207d2bb592b50cb80350c876a9f019d96f089ff1069e5"
+      },
+      "final": {
+        "file": "evidence/live-rog-main-inventory-grant-comparison-20261101.json",
+        "bytes": 1661,
+        "sha256": "b133fc1c793177e22da207d2bb592b50cb80350c876a9f019d96f089ff1069e5"
+      },
+      "mode": "exact_public_copy"
+    },
+    {
+      "source": {
+        "file": "outputs/rog-inventory-invariant-20261031/v3-zero-record/post-normal-comparison001/comparison.public.json",
+        "bytes": 1666,
+        "sha256": "7f8d0bba01afd15e5d65bf4692770f0f42abdda54e3d5b97daab99b1d30cb1ab"
+      },
+      "final": {
+        "file": "evidence/live-phantom-main-inventory-comparison-20261101.json",
+        "bytes": 1666,
+        "sha256": "7f8d0bba01afd15e5d65bf4692770f0f42abdda54e3d5b97daab99b1d30cb1ab"
+      },
+      "mode": "exact_public_copy"
+    }
+  ],
+  "independent_source_checks": {
+    "mode_pool_count": 8,
+    "same_mode_CardID_set": true,
+    "all_parsed_Card14_fields_compared": true,
+    "only_parsed_card_change": [
+      {
+        "mode_CardID": 49,
+        "field": "inscription",
+        "before": 0,
+        "after": 2063
+      }
+    ],
+    "plan_matches_observed_pregrant_target": true,
+    "time_order": "completed pregrant < recorded plan < started postgrant < completed postgrant",
+    "UI_click_timestamp_independently_observed_by_these_JSON": false,
+    "before_after_both_completed": true,
+    "server_response_hook_verified": false
+  },
+  "local_private_recomparison": {
+    "performed": true,
+    "original_comparator_source": {
+      "file": "outputs/rog-inventory-invariant-20261031/v3-zero-record/compare.py",
+      "bytes": 8246,
+      "sha256": "f725cd44d0bd295568f8105dd25f12b1027106374c8f5a221a354282c5484e8a"
+    },
+    "grant_public_comparison_exactly_reproduced": true,
+    "later_public_comparison_exactly_reproduced": true,
+    "grant_cards": {
+      "before": 327,
+      "after": 327,
+      "same_real_UID_set": true,
+      "all64_bytes_equal": true
+    },
+    "grant_inscriptions": {
+      "entries": 110,
+      "positive_ID_entries": 109,
+      "raw_zero_entries": 1,
+      "all_counts_equal": true
+    },
+    "later": {
+      "cards_before": 327,
+      "cards_after": 338,
+      "added": 11,
+      "removed": 0,
+      "all_existing327_raw64_equal": true,
+      "entries_before": 110,
+      "entries_after": 112,
+      "positive_IDs_before": 109,
+      "positive_IDs_after": 111,
+      "all_existing109_positive_counts_equal": true,
+      "added_positive_IDs": [
+        2018,
+        2122
+      ],
+      "raw_zero_before": 33302,
+      "raw_zero_after": 33332
+    },
+    "private_UIDs_addresses_input_paths_or_private_hashes_exported": false
+  },
+  "documentation_checks": {
+    "proposal001_retained": true,
+    "proposal002_only_CRLF_to_LF_from001": true,
+    "old4520_bytes_exact_substring": true,
+    "historical_not_granted_text_marked_as_before_operation": true,
+    "actual_grant_not_presented_as_skill_effect_validation": true,
+    "later_rewards_not_mislabeled_whole_inventory_unchanged": true,
+    "permanent_server_isolation_and_equipment_legality_remain_unknown": true,
+    "only_two_read_windows_not_ATOMIC_ABA_proof": true
+  },
+  "retained_peer_helper_failure": "helper001 misread the later public collector wrapper as a direct snapshot; KeyError at source line58. Source/current receipts untouched; helper002 only selects snapshot member.",
+  "source_epoch_limit": "This review recomputed saved data only, no new capture/action. Original recorded plan order supports its prospective selection record, not an independent UI click clock or a combat forecast.",
+  "formal_counts_or_C_numerator_modified": false,
+  "new_UI_ADB_native_VM_Git_or_tests": 0,
+  "privacy": "Only approved public sources and non-private comparator code are ref/hash indexed. Private snapshots stayed in local variables; no UID/address/private-file hash or private-input locator is in this audit."
+}
