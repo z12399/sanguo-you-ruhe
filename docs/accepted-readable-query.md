@@ -1,3 +1,35 @@
+# 完整selected規格：六族與每版本精確來源查詢
+
+目前default [bindings-v5](../models/native-readable-query-bindings-20261101-v5.json)固定綁[immutable ledger-v6](../models/prototype-readable-acceptance-20261101-v6.json)。完整選定族為 **6／125**：55／62／64／206／207／240；整體C與A–H仍未驗收。新增[神速／加速62](native-prototype62-haste.md)由獨立完整語義peer接受，不把「附身」或同名字技能補成相同效果。
+
+| 目前適用定義 | 原包manifest | 快取候選manifest |
+| --- | ---: | ---: |
+| 原五族55／64／206／207／240 | 133 | 135 |
+| 新62 | 45 | 46 |
+| 六族適用ID | 178 | 181 |
+| 跨manifest distinct ID聯集 | 181 | 181 |
+
+181是聯集，不是兩版通用數。6303原包確有Prototype60及6參數配置，62的accepted_readable回Unknown；快取才是Prototype62及3參數。6302原包[100,3,1]、快取[100,2,0]逐值保留。原64的52／54與兩個cache-only ID仍分域；其他119族Unknown。
+
+同一registry新增typed62，完整24087B五族程式前綴保留，composition facade原bytes不變，不加新wrapper。62核自己的完整peer schema與12criteria、明示ELF、scope.name與peer.profile、原字串id／Prototype／attributes／params字典／有序children與來源node。每個新增族仍要求ledger.accepted_full_spec完整ref與binding.source一致；manifest／row／param順序／ELF或來源不符均拒絕。
+
+9個native_confirmed子條款、29個正式Unknown/null、取得v8與匿名持有舊快照不變。738現在可在這兩個精確版本的62完整選定域查可讀規格，但不因此另加native_confirmed子條款；2201舊有子條款仍為自己的範圍。900依原選取結果為58，不將遮蔽66升格。查詢接受不等於server／玩家合法性、有效runtime技能向量或全遊戲驗證。
+
+```powershell
+$env:PYTHONPATH = 'src'
+$env:PYTHONIOENCODING = 'utf-8'
+python -m sanguo.query prototype 62
+python -m sanguo.query skill 2201
+python -m sanguo.query skill 6303 --manifest evidence/client-resources/game-google-0.43.3/manifest.json
+python -m sanguo.query skill 6302
+python -m unittest discover -s tests -p test_manifest_readable_query62.py -v
+```
+
+草稿binding002的18pure／13CLI／20fresh保持原來源時期；007只更正limits兩句並各版1fresh，沒有重標或重跑整套。這次正式locator提升的純QA／CLI／fresh另由promotion收據記錄；沒有新native執行、沒有以正式路徑冒充重新驗過整個遊戲。下方保留query5原17200B全文，其五族數字及再早歷史只屬各自截點。
+
+<details>
+<summary>query5歷史：五族／原包133快取135（完整17200B）</summary>
+
 # 完整 selected 規格與每版本來源查詢
 
 目前 `python -m sanguo.query` 使用 [bindings-v4](../models/native-readable-query-bindings-20261101-v4.json)，固定綁定 [immutable ledger-v5](../models/prototype-readable-acceptance-20261101-v5.json)。完整 selected-family 為 **5／125**：55、64、206、207、240；完整 C 與 A–H 仍未驗收。
@@ -152,6 +184,8 @@ v8的7個正銘文ID只因真正`GeneralRewardInfo+90 → getSkillConfig`consume
 最終16項純測試涵蓋兩manifest完整規格／精確SkillID、未選同族、900影子、第三版本／錯ELF、配置attrs／params改變、source hash與獨立review錯配、部分族及ledger漏綁、9子條款／29Unknown不變、Card與CardPiece、名字接點不升效果、返回值不污染來源、拒未使用選項、CLI拒覆寫／正式data路徑，以及空parent來源清單不能繞過指紋。草稿003的16項純測試全通，13.834秒；正式提升另跑16項，12.298秒，並完成10個正式CLI實問／拒絕案例。兩個執行時期各自保留來源及收據，沒有回標或為文字修正重跑。查詢實例只讀本機來源，不需libMyGame.so或Unicorn。
 
 正式提升新增`src/sanguo/readable_query.py`、獨立bindings、正式16項純測試與本頁；既有`query.py`只換新class import、加入prototype整數選項及選用新bindings。舊`query_facade.GameQuery`保留v1父類，`native_evidence.py`、base bindings、data、主CLI與readiness原樣。正式來源／路徑／CLI與bindings時期另存收據，未將草稿答案回標為正式新版執行。
+
+</details>
 
 </details>
 

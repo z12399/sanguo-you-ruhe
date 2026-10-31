@@ -6,7 +6,7 @@
 
 目前主要運算入口已擴為[原生全遊戲模型](full-game-model.md)。Google完整52表、更新快取候選與全圖鑑離線運算證據列於[本頁新增批次](#2026-10-31google全量配置與原生全圖鑑運算)，另存`evidence/`及`models/`；沒有藉此增加上述正式data計數或升格實戰Verified。
 
-2026-11-01新增首份[完整選定Prototype可讀規格](native-prototype55-wall-repair.md)：55族18個定義已經獨立逐條審核，當批主底帳為1／125。原生來源、80個接受案例／5次CP與保留失敗的界線見[整合收據](../evidence/full-model-prototype55-acceptance-20261101.json)。後續206及[207物理上限](native-prototype207-physical-cap.md)各通過12項獨立完整審核，當時為3／125；[207與查詢整合收據](../evidence/full-model-prototype207-query3-integration-20261101.json)記錄該版77個精確查詢ID。後續[64族](native-prototype64-attribute-copy.md)曾增至4／125、129／131個ID；現再加[240豪氣](native-prototype240-hao-qi.md)至5／125、133／135，見下方各時期批次。其餘族、實服與全遊戲門檻不隨之升格，正式data計數不變。
+2026-11-01新增首份[完整選定Prototype可讀規格](native-prototype55-wall-repair.md)：55族18個定義已經獨立逐條審核，當批主底帳為1／125。原生來源、80個接受案例／5次CP與保留失敗的界線見[整合收據](../evidence/full-model-prototype55-acceptance-20261101.json)。後續206及[207物理上限](native-prototype207-physical-cap.md)各通過12項獨立完整審核，當時為3／125；[207與查詢整合收據](../evidence/full-model-prototype207-query3-integration-20261101.json)記錄該版77個精確查詢ID。後續[64族](native-prototype64-attribute-copy.md)曾增至4／125、129／131個ID；當時再加[240豪氣](native-prototype240-hao-qi.md)至5／125、133／135；現再接[62神速](native-prototype62-haste.md)至6／125、178／181，見下方各時期批次。其餘族、實服與全遊戲門檻不隨之升格，正式data計數不變。
 
 後續[幻境當期來源v8](saturday-phantom-vault.md)補普通商店與實際入庫的兩份typed商品向量，以及非零銘文ID的真正Name／SkillConfig consumer。30次普通抽取／gross4500到100%只是一輪有界實測；沒有寶庫抽取／刷新，不推未來完整池、指定卡機率或免費資源收入。獨立寶庫入口仍Unknown，正式data計數與Verified狀態不變。
 
@@ -231,3 +231,7 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 ## 2026-11-01：豪氣完整族與五族查詢
 
 [240豪氣](native-prototype240-hao-qi.md)每版4個原始定義、12條語義驗收經獨立full peer接受；原18主／4configCP／6前置反例與舊180API／8終局分期保存，3221空文字不轉noop。新查詢五族133／135、聯集135、C5／125及其他120Unknown分開，原64與parent3／v8／9／29不變，15formal pure／11CLI／兩版fresh另記，0新原生／UI。見[整合收據](../evidence/full-model-prototype240-query5-integration-20261101.json)，B主0／972、0／20及正式129／226／29Unknown／6觀測不升。
+
+## 2026-11-01：神速完整族與六族查詢
+
+[62神速](native-prototype62-haste.md)原包45／快取46個raw選定定義、12條語義經獨立full peer接受；24主／2configCP與舊16API／16CP／4自然終局分期，空手牌錯oracle及202校正不抹除。新六族178／181、聯集181及119個其他Unknown分開；6303原包60／cache62保留，63xx不是跨版本一律套用。原五族24087B前綴及通用完整ref守門未改，18formal pure／6答3拒CLI／兩版共6 fresh入口另記，0新原生／UI。見[整合收據](../evidence/full-model-prototype62-query6-integration-v2-20261101.json)，B主0／972、0／20、client6／20與正式129／226／29Unknown／6觀測不升。
