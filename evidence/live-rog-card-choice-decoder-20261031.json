@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "id": "live-rog-card-choice-decoder-20261031",
+  "source_artifacts": [
+    {
+      "file": "src/sanguo/live_rog_card_choice.py",
+      "sha256": "8a9545e8f669167cc3af51e22deeb867d61f352bc0fe63f7bcb5024d81c55197",
+      "bytes": 8162
+    },
+    {
+      "file": "tests/test_live_rog_card_choice.py",
+      "sha256": "3e1bdecf741383da7505ec436efb02dcc78a7ca7fa3edb68ab22a72cdffaa908",
+      "bytes": 6350
+    },
+    {
+      "file": "docs/live-rog-card-choice.md",
+      "sha256": "645197dbd608544feffdc28b17c8bf5e0be0d021304c1cd95236e8078f1c2fa6",
+      "bytes": 2891
+    },
+    {
+      "file": "evidence/native-live-rog-card-choice-layout-0433-20261031.json",
+      "sha256": "1eae4557467130bbf1332b79cb666e67d2eac2fa6fb6ea265b0ec5ca57c8c39d",
+      "bytes": 19545
+    }
+  ],
+  "validation": {
+    "pure_memory_tests": 7,
+    "passed": 7,
+    "elapsed_seconds": 0.062,
+    "native_VM_runs": 0,
+    "live_process_reads": 0,
+    "account_or_UI_operations": 0,
+    "scope": "implementation QA only; later root live read requires separate receipt"
+  },
+  "source_binding": {
+    "original_full_functions": 14,
+    "source_library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+  },
+  "limits": [
+    "Only rooted popup template-ID vectors, not ownership or server acceptance.",
+    "RogInfo+60/+78 meanings remain unknown.",
+    "Double-read stable window is not atomic; ABA and callback tearing remain possible."
+  ]
+}

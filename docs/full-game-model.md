@@ -153,3 +153,15 @@ UI分別顯示基礎832、倍率1.83與總分1524，與原生淨HP差83355分開
 Replay來源另有[八short時間更正](live-replay-snapshot.md)：weekday與year_day是原生DateTime欄位，並非padding；原JSON parser／writer只表達前六欄，沒有自動推導另外兩欄。18項人工記憶體測試及獨立重跑通過。root稍後的[唯讀實機採集](../evidence/live-replay-datetime-later-check-20261031.json)讀到八欄，舊六值及明列的遊戲來源欄吻合；這是後採集證據，沒有回填原預測或聲稱歷史兩欄相等。Card+0x3a是真wire欄位，尾+0x3c僅未序列化，亦不再統稱全域無用padding。
 
 三批來源、原失敗、審核及驗收界線見[整合收據](../evidence/full-model-rog-lifecycle-datetime-20261031.json)。正式129／226／29Unknown／6觀測計數不變；地牢實服與完整模式、全部互動及最終審核仍在進行。
+
+### 2026-10-31接續：地牢初選來源、條件context與裸wire
+
+新增[地牢來源投影](live-rog-calibration.md)：`initial001/002`與`choice001`仍是空pool；另沿有根RogCardPopupLayer讀到20個候選／7已選／required8，完成初選後`drafted001`才有8張Card14。八張的來源AT／HP、等級／星級已由獨立圖像審核對上，保存Deck仍空，045畫面為0張／8可見槽／統率0/124。本批截止於此，沒有地牢戰鬥、終局、跨層或策略結論；卡包8張不等於已部署8張，兩個未知RogInfo向量也不是popup候選。
+
+[LiveRog cache](live-rog-snapshot.md)有15項純記憶體測試，[popup](live-rog-card-choice.md)有7項；之後實機來源另留transport與採集時間，不能把工具mocks說成實機驗收。公開投影不含未知scalar／日期／Card尾欄的值或個別hash，也不含原UID／名字／地址。空或非空cache均沒有被當成功server response的旗標。
+
+[NativeRogContext](native-rog-context.md)補一條可執行的條件投影：從明示Common50／5與raw進度0，真正載入兩配置的RoleExp並執行原三getter，得到level50、牆HP18800、統率124。5項測試涵蓋兩配置共180列／900個數值、24個人工查詢、4個有源cache投影及checkpoint／未投影讀取拒絕。這不重標先前Common Load失敗或null輸出；完整Load仍未成功，live RoleExp與server等價、部署上限及扣費保持各自未知。此124與045可見cap一致，18800還沒有本批戰鬥HP實測。
+
+新[裸wire Replay](native-wire-replay.md)保留原JSON未表達的Card3a、BP60、Dialog及八時間欄。v1 run003兩場ordinary人工對局及CP仍綁舊source；v2只補純converter匿名域門檻並另跑4pure，原4檔bytes與收據保留定位。稍後第二場真Replay另產990B匿名derived body，獨立byte解碼完整吻合6+3卡／8short／256B tape；該次沒有initialize或run，沒有真server packet或boss終局校準宣稱，原預測不改。
+
+新[匿名初選模型](../models/rog-initial-draft-observed-20261031.json)只保存有源公開欄位，`complete_mode=false`且不是完整RogInfo fixture。整合收據見[地牢／wire接續](../evidence/full-model-rog-live-wire-20261031.json)。正式129／226／29Unknown／6觀測保持不變，完整模式與A至H驗收門檻未降低。

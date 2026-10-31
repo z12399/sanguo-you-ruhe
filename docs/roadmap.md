@@ -12,6 +12,10 @@
 
 [復活／複製](native-revive-copy.md)已補原實例／新實例、鎮魂閘、滿手牌目的地與所測繼承欄位；[地牢狀態適配器](native-rog-state.md)已接六種成功response及原生編隊查詢，尚未形成完整探索或server轉移模型。下一步補實際模式狀態、Common依賴、單場context及跨層對照，不以普通帳號統率或任意HP補值。Replay時間解碼更正保留八個原生short，舊六欄採集及預測均不回填。
 
+接續[地牢實服來源](live-rog-calibration.md)已到20候選／8張初選卡包與045空布陣，還沒有本批地牢戰鬥。新[原生context](native-rog-context.md)能以有源Common50／5與raw進度0運算50／18800／124，保留完整Load、live RoleExp與server等價限制；舊null來源不回填。下一個驗收切口是有源保存編隊、真正初始化及預先固定的對局／跨層對照，不從卡包直接聲稱已可合法部署或自行推下一層。
+
+另完成[裸wire](native-wire-replay.md)來源表達：人工ordinary兩場／CP綁舊source，v2匿名helper另跑pure；稍後真Replay990B只作codec，未初始化、未run、不改舊預測。Card64B live尾部、非零source RNG的resume及boss tuple仍不是裸body可代補的資訊。
+
 全表分為Google APK基底及本機更新快取候選，不混用版本。Python IR有獨立的逐SkillID／參數域支援矩陣，不能以handler存在推成整族已還原。正式資料的29項Unknown仍未升為實服Verified。
 
 舊15模板／65技能及720牌序結果屬[歷史局部實驗](executable-model.md)，舊判勝不完整，排名不能作目前推薦。後續優先完成整體模型，不擴大舊排名。

@@ -12,6 +12,8 @@
 
 後續[復活／複製](native-revive-copy.md)完成指定實例繼承及鎮魂差分；[地牢狀態](native-rog-state.md)完成六種response解析、置換與編隊查詢，沒有推定server初始抽樣、命數、跨層HP或費用。Replay時間亦更正為八個原生short，原JSON仍只有六鍵；這些是新增子域與來源修正，均不使A至H整體通過。
 
+再新增[地牢有源初選／context](live-rog-calibration.md)及[裸wire codec](native-wire-replay.md)。前者只到八張卡包與045空布陣，原三getter的50／18800／124仍有Common投影、RoleExp版本及server未知條件；後者只使更多wire欄位可表達，實來源990B沒有初始化或run。公開cache缺私有必要欄，不能當完整RogInfo來源；UI槽位／cap也不能替代全部模式合法性。新來源及軟體子域不使A至H整體通過，正式29Unknown不變。
+
 審計日期：2026-10-31。範圍是凍結0.43.3／102 XML與現有程式，不代表0.43.3.18熱更新或伺服器完整規則。機器可讀矩陣見[全域差距審計](../evidence/full-model-gap-audit-20261031.json)；既有可運算案例見[可執行模型](executable-model.md)，原生依據見[機制證據](native-battle-mechanics.md)。
 
 本契約涵蓋全快照的472筆卡牌模板、4,261筆技能及125個Prototype族。472含同名、敵方、召喚及特殊記錄，不能當作472名玩家可用武將。原始type代碼0／2／3分別有194／32／246筆，角色分類仍須來源綁定。

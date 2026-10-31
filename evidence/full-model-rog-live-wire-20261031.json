@@ -1,0 +1,521 @@
+{
+  "schema_version": "1.0",
+  "id": "full-model-rog-live-wire-20261031",
+  "collected_at_utc": "2026-10-31T13:41:34.189133+00:00",
+  "kind": "已審核子域與有限實服來源整合；截止初選／空布陣與稍後Replay codec",
+  "scope": {
+    "cutoff": "drafted001 and045 empty formation only",
+    "Rog_battles_in_this_batch": 0,
+    "battle_or_cross_floor_calibration": false,
+    "complete_mode": false,
+    "complete_RogInfo_public_source": false,
+    "server_response_received_verified": false,
+    "server_equivalence_verified": false,
+    "strategy_recommendation": false,
+    "integration_VM_runs": 0,
+    "integration_process_reads": 0,
+    "integration_UI_actions": 0,
+    "formal_data_counts": {
+      "sources": 129,
+      "claims": 226,
+      "Unknown_rules": 29,
+      "battle_observations": 6
+    },
+    "formal_data_modified": false
+  },
+  "reviewed_frozen_component_artifacts": {
+    "LiveRog": [
+      {
+        "file": "src/sanguo/live_rog_snapshot.py",
+        "bytes": 14308,
+        "sha256": "208a9344e4338cf6529b103e6a8a2417b14c384cd88126bd4a90e6c0827034cd"
+      },
+      {
+        "file": "tests/test_live_rog_snapshot.py",
+        "bytes": 14441,
+        "sha256": "fbfacdf270cd5a8b957ae8eb3e51c5608003c551e4a1788358fce55d0af6cb86"
+      },
+      {
+        "file": "docs/live-rog-snapshot.md",
+        "bytes": 6596,
+        "sha256": "02639957c7db35f806d880869fc5190fd88bf3b08cb20133926504c3dad7173e"
+      },
+      {
+        "file": "evidence/native-live-rog-layout-0433-20261031.json",
+        "bytes": 46568,
+        "sha256": "6e63e26fe1c1b5e0157ddbf23c825b19a82326ef123f5b4fba2c74fd6f5d9c96"
+      },
+      {
+        "file": "evidence/native-live-rog-check-20261031.json",
+        "bytes": 5876,
+        "sha256": "40fa05e5dd9425df082a34505d4ca01b37858ddaa758d3f064a0c1078443d031"
+      }
+    ],
+    "CardChoice": [
+      {
+        "file": "src/sanguo/live_rog_card_choice.py",
+        "bytes": 8162,
+        "sha256": "8a9545e8f669167cc3af51e22deeb867d61f352bc0fe63f7bcb5024d81c55197"
+      },
+      {
+        "file": "tests/test_live_rog_card_choice.py",
+        "bytes": 6350,
+        "sha256": "3e1bdecf741383da7505ec436efb02dcc78a7ca7fa3edb68ab22a72cdffaa908"
+      },
+      {
+        "file": "docs/live-rog-card-choice.md",
+        "bytes": 2891,
+        "sha256": "645197dbd608544feffdc28b17c8bf5e0be0d021304c1cd95236e8078f1c2fa6"
+      },
+      {
+        "file": "evidence/native-live-rog-card-choice-layout-0433-20261031.json",
+        "bytes": 19545,
+        "sha256": "1eae4557467130bbf1332b79cb666e67d2eac2fa6fb6ea265b0ec5ca57c8c39d"
+      },
+      {
+        "file": "evidence/live-rog-card-choice-decoder-20261031.json",
+        "bytes": 1474,
+        "sha256": "d6a43fa00848ef69d4ebaf23b2cf5a1ccc22bec8f76194ed55020eedcf269b5c"
+      }
+    ],
+    "NativeRogContext": [
+      {
+        "file": "src/sanguo/native_rog_context.py",
+        "bytes": 11843,
+        "sha256": "bf64741924a9af5a9bfa7c99e0bc51e6b1d78d8d8fe08f34a27a93789ad4e0cc"
+      },
+      {
+        "file": "tests/test_native_rog_context.py",
+        "bytes": 8971,
+        "sha256": "7e3c6167939145d1b80d7855dc55b57c8028e43330fa44e74091bde1e88c1624"
+      },
+      {
+        "file": "docs/native-rog-context.md",
+        "bytes": 5192,
+        "sha256": "1e38d23f16f075b9f6838c02b367c546c0f0ee5f7ed7b1e987b68be8145cb1e7"
+      },
+      {
+        "file": "evidence/native-rog-context-0433-20261031.json",
+        "bytes": 64399,
+        "sha256": "53b5de8626bcc91a68f6f85d35c4702029ae5e195b063a62fb60570d06cb72c1"
+      }
+    ],
+    "Wire": [
+      {
+        "file": "src/sanguo/native_wire_replay.py",
+        "bytes": 25555,
+        "sha256": "ee2bcf6cff0b9856d50394cad8ad01f3ae064084c7bcb34cfb393031b3d13f4c"
+      },
+      {
+        "file": "tests/test_native_wire_replay.py",
+        "bytes": 14115,
+        "sha256": "fef14dfb44c6b2c882d1629939003a1687373e5418a406e6201da8c589705d53"
+      },
+      {
+        "file": "docs/native-wire-replay.md",
+        "bytes": 7170,
+        "sha256": "c6c9c4c60591d5bdf95e68f8eabb1666bbdf3bc04f5950b59205587d3c30ead5"
+      },
+      {
+        "file": "evidence/native-wire-replay-20261031.json",
+        "bytes": 32672,
+        "sha256": "dec26f28e2ebf5d627816cf210c700b3c914245bcc6f57f1a70bf9f7d720f79f"
+      },
+      {
+        "file": "evidence/native-wire-replay-anonymous-converter-v2-20261031.json",
+        "bytes": 4355,
+        "sha256": "8012f60887e7d418dc5bf00dbbd0b1174064bcd0288b480ce5d3bd741d2967bc"
+      }
+    ]
+  },
+  "integration_documents": [
+    {
+      "file": "README.md",
+      "bytes": 10297,
+      "sha256": "b60769b6411aa7f428d1dfab8534c3e2f56ea790fb6fb8c87fa9d4fdc39aa011"
+    },
+    {
+      "file": "docs/full-game-model.md",
+      "bytes": 25864,
+      "sha256": "c1f377c1b40c837228a9cccc4df7104cacec645159dfcad34b3885d09cc3b40a"
+    },
+    {
+      "file": "docs/full-model-contract.md",
+      "bytes": 17765,
+      "sha256": "b6fd5d996108268bd8933ffa207e09688caa0297472cf2dd9ac29bd702509e64"
+    },
+    {
+      "file": "docs/roadmap.md",
+      "bytes": 7218,
+      "sha256": "188b8f1ad76b3a61b39b11c5fc6966ff18e18d05507f2d0a7ab7da66cb8a0704"
+    },
+    {
+      "file": "docs/sources.md",
+      "bytes": 25407,
+      "sha256": "41224f6c71f9e17ddb60bbfcbbd9023acb9073e12f9c58e37676da6024c6b180"
+    },
+    {
+      "file": "docs/live-rog-calibration.md",
+      "bytes": 8060,
+      "sha256": "d12f3d98d6599c92a1beb7ec8cb68d26db06f3534bc5d0394562abdd4b4e3f79"
+    }
+  ],
+  "anonymous_observed_model": {
+    "file": "models/rog-initial-draft-observed-20261031.json",
+    "bytes": 11793,
+    "sha256": "aacdde063d395210eb26e58bb0e7d10db843b406a84248ba584063728fa068bf"
+  },
+  "public_live_sources": [
+    {
+      "file": "outputs/continuous-model-20261031/rog-live-initial001/cache.public.json",
+      "bytes": 4767,
+      "sha256": "2a99e9362b0b265172427d292b263c1010b5e8138a37918e3d827b19c2c8caef"
+    },
+    {
+      "file": "outputs/continuous-model-20261031/rog-live-initial002/cache.public.json",
+      "bytes": 4767,
+      "sha256": "e4742c0c12a1770eef75fe80fbddf85078a9972c35d7f17b1b6f67f272bd7001"
+    },
+    {
+      "file": "outputs/continuous-model-20261031/rog-live-choice001/cache.public.json",
+      "bytes": 4767,
+      "sha256": "70236bd66554bd21ab2857676891ef4afc0e7b4820796235d339855fab2715f7"
+    },
+    {
+      "file": "outputs/continuous-model-20261031/rog-live-drafted001/cache.public.json",
+      "bytes": 9230,
+      "sha256": "ae4b64fffbecc47edde2088fbc20816fc407abdaf3b2b67f4011e2c9b62e539e"
+    },
+    {
+      "file": "outputs/continuous-model-20261031/rog-card-choice-initial001.public.json",
+      "bytes": 1900,
+      "sha256": "79ace834120114e70f11d67c92267c23cc46ccc21891e538d984ff09a7022682"
+    },
+    {
+      "file": "outputs/continuous-model-20261031/rog-initial-ui-observations001.json",
+      "bytes": 4928,
+      "sha256": "8745f217000d083400e021c739d5bc41e391082624de05199a37eb3b522daf29"
+    },
+    {
+      "file": "outputs/continuous-model-20261031/rog-initial-ui-transcription-review001.json",
+      "bytes": 496,
+      "sha256": "1b750cb745c27cbd53e96dafa17fdea6fd724fae722e28109fc340a38df8b6e2"
+    },
+    {
+      "file": "outputs/continuous-model-20261031/rog-live-drafted001/audit.public.json",
+      "bytes": 6880,
+      "sha256": "ca022ec414da670ce48b77819a075fefa0337dc58715f60659a8d624e2741a21"
+    }
+  ],
+  "live_source_timeline": [
+    {
+      "id": "initial001",
+      "source": {
+        "file": "outputs/continuous-model-20261031/rog-live-initial001/cache.public.json",
+        "bytes": 4767,
+        "sha256": "2a99e9362b0b265172427d292b263c1010b5e8138a37918e3d827b19c2c8caef"
+      },
+      "started_at_utc": "2026-10-31T13:17:25.903724+00:00",
+      "finished_at_utc": "2026-10-31T13:17:26.712033+00:00",
+      "pool_count": 0,
+      "prebattle_selection_gate_raw": 0,
+      "transport": {
+        "requests": 128,
+        "requested_bytes": 34166,
+        "closed": true,
+        "helper_verified_before_session": true
+      },
+      "server_response_received_verified": false
+    },
+    {
+      "id": "initial002",
+      "source": {
+        "file": "outputs/continuous-model-20261031/rog-live-initial002/cache.public.json",
+        "bytes": 4767,
+        "sha256": "e4742c0c12a1770eef75fe80fbddf85078a9972c35d7f17b1b6f67f272bd7001"
+      },
+      "started_at_utc": "2026-10-31T13:17:37.654184+00:00",
+      "finished_at_utc": "2026-10-31T13:17:38.606340+00:00",
+      "pool_count": 0,
+      "prebattle_selection_gate_raw": 0,
+      "transport": {
+        "requests": 128,
+        "requested_bytes": 34166,
+        "closed": true,
+        "helper_verified_before_session": true
+      },
+      "server_response_received_verified": false
+    },
+    {
+      "id": "choice001",
+      "source": {
+        "file": "outputs/continuous-model-20261031/rog-live-choice001/cache.public.json",
+        "bytes": 4767,
+        "sha256": "70236bd66554bd21ab2857676891ef4afc0e7b4820796235d339855fab2715f7"
+      },
+      "started_at_utc": "2026-10-31T13:18:29.961182+00:00",
+      "finished_at_utc": "2026-10-31T13:18:30.553302+00:00",
+      "pool_count": 0,
+      "prebattle_selection_gate_raw": 0,
+      "transport": {
+        "requests": 128,
+        "requested_bytes": 34166,
+        "closed": true,
+        "helper_verified_before_session": true
+      },
+      "server_response_received_verified": false
+    },
+    {
+      "id": "drafted001",
+      "source": {
+        "file": "outputs/continuous-model-20261031/rog-live-drafted001/cache.public.json",
+        "bytes": 9230,
+        "sha256": "ae4b64fffbecc47edde2088fbc20816fc407abdaf3b2b67f4011e2c9b62e539e"
+      },
+      "started_at_utc": "2026-10-31T13:28:43.651393+00:00",
+      "finished_at_utc": "2026-10-31T13:28:44.304342+00:00",
+      "pool_count": 8,
+      "prebattle_selection_gate_raw": 1,
+      "transport": {
+        "requests": 130,
+        "requested_bytes": 35190,
+        "closed": true,
+        "helper_verified_before_session": true
+      },
+      "server_response_received_verified": false
+    }
+  ],
+  "Rog_source_checks": {
+    "initial001_initial002_public_state_equal": true,
+    "all_four_Common12_raw_values_equal": true,
+    "popup_candidates": 20,
+    "popup_direct_selected": 7,
+    "popup_required": 8,
+    "drafted_pool_cards": 8,
+    "drafted_pool_matches_candidate_first_eight": true,
+    "final_selected8_popup_directly_captured": false,
+    "pool_Card_fields_per_card": 14,
+    "pool_zero_UIDs_not_merged": true,
+    "six_saved_decks_card_lists_empty": true,
+    "empty_UI_occupied_slots": 0,
+    "empty_UI_visible_slots": 8,
+    "empty_UI_cost": 0,
+    "empty_UI_cap": 124,
+    "all_eight_printed_cost_sum": 136,
+    "UI_card_name_id_binding": "config plus public cache; numeric CardID not printed in images",
+    "UI_finite_card_projection_differences": 0,
+    "independent_help_paragraphs_checked": 8,
+    "help_numeric_condition_differences": 0,
+    "help_unresolved": [
+      "overlap at50/100",
+      "post100 draw frequency unspecified"
+    ],
+    "opaque_vector60_78_semantics": "unknown, not renamed as popup candidates",
+    "opaque_private_values_or_individual_hashes_included": false
+  },
+  "post_cutoff_support_gap": {
+    "scope": "limit note only; subsequent capture/data/code are a separate batch",
+    "observation": "UI accepted seven cards plus one empty slot; v1 decoder rejected saved deck",
+    "fixed_error_code": "deck_identifier_outside_proven_domain",
+    "state_returned": false,
+    "original_failure_preserved_by_parent": true,
+    "zero_slot_native_evidence_and_v2_included_here": false,
+    "v1_all_legal_formations_supported": false
+  },
+  "component_validation_separate_runs": [
+    {
+      "component": "LiveRog",
+      "pure_tests": 15,
+      "native_VM_runs": 0,
+      "source": "40fa05e5 receipt; later live captures separate"
+    },
+    {
+      "component": "CardChoice",
+      "pure_tests": 7,
+      "native_VM_runs": 0,
+      "source": "d6a43fa0 QA; later live capture separate"
+    },
+    {
+      "component": "NativeRogContext",
+      "test_methods": 5,
+      "RoleExp_rows": 180,
+      "numeric_comparisons": 900,
+      "synthetic_cases": 24,
+      "attributed_cache_projections": 4,
+      "checkpoint_pairs": 2,
+      "native_battles": 0,
+      "full_Common_Load_executed": false,
+      "DerivedVerified": false
+    },
+    {
+      "component": "Wire v1 run003",
+      "tests": 7,
+      "full_ordinary_battles": 2,
+      "checkpoint_replays": 2,
+      "native_source_sha256": "ccf52e10889852d45d34a18b2d1378877967972f947e1267fbdf3e9e525752ac"
+    },
+    {
+      "component": "Wire v2 converter",
+      "pure_tests": 4,
+      "native_VM_runs": 0,
+      "source_sha256": "ee2bcf6cff0b9856d50394cad8ad01f3ae064084c7bcb34cfb393031b3d13f4c",
+      "native_class_AST_unchanged": true,
+      "old_native_execution_not_relabelled": true
+    }
+  ],
+  "conditional_native_context": {
+    "results": [
+      {
+        "profile": "packaged",
+        "source_file": "outputs/continuous-model-20261031/rog-live-initial001/cache.public.json",
+        "source_file_sha256": "2a99e9362b0b265172427d292b263c1010b5e8138a37918e3d827b19c2c8caef",
+        "native": {
+          "player_level": 50,
+          "wall_hp": 18800,
+          "max_cost": 124
+        }
+      },
+      {
+        "profile": "packaged",
+        "source_file": "outputs/continuous-model-20261031/rog-live-initial002/cache.public.json",
+        "source_file_sha256": "e4742c0c12a1770eef75fe80fbddf85078a9972c35d7f17b1b6f67f272bd7001",
+        "native": {
+          "player_level": 50,
+          "wall_hp": 18800,
+          "max_cost": 124
+        }
+      },
+      {
+        "profile": "cache_candidate",
+        "source_file": "outputs/continuous-model-20261031/rog-live-initial001/cache.public.json",
+        "source_file_sha256": "2a99e9362b0b265172427d292b263c1010b5e8138a37918e3d827b19c2c8caef",
+        "native": {
+          "player_level": 50,
+          "wall_hp": 18800,
+          "max_cost": 124
+        }
+      },
+      {
+        "profile": "cache_candidate",
+        "source_file": "outputs/continuous-model-20261031/rog-live-initial002/cache.public.json",
+        "source_file_sha256": "e4742c0c12a1770eef75fe80fbddf85078a9972c35d7f17b1b6f67f272bd7001",
+        "native": {
+          "player_level": 50,
+          "wall_hp": 18800,
+          "max_cost": 124
+        }
+      }
+    ],
+    "DerivedVerified": false,
+    "live_ExpConfig_equivalence_verified": false,
+    "Common_full_Load_verified": false,
+    "actual_battle_wall_hp_observed": false,
+    "UI_cap124_matches_separate_visible_constraint": true,
+    "early_null_outputs_and_pthread_mutex_lock_failure_preserved": true
+  },
+  "wire_v1_historical_resolution": {
+    "v1_public_receipt": {
+      "file": "evidence/native-wire-replay-20261031.json",
+      "bytes": 32672,
+      "sha256": "dec26f28e2ebf5d627816cf210c700b3c914245bcc6f57f1a70bf9f7d720f79f"
+    },
+    "v2_receipt": {
+      "file": "evidence/native-wire-replay-anonymous-converter-v2-20261031.json",
+      "bytes": 4355,
+      "sha256": "8012f60887e7d418dc5bf00dbbd0b1174064bcd0288b480ce5d3bd741d2967bc"
+    },
+    "preserved_files": [
+      {
+        "original_file": "src/sanguo/native_wire_replay.py",
+        "preserved_file": "outputs/native-wire-replay-20261031/anonymous-converter-v2/prior-v1/native_wire_replay.py",
+        "sha256": "ccf52e10889852d45d34a18b2d1378877967972f947e1267fbdf3e9e525752ac"
+      },
+      {
+        "original_file": "tests/test_native_wire_replay.py",
+        "preserved_file": "outputs/native-wire-replay-20261031/anonymous-converter-v2/prior-v1/test_native_wire_replay.py",
+        "sha256": "8f6fb34729aec09e4ebaae2d1534648e571b609f66e2fadd57856bbe225accd6"
+      },
+      {
+        "original_file": "docs/native-wire-replay.md",
+        "preserved_file": "outputs/native-wire-replay-20261031/anonymous-converter-v2/prior-v1/native-wire-replay.md",
+        "sha256": "a0a1c549ae63ff08c2c1f481d4f275df8f64866bae2f98b9b0805dadceefb81e"
+      },
+      {
+        "original_file": "evidence/native-wire-replay-20261031.json",
+        "preserved_file": "outputs/native-wire-replay-20261031/anonymous-converter-v2/prior-v1/native-wire-replay-20261031.json",
+        "sha256": "dec26f28e2ebf5d627816cf210c700b3c914245bcc6f57f1a70bf9f7d720f79f"
+      }
+    ],
+    "rule": "v1 old source/tests/doc hashes resolve to preserved bytes, not current v2 files; run003 was not rerun under v2"
+  },
+  "later_real_Replay_codec": {
+    "sources": [
+      {
+        "file": "outputs/continuous-model-20261031/trial002-replay-datetime-later.public.json",
+        "bytes": 18808,
+        "sha256": "59f9d55a87bec315162ce0f4ca020283befd706da5838e65f972e4b30891f8b9"
+      },
+      {
+        "file": "outputs/continuous-model-20261031/trial002-later-wire-codec001/derived-wire-source.json",
+        "bytes": 8853,
+        "sha256": "e00b37236b6efad0c595813974477ba831659760ecf834db14a9f90f011a2861"
+      },
+      {
+        "file": "outputs/continuous-model-20261031/trial002-later-wire-codec001/derived-anonymous-body.bin",
+        "bytes": 990,
+        "sha256": "44ba05d0ea4bdf96104bdd70ce1005a9b35856a30403fee99273a94356da4184"
+      },
+      {
+        "file": "outputs/continuous-model-20261031/trial002-later-wire-codec001/receipt.local.json",
+        "bytes": 109398,
+        "sha256": "7844137f54048a73cc930679268762942fbaef9121354df2ed61e64f253573be"
+      },
+      {
+        "file": "outputs/continuous-model-20261031/trial002-later-wire-codec001/independent-audit.public.json",
+        "bytes": 5182,
+        "sha256": "23beb8de267302996da05bf65fa22cb8dc7860843de5233e80fef847740a2870"
+      }
+    ],
+    "kind": "later real persisted anonymous source to derived bare body only",
+    "body_bytes": 990,
+    "body_sha256": "44ba05d0ea4bdf96104bdd70ce1005a9b35856a30403fee99273a94356da4184",
+    "all_source_wire_fields_equal": true,
+    "independent_manual_parser_consumed_bytes": 990,
+    "source_cards": {
+      "down": 6,
+      "up": 3
+    },
+    "DateTime_shorts": 8,
+    "tape_bytes": 256,
+    "this_real_source_opaque_values": "Card3a/BP60/Dialog/sourceRNGposition all0; no nonzero proof from this case",
+    "RNG_position_is_source_metadata_not_resume": true,
+    "live_Card_tail4_reconstructed": false,
+    "original_server_packet_captured": false,
+    "initialize_or_run_performed": false,
+    "boss_tuple_discarded_for_ordinary_result": false,
+    "original_forecast_modified": false,
+    "old_missing_time_fields_backfilled": false,
+    "new_live_prediction_or_terminal_calibration": false
+  },
+  "independent_reviews": {
+    "components": "component authors and parent reported separate read-only reviews completed; frozen assembly-time pending labels retained",
+    "later_codec_and_popup": "independent-audit.public.json passed; no VM/process/UI rerun",
+    "integration": "pending final runtime review of these new documents/model/receipt"
+  },
+  "privacy": {
+    "only_explicit_public_cache_or_UI_transcription_inputs": true,
+    "private_files_opened": false,
+    "raw_UIDs_or_account_names_or_runtime_addresses_added": false,
+    "private_or_unknown_values_or_individual_hashes_added": false,
+    "raw_media_copied_or_added_to_Git": false,
+    "source_file_hashes": "public projections/metadata and reviewed code only"
+  },
+  "limits": [
+    "原生可執行子域、UI文字、實機cache、有源條件運算與server驗證分開。",
+    "新匿名模型缺私有必要欄，不是完整RogInfo／BattleScenario；不得零補後開戰。",
+    "二十候選與pool8不是已布陣8，045仍空；未提供地牢戰果或推薦。",
+    "有源context沒有證明完整Common Load或實機RoleExp等價，18800不當已觀測實戰HP。",
+    "各測試分開記錄，不冒稱一次新完整suite或把建構／codec當effect成功。",
+    "後續布陣及戰鬥應另批保存，不改此截止點、既有預測或正式Unknown。"
+  ]
+}

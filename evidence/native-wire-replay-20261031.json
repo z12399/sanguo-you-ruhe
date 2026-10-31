@@ -1,0 +1,992 @@
+{
+  "schema_version": "1.0",
+  "id": "native-wire-replay-20261031",
+  "collected_at_utc": "2026-10-31T13:19:26.389867+00:00",
+  "kind": "derived anonymous original-native bare Replay codec plus one ordinary initial route",
+  "platform": "Google Android 0.433 AArch64 ELF executed offline in bounded Unicorn oracle",
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "source_artifacts": [
+    {
+      "file": "src/sanguo/native_wire_replay.py",
+      "bytes": 25498,
+      "sha256": "ccf52e10889852d45d34a18b2d1378877967972f947e1267fbdf3e9e525752ac"
+    },
+    {
+      "file": "tests/test_native_wire_replay.py",
+      "bytes": 12979,
+      "sha256": "8f6fb34729aec09e4ebaae2d1534648e571b609f66e2fadd57856bbe225accd6"
+    },
+    {
+      "file": "docs/native-wire-replay.md",
+      "bytes": 6714,
+      "sha256": "a0a1c549ae63ff08c2c1f481d4f275df8f64866bae2f98b9b0805dadceefb81e"
+    },
+    {
+      "file": "evidence/native-replay-extra-fields-layout-0433-20261031.json",
+      "bytes": 21995,
+      "sha256": "3e0ae7d26cdaefc0a5a5cc9b1ab601e741d131c9c46988eb016dd0ef42dd2cb8"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    }
+  ],
+  "frozen_core_sources": [
+    {
+      "file": "src/sanguo/native_oracle.py",
+      "sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+    },
+    {
+      "file": "src/sanguo/native_battle.py",
+      "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+    },
+    {
+      "file": "src/sanguo/native_player.py",
+      "sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0"
+    },
+    {
+      "file": "src/sanguo/native_boss.py",
+      "sha256": "60f045d298fe1332a5ea5f904f0725bbc85ded4622851970eaf7c99734532c6a"
+    },
+    {
+      "file": "src/sanguo/native_replay.py",
+      "sha256": "273541f051d2a3d1c3bce2ff83966fa092a7d22bfc66c286bd6c2acdeb1dc75b"
+    },
+    {
+      "file": "src/sanguo/native_response.py",
+      "sha256": "142fdd8a380dba81214f22cdc668fe4e1acfed13c2611d1f56d9c7a438a080d9"
+    }
+  ],
+  "original_functions": [
+    {
+      "name": "_ZN4CardC1Ev",
+      "va": "0x9d2a7c",
+      "size_bytes": 20,
+      "file_offset": 10300028,
+      "sha256": "4e4fed5422b303fc8b2a35afbc0130b13176db61a07dbd2999e78bbc7aa70d57"
+    },
+    {
+      "name": "_ZNK4Card6createEP13SocketPackage",
+      "va": "0x9d2fcc",
+      "size_bytes": 268,
+      "file_offset": 10301388,
+      "sha256": "02d63b76f965f45174b19830f432e2f9d19103ab5bb8cd0ffd9bf707b391077c"
+    },
+    {
+      "name": "_ZN4Card5parseEP15SocketPackageIn",
+      "va": "0x9d30d8",
+      "size_bytes": 400,
+      "file_offset": 10301656,
+      "sha256": "4d2705c09489e4b0d9fd1e199100bbade38f25d9f00e771df411b3f03603293d"
+    },
+    {
+      "name": "_ZNK4Card12createToJsonERN9rapidjson12GenericValueINS0_4UTF8IcEENS0_19MemoryPoolAllocatorINS0_12CrtAllocatorEEEEERS6_",
+      "va": "0x9d3c68",
+      "size_bytes": 1136,
+      "file_offset": 10304616,
+      "sha256": "09846474cee121027af8474a9e4c54953607001ebef2cc05ca39d265da1c6ed1"
+    },
+    {
+      "name": "_ZN4Card13parseFromJsonERKN9rapidjson12GenericValueINS0_4UTF8IcEENS0_19MemoryPoolAllocatorINS0_12CrtAllocatorEEEEE",
+      "va": "0x9d40d8",
+      "size_bytes": 4196,
+      "file_offset": 10305752,
+      "sha256": "216282839158618a33b8936ad9f14444dca039de6a4534831f6c6e5526ee54fb"
+    },
+    {
+      "name": "_ZN10BattleCardC2ERK4Cardb",
+      "va": "0x9da80c",
+      "size_bytes": 924,
+      "file_offset": 10332172,
+      "sha256": "e47e6de6f63e1ab24d475d850ae3946e7e04dee5bea2dc155c9181adec00b229"
+    },
+    {
+      "name": "_ZNK4Card13getAttackBaseEv",
+      "va": "0x9d2bb8",
+      "size_bytes": 520,
+      "file_offset": 10300344,
+      "sha256": "b7d9ebd182c9f7559dcbdb77f15e21d60d622bb5edeefb42965c4e1a81d85f31"
+    },
+    {
+      "name": "_ZNK4Card9getHPBaseEv",
+      "va": "0x9d2dc0",
+      "size_bytes": 524,
+      "file_offset": 10300864,
+      "sha256": "496c09419465235587d50b03ea559854ae7f0bc3657bae28fc3dc06c2862caba"
+    },
+    {
+      "name": "_ZNK4Card10getCountryEv",
+      "va": "0x9d3430",
+      "size_bytes": 324,
+      "file_offset": 10302512,
+      "sha256": "500c071121dea30a6eab50602cc1031d24bff366664da33bcc2bad36248ff1c0"
+    },
+    {
+      "name": "_ZNK4Card8isFemaleEv",
+      "va": "0x9d3574",
+      "size_bytes": 332,
+      "file_offset": 10302836,
+      "sha256": "1cffdd4daa698364bb0e0754f74403adbc6eb5aa05d3a73cbfb1758c288ac77a"
+    },
+    {
+      "name": "_ZNK4Card8getSpeedEv",
+      "va": "0x9d36c0",
+      "size_bytes": 340,
+      "file_offset": 10303168,
+      "sha256": "a14f3a20af5f41840c9f85967547045ff68942d4fb6195ade8a0bc2eef0c8757"
+    },
+    {
+      "name": "_ZNK4Card9getSkillsEv",
+      "va": "0x9d3814",
+      "size_bytes": 1108,
+      "file_offset": 10303508,
+      "sha256": "421cf0ff7020bbd86813228467d5fcdf4efc006306bac9482321f27fe45280a5"
+    },
+    {
+      "name": "_ZN18BuyCardDetailLayer17startCCBAnimationEv",
+      "va": "0x98f4cc",
+      "size_bytes": 1184,
+      "file_offset": 10024140,
+      "sha256": "0882c6faae30e1cf874896b4b1322b192178e52beaf5561b40c0290da7b098e7"
+    },
+    {
+      "name": "_ZNK16BattlePlayerInfo6createEP13SocketPackage",
+      "va": "0x9d9240",
+      "size_bytes": 348,
+      "file_offset": 10326592,
+      "sha256": "d6c68a5ad4254b7d2911d85b3e0f6ff8adeaf94a9ece01ad7b3f49ce92cecb92"
+    },
+    {
+      "name": "_ZN16BattlePlayerInfo5parseEP15SocketPackageIn",
+      "va": "0x9d939c",
+      "size_bytes": 580,
+      "file_offset": 10326940,
+      "sha256": "7f6eb1734146f332728146ea9e06f0be418ac4d793c442543413a8672262f7bf"
+    },
+    {
+      "name": "_ZNK16BattlePlayerInfo12createToJsonERN9rapidjson12GenericValueINS0_4UTF8IcEENS0_19MemoryPoolAllocatorINS0_12CrtAllocatorEEEEERS6_",
+      "va": "0x9d95e0",
+      "size_bytes": 1152,
+      "file_offset": 10327520,
+      "sha256": "1833cd43923f26cb027ad7b0a27328d80b3bbea1d73ab4dc573fb976226657ef"
+    },
+    {
+      "name": "_ZN16BattlePlayerInfo13parseFromJsonERKN9rapidjson12GenericValueINS0_4UTF8IcEENS0_19MemoryPoolAllocatorINS0_12CrtAllocatorEEEEE",
+      "va": "0x9d9a60",
+      "size_bytes": 3128,
+      "file_offset": 10328672,
+      "sha256": "791e17187e383d8ce9571c011c5b1e1f59a823ea9cf5e0f7bbd50061a4fa2cf6"
+    },
+    {
+      "name": "_ZN11BattleLogic15initPlayerInfosEP16BattlePlayerInfoS1_",
+      "va": "0x9d6f98",
+      "size_bytes": 120,
+      "file_offset": 10317720,
+      "sha256": "dd48f2bec895bddb9525f930a4c50a2ee7e2314d903b0bda30c0d3c8d65c1541"
+    },
+    {
+      "name": "_ZNK17BattleSpecialInfo6createEP13SocketPackage",
+      "va": "0xa140ec",
+      "size_bytes": 212,
+      "file_offset": 10567916,
+      "sha256": "8641f29bac13d54304c7bec993ab97f8fd6367c3bf5b877843a3665b766faa06"
+    },
+    {
+      "name": "_ZN17BattleSpecialInfo5parseEP15SocketPackageIn",
+      "va": "0xa142b0",
+      "size_bytes": 92,
+      "file_offset": 10568368,
+      "sha256": "7f04d623f8e984b1a37d9cb1819ee2f8ca662086895cd723646f4df189648c52"
+    },
+    {
+      "name": "_ZN17BattleSpecialInfoaSERKS_",
+      "va": "0x7d70e8",
+      "size_bytes": 380,
+      "file_offset": 8220904,
+      "sha256": "e0cc3904dfc0c4ec576678be1267d45dcdc05ae23f2af80ae937d79786ba72f0"
+    },
+    {
+      "name": "_ZN11BattleLogic24setCardBattleSpecialInfoE17BattleSpecialInfo",
+      "va": "0x9d70e4",
+      "size_bytes": 120,
+      "file_offset": 10318052,
+      "sha256": "cd7b1b9bc0f2564f857c788b039c7bce843de1edee80e23a78337f4b3e636b26"
+    },
+    {
+      "name": "_ZN15CardBattleLayer17battleReplayStartEv",
+      "va": "0x7c94ac",
+      "size_bytes": 3432,
+      "file_offset": 8164524,
+      "sha256": "fb8a0d18677cb8ce145a3622909e96f53260c9b5865136ae9ede5c2604c9f00c"
+    },
+    {
+      "name": "_ZNK14BattleRandInfo6createEP13SocketPackage",
+      "va": "0xa523dc",
+      "size_bytes": 152,
+      "file_offset": 10822620,
+      "sha256": "c7cd4119ae737ca5941b81416f1ae050e53604bce3c9ca896adabcade7345ead"
+    },
+    {
+      "name": "_ZN14BattleRandInfo5parseEP15SocketPackageIn",
+      "va": "0xa52474",
+      "size_bytes": 380,
+      "file_offset": 10822772,
+      "sha256": "cdbc4b2db34b1180e32fc0f516d3bba99e9ee3f2d14c74e025c3c902e4aaf4a6"
+    },
+    {
+      "name": "_ZN14BattleRandInfo13resetPositionEv",
+      "va": "0xa523d4",
+      "size_bytes": 8,
+      "file_offset": 10822612,
+      "sha256": "b548554fe29a48732fe008eb690013d4206099b8ae6b38738eb9ca2cd25f6fdc"
+    },
+    {
+      "name": "_ZN14BattleRandInfo14getRandomValueEv",
+      "va": "0xa52158",
+      "size_bytes": 64,
+      "file_offset": 10821976,
+      "sha256": "19b7246212f1e58fd8fa3afd40ba8952f8c4ee39d6e1d96390c44eb9a835a79b"
+    },
+    {
+      "name": "_ZN11BattleLogic21setCardBattleRandInfoE14BattleRandInfo",
+      "va": "0x9d7010",
+      "size_bytes": 64,
+      "file_offset": 10317840,
+      "sha256": "986d4712cd126205238ff5be1c7762c3a753028889c99ac0826c9668b2dbf925"
+    },
+    {
+      "name": "_ZNK12BattleReplay6createEP13SocketPackage",
+      "va": "0x9cf65c",
+      "size_bytes": 208,
+      "file_offset": 10286684,
+      "sha256": "1b12f05be7a924769053a8cd2a5eca5650bd58084d85a203db606ec6fdfedada"
+    },
+    {
+      "name": "_ZN12BattleReplay5parseEP15SocketPackageIn",
+      "va": "0x9cf72c",
+      "size_bytes": 132,
+      "file_offset": 10286892,
+      "sha256": "9fb76148f76f442dd14d869eb6a52036edc04b95f66922f4a6fd99bd726a0944"
+    },
+    {
+      "name": "_ZN12BattleReplayC2Ev",
+      "va": "0x75dfd4",
+      "size_bytes": 496,
+      "file_offset": 7725012,
+      "sha256": "73154586e3a9f8b27ceb41f0e5d32b02f965bdfd787b5b4fdf91bf2a5dccfdde"
+    },
+    {
+      "name": "_ZN8DateTimeC1Ev",
+      "va": "0xa9a918",
+      "size_bytes": 8,
+      "file_offset": 11118872,
+      "sha256": "2908f43acd7f69c3391b2d09341ead52a842d67f5c8b8eed6f80e4a21bdc4987"
+    },
+    {
+      "name": "_ZN8DateTimeC2Essssss",
+      "va": "0xa9a920",
+      "size_bytes": 272,
+      "file_offset": 11118880,
+      "sha256": "618cdda41aec6f00308fa6bd4a33fa9a2d17158b02eb434d4cb06a23f7864311"
+    },
+    {
+      "name": "_ZN8DateTime3setERKl",
+      "va": "0xa9aa30",
+      "size_bytes": 188,
+      "file_offset": 11119152,
+      "sha256": "8a25d0ffe9b0249cb06f476f67d59ead978e159a11c06b4446e5f01bb8d7a511"
+    },
+    {
+      "name": "_ZNK8DateTime12getDayOfWeekEv",
+      "va": "0xa9c694",
+      "size_bytes": 8,
+      "file_offset": 11126420,
+      "sha256": "09796b95f19c9d6c812d7a83a44e96295141074ebdb4c7bbf8371a1b47dec132"
+    },
+    {
+      "name": "_ZNK8DateTime11getWeekHourEv",
+      "va": "0xa9c69c",
+      "size_bytes": 20,
+      "file_offset": 11126428,
+      "sha256": "47122d38d710d853537546ce35603ea88c578acd20cf84866c01463c069b368a"
+    },
+    {
+      "name": "_ZN8DateTime13parseFromJsonERKN9rapidjson12GenericValueINS0_4UTF8IcEENS0_19MemoryPoolAllocatorINS0_12CrtAllocatorEEEEE",
+      "va": "0xa9ae40",
+      "size_bytes": 1804,
+      "file_offset": 11120192,
+      "sha256": "85c33b2b232d40a288871ee3703b00bbffba77af3035cec12d314ea3d304fb3c"
+    },
+    {
+      "name": "_ZNK8DateTime12createToJsonERN9rapidjson12GenericValueINS0_4UTF8IcEENS0_19MemoryPoolAllocatorINS0_12CrtAllocatorEEEEERS6_",
+      "va": "0xa9ac38",
+      "size_bytes": 520,
+      "file_offset": 11119672,
+      "sha256": "f54a807a1c3b880cf29d859fe27f2688d6cb5e6d5617b41b9fa7be71335bdd63"
+    },
+    {
+      "name": "_ZN13SocketPackage13writeDateTimeERK8DateTime",
+      "va": "0xa48d10",
+      "size_bytes": 8,
+      "file_offset": 10784016,
+      "sha256": "2816576e0d0ac6b5adc80ff0fd148d05309e84c4638cb229ac4aa149283f828e"
+    },
+    {
+      "name": "_ZN15SocketPackageIn12readDateTimeER8DateTimeb",
+      "va": "0xa49084",
+      "size_bytes": 60,
+      "file_offset": 10784900,
+      "sha256": "bd759197d5024ad444572c29b05ce90f6c1d84f22ea301621607292d411c1296"
+    },
+    {
+      "name": "_ZN8DateTimeC2ERKS_",
+      "va": "0xa9ac2c",
+      "size_bytes": 12,
+      "file_offset": 11119660,
+      "sha256": "03644c9499a57327198f6cd07662de02fe54fa3f94027cd47cefa626de0d3fe8"
+    },
+    {
+      "name": "_ZN12BattleReplay13parseFromJsonERKN9rapidjson15GenericDocumentINS0_4UTF8IcEENS0_19MemoryPoolAllocatorINS0_12CrtAllocatorEEES5_EE",
+      "va": "0x9cfbc0",
+      "size_bytes": 2208,
+      "file_offset": 10288064,
+      "sha256": "05b7cd1c03cc33b38c4ed34a8e8e0238c77c05328bf284280cb93845ad98557a"
+    },
+    {
+      "name": "_ZN7cocos2d9extension14CCComAttributeC1Ev",
+      "va": "0xaf6a68",
+      "size_bytes": 176,
+      "file_offset": 11496040,
+      "sha256": "1b23f3320af47ac24b08dc7194e81d5d905e4e06f1f3532b0ab8e44b737f8355"
+    },
+    {
+      "name": "_ZN7cocos2d9extension14CCComAttribute5parseERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+      "va": "0xaf8674",
+      "size_bytes": 380,
+      "file_offset": 11503220,
+      "sha256": "ff7a1fc77d567e922f022f639a47f5e7ef60301ab173e28f6bc45522ea34471c"
+    },
+    {
+      "name": "_ZN7cocos2d9extension14CCComAttributeD1Ev",
+      "va": "0xaf6b18",
+      "size_bytes": 96,
+      "file_offset": 11496216,
+      "sha256": "fee4c896c12def7d7f9c78c3ee7a48bdb8900cfb99c305afeeb47d7825b785be"
+    },
+    {
+      "name": "_ZN15SocketPackageInC2EPKcjb",
+      "va": "0xa48d18",
+      "size_bytes": 200,
+      "file_offset": 10784024,
+      "sha256": "8d69f0fe51f8f4c8be81192ae1d5f9292da538778060d8e52e884aafa9bc3571"
+    },
+    {
+      "name": "_ZN13SocketPackage5writeEPKvj",
+      "va": "0xa48c54",
+      "size_bytes": 188,
+      "file_offset": 10783828,
+      "sha256": "8cc5139395877298bab2dbd29c00ca83c832168f1f84f8654e782445f541ebf8"
+    },
+    {
+      "name": "_ZN15SocketPackageIn4readEPvjb",
+      "va": "0xa48fd4",
+      "size_bytes": 112,
+      "file_offset": 10784724,
+      "sha256": "d40fd6621e4f23df52e840bfcac85e2a72169227aa57ddf61ef18600b0ff4353"
+    },
+    {
+      "name": "_ZN11BattleLogic11initPlayersERKNSt6__ndk16vectorI4CardNS0_9allocatorIS2_EEEES7_iii",
+      "va": "0x9d6c88",
+      "size_bytes": 224,
+      "file_offset": 10316936,
+      "sha256": "40ae86beefeba939c4e335fc0ad3ed0c768c95274a7a34f9a1356f02834d498c"
+    },
+    {
+      "name": "_ZN12BattlePlayerC1ERKNSt6__ndk16vectorI4CardNS0_9allocatorIS2_EEEEP11BattleLogicbiii",
+      "va": "0xa087ac",
+      "size_bytes": 932,
+      "file_offset": 10520492,
+      "sha256": "715d6069ba0007bebed119156121121e554c422352ee574a64b20ad0361585e0"
+    },
+    {
+      "name": "_ZN11BattleLogic5startEv",
+      "va": "0x9d71d8",
+      "size_bytes": 548,
+      "file_offset": 10318296,
+      "sha256": "3c9fb0226f2b414da25d76703b559da4992b30a25ffecabd74d7baf05953a404"
+    },
+    {
+      "name": "_ZN12BattlePlayer18setStrategyCommandENSt6__ndk14listIiNS0_9allocatorIiEEEE",
+      "va": "0xa1064c",
+      "size_bytes": 204,
+      "file_offset": 10552908,
+      "sha256": "170ec102b746abd9f14ea52608939502488af72f6a1d896b9c3b226ce9178d42"
+    }
+  ],
+  "native_wire_order": [
+    "BattlePlayerInfo down",
+    "BattlePlayerInfo up",
+    "BattleRandInfo vector only",
+    "BattleSpecialInfo including Dialog",
+    "strategy command list",
+    "DateTime raw16bytes"
+  ],
+  "body_not_response": {
+    "command_or_header_added": false,
+    "server_packet_captured": false,
+    "authentication_or_checksum_claimed": false
+  },
+  "implementation_boundary": {
+    "real_json_owner_and_original_json_projection_parser": true,
+    "fake_RapidJSON_DOM_ABI": false,
+    "host_source_fixture_writes": [
+      "BP+0x60",
+      "Card+0x3a",
+      "SpecialInfo.Dialog",
+      "source RNG position (omitted from body)",
+      "DateTime weekday/year_day"
+    ],
+    "typed_source_complete_readback_before_original_writer": true,
+    "runtime_HP_AT_writes": false,
+    "initialization_route": "ordinary_initial_replay; original false-stats initPlayers",
+    "max_turns": 80,
+    "boss_tuple": "not expressible in bare body; boss/Def/Expedition not enabled",
+    "RNG_source_position": "metadata only; native wire omits it and native fresh initializer resets0",
+    "Card_object_tail_3c_3f": "not serialized; not reconstructed from live; no global padding/unused claim",
+    "BP60_and_Card3a_semantics": "raw preserved; no invented business/gameplay labels",
+    "Dialog": "native runtime struct copied; actual UI consumer excluded",
+    "live_capture_inputs": [],
+    "player_legal": null,
+    "global_rule_verified": false
+  },
+  "cases": [
+    {
+      "id": "opaque-metadata-ordinary",
+      "input_source": "synthetic; anonymous derived body, not server packet",
+      "typed_source_sha256": "7b571caecc3f68647ade7b44b0e5005ae979dda9cb27d229b64aa42be86d7781",
+      "native_wire_body": {
+        "file": "outputs/native-wire-replay-20261031/run003/opaque-metadata-ordinary.derived-anonymous-body.bin",
+        "bytes": 302,
+        "sha256": "940099e325b9679b486adc9e23493964043cfaae4f1e7d86dcda526262c716e7"
+      },
+      "bytes_consumed": 302,
+      "complete_native_roundtrip_equal": true,
+      "complete_typed_writer_source_readback_equal": true,
+      "wire_source_serialization_unchanged_after_start": true,
+      "opaque_wire_fields": {
+        "side_0x60": {
+          "down": -37,
+          "up": 1234
+        },
+        "card_u16_0x3a": {
+          "down": [
+            1
+          ],
+          "up": [
+            65535
+          ]
+        },
+        "dialog_id": 123,
+        "source_random_position": 0
+      },
+      "declared_source_random_position": 2,
+      "native_initial_random_position": 0,
+      "native_eight_short_time": {
+        "year": 2026,
+        "month": 10,
+        "day": 31,
+        "hour": 17,
+        "minute": 3,
+        "second": 4,
+        "weekday": 5,
+        "year_day": 303
+      },
+      "native_player_constructor_calls": [
+        {
+          "bool_w3": 0,
+          "return_va": "0x9d6cf8"
+        },
+        {
+          "bool_w3": 0,
+          "return_va": "0x9d6d2c"
+        }
+      ],
+      "native_before_start": {
+        "passed": true,
+        "full_card_vector_readbacks": {
+          "down": {
+            "passed": true,
+            "card_count": 1,
+            "parsed_vector_sha256": "72c4cff3fdc02293352c53a89c304a54d959735e013307b0c5258f7d4f98e630",
+            "runtime_input_vector_sha256": "72c4cff3fdc02293352c53a89c304a54d959735e013307b0c5258f7d4f98e630"
+          },
+          "up": {
+            "passed": true,
+            "card_count": 1,
+            "parsed_vector_sha256": "7f7695bd8511c0bcb1270e2bd568238f01e731f54deb46ee267fdd09f8597d38",
+            "runtime_input_vector_sha256": "7f7695bd8511c0bcb1270e2bd568238f01e731f54deb46ee267fdd09f8597d38"
+          }
+        },
+        "cards": [
+          {
+            "side": "down",
+            "card_id": 220,
+            "level": 70,
+            "stars": 3,
+            "blessing1": 2000,
+            "blessing2": 6708,
+            "skin": 0,
+            "attack": 431,
+            "hp": 3400,
+            "max_hp": 3400,
+            "state": 0,
+            "skills": [
+              {
+                "skill_id": 878,
+                "prototype": 338,
+                "priority": -500
+              },
+              {
+                "skill_id": 955,
+                "prototype": 337,
+                "priority": -100
+              },
+              {
+                "skill_id": 952,
+                "prototype": 15,
+                "priority": 0
+              },
+              {
+                "skill_id": 2000,
+                "prototype": 1,
+                "priority": 0
+              },
+              {
+                "skill_id": 6708,
+                "prototype": 506,
+                "priority": 0
+              }
+            ],
+            "evolve": 5,
+            "exp": 456,
+            "hp_base": 3400,
+            "attack_base": 431,
+            "use_runtime_stats": false,
+            "inscription": 2000,
+            "rune": 6708
+          },
+          {
+            "side": "up",
+            "card_id": 220,
+            "level": 70,
+            "stars": 3,
+            "blessing1": 2000,
+            "blessing2": 6708,
+            "skin": 0,
+            "attack": 431,
+            "hp": 3400,
+            "max_hp": 3400,
+            "state": 0,
+            "skills": [
+              {
+                "skill_id": 878,
+                "prototype": 338,
+                "priority": -500
+              },
+              {
+                "skill_id": 955,
+                "prototype": 337,
+                "priority": -100
+              },
+              {
+                "skill_id": 952,
+                "prototype": 15,
+                "priority": 0
+              },
+              {
+                "skill_id": 2000,
+                "prototype": 1,
+                "priority": 0
+              },
+              {
+                "skill_id": 6708,
+                "prototype": 506,
+                "priority": 0
+              }
+            ],
+            "evolve": 5,
+            "exp": 456,
+            "hp_base": 3400,
+            "attack_base": 431,
+            "use_runtime_stats": false,
+            "inscription": 2000,
+            "rune": 6708
+          }
+        ],
+        "special_info": {
+          "dialog_id": 123,
+          "extra_cards": [],
+          "victory_conditions": []
+        },
+        "command_list": [
+          5
+        ],
+        "initial_wall_hp": {
+          "down": 101000,
+          "up": 102000
+        }
+      },
+      "result": {
+        "status": "native_battle_end",
+        "microsteps": 65,
+        "exposed_snapshots": 66,
+        "end_turn_internal": 8,
+        "end_phase": 5,
+        "end_wall_hp": {
+          "down": 101000,
+          "up": 101569
+        }
+      },
+      "checkpoint_replay": {
+        "exposed_snapshots_equal": true,
+        "four_observation_groups_equal": true,
+        "scope": "not full VM byte equality"
+      },
+      "Dialog_UI_executed": false,
+      "live_object_tail_reconstructed": false,
+      "full_local_capture": {
+        "file": "outputs/native-wire-replay-20261031/run003/opaque-metadata-ordinary.json.gz",
+        "bytes": 15546,
+        "sha256": "78ccd1d37c9a9da163a96b03e0ab59319510ebce71240cacf3d82223c9d2e46f"
+      }
+    },
+    {
+      "id": "special-ordinary",
+      "input_source": "synthetic; anonymous derived body, not server packet",
+      "typed_source_sha256": "1a44e1eca3718bd1f7131db1d45db2f1561106cd00777c789673b29c752f7cd1",
+      "native_wire_body": {
+        "file": "outputs/native-wire-replay-20261031/run003/special-ordinary.derived-anonymous-body.bin",
+        "bytes": 336,
+        "sha256": "5a8cd93dff3d21a05670ef149dceaafabbf8f876508e7b8e4688b6290400774c"
+      },
+      "bytes_consumed": 336,
+      "complete_native_roundtrip_equal": true,
+      "complete_typed_writer_source_readback_equal": true,
+      "wire_source_serialization_unchanged_after_start": true,
+      "opaque_wire_fields": {
+        "side_0x60": {
+          "down": -37,
+          "up": 1234
+        },
+        "card_u16_0x3a": {
+          "down": [
+            1
+          ],
+          "up": [
+            65535
+          ]
+        },
+        "dialog_id": 123,
+        "source_random_position": 0
+      },
+      "declared_source_random_position": 2,
+      "native_initial_random_position": 0,
+      "native_eight_short_time": {
+        "year": 2026,
+        "month": 10,
+        "day": 31,
+        "hour": 17,
+        "minute": 3,
+        "second": 4,
+        "weekday": -7,
+        "year_day": -300
+      },
+      "native_player_constructor_calls": [
+        {
+          "bool_w3": 0,
+          "return_va": "0x9d6cf8"
+        },
+        {
+          "bool_w3": 0,
+          "return_va": "0x9d6d2c"
+        }
+      ],
+      "native_before_start": {
+        "passed": true,
+        "full_card_vector_readbacks": {
+          "down": {
+            "passed": true,
+            "card_count": 1,
+            "parsed_vector_sha256": "72c4cff3fdc02293352c53a89c304a54d959735e013307b0c5258f7d4f98e630",
+            "runtime_input_vector_sha256": "72c4cff3fdc02293352c53a89c304a54d959735e013307b0c5258f7d4f98e630"
+          },
+          "up": {
+            "passed": true,
+            "card_count": 1,
+            "parsed_vector_sha256": "7f7695bd8511c0bcb1270e2bd568238f01e731f54deb46ee267fdd09f8597d38",
+            "runtime_input_vector_sha256": "7f7695bd8511c0bcb1270e2bd568238f01e731f54deb46ee267fdd09f8597d38"
+          }
+        },
+        "cards": [
+          {
+            "side": "down",
+            "card_id": 220,
+            "level": 70,
+            "stars": 3,
+            "blessing1": 2000,
+            "blessing2": 6708,
+            "skin": 0,
+            "attack": 431,
+            "hp": 3400,
+            "max_hp": 3400,
+            "state": 0,
+            "skills": [
+              {
+                "skill_id": 878,
+                "prototype": 338,
+                "priority": -500
+              },
+              {
+                "skill_id": 955,
+                "prototype": 337,
+                "priority": -100
+              },
+              {
+                "skill_id": 952,
+                "prototype": 15,
+                "priority": 0
+              },
+              {
+                "skill_id": 2000,
+                "prototype": 1,
+                "priority": 0
+              },
+              {
+                "skill_id": 6708,
+                "prototype": 506,
+                "priority": 0
+              }
+            ],
+            "evolve": 5,
+            "exp": 456,
+            "hp_base": 3400,
+            "attack_base": 431,
+            "use_runtime_stats": false,
+            "inscription": 2000,
+            "rune": 6708
+          },
+          {
+            "side": "up",
+            "card_id": 220,
+            "level": 70,
+            "stars": 3,
+            "blessing1": 2000,
+            "blessing2": 6708,
+            "skin": 0,
+            "attack": 431,
+            "hp": 3400,
+            "max_hp": 3400,
+            "state": 0,
+            "skills": [
+              {
+                "skill_id": 878,
+                "prototype": 338,
+                "priority": -500
+              },
+              {
+                "skill_id": 955,
+                "prototype": 337,
+                "priority": -100
+              },
+              {
+                "skill_id": 952,
+                "prototype": 15,
+                "priority": 0
+              },
+              {
+                "skill_id": 2000,
+                "prototype": 1,
+                "priority": 0
+              },
+              {
+                "skill_id": 6708,
+                "prototype": 506,
+                "priority": 0
+              }
+            ],
+            "evolve": 5,
+            "exp": 456,
+            "hp_base": 3400,
+            "attack_base": 431,
+            "use_runtime_stats": false,
+            "inscription": 2000,
+            "rune": 6708
+          }
+        ],
+        "special_info": {
+          "dialog_id": 123,
+          "extra_cards": [
+            {
+              "down": false,
+              "card_id": 220,
+              "level": 70,
+              "stars": 3,
+              "blessing1": 0,
+              "blessing2": 0,
+              "skin": 0
+            }
+          ],
+          "victory_conditions": [
+            {
+              "down": false,
+              "type": 0,
+              "value": 0
+            }
+          ]
+        },
+        "command_list": [
+          5
+        ],
+        "initial_wall_hp": {
+          "down": 101000,
+          "up": 102000
+        }
+      },
+      "result": {
+        "status": "native_battle_end",
+        "microsteps": 68,
+        "exposed_snapshots": 69,
+        "end_turn_internal": 7,
+        "end_phase": 5,
+        "end_wall_hp": {
+          "down": 99905,
+          "up": 102000
+        }
+      },
+      "checkpoint_replay": {
+        "exposed_snapshots_equal": true,
+        "four_observation_groups_equal": true,
+        "scope": "not full VM byte equality"
+      },
+      "Dialog_UI_executed": false,
+      "live_object_tail_reconstructed": false,
+      "full_local_capture": {
+        "file": "outputs/native-wire-replay-20261031/run003/special-ordinary.json.gz",
+        "bytes": 16707,
+        "sha256": "aadac14f1c1bf0dee478ddc436fb0a4f2209349d988bb7a1d30a1554c7d80eb6"
+      }
+    }
+  ],
+  "verification": {
+    "tests": 7,
+    "passed": 7,
+    "skipped": 0,
+    "elapsed_seconds": 49.17,
+    "full_native_battles": 2,
+    "checkpoint_replays": 2,
+    "negative_cases": [
+      "writer NaN",
+      "writer Inf",
+      "wire NaN",
+      "wire Inf",
+      "truncated",
+      "trailing",
+      "alias mismatch",
+      "noncompact live identifiers",
+      "boss route",
+      "old route literal",
+      "wrong maxTurn"
+    ],
+    "missing_source_time_or_metadata": "pure tests reject; no backfill",
+    "source_position_unknown": "explicit None retained, never inferred",
+    "failure_policy": "mutation failure poisons VM; no later snapshot accepted",
+    "test_log": {
+      "file": "outputs/native-wire-replay-test-run003.log",
+      "bytes": 1253,
+      "sha256": "5e230f7ad45c333ecc6b3101eb784149a606d5ccf386df0568632c2c778e38f8"
+    },
+    "captures": [
+      {
+        "file": "outputs/native-wire-replay-20261031/run003/opaque-metadata-ordinary.json.gz",
+        "bytes": 15546,
+        "sha256": "78ccd1d37c9a9da163a96b03e0ab59319510ebce71240cacf3d82223c9d2e46f"
+      },
+      {
+        "file": "outputs/native-wire-replay-20261031/run003/opaque-metadata-ordinary.derived-anonymous-body.bin",
+        "bytes": 302,
+        "sha256": "940099e325b9679b486adc9e23493964043cfaae4f1e7d86dcda526262c716e7"
+      },
+      {
+        "file": "outputs/native-wire-replay-20261031/run003/special-ordinary.json.gz",
+        "bytes": 16707,
+        "sha256": "aadac14f1c1bf0dee478ddc436fb0a4f2209349d988bb7a1d30a1554c7d80eb6"
+      },
+      {
+        "file": "outputs/native-wire-replay-20261031/run003/special-ordinary.derived-anonymous-body.bin",
+        "bytes": 336,
+        "sha256": "5a8cd93dff3d21a05670ef149dceaafabbf8f876508e7b8e4688b6290400774c"
+      },
+      {
+        "file": "outputs/native-wire-replay-20261031/run003/negative-inputs.json.gz",
+        "bytes": 145,
+        "sha256": "dbead4596a81e4f7a3af1ee1c1958796b85cbf91c37ef47e66d289c1499130ae"
+      },
+      {
+        "file": "outputs/native-wire-replay-20261031/run003/negative-routes.json.gz",
+        "bytes": 155,
+        "sha256": "a04ab8efa71943f440c914ef1088189d2948dc4e906e467562bdcdce39d16deb"
+      }
+    ]
+  },
+  "history": [
+    {
+      "attempt": "run001",
+      "outcome": "load8tables completed; capture mkdir rejected existing directory created by source snapshot preservation; no codec/battle ran",
+      "log": {
+        "file": "outputs/native-wire-replay-test-run001.log",
+        "bytes": 1327,
+        "sha256": "68adc4cbc3de89a17c23e6e241c172f4cc585f8263e034aa999aa2219218cf09"
+      },
+      "source_snapshot_manifest": {
+        "file": "outputs/native-wire-replay-20261031/run001/source-snapshot/manifest.json",
+        "bytes": 279,
+        "sha256": "06afb4e260dbd36f54dcdaa6a1e039cb76b1d77650b7be2c2e52824f0a7b7185"
+      }
+    },
+    {
+      "attempt": "run002",
+      "outcome": "7tests passed43.108s including2full battles/CP; older source labels source_metadata and fewer negative parser cases, not relabeled as run003",
+      "log": {
+        "file": "outputs/native-wire-replay-test-run002.log",
+        "bytes": 1253,
+        "sha256": "557113a21eed6f063bfba037adf80cb7428ed73d9abdbbd7a7283cbca0681be6"
+      },
+      "source_snapshot_manifest": {
+        "file": "outputs/native-wire-replay-20261031/run002/source-snapshot/manifest.json",
+        "bytes": 279,
+        "sha256": "06afb4e260dbd36f54dcdaa6a1e039cb76b1d77650b7be2c2e52824f0a7b7185"
+      }
+    },
+    {
+      "attempt": "run003",
+      "outcome": "final source;7tests passed; explicit declared vs decoded RNGposition and wire NaN/Inf negatives added",
+      "source_snapshot_manifest": {
+        "file": "outputs/native-wire-replay-20261031/run003/source-snapshot/manifest.json",
+        "bytes": 319,
+        "sha256": "cb70d11d7bdfef2bb67991e23dfebd46d7db3504c3779b35d94b4425d1addf03"
+      }
+    }
+  ],
+  "independent_review": {
+    "status": "pending separate reviewer; this field records assembly time"
+  },
+  "limits": [
+    "Synthetic ordinary core cases are not live prediction/calibration.",
+    "No account/game/device/network operations by this batch.",
+    "Eight raw DateTime shorts do not establish valid calendar dates.",
+    "Full-player conservative Card numeric domain and configuration validation remain; no arbitrary-wire security proof.",
+    "Exposed trace/checkpoint equality is not full VM byte equality.",
+    "Never discard an attributed boss tuple and use ordinary result as boss terminal equality."
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "id": "evidence:native-live-rog-check-20261031",
+  "kind": "read_callback_Rog_snapshot_QA_without_live_reads",
+  "collected_at": "2026-10-31",
+  "scope": {
+    "mock_memory_only": true,
+    "native_VM_runs": 0,
+    "real_account_or_device_reads": false,
+    "game_or_UI_operations": false,
+    "network_operations": false
+  },
+  "sources": [
+    {
+      "file": "src/sanguo/live_rog_snapshot.py",
+      "bytes": 14308,
+      "sha256": "208a9344e4338cf6529b103e6a8a2417b14c384cd88126bd4a90e6c0827034cd"
+    },
+    {
+      "file": "tests/test_live_rog_snapshot.py",
+      "bytes": 14441,
+      "sha256": "fbfacdf270cd5a8b957ae8eb3e51c5608003c551e4a1788358fce55d0af6cb86"
+    },
+    {
+      "file": "docs/live-rog-snapshot.md",
+      "bytes": 6596,
+      "sha256": "02639957c7db35f806d880869fc5190fd88bf3b08cb20133926504c3dad7173e"
+    },
+    {
+      "file": "evidence/native-live-rog-layout-0433-20261031.json",
+      "bytes": 46568,
+      "sha256": "6e63e26fe1c1b5e0157ddbf23c825b19a82326ef123f5b4fba2c74fd6f5d9c96"
+    },
+    {
+      "file": "outputs/live-rog-snapshot-20261031/build_layout.py",
+      "bytes": 5347,
+      "sha256": "e0d97b1731ee83438580331dae6caceba3d480a592073b920d61c401afc281ce"
+    },
+    {
+      "file": "outputs/live-rog-snapshot-20261031/build_check.py",
+      "bytes": 6134,
+      "sha256": "09656b19018475aab74a713e44581e6696e31ee68d9ed0a3b7607c404bddce5e"
+    }
+  ],
+  "api": {
+    "class": "sanguo.live_rog_snapshot.LiveRogStateSnapshot",
+    "constructor": "(memory_reader, library_base, *, budgets=None)",
+    "snapshot": "(*, includePrivate=False, retries=0)",
+    "default_budgets": {
+      "max_pool_cards": 1024,
+      "max_opaque_vector_items": 2048,
+      "max_cards_per_deck": 128,
+      "max_read_calls": 4096,
+      "max_read_bytes": 4194304,
+      "max_retries": 2
+    }
+  },
+  "accepted_tests": {
+    "log": {
+      "file": "outputs/live-rog-snapshot-20261031/tests-run002.log",
+      "bytes": 2758,
+      "sha256": "12eed7424038b69fc8c675920b784235f7b9d6000089c11d44dc1766b185a278"
+    },
+    "methods": 15,
+    "passed": 15,
+    "skipped": 0,
+    "seconds": 0.669,
+    "all_17_code_fingerprints_individually_tampered_and_rejected": true,
+    "all_four_GOT_roots_individually_rejected_when_mismatched": true,
+    "coverage": [
+      "read-only callback and immutable layout source binding",
+      "UID zero/duplicate identity aliases without merging instances",
+      "no raw UID/hash/Card hash/address or opaque/date values public",
+      "all names/string headers never read including private mode",
+      "private-only decoded fields still fenced",
+      "all four DateTime trailing short changes detected",
+      "Common/GOT/guard/header/Card/Deck/opaque/code double-read fence",
+      "empty ctor-like state does not prove server reception",
+      "uninitialized Common is null not fabricated0",
+      "torn retry/error/short/nonfinite/budget failures never return state",
+      "callback exception text not exposed",
+      "zero-length vector never dereferences unused pointer"
+    ]
+  },
+  "layout_verification": {
+    "functions": 17,
+    "full_original_VA_size_SHA_and_bytes_hex_rechecked": true,
+    "got_relocations": 4,
+    "common_fields": 12
+  },
+  "public_mock_examples": {
+    "file": "outputs/live-rog-snapshot-20261031/public-mock-examples.json",
+    "bytes": 16225,
+    "sha256": "dae0bf326ff39bcd840f3d5dc63d97d31dde4e4eb327dde08cb9087ccd047484"
+  },
+  "privacy_contract": {
+    "names": "never read",
+    "unknowns": "raw private only, public counts/policy only",
+    "UID": "anonymous capture-local ordinal with0 preserved",
+    "private_opt_in": "private_diagnostics marked do_not_publish_or_commit",
+    "callback_error_details": "not exposed",
+    "public_hash": "anonymized projected state only"
+  },
+  "completion_contract": {
+    "completed": "observed-stable client cache view only",
+    "server_response_received_verified": false,
+    "successful_Common_Load_inferred": false,
+    "atomicity_or_ABA_proof": false,
+    "prior_results_relabelled": false
+  },
+  "preserved_failed_test": {
+    "log": {
+      "file": "outputs/live-rog-snapshot-20261031/tests-run001.log",
+      "bytes": 3292,
+      "sha256": "06fc719d466696b3bc6bd7a81a8620c379df863457f7d4abf5640e1d652f2d58"
+    },
+    "source": {
+      "file": "outputs/live-rog-snapshot-20261031/failed-run001/live_rog_snapshot.py",
+      "bytes": 14308,
+      "sha256": "208a9344e4338cf6529b103e6a8a2417b14c384cd88126bd4a90e6c0827034cd"
+    },
+    "tests": {
+      "file": "outputs/live-rog-snapshot-20261031/failed-run001/test_live_rog_snapshot.py",
+      "bytes": 14041,
+      "sha256": "1ed616d8516b0d5f144394d10cd5fb22026685fef1ec88743dc040ae706e7e07"
+    },
+    "reason": "One test incorrectly demanded rejection of an aligned nonnull zero-length vector. The decoder correctly did not dereference unused pointer. Test changed to invalid header and separate zero-length non-dereference regression added; production decoder unchanged.",
+    "production_decoder_bytes_unchanged": true
+  },
+  "limits": [
+    "No source-grounded successful-Rog-response-loaded flag is asserted. Empty/nonempty pools and progression0 are not proof of server reception.",
+    "Only selected Common client raw fields are observed; RoleExp, actual deployment capacity, current cost/HP, currency charged and server progression are not supplied by this decoder.",
+    "No role/Deck names are read or fenced. Full original message/wire cannot be reconstructed from public projection without explicit anonymous-name and private-field inputs.",
+    "Class does not invoke original getters in the target process or provide any process/game/transport operator. Root must separately establish UI capture context."
+  ],
+  "independent_review": {
+    "status": "pending_separate_read_only_review",
+    "native_or_device_reexecution_requested": false
+  }
+}

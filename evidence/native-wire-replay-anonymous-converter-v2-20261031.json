@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "id": "native-wire-replay-anonymous-converter-v2-20261031",
+  "kind": "pure converter privacy-boundary correction; original native execution unchanged",
+  "source_artifacts": [
+    {
+      "file": "src/sanguo/native_wire_replay.py",
+      "sha256": "ee2bcf6cff0b9856d50394cad8ad01f3ae064084c7bcb34cfb393031b3d13f4c",
+      "bytes": 25555
+    },
+    {
+      "file": "tests/test_native_wire_replay.py",
+      "sha256": "fef14dfb44c6b2c882d1629939003a1687373e5418a406e6201da8c589705d53",
+      "bytes": 14115
+    },
+    {
+      "file": "docs/native-wire-replay.md",
+      "sha256": "c6c9c4c60591d5bdf95e68f8eabb1666bbdf3bc04f5950b59205587d3c30ead5",
+      "bytes": 7170
+    },
+    {
+      "file": "evidence/native-wire-replay-20261031.json",
+      "sha256": "dec26f28e2ebf5d627816cf210c700b3c914245bcc6f57f1a70bf9f7d720f79f",
+      "bytes": 32672
+    },
+    {
+      "file": "outputs/native-wire-replay-20261031/anonymous-converter-v2/prior-v1/manifest.json",
+      "sha256": "25cc73c2e4a2336ddd0142770dbd7567f1d6c3b12f81bb7f3dc79a5039f5fbc4",
+      "bytes": 1070
+    },
+    {
+      "file": "outputs/native-wire-replay-20261031/anonymous-converter-v2/pure-tests.log",
+      "sha256": "a85c90118c3db1952b8b0055a4b58385fc39659276242e40776ee0deea8cb719",
+      "bytes": 781
+    }
+  ],
+  "original_native_execution": {
+    "receipt_file": "evidence/native-wire-replay-20261031.json",
+    "receipt_sha256": "dec26f28e2ebf5d627816cf210c700b3c914245bcc6f57f1a70bf9f7d720f79f",
+    "source_sha256": "ccf52e10889852d45d34a18b2d1378877967972f947e1267fbdf3e9e525752ac",
+    "tests_sha256": "8f6fb34729aec09e4ebaae2d1534648e571b609f66e2fadd57856bbe225accd6",
+    "run": "outputs/native-wire-replay-20261031/run003",
+    "tests": 7,
+    "full_native_battles": 2,
+    "checkpoint_replays": 2,
+    "not_relabelled_as_current_source_execution": true
+  },
+  "correction": {
+    "finding": "pure snapshot converter returned anonymous origin label before compact ordinal checks; build/parse backend already rejected such identifiers",
+    "scope": "after typed validation call existing _anonymous_ordinals before returning converter result",
+    "axes_tested": [
+      "Card UID",
+      "Strategy UID",
+      "playerid",
+      "serverid"
+    ],
+    "source_outside_converter_AST_equal": true,
+    "native_class_AST_equal": true,
+    "native_class_AST_sha256": "ff4c36af00af9416c2cd4046b80cc6c5aaea0299b3a0b9873367cbaa271a9e04",
+    "not_a_battle_bypass_in_v1": true
+  },
+  "current_validation": {
+    "pure_tests": 4,
+    "passed": 4,
+    "elapsed_seconds": 0.005,
+    "native_VM_runs": 0,
+    "live_process_reads": 0,
+    "account_operations": 0,
+    "native_scope": "prior two native cases stay bound to prior source; AST comparison is not a native rerun"
+  },
+  "preserved_v1_artifacts": [
+    {
+      "original_file": "src/sanguo/native_wire_replay.py",
+      "preserved_file": "outputs/native-wire-replay-20261031/anonymous-converter-v2/prior-v1/native_wire_replay.py",
+      "sha256": "ccf52e10889852d45d34a18b2d1378877967972f947e1267fbdf3e9e525752ac"
+    },
+    {
+      "original_file": "tests/test_native_wire_replay.py",
+      "preserved_file": "outputs/native-wire-replay-20261031/anonymous-converter-v2/prior-v1/test_native_wire_replay.py",
+      "sha256": "8f6fb34729aec09e4ebaae2d1534648e571b609f66e2fadd57856bbe225accd6"
+    },
+    {
+      "original_file": "docs/native-wire-replay.md",
+      "preserved_file": "outputs/native-wire-replay-20261031/anonymous-converter-v2/prior-v1/native-wire-replay.md",
+      "sha256": "a0a1c549ae63ff08c2c1f481d4f275df8f64866bae2f98b9b0805dadceefb81e"
+    },
+    {
+      "original_file": "evidence/native-wire-replay-20261031.json",
+      "preserved_file": "outputs/native-wire-replay-20261031/anonymous-converter-v2/prior-v1/native-wire-replay-20261031.json",
+      "sha256": "dec26f28e2ebf5d627816cf210c700b3c914245bcc6f57f1a70bf9f7d720f79f"
+    }
+  ],
+  "independent_review": {
+    "status": "requested after correction; v1 ABI52functions/27refs already independently checked"
+  },
+  "limits": [
+    "No change to bare-body framing, metadata seeding, parser, native initialization or battle execution.",
+    "No new true-stats/boss route or live calibration claim.",
+    "No assertion that compact ordinals alone prove upstream privacy; caller still supplies attributed anonymous source."
+  ]
+}

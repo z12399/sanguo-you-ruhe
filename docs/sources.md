@@ -145,3 +145,17 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 - [稍後實機唯讀核對](../evidence/live-replay-datetime-later-check-20261031.json)：取得當時八欄時間，舊六值及明列遊戲來源欄一致。這不是原預測的新來源或全terminal快照；受限ADB通道已驗helper、完成104次／12690B唯讀後關閉，未修改帳號。
 
 各批來源版本、原始失敗、獨立審核與界線集中於[接續整合收據](../evidence/full-model-rog-lifecycle-datetime-20261031.json)。這些證據沒有新增正式data戰報或把Unknown自動升為Verified。
+
+## 2026-10-31：地牢初選實來源、有源context與裸Replay wire
+
+本批[整合收據](../evidence/full-model-rog-live-wire-20261031.json)連結已審核的程式／測試及根代理保存的public來源；[地牢來源說明](live-rog-calibration.md)截止於`drafted001`與045空布陣，沒有地牢戰鬥或跨層結果。新[匿名初選模型](../models/rog-initial-draft-observed-20261031.json)保留二十候選、初選後八張Card14、十二個Common raw值及有限UI約束，沒有私有未知欄位的值／個別hash，也不是完整RogInfo輸入。
+
+| 證據／入口 | 支持的範圍 |
+| --- | --- |
+| [LiveRog布局](../evidence/native-live-rog-layout-0433-20261031.json)、[15項mock QA](../evidence/native-live-rog-check-20261031.json) | 有界唯讀cache、GOT／guard／17函式指紋與雙讀；工具自身沒有帳號操作，後續實機capture另保留時間與transport |
+| [初選popup布局](../evidence/native-live-rog-card-choice-layout-0433-20261031.json)、[7項mock QA](../evidence/live-rog-card-choice-decoder-20261031.json) | 原GetCard response→popup候選與required count、已選callback→request欄位；實讀20／7／8有獨立public來源，未將RogInfo兩個opaque向量改叫候選 |
+| [有源原生context](../evidence/native-rog-context-0433-20261031.json) | 原三getter、兩配置RoleExp全表及有界Common投影；有源初始cache算出50／18800／124，未宣稱完整Common Load、live RoleExp／server等價或實服DerivedVerified |
+| [裸wire v1原生運行](../evidence/native-wire-replay-20261031.json)、[v2匿名域更正](../evidence/native-wire-replay-anonymous-converter-v2-20261031.json) | 真writer／parser、額外metadata與單一ordinary入口；run003兩場及CP綁ccf52舊source，v2 ee2bcf只補converter檢查、4pure，原source／tests／doc bytes在v2保存清單定位 |
+| [新地牢整合與實來源稽核](../evidence/full-model-rog-live-wire-20261031.json) | initial001/002、choice001、20候選popup、drafted001及九圖有限投影審核；另有稍後第二場Replay990B derived codec獨立解碼，沒有初始化／run、真server packet或改寫原預測 |
+
+活動說明八段有獨立轉錄審核，保留50／100邊界文字重疊、100關後頻率未明及排名嚴格高於50層。文字、原生client程式、cache觀測、條件運算及server規則分層；新證據不自動改變正式129來源／226斷言／29Unknown／6觀測計數。
