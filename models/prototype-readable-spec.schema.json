@@ -1,0 +1,970 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prototype human-readable effect acceptance record v2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "prototype",
+    "spec_status",
+    "full_spec_accepted",
+    "scope",
+    "criteria",
+    "source_refs",
+    "acceptance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "prototype": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "spec_status": {
+      "enum": [
+        "not_audited",
+        "draft_partial",
+        "ready_for_full_peer",
+        "accepted_full_scope"
+      ]
+    },
+    "full_spec_accepted": {
+      "type": "boolean"
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "manifest",
+        "selected_skill_ids",
+        "native_ELF_sha256"
+      ],
+      "properties": {
+        "selected_skill_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "criteria": {
+      "type": "object",
+      "required": [
+        "version_and_selected_ID_scope",
+        "constructor_and_initialization",
+        "trigger_and_queue_order",
+        "conditions_and_ConditionStar",
+        "targets_and_source_identity",
+        "all_selected_params_and_numeric_policy",
+        "duration_expiry_reentry_and_stacking",
+        "resistance_bypass_dispel_and_cross_effects",
+        "randomness_and_candidate_order",
+        "native_differential_branch_cases",
+        "complete_battle_and_checkpoint_regression",
+        "independent_full_scope_review"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version_and_selected_ID_scope": {
+          "type": "object",
+          "required": [
+            "status",
+            "source_refs",
+            "remaining"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "Unknown",
+                "Sourced_static",
+                "Native_tested_partial",
+                "Accepted_full_scope",
+                "Not_applicable_with_proof"
+              ]
+            },
+            "source_refs": {
+              "type": "array"
+            },
+            "remaining": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "Not_applicable_with_proof"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "properties": {
+                  "not_applicable_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "constructor_and_initialization": {
+          "type": "object",
+          "required": [
+            "status",
+            "source_refs",
+            "remaining"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "Unknown",
+                "Sourced_static",
+                "Native_tested_partial",
+                "Accepted_full_scope",
+                "Not_applicable_with_proof"
+              ]
+            },
+            "source_refs": {
+              "type": "array"
+            },
+            "remaining": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "Not_applicable_with_proof"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "properties": {
+                  "not_applicable_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "trigger_and_queue_order": {
+          "type": "object",
+          "required": [
+            "status",
+            "source_refs",
+            "remaining"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "Unknown",
+                "Sourced_static",
+                "Native_tested_partial",
+                "Accepted_full_scope",
+                "Not_applicable_with_proof"
+              ]
+            },
+            "source_refs": {
+              "type": "array"
+            },
+            "remaining": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "Not_applicable_with_proof"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "properties": {
+                  "not_applicable_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "conditions_and_ConditionStar": {
+          "type": "object",
+          "required": [
+            "status",
+            "source_refs",
+            "remaining"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "Unknown",
+                "Sourced_static",
+                "Native_tested_partial",
+                "Accepted_full_scope",
+                "Not_applicable_with_proof"
+              ]
+            },
+            "source_refs": {
+              "type": "array"
+            },
+            "remaining": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "Not_applicable_with_proof"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "properties": {
+                  "not_applicable_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "targets_and_source_identity": {
+          "type": "object",
+          "required": [
+            "status",
+            "source_refs",
+            "remaining"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "Unknown",
+                "Sourced_static",
+                "Native_tested_partial",
+                "Accepted_full_scope",
+                "Not_applicable_with_proof"
+              ]
+            },
+            "source_refs": {
+              "type": "array"
+            },
+            "remaining": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "Not_applicable_with_proof"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "properties": {
+                  "not_applicable_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "all_selected_params_and_numeric_policy": {
+          "type": "object",
+          "required": [
+            "status",
+            "source_refs",
+            "remaining"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "Unknown",
+                "Sourced_static",
+                "Native_tested_partial",
+                "Accepted_full_scope",
+                "Not_applicable_with_proof"
+              ]
+            },
+            "source_refs": {
+              "type": "array"
+            },
+            "remaining": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "Not_applicable_with_proof"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "properties": {
+                  "not_applicable_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "duration_expiry_reentry_and_stacking": {
+          "type": "object",
+          "required": [
+            "status",
+            "source_refs",
+            "remaining"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "Unknown",
+                "Sourced_static",
+                "Native_tested_partial",
+                "Accepted_full_scope",
+                "Not_applicable_with_proof"
+              ]
+            },
+            "source_refs": {
+              "type": "array"
+            },
+            "remaining": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "Not_applicable_with_proof"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "properties": {
+                  "not_applicable_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "resistance_bypass_dispel_and_cross_effects": {
+          "type": "object",
+          "required": [
+            "status",
+            "source_refs",
+            "remaining"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "Unknown",
+                "Sourced_static",
+                "Native_tested_partial",
+                "Accepted_full_scope",
+                "Not_applicable_with_proof"
+              ]
+            },
+            "source_refs": {
+              "type": "array"
+            },
+            "remaining": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "Not_applicable_with_proof"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "properties": {
+                  "not_applicable_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "randomness_and_candidate_order": {
+          "type": "object",
+          "required": [
+            "status",
+            "source_refs",
+            "remaining"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "Unknown",
+                "Sourced_static",
+                "Native_tested_partial",
+                "Accepted_full_scope",
+                "Not_applicable_with_proof"
+              ]
+            },
+            "source_refs": {
+              "type": "array"
+            },
+            "remaining": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "Not_applicable_with_proof"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "properties": {
+                  "not_applicable_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "native_differential_branch_cases": {
+          "type": "object",
+          "required": [
+            "status",
+            "source_refs",
+            "remaining"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "Unknown",
+                "Sourced_static",
+                "Native_tested_partial",
+                "Accepted_full_scope",
+                "Not_applicable_with_proof"
+              ]
+            },
+            "source_refs": {
+              "type": "array"
+            },
+            "remaining": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "Not_applicable_with_proof"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "properties": {
+                  "not_applicable_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "complete_battle_and_checkpoint_regression": {
+          "type": "object",
+          "required": [
+            "status",
+            "source_refs",
+            "remaining"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "Unknown",
+                "Sourced_static",
+                "Native_tested_partial",
+                "Accepted_full_scope",
+                "Not_applicable_with_proof"
+              ]
+            },
+            "source_refs": {
+              "type": "array"
+            },
+            "remaining": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "Not_applicable_with_proof"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "properties": {
+                  "not_applicable_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "independent_full_scope_review": {
+          "type": "object",
+          "required": [
+            "status",
+            "source_refs",
+            "remaining"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "Unknown",
+                "Sourced_static",
+                "Native_tested_partial",
+                "Accepted_full_scope"
+              ]
+            },
+            "source_refs": {
+              "type": "array"
+            },
+            "remaining": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "Not_applicable_with_proof"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "properties": {
+                  "not_applicable_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "source_refs": {
+      "type": "array"
+    },
+    "acceptance": {
+      "type": "object",
+      "required": [
+        "full_family_numerator_increment"
+      ],
+      "properties": {
+        "full_family_numerator_increment": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "full_spec_accepted": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "spec_status": {
+            "const": "accepted_full_scope"
+          },
+          "criteria": {
+            "properties": {
+              "version_and_selected_ID_scope": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "Accepted_full_scope",
+                      "Not_applicable_with_proof"
+                    ]
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  },
+                  "remaining": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "constructor_and_initialization": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "Accepted_full_scope",
+                      "Not_applicable_with_proof"
+                    ]
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  },
+                  "remaining": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "trigger_and_queue_order": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "Accepted_full_scope",
+                      "Not_applicable_with_proof"
+                    ]
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  },
+                  "remaining": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "conditions_and_ConditionStar": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "Accepted_full_scope",
+                      "Not_applicable_with_proof"
+                    ]
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  },
+                  "remaining": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "targets_and_source_identity": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "Accepted_full_scope",
+                      "Not_applicable_with_proof"
+                    ]
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  },
+                  "remaining": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "all_selected_params_and_numeric_policy": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "Accepted_full_scope",
+                      "Not_applicable_with_proof"
+                    ]
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  },
+                  "remaining": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "duration_expiry_reentry_and_stacking": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "Accepted_full_scope",
+                      "Not_applicable_with_proof"
+                    ]
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  },
+                  "remaining": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "resistance_bypass_dispel_and_cross_effects": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "Accepted_full_scope",
+                      "Not_applicable_with_proof"
+                    ]
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  },
+                  "remaining": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "randomness_and_candidate_order": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "Accepted_full_scope",
+                      "Not_applicable_with_proof"
+                    ]
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  },
+                  "remaining": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "native_differential_branch_cases": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "Accepted_full_scope",
+                      "Not_applicable_with_proof"
+                    ]
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  },
+                  "remaining": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "complete_battle_and_checkpoint_regression": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "Accepted_full_scope",
+                      "Not_applicable_with_proof"
+                    ]
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  },
+                  "remaining": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "independent_full_scope_review": {
+                "properties": {
+                  "status": {
+                    "const": "Accepted_full_scope"
+                  },
+                  "source_refs": {
+                    "minItems": 1
+                  },
+                  "remaining": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          },
+          "acceptance": {
+            "properties": {
+              "full_family_numerator_increment": {
+                "const": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "full_spec_accepted": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "spec_status": {
+            "enum": [
+              "not_audited",
+              "draft_partial",
+              "ready_for_full_peer"
+            ]
+          },
+          "acceptance": {
+            "properties": {
+              "full_family_numerator_increment": {
+                "const": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
