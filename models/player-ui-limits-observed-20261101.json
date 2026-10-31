@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "kind": "observed_player_UI_limits_cache_projection",
+  "collected_at_UTC": {
+    "start": "2026-10-31T20:45:01.375368+00:00",
+    "end": "2026-10-31T20:45:02.199930+00:00"
+  },
+  "collection_local_date": "2026-11-01",
+  "local_timezone": "Asia/Taipei",
+  "platform": "Google Android; exact bound libMyGame.so 0.43.3 source scope",
+  "source": {
+    "capture": {
+      "file": "evidence/live-player-ui-limits-20261101.json",
+      "bytes": 2020,
+      "sha256": "fd8c20a5674332999453c3e8eaa6544b59473adafeb4fde495dfc466b104f8e1"
+    },
+    "native_source": {
+      "file": "evidence/native-player-ui-limits-source-0433-20261101.json",
+      "bytes": 48821,
+      "sha256": "3495d1e6a90efd4c502e134bcada13c2580e9a43b38aa4a56f66d38a13cabc35"
+    }
+  },
+  "classification": "observed_stable_initialized_client_cache_not_server_or_complete_player_legality",
+  "raw_i32": {
+    "standard_deck_max_cost": 166,
+    "standard_deck_unlocked_slots": 8,
+    "further_evolve_UI_threshold": 7
+  },
+  "UI_derived": {
+    "standard_deck_signed_min8_slots": 8,
+    "standard_deck_active_slot_loop_enters": true
+  },
+  "source_meaning": {
+    "standard_deck_max_cost": "普通牌組 cost 上限；不是 CardID、金額或元寶",
+    "standard_deck_unlocked_slots": "普通牌組解鎖 slots；不是場上同時存活單位上限",
+    "further_evolve_UI_threshold": "繼續升階母卡選擇的 UI 閾值；不是所有既有卡合法性的硬上限，也不等於 Role level"
+  },
+  "consistency": {
+    "all_consumed_regions_equal_second_pass": true,
+    "regions": 12,
+    "retries": 0
+  },
+  "read_stats": {
+    "calls": 24,
+    "bytes": 21412
+  },
+  "transport": {
+    "remote_helper_verified_before_session": true,
+    "closed": true,
+    "requests": 24,
+    "requested_bytes": 21412
+  },
+  "unverified": {
+    "authenticated_login_or_account_session_verified": false,
+    "loaded_CommonConfig_manifest_verified": false,
+    "held_card_ownership_or_loadout_verified": false,
+    "server_acceptance_verified": false,
+    "all_mode_legality_verified": false,
+    "player_legal": null,
+    "all_equipment_cost_Config_fields_verified": false
+  },
+  "B_server_producer_closure_increment": 0,
+  "privacy": "No UID/name/account identity/dynamic address/private raw or private hashes. Original private callback journal remains outputs only.",
+  "epoch": "Original observation and author source remain frozen. Formal module changes only SOURCE locator; original observer hash in capture identifies the collection implementation, not the later promotion."
+}

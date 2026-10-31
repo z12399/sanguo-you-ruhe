@@ -223,3 +223,7 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 ## 2026-11-01：64完整族與每manifest可讀查詢
 
 [64完整規格](native-prototype64-attribute-copy.md)完成52／54精確域與12項獨立接受，C主指標4／125；[整合收據](../evidence/full-model-prototype64-query4-integration-20261101.json)保存full peer、metadata delta及原生時期／失敗。新查詢原包129／快取131，不裁spec或外推cache-only，18新pure／6相關CLI與原17／12分時期；完整ref矛盾反例修正後拒答。0新VM／UI／帳號操作，B的0／972、0／20及正式129／226／29Unknown／6觀測不變。
+
+## 2026-11-01：玩家三欄UI限制與實讀
+
+[玩家限制](player-ui-limits.md)保存9原函數／11anchors／4GOT／2literal及唯讀公開capture：cost166、牌組8槽、繼續升階UI7；12region二讀／helperclosed。原source與capture exact，formal callback只有locator變更、11pure/fresh另記新時期；[整合收據](../evidence/full-model-player-ui-limits-integration-20261101.json)索引源／callback／promotion獨立peer與41refs。私有frames／地址／UID不附Git；所有權、配置載入、session、裝備成本及server合法性未升格，正式129／226／29Unknown／6觀測與C4／125／A–H0／8保持。

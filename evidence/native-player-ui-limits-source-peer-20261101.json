@@ -1,0 +1,133 @@
+{
+  "kind": "independent_bounded_player_cap_source_callback_peer",
+  "status": "PASS_NO_BLOCKER",
+  "prepared_at_utc": "2026-10-31T20:48:50.834567+00:00",
+  "author_manifest": {
+    "file": "outputs/player-account-cap-source-20261101/player-cap-manifest001.public.json",
+    "bytes": 1334,
+    "sha256": "bf50625dd5457b61294f8895f92e5aebf9653d360208a9b4674d2743ce53902b"
+  },
+  "author_QA": {
+    "file": "outputs/player-account-cap-source-20261101/player-cap-QA001.public.json",
+    "bytes": 3781,
+    "sha256": "5fb0268ff1b709e71b9763e2b927daf861694ea7d0746de73477fe402e8ec99f"
+  },
+  "source_refs_checked": [
+    {
+      "file": "outputs/player-account-cap-source-20261101/player-cap-source001.public.json",
+      "bytes": 48821,
+      "sha256": "3495d1e6a90efd4c502e134bcada13c2580e9a43b38aa4a56f66d38a13cabc35"
+    },
+    {
+      "file": "outputs/player-account-cap-source-20261101/player_cap_snapshot.py",
+      "bytes": 5815,
+      "sha256": "4e02c7c4207170cff6bd6b3e54b80b82e83b4df32ab88b06d409c8d762909757"
+    },
+    {
+      "file": "outputs/player-account-cap-source-20261101/test_player_cap_snapshot.py",
+      "bytes": 6600,
+      "sha256": "7aaa775c00a41e9ab3befe314887fe77ed1c735bf0d46f5f5119a85facd04f72"
+    },
+    {
+      "file": "outputs/player-account-cap-source-20261101/README.contract001.md",
+      "bytes": 5374,
+      "sha256": "a366870af72b111ba9488328e9dfce617a914210b57e0b8c0f47d7b0cc1a6328"
+    },
+    {
+      "file": "outputs/player-account-cap-source-20261101/build_source001.py",
+      "bytes": 8357,
+      "sha256": "73d0db0f923f2cfe4443960aab5873e82e9aaa08d049f2951d2c863ccb7c2a77"
+    },
+    {
+      "file": "outputs/player-account-cap-source-20261101/run_pure_qa001.py",
+      "bytes": 3926,
+      "sha256": "c21a8e40af3cd60c0b1ce3d15e2577d570a47f135a874f95441279a819517d04"
+    },
+    {
+      "file": "evidence/native-card-evolve-source-0433-20261101.json",
+      "bytes": 63653,
+      "sha256": "4b6ff3c1b34df36e1e09df5137d769de8de130cbef48d63f9278d38c09755955"
+    },
+    {
+      "file": "evidence/native-deck-constraints-0433-20261031.json",
+      "bytes": 42901,
+      "sha256": "9a785c5d9e3bd4135249e47ec6afe7635fb3ddd8ef3899894153fa1616416dbd"
+    },
+    {
+      "file": "evidence/native-loadout-legality-0433-20261031.json",
+      "bytes": 35054,
+      "sha256": "d6b929e064ff90c52ab1e9d1ea79577084b415fe3078b9b1c82ebe9b1e9e878c"
+    },
+    {
+      "file": "evidence/native-live-rog-layout-0433-20261031.json",
+      "bytes": 46568,
+      "sha256": "6e63e26fe1c1b5e0157ddbf23c825b19a82326ef123f5b4fba2c74fd6f5d9c96"
+    },
+    {
+      "file": "docs/native-card-evolve.md",
+      "bytes": 6558,
+      "sha256": "d5eef9bef67a1955a8cea58da0830892682dc974f67bbe916253fc43f28eb75a"
+    },
+    {
+      "file": "docs/native-deck-constraints.md",
+      "bytes": 7116,
+      "sha256": "983c749c0775b419cb7c9aa077b059ee92115eeaa11257be648822243ac22500"
+    },
+    {
+      "file": "docs/native-loadout-legality.md",
+      "bytes": 6255,
+      "sha256": "257955dd402d253867bde7bd7b1e1afcb835ddb7457a735ca13afbbda157e533"
+    }
+  ],
+  "static_checks": {
+    "selected_named_ELF_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "complete_functions_bytes_dynsym": 9,
+    "anchor_bytes": 11,
+    "typed_GOT_RELA_symbol_object_size": 4,
+    "literal_NUL_bytes": 2
+  },
+  "independent_semantics": {
+    "producer_chain": "Login.RoleBase +50/+54 -> Role +58/+5c -> Client +58/+5c through typed parse and assignment; this is one writer source, not session proof",
+    "standard_slot_consumer": "Signed min(raw,8); raw<1 skips active slot loop; negative/zero retained",
+    "further_evolve": "Common +17c loaded from MaxEvolveTimes@value; Card-node +58 is Card.evolve, not Client cap",
+    "guard": "1 byte bit0 only; no Common.Load or authenticated Login inference"
+  },
+  "callback_review": {
+    "only_four_selected_complete_function_ranges_four_GOT_two_guard_bytes_three_i32": true,
+    "all12_consumed_regions_fenced": true,
+    "short_read_bad_type_callback_exception_budget_code_root_guard_or_torn_no_state": true,
+    "no_dynamic_pointers_names_UID_Rolelevel_inventory_or_time_in_result": true,
+    "raw_zero_negative_no_defaults": true,
+    "stable_cache_not_atomic_or_account_server_loadout_legality": true,
+    "no_collector_or_process_launcher": true
+  },
+  "independent_pure": {
+    "tests": 11,
+    "passed": 11,
+    "seconds": 0.1720000000204891,
+    "log": {
+      "file": "outputs/player-account-cap-peer-20261101/independent-pure001.log",
+      "bytes": 1361,
+      "sha256": "c38a8ee4d9c36c91672b95b2f100be24fa922bf81815fd5d840a71b69ca17cb4"
+    },
+    "attempts": {
+      "ELF": 0,
+      "VM_import": 0,
+      "process_network": 0
+    },
+    "fake_callbacks_only": true
+  },
+  "scope": {
+    "new_live_reads": 0,
+    "new_native_VM_runs": 0,
+    "ADB_UI_Git": 0,
+    "private_files_read": 0,
+    "B_server_producer_or_whole_player_legality_increment": 0,
+    "actual_player_legal_not_claimed": true
+  },
+  "reviewer_source": {
+    "file": "outputs/player-account-cap-peer-20261101/review_cap001.py",
+    "bytes": 5601,
+    "sha256": "c1b14fca8180afd73dfb1d2306bb8f1b9b892d5315da6fc932b8ee23c4bf922a"
+  }
+}

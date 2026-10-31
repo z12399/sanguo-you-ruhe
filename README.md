@@ -51,6 +51,8 @@
 
 2026-11-01已補[地牢2063實際賦予](docs/live-rog-inscription-choice.md)：模式卡49銘文0→2063，當時主帳327卡／110筆銘文庫存0變動；舊候選原文保留歷史時點。後續幻境抽取增至338卡另計，原327卡完整64B及既有正ID銘文數量未改，不代表server永久隔離。[B閉合總表](docs/native-encounter-producer-closure.md)明列0／972、0／20，給定response的6／20接收端與FirstBattle另分域；統一查詢持有來源仍是其明示舊快照。
 
+[玩家普通牌組限制](docs/player-ui-limits.md)已有單次唯讀來源：cost166、解鎖8個牌組槽、繼續升階UI閾值7。三欄分清用途，12region全部二讀，正式callback與11項可攜純回歸已保存；初始化不代替登入／有效配置／所有權／裝備或server合法性，`player_legal`維持null。這批不改四族查詢或29正式Unknown。
+
 ## 資料範圍
 
 | 快照 | Card配置 | 原始Skill節點／唯一ID | Prototype | 圖鑑列名 |

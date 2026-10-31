@@ -9,7 +9,7 @@
 | 門檻 | 整體已過／總數 | 已完成的可核對子域 | 還差什麼才能通過 |
 | --- | ---: | --- | --- |
 | A：來源與目錄 | 0／1 | 兩份52表已索引；快取477張Card、4333原始Skill列／4332唯一ID；已載Card／Skill選定欄位全量吻合 | 完整引用閉包、非戰鬥／占位分類、跨表及伺服器來源範圍仍須總驗收；原始目錄數不是語義完成數 |
-| B：玩家與敵方實例 | 0／1 | 初次327／327匿名持有實例完成原生14欄解析；後續唯讀捕捉338張，原327張完整64B未改；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通 | **最終producer已閉合0／972個legacy、0／20個boss／mode**；給定完整response的client context另為6／20，不能加入server主分子。完整模式覆寫、持有／裝備／布陣合法性未閉合 |
+| B：玩家與敵方實例 | 0／1 | 初次327／327匿名持有實例完成原生14欄解析；後續唯讀捕捉338張，原327張完整64B未改；普通牌組cost166／8槽與繼續升階UI閾值7已有獨立唯讀來源；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通 | **最終producer已閉合0／972個legacy、0／20個boss／mode**；給定完整response的client context另為6／20，不能加入server主分子。完整模式覆寫、持有／裝備／布陣合法性未閉合 |
 | C：明文與隱藏效果 | 0／1 | 243／243圖鑑Card各有一次原生終局；Python IR為1034 supported原始列；完整可讀規格獨立接受55／64／206／207，原包129／快取131個選定SkillID | **完整人類可讀規格審核通過4／125個選定Prototype族**；每族仍須依manifest列觸發、條件、目標、數值／取整、到期及互動並差分；oracle可執行不代替理解 |
 | D：基礎流程 | 0／1 | 已有抽牌／等待／入場佇列、死亡／復活／複製、勝負與UI回合映射的指定版本證據 | 尚無覆蓋契約全部流程分支的封閉清單及整體驗收；個別時序回歸保持各自範圍 |
 | E：抗性與互動 | 0／1 | 豪氣、異常、神速、物理／法術傷害、治療／吸血、反彈、復活／複製與304／311附加光環已有指定案例 | 每種效果的允許／免疫／bypass／驅散／到期／重入／疊加矩陣未齊；任意initial extra入口仍阻擋 |
@@ -110,6 +110,14 @@ v6勢力139整卡／40共用卡魂、VIP差集及過期日期均原樣保留；�
 新查詢只加一層可擴充registry，原三族實作／v2binding／immutable-v3逐bytes不變。每manifest核精確selected原rows、attrs與有序children，整份雙域spec不裁切；原包6623／7063回具體Unknown，不補卡牌或技能配置。四族總數原包129／快取131、聯集131及C族4／125各自計，其他121族仍Unknown。歷史partial來源只供有源ELF policy，不把其舊狀態升為full。
 
 root終審重現一份只改accepted_full_spec SHA並重pin的矛盾底帳原先仍會接受；新增完整file／bytes／SHA ref一致性守門後，同輸入拒答。原正式17pure／12CLI及反例保留，新18pure與兩版6相關CLI／fresh全部通；17舊方法AST不改，不為metadata修正重跑原生。current鏡像、immutable-v4與binding／default同批提升，B主0／972、0／20及9子條款／29正式Unknown不動。見[整合收據](../evidence/full-model-prototype64-query4-integration-20261101.json)。
+
+### 2026-11-01玩家三欄限制：推進B有源實例約束，整體0／8、C4／125不變
+
+[玩家普通牌組限制](player-ui-limits.md)原生來源與新實讀分開：Login RoleBase+50／+54經Role+58／+5c assignment到Client，標準布陣取cost上限及signed min(raw,8)牌組槽；Common+17c由MaxEvolveTimes載入，只有繼續升階母卡選擇UI gate，不能代Rolelevel、場上單位數或所有既有卡合法性。根代理這次24reads／21412B、12region二讀相等、helperclosed，三raw值為166／8／7。
+
+正式source／capture exactcopy，callback只換SOURCE locator，原11test methods與Memory AST保留，另11項正式fresh pure禁止ignored／ELF／VM／process／network仍通。原observer hash指原採集時期，不回標成新formal模組；完整raw callback journal只留私有本機。源、資料與正式提升都有獨立peer，見[整合收據](../evidence/full-model-player-ui-limits-integration-20261101.json)。
+
+這批增加三個有源玩家UI限制欄，不閉合登入session、CommonLoad／有效manifest、持有／裝備成本／衝突／全模式合法性，player_legal保持null。現有統一查詢的持有／binding不偷偷更新，後續需明示資料provider接入；B主0／972、0／20及給定response6／20、C4／125、9子條款／29正式Unknown保持。
 
 ## 模型如何執行
 

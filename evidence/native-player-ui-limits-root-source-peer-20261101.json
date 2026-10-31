@@ -1,0 +1,101 @@
+{
+  "kind": "independent_root_player_cap_source_callback_review",
+  "reviewed_at_utc": "2026-10-31T20:44:36.872407+00:00",
+  "status": "PASS_THREE_FIELD_CALLBACK_SOURCE_NOT_ACTUAL_CAPTURE",
+  "source_manifest": {
+    "file": "outputs/player-account-cap-source-20261101/player-cap-manifest001.public.json",
+    "bytes": 1334,
+    "sha256": "bf50625dd5457b61294f8895f92e5aebf9653d360208a9b4674d2743ce53902b"
+  },
+  "source_refs_checked": [
+    {
+      "file": "outputs/player-account-cap-source-20261101/player-cap-source001.public.json",
+      "bytes": 48821,
+      "sha256": "3495d1e6a90efd4c502e134bcada13c2580e9a43b38aa4a56f66d38a13cabc35"
+    },
+    {
+      "file": "outputs/player-account-cap-source-20261101/player_cap_snapshot.py",
+      "bytes": 5815,
+      "sha256": "4e02c7c4207170cff6bd6b3e54b80b82e83b4df32ab88b06d409c8d762909757"
+    },
+    {
+      "file": "outputs/player-account-cap-source-20261101/test_player_cap_snapshot.py",
+      "bytes": 6600,
+      "sha256": "7aaa775c00a41e9ab3befe314887fe77ed1c735bf0d46f5f5119a85facd04f72"
+    },
+    {
+      "file": "outputs/player-account-cap-source-20261101/README.contract001.md",
+      "bytes": 5374,
+      "sha256": "a366870af72b111ba9488328e9dfce617a914210b57e0b8c0f47d7b0cc1a6328"
+    },
+    {
+      "file": "outputs/player-account-cap-source-20261101/build_source001.py",
+      "bytes": 8357,
+      "sha256": "73d0db0f923f2cfe4443960aab5873e82e9aaa08d049f2951d2c863ccb7c2a77"
+    },
+    {
+      "file": "outputs/player-account-cap-source-20261101/run_pure_qa001.py",
+      "bytes": 3926,
+      "sha256": "c21a8e40af3cd60c0b1ce3d15e2577d570a47f135a874f95441279a819517d04"
+    },
+    {
+      "file": "outputs/player-account-cap-source-20261101/pure-tests001.log",
+      "bytes": 1372,
+      "sha256": "0e06884f8784fc86293db4c68f7f8b75b25ea552577c800eb87a4932e2027c5d"
+    },
+    {
+      "file": "evidence/native-card-evolve-source-0433-20261101.json",
+      "bytes": 63653,
+      "sha256": "4b6ff3c1b34df36e1e09df5137d769de8de130cbef48d63f9278d38c09755955"
+    },
+    {
+      "file": "evidence/native-deck-constraints-0433-20261031.json",
+      "bytes": 42901,
+      "sha256": "9a785c5d9e3bd4135249e47ec6afe7635fb3ddd8ef3899894153fa1616416dbd"
+    },
+    {
+      "file": "evidence/native-loadout-legality-0433-20261031.json",
+      "bytes": 35054,
+      "sha256": "d6b929e064ff90c52ab1e9d1ea79577084b415fe3078b9b1c82ebe9b1e9e878c"
+    },
+    {
+      "file": "evidence/native-live-rog-layout-0433-20261031.json",
+      "bytes": 46568,
+      "sha256": "6e63e26fe1c1b5e0157ddbf23c825b19a82326ef123f5b4fba2c74fd6f5d9c96"
+    },
+    {
+      "file": "docs/native-card-evolve.md",
+      "bytes": 6558,
+      "sha256": "d5eef9bef67a1955a8cea58da0830892682dc974f67bbe916253fc43f28eb75a"
+    },
+    {
+      "file": "docs/native-deck-constraints.md",
+      "bytes": 7116,
+      "sha256": "983c749c0775b419cb7c9aa077b059ee92115eeaa11257be648822243ac22500"
+    },
+    {
+      "file": "docs/native-loadout-legality.md",
+      "bytes": 6255,
+      "sha256": "257955dd402d253867bde7bd7b1e1afcb835ddb7457a735ca13afbbda157e533"
+    },
+    {
+      "file": "outputs/player-account-cap-source-20261101/player-cap-manifest001.public.json",
+      "bytes": 1334,
+      "sha256": "bf50625dd5457b61294f8895f92e5aebf9653d360208a9b4674d2743ce53902b"
+    }
+  ],
+  "ELF_code_literal_slices_checked": 22,
+  "review": [
+    "Read full callback implementation and source contract; IO fixed4code/4GOT/2byteguard/two scalarregions, all12 regions re-read.",
+    "Source linkage distinguishes RoleBase50/54 through Role+8/assignment from Client58/5c; costs and deckslots are distinct from Rolelevel/Cardevolve.",
+    "Common17c records only further-evolve UI threshold; initialized guard does not prove successfulXMLLoad/currentmanifest/servercap.",
+    "Signedmin(raw,8) and rawzero/negative values preserved; active loop flag separated, never player_legal=true.",
+    "Existing loadout source retained with directional conflict checks; no new equipment/getter/VM operation claimed.",
+    "Before actual read, rootwrapper must preserve all callback inputs privately even onerror and enforce one bounded readsession; original callback opens no process.",
+    "No accountID/name/Rolelevel/ownedCard/resource/time field in read projection; timestamps in collection receipt remain ordinary provenance."
+  ],
+  "prior_saved_pure_tests": 11,
+  "new_tests_VM_ADB_or_process_operations_by_reviewer": 0,
+  "actual_account_login_config_load_player_legality_or_server_verified": false,
+  "B_server_producer_increment": 0
+}
