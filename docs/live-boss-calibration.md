@@ -51,3 +51,23 @@ result = battle.run(max_steps=20000)
 中途採集因場面變動回傳torn，後續讀初始化上下文時根已切換而拒絕；兩者不納入有效state。較早慢速讀取、原成本fixture與NaN假成功亦各保留來源／失敗記錄，不能用後來成功結果覆蓋。
 
 本批完整輸入模組、測試版本及獨立審核彙整於[接續整合收據](../evidence/full-model-live-inputs-20261031.json)；它明示全遊戲目標仍在進行，沒有因本場相容就結束驗收。
+
+## 第二場：先固定條件預測，再恢復Auto
+
+[第二場預登記與原預測](../evidence/live-boss-trial002-preregistration-20261031.json)保持不改，結果另存[獨立驗證收據](../evidence/live-boss-trial002-validation-20261031.json)。這場使用同一既有牌組、另一份真實亂數帶；在進場後取得初始Card／tape／魔王tuple，於手動暫停時以原模型完成預測，之後才恢復Auto。不是進場前猜伺服器亂數。
+
+時間鏈為11:58:55 UTC預登記、12:01:38輸入就緒、12:01:44.356預測完成；獨立抽查錄影100秒仍手動、120秒已Auto，`df51168`於12:04:39同步，而350秒仍在UI第18回合。錄影與host-before-launch只建立時間下界，沒有補造精確點擊時間。預測先於Auto與結局，模型、參數及亂數帶都未為通過結果調整。
+
+| 預測項 | 實場對照 |
+| --- | --- |
+| UI第19回合；模型nativeTurn38 | UI19吻合，未直接取得終局nativeTurn |
+| 城牆0／9960329 | 結算畫面吻合 |
+| 下方兵法internalTurn5、11、17、23、29、35 | 結束後保存的完整command list逐項吻合 |
+| 呂布AT7870／HP20506；敵方5卡AT／HP及手牌 | 原尺寸361.8秒畫面與forecast對照吻合；魔王int32 HP999568623按原顯示路徑為999568640 |
+| 不預測server積分 | 另記畫面4312／1.83／7892；damage→pts仍未知 |
+
+原模型共1074個microstep；這是軟體執行數，不稱實服逐微步均已觀測。初期另比對雙側9卡的10個共同欄位、區域順序、城牆及亂數位置；原trace未包含wait／base／evolve等全部decoder欄，所以此場不聲稱初期完整decoder state全等。終局沒有完整live memory、RNG／狀態／佇列或maxHP實測。
+
+原forecast只列field deque，沒有讀原生position。終局畫面的呂布在第2格，後續[位置證據](../evidence/native-live-position-layout-0433-20261031.json)確認死亡會先縮排deque，EndPhase才重編position；城牆在phase4歸零可提前結束。新增v3 observer後，另作**事後**同輸入重跑，原1074步完整trace相等，讀到呂布deque index0、position1。這解釋畫面，但不回填為原先已驗證的站位預測。
+
+第二場確認窗同為0元寶，試打19→18；兩場累計元寶8075及正式次數10不變，未改既有卡／銘文。錄影599.901689秒完整保存；decode exit0有1637行輸出DTS警告及10行重複摘要，原警告與第一次分類器失敗均保留，未稱時間戳乾淨。各批共同剩餘範圍與來源見[接續整合收據](../evidence/full-model-coverage-holdout-20261031.json)。

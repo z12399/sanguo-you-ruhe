@@ -16,6 +16,9 @@ import struct
 LIBRARY_SHA256 = "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
 EVIDENCE_SHA256 = "c98ebe3bb51f3a51885240740eaa682469fd1baca714c14954412824fdf6d28d"
 EVIDENCE = Path(__file__).resolve().parents[2] / "evidence/native-live-structure-0433-20261031.json"
+POSITION_EVIDENCE = Path(__file__).resolve().parents[2] / "evidence/native-live-position-layout-0433-20261031.json"
+POSITION_EVIDENCE_SHA256 = "5e68f73dc597af5ba8418c8d428c8a9e6eedfd739f4934894528993719f7d272"
+DECODER_REVISION = 3
 SOURCE_SHA256 = sha256(Path(__file__).read_bytes()).hexdigest()
 DIRECTOR_GLOBAL = 0x127A1A0
 BATTLE_LAYER_VPTR = 0x1162038
@@ -127,11 +130,18 @@ class LiveBattleSnapshot:
         self.evidence = json.loads(raw.decode("utf-8"))
         if self.evidence["source"]["library_sha256"] != LIBRARY_SHA256:
             raise ValueError("Live structure library binding mismatch")
+        raw_position = POSITION_EVIDENCE.read_bytes()
+        if sha256(raw_position).hexdigest() != POSITION_EVIDENCE_SHA256:
+            raise ValueError("Live position evidence fingerprint mismatch")
+        self.position_evidence = json.loads(raw_position.decode("utf-8"))
+        if self.position_evidence["scope"]["library_sha256"] != LIBRARY_SHA256:
+            raise ValueError("Live position library binding mismatch")
         self.memory_reader, self.library_base, self.budgets = memory_reader, library_base, budgets
 
     def _validate_library(self, reader):
         reader.stage = "library_validation"
-        for entry in self.evidence["verification_functions"]:
+        for entry in (self.evidence["verification_functions"]
+                      + self.position_evidence["verification_functions"]):
             raw = reader.read(self.library_base + int(entry["va"], 16), entry["size_bytes"], observe=False)
             if sha256(raw).hexdigest() != entry["sha256"]:
                 raise LiveSnapshotError("library_code_mismatch", reader.stage)
@@ -213,6 +223,9 @@ class LiveBattleSnapshot:
             raise LiveSnapshotError("card_budget_exceeded", reader.stage)
         alias = f"card-{len(cards) + 1:04d}"
         aliases[pointer] = alias
+        # This signed native field is independent of a compacted deque index.
+        # Include the separate region in the same capture/reread fence.
+        position = struct.unpack("<i", reader.read(pointer + 0x10, 4))[0]
         raw = reader.read(pointer + 0x48, 0x50)
         def signed(offset):
             return struct.unpack_from("<i", raw, offset - 0x48)[0]
@@ -220,6 +233,7 @@ class LiveBattleSnapshot:
         if attack >= 1 << 31:
             attack -= 1 << 32
         cards[alias] = {
+            "position": position,
             "card_id": signed(0x48), "level": signed(0x4C), "stars": signed(0x50),
             "blessing1": signed(0x54), "blessing2": signed(0x58), "skin": signed(0x5C),
             "remaining_wait": signed(0x70), "evolve": signed(0x74),
@@ -318,10 +332,13 @@ class LiveBattleSnapshot:
                         else "explicit_model_logic_pointer"),
             "scope": "audited_google_0.43.3_arm64_layout",
             "source": {"library_sha256": LIBRARY_SHA256, "structure_evidence_sha256": EVIDENCE_SHA256,
+                       "position_evidence_sha256": POSITION_EVIDENCE_SHA256,
+                       "decoder_revision": DECODER_REVISION,
                        "decoder_sha256": SOURCE_SHA256,
                        "library_check": "selected_original_function_bytes_not_whole_live_file"},
             "consistency": {"atomic": False, "method": "capture_then_reread_every_observed_region"},
             "coverage": {"zones": list(ZONES), "card_identity": "snapshot_local_alias",
+                         "card_position": "signed32 BattleCard+0x10; distinct from deque index; may be stale until end-phase compaction",
                          "not_decoded": ["account_UIDs", "strategy", "statuses", "skills",
                                          "pending_event_queue", "full_replay_checkpoint"]},
         }

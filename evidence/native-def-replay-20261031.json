@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "kind": "native_client_def_initial_replay_execution",
+  "collected_at": "2026-10-31",
+  "scope": "Original isolated AArch64 execution with synthetic initial inputs; no game/account/process/network operations; no live calibration or strategy recommendation.",
+  "platform": "Google Android 0.43.3/102 ELF with explicitly selected runtime-cache candidate configuration manifest",
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "sources": {
+    "src/sanguo/native_def_replay.py": {
+      "file": "src/sanguo/native_def_replay.py",
+      "bytes": 12511,
+      "sha256": "b39dac194ae5c8a3e3f18e476853b642d22c1d549bd94f70a5503ef9211b3154"
+    },
+    "tests/test_native_def_replay.py": {
+      "file": "tests/test_native_def_replay.py",
+      "bytes": 11438,
+      "sha256": "228f718c2bf87c64089438774eb7525379dbf12830aea86d5f0568ac720c68e9"
+    },
+    "evidence/native-mode-initializers-0433-20261031.json": {
+      "file": "evidence/native-mode-initializers-0433-20261031.json",
+      "bytes": 13589,
+      "sha256": "4bf8e67e587fe5f0db6fd17f9a6e62d8fc82b58f5154d2994f350d80b8824bfa"
+    }
+  },
+  "frozen_parents": {
+    "native_battle_sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+    "native_oracle_sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2",
+    "native_player_sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0",
+    "native_replay_sha256": "273541f051d2a3d1c3bce2ff83966fa092a7d22bfc66c286bd6c2acdeb1dc75b",
+    "native_boss_sha256": "60f045d298fe1332a5ea5f904f0725bbc85ded4622851970eaf7c99734532c6a"
+  },
+  "existing_seven_routes_unchanged": {
+    "NativeReplayBattle": [
+      "battle_start",
+      "boss_start",
+      "guild_boss_start",
+      "guild_instance_start",
+      "rog_start",
+      "smash_start",
+      "tower_start"
+    ],
+    "NativeResponseBattle": [
+      "battle_start",
+      "boss_start",
+      "guild_boss_start",
+      "guild_instance_start",
+      "rog_start",
+      "smash_start",
+      "tower_start"
+    ],
+    "exclusions": "No global whitelist change. JSON-unrepresented BP+0x60/Card+0x3a/Dialog/RNG position remain explicit and nonzero blocked."
+  },
+  "configuration": {
+    "manifest": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    "required_tables_loaded": [
+      "CardBaseInfo.xml",
+      "CardSkill.xml",
+      "Skin.xml",
+      "NumberConfig.xml",
+      "Strategy.xml",
+      "StrategyExpConfig.xml",
+      "CardPool.xml",
+      "Inscription.xml"
+    ],
+    "note": "Exact table readiness is recorded in full per-case parent receipts; no default empty singleton accepted."
+  },
+  "tests": {
+    "file": "outputs/native-def-replay-20261031/run002/test-result.json",
+    "bytes": 344,
+    "sha256": "5ebfa1f4543d5d4b1cc5a52a20fea93a65eb572ed9a374c114a4b5f07658c356"
+  },
+  "test_summary": {
+    "tests": 6,
+    "passed": 6,
+    "seconds": 77.392,
+    "Def_route_cases": 2,
+    "completed_Def_runs_including_checkpoint_replay": 4,
+    "completed_ordinary_control_runs": 1,
+    "native_selector_or_maxturn_rejection_cases": 3,
+    "pure_missing_complete_Card_field_rejections": 14,
+    "pure_missing_or_nonzero_unrepresented_source_rejections": 8,
+    "does_not_claim_full_mode_or_effect_coverage": true
+  },
+  "cases": [
+    {
+      "name": "def-and-ordinary",
+      "input_source": {
+        "kind": "synthetic",
+        "identifiers": "synthetic ordinals, no live source"
+      },
+      "capture": {
+        "file": "outputs/native-def-replay-20261031/run002/def-and-ordinary.json.gz",
+        "bytes": 26748,
+        "sha256": "44246843c66773bf6446a7b9f50d4e9d99193947646f83a52863e06ea26bb442"
+      },
+      "input_payload_sha256": "764cac76e342850d561b77956c1e23520d1bddd6bfb0cab8c5c0be29defb8b51",
+      "input_payload_hash_encoding": "finite UTF8 JSON, sorted keys, compact separators",
+      "selector_context": {
+        "manager_163c": 1,
+        "manager_15f0": 0
+      },
+      "constructor_calls": [
+        {
+          "native_stats_bool_w3": 0,
+          "return_va": "0x9d6e7c"
+        },
+        {
+          "native_stats_bool_w3": 0,
+          "return_va": "0x9d6eb0"
+        }
+      ],
+      "both_complete_BP_source_unchanged": true,
+      "native_start_entry": {
+        "passed": true,
+        "sides": {
+          "down": {
+            "wall_hp": 101000,
+            "wall_max_hp": 101000
+          },
+          "up": {
+            "wall_hp": 102000,
+            "wall_max_hp": 102000
+          }
+        },
+        "max_native_turns": 80
+      },
+      "full64byte_vectors": {
+        "down": {
+          "passed": true,
+          "card_count": 1,
+          "parsed_vector_sha256": "8391c8d57a9573a0960d4a9067b6d04481fdc28713f329dc3792558d8c84afe1",
+          "runtime_input_vector_sha256": "8391c8d57a9573a0960d4a9067b6d04481fdc28713f329dc3792558d8c84afe1"
+        },
+        "up": {
+          "passed": true,
+          "card_count": 1,
+          "parsed_vector_sha256": "074f96f689478241427fd980659fac9715f29dad485563d61401a1c790650b6b",
+          "runtime_input_vector_sha256": "074f96f689478241427fd980659fac9715f29dad485563d61401a1c790650b6b"
+        }
+      },
+      "full_Card_readbacks": [
+        {
+          "side": "down",
+          "card_id": 220,
+          "exp": 456,
+          "evolve": 5,
+          "native_AT": 431,
+          "native_HP": 3400,
+          "source_raw_AT": 123.5,
+          "source_raw_HP": 4567.75
+        },
+        {
+          "side": "up",
+          "card_id": 220,
+          "exp": 456,
+          "evolve": 5,
+          "native_AT": 431,
+          "native_HP": 3400,
+          "source_raw_AT": 123.5,
+          "source_raw_HP": 4567.75
+        }
+      ],
+      "special_info": {
+        "source": {
+          "kind": "original_parsed_replay"
+        },
+        "native_before_start": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "command_list": [
+        5
+      ],
+      "strategy_emission_internal_turns": [
+        5
+      ],
+      "end": {
+        "status": "native_battle_end",
+        "microsteps": 65,
+        "snapshot_count": 66,
+        "turn_internal": 8,
+        "wall_hp": {
+          "down": 101000,
+          "up": 101569
+        },
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "checkpoint_replay": {
+        "all_snapshots_exact": true,
+        "effect_entries_skill_emissions_damage_entries_strategy_emissions_exact": true
+      },
+      "failed_closed": null,
+      "ordinary_control": {
+        "initializer_va": "0x9d6c88",
+        "native_tuple": [
+          -1,
+          -1,
+          -1
+        ],
+        "same_complete_synthetic_Card_inputs": true,
+        "same_max_native_turns": 80,
+        "initial_exposed_state_equal": true,
+        "all_exposed_snapshots_equal_after_removing_only_native_instance": true,
+        "snapshot_count": 66,
+        "scope": "This synthetic complete Card fixture only; not universal mode equivalence.",
+        "explicit_difference": "The actual initializer entry and constructor return addresses differ; no exposed state difference in this fixture. Internal/unexposed fields are not declared equal."
+      }
+    },
+    {
+      "name": "def-special",
+      "input_source": {
+        "kind": "synthetic",
+        "identifiers": "synthetic ordinals, no live source"
+      },
+      "capture": {
+        "file": "outputs/native-def-replay-20261031/run002/def-special.json.gz",
+        "bytes": 14408,
+        "sha256": "383ba5ef26538692c6ec14ee0a85e45b48d1cf032e49f4efae5f2aef508e41c4"
+      },
+      "input_payload_sha256": "15f4810bcdff4af9c75d2cb92fb76b9b14a4cf71c1e428e2538bf9593c92f6ea",
+      "input_payload_hash_encoding": "finite UTF8 JSON, sorted keys, compact separators",
+      "selector_context": {
+        "manager_163c": 4,
+        "manager_15f0": 4
+      },
+      "constructor_calls": [
+        {
+          "native_stats_bool_w3": 0,
+          "return_va": "0x9d6e7c"
+        },
+        {
+          "native_stats_bool_w3": 0,
+          "return_va": "0x9d6eb0"
+        }
+      ],
+      "both_complete_BP_source_unchanged": true,
+      "native_start_entry": {
+        "passed": true,
+        "sides": {
+          "down": {
+            "wall_hp": 101000,
+            "wall_max_hp": 101000
+          },
+          "up": {
+            "wall_hp": 102000,
+            "wall_max_hp": 102000
+          }
+        },
+        "max_native_turns": 80
+      },
+      "full64byte_vectors": {
+        "down": {
+          "passed": true,
+          "card_count": 1,
+          "parsed_vector_sha256": "8391c8d57a9573a0960d4a9067b6d04481fdc28713f329dc3792558d8c84afe1",
+          "runtime_input_vector_sha256": "8391c8d57a9573a0960d4a9067b6d04481fdc28713f329dc3792558d8c84afe1"
+        },
+        "up": {
+          "passed": true,
+          "card_count": 0,
+          "parsed_vector_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "runtime_input_vector_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "full_Card_readbacks": [
+        {
+          "side": "down",
+          "card_id": 220,
+          "exp": 456,
+          "evolve": 5,
+          "native_AT": 431,
+          "native_HP": 3400,
+          "source_raw_AT": 123.5,
+          "source_raw_HP": 4567.75
+        }
+      ],
+      "special_info": {
+        "source": {
+          "kind": "original_parsed_replay"
+        },
+        "native_before_start": {
+          "dialog_id": 0,
+          "extra_cards": [
+            {
+              "down": false,
+              "card_id": 220,
+              "level": 70,
+              "stars": 3,
+              "blessing1": 0,
+              "blessing2": 0,
+              "skin": 0
+            }
+          ],
+          "victory_conditions": [
+            {
+              "down": false,
+              "type": 0,
+              "value": 0
+            }
+          ]
+        }
+      },
+      "command_list": [
+        5
+      ],
+      "strategy_emission_internal_turns": [
+        5
+      ],
+      "end": {
+        "status": "native_battle_end",
+        "microsteps": 59,
+        "snapshot_count": 60,
+        "turn_internal": 7,
+        "wall_hp": {
+          "down": 100336,
+          "up": 102000
+        },
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "checkpoint_replay": {
+        "all_snapshots_exact": true,
+        "effect_entries_skill_emissions_damage_entries_strategy_emissions_exact": true
+      },
+      "failed_closed": null
+    }
+  ],
+  "failure_preserved": {
+    "artifact": {
+      "file": "outputs/native-def-replay-20261031/run001/failed-attempt.json",
+      "bytes": 770,
+      "sha256": "e168c67257d3572928ce647b532122e6144fdfea9176a5bedc7ff41d3d2f6add"
+    },
+    "reason": "First test omitted required ordinary-control boss_initialization=None. No adapter fallback or frozen source change; original source/test/capture preserved, then only test call fixed."
+  },
+  "rejections": [
+    "Both raw manager selector fields required; mode-name guesses and Expedition selector rejected.",
+    "Only source-grounded client maxTurn80; other maxima rejected.",
+    "Missing complete Replay fields, unknown selector keys, invalid signed32/bool values rejected.",
+    "JSON-unrepresented BP+0x60/Card+0x3a/Dialog/RNG position must be explicit zero.",
+    "Mutation/readback errors poison VM and prohibit snapshots of half initialized state."
+  ],
+  "limits": [
+    "Adds one explicit client Def Replay path only. Compete raw response preprocessing is separate and not reapplied.",
+    "Expedition true-stats/carryover/Extends/other modes remain blocked by these APIs.",
+    "Same ordinary-control snapshots are a local tested equality after removing only native_instance; no universal mode equivalence or internal-state equality.",
+    "Full synthetic Card inputs do not prove ownership, loadout legality, server acceptance, score or rewards.",
+    "Native end uses frozen core microstep/end adapter; client frame terminal scheduling is outside this test.",
+    "Entry observations do not independently prove every skill effect success or damage attribution."
+  ]
+}

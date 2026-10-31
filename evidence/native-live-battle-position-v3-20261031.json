@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "id": "evidence:native-live-battle-position-v3-20261031",
+  "kind": "additive_native_card_position_decoder_revision3",
+  "collected_at": "2026-10-31",
+  "scope": {
+    "game_or_device_operations": false,
+    "new_live_memory_reads": false,
+    "new_native_VM_runs": 0,
+    "mock_memory_tests_only": true,
+    "original_forecasts_or_capture_files_modified": false,
+    "frozen_battle_core_modified": false,
+    "native_semantics_modified": false
+  },
+  "implementation": {
+    "file": "src/sanguo/live_battle_snapshot.py",
+    "bytes": 19345,
+    "sha256": "03d4d20845f6200f3739810f21732f67d8449882e381ef0e0f28fff84858b313"
+  },
+  "tests": {
+    "file": "tests/test_live_battle_snapshot.py",
+    "bytes": 24099,
+    "sha256": "9a2c1a834cdc0f25be26cda9802c8c03c892ad5cd75cca0b98b2c50a9e207d6d"
+  },
+  "documentation": {
+    "file": "docs/live-battle-snapshot.md",
+    "bytes": 10178,
+    "sha256": "95ee30f8a0d95f345ea7037777ad381a3a17f75f0f337043efb44bd6464f9b6e"
+  },
+  "test_log": {
+    "file": "outputs/live-battle-snapshot-v3-20261031/tests-run001.txt",
+    "bytes": 4364,
+    "sha256": "bf40f8a69b3b657b3e8b9fc19994c808c74503722325dc79673ca80326ac6525"
+  },
+  "test_count": 23,
+  "prior_tests_preserved": 19,
+  "new_tests": 4,
+  "skipped": 0,
+  "result": "PASS",
+  "previous_v2": {
+    "evidence": {
+      "file": "evidence/native-live-battle-locator-v2-20261031.json",
+      "bytes": 11332,
+      "sha256": "4dbe880ee529bb8b51650e1fead359194099a15eece37cce3a16ca148ae4cbbc"
+    },
+    "preservation_manifest": {
+      "file": "outputs/live-battle-snapshot-v2-20261031/preservation.json",
+      "bytes": 938,
+      "sha256": "940ece0d15f8d6ebcbbe401424906813e141318994662d0912412e305aff6fe8"
+    },
+    "git_ref": "133a9882d36dfd9ca193be3bfd9f9a4699bd9fae",
+    "preserved_files": [
+      {
+        "file": "outputs/live-battle-snapshot-v2-20261031/live_battle_snapshot.py",
+        "bytes": 18077,
+        "sha256": "f788b3664dba15242e24b77edcceb0ff57b4c5db83670d851a56b5f38a5aa7e3"
+      },
+      {
+        "file": "outputs/live-battle-snapshot-v2-20261031/test_live_battle_snapshot.py",
+        "bytes": 20033,
+        "sha256": "cea49c768e9fa99454048a9005c08871f8b835647117074de418b4333b9d767d"
+      },
+      {
+        "file": "outputs/live-battle-snapshot-v2-20261031/live-battle-snapshot.md",
+        "bytes": 7887,
+        "sha256": "adc83fcac6399cd477c342d06e8b8d60ec1bb4da98441d421231b64b6907d5e1"
+      }
+    ]
+  },
+  "unchanged_original_structure_evidence": {
+    "file": "evidence/native-live-structure-0433-20261031.json",
+    "bytes": 23205,
+    "sha256": "c98ebe3bb51f3a51885240740eaa682469fd1baca714c14954412824fdf6d28d"
+  },
+  "position_layout_evidence": {
+    "file": "evidence/native-live-position-layout-0433-20261031.json",
+    "bytes": 20541,
+    "sha256": "5e68f73dc597af5ba8418c8d428c8a9e6eedfd739f4934894528993719f7d272"
+  },
+  "original_native_function_hashes_checked": 12,
+  "version_check": {
+    "base_verification_functions": 10,
+    "new_position_verification_functions": 2,
+    "combined": 12,
+    "performed_before_each_snapshot": true,
+    "no_cache_or_version_bypass": true,
+    "new_functions": [
+      {
+        "name": "CardBattleLayer::updatePosition()",
+        "va": "0x7b2838",
+        "size_bytes": 2500,
+        "sha256": "8635cb0215f9c48e6cef91b5b9535471f91977927e25c36367d1ba926523f7c8"
+      },
+      {
+        "name": "BattlePlayer::checkCardOnField()",
+        "va": "0xa0b574",
+        "size_bytes": 376,
+        "sha256": "cc3b9d89cecf075dcd5e66f136f16c055ea341271e497569d02d42a3dd93a935"
+      }
+    ]
+  },
+  "api_change": {
+    "card_field": "position",
+    "decoder_revision": 3,
+    "offset": "BattleCard+0x10",
+    "type": "signed32",
+    "no_0_to_4_range_assumption": true,
+    "same_reader_consistency_fence": true,
+    "deque_slots_unchanged": true,
+    "card_position_distinct_from_container_index": true,
+    "source_metadata_additions": [
+      "position_evidence_sha256",
+      "decoder_revision"
+    ],
+    "state_schema_version": 1,
+    "change_type": "additive card field and provenance"
+  },
+  "new_regressions": [
+    "Compacted field deque has aliases at indexes0/1 while their native positions1/7 remain unchanged; no nulls inserted or memory written",
+    "Signed32 extrema and negative positions retained; scene/direct states equal and same instance aliased across zones reads position once plus fence",
+    "Position changes on fence produce torn without state, or explicit one retry captures new value; both locators",
+    "New position consumer code mismatch is checked again on the same decoder before each snapshot"
+  ],
+  "synthetic_examples_file": {
+    "file": "outputs/live-battle-snapshot-v3-20261031/synthetic-examples.json",
+    "bytes": 7626,
+    "sha256": "415907c2a5697a3de6e3e4acd16cc8cd5c947dc3a4a7cf5c2d5d58e0a3e25960"
+  },
+  "synthetic_example_compacted_field": {
+    "aliases": [
+      "card-0001",
+      "card-0002"
+    ],
+    "positions": [
+      1,
+      7
+    ]
+  },
+  "holdout_boundary": {
+    "old_trial001_trial002_decoder_versions": "v1/v2 as originally recorded; no native position field was read then",
+    "v2_terminal_deque_is_not_a_UI_column_claim": true,
+    "exact_trial002_card25_position_at_forecast_time_directly_observed": false,
+    "code_and_frame_consistent_position1_is_inference_until_separate_capture": true,
+    "any_later_original_input_replay_must_be_labelled_post_hoc": true,
+    "role_identifying_images_remain_local_only": true
+  },
+  "limits": [
+    "Read-only capture/reread observed-stable window, not atomic or full VM checkpoint",
+    "Raw position may be stale until native compaction and is not restricted to board columns; zone context is preserved",
+    "No effect, target, outcome, forecast order, random tape, core model or renderer is changed",
+    "This additive field does not retroactively promote older artifacts to position-aware captures"
+  ],
+  "failure_history": {
+    "new_v3_test_failures": [],
+    "previous_v2_sources_and_receipt_preserved": true
+  }
+}

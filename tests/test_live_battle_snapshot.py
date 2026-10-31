@@ -7,6 +7,7 @@ import unittest
 
 from sanguo.live_battle_snapshot import (
     BATTLE_LAYER_VPTR, DIRECTOR_GLOBAL, EVIDENCE, EVIDENCE_SHA256,
+    POSITION_EVIDENCE, POSITION_EVIDENCE_SHA256,
     LiveBattleSnapshot, SnapshotBudgets,
 )
 
@@ -45,7 +46,9 @@ class Fixture:
     def __init__(self):
         self.memory, self.base = Memory(), 0x10000000
         self.evidence = json.loads(EVIDENCE.read_text(encoding="utf-8"))
-        for entry in self.evidence["verification_functions"]:
+        self.position_evidence = json.loads(POSITION_EVIDENCE.read_text(encoding="utf-8"))
+        for entry in (self.evidence["verification_functions"]
+                      + self.position_evidence["verification_functions"]):
             self.memory.put(self.base + int(entry["va"], 16), bytes.fromhex(entry["bytes_hex"]))
         self.director = self.memory.allocate(0xD0)
         self.scene = self.node()
@@ -117,6 +120,12 @@ class LiveBattleSnapshotTests(unittest.TestCase):
         raw = EVIDENCE.read_bytes()
         self.assertEqual(sha256(raw).hexdigest(), EVIDENCE_SHA256)
         for function in json.loads(raw)["functions"]:
+            data = bytes.fromhex(function["bytes_hex"])
+            self.assertEqual(len(data), function["size_bytes"])
+            self.assertEqual(sha256(data).hexdigest(), function["sha256"])
+        raw = POSITION_EVIDENCE.read_bytes()
+        self.assertEqual(sha256(raw).hexdigest(), POSITION_EVIDENCE_SHA256)
+        for function in json.loads(raw)["verification_functions"]:
             data = bytes.fromhex(function["bytes_hex"])
             self.assertEqual(len(data), function["size_bytes"])
             self.assertEqual(sha256(data).hexdigest(), function["sha256"])
@@ -401,6 +410,70 @@ class LiveBattleSnapshotTests(unittest.TestCase):
             states.append((result["state"]["turn_internal"], result["state"]["cards"]["card-0001"]["hp"]))
         self.assertEqual(states, [(1, 100), (2, 50), (3, -7)])
         self.assertEqual(decoder.snapshot()["status"], "not_battle_scene")
+
+    def test_compacted_field_keeps_native_noncontiguous_positions(self):
+        fixture = Fixture()
+        fixture.make_deque(fixture.down + 8, [])
+        fixture.make_deque(fixture.down + 0x68, [fixture.card1, fixture.card2])
+        fixture.memory.i(fixture.card1 + 0x10, 1)
+        fixture.memory.i(fixture.card2 + 0x10, 7)
+        before = dict(fixture.memory.data)
+        result = fixture.decoder().snapshot()
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["state"]["players"]["down"]["zones"]["field"],
+                         ["card-0001", "card-0002"])
+        self.assertEqual([result["state"]["cards"][alias]["position"]
+                          for alias in ("card-0001", "card-0002")], [1, 7])
+        self.assertEqual(fixture.memory.data, before)
+        self.assertEqual(result["source"]["decoder_revision"], 3)
+
+    def test_position_signed32_domain_alias_fence_and_both_locators(self):
+        for position in (-2147483648, -1, 0, 2147483647):
+            fixture = Fixture()
+            fixture.memory.i(fixture.card1 + 0x10, position)
+            scene = fixture.decoder().snapshot()
+            self.assertEqual(scene["status"], "completed")
+            self.assertEqual(scene["state"]["cards"]["card-0001"]["position"], position)
+            # Same Card occurs in deck and field: capture once plus one fence.
+            self.assertEqual(fixture.memory.log.count((fixture.card1 + 0x10, 4)), 2)
+            direct = fixture.decoder().snapshot_logic(fixture.logic)
+            self.assertEqual(scene["state"], direct["state"])
+
+    def test_position_torn_is_rejected_or_explicitly_retried(self):
+        for model in (False, True):
+            for retries in (0, 1):
+                fixture = Fixture()
+                reads = 0
+                def hook(address, size):
+                    nonlocal reads
+                    if address == fixture.card1 + 0x10 and size == 4:
+                        reads += 1
+                        if reads == 2:
+                            fixture.memory.i(address, 9)
+                fixture.memory.hook = hook
+                decoder = fixture.decoder()
+                result = (decoder.snapshot_logic(fixture.logic, retries=retries) if model
+                          else decoder.snapshot(retries=retries))
+                if retries:
+                    self.assertEqual(result["status"], "completed")
+                    self.assertEqual(result["state"]["cards"]["card-0001"]["position"], 9)
+                    self.assertEqual(result["attempts"], 2)
+                else:
+                    self.assertEqual(result["status"], "torn")
+                    self.assertNotIn("state", result)
+
+    def test_new_position_consumer_bytes_are_checked_before_each_snapshot(self):
+        for model in (False, True):
+            fixture = Fixture()
+            decoder = fixture.decoder()
+            first = (decoder.snapshot_logic(fixture.logic) if model else decoder.snapshot())
+            self.assertEqual(first["status"], "completed")
+            entry = fixture.position_evidence["verification_functions"][0]
+            fixture.memory.put(fixture.base + int(entry["va"], 16), b"\0")
+            result = (decoder.snapshot_logic(fixture.logic) if model else decoder.snapshot())
+            self.assertEqual(result["status"], "error")
+            self.assertEqual(result["error"]["code"], "library_code_mismatch")
+            self.assertNotIn("state", result)
 
 
 if __name__ == "__main__":

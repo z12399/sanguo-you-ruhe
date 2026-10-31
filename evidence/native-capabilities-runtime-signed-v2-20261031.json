@@ -1,0 +1,312 @@
+{
+  "schema_version": "2.0",
+  "id": "evidence:native-capabilities-runtime-signed-v2-20261031",
+  "kind": "signed32_getter_interpretation_correction_from_retained_native_run",
+  "scope": "Pure signed32 ABI decoding; no VM/native matrix/battle/account/device execution repeated.",
+  "supersedes": {
+    "file": "evidence/native-capabilities-runtime-20261031.json",
+    "sha256": "a0dc0b32f31dce6103e7030560a3b62762173f28a504fede13b918000b3c0b98",
+    "scope": "Only int getter interpretation country/speed/arbitrarily; original counts/native evidence/failures remain unchanged."
+  },
+  "prior_v1_unchanged": {
+    "file": "evidence/native-capabilities-runtime-20261031.json",
+    "bytes": 516605,
+    "sha256": "a0dc0b32f31dce6103e7030560a3b62762173f28a504fede13b918000b3c0b98"
+  },
+  "prior_four_files_and_raw_preservation": {
+    "file": "outputs/native-capabilities-20261031/signed-v2/preservation.json",
+    "bytes": 1430,
+    "sha256": "ff0a5336d431c603062638ac691b4e9b41d8bbf26fee6fff4db864528a845a48"
+  },
+  "original_native_execution": {
+    "source_sha256": "6b579bbda1b65ea978334c7dbec03f34abbeb5e098e126a47238274c1e00489d",
+    "raw_run": {
+      "file": "outputs/native-capabilities-20261031/run002/result.json",
+      "bytes": 6826535,
+      "sha256": "c0bdec84b771e4f4aa299265ad58b0391c61890a10a072b9c341d5b7bb46e403"
+    },
+    "source_records": [
+      {
+        "bytes": 31908,
+        "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+        "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+        "original_path": "evidence/client-resources/runtime-cache-google-20261031/manifest.json"
+      },
+      {
+        "bytes": 423697,
+        "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00",
+        "file": "evidence/native-mechanics-complete-0433-20261031.json",
+        "original_path": "evidence/native-mechanics-complete-0433-20261031.json"
+      },
+      {
+        "bytes": 70273,
+        "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+        "file": "src/sanguo/native_battle.py",
+        "original_path": "src/sanguo/native_battle.py"
+      },
+      {
+        "bytes": 17738,
+        "sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2",
+        "file": "src/sanguo/native_oracle.py",
+        "original_path": "src/sanguo/native_oracle.py"
+      },
+      {
+        "bytes": 35213,
+        "sha256": "f735306c5804f2f34438b2a918fdd9c98ccac4e34a9eb9e63b05db230b6f3019",
+        "file": "src/sanguo/game_catalog.py",
+        "original_path": "src/sanguo/game_catalog.py"
+      },
+      {
+        "bytes": 23531,
+        "sha256": "6b579bbda1b65ea978334c7dbec03f34abbeb5e098e126a47238274c1e00489d",
+        "file": "outputs/native-capabilities-20261031/signed-v2/prior-v1/native_capabilities.py",
+        "original_path": "src/sanguo/native_capabilities.py"
+      }
+    ],
+    "tests": {
+      "file": {
+        "file": "outputs/native-capabilities-20261031/signed-v2/prior-v1/test_native_capabilities.py",
+        "bytes": 5905,
+        "sha256": "d55905dade92c18c122b485fb8d46ec97d6b705f40ebaf30f206812e4eab6a71",
+        "original_path": "tests/test_native_capabilities.py"
+      },
+      "log": {
+        "file": "outputs/native-capabilities-20261031/tests-run004.txt",
+        "bytes": 1984,
+        "sha256": "4ad1c4f148f018b599a550da892be1349eabea7465ee34b5db460355eaf2a9d2"
+      },
+      "passed": 10,
+      "skipped": 0,
+      "negative_extra_is_an_expected_test_not_a_successful_capability": true
+    },
+    "library": {
+      "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+      "local_locator": "E:\\sanguo-you-ruhe-local\\apk-resources\\native-static-20261031-2m6aobg0\\libMyGame.so",
+      "binary_committed": false
+    },
+    "note": "10 passing native-inclusive v1 tests remain bound to the old source, never reassigned to v2."
+  },
+  "signed_postprocessing": {
+    "native_execution_repeated": false,
+    "source": {
+      "file": "src/sanguo/native_capabilities.py",
+      "bytes": 26817,
+      "sha256": "39b7c027295911dc424c1e82e113631e7459bef0cbabe1c9e59390373690150d"
+    },
+    "builder": {
+      "file": "outputs/native-capabilities-20261031/signed-v2/derive_signed_v2.py",
+      "bytes": 7321,
+      "sha256": "722adecdbc37584dc3d64373a73ebc4792ab0041422582e56968c396586984fd"
+    },
+    "derived_full_report": {
+      "file": "outputs/native-capabilities-20261031/signed-v2/derived-signed-report.json",
+      "bytes": 7365684,
+      "sha256": "2d76d3ad1e3d278fc6e01be1cf3cdea64b4b63d64e5f71ff360b4e72998aa8ca"
+    },
+    "transformation": "unsigned W0 bits to signed32 for only country/speed/arbitrarily",
+    "field_counts": {
+      "country": {
+        "profiles": 2500,
+        "changed": 0,
+        "unchanged": 2500
+      },
+      "speed": {
+        "profiles": 2500,
+        "changed": 0,
+        "unchanged": 2500
+      },
+      "arbitrarily": {
+        "profiles": 2500,
+        "changed": 2495,
+        "unchanged": 5
+      }
+    },
+    "groups": {
+      "card_star": {
+        "profiles": 2134,
+        "arbitrarily_signed_distribution": {
+          "-1": 2129,
+          "0": 4,
+          "1": 1
+        }
+      },
+      "equipment": {
+        "profiles": 365,
+        "arbitrarily_signed_distribution": {
+          "-1": 365
+        }
+      },
+      "layered_equipment": {
+        "profiles": 1,
+        "arbitrarily_signed_distribution": {
+          "-1": 1
+        }
+      }
+    },
+    "inverse_w0_projection_equal_to_entire_original_report": true,
+    "positive_values_unchanged": true,
+    "counts_and_failure_records_unchanged": true
+  },
+  "native_getter_return_type_audit": {
+    "original_full_functions": [
+      {
+        "name": "Card::getCountry() const",
+        "va": "0x9d3430",
+        "file_offset": 10302512,
+        "bytes": 324,
+        "sha256": "500c071121dea30a6eab50602cc1031d24bff366664da33bcc2bad36248ff1c0"
+      },
+      {
+        "name": "Card::getSpeed() const",
+        "va": "0x9d36c0",
+        "file_offset": 10303168,
+        "bytes": 340,
+        "sha256": "a14f3a20af5f41840c9f85967547045ff68942d4fb6195ade8a0bc2eef0c8757"
+      },
+      {
+        "name": "Card::isFemale() const",
+        "va": "0x9d3574",
+        "file_offset": 10302836,
+        "bytes": 332,
+        "sha256": "1cffdd4daa698364bb0e0754f74403adbc6eb5aa05d3a73cbfb1758c288ac77a"
+      },
+      {
+        "name": "BattleCard::isSameCountry(int)",
+        "va": "0x9db414",
+        "file_offset": 10335252,
+        "bytes": 92,
+        "sha256": "79296d2f2122b2f4dd30a18c265486b510849e18262d97f20220d3665d68486a"
+      },
+      {
+        "name": "BattleCard::isSameSex(bool)",
+        "va": "0x9db470",
+        "file_offset": 10335344,
+        "bytes": 100,
+        "sha256": "b43be5b92baf76fa1fb5438a6b2f4a2d8cac12dd0dba88891595d9472c36255a"
+      },
+      {
+        "name": "BattleCard::getArbitrarily()",
+        "va": "0x9db4dc",
+        "file_offset": 10335452,
+        "bytes": 56,
+        "sha256": "4f4e7af2fcd36af04bc96119149dc84a8dd2e63a372ae06a9807ef80acef70da"
+      }
+    ],
+    "country": {
+      "type": "signed32 int",
+      "missing_config_sentinel": -1,
+      "decisive_instruction": "0x9d34b4 mov w0,-1; ordinary path ldr w0,[config+0x34]"
+    },
+    "speed": {
+      "type": "signed32 int",
+      "missing_config_sentinel": -1,
+      "decisive_instruction": "0x9d3754 mov w0,-1; ordinary path ldr w0,[config+0x3c]"
+    },
+    "arbitrarily": {
+      "type": "signed32 int",
+      "missing_Proto502_sentinel": -1,
+      "decisive_instruction": "0x9db500 mov w0,-1; first Proto502 returns param1 with ldr w0"
+    },
+    "female_and_two_matches_arrays": {
+      "type": "native bool",
+      "changed": false,
+      "basis": "isFemale normalizes with cmp/cset and missing-config path returns1; isSameCountry/isSameSex return bool matches. No signed-negative sentinel is converted from these stored boolean fields."
+    },
+    "observed_country_or_speed_negative_sentinels_in_v1": 0
+  },
+  "regression": {
+    "new_tests": {
+      "file": "tests/test_native_capabilities.py",
+      "bytes": 9393,
+      "sha256": "cdcf052fc7e2c90222104e5e50cef19f3f31c2b944f6c41f3ceb8fa4562a6046"
+    },
+    "new_pure_test_log": {
+      "file": "outputs/native-capabilities-20261031/signed-v2/pure-tests-v2.txt",
+      "bytes": 2893,
+      "sha256": "05af0608dd6c22b06778c7837535fe4a5b368c1d0a76c907b48ab8b7c5043149"
+    },
+    "source_bound_test_record": {
+      "file": "outputs/native-capabilities-20261031/signed-v2/pure-tests-v2.json",
+      "bytes": 773,
+      "sha256": "6f047402c7b35961b1e6232554a6af010b86d13750e44abdfabbb9159fe239d7"
+    },
+    "new_test_summary": {
+      "tests_discovered": 13,
+      "pure_tests_passed": 8,
+      "native_tests_skipped": 5,
+      "new_VM_runs": 0
+    },
+    "downstream_counterexample": {
+      "source_template": 10,
+      "condition": "a999",
+      "field": "only the same ordinary source card",
+      "old_unlabelled_W0": 4294967295,
+      "old_false_wildcard_passed": true,
+      "signed_value": -1,
+      "corrected_passed": false,
+      "scope": "Pure native_conditions regression; not an additional native battle or live observation."
+    }
+  },
+  "counts": {
+    "cards": 477,
+    "guide_cards": 243,
+    "non_guide_cards": 234,
+    "star_profiles_requested": 2134,
+    "star_profiles_completed": 2134,
+    "selected_skills": 4332,
+    "raw_skill_rows": 4333,
+    "factory_completed": 4332,
+    "factory_nonnull": 4330,
+    "factory_null": 2,
+    "nonnull_selected_prototypes": 124,
+    "distinct_attached_skill_ids": 3890,
+    "factory_only_skill_ids": 440,
+    "equipment_profiles_requested": 365,
+    "equipment_profiles_completed": 365,
+    "summon_candidate_parameter_groups_requested": 31,
+    "summon_candidate_parameter_groups_completed": 31,
+    "failures": 1,
+    "battle_microsteps_run_in_this_audit": 0
+  },
+  "construction_complete": false,
+  "blocked_operations": [
+    {
+      "kind": "layered_synthetic",
+      "identity": 1,
+      "exception": "NativeOracleError",
+      "reason": "Native execution stopped at 0x9db668: Invalid memory read (UC_ERR_READ_UNMAPPED)",
+      "native_failure": {
+        "entry": "0x9db620",
+        "error": "Native execution stopped at 0x9db668: Invalid memory read (UC_ERR_READ_UNMAPPED)"
+      }
+    }
+  ],
+  "limits": [
+    "Constructor/getter/type-gate results are not exec/onTrigger/effect-success coverage.",
+    "Synthetic probes only; layered extra and candidate getters use original initialized BattlePlayers/logic without stepping a battle.",
+    "Config maxstar is an input domain, not player legality or ownership.",
+    "Factory-null 499 is recorded as unavailable, never as a generic noop/nonbattle proof.",
+    "Unreferenced/empty templates are not labelled noncombat without a proven consumer.",
+    "Target-dependent copies, wrapper event/chance branches and server equivalence remain outside this audit.",
+    "Extra-skills on newly initialized cards remain blocked by the frozen adapter/native iterator precondition; no host pointer repair was made.",
+    "Prototype499 has two configured IDs and the native factory returns null; their descriptions do not prove a combat noop or complete nonbattle producer.",
+    "All31 Proto98 filter tuples are queried as native getters with tape[1]. This is candidate membership, not distribution/chance/summon-success coverage.",
+    "Empty Card998 has observed zero base values and no source Skills children. Its gameplay role remains Unknown; it is not silently removed.",
+    "The extra prototype351 is not selected in this snapshot; no parameter mapping was invented for it.",
+    "The v1 public receipt/raw run intentionally retain4294967295 as historical unsigned W0. Prefer this v2 interpretation before feeding a condition model.",
+    "The new native getter source is corrected but the original full matrix was not rerun under it; only pure decoding and regression tests were run."
+  ],
+  "evidence_finalization": {
+    "source": {
+      "file": "outputs/native-capabilities-20261031/signed-v2/finalize_signed_receipt.py",
+      "bytes": 1623,
+      "sha256": "2949fad3ae2967e6ad4e797bc702ac091d33080f25ee69f21d678010e0c11937"
+    },
+    "scope": "Resolve historical code/test bindings to byte-identical preserved snapshots. No native or signed transform rerun.",
+    "draft_before_path_resolution": {
+      "file": "outputs/native-capabilities-20261031/signed-v2/draft-receipt-before-historical-path-resolution.json",
+      "bytes": 11420,
+      "sha256": "2f94cbd633df869db6514f402c89fbc373b984bb7d88fd1ee38fbb0886c32e73"
+    }
+  }
+}

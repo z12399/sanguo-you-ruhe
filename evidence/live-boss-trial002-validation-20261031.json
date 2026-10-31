@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "kind": "preregistered_live_conditional_forecast_validation",
+  "acquired_at_utc": "2026-10-31T12:29:21.180861+00:00",
+  "status": "declared_visible_constraints_passed",
+  "full_game_model_complete": false,
+  "source_case": {
+    "file": "models/native-live-boss-trial002-forecast-20261031.json",
+    "bytes": 17410,
+    "sha256": "f2d19e6ee7e69322a07c8ae7b3782c106c56355f48b5f95d04e96311741b9ce3"
+  },
+  "pre_registration": {
+    "file": "evidence/live-boss-trial002-preregistration-20261031.json",
+    "bytes": 3134,
+    "sha256": "f9a00aff4960d4ec528c63b35580eada987243c04e8ddd4cd13ab130792ba41e"
+  },
+  "frozen_forecast": {
+    "file": "outputs/continuous-model-20261031/trial002-prospective/forecast.public.json",
+    "bytes": 2840,
+    "sha256": "29be6ee6c7f82c21774055f7d013934e41ae79771254ac2e99852a5e649309ee"
+  },
+  "forecast_frozen_git_commit": "df511683b2698a9c1232c8cab54c2f14ffb0457e",
+  "scope": {
+    "platform": "Google Android",
+    "package_release": "0.43.3/102",
+    "login_ui_release": "0.43.3.18",
+    "server": 28,
+    "mode": "special_boss_trial002"
+  },
+  "forecast_scope": "Conditional on observed initial cards/tape/tuple, made after battle entry while paused before Auto; not a pre-entry prediction of server RNG.",
+  "temporal_order": {
+    "protocol_at_utc": "2026-10-31T11:58:55.106047+00:00",
+    "input_gate_at_utc": "2026-10-31T12:01:38.337527+00:00",
+    "forecast_at_utc": "2026-10-31T12:01:44.356159+00:00",
+    "host_recording_start_before_encoder_utc": "2026-10-31T12:00:07+00:00",
+    "independent_video100s_still_manual_lower_bound_utc": "2026-10-31T12:01:47+00:00",
+    "independent_video120s_already_auto_lower_bound_utc": "2026-10-31T12:02:07+00:00",
+    "exact_auto_cli_tap_timestamp": null,
+    "prediction_commit_at_utc": "2026-10-31T12:04:39+00:00",
+    "video350s_still_ui_round18_lower_bound_utc": "2026-10-31T12:05:57+00:00",
+    "video361_8s_terminal_cards_before_reward_overlay": true,
+    "video370s_settled_reward": true,
+    "bounds_policy": "Video time plus host-before-launch is a lower bound, not an exact wall-clock alignment.",
+    "forecast_before_auto_resume_and_result": true,
+    "public_forecast_commit_before_result": true
+  },
+  "inputs_and_commands": {
+    "initial_replay": {
+      "file": "outputs/continuous-model-20261031/trial002-initial-capture/replay.public.json",
+      "bytes": 15395,
+      "sha256": "1976761a0810d45554bffc69bd1be4e7cc476d90ba0f5f57353bb53e345cb1cf"
+    },
+    "end_replay": {
+      "file": "outputs/continuous-model-20261031/trial002-end-candidate-replay.public.json",
+      "bytes": 15479,
+      "sha256": "f640ec416d6f4e8c987a6d7d228e0078e6c27fad7b515557bd4d1a8e46f6c6da"
+    },
+    "players_random_special_external_equal": true,
+    "initial_command_prefix": [],
+    "end_down_internal_strategy_turns": [
+      5,
+      11,
+      17,
+      23,
+      29,
+      35
+    ],
+    "predicted_down_internal_strategy_turns": [
+      5,
+      11,
+      17,
+      23,
+      29,
+      35
+    ],
+    "command_lists_equal": true,
+    "initial_datetime": {
+      "json_fields": {
+        "year": 0,
+        "month": 0,
+        "day": 0,
+        "hour": 0,
+        "minute": 0,
+        "second": 0
+      },
+      "padding_0c_0f": "compared_only_not_exposed",
+      "scope": "native signed16 fields, no calendar validation; saveReplayToString updates DateTime.now"
+    },
+    "end_datetime": {
+      "json_fields": {
+        "year": 2026,
+        "month": 10,
+        "day": 31,
+        "hour": 20,
+        "minute": 6,
+        "second": 10
+      },
+      "padding_0c_0f": "compared_only_not_exposed",
+      "scope": "native signed16 fields, no calendar validation; saveReplayToString updates DateTime.now"
+    },
+    "datetime_changed_as_expected_by_save_path": true,
+    "whole_replay_including_time_identical_claimed": false
+  },
+  "early_overlap_comparison": {
+    "observed_state": {
+      "file": "outputs/continuous-model-20261031/trial002-initial-capture/live-state.public.json",
+      "bytes": 9005,
+      "sha256": "3318174ba9e6c6f0fe73844f01a7b48852df8f38b5db15847c67ecd278e347e8"
+    },
+    "model_trace": {
+      "file": "outputs/continuous-model-20261031/trial002-prospective/native-trace.local.json",
+      "bytes": 15765690,
+      "sha256": "b32d1696ac4f3a471d2937d6745a127b35a24472033b39adba3d926df63d4d41"
+    },
+    "model_microstep": 23,
+    "cards_compared": 9,
+    "shared_card_fields": [
+      "card_id",
+      "level",
+      "stars",
+      "blessing1",
+      "blessing2",
+      "skin",
+      "attack",
+      "hp",
+      "max_hp",
+      "state"
+    ],
+    "shared_fields_equal": true,
+    "no_null_slots_in_this_early_observation": true,
+    "random_position_equal": true,
+    "not_compared": [
+      "remaining_wait",
+      "evolve",
+      "attack_base",
+      "hp_base",
+      "wall_max_hp",
+      "extra flags not in NativeBattle trace"
+    ],
+    "all_live_decoder_fields_equal_claimed": false
+  },
+  "forecast_terminal_visible_checks": {
+    "observed_ui_round": 19,
+    "predicted_native_turn": 38,
+    "predicted_ui_round": 19,
+    "terminal_native_turn_directly_observed": false,
+    "observed_down_wall_hp": 0,
+    "observed_up_wall_hp": 9960329,
+    "walls_equal": true,
+    "observed_down_survivor": {
+      "card_id_by_catalog_name_binding": 25,
+      "attack": 7870,
+      "hp": 20506
+    },
+    "observed_up_field_left_to_right": [
+      {
+        "card_id": 592,
+        "attack": 1021,
+        "displayed_hp": 999568640
+      },
+      {
+        "card_id": 4,
+        "attack": 2933,
+        "displayed_hp": 9120
+      },
+      {
+        "card_id": 4,
+        "attack": 2933,
+        "displayed_hp": 9120
+      },
+      {
+        "card_id": 58,
+        "attack": 1588,
+        "displayed_hp": 14900
+      },
+      {
+        "card_id": 220,
+        "attack": 572,
+        "displayed_hp": 6600
+      }
+    ],
+    "predicted_up_field_ui_hp_projection": [
+      {
+        "card_id": 592,
+        "attack": 1021,
+        "displayed_hp": 999568640
+      },
+      {
+        "card_id": 4,
+        "attack": 2933,
+        "displayed_hp": 9120
+      },
+      {
+        "card_id": 4,
+        "attack": 2933,
+        "displayed_hp": 9120
+      },
+      {
+        "card_id": 58,
+        "attack": 1588,
+        "displayed_hp": 14900
+      },
+      {
+        "card_id": 220,
+        "attack": 572,
+        "displayed_hp": 6600
+      }
+    ],
+    "card_count_id_order_at_and_displayed_hp_equal": true,
+    "observed_up_hand_card_id_by_catalog_binding": 2,
+    "observed_up_hand_wait": 3,
+    "observed_down_hand_empty": true,
+    "card_values_frame": {
+      "file": "outputs/continuous-model-20261031/trial002-frames/result-361_8.png",
+      "bytes": 2249404,
+      "sha256": "15954f36306cbf5dbc2b472e298e63c3b55152a73d7fbf44fded0a927bec518c"
+    },
+    "settled_wall_round_score_frame": {
+      "file": "outputs/continuous-model-20261031/trial002-frames/result-370.png",
+      "bytes": 1330564,
+      "sha256": "9338da8ee54cd52ac96c4bf749b376cec0d4707bd2bef7dddd0d9de6431ba83d"
+    },
+    "unverified": [
+      "terminal native RNG position",
+      "maxHP/baseHP",
+      "statuses and queues",
+      "entire terminal live memory"
+    ]
+  },
+  "position_followup": {
+    "original_forecast_included_native_position_field": false,
+    "observed_down_survivor_ui_column_zero_based": 1,
+    "original_forecast_field_deque_has_one_survivor": true,
+    "native_field_deque_index_is_ui_column": false,
+    "post_outcome_rerun": {
+      "file": "outputs/continuous-model-20261031/trial002-prospective/posthoc-position001/comparison.public.json",
+      "bytes": 2012,
+      "sha256": "1b24507c44ff0e3ee4133395d99ee61f57ea3cac7411c9ad4edff5cc8ff67604"
+    },
+    "post_outcome_rerun_identical_entire_original_native_trace": true,
+    "post_outcome_native_position": 1,
+    "new_position_layout_evidence": {
+      "file": "evidence/native-live-position-layout-0433-20261031.json",
+      "bytes": 20541,
+      "sha256": "5e68f73dc597af5ba8418c8d428c8a9e6eedfd739f4934894528993719f7d272"
+    },
+    "limits": "Retrospective observer enrichment explains the drawn column; not retroactively counted as a successful position forecast."
+  },
+  "score_separate": {
+    "prediction": null,
+    "observed_base_label": 4312,
+    "observed_factor_label": 1.83,
+    "observed_total_label": 7892,
+    "model_net_boss_hp_difference": 431377,
+    "server_damage_to_score_formula_verified": false
+  },
+  "media": {
+    "recording": {
+      "file": "outputs/continuous-model-20261031/boss-trial-prospective002.mp4",
+      "bytes": 172191016,
+      "sha256": "d43bdaef39ba01490614c3c017000ea64039249c179fd47793536afcf2a2c5ae"
+    },
+    "manifest": {
+      "file": "outputs/continuous-model-20261031/boss-trial-prospective002.mp4.manifest.json",
+      "bytes": 4760,
+      "sha256": "fc88aad3f62be2c7ca4211ba48d2e748dc9f301a0ce1602371a08826b9e363b2"
+    },
+    "duration_seconds": 599.901689,
+    "ffprobe": {
+      "file": "outputs/continuous-model-20261031/trial002-frames/ffprobe.json",
+      "bytes": 296,
+      "sha256": "08c98c9eb2df5a78dd97da95ef8c241ec9393251f5e7756978b0e1adbde686ba"
+    },
+    "full_decode": {
+      "file": "outputs/continuous-model-20261031/trial002-frames/full-decode.result.json",
+      "bytes": 571,
+      "sha256": "6831f29c4314a15418111104073eae8863059930f76d75e16818f2bd4d39c892"
+    },
+    "preserved_checker_failure": {
+      "file": "outputs/continuous-model-20261031/trial002-frames/full-decode-check-failed001.json",
+      "bytes": 358,
+      "sha256": "bd6929349ece1d9c9ca1984df6be4495bd6fd5de14bd9992405d94888b8574c1"
+    },
+    "stderr": {
+      "file": "outputs/continuous-model-20261031/trial002-frames/full-decode.stderr.txt",
+      "bytes": 204709,
+      "sha256": "339e24ebece9579ce3cf30adbab91b4f994c1fc54974bd3f3ec304ff1b72b15f"
+    },
+    "review": "Selected full-resolution scenes and end sequence reviewed; not every frame. Output DTS warnings retained."
+  },
+  "resource_effect": {
+    "confirmation": {
+      "file": "outputs/continuous-model-20261031/017-holdout-confirmation.png",
+      "bytes": 1719698,
+      "sha256": "8081a632bb6aead1ded409b06f768fa82cd5d290fb433fb20507322ce7aa50b6"
+    },
+    "before_boss": {
+      "file": "outputs/continuous-model-20261031/016-holdout-boss-entry.png",
+      "bytes": 2133665,
+      "sha256": "e59e835eb98d4ee9ed4a126523361fcee5608b3fc866543a27ecbb02d0ac1f3a"
+    },
+    "after_boss": {
+      "file": "outputs/continuous-model-20261031/021-holdout-result-current.png",
+      "bytes": 2126360,
+      "sha256": "a61cba8fa5b9e7822f39a33def6785331a2a87dc7fc0e00d98a66cb62b7eafa0"
+    },
+    "after_home": {
+      "file": "outputs/continuous-model-20261031/023-holdout-post-home-settled.png",
+      "bytes": 2202894,
+      "sha256": "7639d72b877817625f518310060056d160551a65396ba79f0a4f2f8a433089d2"
+    },
+    "confirmation_yuanbao": 0,
+    "yuanbao_before": 8075,
+    "yuanbao_after": 8075,
+    "formal_remaining_before": 10,
+    "formal_remaining_after": 10,
+    "trial_label_before": 19,
+    "trial_label_after": 18,
+    "trial_used": 1,
+    "formal_used": 0,
+    "existing_cards_decomposed": false,
+    "existing_inscriptions_changed": false,
+    "real_money": 0
+  },
+  "independent_review": {
+    "file": "outputs/continuous-model-20261031/trial002-independent-review/audit.public.json",
+    "bytes": 10426,
+    "sha256": "fef5b79f74863e67c51112ec5391116bf5154935b2334b447193915fc099ef8a"
+  },
+  "limits": [
+    "One withheld new RNG tape on the same existing deck/boss, not all modes or combinations.",
+    "No model code, parameters or tape adjusted to pass this outcome; original forecast files remain immutable.",
+    "All game-wide contract gates and formal data Unknown statuses are not automatically promoted."
+  ]
+}

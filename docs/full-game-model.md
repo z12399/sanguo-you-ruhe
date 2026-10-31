@@ -117,3 +117,17 @@ python -m sanguo.game_catalog --manifest evidence/client-resources/runtime-cache
 UI分別顯示基礎832、倍率1.83與總分1524，與原生淨HP差83355分開保存；三個可見標籤不能當精確乘法，server damage→pts公式尚未知。只有一個實場和可見終局約束，尚未取得終局全部內存欄位／逐事件完整對照、保留對局及所有分支驗收，正式29項規則不因此自動升格。本批原始記錄與來源版本均保留，原生core未修改。
 
 此批消耗一次試打：確認窗0元寶，元寶8075及正式挑戰10前後不變，試打20→19。程式版本、各批測試與獨立審核集中於[完整輸入接續收據](../evidence/full-model-live-inputs-20261031.json)。研究模擬器保持運行。優先閉合各模式輸入、裝備／養成邊界、未測互動、保留實戰及計分，再完成最終獨立審核；卡牌分解／熔煉、既有銘文改動及真金付款持續禁止。
+
+### 2026-10-31接續：全配置建立、Def與保留對局
+
+[全配置能力查詢](native-capabilities.md)完成477模板／2134個配置星域、4332次factory（4330非空、2個499 null）、365個裝備／造型、31組Proto98完整召喚候選及245個wrapper目標／型別閘回查。固定引用閉包3890→4119，剩213個ID仍保持未分類，不能稱unused。這批零戰鬥microstep，沒有把建構成功升格效果驗證；非空初始extra的失敗仍使`construction_complete=false`。
+
+獨立審核另修正能力輸出的ABI解碼：原`getArbitrarily`的W0值4294967295其實是signed32的-1，否則會把普通卡誤當萬用條件。v2保留原native來源，只從舊報告派生2500個getter profile，2495個此類sentinel改為-1，反投影W0後與原物件全等。新8項純測試通過、5項native明確跳過，沒有冒稱以新source重跑原矩陣。
+
+[獨立Def Replay](native-def-replay.md)依兩個原始selector欄選擇真正`initPlayersDef`，兩側constructor均false-stats；完整Card64B、BP、SpecialInfo及command保留。6項測試通過，兩場65／59步人工對局及checkpoint重播吻合；普通路由的66個暴露快照對照僅限該fixture。Compete response的HP前處理未套入這條保存後Replay路由，Expedition／Extends仍另待閉合。
+
+[第二場保留對局](../evidence/live-boss-trial002-validation-20261031.json)在取得初始Card／tape後、恢復Auto之前固定完整預測，且`df51168`於終局前同步GitHub。原模型1074個microstep，預測UI19、城牆0／9960329、6次兵法及可見雙方卡AT／HP全部吻合。這是指定相同牌組／魔王的新亂數帶條件預測，沒有把UI當全部terminal VM；原預測不修改，積分4312／1.83／7892另記為伺服器顯示資料。
+
+新[站位解碼](live-battle-snapshot.md)補上原生`Card.position`，和deque索引分開。死亡可先erase列表，回合末才重編position；phase4城牆歸零提前結束時，畫面保留空位。事後用原第二場輸入重跑，1074步完整原trace逐項相等，新增observer讀到呂布deque index0／position1，符合畫面第2格。此欄是事後觀測補充，不回填成原先已預測的站位。
+
+本次第二場再用一次0元寶試打，試打19→18；累計兩次、元寶8075及正式挑戰10不變。新批的版本、獨立審核及驗收界線見[整合收據](../evidence/full-model-coverage-holdout-20261031.json)。全目標仍在持續，未進入推薦。
