@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "kind": "sources",
+  "records": [
+    {
+      "id": "source:boss-owned-trials-20261031:trial-a-video",
+      "title": "魔*曹植試打A：未含結局的部分錄影",
+      "source_type": "battle_record",
+      "url": null,
+      "locator": "outputs/boss-owned-20261031/057-boss-trial-a.mp4",
+      "accessed_at": "2026-10-31T13:09:32+08:00",
+      "published_at": null,
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_trial"
+      },
+      "content_hash": "sha256:a968426d9bf1f99a6771e97aa4656a7b10276ee8606836e49ce2bbe74f0ebac8",
+      "notes": "本批只記28區現行魔王試打錄影可見事件；試打不等於正式挑戰或正式積分。畫面版本0.43.3.18及伺服器沿用既有登入上下文，原capture manifest的APK0.43.3／102保持不變，熱更新及服務端配置未凍結。原片可能含持有者識別，僅留本機；本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private。技術完整解碼不等於完整戰鬥、正常速度全審或遊戲規則Verified。 尾段右下文字由自動變跳過，最後影格179.952933秒仍第5回合；不能稱自動僅發生片外。前段及中段按需seek抽樣，後段加密至約0.25秒；未使用058／061另拍截圖填補片內事件。 完整ffprobe＋FFmpeg threads2、passthrough／demux時間基通過，stderr0、progress=end、dup/drop0，原片與manifest前後hash不變；無音軌。技術報告：outputs/boss-owned-20261031/qa/057-trial-a-technical-ad4498308d42.report.json；manifest：outputs/boss-owned-20261031/057-boss-trial-a.mp4.manifest.json。"
+    },
+    {
+      "id": "source:boss-owned-trials-20261031:trial-b-video",
+      "title": "魔*曹植試打B：未含結局的部分錄影",
+      "source_type": "battle_record",
+      "url": null,
+      "locator": "outputs/boss-owned-20261031/065-boss-trial-b.mp4",
+      "accessed_at": "2026-10-31T13:17:54+08:00",
+      "published_at": null,
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_trial"
+      },
+      "content_hash": "sha256:7b82176803d1582656f2b3cea5cc4c95fc4983ec04cb806c8b688dc51f3cbf6e",
+      "notes": "本批只記28區現行魔王試打錄影可見事件；試打不等於正式挑戰或正式積分。畫面版本0.43.3.18及伺服器沿用既有登入上下文，原capture manifest的APK0.43.3／102保持不變，熱更新及服務端配置未凍結。原片可能含持有者識別，僅留本機；本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private。技術完整解碼不等於完整戰鬥、正常速度全審或遊戲規則Verified。 全片約1秒抽樣175張，開戰／自動切換／早期活動及尾段加密至約0.25秒，另核最後影格179.945344秒仍第11回合；未見結算或返活動頁。未使用064／066另拍截圖填補片內事件。 完整ffprobe＋FFmpeg threads2、passthrough／demux時間基通過，stderr0、progress=end、dup/drop0，原片與manifest前後hash不變；無音軌。技術報告：outputs/boss-owned-20261031/qa/065-trial-b-technical-d7594b01dc9e.report.json；manifest：outputs/boss-owned-20261031/065-boss-trial-b.mp4.manifest.json。"
+    },
+    {
+      "id": "source:boss-owned-trials-20261031:trial-c-video",
+      "title": "魔*曹植試打C：900秒請求、手動查看詳情、未含結局的部分錄影",
+      "source_type": "battle_record",
+      "url": null,
+      "locator": "outputs/boss-owned-20261031/073-boss-trial-c-long.mp4",
+      "accessed_at": "2026-10-31T13:48:23+08:00",
+      "published_at": null,
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_trial"
+      },
+      "content_hash": "sha256:0bddcd3f2d458bc275fe8c945280786617c74e62ac9a09009002b217e6affab3",
+      "notes": "C為第3次試打，確認窗0元寶；不是正式挑戰。此scrcpy原片連續含開戰、手動推進與敵方詳情查看，但末幀仍第9回合，缺結局；不以片外086或後續087補成本片完整戰鬥。source.scope.release為既有畫面0.43.3.18上下文，原manifest維持APK0.43.3／102及boss_trial_inspection操作者標籤。manifest.started_at是host啟動前時間，事件使用原片PTS，不由host時差拼接。原片及另拍圖含持有者識別僅留本機，不轉錄帳密、角色名／ID或跑馬燈玩家；未讀private／操作ADB或AVD。完整解碼只證明媒體技術通過，不是正常速度全審、完整結局或機制Verified。 ffprobe實際899.860667秒、H2641080x1920、17677幀、無音軌；完整FFmpeg threads2/passthrough/demux exit0、stderr0、progress=end、dup/drop0，原片及manifest前後hash不變。技術報告outputs/boss-owned-20261031/qa/073-trial-c-technical-704e32179a94.report.json。"
+    },
+    {
+      "id": "source:boss-owned-trials-20261031:formal-d-video",
+      "title": "魔*曹植長錄影087：含C試打尾段、完整正式挑戰D及E試打前段",
+      "source_type": "battle_record",
+      "url": null,
+      "locator": "outputs/boss-owned-20261031/087-c-tail-and-formal-d-long.mp4",
+      "accessed_at": "2026-10-31T14:10:48+08:00",
+      "published_at": null,
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_mixed_trial_and_formal_challenge"
+      },
+      "content_hash": "sha256:58aed06e80388014db5182aa31a2b01d55d4f15f0b224f93cadae093f05284b7",
+      "notes": "此單一連續原片依序含C試打尾段、正式挑戰D、E試打前段，不把整片標成同一場正式挑戰。D正式觀測只使用原片PTS 283.227400至732.177256秒的戰前頁、載入、開戰、戰鬥、結算及返頁，前段C與後段E不作D事件。source.release來自既有登入畫面0.43.3.18上下文；原manifest保留APK0.43.3／102、操作者scope boss_trial_tail_and_formal_challenge，熱更新／服務端配置未凍結。manifest.started_at為host啟動前時間，不能用host差換算事件PTS。原片可能含持有者識別，僅留本機，本JSON不轉錄帳密、角色名／ID或跑馬燈玩家，未讀private或操作ADB／AVD。ffprobe實際1199.878456秒、H2641080x1920、24042幀、無音軌；完整FFmpeg threads2/passthrough/demux exit0、stderr0、progress=end、dup/drop0，原片及manifest前後hash不變。技術報告outputs/boss-owned-20261031/qa/087-formal-d-technical-71de3d205a05.report.json。媒體技術通過不等於正常速度逐幀全審、機制Verified或個人傷害可計算。"
+    }
+  ]
+}

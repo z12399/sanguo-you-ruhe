@@ -1,0 +1,5405 @@
+{
+  "schema_version": "0.1",
+  "kind": "boss_case_model",
+  "id": "case:boss-28-caozhi-20261031",
+  "prepared_at": "2026-10-31T13:40:45+08:00",
+  "model_stage": "evidence_linked_data_layer_not_calibrated",
+  "scope": {
+    "platform": "android",
+    "release": "0.43.3.18",
+    "server": "28區排眾議",
+    "mode": "boss_trial"
+  },
+  "scope_boundaries": {
+    "ui_release_context_source_id": "source:boss-owned-enemy-20261031:login-context-018",
+    "package": "org.longs.cardgame.google",
+    "apk_version_name": "0.43.3",
+    "apk_version_code": 102,
+    "hot_update_payload": {
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [],
+      "question": "UI版本有上下文，未凍結熱更新及伺服器規則。"
+    },
+    "mode_inheritance": "formation、boss、boss_trial_inspection與boss_battle_current_card_detail來源只作試打資料層上下文。D另以boss_formal_challenge及自己原片區間接入，不建立跨模式規則、結果或費用等價。",
+    "client_download_origin": "APKFab mirror; official Google signing-key identity remains unverified",
+    "client_provenance_document": "docs/international-client-20261030.md",
+    "related_formal_challenge_scope": {
+      "platform": "android",
+      "release": "0.43.3.18",
+      "server": "28區排眾議",
+      "mode": "boss_formal_challenge"
+    }
+  },
+  "provenance": {
+    "input_artifacts": [
+      {
+        "file": "data/claims/boss-owned-enemy-20261031.json",
+        "bytes": 38974,
+        "sha256": "92fddaa89edb24b785965da6fdd2145cd62899b3a063475e100baa63c5225e8d"
+      },
+      {
+        "file": "data/claims/boss-owned-player-20261031.json",
+        "bytes": 81297,
+        "sha256": "9c42e3c7f6f731a21da6830d1e5a47d81b02d359e38c8d630a75a08ea416d9ea"
+      },
+      {
+        "file": "data/entities/boss-owned-enemy-20261031.json",
+        "bytes": 2982,
+        "sha256": "c5d39c8ef36327b59df7389e4a6f8bd55ece46ae6c0e169859230589317bef97"
+      },
+      {
+        "file": "data/entities/boss-owned-player-20261031.json",
+        "bytes": 6429,
+        "sha256": "6bb4952d1708f787c90dd2154ccb2e8ad4edc389c96eb01a44b9d3b15a8ecadc"
+      },
+      {
+        "file": "data/sources/boss-owned-enemy-20261031.json",
+        "bytes": 16742,
+        "sha256": "946fa50abfbc468b6aec1754beb51d3f5d95e6e2931a0f391d5d55e1fdb7045c"
+      },
+      {
+        "file": "data/sources/boss-owned-player-20261031.json",
+        "bytes": 28598,
+        "sha256": "268222a23f44cf469790987b26a2b90b307f81febc54d0631294db13dbb32645"
+      },
+      {
+        "file": "data/sources/boss-owned-trials-20261031.json",
+        "bytes": 6701,
+        "sha256": "34d1c9ac1d1449ff230d023aa3142681a11f17c8ca71904a7dd36c3bd78e2ca4"
+      },
+      {
+        "file": "data/observations/boss-owned-trials-20261031.json",
+        "bytes": 56111,
+        "sha256": "78e94e642aaf8346656a842c3c4c6058935ab39754f7891488707851ca1430f1"
+      },
+      {
+        "file": "data/rules/core.json",
+        "bytes": 11429,
+        "sha256": "96253b3503a72ec93ef79897efd4aeaf5bc27676b0c6f79039d29069603c60b9",
+        "primary_variant": "local_worktree_CRLF",
+        "accepted_byte_variants": [
+          {
+            "variant_id": "local_worktree_CRLF",
+            "bytes": 11429,
+            "sha256": "96253b3503a72ec93ef79897efd4aeaf5bc27676b0c6f79039d29069603c60b9",
+            "line_endings": "CRLF",
+            "verified_source": "local worktree read_bytes; original captured input identity"
+          },
+          {
+            "variant_id": "repository_blob_LF",
+            "bytes": 11027,
+            "sha256": "b422ff76c7b8f4084fe611bd0107784565e26d2ce8f575c42f2a1b5ade9075c7",
+            "line_endings": "LF",
+            "verified_source": "git show :data/rules/core.json stdout bytes"
+          }
+        ],
+        "byte_variant_validation": {
+          "policy": "raw_bytes_must_match_size_and_sha256_of_one_explicitly_listed_variant",
+          "normalization_before_matching_allowed": false,
+          "unlisted_variants": "reject",
+          "top_level_bytes_and_sha256_meaning": "原本採集當時的local_worktree_CRLF身分，保留不變；accepted_byte_variants為本artifact的精確額外接受集合。",
+          "verified_pair_equivalence": {
+            "method": "replace_exactly_the_402_CRLF_pairs_with_LF_then_compare_all_bytes",
+            "local_crlf_pairs": 402,
+            "repository_crlf_pairs": 0,
+            "all_other_bytes_identical": true,
+            "verified_at": "2026-10-31T14:38:43+08:00"
+          }
+        }
+      },
+      {
+        "file": "data/sources/boss-owned-summons-20261031.json",
+        "bytes": 15150,
+        "sha256": "5046e37333e1687d30b9585403d5390e0dc95f600d4674e8b9bef314e544cff8"
+      },
+      {
+        "file": "data/claims/boss-owned-summons-20261031.json",
+        "bytes": 50534,
+        "sha256": "884eb66d43ec6bf469683694bddf752c19c6578ab05a98ac75f295e751b79fdd"
+      },
+      {
+        "file": "data/entities/boss-owned-summons-20261031.json",
+        "bytes": 2239,
+        "sha256": "558df276623ed7bfad1a74eb0c539f7a9d6cdbecac1d1a87e5fee4eb2cb1afe3"
+      },
+      {
+        "file": "data/entities/boss-20261031.json",
+        "bytes": 7068,
+        "sha256": "1e0155dbe83a0f1dedfa2375b099e27d2f456448677d0b304bea5c3faf4c3690"
+      },
+      {
+        "file": "data/claims/boss-owned-inspections-e-20261031.json",
+        "bytes": 39948,
+        "sha256": "035394c294d9261a94550a9dcb2ae731b3f3310397c9ff44079e19b3f5a3fbe8"
+      },
+      {
+        "file": "data/entities/boss-owned-inspections-e-20261031.json",
+        "bytes": 2139,
+        "sha256": "8406c104c417aaa5f57fa66677b1fefc496660831055bf71a069a0bf5b29b431"
+      },
+      {
+        "file": "data/sources/boss-owned-inspections-e-20261031.json",
+        "bytes": 10172,
+        "sha256": "44d4bd42667be13858e0b5cd71e8fc271ec8fffbd6662bc3a8bc3b424144ff61"
+      }
+    ],
+    "raw_media_policy": "原圖／錄影只按正式source定位保留本機；本case不複製媒體或個人識別。",
+    "snapshot_policy": "此case引用建立當時的正式JSON bytes；後續增加C/D來源須另行核對hash與引用，不回寫原capture manifest。"
+  },
+  "deployment": {
+    "player": {
+      "ui_formation_snapshot": {
+        "status": "Reported",
+        "value": {
+          "visible_occupied_slots": 6,
+          "flag_total_display": "133/166",
+          "automatic_control_text": "智能施放"
+        },
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:formation-page-033"
+        ],
+        "value_projection": {
+          "visible_occupied_slots": "/value/visible_occupied_slots",
+          "flag_total_display": "/value/flag_total_display",
+          "automatic_control_text": "/value/automatic_control_text"
+        },
+        "order_interpretation": "只記033畫面格序，實際出場先後未知。"
+      },
+      "owned_slots": [
+        {
+          "display_order": 1,
+          "grid_row": 1,
+          "grid_column": 1,
+          "owned_entity_id": "owned:boss-owned-player-20261031:tongyuan",
+          "official_card_id": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "持有實例未取得官方CardID；不以姓名對接包內ID。"
+          },
+          "name_text": "童淵",
+          "ui_panel": {
+            "status": "Reported",
+            "value": {
+              "panel_context": "owned_instance_snapshot",
+              "name_text": "童淵",
+              "star_count_display": 5,
+              "level_display": 80,
+              "rank_display": "7/8",
+              "rarity_label": "S",
+              "faction_label": "群",
+              "sword_icon_value": 1189,
+              "heart_icon_value": 7775,
+              "hourglass_icon_value": 3,
+              "flag_icon_value": 23,
+              "card_footer_skill_label": "貪狼!",
+              "official_card_id": null,
+              "unmodified_base_values_confirmed": false,
+              "active_modifiers": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-player-20261031:tongyuan-panel"
+            ]
+          },
+          "skill_claim_ids": [
+            "claim:boss-owned-player-20261031:tongyuan-bainiao-text",
+            "claim:boss-owned-player-20261031:tongyuan-chaofeng-text",
+            "claim:boss-owned-player-20261031:tongyuan-qiangsheng-text",
+            "claim:boss-owned-player-20261031:tongyuan-tanlang-text"
+          ],
+          "battle_instance_mapping": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "同名不證明同一持有卡；須以該場連續來源追蹤。"
+          },
+          "battle_current_values": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "本筆是片外面板，不預填該場當前生命／攻擊或隱藏增益。"
+          }
+        },
+        {
+          "display_order": 2,
+          "grid_row": 1,
+          "grid_column": 2,
+          "owned_entity_id": "owned:boss-owned-player-20261031:lvbu",
+          "official_card_id": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "持有實例未取得官方CardID；不以姓名對接包內ID。"
+          },
+          "name_text": "呂布",
+          "ui_panel": {
+            "status": "Reported",
+            "value": {
+              "panel_context": "owned_instance_snapshot",
+              "name_text": "呂布",
+              "star_count_display": 1,
+              "level_display": 70,
+              "rank_display": "6/8",
+              "rarity_label": "S",
+              "faction_label": "群",
+              "sword_icon_value": 1950,
+              "heart_icon_value": 8550,
+              "hourglass_icon_value": 3,
+              "flag_icon_value": 20,
+              "card_footer_skill_label": "幻化!",
+              "official_card_id": null,
+              "unmodified_base_values_confirmed": false,
+              "active_modifiers": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-player-20261031:lvbu-panel"
+            ]
+          },
+          "skill_claim_ids": [
+            "claim:boss-owned-player-20261031:lvbu-wushuang-text",
+            "claim:boss-owned-player-20261031:lvbu-pojun-text",
+            "claim:boss-owned-player-20261031:lvbu-xiuluo-text",
+            "claim:boss-owned-player-20261031:lvbu-huanhua-text"
+          ],
+          "battle_instance_mapping": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "同名不證明同一持有卡；須以該場連續來源追蹤。"
+          },
+          "battle_current_values": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "本筆是片外面板，不預填該場當前生命／攻擊或隱藏增益。"
+          }
+        },
+        {
+          "display_order": 3,
+          "grid_row": 1,
+          "grid_column": 3,
+          "owned_entity_id": "owned:boss-owned-player-20261031:pangde",
+          "official_card_id": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "持有實例未取得官方CardID；不以姓名對接包內ID。"
+          },
+          "name_text": "龐德",
+          "ui_panel": {
+            "status": "Reported",
+            "value": {
+              "panel_context": "owned_instance_snapshot",
+              "name_text": "龐德",
+              "star_count_display": 1,
+              "level_display": 80,
+              "rank_display": "7/8",
+              "rarity_label": "S",
+              "faction_label": "群",
+              "sword_icon_value": 3265,
+              "heart_icon_value": 10585,
+              "hourglass_icon_value": 1,
+              "flag_icon_value": 22,
+              "card_footer_skill_label": "幻化!",
+              "official_card_id": null,
+              "unmodified_base_values_confirmed": false,
+              "active_modifiers": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-player-20261031:pangde-panel"
+            ]
+          },
+          "skill_claim_ids": [
+            "claim:boss-owned-player-20261031:pangde-gushou-text",
+            "claim:boss-owned-player-20261031:pangde-mengjin-text",
+            "claim:boss-owned-player-20261031:pangde-juesi-text",
+            "claim:boss-owned-player-20261031:pangde-huanhua-text"
+          ],
+          "battle_instance_mapping": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "同名不證明同一持有卡；須以該場連續來源追蹤。"
+          },
+          "battle_current_values": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "本筆是片外面板，不預填該場當前生命／攻擊或隱藏增益。"
+          }
+        },
+        {
+          "display_order": 4,
+          "grid_row": 1,
+          "grid_column": 4,
+          "owned_entity_id": "owned:boss-owned-player-20261031:xushu",
+          "official_card_id": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "持有實例未取得官方CardID；不以姓名對接包內ID。"
+          },
+          "name_text": "徐庶",
+          "ui_panel": {
+            "status": "Reported",
+            "value": {
+              "panel_context": "owned_instance_snapshot",
+              "name_text": "徐庶",
+              "star_count_display": 5,
+              "level_display": 70,
+              "rank_display": "6/8",
+              "rarity_label": "S",
+              "faction_label": "蜀",
+              "sword_icon_value": 810,
+              "heart_icon_value": 5590,
+              "hourglass_icon_value": 1,
+              "flag_icon_value": 22,
+              "card_footer_skill_label": "神速",
+              "official_card_id": null,
+              "unmodified_base_values_confirmed": false,
+              "active_modifiers": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-player-20261031:xushu-panel"
+            ]
+          },
+          "skill_claim_ids": [
+            "claim:boss-owned-player-20261031:xushu-jujian-text",
+            "claim:boss-owned-player-20261031:xushu-dongcha-text",
+            "claim:boss-owned-player-20261031:xushu-bamen-text",
+            "claim:boss-owned-player-20261031:xushu-shensu-text"
+          ],
+          "battle_instance_mapping": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "同名不證明同一持有卡；須以該場連續來源追蹤。"
+          },
+          "battle_current_values": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "本筆是片外面板，不預填該場當前生命／攻擊或隱藏增益。"
+          }
+        },
+        {
+          "display_order": 5,
+          "grid_row": 2,
+          "grid_column": 1,
+          "owned_entity_id": "owned:boss-owned-player-20261031:zuoci",
+          "official_card_id": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "持有實例未取得官方CardID；不以姓名對接包內ID。"
+          },
+          "name_text": "左慈",
+          "ui_panel": {
+            "status": "Reported",
+            "value": {
+              "panel_context": "owned_instance_snapshot",
+              "name_text": "左慈",
+              "star_count_display": 3,
+              "level_display": 70,
+              "rank_display": "6/8",
+              "rarity_label": "S",
+              "faction_label": "魏",
+              "sword_icon_value": 1500,
+              "heart_icon_value": 3000,
+              "hourglass_icon_value": 2,
+              "flag_icon_value": 22,
+              "card_footer_skill_label": "幻化!",
+              "official_card_id": null,
+              "unmodified_base_values_confirmed": false,
+              "active_modifiers": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-player-20261031:zuoci-panel"
+            ]
+          },
+          "skill_claim_ids": [
+            "claim:boss-owned-player-20261031:zuoci-huashen-text",
+            "claim:boss-owned-player-20261031:zuoci-xianzhi-text",
+            "claim:boss-owned-player-20261031:zuoci-xinsheng-text",
+            "claim:boss-owned-player-20261031:zuoci-huanhua-text"
+          ],
+          "battle_instance_mapping": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "同名不證明同一持有卡；須以該場連續來源追蹤。"
+          },
+          "battle_current_values": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "本筆是片外面板，不預填該場當前生命／攻擊或隱藏增益。"
+          }
+        },
+        {
+          "display_order": 6,
+          "grid_row": 2,
+          "grid_column": 2,
+          "owned_entity_id": "owned:boss-owned-player-20261031:wenyang",
+          "official_card_id": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "持有實例未取得官方CardID；不以姓名對接包內ID。"
+          },
+          "name_text": "文鴦",
+          "ui_panel": {
+            "status": "Reported",
+            "value": {
+              "panel_context": "owned_instance_snapshot",
+              "name_text": "文鴦",
+              "star_count_display": 5,
+              "level_display": 70,
+              "rank_display": "6/8",
+              "rarity_label": "S",
+              "faction_label": "魏",
+              "sword_icon_value": 920,
+              "heart_icon_value": 3950,
+              "hourglass_icon_value": 4,
+              "flag_icon_value": 24,
+              "card_footer_skill_label": "七殺!",
+              "official_card_id": null,
+              "unmodified_base_values_confirmed": false,
+              "active_modifiers": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-player-20261031:wenyang-panel"
+            ]
+          },
+          "skill_claim_ids": [
+            "claim:boss-owned-player-20261031:wenyang-xixue-text",
+            "claim:boss-owned-player-20261031:wenyang-hengsao-text",
+            "claim:boss-owned-player-20261031:wenyang-yecha-text",
+            "claim:boss-owned-player-20261031:wenyang-qisha-text"
+          ],
+          "battle_instance_mapping": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "同名不證明同一持有卡；須以該場連續來源追蹤。"
+          },
+          "battle_current_values": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "本筆是片外面板，不預填該場當前生命／攻擊或隱藏增益。"
+          }
+        }
+      ],
+      "ui_military_treatise": {
+        "entity_id": "military-treatise:boss-owned-player-20261031:jinghua",
+        "panel": {
+          "status": "Reported",
+          "value": {
+            "page_title": "選擇兵法",
+            "name_text": "淨化",
+            "level_display": 60,
+            "upgrade_cost_display": "0",
+            "function_text": "釋放后100%几率清除全體隊友身上的負面狀態（增傷類除外）",
+            "action_button_text": "卸下",
+            "equipped_status_indicated_by_unequip_button": true,
+            "official_strategy_id": null
+          },
+          "claim_ids": [
+            "claim:boss-owned-player-20261031:jinghua-panel-054"
+          ]
+        }
+      },
+      "full_six_owned_instances_used_in_this_battle": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:formation-page-033"
+        ],
+        "question": "033是一般布陣頁；A/B局部同名卡可見，仍不足以確認全部六張、完整牌序與同一持有實例。"
+      },
+      "actual_entry_order": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:formation-page-033"
+        ],
+        "question": "格序不是已驗證的實際出場先後。"
+      },
+      "inscriptions_runes_and_initial_modifiers": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [],
+        "question": "本case沒有完整的戰鬥初始培養、增益及狀態快照。"
+      },
+      "limited_battle_name_evidence": {
+        "status": "Reported",
+        "value": [
+          "童淵",
+          "龐德"
+        ],
+        "evidence": {
+          "observation_id": "observation:boss-owned-trials-20261031:trial-b-partial",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:trial-b-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_trial"
+          },
+          "event_id": "event:boss-owned-trials:b:round4-cards",
+          "time_range_seconds": [
+            75.945156,
+            76.227
+          ]
+        },
+        "identity_limit": "只確認B片該取樣可見童淵／龐德字樣，未建立全部持有實例對應。"
+      },
+      "additional_limited_battle_name_evidence": [
+        {
+          "status": "Reported",
+          "value": {
+            "friendly_visible_cards_left_to_right": [
+              "童淵",
+              "龐德"
+            ]
+          },
+          "evidence": {
+            "observation_id": "observation:boss-owned-trials-20261031:trial-c-partial",
+            "source_ids": [
+              "source:boss-owned-trials-20261031:trial-c-video",
+              "source:boss-owned-enemy-20261031:login-context-018",
+              "source:boss-owned-enemy-20261031:status-022",
+              "source:boss-owned-enemy-20261031:formation-023",
+              "source:boss-owned-player-20261031:panel-033",
+              "source:boss-owned-player-20261031:panel-054"
+            ],
+            "scope": {
+              "platform": "android",
+              "release": "0.43.3.18",
+              "server": "28區排眾議",
+              "mode": "boss_trial"
+            },
+            "event_id": "event:boss-owned-trials:c:round4",
+            "time_range_seconds": [
+              92.378,
+              93.394
+            ]
+          },
+          "identity_limit": "C片該取樣可見童淵／龐德，不能因此確定033六張全體或全部正常部署。"
+        }
+      ]
+    },
+    "enemy": {
+      "ui_formation_snapshot": {
+        "status": "Reported",
+        "value": {
+          "context": "current_round_enemy_formation_not_owned_cards",
+          "header_text": "魔*曹植",
+          "visible_general_cells": [
+            {
+              "row": 1,
+              "column": 1,
+              "displayed_name": "魔*曹植",
+              "displayed_level": "120",
+              "entity_id": "general:boss-owned-enemy-20261031:server28-mo-caozhi"
+            },
+            {
+              "row": 1,
+              "column": 2,
+              "displayed_name": "曹操",
+              "displayed_level": "200",
+              "entity_id": "general:boss-owned-enemy-20261031:server28-caocao"
+            },
+            {
+              "row": 1,
+              "column": 3,
+              "displayed_name": "曹真",
+              "displayed_level": "200",
+              "entity_id": "general:boss-owned-enemy-20261031:server28-caozhen"
+            }
+          ],
+          "visible_empty_cells": [
+            {
+              "row": 1,
+              "column": 4
+            },
+            {
+              "row": 2,
+              "column": 1
+            },
+            {
+              "row": 2,
+              "column": 2
+            },
+            {
+              "row": 2,
+              "column": 3
+            },
+            {
+              "row": 2,
+              "column": 4
+            }
+          ],
+          "displayed_military_treatise": {
+            "name": "雷暴",
+            "level": "45",
+            "entity_id": "strategy:boss-owned-enemy-20261031:server28-leibao"
+          },
+          "actual_battle_entry_order": null
+        },
+        "claim_ids": [
+          "claim:boss-owned-enemy-20261031:enemy-formation"
+        ]
+      },
+      "roster": [
+        {
+          "general_entity_id": "general:boss-owned-enemy-20261031:server28-mo-caozhi",
+          "name_text": "魔*曹植",
+          "official_card_id": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [
+              "claim:boss-owned-enemy-20261031:mo-caozhi-official-id"
+            ],
+            "question": "開戰前敵方UI未取得CardID；姓名、數值與包內param不是已驗證映射。"
+          },
+          "ui_panel": {
+            "status": "Reported",
+            "value": {
+              "panel_context": "current_round_enemy_details_not_owned_or_catalogue",
+              "displayed_name": "魔*曹植",
+              "displayed_faction": "魏",
+              "displayed_quality": "S",
+              "visible_bright_stars": 5,
+              "displayed_level": "120",
+              "displayed_tier": "1/8",
+              "displayed_values_by_icon": {
+                "sword": "1300",
+                "heart": "1000000000",
+                "hourglass": "5",
+                "flag": "30"
+              }
+            },
+            "claim_ids": [
+              "claim:boss-owned-enemy-20261031:mo-caozhi-panel"
+            ]
+          },
+          "skill_claim_ids": [
+            "claim:boss-owned-enemy-20261031:mo-caozhi-jumo-text",
+            "claim:boss-owned-enemy-20261031:mo-caozhi-lijian-text",
+            "claim:boss-owned-enemy-20261031:mo-caozhi-lianshan-text",
+            "claim:boss-owned-enemy-20261031:mo-caozhi-qibu-text",
+            "claim:boss-owned-enemy-20261031:mo-caozhi-zhaocong-text",
+            "claim:boss-owned-enemy-20261031:mo-caozhi-kuangcheng-text"
+          ],
+          "battle_instance_mapping": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "敵方預覽與場上實例尚需逐段追蹤。"
+          },
+          "battle_current_values": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "不以預覽詳情頁或BossInfo.baseHP代填場上卡片當前值。"
+          }
+        },
+        {
+          "general_entity_id": "general:boss-owned-enemy-20261031:server28-caocao",
+          "name_text": "曹操",
+          "official_card_id": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [
+              "claim:boss-owned-enemy-20261031:caocao-official-id"
+            ],
+            "question": "開戰前敵方UI未取得CardID；姓名、數值與包內param不是已驗證映射。"
+          },
+          "ui_panel": {
+            "status": "Reported",
+            "value": {
+              "panel_context": "current_round_enemy_details_not_owned_or_catalogue",
+              "displayed_name": "曹操",
+              "displayed_faction": "魏",
+              "displayed_quality": "S",
+              "visible_bright_stars": 5,
+              "displayed_level": "200",
+              "displayed_tier": "1/8",
+              "displayed_values_by_icon": {
+                "sword": "2633",
+                "heart": "17900",
+                "hourglass": "3",
+                "flag": "20"
+              }
+            },
+            "claim_ids": [
+              "claim:boss-owned-enemy-20261031:caocao-panel"
+            ]
+          },
+          "skill_claim_ids": [
+            "claim:boss-owned-enemy-20261031:caocao-zhugong5-text",
+            "claim:boss-owned-enemy-20261031:caocao-yitian5-text",
+            "claim:boss-owned-enemy-20261031:caocao-jianxiong5-text"
+          ],
+          "battle_instance_mapping": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "敵方預覽與場上實例尚需逐段追蹤。"
+          },
+          "battle_current_values": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "不以預覽詳情頁或BossInfo.baseHP代填場上卡片當前值。"
+          }
+        },
+        {
+          "general_entity_id": "general:boss-owned-enemy-20261031:server28-caozhen",
+          "name_text": "曹真",
+          "official_card_id": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [
+              "claim:boss-owned-enemy-20261031:caozhen-official-id"
+            ],
+            "question": "開戰前敵方UI未取得CardID；姓名、數值與包內param不是已驗證映射。"
+          },
+          "ui_panel": {
+            "status": "Reported",
+            "value": {
+              "panel_context": "current_round_enemy_details_not_owned_or_catalogue",
+              "displayed_name": "曹真",
+              "displayed_faction": "魏",
+              "displayed_quality": "A",
+              "visible_bright_stars": 4,
+              "displayed_level": "200",
+              "displayed_tier": "1/8",
+              "displayed_values_by_icon": {
+                "sword": "1354",
+                "heart": "13700",
+                "hourglass": "3",
+                "flag": "15"
+              }
+            },
+            "claim_ids": [
+              "claim:boss-owned-enemy-20261031:caozhen-panel"
+            ]
+          },
+          "skill_claim_ids": [
+            "claim:boss-owned-enemy-20261031:caozhen-hushou4-text",
+            "claim:boss-owned-enemy-20261031:caozhen-sidi4-text",
+            "claim:boss-owned-enemy-20261031:caozhen-gedang4-text"
+          ],
+          "battle_instance_mapping": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "敵方預覽與場上實例尚需逐段追蹤。"
+          },
+          "battle_current_values": {
+            "status": "Unknown",
+            "value": null,
+            "claim_ids": [],
+            "question": "不以預覽詳情頁或BossInfo.baseHP代填場上卡片當前值。"
+          }
+        }
+      ],
+      "ui_military_treatise": {
+        "entity_id": "strategy:boss-owned-enemy-20261031:server28-leibao",
+        "panel": {
+          "status": "Reported",
+          "value": {
+            "panel_context": "current_round_enemy_military_treatise",
+            "displayed_name": "雷暴",
+            "displayed_level": "45",
+            "description_text": "對全體敵人造成832點法術傷害"
+          },
+          "claim_ids": [
+            "claim:boss-owned-enemy-20261031:leibao-panel-text"
+          ]
+        },
+        "official_strategy_id": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-enemy-20261031:leibao-official-id"
+          ],
+          "question": "未取得官方兵法ID。"
+        }
+      },
+      "actual_entry_order": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-enemy-20261031:enemy-formation"
+        ],
+        "question": "畫面位置不直接等於正常出場或召喚排序。"
+      }
+    }
+  },
+  "separate_value_domains": {
+    "out_of_battle_ui_card_panels": "見deployment；保留圖示原值。新增battle_current_detail_inspections是另一時點域，不覆蓋片外面板，也不當出生／base值。",
+    "battle_hud_hero_or_wall_heart_samples": [
+      {
+        "status": "Reported",
+        "evidence": {
+          "observation_id": "observation:boss-owned-trials-20261031:trial-b-partial",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:trial-b-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_trial"
+          },
+          "event_id": "event:boss-owned-trials:b:round1",
+          "time_range_seconds": [
+            13.712333,
+            14.026378
+          ]
+        },
+        "value": {
+          "enemy_top_heart_value": 9999999,
+          "friendly_bottom_heart_value": 45000,
+          "round_label": "第1回合"
+        },
+        "semantic_assignment": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [],
+          "question": "心形HUD分別對應角色、城牆、模式生命或共享生命的精確關係仍未驗證；不當單張魔王卡HP。"
+        }
+      }
+    ],
+    "battle_card_current_samples": [
+      {
+        "status": "Reported",
+        "evidence": {
+          "observation_id": "observation:boss-owned-trials-20261031:trial-b-partial",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:trial-b-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_trial"
+          },
+          "event_id": "event:boss-owned-trials:b:round4-cards",
+          "time_range_seconds": [
+            75.945156,
+            76.227
+          ]
+        },
+        "value": [
+          {
+            "name_text": "童淵",
+            "sword_icon_value": 1189,
+            "heart_icon_value": 7775
+          },
+          {
+            "name_text": "龐德",
+            "sword_icon_value": 3265,
+            "heart_icon_value": 10585
+          }
+        ],
+        "readable_values_sample_seconds": 76.227,
+        "instance_mapping": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [],
+          "question": "只依片內姓名及圖示值記錄，不因與033數值相同而確認六張持有卡全體或唯一實例。"
+        },
+        "inferred_damage_or_skill_cause": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [],
+          "question": "同幀兩卡可見，不從位置或HP／AT一致推導先後及技能觸發鏈。"
+        }
+      }
+    ],
+    "current_battle_state": {
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [],
+      "question": "兩個跨時點樣本不構成同一完整初始狀態或全戰鬥狀態。"
+    },
+    "hud_to_card_hp_mapping": {
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:mo-caozhi-panel",
+        "claim:boss-owned-summons-20261031:caozhi-current-panel-082",
+        "claim:boss-owned-summons-20261031:caozhi-heart-display-change-cause"
+      ],
+      "question": "預覽heart=1000000000；077/082場上或詳情heart=1000001024；077/083上方HUDheart=9965599。三個欄位域及不同時點分開，差異原因未知。"
+    },
+    "activity_total_damage_label": {
+      "status": "Reported",
+      "value": {
+        "label": "總傷害",
+        "displayed_text": "192501345"
+      },
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:total-damage-label-text"
+      ]
+    },
+    "activity_total_damage_attribution": {
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:total-damage-label-attribution"
+      ],
+      "question": "不將192501345分配為本研究角色傷害、共享HP或個人結算值。"
+    },
+    "packaged_param_and_base_hp_to_live_mapping": {
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [],
+      "question": "BossInfo/CardBaseInfo/Battle原字段與當前UI、HUD、場上instance無已驗證的一對一映射；不靠param或姓名補官方ID。"
+    },
+    "battle_hud_level_and_label_context": {
+      "status": "Reported",
+      "value": {
+        "enemy_name_text": "魔*曹植",
+        "enemy_hud_level_display": 60,
+        "enemy_top_heart_value": 9999999,
+        "friendly_bottom_heart_value": 45000,
+        "friendly_hud_level_display": 76,
+        "enemy_treatise_label": "雷暴",
+        "enemy_treatise_level_display": 45,
+        "friendly_treatise_label": "淨化",
+        "friendly_treatise_level_display": 60
+      },
+      "evidence": {
+        "observation_id": "observation:boss-owned-trials-20261031:trial-b-partial",
+        "source_ids": [
+          "source:boss-owned-trials-20261031:trial-b-video",
+          "source:boss-owned-enemy-20261031:login-context-018",
+          "source:boss-owned-enemy-20261031:status-022",
+          "source:boss-owned-enemy-20261031:formation-023",
+          "source:boss-owned-player-20261031:panel-033",
+          "source:boss-owned-player-20261031:panel-054"
+        ],
+        "scope": {
+          "platform": "android",
+          "release": "0.43.3.18",
+          "server": "28區排眾議",
+          "mode": "boss_trial"
+        },
+        "json_pointer": "/initial_state/first_readable_battle_hud",
+        "time_range_seconds": null
+      },
+      "notes": "沿用正式initial_state首個可讀HUD上下文；原節點未給精確相對時間，不倒填到其它事件。"
+    },
+    "battle_current_detail_inspections": [
+      {
+        "viewed_general_entity_id": "general:boss-owned-summons-20261031:trial-c-viewed-hubaoqi",
+        "collection_context": "trial_C_independent_still_card_inspection_not_video_event",
+        "current_detail_panel": {
+          "status": "Reported",
+          "value": {
+            "panel_context": "battle_current_enemy_details",
+            "battle_round_display": 7,
+            "name_text": "虎豹騎",
+            "level_display": 200,
+            "quality_display": "B",
+            "faction_display": "魏",
+            "bright_star_count": 3,
+            "rank_display": "1/8",
+            "values_by_icon": {
+              "sword": {
+                "value": 1245,
+                "color": "blue"
+              },
+              "heart": {
+                "value": 14487,
+                "color": "blue"
+              },
+              "hourglass": {
+                "value": 3,
+                "color": "white"
+              },
+              "flag": {
+                "value": 10,
+                "color": "white"
+              }
+            },
+            "operator_reported_target_left_index": 3,
+            "target_mapping_basis": "主代理點擊位置回報；單張詳情截圖不能獨立證明對應的場上實例",
+            "official_card_id": null,
+            "battle_unit_instance_id": null,
+            "unmodified_birth_values_confirmed": false,
+            "active_modifiers": null
+          },
+          "claim_ids": [
+            "claim:boss-owned-summons-20261031:hubaoqi-current-panel"
+          ]
+        },
+        "skill_detail_texts": [
+          {
+            "status": "Reported",
+            "value": {
+              "panel_context": "battle_current_enemy_details",
+              "battle_round_display": 7,
+              "skill_label": "鐵騎3",
+              "level_suffix_display": 3,
+              "category_text": "主動",
+              "description_text": "對3個敵人造成200點法術傷害，並15%几率昏迷1回合",
+              "text_complete_visible": true,
+              "official_skill_id": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-summons-20261031:hubaoqi-tieqi3-text"
+            ]
+          },
+          {
+            "status": "Reported",
+            "value": {
+              "panel_context": "battle_current_enemy_details",
+              "battle_round_display": 7,
+              "skill_label": "軍威3",
+              "level_suffix_display": 3,
+              "category_text": "光環",
+              "description_text": "增加場上全體己方卡牌500點生命上限",
+              "text_complete_visible": true,
+              "official_skill_id": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-summons-20261031:hubaoqi-junwei3-text"
+            ]
+          },
+          {
+            "status": "Reported",
+            "value": {
+              "panel_context": "battle_current_enemy_details",
+              "battle_round_display": 7,
+              "skill_label": "殺氣3",
+              "level_suffix_display": 3,
+              "category_text": "主動",
+              "description_text": "自身每回合增加攻擊100點",
+              "text_complete_visible": true,
+              "official_skill_id": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-summons-20261031:hubaoqi-shaqi3-text"
+            ]
+          }
+        ],
+        "generation_origin": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-summons-20261031:hubaoqi-generation-origin"
+          ]
+        },
+        "birth_attributes": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-summons-20261031:hubaoqi-birth-attributes"
+          ]
+        },
+        "unmodified_base_values": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-summons-20261031:hubaoqi-birth-attributes"
+          ],
+          "question": "檢視時可能已有傷害、光環、增益或回合效果，不能反推無增益基底。"
+        },
+        "battle_instance_mapping": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-summons-20261031:hubaoqi-generation-origin"
+          ],
+          "question": "general是這次可見卡片的研究識別；未取得battle_unit_instance_id，不依同名或點擊位置保證唯一對應。"
+        },
+        "relative_video_time_mapping": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [],
+          "question": "正式C片已有相同姓名與可讀數值的獨立詳情窗口，見related_video_detail_sample；077–085每張獨立截圖與精確影片frame仍未逐bytes匹配，不以host時差定位。"
+        },
+        "same_name_instance_equivalence": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-summons-20261031:hubaoqi-same-name-instance-equivalence"
+          ]
+        },
+        "related_video_detail_sample": {
+          "status": "Reported",
+          "value": {
+            "name_text": "虎豹騎",
+            "battle_round_display": 7,
+            "panel_level_display": 200,
+            "sword_icon_value": 1245,
+            "heart_icon_value": 14487,
+            "context_claim_id": "claim:boss-owned-summons-20261031:hubaoqi-current-panel"
+          },
+          "evidence": {
+            "observation_id": "observation:boss-owned-trials-20261031:trial-c-partial",
+            "source_ids": [
+              "source:boss-owned-trials-20261031:trial-c-video",
+              "source:boss-owned-enemy-20261031:login-context-018",
+              "source:boss-owned-enemy-20261031:status-022",
+              "source:boss-owned-enemy-20261031:formation-023",
+              "source:boss-owned-player-20261031:panel-033",
+              "source:boss-owned-player-20261031:panel-054"
+            ],
+            "scope": {
+              "platform": "android",
+              "release": "0.43.3.18",
+              "server": "28區排眾議",
+              "mode": "boss_trial"
+            },
+            "event_id": "event:boss-owned-trials:c:hubaoqi-detail",
+            "time_range_seconds": [
+              380.444,
+              385.4625
+            ]
+          }
+        }
+      },
+      {
+        "viewed_general_entity_id": "general:boss-owned-summons-20261031:trial-c-viewed-dianwei",
+        "collection_context": "trial_C_independent_still_card_inspection_not_video_event",
+        "current_detail_panel": {
+          "status": "Reported",
+          "value": {
+            "panel_context": "battle_current_enemy_details",
+            "battle_round_display": 7,
+            "name_text": "典韋",
+            "level_display": 120,
+            "quality_display": "S",
+            "faction_display": "魏",
+            "bright_star_count": 5,
+            "rank_display": "1/8",
+            "values_by_icon": {
+              "sword": {
+                "value": 1066,
+                "color": "red"
+              },
+              "heart": {
+                "value": 12350,
+                "color": "blue"
+              },
+              "hourglass": {
+                "value": 3,
+                "color": "white"
+              },
+              "flag": {
+                "value": 20,
+                "color": "white"
+              }
+            },
+            "operator_reported_target_left_index": 5,
+            "target_mapping_basis": "主代理點擊位置回報；單張詳情截圖不能獨立證明對應的場上實例",
+            "official_card_id": null,
+            "battle_unit_instance_id": null,
+            "unmodified_birth_values_confirmed": false,
+            "active_modifiers": null
+          },
+          "claim_ids": [
+            "claim:boss-owned-summons-20261031:dianwei-current-panel"
+          ]
+        },
+        "skill_detail_texts": [
+          {
+            "status": "Reported",
+            "value": {
+              "panel_context": "battle_current_enemy_details",
+              "battle_round_display": 7,
+              "skill_label": "強襲5",
+              "level_suffix_display": 5,
+              "category_text": "將緣-被動",
+              "description_text": "有另外魏國隊友在場時，攻擊敵方武將提高50%攻擊力，若魏國隊友數量達到2個則效果額外觸發1次",
+              "text_complete_visible": true,
+              "official_skill_id": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-summons-20261031:dianwei-qiangxi5-text"
+            ]
+          },
+          {
+            "status": "Reported",
+            "value": {
+              "panel_context": "battle_current_enemy_details",
+              "battle_round_display": 7,
+              "skill_label": "虎衛5",
+              "level_suffix_display": 5,
+              "category_text": "將緣",
+              "description_text": "己方曹操在場時觸發，自身恢復4500點生命",
+              "text_complete_visible": true,
+              "official_skill_id": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-summons-20261031:dianwei-huwei5-text"
+            ]
+          },
+          {
+            "status": "Reported",
+            "value": {
+              "panel_context": "battle_current_enemy_details",
+              "battle_round_display": 7,
+              "skill_label": "惡來5",
+              "level_suffix_display": 5,
+              "category_text": "被動",
+              "description_text": "典韋專屬技，每死亡1個敵人，自身增加300點攻擊和1000點生命上限；且附帶天罡效果",
+              "text_complete_visible": true,
+              "official_skill_id": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-summons-20261031:dianwei-elai5-text"
+            ]
+          }
+        ],
+        "generation_origin": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-summons-20261031:dianwei-generation-origin"
+          ]
+        },
+        "birth_attributes": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-summons-20261031:dianwei-birth-attributes"
+          ]
+        },
+        "unmodified_base_values": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-summons-20261031:dianwei-birth-attributes"
+          ],
+          "question": "檢視時可能已有傷害、光環、增益或回合效果，不能反推無增益基底。"
+        },
+        "battle_instance_mapping": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-summons-20261031:dianwei-generation-origin"
+          ],
+          "question": "general是這次可見卡片的研究識別；未取得battle_unit_instance_id，不依同名或點擊位置保證唯一對應。"
+        },
+        "relative_video_time_mapping": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [],
+          "question": "正式C片已有相同姓名與可讀數值的獨立詳情窗口，見related_video_detail_sample；077–085每張獨立截圖與精確影片frame仍未逐bytes匹配，不以host時差定位。"
+        },
+        "related_video_detail_sample": {
+          "status": "Reported",
+          "value": {
+            "name_text": "典韋",
+            "battle_round_display": 7,
+            "panel_level_display": 120,
+            "sword_icon_value": 1066,
+            "heart_icon_value": 12350,
+            "context_claim_id": "claim:boss-owned-summons-20261031:dianwei-current-panel"
+          },
+          "evidence": {
+            "observation_id": "observation:boss-owned-trials-20261031:trial-c-partial",
+            "source_ids": [
+              "source:boss-owned-trials-20261031:trial-c-video",
+              "source:boss-owned-enemy-20261031:login-context-018",
+              "source:boss-owned-enemy-20261031:status-022",
+              "source:boss-owned-enemy-20261031:formation-023",
+              "source:boss-owned-player-20261031:panel-033",
+              "source:boss-owned-player-20261031:panel-054"
+            ],
+            "scope": {
+              "platform": "android",
+              "release": "0.43.3.18",
+              "server": "28區排眾議",
+              "mode": "boss_trial"
+            },
+            "event_id": "event:boss-owned-trials:c:dianwei-detail",
+            "time_range_seconds": [
+              467.577,
+              477.828467
+            ]
+          }
+        }
+      },
+      {
+        "viewed_general_entity_id": "general:boss-owned-summons-20261031:trial-c-viewed-qingzhoubing",
+        "collection_context": "trial_C_independent_still_card_inspection_not_video_event",
+        "current_detail_panel": {
+          "status": "Reported",
+          "value": {
+            "panel_context": "battle_current_enemy_details",
+            "battle_round_display": 8,
+            "name_text": "青州兵",
+            "level_display": 120,
+            "quality_display": "B",
+            "faction_display": "魏",
+            "bright_star_count": 3,
+            "rank_display": "1/8",
+            "values_by_icon": {
+              "sword": {
+                "value": 482,
+                "color": "white"
+              },
+              "heart": {
+                "value": 64,
+                "color": "red"
+              },
+              "hourglass": {
+                "value": 2,
+                "color": "white"
+              },
+              "flag": {
+                "value": 10,
+                "color": "white"
+              }
+            },
+            "operator_reported_target_left_index": 5,
+            "target_mapping_basis": "主代理回報點敵方右端即左起第5張；單張詳情圖不能獨立證明場上instance對應",
+            "official_card_id": null,
+            "battle_unit_instance_id": null,
+            "unmodified_birth_values_confirmed": false,
+            "active_modifiers": null
+          },
+          "claim_ids": [
+            "claim:boss-owned-summons-20261031:qingzhoubing-current-panel"
+          ]
+        },
+        "skill_detail_texts": [
+          {
+            "status": "Reported",
+            "value": {
+              "panel_context": "battle_current_enemy_details",
+              "battle_round_display": 8,
+              "skill_label": "恐襲3",
+              "level_suffix_display": 3,
+              "category_text": "主動",
+              "description_text": "消耗自身99%當前生命，對1個敵人造成120%消耗值法術傷害（單次傷害上限值6000）",
+              "text_complete_visible": true,
+              "official_skill_id": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-summons-20261031:qingzhoubing-kongxi3-text"
+            ]
+          },
+          {
+            "status": "Reported",
+            "value": {
+              "panel_context": "battle_current_enemy_details",
+              "battle_round_display": 8,
+              "skill_label": "假死3",
+              "level_suffix_display": 3,
+              "category_text": "被動",
+              "description_text": "受到致死傷害時立即恢復1500點生命，並該回合不會死亡（每次上場只能觸發1次）",
+              "text_complete_visible": true,
+              "official_skill_id": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-summons-20261031:qingzhoubing-jiasi3-text"
+            ]
+          },
+          {
+            "status": "Reported",
+            "value": {
+              "panel_context": "battle_current_enemy_details",
+              "battle_round_display": 8,
+              "skill_label": "自爆3",
+              "level_suffix_display": 3,
+              "category_text": "被動",
+              "description_text": "進入墓地時對生命最低敵人造成1400點法術傷害",
+              "text_complete_visible": true,
+              "official_skill_id": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-summons-20261031:qingzhoubing-zibao3-text"
+            ]
+          }
+        ],
+        "generation_origin": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-summons-20261031:qingzhoubing-generation-origin"
+          ]
+        },
+        "birth_attributes": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-summons-20261031:qingzhoubing-birth-attributes"
+          ]
+        },
+        "unmodified_base_values": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-summons-20261031:qingzhoubing-birth-attributes"
+          ],
+          "question": "檢視時可能已有傷害、光環、增益或回合效果，不能反推無增益基底。"
+        },
+        "battle_instance_mapping": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-summons-20261031:qingzhoubing-generation-origin"
+          ],
+          "question": "general是這次可見卡片的研究識別；未取得battle_unit_instance_id，不依同名或點擊位置保證唯一對應。"
+        },
+        "relative_video_time_mapping": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [],
+          "question": "正式C片已有相同姓名與可讀數值的獨立詳情窗口，見related_video_detail_sample；077–085每張獨立截圖與精確影片frame仍未逐bytes匹配，不以host時差定位。"
+        },
+        "related_video_detail_sample": {
+          "status": "Reported",
+          "value": {
+            "name_text": "青州兵",
+            "battle_round_display": 8,
+            "panel_level_display": 120,
+            "sword_icon_value": 482,
+            "heart_icon_value": 64,
+            "context_claim_id": "claim:boss-owned-summons-20261031:qingzhoubing-current-panel"
+          },
+          "evidence": {
+            "observation_id": "observation:boss-owned-trials-20261031:trial-c-partial",
+            "source_ids": [
+              "source:boss-owned-trials-20261031:trial-c-video",
+              "source:boss-owned-enemy-20261031:login-context-018",
+              "source:boss-owned-enemy-20261031:status-022",
+              "source:boss-owned-enemy-20261031:formation-023",
+              "source:boss-owned-player-20261031:panel-033",
+              "source:boss-owned-player-20261031:panel-054"
+            ],
+            "scope": {
+              "platform": "android",
+              "release": "0.43.3.18",
+              "server": "28區排眾議",
+              "mode": "boss_trial"
+            },
+            "event_id": "event:boss-owned-trials:c:qingzhoubing-detail",
+            "time_range_seconds": [
+              821.694,
+              832.047111
+            ]
+          }
+        }
+      }
+    ],
+    "battle_current_boss_detail_inspection": {
+      "general_entity_id": "general:boss-owned-enemy-20261031:server28-mo-caozhi",
+      "current_detail_panel": {
+        "status": "Reported",
+        "value": {
+          "panel_context": "battle_current_enemy_details",
+          "battle_round_display": 7,
+          "name_text": "魔*曹植",
+          "level_display": 120,
+          "quality_display": "S",
+          "faction_display": "魏",
+          "bright_star_count": 5,
+          "rank_display": "1/8",
+          "values_by_icon": {
+            "sword": {
+              "value": 1300,
+              "color": "white"
+            },
+            "heart": {
+              "value": 1000001024,
+              "color": "blue"
+            },
+            "hourglass": {
+              "value": 5,
+              "color": "white"
+            },
+            "flag": {
+              "value": 30,
+              "color": "white"
+            }
+          },
+          "operator_reported_target_left_index": 1,
+          "target_mapping_basis": "主代理點擊位置回報；單張詳情截圖不能獨立證明對應的場上實例",
+          "official_card_id": null,
+          "battle_unit_instance_id": null,
+          "unmodified_birth_values_confirmed": false,
+          "active_modifiers": null
+        },
+        "claim_ids": [
+          "claim:boss-owned-summons-20261031:caozhi-current-panel-082"
+        ]
+      },
+      "prebattle_to_current_heart_change_cause": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-summons-20261031:caozhi-heart-display-change-cause"
+        ]
+      },
+      "birth_or_base_value": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-summons-20261031:caozhi-heart-display-change-cause"
+        ],
+        "question": "082是第7回合檢視的當下值，並非出生或無增益值。"
+      },
+      "battle_instance_mapping": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [],
+        "question": "不可只用詳情截圖／操作者點擊位置重建整段場上instance連續身份。"
+      },
+      "related_video_detail_sample": {
+        "status": "Reported",
+        "value": {
+          "name_text": "魔*曹植",
+          "battle_round_display": 7,
+          "panel_level_display": 120,
+          "sword_icon_value": 1300,
+          "heart_icon_value": 1000001024,
+          "context_claim_id": "claim:boss-owned-summons-20261031:caozhi-current-panel-082"
+        },
+        "evidence": {
+          "observation_id": "observation:boss-owned-trials-20261031:trial-c-partial",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:trial-c-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_trial"
+          },
+          "event_id": "event:boss-owned-trials:c:caozhi-detail",
+          "time_range_seconds": [
+            569.313,
+            575.4781
+          ]
+        }
+      }
+    },
+    "battle_inspection_field_snapshots": [
+      {
+        "status": "Reported",
+        "value": {
+          "round_label": "第6回合",
+          "operator_reported_phase": "第6至7回合動畫期間",
+          "enemy_visible_cards_left_to_right": [
+            "魔*曹植",
+            "曹真",
+            "虎豹騎",
+            "虎豹騎",
+            "典韋"
+          ],
+          "visible_same_name_hubaoqi_count": 2,
+          "hubaoqi_visible_cells": [
+            {
+              "left_index": 3,
+              "sword_icon_value": 1145,
+              "sword_value_color": "white",
+              "heart_icon_value": 14487,
+              "heart_value_color": "blue"
+            },
+            {
+              "left_index": 4,
+              "sword_icon_value": 1145,
+              "sword_value_color": "white",
+              "heart_icon_value": 14487,
+              "heart_value_color": "blue"
+            }
+          ],
+          "enemy_top_hud": {
+            "name_text": "魔*曹植",
+            "level_display": 60,
+            "heart_icon_value": 9965599
+          },
+          "friendly_bottom_hud": {
+            "level_display": 76,
+            "heart_icon_value": 45000
+          },
+          "enemy_first_card": {
+            "name_text": "魔*曹植",
+            "sword_icon_value": 1300,
+            "sword_value_color": "white",
+            "heart_icon_value": 1000001024,
+            "heart_value_color": "blue"
+          },
+          "right_control_text": "自動",
+          "actual_entry_order": null,
+          "summon_cause": null
+        },
+        "claim_ids": [
+          "claim:boss-owned-summons-20261031:battlefield-context-077"
+        ]
+      },
+      {
+        "status": "Reported",
+        "value": {
+          "round_label": "第8回合",
+          "enemy_visible_cards_left_to_right": [
+            "魔*曹植",
+            "曹真",
+            "虎豹騎",
+            "虎豹騎",
+            "青州兵"
+          ],
+          "enemy_rightmost_card": {
+            "left_index": 5,
+            "name_text": "青州兵",
+            "sword_icon_value": 482,
+            "sword_value_color": "white",
+            "heart_icon_value": 64,
+            "heart_value_color": "red"
+          },
+          "enemy_top_hud": {
+            "name_text": "魔*曹植",
+            "level_display": 60,
+            "heart_icon_value": 9965599
+          },
+          "friendly_bottom_hud": {
+            "level_display": 76,
+            "heart_icon_value": 43655
+          },
+          "right_control_text": "自動",
+          "generation_cause": null
+        },
+        "claim_ids": [
+          "claim:boss-owned-summons-20261031:battlefield-context-083"
+        ]
+      }
+    ],
+    "battle_current_modifier_stacking": {
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-summons-20261031:battle-modifier-stacking"
+      ]
+    },
+    "trial_e_current_card_inspections": [
+      {
+        "viewed_general_entity_id": "general:boss-owned-inspections-e-20261031:trial-e-viewed-friendly-xiahouba",
+        "observed_side": "friendly",
+        "collection_context": "trial_E_independent_stills_not_D087_video_events",
+        "presence": {
+          "status": "Reported",
+          "value": {
+            "round_label": "第11回合",
+            "side": "friendly",
+            "visible_row": "friendly_front_row",
+            "left_index": 4,
+            "name_text": "夏侯霸",
+            "sword_icon_value": 2253,
+            "sword_value_color": "white",
+            "heart_icon_value": 8738,
+            "heart_value_color": "white",
+            "right_control_text": "自動",
+            "speed_label": "x2",
+            "generation_cause": null,
+            "battle_unit_instance_id": null
+          },
+          "claim_ids": [
+            "claim:boss-owned-inspections-e-20261031:friendly-presence-117"
+          ]
+        },
+        "current_detail_panel": {
+          "status": "Reported",
+          "value": {
+            "panel_context": "battle_current_friendly_details",
+            "battle_round_display": 11,
+            "side": "friendly",
+            "name_text": "夏侯霸",
+            "level_display": 120,
+            "quality_display": "A",
+            "faction_display": "魏",
+            "bright_star_count": 4,
+            "rank_display": "1/8",
+            "values_by_icon": {
+              "sword": {
+                "value": 2253,
+                "color": "white"
+              },
+              "heart": {
+                "value": 8738,
+                "color": "white"
+              },
+              "hourglass": {
+                "value": 4,
+                "color": "white"
+              },
+              "flag": {
+                "value": 15,
+                "color": "white"
+              }
+            },
+            "contextual_target_left_index": 4,
+            "target_mapping_basis": "117圖友方左起第4張可見同名同值；118/119為後續詳情，尚未建立連續影片的唯一實例映射",
+            "official_card_id": null,
+            "battle_unit_instance_id": null,
+            "owned_instance_id": null,
+            "unmodified_birth_values_confirmed": false,
+            "active_modifiers": null
+          },
+          "claim_ids": [
+            "claim:boss-owned-inspections-e-20261031:friendly-xiahouba-current-panel"
+          ]
+        },
+        "skill_detail_texts": [
+          {
+            "status": "Reported",
+            "value": {
+              "panel_context": "battle_current_friendly_details",
+              "battle_round_display": 11,
+              "side": "friendly",
+              "skill_label": "斬馬4",
+              "level_suffix_display": 4,
+              "category_text": "被動",
+              "description_text": "忽視敵人所有物理減傷和閃避技能，並攻擊該類敵人時攻擊額外提升60%",
+              "text_complete_visible": true,
+              "official_skill_id": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-inspections-e-20261031:xiahouba-zhanma4-text"
+            ]
+          },
+          {
+            "status": "Reported",
+            "value": {
+              "panel_context": "battle_current_friendly_details",
+              "battle_round_display": 11,
+              "side": "friendly",
+              "skill_label": "刃甲5",
+              "level_suffix_display": 5,
+              "category_text": "被動",
+              "description_text": "受到敵人物攻時反彈敵人傷害*85%真實傷害",
+              "text_complete_visible": true,
+              "official_skill_id": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-inspections-e-20261031:xiahouba-renjia5-text"
+            ]
+          },
+          {
+            "status": "Reported",
+            "value": {
+              "panel_context": "battle_current_friendly_details",
+              "battle_round_display": 11,
+              "side": "friendly",
+              "skill_label": "投奔",
+              "level_suffix_display": null,
+              "category_text": "被動",
+              "description_text": "抵抗封印、減攻、送還、緩步類技能",
+              "text_complete_visible": true,
+              "official_skill_id": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-inspections-e-20261031:xiahouba-touben-text"
+            ]
+          }
+        ],
+        "generation_origin": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-inspections-e-20261031:xiahouba-generation-origin"
+          ]
+        },
+        "birth_attributes": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-inspections-e-20261031:xiahouba-birth-attributes"
+          ]
+        },
+        "unmodified_base_attributes": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-inspections-e-20261031:xiahouba-unmodified-base-attributes"
+          ]
+        },
+        "unique_instance_mapping": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-inspections-e-20261031:xiahouba-unique-instance-mapping"
+          ]
+        },
+        "enemy_same_name_equivalence": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-inspections-e-20261031:xiahouba-enemy-same-name-equivalence"
+          ]
+        },
+        "notes": "117明確在友方，未取得其與敵方同名的等價關係。投奔原文只描述四類技能抵抗，不按技能名稱解讀換邊，也不當成敵方召喚面板。"
+      },
+      {
+        "viewed_general_entity_id": "general:boss-owned-inspections-e-20261031:trial-e-viewed-enemy-zhanghe",
+        "observed_side": "enemy",
+        "collection_context": "trial_E_independent_stills_not_D087_video_events",
+        "presence": {
+          "status": "Reported",
+          "value": {
+            "round_label": "第26回合",
+            "side": "enemy",
+            "visible_row": "enemy_front_row",
+            "left_index": 4,
+            "name_text": "張郃",
+            "sword_icon_value": 1963,
+            "sword_value_color": "red",
+            "heart_icon_value": 9300,
+            "heart_value_color": "white",
+            "right_control_text": "跳過",
+            "speed_label": "x2",
+            "generation_cause": null,
+            "battle_unit_instance_id": null
+          },
+          "claim_ids": [
+            "claim:boss-owned-inspections-e-20261031:enemy-zhanghe-presence-129"
+          ]
+        },
+        "current_detail_panel": {
+          "status": "Reported",
+          "value": {
+            "panel_context": "battle_current_enemy_details",
+            "battle_round_display": 30,
+            "side": "enemy",
+            "name_text": "張郃",
+            "level_display": 120,
+            "quality_display": "S",
+            "faction_display": "魏",
+            "bright_star_count": 5,
+            "rank_display": "1/8",
+            "values_by_icon": {
+              "sword": {
+                "value": 2393,
+                "color": "white"
+              },
+              "heart": {
+                "value": 9300,
+                "color": "white"
+              },
+              "hourglass": {
+                "value": 1,
+                "color": "white"
+              },
+              "flag": {
+                "value": 17,
+                "color": "white"
+              }
+            },
+            "operator_reported_target_left_index": 4,
+            "target_mapping_basis": "129敵方左起第4張可見同名卡及操作者查看上下文；130/131已第30回合，尚未驗證跨回合唯一實例映射",
+            "official_card_id": null,
+            "battle_unit_instance_id": null,
+            "owned_instance_id": null,
+            "unmodified_birth_values_confirmed": false,
+            "active_modifiers": null
+          },
+          "claim_ids": [
+            "claim:boss-owned-inspections-e-20261031:enemy-zhanghe-current-panel"
+          ]
+        },
+        "skill_detail_texts": [
+          {
+            "status": "Reported",
+            "value": {
+              "panel_context": "battle_current_enemy_details",
+              "battle_round_display": 30,
+              "side": "enemy",
+              "skill_label": "吸血5",
+              "level_suffix_display": 5,
+              "category_text": "被動",
+              "description_text": "攻擊敵方武將時吸取85%傷害值恢復生命",
+              "text_complete_visible": true,
+              "official_skill_id": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-inspections-e-20261031:zhanghe-xixue5-text"
+            ]
+          },
+          {
+            "status": "Reported",
+            "value": {
+              "panel_context": "battle_current_enemy_details",
+              "battle_round_display": 30,
+              "side": "enemy",
+              "skill_label": "閃避5",
+              "level_suffix_display": 5,
+              "category_text": "被動",
+              "description_text": "自身有50%几率躲避物理攻擊",
+              "text_complete_visible": true,
+              "official_skill_id": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-inspections-e-20261031:zhanghe-shanbi5-text"
+            ]
+          },
+          {
+            "status": "Reported",
+            "value": {
+              "panel_context": "battle_current_enemy_details",
+              "battle_round_display": 30,
+              "side": "enemy",
+              "skill_label": "絕汲5",
+              "level_suffix_display": 5,
+              "category_text": "被動",
+              "description_text": "張郃專屬技，攻擊敵方武將100%几率額外攻擊1次，並附帶鎖魂效果，讓其無法重生或被復活",
+              "text_complete_visible": true,
+              "official_skill_id": null
+            },
+            "claim_ids": [
+              "claim:boss-owned-inspections-e-20261031:zhanghe-jueji5-text"
+            ]
+          }
+        ],
+        "generation_origin": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-inspections-e-20261031:zhanghe-generation-origin"
+          ]
+        },
+        "birth_attributes": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-inspections-e-20261031:zhanghe-birth-attributes"
+          ]
+        },
+        "unmodified_base_attributes": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-inspections-e-20261031:zhanghe-unmodified-base-attributes"
+          ]
+        },
+        "unique_instance_mapping": {
+          "status": "Unknown",
+          "value": null,
+          "claim_ids": [
+            "claim:boss-owned-inspections-e-20261031:zhanghe-unique-instance-mapping"
+          ]
+        },
+        "notes": "129是第26回合presence，130/131已第30回合詳情；劍1963紅與2393白分時點保存，不將差430歸因為特定技能或當成同一實例已連續追蹤。"
+      }
+    ],
+    "unclassified_battle_presence_samples": [
+      {
+        "status": "Reported",
+        "value": {
+          "round_label": "第16回合",
+          "side": "friendly",
+          "visible_row_column_from_left": 3,
+          "name_text": "魔*曹植",
+          "sword_icon_value": 1,
+          "sword_value_color": "red",
+          "heart_icon_value": 1,
+          "heart_value_color": "red",
+          "instance_identity": null,
+          "generation_origin": null,
+          "inherited_skills": null,
+          "normal_entry_or_copy_or_summon": null
+        },
+        "evidence": {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          },
+          "event_id": "event:boss-owned-trials:d:friendly-caozhi-presence",
+          "time_range_seconds": [
+            504.729844,
+            504.729844
+          ]
+        },
+        "notes": "只記第16回合友方魔*曹植1／1當下存在，不指定首度生成、左慈化身觸發、繼承技能、敵方同名等價或唯一實例。"
+      }
+    ]
+  },
+  "candidate_generation_mechanisms": [
+    {
+      "id": "candidate:boss-case-28:caozhi-zhaocong",
+      "event_class_candidate": "summon",
+      "owner_entity_id": "general:boss-owned-enemy-20261031:server28-mo-caozhi",
+      "source_text": {
+        "status": "Reported",
+        "value": {
+          "displayed_name": "召從",
+          "displayed_category": "主動",
+          "displayed_skill_level": null,
+          "description_text": "召喚典韋、張郃、夏侯霸、青州兵其中1個在場上協助戰斗（該技能不可複制）"
+        },
+        "claim_ids": [
+          "claim:boss-owned-enemy-20261031:mo-caozhi-zhaocong-text"
+        ]
+      },
+      "named_candidates_from_text": [
+        {
+          "name_text": "典韋",
+          "official_card_id": null,
+          "selection_probability": null,
+          "battle_current_values": null
+        },
+        {
+          "name_text": "張郃",
+          "official_card_id": null,
+          "selection_probability": null,
+          "battle_current_values": null
+        },
+        {
+          "name_text": "夏侯霸",
+          "official_card_id": null,
+          "selection_probability": null,
+          "battle_current_values": null
+        },
+        {
+          "name_text": "青州兵",
+          "official_card_id": null,
+          "selection_probability": null,
+          "battle_current_values": null
+        }
+      ],
+      "candidate_official_id_mapping": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-enemy-20261031:mo-caozhi-zhaocong-text"
+        ],
+        "question": "不依姓名推定官方ID或包內CardID。"
+      },
+      "execution_spec": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-enemy-20261031:mo-caozhi-zhaocong-text"
+        ],
+        "question": "文字尚未編譯或由保留實戰案例驗證；不執行機制。"
+      },
+      "actual_instance_or_event_ids": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-enemy-20261031:mo-caozhi-zhaocong-text"
+        ],
+        "question": "須先完成獨立錄影讀片、觸發與來源歸因。"
+      },
+      "notes": "四名與其中1個只來自召從原文；不可複制也是Reported文字，不保證當場觸發、等機率或已觀察到任何實例。",
+      "later_name_correspondence_context": {
+        "design_status": "name_match_only_not_generation_attribution",
+        "viewed_general_entity_ids": [
+          "general:boss-owned-summons-20261031:trial-c-viewed-dianwei",
+          "general:boss-owned-summons-20261031:trial-c-viewed-qingzhoubing",
+          "general:boss-owned-inspections-e-20261031:trial-e-viewed-enemy-zhanghe"
+        ],
+        "claim_ids": [
+          "claim:boss-owned-summons-20261031:dianwei-current-panel",
+          "claim:boss-owned-summons-20261031:qingzhoubing-current-panel",
+          "claim:boss-owned-summons-20261031:dianwei-generation-origin",
+          "claim:boss-owned-summons-20261031:qingzhoubing-generation-origin",
+          "claim:boss-owned-inspections-e-20261031:enemy-zhanghe-current-panel",
+          "claim:boss-owned-inspections-e-20261031:zhanghe-generation-origin"
+        ],
+        "notes": "名字出現在召從文字候選中，不能據此確認實際由曹植召從生成。"
+      },
+      "friendly_same_name_context": {
+        "design_status": "friendly_name_match_not_enemy_spawn_attribution",
+        "viewed_general_entity_id": "general:boss-owned-inspections-e-20261031:trial-e-viewed-friendly-xiahouba",
+        "claim_ids": [
+          "claim:boss-owned-inspections-e-20261031:friendly-presence-117",
+          "claim:boss-owned-inspections-e-20261031:friendly-xiahouba-current-panel",
+          "claim:boss-owned-inspections-e-20261031:xiahouba-generation-origin",
+          "claim:boss-owned-inspections-e-20261031:xiahouba-enemy-same-name-equivalence"
+        ],
+        "notes": "夏侯霸名字也列在召從原文，但E面板是友方；不藉此補成完整敵方夏侯霸模板或已知生成事件。"
+      }
+    },
+    {
+      "id": "candidate:boss-case-28:caozhen-hushou",
+      "event_class_candidate": "summon",
+      "owner_entity_id": "general:boss-owned-enemy-20261031:server28-caozhen",
+      "source_text": {
+        "status": "Reported",
+        "value": {
+          "displayed_name": "虎首4",
+          "displayed_category": "降臨",
+          "displayed_skill_level": "4",
+          "description_text": "上場時在己方場上召喚2個虎豹騎仆從（必須有空位，仆從屬性隨技能提升，陣亡后直接消散）"
+        },
+        "claim_ids": [
+          "claim:boss-owned-enemy-20261031:caozhen-hushou4-text"
+        ]
+      },
+      "named_candidates_from_text": [
+        {
+          "name_text": "虎豹騎",
+          "count_in_text": 2,
+          "official_card_id": null,
+          "battle_current_values": null
+        }
+      ],
+      "candidate_official_id_mapping": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-enemy-20261031:caozhen-hushou4-text"
+        ],
+        "question": "不依姓名推定官方ID或包內CardID。"
+      },
+      "execution_spec": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-enemy-20261031:caozhen-hushou4-text"
+        ],
+        "question": "文字尚未編譯或由保留實戰案例驗證；不執行機制。"
+      },
+      "actual_instance_or_event_ids": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-enemy-20261031:caozhen-hushou4-text"
+        ],
+        "question": "須先完成獨立錄影讀片、觸發與來源歸因。"
+      },
+      "notes": "虎首4原文要求空位，並描述陣亡后消散；未實測生成數、空位不足處理、屬性或墓地路徑。",
+      "later_name_correspondence_context": {
+        "design_status": "name_match_only_not_generation_attribution",
+        "viewed_general_entity_ids": [
+          "general:boss-owned-summons-20261031:trial-c-viewed-hubaoqi"
+        ],
+        "claim_ids": [
+          "claim:boss-owned-summons-20261031:hubaoqi-current-panel",
+          "claim:boss-owned-summons-20261031:hubaoqi-generation-origin",
+          "claim:boss-owned-summons-20261031:hubaoqi-same-name-instance-equivalence"
+        ],
+        "notes": "077可見兩張同名虎豹騎，但078/079僅查看操作者回報左起第3張；不複製該面板成兩個實例或確認虎首觸發。"
+      }
+    },
+    {
+      "id": "candidate:boss-case-28:xushu-jujian",
+      "event_class_candidate": "summon",
+      "owner_entity_id": "owned:boss-owned-player-20261031:xushu",
+      "source_text": {
+        "status": "Reported",
+        "value": {
+          "panel_context": "owned_instance_snapshot",
+          "skill_label": "舉薦5",
+          "level_suffix_display": 5,
+          "category_text": "降臨",
+          "description_text": "上場時在己方空位召喚5星諸葛亮",
+          "text_complete_visible": true,
+          "official_skill_id": null
+        },
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:xushu-jujian-text"
+        ]
+      },
+      "named_candidates_from_text": [
+        {
+          "name_text": "諸葛亮",
+          "star_count_in_text": 5,
+          "official_card_id": null,
+          "battle_current_values": null
+        }
+      ],
+      "candidate_official_id_mapping": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:xushu-jujian-text"
+        ],
+        "question": "不依姓名推定官方ID或包內CardID。"
+      },
+      "execution_spec": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:xushu-jujian-text"
+        ],
+        "question": "文字尚未編譯或由保留實戰案例驗證；不執行機制。"
+      },
+      "actual_instance_or_event_ids": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:xushu-jujian-text"
+        ],
+        "question": "須先完成獨立錄影讀片、觸發與來源歸因。"
+      },
+      "notes": "舉薦5文字描述召喚，不能將片外持有卡或同名包內表直接當成召喚模板。"
+    },
+    {
+      "id": "candidate:boss-case-28:zuoci-huashen",
+      "event_class_candidate": "copy_card",
+      "owner_entity_id": "owned:boss-owned-player-20261031:zuoci",
+      "source_text": {
+        "status": "Reported",
+        "value": {
+          "panel_context": "owned_instance_snapshot",
+          "skill_label": "化身",
+          "level_suffix_display": null,
+          "category_text": "降臨",
+          "description_text": "左慈專屬技，上場和陣亡時觸發，在己方空位復制對方場上1張卡牌（復制的卡牌攻擊生命為1，包括魔王）",
+          "text_complete_visible": true,
+          "official_skill_id": null
+        },
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:zuoci-huashen-text"
+        ]
+      },
+      "named_candidates_from_text": null,
+      "candidate_official_id_mapping": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:zuoci-huashen-text"
+        ],
+        "question": "不依姓名推定官方ID或包內CardID。"
+      },
+      "execution_spec": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:zuoci-huashen-text"
+        ],
+        "question": "文字尚未編譯或由保留實戰案例驗證；不執行機制。"
+      },
+      "actual_instance_or_event_ids": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:zuoci-huashen-text"
+        ],
+        "question": "須先完成獨立錄影讀片、觸發與來源歸因。"
+      },
+      "notes": "化身描述上場和陣亡時復制對方場上1張卡、攻擊生命為1、包括魔王；保留為文字，技能繼承及實際生成未知。"
+    },
+    {
+      "id": "candidate:boss-case-28:xushu-bamen",
+      "event_class_candidate": "revive_from_graveyard",
+      "owner_entity_id": "owned:boss-owned-player-20261031:xushu",
+      "source_text": {
+        "status": "Reported",
+        "value": {
+          "panel_context": "owned_instance_snapshot",
+          "skill_label": "八門5",
+          "level_suffix_display": 5,
+          "category_text": "特殊",
+          "description_text": "徐庶專屬技，10%几率上場和進入墓地時分別從墓地復活1個隊友",
+          "text_complete_visible": true,
+          "official_skill_id": null
+        },
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:xushu-bamen-text"
+        ]
+      },
+      "named_candidates_from_text": null,
+      "candidate_official_id_mapping": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:xushu-bamen-text"
+        ],
+        "question": "不依姓名推定官方ID或包內CardID。"
+      },
+      "execution_spec": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:xushu-bamen-text"
+        ],
+        "question": "文字尚未編譯或由保留實戰案例驗證；不執行機制。"
+      },
+      "actual_instance_or_event_ids": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:xushu-bamen-text"
+        ],
+        "question": "須先完成獨立錄影讀片、觸發與來源歸因。"
+      },
+      "notes": "八門5描述墓地復活，與從候選模板召喚分開；不決定復活後身份、狀態或同回合行動權。"
+    },
+    {
+      "id": "candidate:boss-case-28:zuoci-xinsheng",
+      "event_class_candidate": "return_to_waiting_area",
+      "owner_entity_id": "owned:boss-owned-player-20261031:zuoci",
+      "source_text": {
+        "status": "Reported",
+        "value": {
+          "panel_context": "owned_instance_snapshot",
+          "skill_label": "新生3",
+          "level_suffix_display": 3,
+          "category_text": "特殊",
+          "description_text": "左慈專屬技，被物理攻擊時只承受300點傷害，且進入墓地時85%几率重生到準備區",
+          "text_complete_visible": true,
+          "official_skill_id": null
+        },
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:zuoci-xinsheng-text"
+        ]
+      },
+      "named_candidates_from_text": null,
+      "candidate_official_id_mapping": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:zuoci-xinsheng-text"
+        ],
+        "question": "不依姓名推定官方ID或包內CardID。"
+      },
+      "execution_spec": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:zuoci-xinsheng-text"
+        ],
+        "question": "文字尚未編譯或由保留實戰案例驗證；不執行機制。"
+      },
+      "actual_instance_or_event_ids": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:zuoci-xinsheng-text"
+        ],
+        "question": "須先完成獨立錄影讀片、觸發與來源歸因。"
+      },
+      "notes": "新生3描述進墓地後重生到準備區，不自動合併為直接復活上場。"
+    },
+    {
+      "id": "candidate:boss-case-28:xushu-dongcha",
+      "event_class_candidate": "copy_skill",
+      "owner_entity_id": "owned:boss-owned-player-20261031:xushu",
+      "source_text": {
+        "status": "Reported",
+        "value": {
+          "panel_context": "owned_instance_snapshot",
+          "skill_label": "洞察5",
+          "level_suffix_display": 5,
+          "category_text": "特殊",
+          "description_text": "80%几率分別復制敵人和隊友的1個主動技能（將緣、降臨技除外）",
+          "text_complete_visible": true,
+          "official_skill_id": null
+        },
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:xushu-dongcha-text"
+        ]
+      },
+      "named_candidates_from_text": null,
+      "candidate_official_id_mapping": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:xushu-dongcha-text"
+        ],
+        "question": "不依姓名推定官方ID或包內CardID。"
+      },
+      "execution_spec": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:xushu-dongcha-text"
+        ],
+        "question": "文字尚未編譯或由保留實戰案例驗證；不執行機制。"
+      },
+      "actual_instance_or_event_ids": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:xushu-dongcha-text"
+        ],
+        "question": "須先完成獨立錄影讀片、觸發與來源歸因。"
+      },
+      "notes": "洞察5是技能複製候選，並非新增卡牌；將緣、降臨排除與80%只當原文。"
+    },
+    {
+      "id": "candidate:boss-case-28:lvbu-huanhua",
+      "event_class_candidate": "copy_attributes",
+      "owner_entity_id": "owned:boss-owned-player-20261031:lvbu",
+      "source_text": {
+        "status": "Reported",
+        "value": {
+          "panel_context": "owned_instance_snapshot",
+          "skill_label": "幻化!",
+          "level_suffix_display": null,
+          "category_text": "降臨",
+          "description_text": "上場時復制1個隊友的當前生命和攻擊（選擇血量最高的目標，最多不超過自身5倍）",
+          "text_complete_visible": true,
+          "official_skill_id": null
+        },
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:lvbu-huanhua-text"
+        ]
+      },
+      "named_candidates_from_text": null,
+      "candidate_official_id_mapping": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:lvbu-huanhua-text"
+        ],
+        "question": "不依姓名推定官方ID或包內CardID。"
+      },
+      "execution_spec": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:lvbu-huanhua-text"
+        ],
+        "question": "文字尚未編譯或由保留實戰案例驗證；不執行機制。"
+      },
+      "actual_instance_or_event_ids": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:lvbu-huanhua-text"
+        ],
+        "question": "須先完成獨立錄影讀片、觸發與來源歸因。"
+      },
+      "notes": "幻化是當前生命與攻擊複製文字，與左慈化身的卡牌複製分開；不默認新增實例。"
+    },
+    {
+      "id": "candidate:boss-case-28:pangde-huanhua",
+      "event_class_candidate": "copy_attributes",
+      "owner_entity_id": "owned:boss-owned-player-20261031:pangde",
+      "source_text": {
+        "status": "Reported",
+        "value": {
+          "panel_context": "owned_instance_snapshot",
+          "skill_label": "幻化!",
+          "level_suffix_display": null,
+          "category_text": "降臨",
+          "description_text": "上場時復制1個隊友的當前生命和攻擊（選擇血量最高的目標，最多不超過自身5倍）",
+          "text_complete_visible": true,
+          "official_skill_id": null
+        },
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:pangde-huanhua-text"
+        ]
+      },
+      "named_candidates_from_text": null,
+      "candidate_official_id_mapping": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:pangde-huanhua-text"
+        ],
+        "question": "不依姓名推定官方ID或包內CardID。"
+      },
+      "execution_spec": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:pangde-huanhua-text"
+        ],
+        "question": "文字尚未編譯或由保留實戰案例驗證；不執行機制。"
+      },
+      "actual_instance_or_event_ids": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:pangde-huanhua-text"
+        ],
+        "question": "須先完成獨立錄影讀片、觸發與來源歸因。"
+      },
+      "notes": "幻化是當前生命與攻擊複製文字，與左慈化身的卡牌複製分開；不默認新增實例。"
+    },
+    {
+      "id": "candidate:boss-case-28:zuoci-huanhua",
+      "event_class_candidate": "copy_attributes",
+      "owner_entity_id": "owned:boss-owned-player-20261031:zuoci",
+      "source_text": {
+        "status": "Reported",
+        "value": {
+          "panel_context": "owned_instance_snapshot",
+          "skill_label": "幻化!",
+          "level_suffix_display": null,
+          "category_text": "降臨",
+          "description_text": "上場時復制1個隊友的當前生命和攻擊（選擇血量最高的目標，最多不超過自身5倍）",
+          "text_complete_visible": true,
+          "official_skill_id": null
+        },
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:zuoci-huanhua-text"
+        ]
+      },
+      "named_candidates_from_text": null,
+      "candidate_official_id_mapping": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:zuoci-huanhua-text"
+        ],
+        "question": "不依姓名推定官方ID或包內CardID。"
+      },
+      "execution_spec": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:zuoci-huanhua-text"
+        ],
+        "question": "文字尚未編譯或由保留實戰案例驗證；不執行機制。"
+      },
+      "actual_instance_or_event_ids": {
+        "status": "Unknown",
+        "value": null,
+        "claim_ids": [
+          "claim:boss-owned-player-20261031:zuoci-huanhua-text"
+        ],
+        "question": "須先完成獨立錄影讀片、觸發與來源歸因。"
+      },
+      "notes": "幻化是當前生命與攻擊複製文字，與左慈化身的卡牌複製分開；不默認新增實例。"
+    }
+  ],
+  "actual_spawn_instances": {
+    "status": "Unknown",
+    "value": null,
+    "reviewed_records": [],
+    "notes": "已有C敵方3種詳情與E友方夏侯霸／敵方張郃的獨立檢視，生成來源／出生值與唯一battle instance仍Unknown。空生成紀錄並非沒有召喚；E友方同名不當敵方召喚證據。"
+  },
+  "instance_tracking_design": {
+    "design_status": "analysis_convention_not_game_rule",
+    "required_fields": [
+      "local_instance_id",
+      "battle_observation_id",
+      "side",
+      "name_text",
+      "official_card_id",
+      "origin_event_class",
+      "parent_local_instance_id",
+      "source_claim_ids",
+      "source_event_ids",
+      "time_range",
+      "slot_when_visible",
+      "current_heart_value",
+      "current_sword_value",
+      "skill_panel_claim_ids",
+      "identity_uncertainty"
+    ],
+    "event_classes": [
+      "unclassified_entry",
+      "normal_entry",
+      "summon",
+      "copy_card",
+      "copy_skill",
+      "copy_attributes",
+      "revive_from_graveyard",
+      "return_to_waiting_area"
+    ],
+    "identity_policy": "研究用local_instance_id不含帳號或角色ID；姓名相同不自動同一實例。正常待命入場、生成、卡複製、技能／屬性複製、墓地復活與回準備區分開記；復活沿用或新建identity的遊戲規則保持未知。",
+    "ordering_policy": "觀測使用相對錄影時間區間與可確定after偏序；同幀首次可見不補先後。"
+  },
+  "mode_ui_context": {
+    "round_status": {
+      "status": "Reported",
+      "value": {
+        "page_title": "魔王入侵",
+        "boss_name_core": "曹植",
+        "boss_name_prefix": "魔",
+        "round_limit_display": "40",
+        "remaining_challenges_display": "10",
+        "ranking_display": "未參加活動",
+        "score_display": "0",
+        "countdown_text": "2:10:52 後結束",
+        "trial_button_text": "試打(20)"
+      },
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:round-status-context"
+      ]
+    },
+    "special_card_text": {
+      "status": "Reported",
+      "value": {
+        "label": "特效卡",
+        "bonus_text": "每張卡牌積分+5%",
+        "listed_labels": [
+          "曹植",
+          "曹嬰",
+          "男性卡牌"
+        ]
+      },
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:special-card-bonus-text"
+      ]
+    },
+    "ban_field_visible": {
+      "status": "Reported",
+      "value": {
+        "label": "禁用卡",
+        "visible_text_after_label": ""
+      },
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:ban-field-visible-blank"
+      ]
+    },
+    "ban_set_complete": {
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:ban-field-visible-blank"
+      ],
+      "question": "可見空白不是已驗證的完整禁用集合。"
+    },
+    "score_formula": {
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:special-card-bonus-text"
+      ],
+      "question": "此case為試打；活動說明與每張+5%文字未驗證實際計分、疊加、取整及正式挑戰差異。"
+    }
+  },
+  "existing_partial_trials": [
+    {
+      "evidence": {
+        "observation_id": "observation:boss-owned-trials-20261031:trial-a-partial",
+        "source_ids": [
+          "source:boss-owned-trials-20261031:trial-a-video",
+          "source:boss-owned-enemy-20261031:login-context-018",
+          "source:boss-owned-enemy-20261031:status-022",
+          "source:boss-owned-enemy-20261031:formation-023",
+          "source:boss-owned-player-20261031:panel-033",
+          "source:boss-owned-player-20261031:panel-054"
+        ],
+        "scope": {
+          "platform": "android",
+          "release": "0.43.3.18",
+          "server": "28區排眾議",
+          "mode": "boss_trial"
+        }
+      },
+      "outcome_report": {
+        "capture_completeness": "partial",
+        "start_banner_captured": true,
+        "settlement_captured": false,
+        "video_ends_during_battle": true,
+        "last_observed_round": 5,
+        "displayed_result": null,
+        "personal_total_damage_display": null,
+        "official_score_change": null,
+        "formal_challenge_consumption": null,
+        "counts_as_complete_calibration_sample": false
+      },
+      "use_limit": "獨立部分試打，不互相拼接補全結局或當完整校準樣本。"
+    },
+    {
+      "evidence": {
+        "observation_id": "observation:boss-owned-trials-20261031:trial-b-partial",
+        "source_ids": [
+          "source:boss-owned-trials-20261031:trial-b-video",
+          "source:boss-owned-enemy-20261031:login-context-018",
+          "source:boss-owned-enemy-20261031:status-022",
+          "source:boss-owned-enemy-20261031:formation-023",
+          "source:boss-owned-player-20261031:panel-033",
+          "source:boss-owned-player-20261031:panel-054"
+        ],
+        "scope": {
+          "platform": "android",
+          "release": "0.43.3.18",
+          "server": "28區排眾議",
+          "mode": "boss_trial"
+        }
+      },
+      "outcome_report": {
+        "capture_completeness": "partial",
+        "start_banner_captured": true,
+        "settlement_captured": false,
+        "video_ends_during_battle": true,
+        "last_observed_round": 11,
+        "displayed_result": null,
+        "personal_total_damage_display": null,
+        "official_score_change": null,
+        "formal_challenge_consumption": null,
+        "counts_as_complete_calibration_sample": false
+      },
+      "use_limit": "獨立部分試打，不互相拼接補全結局或當完整校準樣本。"
+    },
+    {
+      "evidence": {
+        "observation_id": "observation:boss-owned-trials-20261031:trial-c-partial",
+        "source_ids": [
+          "source:boss-owned-trials-20261031:trial-c-video",
+          "source:boss-owned-enemy-20261031:login-context-018",
+          "source:boss-owned-enemy-20261031:status-022",
+          "source:boss-owned-enemy-20261031:formation-023",
+          "source:boss-owned-player-20261031:panel-033",
+          "source:boss-owned-player-20261031:panel-054"
+        ],
+        "scope": {
+          "platform": "android",
+          "release": "0.43.3.18",
+          "server": "28區排眾議",
+          "mode": "boss_trial"
+        }
+      },
+      "outcome_report": {
+        "capture_completeness": "partial",
+        "start_banner_captured": true,
+        "settlement_captured": false,
+        "video_ends_during_battle": true,
+        "last_observed_round": 9,
+        "displayed_result": null,
+        "personal_total_damage_display": null,
+        "official_score_change": null,
+        "formal_challenge_consumption": null,
+        "counts_as_complete_calibration_sample": false
+      },
+      "use_limit": "C073單一原片仍止第9回合；不以086或087補結局，不與A/B拼接。"
+    }
+  ],
+  "pending_additional_recordings": {
+    "status": "Unknown",
+    "value": null,
+    "claim_ids": [],
+    "question": "本輪已停止採集。C部分錄影及D完整正式區間已接正式資料；E只有獨立圖及收據上下文，未有完整開戰起迄觀測。後續校準缺口保留Unknown，不代表本輪仍要繼續錄影。"
+  },
+  "rule_gaps": [
+    {
+      "id": "gap:boss-case-28:deployment",
+      "related_rule_ids": [
+        "rule:formation"
+      ],
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-player-20261031:formation-page-033",
+        "claim:boss-owned-enemy-20261031:enemy-formation"
+      ],
+      "question": "033六張及淨化是否全被同一場魔王試打採用、牌序與初始狀態如何對應？",
+      "minimum_evidence": "同一場連續保留戰前隊伍、待命卡及各張首次出場，先只關聯可辨識個體。"
+    },
+    {
+      "id": "gap:boss-case-28:damage-types",
+      "related_rule_ids": [
+        "rule:damage_formula"
+      ],
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:mo-caozhi-jumo-text",
+        "claim:boss-owned-enemy-20261031:leibao-panel-text",
+        "claim:boss-owned-player-20261031:lvbu-pojun-text",
+        "claim:boss-owned-inspections-e-20261031:xiahouba-renjia5-text"
+      ],
+      "question": "物理、法術、真實傷害的實際分類、傷害基數與作用層如何識別？",
+      "minimum_evidence": "記技能名、目標、前後當前HP與同時狀態；先選可隔離的單次命中。"
+    },
+    {
+      "id": "gap:boss-case-28:jumo-amplification",
+      "related_rule_ids": [
+        "rule:modifier_stacking"
+      ],
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:mo-caozhi-jumo-text"
+      ],
+      "question": "懼魔的額外200%採何基準，與其它增減傷、免疫、轉移及上限如何疊加？",
+      "minimum_evidence": "保持來源與目標狀態可見，對照同型法術；單一案例不外推全域倍率。"
+    },
+    {
+      "id": "gap:boss-case-28:physical-cap",
+      "related_rule_ids": [
+        "rule:damage_formula"
+      ],
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:mo-caozhi-qibu-text",
+        "claim:boss-owned-player-20261031:tongyuan-chaofeng-text",
+        "claim:boss-owned-inspections-e-20261031:xiahouba-zhanma4-text"
+      ],
+      "question": "七步1000上限按單段、一次攻擊或整次連鎖計，朝鳳忽視物理減傷與它如何交互？",
+      "minimum_evidence": "同一目標記單段前後HP、浮字及多段邊界，避免把HUD下降當命中傷害。"
+    },
+    {
+      "id": "gap:boss-case-28:kuangcheng",
+      "related_rule_ids": [
+        "rule:target_selection"
+      ],
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:mo-caozhi-kuangcheng-text"
+      ],
+      "question": "匡城何時將城牆傷害轉移到哪個卡實例，保留何種傷害來源與類型？",
+      "minimum_evidence": "同時保留HUD與魔王卡當前值，在可辨識的空位攻擊前後比較，不先套兩者相等。"
+    },
+    {
+      "id": "gap:boss-case-28:lianshan",
+      "related_rule_ids": [
+        "rule:damage_formula"
+      ],
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:mo-caozhi-lianshan-text"
+      ],
+      "question": "連閃500真實傷害、連鎖300%的基數、路徑、每跳目標、重複與停止條件為何？",
+      "minimum_evidence": "在一次可辨識連閃前後讀所有可能目標，保留每跳浮字與先後區間；不先選乘法公式。"
+    },
+    {
+      "id": "gap:boss-case-28:aura-and-copy",
+      "related_rule_ids": [
+        "rule:modifier_stacking"
+      ],
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:caocao-zhugong5-text",
+        "claim:boss-owned-player-20261031:pangde-gushou-text",
+        "claim:boss-owned-player-20261031:zuoci-huashen-text",
+        "claim:boss-owned-player-20261031:zuoci-huanhua-text",
+        "claim:boss-owned-summons-20261031:battle-modifier-stacking",
+        "claim:boss-owned-summons-20261031:caozhi-heart-display-change-cause"
+      ],
+      "question": "主公、固守、幻化、化身、召喚與復活的屬性快照及增益繼承順序為何？",
+      "minimum_evidence": "分別記面板、生成當下及回合後值，將複製卡、複製屬性和光環三類事件分開。"
+    },
+    {
+      "id": "gap:boss-case-28:generation-conditions",
+      "related_rule_ids": [
+        "rule:death_revive_summon"
+      ],
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:mo-caozhi-zhaocong-text",
+        "claim:boss-owned-enemy-20261031:caozhen-hushou4-text",
+        "claim:boss-owned-player-20261031:xushu-jujian-text",
+        "claim:boss-owned-player-20261031:zuoci-huashen-text",
+        "claim:boss-owned-summons-20261031:hubaoqi-generation-origin",
+        "claim:boss-owned-summons-20261031:dianwei-generation-origin",
+        "claim:boss-owned-summons-20261031:qingzhoubing-generation-origin",
+        "claim:boss-owned-inspections-e-20261031:xiahouba-generation-origin",
+        "claim:boss-owned-inspections-e-20261031:xiahouba-enemy-same-name-equivalence",
+        "claim:boss-owned-inspections-e-20261031:zhanghe-generation-origin"
+      ],
+      "question": "召從、虎首、舉薦、化身的觸發、候選選取、空位不足與次數限制如何運作？",
+      "minimum_evidence": "手動回合在首次新卡出現立即查看完整屬性技能，記觸發前場面和來源卡；未能歸因則保留unclassified。"
+    },
+    {
+      "id": "gap:boss-case-28:normal-entry-vs-generated",
+      "related_rule_ids": [
+        "rule:entry_timing"
+      ],
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-player-20261031:formation-page-033",
+        "claim:boss-owned-player-20261031:xushu-shensu-text"
+      ],
+      "question": "正常待命出場與召喚、複製、復活如何從連續來源分辨，生成卡本回合能否行動？",
+      "minimum_evidence": "追蹤待命計數、入場、動畫和首次行動；相同名字不自動同一instance。"
+    },
+    {
+      "id": "gap:boss-case-28:death-and-graveyard",
+      "related_rule_ids": [
+        "rule:death_revive_summon"
+      ],
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:caozhen-hushou4-text",
+        "claim:boss-owned-player-20261031:xushu-bamen-text",
+        "claim:boss-owned-player-20261031:zuoci-xinsheng-text",
+        "claim:boss-owned-player-20261031:tongyuan-tanlang-text",
+        "claim:boss-owned-player-20261031:wenyang-yecha-text",
+        "claim:boss-owned-player-20261031:wenyang-qisha-text",
+        "claim:boss-owned-inspections-e-20261031:zhanghe-jueji5-text"
+      ],
+      "question": "吞噬、斬殺、陣亡、消散、進墓地、回準備區及復活是否觸發相同事件？",
+      "minimum_evidence": "只記可見離場與去向；缺少墓地或觸發資訊時不命名為已驗證死亡／復活鏈。"
+    },
+    {
+      "id": "gap:boss-case-28:same-round-order",
+      "related_rule_ids": [
+        "rule:simultaneous_skills"
+      ],
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-player-20261031:jinghua-panel-054",
+        "claim:boss-owned-enemy-20261031:leibao-panel-text",
+        "claim:boss-owned-player-20261031:xushu-bamen-text",
+        "claim:boss-owned-player-20261031:zuoci-huashen-text",
+        "claim:boss-owned-inspections-e-20261031:zhanghe-jueji5-text",
+        "claim:boss-owned-inspections-e-20261031:xiahouba-renjia5-text"
+      ],
+      "question": "同回合降臨、被動、主動、兵法、光環、死亡與後續生成的偏序如何確定？",
+      "minimum_evidence": "用相對影片時間區間與after偏序；同幀首次可見的事件不補全序。"
+    },
+    {
+      "id": "gap:boss-case-28:targeting",
+      "related_rule_ids": [
+        "rule:target_selection"
+      ],
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-player-20261031:zuoci-xianzhi-text",
+        "claim:boss-owned-player-20261031:zuoci-huanhua-text",
+        "claim:boss-owned-enemy-20261031:mo-caozhi-lijian-text"
+      ],
+      "question": "最低／最高生命、相同血量、空位、隊友與對手的合法目標及平手如何選擇？",
+      "minimum_evidence": "先保留全部候選目標的可見當前值及位置；未見狀態不補候選集。"
+    },
+    {
+      "id": "gap:boss-case-28:randomness",
+      "related_rule_ids": [
+        "rule:randomness"
+      ],
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:mo-caozhi-zhaocong-text",
+        "claim:boss-owned-player-20261031:xushu-dongcha-text",
+        "claim:boss-owned-player-20261031:xushu-bamen-text"
+      ],
+      "question": "四種召從候選是否等機率，文本機率是否獨立、可複製技能如何選取？",
+      "minimum_evidence": "預先定義獨立試驗與停止條件，逐場保留未觸發事件；目前不估分布。"
+    },
+    {
+      "id": "gap:boss-case-28:rounding",
+      "related_rule_ids": [
+        "rule:rounding"
+      ],
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:mo-caozhi-lianshan-text",
+        "claim:boss-owned-player-20261031:tongyuan-tanlang-text",
+        "claim:boss-owned-player-20261031:zuoci-huanhua-text",
+        "claim:boss-owned-enemy-20261031:special-card-bonus-text",
+        "claim:boss-owned-summons-20261031:caozhi-current-panel-082",
+        "claim:boss-owned-summons-20261031:caozhi-heart-display-change-cause"
+      ],
+      "question": "百分比傷害、生命／攻擊複製、治療、加成與積分在哪一步用何種精度取整？ 戰鬥心形顯示精度與1000000000／1000001024差異亦未知，不能指定為光環值或浮點誤差。",
+      "minimum_evidence": "使用可見非整除輸入及完整前後值，保留多種假設，未知時不採預設floor。",
+      "related_observation_refs": [
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          }
+        }
+      ],
+      "evidence_limit": "D已提供一份正式挑戰起迄與UI結算，但個人傷害、精度／取整、完整技能因果及可重播初始狀態仍未知，未提升規則。"
+    },
+    {
+      "id": "gap:boss-case-28:score-and-attribution",
+      "related_rule_ids": [
+        "rule:mode_overrides"
+      ],
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:total-damage-label-text",
+        "claim:boss-owned-enemy-20261031:total-damage-label-attribution",
+        "claim:boss-owned-enemy-20261031:special-card-bonus-text"
+      ],
+      "question": "活動總傷害label、HUD、單卡傷害、個人傷害與積分各屬何範圍，特效加分如何疊加？",
+      "minimum_evidence": "先取得同一場獨立結算及前後官方積分；共享或歸屬未知label不做個人傷害差值。",
+      "related_observation_refs": [
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          }
+        }
+      ],
+      "evidence_limit": "D已提供一份正式挑戰起迄與UI結算，但個人傷害、精度／取整、完整技能因果及可重播初始狀態仍未知，未提升規則。"
+    },
+    {
+      "id": "gap:boss-case-28:outcome-and-limits",
+      "related_rule_ids": [
+        "rule:round_limit"
+      ],
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [
+        "claim:boss-owned-enemy-20261031:round-status-context"
+      ],
+      "question": "40回合顯示的實際終止點、敗北／平手／退出與試打和正式挑戰差異為何？",
+      "minimum_evidence": "連續保留開戰前到結算／返回活動，辨識第40回合前後；片長到達上限不當遊戲結束。",
+      "related_observation_refs": [
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          }
+        }
+      ],
+      "evidence_limit": "D已提供一份正式挑戰起迄與UI結算，但個人傷害、精度／取整、完整技能因果及可重播初始狀態仍未知，未提升規則。"
+    }
+  ],
+  "case_outcome": {
+    "status": "Unknown",
+    "value": null,
+    "claim_ids": [],
+    "question": "此case主要試打資料的A/B/C原片均無結局，E只納入獨立檢視；D正式挑戰結果見related_formal_challenge_records，不回填成試打結果或合併單一戰鬥結局。"
+  },
+  "prediction": {
+    "damage_output": {
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [],
+      "question": "尚無已驗證傷害／狀態／生成／結算規則。"
+    },
+    "win_probability": {
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [],
+      "question": "沒有通過保留實戰驗證的適配器或機率模型。"
+    },
+    "lineup_recommendation": {
+      "status": "Unknown",
+      "value": null,
+      "claim_ids": [],
+      "question": "資料關聯可重建，不足以排序策略優劣。"
+    }
+  },
+  "execution_boundary": {
+    "executable_real_game_adapter": false,
+    "calibrated": false,
+    "verified_rule_upgrade": false,
+    "can_reconstruct_evidence_data_layer": true
+  },
+  "validation_scope": "既有data validator不會載入evidence/boss_case_model；本case另查input hash、refs、原claim value、Unknown=null。結構可追查不代表實戰校準。",
+  "claim_reference_index": [
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:round-status-context",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/0",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:status-022"
+      ],
+      "observed_at": "2026-10-31T12:49:10+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:special-card-bonus-text",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/1",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:status-022"
+      ],
+      "observed_at": "2026-10-31T12:49:10+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:ban-field-visible-blank",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/2",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:status-022"
+      ],
+      "observed_at": "2026-10-31T12:49:10+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:total-damage-label-text",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/3",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:status-022"
+      ],
+      "observed_at": "2026-10-31T12:49:10+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:total-damage-label-attribution",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/4",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:status-022"
+      ],
+      "observed_at": "2026-10-31T12:49:10+08:00",
+      "claim_status": "Unknown"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:enemy-formation",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/5",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_formation"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:formation-023"
+      ],
+      "observed_at": "2026-10-31T12:49:33+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:mo-caozhi-panel",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/6",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:mo-caozhi-upper-024",
+        "source:boss-owned-enemy-20261031:mo-caozhi-middle1-025",
+        "source:boss-owned-enemy-20261031:mo-caozhi-middle2-026",
+        "source:boss-owned-enemy-20261031:mo-caozhi-bottom-027"
+      ],
+      "observed_at": "2026-10-31T12:51:00+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:caocao-panel",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/7",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:caocao-upper-028",
+        "source:boss-owned-enemy-20261031:caocao-bottom-029"
+      ],
+      "observed_at": "2026-10-31T12:51:47+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:caozhen-panel",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/8",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:caozhen-upper-030",
+        "source:boss-owned-enemy-20261031:caozhen-bottom-031"
+      ],
+      "observed_at": "2026-10-31T12:52:33+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:mo-caozhi-jumo-text",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/9",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:mo-caozhi-upper-024"
+      ],
+      "observed_at": "2026-10-31T12:49:59+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:mo-caozhi-lijian-text",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/10",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:mo-caozhi-upper-024",
+        "source:boss-owned-enemy-20261031:mo-caozhi-middle1-025"
+      ],
+      "observed_at": "2026-10-31T12:50:20+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:mo-caozhi-lianshan-text",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/11",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:mo-caozhi-middle1-025",
+        "source:boss-owned-enemy-20261031:mo-caozhi-middle2-026"
+      ],
+      "observed_at": "2026-10-31T12:50:39+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:mo-caozhi-qibu-text",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/12",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:mo-caozhi-middle2-026",
+        "source:boss-owned-enemy-20261031:mo-caozhi-bottom-027"
+      ],
+      "observed_at": "2026-10-31T12:51:00+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:mo-caozhi-zhaocong-text",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/13",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:mo-caozhi-bottom-027"
+      ],
+      "observed_at": "2026-10-31T12:51:00+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:mo-caozhi-kuangcheng-text",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/14",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:mo-caozhi-bottom-027"
+      ],
+      "observed_at": "2026-10-31T12:51:00+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:caocao-zhugong5-text",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/15",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:caocao-upper-028"
+      ],
+      "observed_at": "2026-10-31T12:51:22+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:caocao-yitian5-text",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/16",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:caocao-upper-028",
+        "source:boss-owned-enemy-20261031:caocao-bottom-029"
+      ],
+      "observed_at": "2026-10-31T12:51:47+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:caocao-jianxiong5-text",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/17",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:caocao-bottom-029"
+      ],
+      "observed_at": "2026-10-31T12:51:47+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:caozhen-hushou4-text",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/18",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:caozhen-upper-030"
+      ],
+      "observed_at": "2026-10-31T12:52:09+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:caozhen-sidi4-text",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/19",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:caozhen-upper-030",
+        "source:boss-owned-enemy-20261031:caozhen-bottom-031"
+      ],
+      "observed_at": "2026-10-31T12:52:33+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:caozhen-gedang4-text",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/20",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:caozhen-upper-030",
+        "source:boss-owned-enemy-20261031:caozhen-bottom-031"
+      ],
+      "observed_at": "2026-10-31T12:52:33+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:mo-caozhi-official-id",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/21",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:mo-caozhi-upper-024",
+        "source:boss-owned-enemy-20261031:mo-caozhi-middle1-025",
+        "source:boss-owned-enemy-20261031:mo-caozhi-middle2-026",
+        "source:boss-owned-enemy-20261031:mo-caozhi-bottom-027"
+      ],
+      "observed_at": "2026-10-31T12:51:00+08:00",
+      "claim_status": "Unknown"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:caocao-official-id",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/22",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:caocao-upper-028",
+        "source:boss-owned-enemy-20261031:caocao-bottom-029"
+      ],
+      "observed_at": "2026-10-31T12:51:47+08:00",
+      "claim_status": "Unknown"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:caozhen-official-id",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/23",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_card"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:caozhen-upper-030",
+        "source:boss-owned-enemy-20261031:caozhen-bottom-031"
+      ],
+      "observed_at": "2026-10-31T12:52:33+08:00",
+      "claim_status": "Unknown"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:leibao-panel-text",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/24",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_strategy"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:formation-023",
+        "source:boss-owned-enemy-20261031:strategy-032"
+      ],
+      "observed_at": "2026-10-31T12:52:59+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-enemy-20261031:leibao-official-id",
+      "file": "data/claims/boss-owned-enemy-20261031.json",
+      "json_pointer": "/records/25",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_enemy_strategy"
+      },
+      "source_ids": [
+        "source:boss-owned-enemy-20261031:strategy-032"
+      ],
+      "observed_at": "2026-10-31T12:52:59+08:00",
+      "claim_status": "Unknown"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:tongyuan-panel",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/1",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-034"
+      ],
+      "observed_at": "2026-10-31T12:54:29+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:lvbu-panel",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/3",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-037"
+      ],
+      "observed_at": "2026-10-31T12:55:45+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:pangde-panel",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/5",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-040"
+      ],
+      "observed_at": "2026-10-31T12:57:07+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:xushu-panel",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/7",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-043"
+      ],
+      "observed_at": "2026-10-31T12:58:22+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:zuoci-panel",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/9",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-045"
+      ],
+      "observed_at": "2026-10-31T12:59:18+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:wenyang-panel",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/11",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-048"
+      ],
+      "observed_at": "2026-10-31T13:01:01+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:tongyuan-bainiao-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/12",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-034"
+      ],
+      "observed_at": "2026-10-31T12:54:29+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:tongyuan-chaofeng-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/13",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-034",
+        "source:boss-owned-player-20261031:panel-035"
+      ],
+      "observed_at": "2026-10-31T12:54:54+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:tongyuan-qiangsheng-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/14",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-035",
+        "source:boss-owned-player-20261031:panel-036"
+      ],
+      "observed_at": "2026-10-31T12:55:18+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:tongyuan-tanlang-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/15",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-035",
+        "source:boss-owned-player-20261031:panel-036"
+      ],
+      "observed_at": "2026-10-31T12:55:18+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:lvbu-wushuang-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/16",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-037"
+      ],
+      "observed_at": "2026-10-31T12:55:45+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:lvbu-pojun-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/17",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-037",
+        "source:boss-owned-player-20261031:panel-038"
+      ],
+      "observed_at": "2026-10-31T12:56:10+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:lvbu-xiuluo-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/18",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-038",
+        "source:boss-owned-player-20261031:panel-039"
+      ],
+      "observed_at": "2026-10-31T12:56:39+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:lvbu-huanhua-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/19",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-038",
+        "source:boss-owned-player-20261031:panel-039"
+      ],
+      "observed_at": "2026-10-31T12:56:39+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:pangde-gushou-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/20",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-040"
+      ],
+      "observed_at": "2026-10-31T12:57:07+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:pangde-mengjin-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/21",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-040",
+        "source:boss-owned-player-20261031:panel-041"
+      ],
+      "observed_at": "2026-10-31T12:57:33+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:pangde-juesi-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/22",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-041",
+        "source:boss-owned-player-20261031:panel-042"
+      ],
+      "observed_at": "2026-10-31T12:57:58+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:pangde-huanhua-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/23",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-041",
+        "source:boss-owned-player-20261031:panel-042"
+      ],
+      "observed_at": "2026-10-31T12:57:58+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:xushu-jujian-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/24",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-043"
+      ],
+      "observed_at": "2026-10-31T12:58:22+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:xushu-dongcha-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/25",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-043",
+        "source:boss-owned-player-20261031:panel-044"
+      ],
+      "observed_at": "2026-10-31T12:58:52+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:xushu-bamen-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/26",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-044"
+      ],
+      "observed_at": "2026-10-31T12:58:52+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:xushu-shensu-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/27",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-044"
+      ],
+      "observed_at": "2026-10-31T12:58:52+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:zuoci-huashen-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/28",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-045"
+      ],
+      "observed_at": "2026-10-31T12:59:18+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:zuoci-xianzhi-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/29",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-045",
+        "source:boss-owned-player-20261031:panel-046"
+      ],
+      "observed_at": "2026-10-31T12:59:44+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:zuoci-xinsheng-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/30",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-046",
+        "source:boss-owned-player-20261031:panel-047"
+      ],
+      "observed_at": "2026-10-31T13:00:11+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:zuoci-huanhua-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/31",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-046",
+        "source:boss-owned-player-20261031:panel-047"
+      ],
+      "observed_at": "2026-10-31T13:00:11+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:wenyang-xixue-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/32",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-048"
+      ],
+      "observed_at": "2026-10-31T13:01:01+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:wenyang-hengsao-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/33",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-048",
+        "source:boss-owned-player-20261031:panel-049"
+      ],
+      "observed_at": "2026-10-31T13:01:53+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:wenyang-yecha-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/34",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-049"
+      ],
+      "observed_at": "2026-10-31T13:01:53+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:wenyang-qisha-text",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/35",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-049"
+      ],
+      "observed_at": "2026-10-31T13:01:53+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:formation-page-033",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/36",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-033"
+      ],
+      "observed_at": "2026-10-31T12:53:24+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-player-20261031:jinghua-panel-054",
+      "file": "data/claims/boss-owned-player-20261031.json",
+      "json_pointer": "/records/37",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "formation"
+      },
+      "source_ids": [
+        "source:boss-owned-player-20261031:panel-054"
+      ],
+      "observed_at": "2026-10-31T13:04:19+08:00",
+      "claim_status": "Reported"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:battlefield-context-077",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/0",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_trial_inspection"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-077"
+      ],
+      "observed_at": "2026-10-31T13:38:36+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:hubaoqi-current-panel",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/1",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-078",
+        "source:boss-owned-summons-20261031:capture-079"
+      ],
+      "observed_at": "2026-10-31T13:40:33+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:dianwei-current-panel",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/2",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-080",
+        "source:boss-owned-summons-20261031:capture-081"
+      ],
+      "observed_at": "2026-10-31T13:42:04+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:caozhi-current-panel-082",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/3",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-082"
+      ],
+      "observed_at": "2026-10-31T13:42:57+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:hubaoqi-tieqi3-text",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/4",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-078"
+      ],
+      "observed_at": "2026-10-31T13:39:49+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:hubaoqi-junwei3-text",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/5",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-078",
+        "source:boss-owned-summons-20261031:capture-079"
+      ],
+      "observed_at": "2026-10-31T13:40:33+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:hubaoqi-shaqi3-text",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/6",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-079"
+      ],
+      "observed_at": "2026-10-31T13:40:33+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:dianwei-qiangxi5-text",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/7",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-080"
+      ],
+      "observed_at": "2026-10-31T13:41:18+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:dianwei-huwei5-text",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/8",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-080",
+        "source:boss-owned-summons-20261031:capture-081"
+      ],
+      "observed_at": "2026-10-31T13:42:04+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:dianwei-elai5-text",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/9",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-081"
+      ],
+      "observed_at": "2026-10-31T13:42:04+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:hubaoqi-generation-origin",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/10",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-077",
+        "source:boss-owned-summons-20261031:capture-078",
+        "source:boss-owned-enemy-20261031:caozhen-upper-030"
+      ],
+      "observed_at": "2026-10-31T13:39:49+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:hubaoqi-birth-attributes",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/11",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-078",
+        "source:boss-owned-summons-20261031:capture-079"
+      ],
+      "observed_at": "2026-10-31T13:40:33+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:hubaoqi-same-name-instance-equivalence",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/12",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-077",
+        "source:boss-owned-summons-20261031:capture-078"
+      ],
+      "observed_at": "2026-10-31T13:39:49+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:dianwei-generation-origin",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/13",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-077",
+        "source:boss-owned-summons-20261031:capture-080",
+        "source:boss-owned-enemy-20261031:mo-caozhi-bottom-027"
+      ],
+      "observed_at": "2026-10-31T13:41:18+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:dianwei-birth-attributes",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/14",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-080",
+        "source:boss-owned-summons-20261031:capture-081"
+      ],
+      "observed_at": "2026-10-31T13:42:04+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:caozhi-heart-display-change-cause",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/15",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-082",
+        "source:boss-owned-enemy-20261031:mo-caozhi-upper-024"
+      ],
+      "observed_at": "2026-10-31T13:42:57+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:battle-modifier-stacking",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/16",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-077",
+        "source:boss-owned-summons-20261031:capture-078",
+        "source:boss-owned-summons-20261031:capture-080",
+        "source:boss-owned-summons-20261031:capture-082"
+      ],
+      "observed_at": "2026-10-31T13:42:57+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:battlefield-context-083",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/17",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_trial_inspection"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-083"
+      ],
+      "observed_at": "2026-10-31T13:45:06+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:qingzhoubing-current-panel",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/18",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-084",
+        "source:boss-owned-summons-20261031:capture-085"
+      ],
+      "observed_at": "2026-10-31T13:47:56+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:qingzhoubing-kongxi3-text",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/19",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-084"
+      ],
+      "observed_at": "2026-10-31T13:47:09+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:qingzhoubing-jiasi3-text",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/20",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-084",
+        "source:boss-owned-summons-20261031:capture-085"
+      ],
+      "observed_at": "2026-10-31T13:47:56+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:qingzhoubing-zibao3-text",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/21",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-085"
+      ],
+      "observed_at": "2026-10-31T13:47:56+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:qingzhoubing-generation-origin",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/22",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-083",
+        "source:boss-owned-summons-20261031:capture-084",
+        "source:boss-owned-enemy-20261031:mo-caozhi-bottom-027"
+      ],
+      "observed_at": "2026-10-31T13:47:09+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-summons-20261031:qingzhoubing-birth-attributes",
+      "file": "data/claims/boss-owned-summons-20261031.json",
+      "json_pointer": "/records/23",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-084",
+        "source:boss-owned-summons-20261031:capture-085"
+      ],
+      "observed_at": "2026-10-31T13:47:56+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:friendly-presence-117",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/0",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_trial_inspection"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-117"
+      ],
+      "observed_at": "2026-10-31T14:11:52+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:friendly-xiahouba-current-panel",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/1",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-118",
+        "source:boss-owned-inspections-e-20261031:capture-119"
+      ],
+      "observed_at": "2026-10-31T14:13:06+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:xiahouba-zhanma4-text",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/2",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-118"
+      ],
+      "observed_at": "2026-10-31T14:12:31+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:xiahouba-renjia5-text",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/3",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-118",
+        "source:boss-owned-inspections-e-20261031:capture-119"
+      ],
+      "observed_at": "2026-10-31T14:13:06+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:xiahouba-touben-text",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/4",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-119"
+      ],
+      "observed_at": "2026-10-31T14:13:06+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:xiahouba-generation-origin",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/5",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-117",
+        "source:boss-owned-inspections-e-20261031:capture-118",
+        "source:boss-owned-inspections-e-20261031:capture-119"
+      ],
+      "observed_at": "2026-10-31T14:13:06+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:xiahouba-birth-attributes",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/6",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-118",
+        "source:boss-owned-inspections-e-20261031:capture-119"
+      ],
+      "observed_at": "2026-10-31T14:13:06+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:xiahouba-unmodified-base-attributes",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/7",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-118",
+        "source:boss-owned-inspections-e-20261031:capture-119"
+      ],
+      "observed_at": "2026-10-31T14:13:06+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:xiahouba-enemy-same-name-equivalence",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/8",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-117",
+        "source:boss-owned-inspections-e-20261031:capture-118",
+        "source:boss-owned-inspections-e-20261031:capture-119"
+      ],
+      "observed_at": "2026-10-31T14:13:06+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:xiahouba-unique-instance-mapping",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/9",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-117",
+        "source:boss-owned-inspections-e-20261031:capture-118",
+        "source:boss-owned-inspections-e-20261031:capture-119"
+      ],
+      "observed_at": "2026-10-31T14:13:06+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:enemy-zhanghe-presence-129",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/10",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_trial_inspection"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-129"
+      ],
+      "observed_at": "2026-10-31T14:18:58+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:enemy-zhanghe-current-panel",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/11",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-130",
+        "source:boss-owned-inspections-e-20261031:capture-131"
+      ],
+      "observed_at": "2026-10-31T14:20:15+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:zhanghe-xixue5-text",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/12",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-130"
+      ],
+      "observed_at": "2026-10-31T14:19:35+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:zhanghe-shanbi5-text",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/13",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-130",
+        "source:boss-owned-inspections-e-20261031:capture-131"
+      ],
+      "observed_at": "2026-10-31T14:20:15+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:zhanghe-jueji5-text",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/14",
+      "claim_status": "Reported",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-131"
+      ],
+      "observed_at": "2026-10-31T14:20:15+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:zhanghe-generation-origin",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/15",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-129",
+        "source:boss-owned-inspections-e-20261031:capture-130",
+        "source:boss-owned-inspections-e-20261031:capture-131"
+      ],
+      "observed_at": "2026-10-31T14:20:15+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:zhanghe-birth-attributes",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/16",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-130",
+        "source:boss-owned-inspections-e-20261031:capture-131"
+      ],
+      "observed_at": "2026-10-31T14:20:15+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:zhanghe-unmodified-base-attributes",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/17",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-129",
+        "source:boss-owned-inspections-e-20261031:capture-130",
+        "source:boss-owned-inspections-e-20261031:capture-131"
+      ],
+      "observed_at": "2026-10-31T14:20:15+08:00"
+    },
+    {
+      "claim_id": "claim:boss-owned-inspections-e-20261031:zhanghe-unique-instance-mapping",
+      "file": "data/claims/boss-owned-inspections-e-20261031.json",
+      "json_pointer": "/records/18",
+      "claim_status": "Unknown",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "source_ids": [
+        "source:boss-owned-inspections-e-20261031:capture-129",
+        "source:boss-owned-inspections-e-20261031:capture-130",
+        "source:boss-owned-inspections-e-20261031:capture-131"
+      ],
+      "observed_at": "2026-10-31T14:20:15+08:00"
+    }
+  ],
+  "integrity_review": {
+    "checked_at": "2026-10-31T14:42:23+08:00",
+    "technical_check_result": "passed",
+    "independent_read_only_review_result": "passed",
+    "independently_reviewed_case_before_receipt_metadata_sha256": "8d221fb7db8b1bcd418f8fd761191312f58e3ec222f3d2dbf5461098ef5a3e94",
+    "checks": {
+      "active_input_hash_and_size_matches": 16,
+      "claim_index_entries_resolved": 101,
+      "claim_reference_occurrences_resolved": 232,
+      "unknown_value_null_checks": 125,
+      "reported_value_nodes_checked": 62,
+      "independent_embedded_source_value_checks": 52,
+      "independent_observation_evidence_nodes_checked": 31,
+      "source_media_sha256_matches": 49,
+      "embedded_claim_values_or_explicit_projections_match": true,
+      "observation_event_values_scopes_and_time_ranges_match": true,
+      "formal_d_events_within_own_original_pts_range": 14,
+      "entity_source_rule_refs_resolve": true,
+      "active_input_file_count": 16,
+      "core_verified_exact_byte_variants": 2,
+      "other_inputs_single_exact_variant": 15,
+      "model_files_utf8_without_bom_and_lf": true
+    },
+    "data_validator_snapshot": {
+      "valid": true,
+      "record_counts": {
+        "sources": 129,
+        "entities": 41,
+        "rules": 29,
+        "claims": 226,
+        "observations": 6
+      }
+    },
+    "observation_coverage_snapshot": {
+      "ordinary_campaign_records": 2,
+      "partial_boss_trials": 3,
+      "formal_boss_challenge_with_start_settlement_and_return": 1,
+      "verified_game_adapter": false
+    },
+    "media_review_scope": "本更新親看E117–119及129–131；其餘沿用正式source／claim／observation，未在本模型任務重審A/B/C/D影片。原片技術與事件QA引用正式來源，模型檢查只證明引用及原值一致。",
+    "limits": "歷史hash保留在revision_history；當前active hash逐檔比對。起迄／解碼完整不等於技能因果、計分或遊戲規則已校準，不提升任何Verified規則。 core.json保留原本地CRLF身分並列出已核LF blob；驗證僅精確匹配已記錄size+SHA256，不先normalize。",
+    "core_byte_variant_check": {
+      "result": "passed",
+      "local_worktree_CRLF_exact_match": true,
+      "repository_blob_LF_exact_match": true,
+      "verified_pair_only_line_ending_equivalence": true,
+      "other_inputs_local_equal_repository_blob": 15,
+      "unlisted_mixed_line_endings_rejected": true,
+      "same_size_changed_rule_id_rejected": true,
+      "extra_final_newline_rejected": true,
+      "unlisted_utf8_bom_rejected": true,
+      "legacy_core_file_unchanged": true,
+      "game_rules_or_capture_identity_changed": false,
+      "independent_positive_variant_cases": 2,
+      "independent_negative_cases_rejected": 8
+    }
+  },
+  "revision_history": [
+    {
+      "updated_at": "2026-10-31T13:58:45+08:00",
+      "predecessor_case_sha256": "f3a287629131a51233b751db272acbb07036a4abb407e8e1077e6970de32abf5",
+      "reason": "整合戰鬥中獨立檢視的虎豹騎／典韋／青州兵與曹植當下詳情；重算entity反向引用更新後的input hash。",
+      "previous_input_artifacts": [
+        {
+          "file": "data/claims/boss-owned-enemy-20261031.json",
+          "bytes": 38974,
+          "sha256": "92fddaa89edb24b785965da6fdd2145cd62899b3a063475e100baa63c5225e8d"
+        },
+        {
+          "file": "data/claims/boss-owned-player-20261031.json",
+          "bytes": 81297,
+          "sha256": "9c42e3c7f6f731a21da6830d1e5a47d81b02d359e38c8d630a75a08ea416d9ea"
+        },
+        {
+          "file": "data/entities/boss-owned-enemy-20261031.json",
+          "bytes": 2833,
+          "sha256": "384715c0cfe41944bb37532e85f843ef660fcb46bb358371f3ae4df787a6f540"
+        },
+        {
+          "file": "data/entities/boss-owned-player-20261031.json",
+          "bytes": 6429,
+          "sha256": "6bb4952d1708f787c90dd2154ccb2e8ad4edc389c96eb01a44b9d3b15a8ecadc"
+        },
+        {
+          "file": "data/sources/boss-owned-enemy-20261031.json",
+          "bytes": 16742,
+          "sha256": "946fa50abfbc468b6aec1754beb51d3f5d95e6e2931a0f391d5d55e1fdb7045c"
+        },
+        {
+          "file": "data/sources/boss-owned-player-20261031.json",
+          "bytes": 28598,
+          "sha256": "268222a23f44cf469790987b26a2b90b307f81febc54d0631294db13dbb32645"
+        },
+        {
+          "file": "data/sources/boss-owned-trials-20261031.json",
+          "bytes": 3338,
+          "sha256": "3302ef8b6dc48259f0f99f6826baba34823090c329de8e7499cad5e70c3f83e7"
+        },
+        {
+          "file": "data/observations/boss-owned-trials-20261031.json",
+          "bytes": 23865,
+          "sha256": "7479a38c2016532b76cee87c24391cecc3f7ec97331497104c4a127f240e7da9"
+        },
+        {
+          "file": "data/rules/core.json",
+          "bytes": 11429,
+          "sha256": "96253b3503a72ec93ef79897efd4aeaf5bc27676b0c6f79039d29069603c60b9"
+        }
+      ],
+      "previous_integrity_review": {
+        "checked_at": "2026-10-31T13:45:44+08:00",
+        "technical_check_result": "passed",
+        "independent_read_only_review_result": "passed",
+        "checks": {
+          "input_hash_and_size_matches": 9,
+          "claim_index_entries_resolved": 58,
+          "claim_reference_occurrences_resolved": 148,
+          "unknown_value_null_checks": 94,
+          "reported_value_nodes_checked": 31,
+          "embedded_claim_values_or_explicit_projections_match": true,
+          "observation_event_samples_match": true,
+          "entity_source_rule_refs_resolve": true,
+          "utf8_without_bom": true
+        },
+        "data_validator_snapshot": {
+          "valid": true,
+          "record_counts": {
+            "sources": 112,
+            "entities": 36,
+            "rules": 29,
+            "claims": 183,
+            "observations": 4
+          }
+        },
+        "limits": "僅驗證JSON與既有資料引用，不在本模型任務重看原媒體、不證明完整戰鬥或遊戲機制。後續資料增加不自動改寫這次檢查快照。"
+      },
+      "historical_hash_policy": "此處是前版記錄，並非宣稱歷史hash仍等於目前檔案；當前比對以provenance.input_artifacts為準。"
+    },
+    {
+      "updated_at": "2026-10-31T14:38:43+08:00",
+      "predecessor_case_sha256": "aa31f423b59c67e3c802668b200e44d5652ce4f6fd6506dca29adddf4b2c42da",
+      "reason": "舊core.json的已實核local CRLF與Git blob LF雙bytes版本；不修改舊rule檔、規則值或原capture身分。",
+      "previous_core_input_artifact": {
+        "file": "data/rules/core.json",
+        "bytes": 11429,
+        "sha256": "96253b3503a72ec93ef79897efd4aeaf5bc27676b0c6f79039d29069603c60b9"
+      },
+      "previous_integrity_review": {
+        "checked_at": "2026-10-31T14:31:17+08:00",
+        "technical_check_result": "passed",
+        "independent_read_only_review_result": "passed",
+        "independently_reviewed_case_before_receipt_metadata_sha256": "892f7611a7e7c101735f0a4d247362adcd86f544d6205dab0ab07cf70eb5067a",
+        "checks": {
+          "active_input_hash_and_size_matches": 16,
+          "claim_index_entries_resolved": 101,
+          "claim_reference_occurrences_resolved": 232,
+          "unknown_value_null_checks": 125,
+          "reported_value_nodes_checked": 62,
+          "independent_embedded_source_value_checks": 52,
+          "independent_observation_evidence_nodes_checked": 31,
+          "source_media_sha256_matches": 49,
+          "embedded_claim_values_or_explicit_projections_match": true,
+          "observation_event_values_scopes_and_time_ranges_match": true,
+          "formal_d_events_within_own_original_pts_range": 14,
+          "entity_source_rule_refs_resolve": true,
+          "utf8_without_bom_and_lf": true
+        },
+        "data_validator_snapshot": {
+          "valid": true,
+          "record_counts": {
+            "sources": 129,
+            "entities": 41,
+            "rules": 29,
+            "claims": 226,
+            "observations": 6
+          }
+        },
+        "observation_coverage_snapshot": {
+          "ordinary_campaign_records": 2,
+          "partial_boss_trials": 3,
+          "formal_boss_challenge_with_start_settlement_and_return": 1,
+          "verified_game_adapter": false
+        },
+        "media_review_scope": "本更新親看E117–119及129–131；其餘沿用正式source／claim／observation，未在本模型任務重審A/B/C/D影片。原片技術與事件QA引用正式來源，模型檢查只證明引用及原值一致。",
+        "limits": "歷史hash保留在revision_history；當前active hash逐檔比對。起迄／解碼完整不等於技能因果、計分或遊戲規則已校準，不提升任何Verified規則。"
+      },
+      "historical_hash_policy": "保留修正前模型與檢查紀錄；目前接受政策只看active artifact列出的精確bytes/hash，不以任意normalize接受新變體。"
+    }
+  ],
+  "updated_at": "2026-10-31T14:42:23+08:00",
+  "related_formal_challenge_records": [
+    {
+      "evidence": {
+        "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+        "source_ids": [
+          "source:boss-owned-trials-20261031:formal-d-video",
+          "source:boss-owned-enemy-20261031:login-context-018",
+          "source:boss-owned-enemy-20261031:status-022",
+          "source:boss-owned-enemy-20261031:formation-023",
+          "source:boss-owned-player-20261031:panel-033",
+          "source:boss-owned-player-20261031:panel-054"
+        ],
+        "scope": {
+          "platform": "android",
+          "release": "0.43.3.18",
+          "server": "28區排眾議",
+          "mode": "boss_formal_challenge"
+        }
+      },
+      "registered_original_pts_range": [
+        283.2274,
+        732.177256
+      ],
+      "outcome_report": {
+        "capture_completeness": "start_through_settlement_and_return",
+        "start_banner_captured": true,
+        "settlement_captured": true,
+        "return_to_boss_page_captured": true,
+        "video_ends_during_this_battle": false,
+        "last_observed_round": 30,
+        "displayed_result": "結束",
+        "explicit_win_loss": null,
+        "end_cue_text": "城牆已破",
+        "final_observed_friendly_bottom_heart_value": 0,
+        "this_battle_score_text": "5689×1.65",
+        "this_battle_score_left_display": 5689,
+        "multiplier_text": "1.65",
+        "cumulative_score_display": 9388,
+        "official_score_before_display": 0,
+        "official_score_after_display": 9388,
+        "formal_challenge_before_display": 10,
+        "formal_challenge_after_display": 9,
+        "formal_challenge_consumption_display": 1,
+        "final_rank_display": 7,
+        "reward_toasts": [
+          {
+            "name_text": "虎符",
+            "quantity_display": 70
+          },
+          {
+            "name_text": "混沌銘文",
+            "quantity_display": 8
+          }
+        ],
+        "personal_total_damage_display": null,
+        "score_formula": null,
+        "hidden_precision_or_display_mapping": null,
+        "counts_as_complete_calibration_sample": false,
+        "calibration_exclusion_reason": "已錄到正式挑戰起迄及UI結算，但技能因果、完整初始狀態、計分映射與個人傷害仍未校準。"
+      },
+      "sampled_event_refs": [
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          },
+          "event_id": "event:boss-owned-trials:d:prebattle",
+          "time_range_seconds": [
+            283.2274,
+            283.2274
+          ]
+        },
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          },
+          "event_id": "event:boss-owned-trials:d:load",
+          "time_range_seconds": [
+            283.2274,
+            284.230922
+          ]
+        },
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          },
+          "event_id": "event:boss-owned-trials:d:start",
+          "time_range_seconds": [
+            285.2433,
+            286.293067
+          ]
+        },
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          },
+          "event_id": "event:boss-owned-trials:d:initial",
+          "time_range_seconds": [
+            287.345256,
+            287.345256
+          ]
+        },
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          },
+          "event_id": "event:boss-owned-trials:d:friendly-caozhi-presence",
+          "time_range_seconds": [
+            504.729844,
+            504.729844
+          ]
+        },
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          },
+          "event_id": "event:boss-owned-trials:d:wall-cue",
+          "time_range_seconds": [
+            679.043178,
+            679.043178
+          ]
+        },
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          },
+          "event_id": "event:boss-owned-trials:d:hud-zero",
+          "time_range_seconds": [
+            680.378978,
+            680.378978
+          ]
+        },
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          },
+          "event_id": "event:boss-owned-trials:d:end-banner",
+          "time_range_seconds": [
+            681.226444,
+            681.495544
+          ]
+        },
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          },
+          "event_id": "event:boss-owned-trials:d:result-popup",
+          "time_range_seconds": [
+            683.178511,
+            683.443622
+          ]
+        },
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          },
+          "event_id": "event:boss-owned-trials:d:score-text",
+          "time_range_seconds": [
+            687.810544,
+            687.810544
+          ]
+        },
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          },
+          "event_id": "event:boss-owned-trials:d:reward-hufu",
+          "time_range_seconds": [
+            700.677311,
+            700.677311
+          ]
+        },
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          },
+          "event_id": "event:boss-owned-trials:d:reward-chaos",
+          "time_range_seconds": [
+            714.878778,
+            714.878778
+          ]
+        },
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          },
+          "event_id": "event:boss-owned-trials:d:return-page",
+          "time_range_seconds": [
+            729.910711,
+            730.180967
+          ]
+        },
+        {
+          "observation_id": "observation:boss-owned-trials-20261031:formal-d",
+          "source_ids": [
+            "source:boss-owned-trials-20261031:formal-d-video",
+            "source:boss-owned-enemy-20261031:login-context-018",
+            "source:boss-owned-enemy-20261031:status-022",
+            "source:boss-owned-enemy-20261031:formation-023",
+            "source:boss-owned-player-20261031:panel-033",
+            "source:boss-owned-player-20261031:panel-054"
+          ],
+          "scope": {
+            "platform": "android",
+            "release": "0.43.3.18",
+            "server": "28區排眾議",
+            "mode": "boss_formal_challenge"
+          },
+          "event_id": "event:boss-owned-trials:d:postbattle-status",
+          "time_range_seconds": [
+            730.180967,
+            730.479611
+          ]
+        }
+      ],
+      "scope_limit": "D是boss_formal_challenge；原片087另含C尾/E前段，不將其混入D，更不把D結果回填A/B/C試打。",
+      "confirmation_or_gem_cost_rule": {
+        "status": "Unknown",
+        "value": null,
+        "question": "入口抽樣未見確認窗，不採用C的0元寶試打確認作D費用證據；消耗以獨立來源或前後顯示另核。"
+      },
+      "score_display_mapping": {
+        "status": "Unknown",
+        "value": null,
+        "question": "5689×1.65與累計9388為原UI欄位，隱藏精度／取整／映射未校準；不能反算個人總傷害。"
+      }
+    }
+  ]
+}

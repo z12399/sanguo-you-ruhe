@@ -1,0 +1,1310 @@
+{
+  "schema_version": "1.0",
+  "kind": "observations",
+  "records": [
+    {
+      "id": "observation:boss-owned-trials-20261031:trial-a-partial",
+      "scenario_id": "scenario:boss-owned-trials-20261031:server28-mo-caozhi",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_trial"
+      },
+      "source_ids": [
+        "source:boss-owned-trials-20261031:trial-a-video",
+        "source:boss-owned-enemy-20261031:login-context-018",
+        "source:boss-owned-enemy-20261031:status-022",
+        "source:boss-owned-enemy-20261031:formation-023",
+        "source:boss-owned-player-20261031:panel-033",
+        "source:boss-owned-player-20261031:panel-054"
+      ],
+      "recorded_at": "2026-10-31T13:06:30+08:00",
+      "initial_state": {
+        "capture_classification": "incomplete_boss_trial_candidate",
+        "engine_initial_state": null,
+        "battle_initial_modifiers": null,
+        "actual_entry_order": null,
+        "configuration_context": {
+          "held_formation_source_id": "source:boss-owned-player-20261031:panel-033",
+          "held_formation_claim_id": "claim:boss-owned-player-20261031:formation-page-033",
+          "owned_instance_ids": [
+            "owned:boss-owned-player-20261031:tongyuan",
+            "owned:boss-owned-player-20261031:lvbu",
+            "owned:boss-owned-player-20261031:pangde",
+            "owned:boss-owned-player-20261031:xushu",
+            "owned:boss-owned-player-20261031:zuoci",
+            "owned:boss-owned-player-20261031:wenyang"
+          ],
+          "held_treatise_entity_id": "military-treatise:boss-owned-player-20261031:jinghua",
+          "held_treatise_function_source_id": "source:boss-owned-player-20261031:panel-054",
+          "operator_reported_loadout_unchanged_since_033": true,
+          "operator_report_basis": "主代理回報兩次試打沿用033六張卡及淨化，未改卡、陣容、銘文或符文；此為操作者上下文，不把片外面板數值直接套成戰鬥數值。",
+          "enemy_prebattle_source_id": "source:boss-owned-enemy-20261031:formation-023",
+          "enemy_entities_context": [
+            "general:boss-owned-enemy-20261031:server28-mo-caozhi",
+            "general:boss-owned-enemy-20261031:server28-caocao",
+            "general:boss-owned-enemy-20261031:server28-caozhen"
+          ],
+          "enemy_military_treatise_context_id": "strategy:boss-owned-enemy-20261031:server28-leibao",
+          "panel_and_battle_hud_identity_or_stat_equivalence": null
+        },
+        "first_readable_battle_hud": {
+          "enemy_name_text": "魔*曹植",
+          "enemy_hud_level_display": 60,
+          "enemy_top_heart_value": 9999999,
+          "friendly_bottom_heart_value": 45000,
+          "friendly_hud_level_display": 76,
+          "enemy_treatise_label": "雷暴",
+          "enemy_treatise_level_display": 45,
+          "friendly_treatise_label": "淨化",
+          "friendly_treatise_level_display": 60
+        },
+        "mode_settings": {
+          "trial_not_official_challenge": true,
+          "prebattle_round_limit_display": 40,
+          "round_limit_source_id": "source:boss-owned-enemy-20261031:status-022",
+          "observed_speed_label": "x2",
+          "score_formula": null,
+          "personal_total_damage": null
+        },
+        "trial_ordinal_display": 1
+      },
+      "events": [
+        {
+          "id": "event:boss-owned-trials:a:status",
+          "event_type": "boss_status_page_visible",
+          "time_range": [
+            0,
+            30.038833
+          ],
+          "after": [],
+          "payload": {
+            "page_title": "魔王入侵"
+          },
+          "uncertainty": "0／10／20／30秒樣本皆為魔王頁；這是抽樣範圍，不宣稱每幀畫面相同。"
+        },
+        {
+          "id": "event:boss-owned-trials:a:confirmation",
+          "event_type": "trial_confirmation_popup_visible",
+          "time_range": [
+            40.001489,
+            70.001067
+          ],
+          "after": [
+            "event:boss-owned-trials:a:status"
+          ],
+          "payload": {
+            "cost_text": "0元寶",
+            "trial_ordinal_display": 1,
+            "buttons": [
+              "確定",
+              "取消"
+            ]
+          },
+          "uncertainty": "40／50／60／70秒樣本均有第1次試打確認窗；首次出現時間只知介於30.038833至40.001489秒，不以058截圖填補。"
+        },
+        {
+          "id": "event:boss-owned-trials:a:start",
+          "event_type": "battle_start_banner_visible",
+          "time_range": [
+            70.001067,
+            72.086678
+          ],
+          "after": [
+            "event:boss-owned-trials:a:confirmation"
+          ],
+          "payload": {
+            "text": "開戰"
+          },
+          "uncertainty": "70.001067秒仍為確認窗；72.086678秒已見開戰動畫。"
+        },
+        {
+          "id": "event:boss-owned-trials:a:hud",
+          "event_type": "battle_hud_visible",
+          "time_range": [
+            74.0013,
+            74.0013
+          ],
+          "after": [
+            "event:boss-owned-trials:a:start"
+          ],
+          "payload": {
+            "enemy_top_heart_value": 9999999,
+            "friendly_bottom_heart_value": 45000,
+            "enemy_hud_level_display": 60,
+            "friendly_hud_level_display": 76,
+            "round_number_visible": null
+          },
+          "uncertainty": "相對原片PTS的抽樣可見事件；區間包括相鄰樣本或畫面更新間隔，不代表精確引擎結算時間。只加可見偏序，同幀首次可見項目不強加先後。"
+        },
+        {
+          "id": "event:boss-owned-trials:a:round3",
+          "event_type": "round_label_and_controls_visible",
+          "time_range": [
+            74.0013,
+            76.034322
+          ],
+          "after": [
+            "event:boss-owned-trials:a:hud"
+          ],
+          "payload": {
+            "round_label": "第3回合",
+            "right_button_text": "自動",
+            "speed_label": "x2"
+          },
+          "uncertainty": "74.001300秒回合數尚空白；76.034322秒清楚可見第3回合，未逐項拆出中間回合。"
+        },
+        {
+          "id": "event:boss-owned-trials:a:round3-samples",
+          "event_type": "same_round_label_in_reviewed_samples",
+          "time_range": [
+            78.020444,
+            169.069911
+          ],
+          "after": [
+            "event:boss-owned-trials:a:round3"
+          ],
+          "payload": {
+            "round_label": "第3回合",
+            "right_button_text": "自動",
+            "additional_buttons": [
+              "釋放",
+              "下回"
+            ],
+            "reviewed_sample_pts": [
+              78.020444,
+              80.001722,
+              100.035433,
+              120.035533,
+              140.018544,
+              150.035267,
+              155.034078,
+              160.021933,
+              165.018533,
+              166.018189,
+              167.017944,
+              168.017733,
+              169.069911
+            ]
+          },
+          "uncertainty": "所列離散樣本均仍第3回合／自動，不據稀疏抽樣宣稱整段靜止、網路卡住或遊戲暫停。"
+        },
+        {
+          "id": "event:boss-owned-trials:a:control",
+          "event_type": "right_control_label_changes_visible",
+          "time_range": [
+            169.069911,
+            170.219556
+          ],
+          "after": [
+            "event:boss-owned-trials:a:round3-samples"
+          ],
+          "payload": {
+            "before_text": "自動",
+            "after_text": "跳過",
+            "round_label": "第3回合",
+            "skip_click_proven": null
+          },
+          "uncertainty": "169.069911秒仍自動；170.219556秒已跳過。只記文字切換，不能說自動完全發生在片外，也不以文字存在證明已點跳過。"
+        },
+        {
+          "id": "event:boss-owned-trials:a:round4-cards",
+          "event_type": "round_label_and_cards_visible",
+          "time_range": [
+            171.353,
+            171.919
+          ],
+          "after": [
+            "event:boss-owned-trials:a:control"
+          ],
+          "payload": {
+            "round_label": "第4回合",
+            "friendly_visible_cards_left_to_right": [
+              "童淵",
+              "龐德"
+            ]
+          },
+          "uncertainty": "約0.25秒尾段樣本由第3至第4回合，兩張卡同一取樣首次可見；先後及觸發原因未知。"
+        },
+        {
+          "id": "event:boss-owned-trials:a:round5",
+          "event_type": "round_label_and_hud_visible",
+          "time_range": [
+            175.0349,
+            175.735
+          ],
+          "after": [
+            "event:boss-owned-trials:a:round4-cards"
+          ],
+          "payload": {
+            "round_label": "第5回合",
+            "enemy_top_heart_value": 9994729,
+            "friendly_bottom_heart_value": 45000
+          },
+          "uncertainty": "HUD只照錄可讀數字，不用差值計算個人傷害；動畫浮字遮擋時不讀入HUD。"
+        },
+        {
+          "id": "event:boss-owned-trials:a:end",
+          "event_type": "battle_still_visible_at_clip_end",
+          "time_range": [
+            179.952933,
+            179.952933
+          ],
+          "after": [
+            "event:boss-owned-trials:a:round5"
+          ],
+          "payload": {
+            "round_label": "第5回合",
+            "speed_label": "x2",
+            "right_button_text": "跳過",
+            "friendly_bottom_heart_value": 45000,
+            "enemy_top_heart_value": null,
+            "settlement_popup_visible": false
+          },
+          "uncertainty": "此為ffprobe核對的最後影格。上方HUD有浮字遮擋，留null；仍有戰鬥牌面及浮字，未見結算。"
+        }
+      ],
+      "outcome": {
+        "capture_completeness": "partial",
+        "start_banner_captured": true,
+        "settlement_captured": false,
+        "video_ends_during_battle": true,
+        "last_observed_round": 5,
+        "displayed_result": null,
+        "personal_total_damage_display": null,
+        "official_score_change": null,
+        "formal_challenge_consumption": null,
+        "counts_as_complete_calibration_sample": false
+      },
+      "notes": "本批只記28區現行魔王試打錄影可見事件；試打不等於正式挑戰或正式積分。畫面版本0.43.3.18及伺服器沿用既有登入上下文，原capture manifest的APK0.43.3／102保持不變，熱更新及服務端配置未凍結。原片可能含持有者識別，僅留本機；本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private。技術完整解碼不等於完整戰鬥、正常速度全審或遊戲規則Verified。 A早中段為按需seek及離散抽樣；後段168.52秒至尾端約0.25秒加密，另獨立核對最後影格。qa/057-early-independent-059aec719a-*、qa/057-tail-independent-757d9d8843-*及qa/057-trial-a-key-025s-04caf915f887/。 配置參照是片外面板上下文；沒有將敵方詳情Lv120／HP1000000000與片內上方HUD Lv60／9999999視為相同狀態，差異原因未知。敵方召從及曹真召喚的文字候選不直接當作片內觸發原因。兩次都是未含結局的獨立試打，不合併成一場、不拼接058／061／064／066等另拍圖，不新增傷害公式、計分公式或Verified規則。"
+    },
+    {
+      "id": "observation:boss-owned-trials-20261031:trial-b-partial",
+      "scenario_id": "scenario:boss-owned-trials-20261031:server28-mo-caozhi",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_trial"
+      },
+      "source_ids": [
+        "source:boss-owned-trials-20261031:trial-b-video",
+        "source:boss-owned-enemy-20261031:login-context-018",
+        "source:boss-owned-enemy-20261031:status-022",
+        "source:boss-owned-enemy-20261031:formation-023",
+        "source:boss-owned-player-20261031:panel-033",
+        "source:boss-owned-player-20261031:panel-054"
+      ],
+      "recorded_at": "2026-10-31T13:14:51+08:00",
+      "initial_state": {
+        "capture_classification": "incomplete_boss_trial_candidate",
+        "engine_initial_state": null,
+        "battle_initial_modifiers": null,
+        "actual_entry_order": null,
+        "configuration_context": {
+          "held_formation_source_id": "source:boss-owned-player-20261031:panel-033",
+          "held_formation_claim_id": "claim:boss-owned-player-20261031:formation-page-033",
+          "owned_instance_ids": [
+            "owned:boss-owned-player-20261031:tongyuan",
+            "owned:boss-owned-player-20261031:lvbu",
+            "owned:boss-owned-player-20261031:pangde",
+            "owned:boss-owned-player-20261031:xushu",
+            "owned:boss-owned-player-20261031:zuoci",
+            "owned:boss-owned-player-20261031:wenyang"
+          ],
+          "held_treatise_entity_id": "military-treatise:boss-owned-player-20261031:jinghua",
+          "held_treatise_function_source_id": "source:boss-owned-player-20261031:panel-054",
+          "operator_reported_loadout_unchanged_since_033": true,
+          "operator_report_basis": "主代理回報兩次試打沿用033六張卡及淨化，未改卡、陣容、銘文或符文；此為操作者上下文，不把片外面板數值直接套成戰鬥數值。",
+          "enemy_prebattle_source_id": "source:boss-owned-enemy-20261031:formation-023",
+          "enemy_entities_context": [
+            "general:boss-owned-enemy-20261031:server28-mo-caozhi",
+            "general:boss-owned-enemy-20261031:server28-caocao",
+            "general:boss-owned-enemy-20261031:server28-caozhen"
+          ],
+          "enemy_military_treatise_context_id": "strategy:boss-owned-enemy-20261031:server28-leibao",
+          "panel_and_battle_hud_identity_or_stat_equivalence": null
+        },
+        "first_readable_battle_hud": {
+          "enemy_name_text": "魔*曹植",
+          "enemy_hud_level_display": 60,
+          "enemy_top_heart_value": 9999999,
+          "friendly_bottom_heart_value": 45000,
+          "friendly_hud_level_display": 76,
+          "enemy_treatise_label": "雷暴",
+          "enemy_treatise_level_display": 45,
+          "friendly_treatise_label": "淨化",
+          "friendly_treatise_level_display": 60
+        },
+        "mode_settings": {
+          "trial_not_official_challenge": true,
+          "prebattle_round_limit_display": 40,
+          "round_limit_source_id": "source:boss-owned-enemy-20261031:status-022",
+          "observed_speed_label": "x2",
+          "score_formula": null,
+          "personal_total_damage": null
+        },
+        "trial_ordinal_display": 2
+      },
+      "events": [
+        {
+          "id": "event:boss-owned-trials:b:confirmation",
+          "event_type": "trial_confirmation_popup_visible",
+          "time_range": [
+            0,
+            9.861922
+          ],
+          "after": [],
+          "payload": {
+            "text": "是否花費0元寶，第2次試打該魔王？",
+            "cost_text": "0元寶",
+            "trial_ordinal_display": 2,
+            "trial_button_label_behind_popup": "試打(19)",
+            "remaining_formal_challenges_display_behind_popup": 10
+          },
+          "uncertainty": "原片0秒及約1秒樣本到9.861922秒皆可見確認窗。19只作按鈕字面；不將其當正式挑戰剩餘或次數規則。"
+        },
+        {
+          "id": "event:boss-owned-trials:b:load",
+          "event_type": "battle_scene_loading_visible",
+          "time_range": [
+            10.176444,
+            11.794522
+          ],
+          "after": [
+            "event:boss-owned-trials:b:confirmation"
+          ],
+          "payload": {
+            "visible_state": "短暫魔王頁後切入空戰場及載入動畫"
+          },
+          "uncertainty": "相對原片PTS的抽樣可見事件；區間包括相鄰樣本或畫面更新間隔，不代表精確引擎結算時間。只加可見偏序，同幀首次可見項目不強加先後。"
+        },
+        {
+          "id": "event:boss-owned-trials:b:start",
+          "event_type": "battle_start_banner_visible",
+          "time_range": [
+            11.794522,
+            12.628411
+          ],
+          "after": [
+            "event:boss-owned-trials:b:load"
+          ],
+          "payload": {
+            "text": "開戰"
+          },
+          "uncertainty": "相對原片PTS的抽樣可見事件；區間包括相鄰樣本或畫面更新間隔，不代表精確引擎結算時間。只加可見偏序，同幀首次可見項目不強加先後。"
+        },
+        {
+          "id": "event:boss-owned-trials:b:round1",
+          "event_type": "round_label_and_hud_visible",
+          "time_range": [
+            13.712333,
+            14.026378
+          ],
+          "after": [
+            "event:boss-owned-trials:b:start"
+          ],
+          "payload": {
+            "round_label": "第1回合",
+            "speed_label": "x2",
+            "right_button_text": "自動",
+            "enemy_top_heart_value": 9999999,
+            "friendly_bottom_heart_value": 45000,
+            "friendly_waiting_card_label": "童淵",
+            "friendly_waiting_counter": 3
+          },
+          "uncertainty": "相對原片PTS的抽樣可見事件；區間包括相鄰樣本或畫面更新間隔，不代表精確引擎結算時間。只加可見偏序，同幀首次可見項目不強加先後。"
+        },
+        {
+          "id": "event:boss-owned-trials:b:round3-samples",
+          "event_type": "same_round_label_in_reviewed_samples",
+          "time_range": [
+            15.594033,
+            74.043511
+          ],
+          "after": [
+            "event:boss-owned-trials:b:round1"
+          ],
+          "payload": {
+            "round_label": "第3回合",
+            "right_button_text": "自動",
+            "additional_buttons": [
+              "釋放",
+              "下回"
+            ],
+            "enemy_top_heart_value": 9999999,
+            "friendly_bottom_heart_value": 45000,
+            "sample_interval_target_seconds": 1
+          },
+          "uncertainty": "約1秒樣本及轉折前0.25秒樣本均仍第3回合；不是逐幀靜止判定，不將UI等待歸因於伺服器。"
+        },
+        {
+          "id": "event:boss-owned-trials:b:control",
+          "event_type": "right_control_label_changes_visible",
+          "time_range": [
+            74.043511,
+            74.295889
+          ],
+          "after": [
+            "event:boss-owned-trials:b:round3-samples"
+          ],
+          "payload": {
+            "before_text": "自動",
+            "after_text": "跳過",
+            "round_label": "第3回合",
+            "operator_reported_clicked_control": "自動",
+            "operator_reported_skip_clicked": false
+          },
+          "uncertainty": "主代理回報當時點明確自動按鈕、未點跳過。片內只能直接證明右下字樣切換；不把兩者混成跳過操作。"
+        },
+        {
+          "id": "event:boss-owned-trials:b:jinghua",
+          "event_type": "skill_name_animation_visible",
+          "time_range": [
+            74.5931,
+            74.880356
+          ],
+          "after": [
+            "event:boss-owned-trials:b:control"
+          ],
+          "payload": {
+            "visible_text": "淨化",
+            "round_label": "第3回合",
+            "effect_resolution": null
+          },
+          "uncertainty": "只記動畫及技能名，沒有驗證負面狀態清除、適用目標或施放順序。"
+        },
+        {
+          "id": "event:boss-owned-trials:b:round4-cards",
+          "event_type": "round_label_and_cards_visible",
+          "time_range": [
+            75.945156,
+            76.227
+          ],
+          "after": [
+            "event:boss-owned-trials:b:jinghua"
+          ],
+          "payload": {
+            "round_label": "第4回合",
+            "friendly_visible_cards_left_to_right": [
+              "童淵",
+              "龐德"
+            ],
+            "card_values_at_76_227_seconds": [
+              {
+                "name_text": "童淵",
+                "sword_icon_value": 1189,
+                "heart_icon_value": 7775
+              },
+              {
+                "name_text": "龐德",
+                "sword_icon_value": 3265,
+                "heart_icon_value": 10585
+              }
+            ]
+          },
+          "uncertainty": "76.227秒兩牌同一取樣可見；不依畫面格序推導引擎出場先後或已驗證的技能觸發鏈。"
+        },
+        {
+          "id": "event:boss-owned-trials:b:round5",
+          "event_type": "round_label_and_hud_visible",
+          "time_range": [
+            79.345556,
+            79.345556
+          ],
+          "after": [
+            "event:boss-owned-trials:b:round4-cards"
+          ],
+          "payload": {
+            "round_label": "第5回合",
+            "enemy_top_heart_value": 9994729,
+            "friendly_bottom_heart_value": 45000,
+            "friendly_visible_cards_left_to_right": [
+              "童淵"
+            ]
+          },
+          "uncertainty": "只記該影格HUD及可見卡；不把HP差當總傷害，也不將龐德離開畫面歸因為已驗證的吞噬。"
+        },
+        {
+          "id": "event:boss-owned-trials:b:end",
+          "event_type": "battle_still_visible_at_clip_end",
+          "time_range": [
+            179.945344,
+            179.945344
+          ],
+          "after": [
+            "event:boss-owned-trials:b:round5"
+          ],
+          "payload": {
+            "round_label": "第11回合",
+            "speed_label": "x2",
+            "right_button_text": "跳過",
+            "enemy_top_heart_value": 9965599,
+            "friendly_bottom_heart_value": 40071,
+            "settlement_popup_visible": false
+          },
+          "uncertainty": "此為ffprobe核對的最後影格，仍見戰鬥牌面及浮字；全片約1秒抽樣與尾段0.25秒樣本均未見結算或返頁，未做正常速度逐幀全審。"
+        }
+      ],
+      "outcome": {
+        "capture_completeness": "partial",
+        "start_banner_captured": true,
+        "settlement_captured": false,
+        "video_ends_during_battle": true,
+        "last_observed_round": 11,
+        "displayed_result": null,
+        "personal_total_damage_display": null,
+        "official_score_change": null,
+        "formal_challenge_consumption": null,
+        "counts_as_complete_calibration_sample": false
+      },
+      "notes": "本批只記28區現行魔王試打錄影可見事件；試打不等於正式挑戰或正式積分。畫面版本0.43.3.18及伺服器沿用既有登入上下文，原capture manifest的APK0.43.3／102保持不變，熱更新及服務端配置未凍結。原片可能含持有者識別，僅留本機；本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private。技術完整解碼不等於完整戰鬥、正常速度全審或遊戲規則Verified。 B全片約1秒175樣本、9–16／73.5–80.5及179秒後約0.25秒56樣本，加最後影格。qa/065-trial-b-samples-1s-3a0217126773/、qa/065-trial-b-key-025s-b9913071bc24/及qa/065-final-frame-d2b02b514b36.png。 配置參照是片外面板上下文；沒有將敵方詳情Lv120／HP1000000000與片內上方HUD Lv60／9999999視為相同狀態，差異原因未知。敵方召從及曹真召喚的文字候選不直接當作片內觸發原因。兩次都是未含結局的獨立試打，不合併成一場、不拼接058／061／064／066等另拍圖，不新增傷害公式、計分公式或Verified規則。"
+    },
+    {
+      "id": "observation:boss-owned-trials-20261031:trial-c-partial",
+      "scenario_id": "scenario:boss-owned-trials-20261031:server28-mo-caozhi",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_trial"
+      },
+      "source_ids": [
+        "source:boss-owned-trials-20261031:trial-c-video",
+        "source:boss-owned-enemy-20261031:login-context-018",
+        "source:boss-owned-enemy-20261031:status-022",
+        "source:boss-owned-enemy-20261031:formation-023",
+        "source:boss-owned-player-20261031:panel-033",
+        "source:boss-owned-player-20261031:panel-054"
+      ],
+      "recorded_at": "2026-10-31T13:33:21+08:00",
+      "initial_state": {
+        "capture_classification": "incomplete_boss_trial_candidate",
+        "engine_initial_state": null,
+        "battle_initial_modifiers": null,
+        "actual_entry_order": null,
+        "configuration_context": {
+          "held_formation_source_id": "source:boss-owned-player-20261031:panel-033",
+          "held_formation_claim_id": "claim:boss-owned-player-20261031:formation-page-033",
+          "owned_instance_ids": [
+            "owned:boss-owned-player-20261031:tongyuan",
+            "owned:boss-owned-player-20261031:lvbu",
+            "owned:boss-owned-player-20261031:pangde",
+            "owned:boss-owned-player-20261031:xushu",
+            "owned:boss-owned-player-20261031:zuoci",
+            "owned:boss-owned-player-20261031:wenyang"
+          ],
+          "held_treatise_entity_id": "military-treatise:boss-owned-player-20261031:jinghua",
+          "held_treatise_function_source_id": "source:boss-owned-player-20261031:panel-054",
+          "operator_reported_loadout_unchanged_since_033": null,
+          "operator_report_basis": "033為本輪持有配置上下文；本C只記可見牌面，未據此保證六張均已正常部署或驗證完整初始牌序。",
+          "enemy_prebattle_source_id": "source:boss-owned-enemy-20261031:formation-023",
+          "enemy_entities_context": [
+            "general:boss-owned-enemy-20261031:server28-mo-caozhi",
+            "general:boss-owned-enemy-20261031:server28-caocao",
+            "general:boss-owned-enemy-20261031:server28-caozhen"
+          ],
+          "enemy_military_treatise_context_id": "strategy:boss-owned-enemy-20261031:server28-leibao",
+          "panel_and_battle_hud_identity_or_stat_equivalence": null
+        },
+        "first_readable_battle_hud": {
+          "enemy_name_text": "魔*曹植",
+          "enemy_hud_level_display": 60,
+          "enemy_top_heart_value": 9999999,
+          "friendly_bottom_heart_value": 45000,
+          "friendly_hud_level_display": 76,
+          "enemy_treatise_label": "雷暴",
+          "enemy_treatise_level_display": 45,
+          "friendly_treatise_label": "淨化",
+          "friendly_treatise_level_display": 60
+        },
+        "mode_settings": {
+          "trial_not_official_challenge": true,
+          "prebattle_round_limit_display": 40,
+          "round_limit_source_id": "source:boss-owned-enemy-20261031:status-022",
+          "observed_speed_label": "x1",
+          "score_formula": null,
+          "personal_total_damage": null,
+          "speed_labels_observed_in_clip": [
+            "x1",
+            "x2"
+          ]
+        },
+        "trial_ordinal_display": 3,
+        "control_context": {
+          "operator_reported_manual_until_detail_inspections_completed": true,
+          "final_auto_label_switch_pts_window": [
+            875.644856,
+            875.8502
+          ],
+          "full_six_card_normal_deployment_confirmed": null
+        }
+      },
+      "events": [
+        {
+          "id": "event:boss-owned-trials:c:confirmation",
+          "event_type": "trial_confirmation_popup_visible",
+          "time_range": [
+            0,
+            8.243
+          ],
+          "after": [],
+          "payload": {
+            "cost_text": "0元寶",
+            "trial_ordinal_display": 3,
+            "trial_button_label_behind_popup": "試打(18)",
+            "remaining_formal_challenges_display_behind_popup": 10
+          },
+          "uncertainty": "確認窗來自本原片；18只作按鈕字面，不推次數或費用規則。"
+        },
+        {
+          "id": "event:boss-owned-trials:c:start",
+          "event_type": "battle_start_banner_visible",
+          "time_range": [
+            10.26,
+            11.26
+          ],
+          "after": [
+            "event:boss-owned-trials:c:confirmation"
+          ],
+          "payload": {
+            "text": "開戰"
+          },
+          "uncertainty": "相對原片PTS的抽樣可見窗口，非精確引擎時間或已驗證因果；同一取樣首次出現不強加先後。"
+        },
+        {
+          "id": "event:boss-owned-trials:c:initial",
+          "event_type": "round_label_and_hud_visible",
+          "time_range": [
+            13.343344,
+            13.343344
+          ],
+          "after": [
+            "event:boss-owned-trials:c:start"
+          ],
+          "payload": {
+            "round_label": "第1回合",
+            "speed_label": "x1",
+            "right_button_text": "自動",
+            "enemy_top_heart_value": 9999999,
+            "friendly_bottom_heart_value": 45000
+          },
+          "uncertainty": "相對原片PTS的抽樣可見窗口，非精確引擎時間或已驗證因果；同一取樣首次出現不強加先後。"
+        },
+        {
+          "id": "event:boss-owned-trials:c:speed",
+          "event_type": "speed_label_change_visible",
+          "time_range": [
+            91.377,
+            92.378
+          ],
+          "after": [
+            "event:boss-owned-trials:c:initial"
+          ],
+          "payload": {
+            "before_text": "x1",
+            "after_text": "x2",
+            "round_label": "第3回合",
+            "right_button_text": "自動"
+          },
+          "uncertainty": "兩個相鄰約1秒樣本的UI字樣變化；不是自動模式啟動證明，不由速度推引擎回合耗時。"
+        },
+        {
+          "id": "event:boss-owned-trials:c:round4",
+          "event_type": "round_label_and_cards_visible",
+          "time_range": [
+            92.378,
+            93.394
+          ],
+          "after": [
+            "event:boss-owned-trials:c:speed"
+          ],
+          "payload": {
+            "round_label": "第4回合",
+            "friendly_visible_cards_left_to_right": [
+              "童淵",
+              "龐德"
+            ],
+            "entry_origin": null
+          },
+          "uncertainty": "相對原片PTS的抽樣可見窗口，非精確引擎時間或已驗證因果；同一取樣首次出現不強加先後。"
+        },
+        {
+          "id": "event:boss-owned-trials:c:enemy-row",
+          "event_type": "enemy_current_presence_visible",
+          "time_range": [
+            307.397,
+            310.494867
+          ],
+          "after": [
+            "event:boss-owned-trials:c:round4"
+          ],
+          "payload": {
+            "round_label": "第6回合",
+            "enemy_visible_cards_left_to_right": [
+              "魔*曹植",
+              "曹真",
+              "虎豹騎",
+              "虎豹騎",
+              "典韋"
+            ],
+            "generation_origin": null
+          },
+          "uncertainty": "1秒活動區樣本及310.494867原尺寸影格顯示五張敵牌；只記presence，不把虎首／召從文字直接當此實例的生成因果。"
+        },
+        {
+          "id": "event:boss-owned-trials:c:hubaoqi-detail",
+          "event_type": "battle_current_enemy_detail_visible",
+          "time_range": [
+            380.444,
+            385.4625
+          ],
+          "after": [
+            "event:boss-owned-trials:c:enemy-row"
+          ],
+          "payload": {
+            "name_text": "虎豹騎",
+            "battle_round_display": 7,
+            "panel_level_display": 200,
+            "sword_icon_value": 1245,
+            "heart_icon_value": 14487,
+            "context_claim_id": "claim:boss-owned-summons-20261031:hubaoqi-current-panel"
+          },
+          "uncertainty": "385.462500秒原片影格親看；數值取本影格。另拍078/079僅作同批詳情來源，不填補片內開啟時間；查看目標映射與生成因果仍未知。"
+        },
+        {
+          "id": "event:boss-owned-trials:c:dianwei-detail",
+          "event_type": "battle_current_enemy_detail_visible",
+          "time_range": [
+            467.577,
+            477.828467
+          ],
+          "after": [
+            "event:boss-owned-trials:c:hubaoqi-detail"
+          ],
+          "payload": {
+            "name_text": "典韋",
+            "battle_round_display": 7,
+            "panel_level_display": 120,
+            "sword_icon_value": 1066,
+            "heart_icon_value": 12350,
+            "context_claim_id": "claim:boss-owned-summons-20261031:dianwei-current-panel"
+          },
+          "uncertainty": "477.828467秒原片影格親看，數值為當時詳情值；不當出生值或推減攻／召喚原因。"
+        },
+        {
+          "id": "event:boss-owned-trials:c:caozhi-detail",
+          "event_type": "battle_current_enemy_detail_visible",
+          "time_range": [
+            569.313,
+            575.4781
+          ],
+          "after": [
+            "event:boss-owned-trials:c:dianwei-detail"
+          ],
+          "payload": {
+            "name_text": "魔*曹植",
+            "battle_round_display": 7,
+            "panel_level_display": 120,
+            "sword_icon_value": 1300,
+            "heart_icon_value": 1000001024,
+            "context_claim_id": "claim:boss-owned-summons-20261031:caozhi-current-panel-082"
+          },
+          "uncertainty": "575.478100秒原片影格親看；詳情心圖不等同上方HUD，與024戰前1000000000的差異原因未知。"
+        },
+        {
+          "id": "event:boss-owned-trials:c:qingzhoubing-detail",
+          "event_type": "battle_current_enemy_detail_visible",
+          "time_range": [
+            821.694,
+            832.047111
+          ],
+          "after": [
+            "event:boss-owned-trials:c:caozhi-detail"
+          ],
+          "payload": {
+            "name_text": "青州兵",
+            "battle_round_display": 8,
+            "panel_level_display": 120,
+            "sword_icon_value": 482,
+            "heart_icon_value": 64,
+            "context_claim_id": "claim:boss-owned-summons-20261031:qingzhoubing-current-panel"
+          },
+          "uncertainty": "832.047111秒原片影格親看；64是當前詳情值，不由99%技能文字反推原始生命或已發生觸發。"
+        },
+        {
+          "id": "event:boss-owned-trials:c:detail-close",
+          "event_type": "battle_detail_popup_no_longer_visible",
+          "time_range": [
+            874.261778,
+            874.513956
+          ],
+          "after": [
+            "event:boss-owned-trials:c:qingzhoubing-detail"
+          ],
+          "payload": {
+            "round_label": "第8回合",
+            "right_button_text": "自動"
+          },
+          "uncertainty": "獨立尾審約0.2秒取樣：874.261778仍詳情，874.513956已關閉；不由host時間估算精確時點。"
+        },
+        {
+          "id": "event:boss-owned-trials:c:control",
+          "event_type": "right_control_label_changes_visible",
+          "time_range": [
+            875.644856,
+            875.8502
+          ],
+          "after": [
+            "event:boss-owned-trials:c:detail-close"
+          ],
+          "payload": {
+            "before_text": "自動",
+            "after_text": "跳過",
+            "round_label": "第8回合",
+            "operator_reported_clicked_control": "自動",
+            "operator_reported_skip_clicked": false
+          },
+          "uncertainty": "只用字樣變化證明UI狀態；主代理回報關詳情後點自動、未點跳過，不把跳過按鈕存在當已跳過。"
+        },
+        {
+          "id": "event:boss-owned-trials:c:jinghua",
+          "event_type": "skill_name_animation_visible",
+          "time_range": [
+            876.327311,
+            876.327311
+          ],
+          "after": [
+            "event:boss-owned-trials:c:control"
+          ],
+          "payload": {
+            "visible_text": "淨化",
+            "effect_resolution": null
+          },
+          "uncertainty": "相對原片PTS的抽樣可見窗口，非精確引擎時間或已驗證因果；同一取樣首次出現不強加先後。"
+        },
+        {
+          "id": "event:boss-owned-trials:c:end",
+          "event_type": "battle_still_visible_at_clip_end",
+          "time_range": [
+            899.760667,
+            899.760667
+          ],
+          "after": [
+            "event:boss-owned-trials:c:jinghua"
+          ],
+          "payload": {
+            "round_label": "第9回合",
+            "speed_label": "x2",
+            "right_button_text": "跳過",
+            "enemy_top_heart_value": 9965599,
+            "friendly_bottom_heart_value": 42210,
+            "settlement_popup_visible": false
+          },
+          "uncertainty": "ffprobe核對的實際最後影格；牌面及浮字仍變化，未見結算或返活動頁。未把片外086第18回合或後片087補入本片。"
+        }
+      ],
+      "outcome": {
+        "capture_completeness": "partial",
+        "start_banner_captured": true,
+        "settlement_captured": false,
+        "video_ends_during_battle": true,
+        "last_observed_round": 9,
+        "displayed_result": null,
+        "personal_total_damage_display": null,
+        "official_score_change": null,
+        "formal_challenge_consumption": null,
+        "counts_as_complete_calibration_sample": false
+      },
+      "notes": "C為第3次試打，確認窗0元寶；不是正式挑戰。此scrcpy原片連續含開戰、手動推進與敵方詳情查看，但末幀仍第9回合，缺結局；不以片外086或後續087補成本片完整戰鬥。source.scope.release為既有畫面0.43.3.18上下文，原manifest維持APK0.43.3／102及boss_trial_inspection操作者標籤。manifest.started_at是host啟動前時間，事件使用原片PTS，不由host時差拼接。原片及另拍圖含持有者識別僅留本機，不轉錄帳密、角色名／ID或跑馬燈玩家；未讀private／操作ADB或AVD。完整解碼只證明媒體技術通過，不是正常速度全審、完整結局或機制Verified。 全片抽取約1秒876樣，已親看活動區512樣、全片5秒概覽176樣及原尺寸關鍵／末幀；尾段獨立約2秒16樣加關閉／自動切換約0.2秒14樣。非正常速度逐幀全審。抽樣索引outputs/boss-owned-20261031/qa/073-trial-c-samples-1s-6548c11e8bcd/index.json、原尺寸qa/073-trial-c-selected-full-a6a1bc22b351/index.json、獨立尾審qa/073-tail-independent-06e2292989f9/index.json與key-index.json。所有事件均取073原片，未以077–085另拍圖填成片內事件；那些圖的正式claims只作上下文引用。沒有以HUD差代個人總傷害或試打積分，也不新增技能公式／結算順序／Verified規則。"
+    },
+    {
+      "id": "observation:boss-owned-trials-20261031:formal-d",
+      "scenario_id": "scenario:boss-owned-trials-20261031:server28-mo-caozhi",
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_formal_challenge"
+      },
+      "source_ids": [
+        "source:boss-owned-trials-20261031:formal-d-video",
+        "source:boss-owned-enemy-20261031:login-context-018",
+        "source:boss-owned-enemy-20261031:status-022",
+        "source:boss-owned-enemy-20261031:formation-023",
+        "source:boss-owned-player-20261031:panel-033",
+        "source:boss-owned-player-20261031:panel-054"
+      ],
+      "recorded_at": "2026-10-31T13:50:46+08:00",
+      "initial_state": {
+        "capture_classification": "formal_challenge_start_through_settlement_and_return",
+        "engine_initial_state": null,
+        "battle_initial_modifiers": null,
+        "actual_entry_order": null,
+        "configuration_context": {
+          "held_formation_source_id": "source:boss-owned-player-20261031:panel-033",
+          "held_formation_claim_id": "claim:boss-owned-player-20261031:formation-page-033",
+          "owned_instance_ids": [
+            "owned:boss-owned-player-20261031:tongyuan",
+            "owned:boss-owned-player-20261031:lvbu",
+            "owned:boss-owned-player-20261031:pangde",
+            "owned:boss-owned-player-20261031:xushu",
+            "owned:boss-owned-player-20261031:zuoci",
+            "owned:boss-owned-player-20261031:wenyang"
+          ],
+          "held_treatise_entity_id": "military-treatise:boss-owned-player-20261031:jinghua",
+          "held_treatise_function_source_id": "source:boss-owned-player-20261031:panel-054",
+          "operator_reported_loadout_unchanged_since_033": null,
+          "operator_report_basis": "033持有配置及054淨化為本輪上下文；不據此保證六張均已正常部署、牌序完整或培養面板等同戰鬥當下。",
+          "enemy_prebattle_source_id": "source:boss-owned-enemy-20261031:formation-023",
+          "enemy_entities_context": [
+            "general:boss-owned-enemy-20261031:server28-mo-caozhi",
+            "general:boss-owned-enemy-20261031:server28-caocao",
+            "general:boss-owned-enemy-20261031:server28-caozhen"
+          ],
+          "enemy_military_treatise_context_id": "strategy:boss-owned-enemy-20261031:server28-leibao",
+          "panel_and_battle_hud_identity_or_stat_equivalence": null
+        },
+        "first_readable_battle_hud": {
+          "enemy_name_text": "魔*曹植",
+          "enemy_hud_level_display": 60,
+          "enemy_top_heart_value": 9999999,
+          "friendly_bottom_heart_value": 45000,
+          "friendly_hud_level_display": 76,
+          "enemy_treatise_label": "雷暴",
+          "enemy_treatise_level_display": 45,
+          "friendly_treatise_label": "淨化",
+          "friendly_treatise_level_display": 60
+        },
+        "mode_settings": {
+          "trial_not_official_challenge": false,
+          "prebattle_round_limit_display": 40,
+          "round_limit_source_id": "source:boss-owned-trials-20261031:formal-d-video",
+          "observed_speed_label": "x2",
+          "score_formula": null,
+          "personal_total_damage": null,
+          "formal_challenge_ordinal_display": 1
+        },
+        "control_context": {
+          "full_six_card_normal_deployment_confirmed": null,
+          "operator_reported_clicked_auto": true,
+          "operator_reported_skip_clicked": false,
+          "operator_reported_return_or_result_close_clicked": false,
+          "operator_report_basis": "主代理回報D前段手動後點明確自動按鈕，未點跳過、返回或關結算；這是操作者回報，不由按鈕字樣證明點擊。"
+        },
+        "registered_original_pts_range": [
+          283.2274,
+          732.177256
+        ],
+        "recorded_at_semantics": "整個087錄影host啟動前時間；不是D首幀或開戰的精確牆鐘時間。"
+      },
+      "events": [
+        {
+          "id": "event:boss-owned-trials:d:prebattle",
+          "event_type": "boss_status_page_visible",
+          "time_range": [
+            283.2274,
+            283.2274
+          ],
+          "after": [],
+          "payload": {
+            "page_title": "魔王入侵",
+            "remaining_formal_challenges_display": 10,
+            "trial_button_text": "試打(17)",
+            "cumulative_score_display": 0,
+            "ranking_text": "未參加活動",
+            "historical_display": 194329,
+            "total_damage_label_value": 610326363,
+            "round_limit_display": 40
+          },
+          "uncertainty": "原尺寸影格直接照錄；總傷害欄只作label字面，不歸為玩家個人傷害。17不在此解讀為費用或次數規則。"
+        },
+        {
+          "id": "event:boss-owned-trials:d:load",
+          "event_type": "battle_loading_visible",
+          "time_range": [
+            283.2274,
+            284.230922
+          ],
+          "after": [
+            "event:boss-owned-trials:d:prebattle"
+          ],
+          "payload": {
+            "formal_challenge_operator_report": true,
+            "confirmation_popup_visible_in_reviewed_entry_samples": false
+          },
+          "uncertainty": "283.227400仍活動頁，284.230922已空戰場載入。正式挑戰按鈕操作為主代理回報；約1秒入口樣本未見確認窗，不宣稱逐幀排除所有瞬間UI。"
+        },
+        {
+          "id": "event:boss-owned-trials:d:start",
+          "event_type": "battle_start_banner_visible",
+          "time_range": [
+            285.2433,
+            286.293067
+          ],
+          "after": [
+            "event:boss-owned-trials:d:load"
+          ],
+          "payload": {
+            "text": "開戰"
+          },
+          "uncertainty": "285.243300載入動畫，286.293067見開戰；範圍是相鄰取樣界線，不是精確引擎時刻。"
+        },
+        {
+          "id": "event:boss-owned-trials:d:initial",
+          "event_type": "round_label_and_hud_visible",
+          "time_range": [
+            287.345256,
+            287.345256
+          ],
+          "after": [
+            "event:boss-owned-trials:d:start"
+          ],
+          "payload": {
+            "round_label": "第1回合",
+            "speed_label": "x2",
+            "right_button_text": "自動",
+            "enemy_hud_level_display": 60,
+            "enemy_top_heart_value": 9999999,
+            "friendly_hud_level_display": 76,
+            "friendly_bottom_heart_value": 45000,
+            "enemy_treatise_label": "雷暴",
+            "enemy_treatise_level_display": 45,
+            "friendly_treatise_label": "淨化",
+            "friendly_treatise_level_display": 60
+          },
+          "uncertainty": "原尺寸影格；上方HUD不同於敵方詳情Lv120及十億生命，不強行映射兩種欄位。"
+        },
+        {
+          "id": "event:boss-owned-trials:d:friendly-caozhi-presence",
+          "event_type": "unclassified_battle_unit_current_presence",
+          "time_range": [
+            504.729844,
+            504.729844
+          ],
+          "after": [
+            "event:boss-owned-trials:d:initial"
+          ],
+          "payload": {
+            "round_label": "第16回合",
+            "side": "friendly",
+            "visible_row_column_from_left": 3,
+            "name_text": "魔*曹植",
+            "sword_icon_value": 1,
+            "sword_value_color": "red",
+            "heart_icon_value": 1,
+            "heart_value_color": "red",
+            "instance_identity": null,
+            "generation_origin": null,
+            "inherited_skills": null,
+            "normal_entry_or_copy_or_summon": null
+          },
+          "uncertainty": "只記此幀友方區第三張的當下存在及1／1顯示，不聲稱首度出現時間、同名實例相同或左慈化身已觸發；同名不能證明來源。"
+        },
+        {
+          "id": "event:boss-owned-trials:d:wall-cue",
+          "event_type": "battle_end_cue_visible",
+          "time_range": [
+            679.043178,
+            679.043178
+          ],
+          "after": [
+            "event:boss-owned-trials:d:friendly-caozhi-presence"
+          ],
+          "payload": {
+            "round_label": "第30回合",
+            "visible_text": "城牆已破"
+          },
+          "uncertainty": "直接可見文字；不據此把勝負規則、城牆傷害公式或機制結算順序升為Verified。"
+        },
+        {
+          "id": "event:boss-owned-trials:d:hud-zero",
+          "event_type": "battle_hud_value_visible",
+          "time_range": [
+            680.378978,
+            680.378978
+          ],
+          "after": [
+            "event:boss-owned-trials:d:wall-cue"
+          ],
+          "payload": {
+            "round_label": "第30回合",
+            "friendly_bottom_heart_value": 0,
+            "enemy_top_heart_value": 9965599
+          },
+          "uncertainty": "只讀HUD，不用敵方HUD差值推導個人傷害；與城牆提示是可見偏序，非內部因果鏈。"
+        },
+        {
+          "id": "event:boss-owned-trials:d:end-banner",
+          "event_type": "battle_end_banner_visible",
+          "time_range": [
+            681.226444,
+            681.495544
+          ],
+          "after": [
+            "event:boss-owned-trials:d:hud-zero"
+          ],
+          "payload": {
+            "text": "結束"
+          },
+          "uncertainty": "681.226444尚無大結束字樣，681.495544已見；未見勝利／敗北字面，不自行補二元勝負。"
+        },
+        {
+          "id": "event:boss-owned-trials:d:result-popup",
+          "event_type": "settlement_popup_visible",
+          "time_range": [
+            683.178511,
+            683.443622
+          ],
+          "after": [
+            "event:boss-owned-trials:d:end-banner"
+          ],
+          "payload": {
+            "popup_title_text": "結束"
+          },
+          "uncertainty": "相鄰約0.25秒取樣界定彈窗出現；各數字在後續動畫逐項出現，不強加同時結算。"
+        },
+        {
+          "id": "event:boss-owned-trials:d:score-text",
+          "event_type": "settlement_score_text_visible",
+          "time_range": [
+            687.810544,
+            687.810544
+          ],
+          "after": [
+            "event:boss-owned-trials:d:result-popup"
+          ],
+          "payload": {
+            "result_text": "結束",
+            "challenge_ordinal_text": "第1次挑戰",
+            "this_battle_score_text": "本場積分:5689×1.65",
+            "this_battle_score_left_display": 5689,
+            "multiplier_text": "1.65",
+            "cumulative_score_text": "累計積分:9388",
+            "cumulative_score_display": 9388,
+            "personal_total_damage_display": null,
+            "score_formula_verified": false,
+            "hidden_precision_or_display_mapping": null
+          },
+          "uncertainty": "原尺寸穩定結算影格。5689是積分欄左項，不是個人總傷害；乘式與9388分欄原樣保存，精度／取整／映射原因未知，不把UI乘法當已校準公式。"
+        },
+        {
+          "id": "event:boss-owned-trials:d:reward-hufu",
+          "event_type": "reward_toast_visible",
+          "time_range": [
+            700.677311,
+            700.677311
+          ],
+          "after": [
+            "event:boss-owned-trials:d:score-text"
+          ],
+          "payload": {
+            "visible_text": "獲得虎符70",
+            "reward_name_text": "虎符",
+            "quantity_display": 70,
+            "icon_description": "橙黑圓幣圖示",
+            "inventory_delta_verified": null
+          },
+          "uncertainty": "這次toast提供道具字面；只記結算UI報告，不宣稱已獨立核對庫存增加或回填先前未命名圖示。"
+        },
+        {
+          "id": "event:boss-owned-trials:d:reward-chaos",
+          "event_type": "reward_toast_visible",
+          "time_range": [
+            714.878778,
+            714.878778
+          ],
+          "after": [
+            "event:boss-owned-trials:d:reward-hufu"
+          ],
+          "payload": {
+            "visible_text": "獲得混沌銘文8個",
+            "reward_name_text": "混沌銘文",
+            "quantity_display": 8,
+            "icon_description": "紅色混沌圖示",
+            "inventory_delta_verified": null
+          },
+          "uncertainty": "原尺寸toast可讀文字，只記此次UI報告。"
+        },
+        {
+          "id": "event:boss-owned-trials:d:return-page",
+          "event_type": "boss_status_page_return_visible",
+          "time_range": [
+            729.910711,
+            730.180967
+          ],
+          "after": [
+            "event:boss-owned-trials:d:reward-chaos"
+          ],
+          "payload": {
+            "page_title": "魔王入侵",
+            "automatic_return_operator_report": true,
+            "return_click_proven_by_video": null,
+            "settled_values_ready": false
+          },
+          "uncertainty": "729.910711獎勵窗已消失而仍戰場，730.180967已返魔王頁；該首返頁短暫10次／0分是未更新畫面，不能當真實重置。未點返回為操作者回報。"
+        },
+        {
+          "id": "event:boss-owned-trials:d:postbattle-status",
+          "event_type": "boss_status_data_updated_visible",
+          "time_range": [
+            730.180967,
+            730.479611
+          ],
+          "after": [
+            "event:boss-owned-trials:d:return-page"
+          ],
+          "payload": {
+            "remaining_formal_challenges_display": 9,
+            "trial_button_text": "試打(17)",
+            "cumulative_score_display": 9388,
+            "rank_display": 7,
+            "historical_display": 194329,
+            "total_damage_label_value": 610895456,
+            "personal_total_damage_display": null
+          },
+          "uncertainty": "730.479611原尺寸幀已更新為9次／9388分。總傷害label照錄，不用610895456減610326363計個人傷害；不將C尾段或E試打後狀態接為D事件。"
+        }
+      ],
+      "outcome": {
+        "capture_completeness": "start_through_settlement_and_return",
+        "start_banner_captured": true,
+        "settlement_captured": true,
+        "return_to_boss_page_captured": true,
+        "video_ends_during_this_battle": false,
+        "last_observed_round": 30,
+        "displayed_result": "結束",
+        "explicit_win_loss": null,
+        "end_cue_text": "城牆已破",
+        "final_observed_friendly_bottom_heart_value": 0,
+        "this_battle_score_text": "5689×1.65",
+        "this_battle_score_left_display": 5689,
+        "multiplier_text": "1.65",
+        "cumulative_score_display": 9388,
+        "official_score_before_display": 0,
+        "official_score_after_display": 9388,
+        "formal_challenge_before_display": 10,
+        "formal_challenge_after_display": 9,
+        "formal_challenge_consumption_display": 1,
+        "final_rank_display": 7,
+        "reward_toasts": [
+          {
+            "name_text": "虎符",
+            "quantity_display": 70
+          },
+          {
+            "name_text": "混沌銘文",
+            "quantity_display": 8
+          }
+        ],
+        "personal_total_damage_display": null,
+        "score_formula": null,
+        "hidden_precision_or_display_mapping": null,
+        "counts_as_complete_calibration_sample": false,
+        "calibration_exclusion_reason": "已錄到正式挑戰起迄及UI結算，但技能因果、完整初始狀態、計分映射與個人傷害仍未校準。"
+      },
+      "notes": "D是本段獨立正式挑戰，與A／B／C試打分開；原片087前為C尾、後為E試打，本觀測僅限原PTS 283.227400–732.177256。recorded_at保留整片host啟動前時間，非D首幀。區間內以約1秒取樣，入口與友方新卡候選核原尺寸；末段獨立約2秒65樣及結束／返頁約0.25秒54樣，核原尺寸結算、兩獎勵toast與更新後活動頁；只收最低必要可見偏序，未做正常速度逐幀全審或完整技能因果標註。抽樣索引outputs/boss-owned-20261031/qa/087-formal-d-samples-1s-6f1c180c593d/index.json、原尺寸qa/087-formal-d-selected-full-35ea4409871c/index.json、獨立末段qa/087-d-end-independent-0c6378f81fa5/index.json及key-index.json。不以088–095外拍截圖或E132補片內事件。033六卡與054淨化只作持有配置上下文，六張正常部署、出生值、buff堆疊及生成來源仍未知；友方魔*曹植1／1只記當下presence，不歸因左慈。面板／battle-current／上方HUD分欄；不以HUD或活動總傷害差當個人傷害，不把5689讀成傷害，也不以5689×1.65與9388建立已驗證乘法／取整公式。虎符70與混沌銘文8是片內toast的Reported文字，未獨立核庫存。結束與城牆已破只保留UI字面，不新增勝負規則。原片含識別僅留本機，本JSON未轉錄帳密、角色名／ID或跑馬燈玩家。"
+    }
+  ]
+}

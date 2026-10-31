@@ -1,0 +1,865 @@
+{
+  "schema_version": "1.0",
+  "kind": "claims",
+  "records": [
+    {
+      "id": "claim:boss-owned-summons-20261031:battlefield-context-077",
+      "subject_id": "mode:boss",
+      "field": "ui_battle_visible_card_row_snapshot",
+      "value": {
+        "round_label": "第6回合",
+        "operator_reported_phase": "第6至7回合動畫期間",
+        "enemy_visible_cards_left_to_right": [
+          "魔*曹植",
+          "曹真",
+          "虎豹騎",
+          "虎豹騎",
+          "典韋"
+        ],
+        "visible_same_name_hubaoqi_count": 2,
+        "hubaoqi_visible_cells": [
+          {
+            "left_index": 3,
+            "sword_icon_value": 1145,
+            "sword_value_color": "white",
+            "heart_icon_value": 14487,
+            "heart_value_color": "blue"
+          },
+          {
+            "left_index": 4,
+            "sword_icon_value": 1145,
+            "sword_value_color": "white",
+            "heart_icon_value": 14487,
+            "heart_value_color": "blue"
+          }
+        ],
+        "enemy_top_hud": {
+          "name_text": "魔*曹植",
+          "level_display": 60,
+          "heart_icon_value": 9965599
+        },
+        "friendly_bottom_hud": {
+          "level_display": 76,
+          "heart_icon_value": 45000
+        },
+        "enemy_first_card": {
+          "name_text": "魔*曹植",
+          "sword_icon_value": 1300,
+          "sword_value_color": "white",
+          "heart_icon_value": 1000001024,
+          "heart_value_color": "blue"
+        },
+        "right_control_text": "自動",
+        "actual_entry_order": null,
+        "summon_cause": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-077"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_trial_inspection"
+      },
+      "observed_at": "2026-10-31T13:38:36+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "只記此時敵列與HUD；畫面有浮字，未抄被遮擋的典韋攻擊或下方其他卡數值。兩張同名虎豹騎分開列格位，不宣稱同一實例。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:hubaoqi-current-panel",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-hubaoqi",
+      "field": "ui_battle_current_enemy_general_panel_snapshot",
+      "value": {
+        "panel_context": "battle_current_enemy_details",
+        "battle_round_display": 7,
+        "name_text": "虎豹騎",
+        "level_display": 200,
+        "quality_display": "B",
+        "faction_display": "魏",
+        "bright_star_count": 3,
+        "rank_display": "1/8",
+        "values_by_icon": {
+          "sword": {
+            "value": 1245,
+            "color": "blue"
+          },
+          "heart": {
+            "value": 14487,
+            "color": "blue"
+          },
+          "hourglass": {
+            "value": 3,
+            "color": "white"
+          },
+          "flag": {
+            "value": 10,
+            "color": "white"
+          }
+        },
+        "operator_reported_target_left_index": 3,
+        "target_mapping_basis": "主代理點擊位置回報；單張詳情截圖不能獨立證明對應的場上實例",
+        "official_card_id": null,
+        "battle_unit_instance_id": null,
+        "unmodified_birth_values_confirmed": false,
+        "active_modifiers": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-078",
+        "source:boss-owned-summons-20261031:capture-079"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:40:33+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "主代理回報點敵方左起第3張開啟此面板；另一張左起第4張同名卡未開詳情。077兩張場上攻擊均1145白，本詳情1245藍；分別保存，100差異原因未知。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:dianwei-current-panel",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-dianwei",
+      "field": "ui_battle_current_enemy_general_panel_snapshot",
+      "value": {
+        "panel_context": "battle_current_enemy_details",
+        "battle_round_display": 7,
+        "name_text": "典韋",
+        "level_display": 120,
+        "quality_display": "S",
+        "faction_display": "魏",
+        "bright_star_count": 5,
+        "rank_display": "1/8",
+        "values_by_icon": {
+          "sword": {
+            "value": 1066,
+            "color": "red"
+          },
+          "heart": {
+            "value": 12350,
+            "color": "blue"
+          },
+          "hourglass": {
+            "value": 3,
+            "color": "white"
+          },
+          "flag": {
+            "value": 20,
+            "color": "white"
+          }
+        },
+        "operator_reported_target_left_index": 5,
+        "target_mapping_basis": "主代理點擊位置回報；單張詳情截圖不能獨立證明對應的場上實例",
+        "official_card_id": null,
+        "battle_unit_instance_id": null,
+        "unmodified_birth_values_confirmed": false,
+        "active_modifiers": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-080",
+        "source:boss-owned-summons-20261031:capture-081"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:42:04+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "主代理回報點敵方左起第5張開啟此面板；當前值不反推召喚出生屬性或損傷／加成公式。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:caozhi-current-panel-082",
+      "subject_id": "general:boss-owned-enemy-20261031:server28-mo-caozhi",
+      "field": "ui_battle_current_enemy_general_panel_snapshot",
+      "value": {
+        "panel_context": "battle_current_enemy_details",
+        "battle_round_display": 7,
+        "name_text": "魔*曹植",
+        "level_display": 120,
+        "quality_display": "S",
+        "faction_display": "魏",
+        "bright_star_count": 5,
+        "rank_display": "1/8",
+        "values_by_icon": {
+          "sword": {
+            "value": 1300,
+            "color": "white"
+          },
+          "heart": {
+            "value": 1000001024,
+            "color": "blue"
+          },
+          "hourglass": {
+            "value": 5,
+            "color": "white"
+          },
+          "flag": {
+            "value": 30,
+            "color": "white"
+          }
+        },
+        "operator_reported_target_left_index": 1,
+        "target_mapping_basis": "主代理點擊位置回報；單張詳情截圖不能獨立證明對應的場上實例",
+        "official_card_id": null,
+        "battle_unit_instance_id": null,
+        "unmodified_birth_values_confirmed": false,
+        "active_modifiers": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-082"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:42:57+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "既有曹植general只作人物觀測身分參照，本claim另存戰鬥中當前值；不覆寫024戰前心圖1000000000。HUD上方Lv60及心圖9999999系列另存，不視為同一卡的生命或數值上限。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:hubaoqi-tieqi3-text",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-hubaoqi",
+      "field": "ui_battle_current_enemy_skill_reported_text",
+      "value": {
+        "panel_context": "battle_current_enemy_details",
+        "battle_round_display": 7,
+        "skill_label": "鐵騎3",
+        "level_suffix_display": 3,
+        "category_text": "主動",
+        "description_text": "對3個敵人造成200點法術傷害，並15%几率昏迷1回合",
+        "text_complete_visible": true,
+        "official_skill_id": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-078"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:39:49+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "逐圖讀完整技能原文，僅合併換行；Reported文字不等於本場已觸發、已生效或精確引擎順序。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:hubaoqi-junwei3-text",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-hubaoqi",
+      "field": "ui_battle_current_enemy_skill_reported_text",
+      "value": {
+        "panel_context": "battle_current_enemy_details",
+        "battle_round_display": 7,
+        "skill_label": "軍威3",
+        "level_suffix_display": 3,
+        "category_text": "光環",
+        "description_text": "增加場上全體己方卡牌500點生命上限",
+        "text_complete_visible": true,
+        "official_skill_id": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-078",
+        "source:boss-owned-summons-20261031:capture-079"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:40:33+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "逐圖讀完整技能原文，僅合併換行；Reported文字不等於本場已觸發、已生效或精確引擎順序。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:hubaoqi-shaqi3-text",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-hubaoqi",
+      "field": "ui_battle_current_enemy_skill_reported_text",
+      "value": {
+        "panel_context": "battle_current_enemy_details",
+        "battle_round_display": 7,
+        "skill_label": "殺氣3",
+        "level_suffix_display": 3,
+        "category_text": "主動",
+        "description_text": "自身每回合增加攻擊100點",
+        "text_complete_visible": true,
+        "official_skill_id": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-079"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:40:33+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "逐圖讀完整技能原文，僅合併換行；Reported文字不等於本場已觸發、已生效或精確引擎順序。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:dianwei-qiangxi5-text",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-dianwei",
+      "field": "ui_battle_current_enemy_skill_reported_text",
+      "value": {
+        "panel_context": "battle_current_enemy_details",
+        "battle_round_display": 7,
+        "skill_label": "強襲5",
+        "level_suffix_display": 5,
+        "category_text": "將緣-被動",
+        "description_text": "有另外魏國隊友在場時，攻擊敵方武將提高50%攻擊力，若魏國隊友數量達到2個則效果額外觸發1次",
+        "text_complete_visible": true,
+        "official_skill_id": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-080"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:41:18+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "逐圖讀完整技能原文，僅合併換行；Reported文字不等於本場已觸發、已生效或精確引擎順序。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:dianwei-huwei5-text",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-dianwei",
+      "field": "ui_battle_current_enemy_skill_reported_text",
+      "value": {
+        "panel_context": "battle_current_enemy_details",
+        "battle_round_display": 7,
+        "skill_label": "虎衛5",
+        "level_suffix_display": 5,
+        "category_text": "將緣",
+        "description_text": "己方曹操在場時觸發，自身恢復4500點生命",
+        "text_complete_visible": true,
+        "official_skill_id": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-080",
+        "source:boss-owned-summons-20261031:capture-081"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:42:04+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "逐圖讀完整技能原文，僅合併換行；Reported文字不等於本場已觸發、已生效或精確引擎順序。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:dianwei-elai5-text",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-dianwei",
+      "field": "ui_battle_current_enemy_skill_reported_text",
+      "value": {
+        "panel_context": "battle_current_enemy_details",
+        "battle_round_display": 7,
+        "skill_label": "惡來5",
+        "level_suffix_display": 5,
+        "category_text": "被動",
+        "description_text": "典韋專屬技，每死亡1個敵人，自身增加300點攻擊和1000點生命上限；且附帶天罡效果",
+        "text_complete_visible": true,
+        "official_skill_id": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-081"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:42:04+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "逐圖讀完整技能原文，僅合併換行；Reported文字不等於本場已觸發、已生效或精確引擎順序。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:hubaoqi-generation-origin",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-hubaoqi",
+      "field": "battle_unit_generation_origin",
+      "value": null,
+      "status": "Unknown",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-077",
+        "source:boss-owned-summons-20261031:capture-078",
+        "source:boss-owned-enemy-20261031:caozhen-upper-030"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:39:49+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "候選關聯僅是claim:boss-owned-enemy-20261031:caozhen-hushou4-text的Reported虎首4文字（上場召喚2虎豹騎、需空位、陣亡消散），與本場看見兩張同名卡相容；尚未用073連續影片核對觸發，因此不建立已確認summoned_by關係。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:hubaoqi-birth-attributes",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-hubaoqi",
+      "field": "battle_unit_birth_attributes",
+      "value": null,
+      "status": "Unknown",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-078",
+        "source:boss-owned-summons-20261031:capture-079"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:40:33+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "1245／14487為查看時當前數值，不據此填出生值；077的1145與詳情1245之差也不歸因於殺氣3或任何疊加。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:hubaoqi-same-name-instance-equivalence",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-hubaoqi",
+      "field": "same_name_battle_unit_instance_equivalence",
+      "value": null,
+      "status": "Unknown",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-077",
+        "source:boss-owned-summons-20261031:capture-078"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:39:49+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "只為被查看的左起第3張建立觀測general；左起第4張同名卡不可共用為同一戰鬥instance，未查看其詳情與技能。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:dianwei-generation-origin",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-dianwei",
+      "field": "battle_unit_generation_origin",
+      "value": null,
+      "status": "Unknown",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-077",
+        "source:boss-owned-summons-20261031:capture-080",
+        "source:boss-owned-enemy-20261031:mo-caozhi-bottom-027"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:41:18+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "候選關聯僅是claim:boss-owned-enemy-20261031:mo-caozhi-zhaocong-text的Reported召從文字：典韋、張郃、夏侯霸、青州兵其中1個，且技能不可複制；此處不推本場必為該技能產生，不推四候選等機率，不猜CardID。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:dianwei-birth-attributes",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-dianwei",
+      "field": "battle_unit_birth_attributes",
+      "value": null,
+      "status": "Unknown",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-080",
+        "source:boss-owned-summons-20261031:capture-081"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:42:04+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "1066紅與12350藍僅為第7回合查看時值；出生屬性、減攻來源、加成及疊加時點未知。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:caozhi-heart-display-change-cause",
+      "subject_id": "general:boss-owned-enemy-20261031:server28-mo-caozhi",
+      "field": "prebattle_to_battle_current_heart_display_change_cause",
+      "value": null,
+      "status": "Unknown",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-082",
+        "source:boss-owned-enemy-20261031:mo-caozhi-upper-024"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:42:57+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "024戰前心圖1000000000，082戰鬥中當前心圖1000001024藍。差異1024的原因、取整及疊加均未知，不以兩虎豹騎軍威3或浮點表示自行補因果。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:battle-modifier-stacking",
+      "subject_id": "mode:boss",
+      "field": "battle_current_modifier_stacking_rules",
+      "value": null,
+      "status": "Unknown",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-077",
+        "source:boss-owned-summons-20261031:capture-078",
+        "source:boss-owned-summons-20261031:capture-080",
+        "source:boss-owned-summons-20261031:capture-082"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:42:57+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "軍威3、殺氣3、強襲5、虎衛5、惡來5等只有Reported文字與當前顯示值；觸發先後、己方範圍、疊加、消散／復活／複制繼承及取整未校準。 C試打進行中查看敵方詳情的當時快照；僅Reported UI文字與顯示值，非出生／無增益／通用基值，也不等於已校準的實戰結算。078–082背景可見第7回合；077仍標第6回合，主代理回報處於第6至7回合動畫，不將檔名round7當畫面證據。顯示顏色只照錄，不自行解讀為buff類型。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用既有登入上下文source:boss-owned-enemy-20261031:login-context-018；套件org.longs.cardgame.google，熱更新與服務端配置未凍結。原圖含持有者識別只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073連續影片尚未完整審查，這些另拍PNG不填補成片內時間事件或Verified因果。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:battlefield-context-083",
+      "subject_id": "mode:boss",
+      "field": "ui_battle_visible_card_row_snapshot",
+      "value": {
+        "round_label": "第8回合",
+        "enemy_visible_cards_left_to_right": [
+          "魔*曹植",
+          "曹真",
+          "虎豹騎",
+          "虎豹騎",
+          "青州兵"
+        ],
+        "enemy_rightmost_card": {
+          "left_index": 5,
+          "name_text": "青州兵",
+          "sword_icon_value": 482,
+          "sword_value_color": "white",
+          "heart_icon_value": 64,
+          "heart_value_color": "red"
+        },
+        "enemy_top_hud": {
+          "name_text": "魔*曹植",
+          "level_display": 60,
+          "heart_icon_value": 9965599
+        },
+        "friendly_bottom_hud": {
+          "level_display": 76,
+          "heart_icon_value": 43655
+        },
+        "right_control_text": "自動",
+        "generation_cause": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-083"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_trial_inspection"
+      },
+      "observed_at": "2026-10-31T13:45:06+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "只記此刻右端出現青州兵；不把與077同位置的典韋差異直接解讀成陣亡、換卡或召從觸發。 C試打第8回合查看敵方當前卡快照；僅Reported UI文字與顯示值，非召喚出生／無增益／通用基值。083–085背景均可見第8回合，右下仍自動；主代理回報085後才關閉詳情並點自動，此操作不倒填成三圖內事件。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用source:boss-owned-enemy-20261031:login-context-018上下文，熱更新及服務端配置未凍結。原圖只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073長片尚未完整審查，不用另拍PNG填成片內連續因果；顏色只照錄，不反推buff或受傷成因。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:qingzhoubing-current-panel",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-qingzhoubing",
+      "field": "ui_battle_current_enemy_general_panel_snapshot",
+      "value": {
+        "panel_context": "battle_current_enemy_details",
+        "battle_round_display": 8,
+        "name_text": "青州兵",
+        "level_display": 120,
+        "quality_display": "B",
+        "faction_display": "魏",
+        "bright_star_count": 3,
+        "rank_display": "1/8",
+        "values_by_icon": {
+          "sword": {
+            "value": 482,
+            "color": "white"
+          },
+          "heart": {
+            "value": 64,
+            "color": "red"
+          },
+          "hourglass": {
+            "value": 2,
+            "color": "white"
+          },
+          "flag": {
+            "value": 10,
+            "color": "white"
+          }
+        },
+        "operator_reported_target_left_index": 5,
+        "target_mapping_basis": "主代理回報點敵方右端即左起第5張；單張詳情圖不能獨立證明場上instance對應",
+        "official_card_id": null,
+        "battle_unit_instance_id": null,
+        "unmodified_birth_values_confirmed": false,
+        "active_modifiers": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-084",
+        "source:boss-owned-summons-20261031:capture-085"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:47:56+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "482白／64紅為查看當時值，不由恐襲3文字反推原始生命或已消耗比例。 C試打第8回合查看敵方當前卡快照；僅Reported UI文字與顯示值，非召喚出生／無增益／通用基值。083–085背景均可見第8回合，右下仍自動；主代理回報085後才關閉詳情並點自動，此操作不倒填成三圖內事件。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用source:boss-owned-enemy-20261031:login-context-018上下文，熱更新及服務端配置未凍結。原圖只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073長片尚未完整審查，不用另拍PNG填成片內連續因果；顏色只照錄，不反推buff或受傷成因。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:qingzhoubing-kongxi3-text",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-qingzhoubing",
+      "field": "ui_battle_current_enemy_skill_reported_text",
+      "value": {
+        "panel_context": "battle_current_enemy_details",
+        "battle_round_display": 8,
+        "skill_label": "恐襲3",
+        "level_suffix_display": 3,
+        "category_text": "主動",
+        "description_text": "消耗自身99%當前生命，對1個敵人造成120%消耗值法術傷害（單次傷害上限值6000）",
+        "text_complete_visible": true,
+        "official_skill_id": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-084"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:47:09+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "技能原文僅合併畫面換行；未驗證已觸發、傷害公式／上限／死亡中止或每次上場重置方式。 C試打第8回合查看敵方當前卡快照；僅Reported UI文字與顯示值，非召喚出生／無增益／通用基值。083–085背景均可見第8回合，右下仍自動；主代理回報085後才關閉詳情並點自動，此操作不倒填成三圖內事件。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用source:boss-owned-enemy-20261031:login-context-018上下文，熱更新及服務端配置未凍結。原圖只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073長片尚未完整審查，不用另拍PNG填成片內連續因果；顏色只照錄，不反推buff或受傷成因。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:qingzhoubing-jiasi3-text",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-qingzhoubing",
+      "field": "ui_battle_current_enemy_skill_reported_text",
+      "value": {
+        "panel_context": "battle_current_enemy_details",
+        "battle_round_display": 8,
+        "skill_label": "假死3",
+        "level_suffix_display": 3,
+        "category_text": "被動",
+        "description_text": "受到致死傷害時立即恢復1500點生命，並該回合不會死亡（每次上場只能觸發1次）",
+        "text_complete_visible": true,
+        "official_skill_id": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-084",
+        "source:boss-owned-summons-20261031:capture-085"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:47:56+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "技能原文僅合併畫面換行；未驗證已觸發、傷害公式／上限／死亡中止或每次上場重置方式。 C試打第8回合查看敵方當前卡快照；僅Reported UI文字與顯示值，非召喚出生／無增益／通用基值。083–085背景均可見第8回合，右下仍自動；主代理回報085後才關閉詳情並點自動，此操作不倒填成三圖內事件。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用source:boss-owned-enemy-20261031:login-context-018上下文，熱更新及服務端配置未凍結。原圖只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073長片尚未完整審查，不用另拍PNG填成片內連續因果；顏色只照錄，不反推buff或受傷成因。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:qingzhoubing-zibao3-text",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-qingzhoubing",
+      "field": "ui_battle_current_enemy_skill_reported_text",
+      "value": {
+        "panel_context": "battle_current_enemy_details",
+        "battle_round_display": 8,
+        "skill_label": "自爆3",
+        "level_suffix_display": 3,
+        "category_text": "被動",
+        "description_text": "進入墓地時對生命最低敵人造成1400點法術傷害",
+        "text_complete_visible": true,
+        "official_skill_id": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-085"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:47:56+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "技能原文僅合併畫面換行；未驗證已觸發、傷害公式／上限／死亡中止或每次上場重置方式。 C試打第8回合查看敵方當前卡快照；僅Reported UI文字與顯示值，非召喚出生／無增益／通用基值。083–085背景均可見第8回合，右下仍自動；主代理回報085後才關閉詳情並點自動，此操作不倒填成三圖內事件。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用source:boss-owned-enemy-20261031:login-context-018上下文，熱更新及服務端配置未凍結。原圖只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073長片尚未完整審查，不用另拍PNG填成片內連續因果；顏色只照錄，不反推buff或受傷成因。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:qingzhoubing-generation-origin",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-qingzhoubing",
+      "field": "battle_unit_generation_origin",
+      "value": null,
+      "status": "Unknown",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-083",
+        "source:boss-owned-summons-20261031:capture-084",
+        "source:boss-owned-enemy-20261031:mo-caozhi-bottom-027"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:47:09+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "候選關聯僅是claim:boss-owned-enemy-20261031:mo-caozhi-zhaocong-text的召從四候選文字包含青州兵；沒有把本場出現直接歸因召從，亦不推四候選等機率或CardID。 C試打第8回合查看敵方當前卡快照；僅Reported UI文字與顯示值，非召喚出生／無增益／通用基值。083–085背景均可見第8回合，右下仍自動；主代理回報085後才關閉詳情並點自動，此操作不倒填成三圖內事件。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用source:boss-owned-enemy-20261031:login-context-018上下文，熱更新及服務端配置未凍結。原圖只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073長片尚未完整審查，不用另拍PNG填成片內連續因果；顏色只照錄，不反推buff或受傷成因。"
+    },
+    {
+      "id": "claim:boss-owned-summons-20261031:qingzhoubing-birth-attributes",
+      "subject_id": "general:boss-owned-summons-20261031:trial-c-viewed-qingzhoubing",
+      "field": "battle_unit_birth_attributes",
+      "value": null,
+      "status": "Unknown",
+      "source_ids": [
+        "source:boss-owned-summons-20261031:capture-084",
+        "source:boss-owned-summons-20261031:capture-085"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "28區排眾議",
+        "mode": "boss_battle_current_card_detail"
+      },
+      "observed_at": "2026-10-31T13:47:56+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "當前心圖64紅及劍482白不能當作出生生命／攻擊；不由99%消耗技能反算出生值或假設恐襲已發生。 C試打第8回合查看敵方當前卡快照；僅Reported UI文字與顯示值，非召喚出生／無增益／通用基值。083–085背景均可見第8回合，右下仍自動；主代理回報085後才關閉詳情並點自動，此操作不倒填成三圖內事件。原capture manifest保持APK0.43.3／102，畫面0.43.3.18與28區排眾議沿用source:boss-owned-enemy-20261031:login-context-018上下文，熱更新及服務端配置未凍結。原圖只留本機，本JSON不轉錄帳號、角色名／ID或跑馬燈玩家，未讀private、未操作ADB／AVD。073長片尚未完整審查，不用另拍PNG填成片內連續因果；顏色只照錄，不反推buff或受傷成因。"
+    }
+  ]
+}
