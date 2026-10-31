@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "kind": "prospective_live_trial_pre_registration_and_forecast_freeze",
+  "status": "outcome_pending",
+  "frozen_at_utc": "2026-10-31T12:04:18.838791+00:00",
+  "case": {
+    "file": "models/native-live-boss-trial002-forecast-20261031.json",
+    "bytes": 17410,
+    "sha256": "f2d19e6ee7e69322a07c8ae7b3782c106c56355f48b5f95d04e96311741b9ce3"
+  },
+  "protocol_source": {
+    "file": "outputs/continuous-model-20261031/trial002-prospective/pre-registration.public.json",
+    "bytes": 2749,
+    "sha256": "f1a363a079f24ac5ef7261ee13577322c4df06968658d2ff63cbf358adb5901b"
+  },
+  "forecast_source": {
+    "file": "outputs/continuous-model-20261031/trial002-prospective/forecast.public.json",
+    "bytes": 2840,
+    "sha256": "29be6ee6c7f82c21774055f7d013934e41ae79771254ac2e99852a5e649309ee"
+  },
+  "worker_source": {
+    "file": "outputs/continuous-model-20261031/trial002-prospective/forecast_worker.py",
+    "bytes": 5718,
+    "sha256": "8860b88c7a53ff6400e2e4bb4320ef12163516340867fda743fb0a924028bb45"
+  },
+  "auto_action_log": {
+    "file": "outputs/continuous-model-20261031/trial002-prospective/auto-action.public.json",
+    "bytes": 567,
+    "sha256": "77f644187feb5afe5c52963b5c0547f64e80871651c448807a5427120aaacd82"
+  },
+  "input_replay_source": {
+    "file": "outputs/continuous-model-20261031/trial002-initial-capture/replay.public.json",
+    "bytes": 15395,
+    "sha256": "1976761a0810d45554bffc69bd1be4e7cc476d90ba0f5f57353bb53e345cb1cf"
+  },
+  "input_context_source": {
+    "file": "outputs/continuous-model-20261031/trial002-initial-capture/initialization-context.public.json",
+    "bytes": 617,
+    "sha256": "623ffe3ba8e35dded26ad8ea39980857666a31f0a1e4f514b3e3c154ccffeab9"
+  },
+  "initial_observed_state_source": {
+    "file": "outputs/continuous-model-20261031/trial002-initial-capture/live-state.public.json",
+    "bytes": 9005,
+    "sha256": "3318174ba9e6c6f0fe73844f01a7b48852df8f38b5db15847c67ecd278e347e8"
+  },
+  "new_random_tape_distinct_from_trial001": true,
+  "captured_command_prefix_empty": true,
+  "forecast_saved_before_auto_tap": true,
+  "outcome_or_reward_frame_inspected_before_freeze": false,
+  "model_sources_unchanged_since_previous_calibration": true,
+  "forecast_summary": {
+    "native_turn": 38,
+    "microsteps": 1074,
+    "down_wall_hp": 0,
+    "up_wall_hp": 9960329,
+    "down_strategy_internal_turns": [
+      5,
+      11,
+      17,
+      23,
+      29,
+      35
+    ]
+  },
+  "confirmation": {
+    "ui_frame": {
+      "file": "outputs/continuous-model-20261031/017-holdout-confirmation.png",
+      "bytes": 1719698,
+      "sha256": "8081a632bb6aead1ded409b06f768fa82cd5d290fb433fb20507322ce7aa50b6"
+    },
+    "trial_ordinal": 2,
+    "yuanbao_fee": 0
+  },
+  "post_outcome_validation": null,
+  "score_formula_used": false,
+  "limits": [
+    "Outcome has not been inspected at pre-registration publication; recording timing must establish when the first result occurs.",
+    "Exact Auto CLI timestamp not recorded; video and before/after UI provide action evidence.",
+    "Later evidence must retain all mismatches and prove prediction/result temporal order."
+  ]
+}
