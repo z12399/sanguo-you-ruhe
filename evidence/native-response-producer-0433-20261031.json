@@ -1,0 +1,5541 @@
+{
+  "schema_version": "1.0",
+  "kind": "native_response_final_card_producer_partial_mode_binding",
+  "acquired_at": "2026-10-31",
+  "scope": {
+    "platform": "android",
+    "package": "org.longs.cardgame.google",
+    "native_release": "0.43.3/102",
+    "native_status": "packaged_not_live",
+    "game_validated": false,
+    "cache_candidate_effective_search_path_verified": false,
+    "server_equivalence_verified": false,
+    "input_body_domain": "complete decompressed message body including command; original writer/parser byte-exact roundtrip; tested Card floats finite",
+    "server_origin_authenticated": false,
+    "account_or_network_operations": false,
+    "independent_final_source_review_completed": false
+  },
+  "library": {
+    "local_locator": "E:\\sanguo-you-ruhe-local\\apk-resources\\native-static-20261031-2m6aobg0\\libMyGame.so",
+    "bytes": 19307264,
+    "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "binary_committed": false
+  },
+  "executor_sources": {
+    "native_oracle_sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2",
+    "native_battle_sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+    "native_boss_sha256": "60f045d298fe1332a5ea5f904f0725bbc85ded4622851970eaf7c99734532c6a",
+    "native_response_sha256": "64efc5050463b4da3eb4203c3e87f79f7f910c43bfc9efa74b5f6288a751c219"
+  },
+  "adapter": {
+    "file": "src/sanguo/native_response.py",
+    "bytes": 28231,
+    "sha256": "64efc5050463b4da3eb4203c3e87f79f7f910c43bfc9efa74b5f6288a751c219"
+  },
+  "tests": {
+    "file": {
+      "file": "tests/test_native_response.py",
+      "bytes": 9401,
+      "sha256": "6159888b57ddfba4436c81d11bca84d93672ba785b10d61a02e31b456e41c43d"
+    },
+    "passed": 9,
+    "actual_native_integration_tests": 9,
+    "log": {
+      "file": "outputs/native-response-20261031/test-run-005.txt",
+      "bytes": 1789,
+      "sha256": "7b777053e1571a35eac7f5b15033b48f4103d86f74d1bce5b7989c54e9a24e3a"
+    }
+  },
+  "documentation": {
+    "file": "docs/native-response-producer.md",
+    "bytes": 6748,
+    "sha256": "0fdc23e09853355dd35d8dccc3b15c9860cfa1056d1ce8ec6bf2f03dfc8c14e4"
+  },
+  "reproduction_runner": {
+    "file": "outputs/native-response-regression-20261031.py",
+    "bytes": 5047,
+    "sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+  },
+  "prior_results_preserved": {
+    "run_001": "outputs/native-response-20261031/run-001/",
+    "status": "historical previous adapter hash; not substituted for current 20-case run002",
+    "failed_probe_logs": [
+      {
+        "file": "outputs/native-response-20261031/test-run-002.txt",
+        "bytes": 1196,
+        "sha256": "8cf8e52d5886b90855ed8168c3fad6ef10f122b7aeb776f96eaf7bbdd0a29ed4"
+      },
+      {
+        "file": "outputs/native-response-20261031/test-run-003.txt",
+        "bytes": 1399,
+        "sha256": "ccaebf9e1efe396e79c7a59ef3791bdae10c6650677167b17beeaea82f500757"
+      },
+      {
+        "file": "outputs/native-response-20261031/test-run-004.txt",
+        "bytes": 1598,
+        "sha256": "6f3e9d66765c10ecbc1cf3153ed10d4c223093b52281deb273a256c45c147961"
+      }
+    ]
+  },
+  "functions": [
+    {
+      "va": "0x708a7c",
+      "symbol": "_ZN9WebClient11parseResultEPNSt6__ndk16vectorIcNS0_9allocatorIcEEEE",
+      "bytes": 4656,
+      "file_offset": 7375484,
+      "sha256": "65945a875d15bef7e91f128b88a6e13a3afdc835407e0e4bfffb122e8dd95251",
+      "first_32_bytes_hex": "ff0302d1f72300f9f65705a9f44f06a9fd7b07a9fdc3019156d03bd5c81640f9"
+    },
+    {
+      "va": "0x7bcae4",
+      "symbol": "_ZN15CardBattleLayer16onWebBattleStartEP8Response",
+      "bytes": 3112,
+      "file_offset": 8112868,
+      "sha256": "13d0ee8827373eb265cde58b0d9523d73044bdc7edd102cd515ccdb439463eb8",
+      "first_32_bytes_hex": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191ff430cd1"
+    },
+    {
+      "va": "0x7bfd08",
+      "symbol": "_ZN15CardBattleLayer17onWebCompeteStartEP8Response",
+      "bytes": 3416,
+      "file_offset": 8125704,
+      "sha256": "13140ba2f214744862a077a521b576b425ed4d1b15cb4d396296a513fc6db2b2",
+      "first_32_bytes_hex": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191ff830ad1"
+    },
+    {
+      "va": "0x7c0a60",
+      "symbol": "_ZN15CardBattleLayer14onWebBossStartEP8Response",
+      "bytes": 3792,
+      "file_offset": 8129120,
+      "sha256": "89f7086fa67f0c7c75f57200c9c350ea0827093fb7bc9f12533de3360d244d64",
+      "first_32_bytes_hex": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191ff830ad1"
+    },
+    {
+      "va": "0x7c19c4",
+      "symbol": "_ZN15CardBattleLayer19onWebGuildBossStartEP8Response",
+      "bytes": 3824,
+      "file_offset": 8133060,
+      "sha256": "349df37867ca0c8fa18a0220ca8b63ad8bb2eec5009788ce3f131862e66ac5b8",
+      "first_32_bytes_hex": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191ff830ad1"
+    },
+    {
+      "va": "0x7c28b4",
+      "symbol": "_ZN15CardBattleLayer15onWebTowerStartEP8Response",
+      "bytes": 3112,
+      "file_offset": 8136884,
+      "sha256": "504e7a1e8050f114538f111959a6bdbd74f8debb99e678d9d39b3033563f7e52",
+      "first_32_bytes_hex": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191ff430cd1"
+    },
+    {
+      "va": "0x7c34dc",
+      "symbol": "_ZN15CardBattleLayer20onWebExpeditionStartEP8Response",
+      "bytes": 3336,
+      "file_offset": 8139996,
+      "sha256": "9b35b28a2a13d604793a3f5bc9f0961da3344c32a75b71bc1f9c8ce3ee59cd08",
+      "first_32_bytes_hex": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191ff430cd1"
+    },
+    {
+      "va": "0x7c6260",
+      "symbol": "_ZN15CardBattleLayer15onWebSmashStartEP8Response",
+      "bytes": 3112,
+      "file_offset": 8151648,
+      "sha256": "06ed83a56e92ad5b24222f1825aca1b7b3d0966179e7233c41b8963a3945b02b",
+      "first_32_bytes_hex": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191ff430cd1"
+    },
+    {
+      "va": "0x7c7b58",
+      "symbol": "_ZN15CardBattleLayer13onWebRogStartEP8Response",
+      "bytes": 3168,
+      "file_offset": 8158040,
+      "sha256": "aabb8a33ef06edd6475d7561494e77c88a3b37870e54c4c7fabb183d9f394cb4",
+      "first_32_bytes_hex": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191ff430cd1"
+    },
+    {
+      "va": "0x7c87c0",
+      "symbol": "_ZN15CardBattleLayer23onWebGuildInstanceStartEP8Response",
+      "bytes": 3308,
+      "file_offset": 8161216,
+      "sha256": "9f9fc8d14814eed36623bdc8f72e205330fe9245f9d29bbe4de533142b26ab9c",
+      "first_32_bytes_hex": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191ff830ad1"
+    },
+    {
+      "va": "0x9d2fcc",
+      "symbol": "_ZNK4Card6createEP13SocketPackage",
+      "bytes": 268,
+      "file_offset": 10301388,
+      "sha256": "02d63b76f965f45174b19830f432e2f9d19103ab5bb8cd0ffd9bf707b391077c",
+      "first_32_bytes_hex": "f44fbea9fd7b01a9fd430091f40300aaf30301aa02018052e00301aae10314aa"
+    },
+    {
+      "va": "0x9d30d8",
+      "symbol": "_ZN4Card5parseEP15SocketPackageIn",
+      "bytes": 400,
+      "file_offset": 10301656,
+      "sha256": "4d2705c09489e4b0d9fd1e199100bbade38f25d9f00e771df411b3f03603293d",
+      "first_32_bytes_hex": "f44fbea9fd7b01a9fd430091f40300aaf30301aa0201805223008052e00301aa"
+    },
+    {
+      "va": "0x9d6c88",
+      "symbol": "_ZN11BattleLogic11initPlayersERKNSt6__ndk16vectorI4CardNS0_9allocatorIS2_EEEES7_iii",
+      "bytes": 224,
+      "file_offset": 10316936,
+      "sha256": "40ae86beefeba939c4e335fc0ad3ed0c768c95274a7a34f9a1356f02834d498c",
+      "first_32_bytes_hex": "f90f1bf8f85f01a9f65702a9f44f03a9fd7b04a9fd030191e803232af403052a"
+    },
+    {
+      "va": "0x9d6d84",
+      "symbol": "_ZN11BattleLogic21initPlayersExpeditionERKNSt6__ndk16vectorI4CardNS0_9allocatorIS2_EEEES7_",
+      "bytes": 180,
+      "file_offset": 10317188,
+      "sha256": "464a236500e31706903e6c2d5f7efa376ff8ee06ca56dab03e1e0d63c4ac8c66",
+      "first_32_bytes_hex": "f70f1cf8f65701a9f44f02a9fd7b03a9fdc30091f40300aa003c8052f50302aa"
+    },
+    {
+      "va": "0x9d6e38",
+      "symbol": "_ZN11BattleLogic14initPlayersDefERKNSt6__ndk16vectorI4CardNS0_9allocatorIS2_EEEES7_",
+      "bytes": 172,
+      "file_offset": 10317368,
+      "sha256": "632c2f889774e12da776ead1e31ebfce8362eb9f1b0be311e890dfa77d282fe9",
+      "first_32_bytes_hex": "f657bda9f44f01a9fd7b02a9fd830091f40300aa003c8052f50302aaf60301aa"
+    },
+    {
+      "va": "0x9d6f98",
+      "symbol": "_ZN11BattleLogic15initPlayerInfosEP16BattlePlayerInfoS1_",
+      "bytes": 120,
+      "file_offset": 10317720,
+      "sha256": "dd48f2bec895bddb9525f930a4c50a2ee7e2314d903b0bda30c0d3c8d65c1541",
+      "first_32_bytes_hex": "f50f1df8f44f01a9fd7b02a9fd830091f30302aaf40300aa210100b4f50301aa"
+    },
+    {
+      "va": "0x9d70e4",
+      "symbol": "_ZN11BattleLogic24setCardBattleSpecialInfoE17BattleSpecialInfo",
+      "bytes": 120,
+      "file_offset": 10318052,
+      "sha256": "cd7b1b9bc0f2564f857c788b039c7bce843de1edee80e23a78337f4b3e636b26",
+      "first_32_bytes_hex": "f50f1df8f44f01a9fd7b02a9fd830091f30300aa00a00491dd18f397680240f9"
+    },
+    {
+      "va": "0x9d9240",
+      "symbol": "_ZNK16BattlePlayerInfo6createEP13SocketPackage",
+      "bytes": 348,
+      "file_offset": 10326592,
+      "sha256": "d6c68a5ad4254b7d2911d85b3e0f6ff8adeaf94a9ece01ad7b3f49ce92cecb92",
+      "first_32_bytes_hex": "ff4301d1f70b00f9f65702a9f44f03a9fd7b04a9fd03019156d03bd5c81640f9"
+    },
+    {
+      "va": "0x9d939c",
+      "symbol": "_ZN16BattlePlayerInfo5parseEP15SocketPackageIn",
+      "bytes": 580,
+      "file_offset": 10326940,
+      "sha256": "7f6eb1734146f332728146ea9e06f0be418ac4d793c442543413a8672262f7bf",
+      "first_32_bytes_hex": "ff4302d1f72b00f9f65706a9f44f07a9fd7b08a9fd03029156d03bd5c81640f9"
+    },
+    {
+      "va": "0xa087ac",
+      "symbol": "_ZN12BattlePlayerC1ERKNSt6__ndk16vectorI4CardNS0_9allocatorIS2_EEEEP11BattleLogicbiii",
+      "bytes": 932,
+      "file_offset": 10520492,
+      "sha256": "715d6069ba0007bebed119156121121e554c422352ee574a64b20ad0361585e0",
+      "first_32_bytes_hex": "ff0302d1fc6f02a9fa6703a9f85f04a9f65705a9f44f06a9fd7b07a9fdc30191"
+    },
+    {
+      "va": "0xa140ec",
+      "symbol": "_ZNK17BattleSpecialInfo6createEP13SocketPackage",
+      "bytes": 212,
+      "file_offset": 10567916,
+      "sha256": "8641f29bac13d54304c7bec993ab97f8fd6367c3bf5b877843a3665b766faa06",
+      "first_32_bytes_hex": "ff4301d1f70b00f9f65702a9f44f03a9fd7b04a9fd03019155d03bd5a81640f9"
+    },
+    {
+      "va": "0xa142b0",
+      "symbol": "_ZN17BattleSpecialInfo5parseEP15SocketPackageIn",
+      "bytes": 92,
+      "file_offset": 10568368,
+      "sha256": "7f04d623f8e984b1a37d9cb1819ee2f8ca662086895cd723646f4df189648c52",
+      "first_32_bytes_hex": "f44fbea9fd7b01a9fd430091f40300aa00200091f30301aaa60cf29780010036"
+    },
+    {
+      "va": "0xa48d18",
+      "symbol": "_ZN15SocketPackageInC2EPKcjb",
+      "bytes": 200,
+      "file_offset": 10784024,
+      "sha256": "8d69f0fe51f8f4c8be81192ae1d5f9292da538778060d8e52e884aafa9bc3571",
+      "first_32_bytes_hex": "f85fbca9f65701a9f44f02a9fd7b03a9fdc30091f80300aa1f0000f95f004171"
+    },
+    {
+      "va": "0xa48de0",
+      "symbol": "_ZN15SocketPackageIn8readHeadEv",
+      "bytes": 432,
+      "file_offset": 10784224,
+      "sha256": "a6c8343dbdfacd5e372bb69217bf2cbc45857520f2a93e1ec46a3aa3a8630394",
+      "first_32_bytes_hex": "fc57bda9f44f01a9fd7b02a9fd830091ff0341d1ff4300d155d03bd5a81640f9"
+    },
+    {
+      "va": "0xa48fd4",
+      "symbol": "_ZN15SocketPackageIn4readEPvjb",
+      "bytes": 112,
+      "file_offset": 10784724,
+      "sha256": "d40fd6621e4f23df52e840bfcac85e2a72169227aa57ddf61ef18600b0ff4353",
+      "first_32_bytes_hex": "f50f1df8f44f01a9fd7b02a9fd83009109a041290a01020b5f01096b69000054"
+    },
+    {
+      "va": "0xa517d0",
+      "symbol": "_ZNK8Strategy6createEP13SocketPackage",
+      "bytes": 108,
+      "file_offset": 10819536,
+      "sha256": "c34bd18066207ba27fffdf040493c13259d79dbd23ed5ead44dd10f28c035c41",
+      "first_32_bytes_hex": "f44fbea9fd7b01a9fd430091f40300aaf30301aa02018052e00301aae10314aa"
+    },
+    {
+      "va": "0xa5183c",
+      "symbol": "_ZN8Strategy5parseEP15SocketPackageIn",
+      "bytes": 160,
+      "file_offset": 10819644,
+      "sha256": "32ebb070ca64e21c4d8cec973d5d481131c99ed1cc83abd0bc36d8ba1420b443",
+      "first_32_bytes_hex": "f44fbea9fd7b01a9fd430091f40300aaf30301aa0201805223008052e00301aa"
+    },
+    {
+      "va": "0xa523dc",
+      "symbol": "_ZNK14BattleRandInfo6createEP13SocketPackage",
+      "bytes": 152,
+      "file_offset": 10822620,
+      "sha256": "c7cd4119ae737ca5941b81416f1ae050e53604bce3c9ca896adabcade7345ead",
+      "first_32_bytes_hex": "ff0301d1f65701a9f44f02a9fd7b03a9fdc3009156d03bd5c81640f9f30301aa"
+    },
+    {
+      "va": "0xa52474",
+      "symbol": "_ZN14BattleRandInfo5parseEP15SocketPackageIn",
+      "bytes": 380,
+      "file_offset": 10822772,
+      "sha256": "cdbc4b2db34b1180e32fc0f516d3bba99e9ee3f2d14c74e025c3c902e4aaf4a6",
+      "first_32_bytes_hex": "ffc301d1fc6f01a9fa6702a9f85f03a9f65704a9f44f05a9fd7b06a9fd830191"
+    },
+    {
+      "va": "0xa5cd24",
+      "symbol": "_ZN24MessageReturnBattleStartC1Ev",
+      "bytes": 148,
+      "file_offset": 10865956,
+      "sha256": "f8bcba1e8c4c9671ef5ae4d25e31ff00812c83bdcffbe6037650ef89439d6745",
+      "first_32_bytes_hex": "f30f1ef8fd7b01a9fd430091882400d01f1000b9009143fdc83f00d0085541f9"
+    },
+    {
+      "va": "0xa5cdb8",
+      "symbol": "_ZN24MessageReturnBattleStart6createEP13SocketPackage",
+      "bytes": 140,
+      "file_offset": 10866104,
+      "sha256": "5cce107683c5bc8177d6ec698322fbc51369cbc16f71a9244240e91712c6cd99",
+      "first_32_bytes_hex": "f44fbea9fd7b01a9fd430091f30301aaf40300aa0120009182008052e00313aa"
+    },
+    {
+      "va": "0xa5ce44",
+      "symbol": "_ZN24MessageReturnBattleStart5parseEP15SocketPackageIn",
+      "bytes": 188,
+      "file_offset": 10866244,
+      "sha256": "6bde6b7fd6a423bdc9592f28e4797d0174ee2f71237546abefade6a00c49148d",
+      "first_32_bytes_hex": "f44fbea9fd7b01a9fd430091280840b9f30301aaf40300aa01300091080800b9"
+    },
+    {
+      "va": "0xa65cfc",
+      "symbol": "_ZN22MessageReturnBossStartC1Ev",
+      "bytes": 132,
+      "file_offset": 10902780,
+      "sha256": "77a442fb3e9a07df34f14c5dfb3a465f757d245d977a02087d63739c49d64488",
+      "first_32_bytes_hex": "f30f1ef8fd7b01a9fd430091482400b01f1000b9009143fd683f00f0089940f9"
+    },
+    {
+      "va": "0xa65d80",
+      "symbol": "_ZN22MessageReturnBossStart6createEP13SocketPackage",
+      "bytes": 144,
+      "file_offset": 10902912,
+      "sha256": "5bc89621f3d6f303a4a29a80a8369a1bd6ba8d1393e0eb5710c7ce949c519b4d",
+      "first_32_bytes_hex": "f44fbea9fd7b01a9fd430091f30301aaf40300aa0120009182008052e00313aa"
+    },
+    {
+      "va": "0xa65e10",
+      "symbol": "_ZN22MessageReturnBossStart5parseEP15SocketPackageIn",
+      "bytes": 192,
+      "file_offset": 10903056,
+      "sha256": "af5123ed6f9a4d0204b61519e9b9bdcf4505e7c903a731760aae3bd8ec7bc420",
+      "first_32_bytes_hex": "f44fbea9fd7b01a9fd430091280840b9f30301aaf40300aa01300091080800b9"
+    },
+    {
+      "va": "0xa66b5c",
+      "symbol": "_ZN27MessageReturnGuildBossStartC1Ev",
+      "bytes": 328,
+      "file_offset": 10906460,
+      "sha256": "e2b5a1f6b7038de655a0488bb1bc25a3b71d6ecfc7cac2ce12e3afbfa11c67fe",
+      "first_32_bytes_hex": "f50f1df8f44f01a9fd7b02a9fd830091482400901f1000b9009143fd883f00f0"
+    },
+    {
+      "va": "0xa66ca4",
+      "symbol": "_ZN27MessageReturnGuildBossStart6createEP13SocketPackage",
+      "bytes": 140,
+      "file_offset": 10906788,
+      "sha256": "42bc946b56f2dd8616517a45eb8dc05a2f3c648961ede89c20c8967e0c324246",
+      "first_32_bytes_hex": "f44fbea9fd7b01a9fd430091f30301aaf40300aa0120009182008052e00313aa"
+    },
+    {
+      "va": "0xa66d30",
+      "symbol": "_ZN27MessageReturnGuildBossStart5parseEP15SocketPackageIn",
+      "bytes": 184,
+      "file_offset": 10906928,
+      "sha256": "4cf1d2498e1391a31d76761975b83c978c076a764b7245415695798eed487dc6",
+      "first_32_bytes_hex": "f44fbea9fd7b01a9fd430091280840b9f30301aaf40300aa01300091080800b9"
+    },
+    {
+      "va": "0xa6b508",
+      "symbol": "_ZN23MessageReturnTowerStartC1Ev",
+      "bytes": 164,
+      "file_offset": 10925320,
+      "sha256": "c4434663c2a8c49581e0b80c0ecf2171b661a7323a2a935ee276df000c7616de",
+      "first_32_bytes_hex": "f30f1ef8fd7b01a9fd430091082400f01f1000b9009143fd483f00f0085541f9"
+    },
+    {
+      "va": "0xa71ba0",
+      "symbol": "_ZN31MessageReturnGuildInstanceStartC2Ev",
+      "bytes": 128,
+      "file_offset": 10951584,
+      "sha256": "58ca7b401ce5b4426bb33fe526f80c92a537f274ee65568eef42d0699204aaa8",
+      "first_32_bytes_hex": "f30f1ef8fd7b01a9fd430091e82300b01f1000b9009143fd283f00d0082944f9"
+    },
+    {
+      "va": "0xa71c20",
+      "symbol": "_ZN31MessageReturnGuildInstanceStart6createEP13SocketPackage",
+      "bytes": 160,
+      "file_offset": 10951712,
+      "sha256": "46f6d73cb3dff66788307f5d2b318e0c813ac83cadfe7566c771d0cb580edc71",
+      "first_32_bytes_hex": "f44fbea9fd7b01a9fd430091f30301aaf40300aa0120009182008052e00313aa"
+    },
+    {
+      "va": "0xa71cc0",
+      "symbol": "_ZN31MessageReturnGuildInstanceStart5parseEP15SocketPackageIn",
+      "bytes": 216,
+      "file_offset": 10951872,
+      "sha256": "efa0ac6dd39d30c6e76d52ae233aa08dcdeab148b328f77af8e5125ce8d1936a",
+      "first_32_bytes_hex": "f44fbea9fd7b01a9fd430091280840b9f30301aaf40300aa01300091080800b9"
+    },
+    {
+      "va": "0xa75368",
+      "symbol": "_ZN23MessageReturnSmashStartC1Ev",
+      "bytes": 164,
+      "file_offset": 10965864,
+      "sha256": "44e22f3db27e7e21ed9979d4dd6a545a3986cb38aaa6f5ce9803891e747a8f06",
+      "first_32_bytes_hex": "f30f1ef8fd7b01a9fd430091c82300b01f1000b9009143fd083f00b0085541f9"
+    },
+    {
+      "va": "0xa76ac4",
+      "symbol": "_ZN21MessageReturnRogStartC1Ev",
+      "bytes": 164,
+      "file_offset": 10971844,
+      "sha256": "b3f64495e4357376f040698a4e86849b75abf9632c9610f1facfdddb638e679f",
+      "first_32_bytes_hex": "f30f1ef8fd7b01a9fd430091c82300901f1000b9009143fd083f0090085541f9"
+    }
+  ],
+  "message_bindings": [
+    {
+      "kind": "battle_start",
+      "ctor": "0xa5cd24",
+      "writer": "0xa5cdb8",
+      "parser": "0xa5ce44",
+      "bytes": 232,
+      "enemy": "0x28",
+      "card_vector": "0x70",
+      "random": "0x90",
+      "special": "0xb0",
+      "consumer": "0x7bcae4",
+      "factory_allocation": "0x708c94..0x708ca0"
+    },
+    {
+      "kind": "tower_start",
+      "ctor": "0xa6b508",
+      "writer": "0xa5cdb8",
+      "parser": "0xa5ce44",
+      "bytes": 232,
+      "enemy": "0x28",
+      "card_vector": "0x70",
+      "random": "0x90",
+      "special": "0xb0",
+      "consumer": "0x7c28b4",
+      "factory_allocation": "0x7091a8..0x7091b4",
+      "command": 563
+    },
+    {
+      "kind": "smash_start",
+      "ctor": "0xa75368",
+      "writer": "0xa5cdb8",
+      "parser": "0xa5ce44",
+      "bytes": 232,
+      "enemy": "0x28",
+      "card_vector": "0x70",
+      "random": "0x90",
+      "special": "0xb0",
+      "consumer": "0x7c6260",
+      "factory_allocation": "0x709400..0x70940c",
+      "command": 1403
+    },
+    {
+      "kind": "rog_start",
+      "ctor": "0xa76ac4",
+      "writer": "0xa5cdb8",
+      "parser": "0xa5ce44",
+      "bytes": 232,
+      "enemy": "0x28",
+      "card_vector": "0x70",
+      "random": "0x90",
+      "special": "0xb0",
+      "consumer": "0x7c7b58",
+      "factory_allocation": "0x709504..0x709510",
+      "command": 1603
+    },
+    {
+      "kind": "boss_start",
+      "ctor": "0xa65cfc",
+      "writer": "0xa65d80",
+      "parser": "0xa65e10",
+      "bytes": 632,
+      "enemy": "0x1f0",
+      "card_vector": "0x238",
+      "random": "0x258",
+      "special": null,
+      "consumer": "0x7c0a60",
+      "factory_allocation": "0x708fa0..0x708fac"
+    },
+    {
+      "kind": "guild_boss_start",
+      "ctor": "0xa66b5c",
+      "writer": "0xa66ca4",
+      "parser": "0xa66d30",
+      "bytes": 664,
+      "enemy": "0x1e8",
+      "card_vector": "0x230",
+      "random": "0x250",
+      "special": null,
+      "consumer": "0x7c19c4",
+      "factory_allocation": "0x708fdc..0x708fe8"
+    },
+    {
+      "kind": "guild_instance_start",
+      "ctor": "0xa71ba0",
+      "writer": "0xa71c20",
+      "parser": "0xa71cc0",
+      "bytes": 632,
+      "enemy": "0x1f0",
+      "card_vector": "0x238",
+      "random": "0x258",
+      "special": null,
+      "consumer": "0x7c87c0",
+      "factory_allocation": "0x708f3c..0x708f48"
+    }
+  ],
+  "observations": [
+    {
+      "id": "native_response:final_enemy_producer",
+      "status": "confirmed_packaged_native",
+      "confirmed": "onWebBattleStart直接複製response+0x70的最終vector<Card>；response parser把+0x28交BattlePlayerInfo.parse，其+0x48是Card.parse產生的完整64-byte物件vector。沒有使用CardLevelInfo descriptor作為最終Card producer。",
+      "call_order": [
+        "0xa5cebc response+0x28 -> BattlePlayerInfo.parse",
+        "0x9d9514 -> Card.parse",
+        "0x7bcbd4 copy response+0x70 vector",
+        "0x7bccfc -> BattleLogic.initPlayers",
+        "0x7bcd0c -> initPlayerInfos",
+        "0x7bcd6c -> setCardBattleSpecialInfo"
+      ]
+    },
+    {
+      "id": "native_response:card_wire_layout",
+      "status": "confirmed_packaged_native",
+      "confirmed": "Card wire60 bytes，native object64 bytes。原生Card.create/parse對稱，沒有把wire stride誤作64。",
+      "wire_sequence": [
+        {
+          "bytes": 8,
+          "object_offset": "0",
+          "meaning": "uid"
+        },
+        {
+          "bytes": 4,
+          "object_offset": "0x8",
+          "meaning": "id"
+        },
+        {
+          "bytes": 4,
+          "object_offset": "0xc",
+          "meaning": "attack_float32"
+        },
+        {
+          "bytes": 4,
+          "object_offset": "0x10",
+          "meaning": "hp_float32"
+        },
+        {
+          "bytes": 4,
+          "object_offset": "0x14",
+          "meaning": "level"
+        },
+        {
+          "bytes": 4,
+          "object_offset": "0x18",
+          "meaning": "exp"
+        },
+        {
+          "bytes": 4,
+          "object_offset": "0x1c",
+          "meaning": "stars"
+        },
+        {
+          "bytes": 2,
+          "object_offset": "0x38",
+          "meaning": "raw_u16; JSON path labels locked"
+        },
+        {
+          "bytes": 4,
+          "object_offset": "0x20",
+          "meaning": "bless"
+        },
+        {
+          "bytes": 4,
+          "object_offset": "0x34",
+          "meaning": "lucky"
+        },
+        {
+          "bytes": 4,
+          "object_offset": "0x24",
+          "meaning": "inscription"
+        },
+        {
+          "bytes": 4,
+          "object_offset": "0x28",
+          "meaning": "rune"
+        },
+        {
+          "bytes": 4,
+          "object_offset": "0x2c",
+          "meaning": "skin"
+        },
+        {
+          "bytes": 4,
+          "object_offset": "0x30",
+          "meaning": "evolve"
+        },
+        {
+          "bytes": 2,
+          "object_offset": "0x3a",
+          "meaning": "raw_u16_semantics_unknown"
+        }
+      ],
+      "anchors": [
+        "Card.create0x9d2fcc/268B",
+        "Card.parse0x9d30d8/400B"
+      ]
+    },
+    {
+      "id": "native_response:side_strategy_wire",
+      "status": "confirmed_packaged_native",
+      "confirmed": "BattlePlayerInfo原生parse與create完整往返；opaque欄位不按名稱猜測。name,u32/ushort/float各型別由原native讀寫控制。",
+      "side_wire_order": [
+        "u16 name byte length + name bytes",
+        "i32 +0x20",
+        "i32 +0x24",
+        "i32 +0x1c",
+        "Strategy",
+        "u32 Card count",
+        "Card repeated",
+        "i32 +0x28",
+        "i32 +0x18",
+        "i32 +0x2c",
+        "i32 +0x60"
+      ],
+      "strategy_wire_order": [
+        "u64 +0 uid",
+        "i32 +8 id",
+        "i32 +c level",
+        "i32 +10 unknown",
+        "u16 +14 unknown"
+      ],
+      "random_wire_order": [
+        "u32 tape count",
+        "one-byte tape values; parse resets position0"
+      ],
+      "runtime_consumers": {
+        "wall_hp": "initPlayerInfos native BattlePlayerInfo+0x24",
+        "strategy": "id/level from Strategy+8/+c; round_gate from BattlePlayerInfo+0x28"
+      }
+    },
+    {
+      "id": "native_response:whole_message_roundtrip",
+      "status": "confirmed_executed_native",
+      "confirmed": "七種message均由原生建構子/vtable檢查→原生create→SocketPackageIn body-only+原read消耗command→完整原parse→完整原create。要求全body逐byte相等、原生cursor讀至尾端、result0。並非僅核局部Card。",
+      "tested_current_cases": 20
+    },
+    {
+      "id": "native_response:rune_reaches_runtime",
+      "status": "confirmed_executed_native",
+      "confirmed": "人工Card220 Lv70 S3 inscription2000 rune6708經socket parser到Card+28，最終128B雙Cardvector原樣複製進initPlayers。原包無runeAT332、有runeAT431；兩版本各10case均回查vector bytehash及rune。非帳號持有/裝備合法性聲明。",
+      "legacy_limit": "XML nested rune的最終選取/伺服器產生器仍需外部response；本證據不把descriptor升級成最終Card。"
+    },
+    {
+      "id": "native_response:generic_false_stats_route",
+      "status": "confirmed_static_and_executed_native",
+      "confirmed": "七個已綁定consumer走initPlayers0x9d6c88，兩次BattlePlayer ctor前W3=0。每case實際唯讀hook兩次W3皆0。raw AT12345.75/HP54321.75經socket保留，但此route運行base getters；不外推其它mode。",
+      "anchors": [
+        "0x9d6cf0 movw3,wzr",
+        "0x9d6d18 movw3,wzr",
+        "BattlePlayer ctor0xa087ac actual W3 readback",
+        "CardBattleLayer.onWebExpeditionStart0x7c34dc uses initPlayersExpedition",
+        "onWebCompeteStart0x7bfd08 uses initPlayersDef"
+      ]
+    },
+    {
+      "id": "native_response:special_early_native_consumer",
+      "status": "confirmed_executed_native",
+      "confirmed": "已解析SpecialInfo直接交原生setCardBattleSpecialInfo一次，凍結base adapter原有preflight繼續核預置卡六欄/state2及條件/Dialog。兩版本都有primary空、5張Card514全由SpecialInfo出場的終局與configCP完整重播。",
+      "xml_fixture_source": {
+        "member": "assets/config/TowerInfo.xml",
+        "node_path": "/Tower[1]/Level[19]/SpecialInfo[1]"
+      },
+      "parser": "0xa142b0",
+      "consumer": "0x9d70e4",
+      "tested_extra_count": 5
+    },
+    {
+      "id": "native_response:boss_tuple_native_parser",
+      "status": "confirmed_executed_native",
+      "confirmed": "三種boss response由各自完整原parse產生tuple欄位，交凍結NativeBossBattle，以人工distinct gate9001/hp7777等辨識槽位，沒有用XMLbaseHP合成。",
+      "formal_tuple_source": "evidence/native-boss-initialization-0433-20261031.json",
+      "max_hp_correction_retained": "boss ctor只改currentHP+84與HPBase+88；maxHP+8c不改，原證據與修正範圍保留。"
+    },
+    {
+      "id": "native_response:checkpoint_reinitialization",
+      "status": "confirmed_executed_native",
+      "confirmed": "每case從同一已完整load8表的configCP建立Card/Message/writer/parser/原生battle至end，再restore該configCP完整重建；body/detail/全trace/所有列明觀測入口一致。沒有把已初始化battle或host殘留作為重播起點。",
+      "cases": 20,
+      "compared_observations": [
+        "response_parser",
+        "boss_initialization",
+        "effect_exec_entry_counts",
+        "skill_name_emissions",
+        "receive_damage_entries",
+        "strategy_base_exec_entries"
+      ]
+    }
+  ],
+  "dependency_boundaries": [
+    {
+      "symbol": "__memcpy_chk",
+      "source_callsite": "SocketPackageIn ctor0xa48d7c..0xa48d80",
+      "implementation": "exact n-byte copy; require n<=object bound; max0x40000; reject imported OBJECTS destination; zero-length makes no pointer access"
+    },
+    {
+      "observation_hook": "BattlePlayer ctor0xa087ac",
+      "semantics": "read-only actual logic pointer/W3/LR; does not replace native constructor"
+    },
+    {
+      "base_runtime": "unchanged frozen native_oracle/native_battle/native_boss; full receipts include their exact handlers/data boundaries/import calls; no broad return0 stub"
+    }
+  ],
+  "cases": [
+    {
+      "version": "cache_candidate",
+      "case": "battle_start",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "configuration_scope": {
+        "base_release": "0.43.3",
+        "effective_search_path_verified": false,
+        "hot_update_included": true,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3.18",
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "server": null,
+        "server_equivalence_verified": false,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-battle_start.json.gz",
+        "bytes": 8081,
+        "sha256": "f0d92bb1fff361476dd195bbe3b21ca328b3381254b26f0f9d74b43b5ebc21df"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-battle_start.body.bin",
+        "bytes": 244,
+        "sha256": "56cb609ea6ed0a5b9babb8b8d1cd69000d37651cf0bbdcba6e1e458002e1aaf2"
+      },
+      "command": 101,
+      "native_bytes_consumed": 244,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+        "passed": true,
+        "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa791cc",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "battle_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        },
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa791cc",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "battle_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20d29860",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20d29860",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+          "passed": true,
+          "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+        },
+        "response_id": "response:1:56cb609ea6ed",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "response_fields": {},
+      "boss_initialization": {
+        "input": null,
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 0,
+        "readbacks": []
+      },
+      "special_info": {
+        "dialog_id": 0,
+        "extra_cards": [],
+        "victory_conditions": []
+      },
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 0,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 431.0,
+        "hp_float32": 3400.0,
+        "object_bytes_sha256": "0280c398a0e53ba227b2c4a891757f4ead6a219e987c542d7d7e38f5e4f93652",
+        "u16_at_38": 0,
+        "u16_at_3a": 0,
+        "uid_u64": 0
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 61,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 100000,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "19487eab7d3d34d15c6bf95f5cd3ca4c89a7c3f8cb217abeb3d70da14c477ad3",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "cache_candidate",
+      "case": "boss_start",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "configuration_scope": {
+        "base_release": "0.43.3",
+        "effective_search_path_verified": false,
+        "hot_update_included": true,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3.18",
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "server": null,
+        "server_equivalence_verified": false,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-boss_start.json.gz",
+        "bytes": 8347,
+        "sha256": "6a528733f4dc706593a08ef55d760b4cebefc633263821ffae0a698dcdb91698"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-boss_start.body.bin",
+        "bytes": 600,
+        "sha256": "179f7619a2fb27cafd9c1bcfc7e8320219f7045f0ae62792a9db99982fa962a0"
+      },
+      "command": 1105,
+      "native_bytes_consumed": 600,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+        "passed": true,
+        "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa7bd80",
+            "0xa7be2c",
+            "0xa65d80",
+            "0xa65e10",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "boss_start",
+          "parser": "0xa65e10",
+          "passed": true,
+          "writer": "0xa65d80"
+        },
+        {
+          "function_vas": [
+            "0xa7bd80",
+            "0xa7be2c",
+            "0xa65d80",
+            "0xa65e10",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "boss_start",
+          "parser": "0xa65e10",
+          "passed": true,
+          "writer": "0xa65d80"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20d2ae60",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20d2ae60",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+          "passed": true,
+          "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+        },
+        "response_id": "response:1:179f7619a2fb",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "response_fields": {
+        "0x14": 1,
+        "0x18": 7777
+      },
+      "boss_initialization": {
+        "input": {
+          "expected_card_id": 592,
+          "input_source": {
+            "body_sha256": "179f7619a2fb27cafd9c1bcfc7e8320219f7045f0ae62792a9db99982fa962a0",
+            "native_parsed_response": "response:1:179f7619a2fb"
+          },
+          "native_tuple": {
+            "card_hp": 7777,
+            "nonnegative_gate": 7777,
+            "position": 1
+          },
+          "producer": "special_boss_response",
+          "producer_code": {
+            "call_va": "0x7c0cbc",
+            "entry_va": "0x7c0a60",
+            "fields": [
+              "0x14",
+              "0x18"
+            ],
+            "tuple_fields": [
+              "0x14",
+              "0x18",
+              "0x18"
+            ]
+          },
+          "response_fields": {
+            "0x14": 1,
+            "0x18": 7777
+          },
+          "source_status": "explicit_input_not_independently_verified_server_response"
+        },
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 1,
+        "readbacks": [
+          {
+            "cards": [
+              {
+                "attack": 332,
+                "baseline_attack": 332,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20d2b2a0",
+                "primary_index": 0,
+                "side": "down"
+              },
+              {
+                "attack": 431,
+                "baseline_attack": 431,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20d2d8d0",
+                "primary_index": 0,
+                "side": "up"
+              },
+              {
+                "attack": 1300,
+                "baseline_attack": 1300,
+                "baseline_hp": 1000000000,
+                "baseline_hp_base": 1000000000,
+                "baseline_max_hp": 1000000000,
+                "boss_flag": true,
+                "card_id": 592,
+                "hp": 7777,
+                "hp_base": 7777,
+                "max_hp": 1000000000,
+                "native_instance": "0x20d2fed0",
+                "primary_index": 1,
+                "side": "up"
+              }
+            ],
+            "native_hp_snapshot_at_30": 7777,
+            "native_position": 1,
+            "native_tracked_hp": 7777,
+            "passed": true,
+            "stage": "after_original_initPlayers"
+          },
+          {
+            "cards": [
+              {
+                "attack": 332,
+                "baseline_attack": 332,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20d2b2a0",
+                "primary_index": 0,
+                "side": "down"
+              },
+              {
+                "attack": 431,
+                "baseline_attack": 431,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20d2d8d0",
+                "primary_index": 0,
+                "side": "up"
+              },
+              {
+                "attack": 1300,
+                "baseline_attack": 1300,
+                "baseline_hp": 1000000000,
+                "baseline_hp_base": 1000000000,
+                "baseline_max_hp": 1000000000,
+                "boss_flag": true,
+                "card_id": 592,
+                "hp": 7777,
+                "hp_base": 7777,
+                "max_hp": 1000000000,
+                "native_instance": "0x20d2fed0",
+                "primary_index": 1,
+                "side": "up"
+              }
+            ],
+            "native_hp_snapshot_at_30": 7777,
+            "native_position": 1,
+            "native_tracked_hp": 7777,
+            "passed": true,
+            "stage": "before_original_start"
+          }
+        ]
+      },
+      "special_info": null,
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 0,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 431.0,
+        "hp_float32": 3400.0,
+        "object_bytes_sha256": "0280c398a0e53ba227b2c4a891757f4ead6a219e987c542d7d7e38f5e4f93652",
+        "u16_at_38": 0,
+        "u16_at_3a": 0,
+        "uid_u64": 0
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 61,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 100000,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "169c0f23cf6d206374cb6d7c747288d4c07728915b9ef3096cfff3f3e2395df5",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "cache_candidate",
+      "case": "distinct_wire_metadata",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "configuration_scope": {
+        "base_release": "0.43.3",
+        "effective_search_path_verified": false,
+        "hot_update_included": true,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3.18",
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "server": null,
+        "server_equivalence_verified": false,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-distinct_wire_metadata.json.gz",
+        "bytes": 8132,
+        "sha256": "075c7f62f3dedaa66dfb72a2405f531f7aa7edb0b18bf0d078cea2a0433eb91f"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-distinct_wire_metadata.body.bin",
+        "bytes": 244,
+        "sha256": "3393049e903f64b53992c3b794b51c14d31f20497fd0be787f535564b0f64fbc"
+      },
+      "command": 101,
+      "native_bytes_consumed": 244,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "f7a4d694ce7ac71ad526fc3738341332c45cf878653c5db3a79d1e895a28be3c",
+        "passed": true,
+        "runtime_input_vector_sha256": "f7a4d694ce7ac71ad526fc3738341332c45cf878653c5db3a79d1e895a28be3c"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa791cc",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "battle_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        },
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa791cc",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "battle_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20d29860",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20d29860",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "f7a4d694ce7ac71ad526fc3738341332c45cf878653c5db3a79d1e895a28be3c",
+          "passed": true,
+          "runtime_input_vector_sha256": "f7a4d694ce7ac71ad526fc3738341332c45cf878653c5db3a79d1e895a28be3c"
+        },
+        "response_id": "response:1:3393049e903f",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "response_fields": {},
+      "boss_initialization": {
+        "input": null,
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 0,
+        "readbacks": []
+      },
+      "special_info": {
+        "dialog_id": 0,
+        "extra_cards": [],
+        "victory_conditions": []
+      },
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 12345,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 1,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 12345.75,
+        "hp_float32": 54321.75,
+        "object_bytes_sha256": "a3c0adad45acc0ea7a3fb73c69f437390519b7daffcc38afa40a51bf6ed31af5",
+        "u16_at_38": 1,
+        "u16_at_3a": 2,
+        "uid_u64": 1234605616436508552
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 61,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 100000,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "19487eab7d3d34d15c6bf95f5cd3ca4c89a7c3f8cb217abeb3d70da14c477ad3",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "cache_candidate",
+      "case": "empty_primary_body",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "configuration_scope": {
+        "base_release": "0.43.3",
+        "effective_search_path_verified": false,
+        "hot_update_included": true,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3.18",
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "server": null,
+        "server_equivalence_verified": false,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-empty_primary_body.json.gz",
+        "bytes": 9882,
+        "sha256": "5c16f8b0747b7c533a555e6066fe84d8416ad9031497f8d4c019f6ba32dbc155"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-empty_primary_body.body.bin",
+        "bytes": 258,
+        "sha256": "29994bef24359af7d489bcd527bd25f34d90512c1ae64da938ce08728cab5462"
+      },
+      "command": 101,
+      "native_bytes_consumed": 258,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 0,
+        "parsed_vector_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": true,
+        "runtime_input_vector_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa791cc",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "battle_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        },
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa791cc",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "battle_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20dea350",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20dea350",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 0,
+          "parsed_vector_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "runtime_input_vector_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "response_id": "response:1:29994bef2435",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            },
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            },
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            },
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            },
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            }
+          ],
+          "victory_conditions": [
+            {
+              "down": false,
+              "type": 0,
+              "value": 0
+            }
+          ]
+        }
+      },
+      "response_fields": {},
+      "boss_initialization": {
+        "input": null,
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 0,
+        "readbacks": []
+      },
+      "special_info": {
+        "dialog_id": 0,
+        "extra_cards": [
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          },
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          },
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          },
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          },
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          }
+        ],
+        "victory_conditions": [
+          {
+            "down": false,
+            "type": 0,
+            "value": 0
+          }
+        ]
+      },
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": null,
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": null,
+        "received_rune": null
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 144,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 92350,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "e65ee8ced8336fcb48da9198e3f66592fa5648079049ac95e8894cbed3053a00",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "cache_candidate",
+      "case": "guild_boss_start",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "configuration_scope": {
+        "base_release": "0.43.3",
+        "effective_search_path_verified": false,
+        "hot_update_included": true,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3.18",
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "server": null,
+        "server_equivalence_verified": false,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-guild_boss_start.json.gz",
+        "bytes": 8366,
+        "sha256": "c5cb9525120a23e14960c1e8c56cb5f46451253fa412b853a8c121b26d684324"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-guild_boss_start.body.bin",
+        "bytes": 632,
+        "sha256": "e9cbf6a008b46e4dff446bcb73912c8a49bcd8263ba7bf6741ca534c821a7663"
+      },
+      "command": 1205,
+      "native_bytes_consumed": 632,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+        "passed": true,
+        "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa7c5b0",
+            "0xa7c65c",
+            "0xa66ca4",
+            "0xa66d30",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "guild_boss_start",
+          "parser": "0xa66d30",
+          "passed": true,
+          "writer": "0xa66ca4"
+        },
+        {
+          "function_vas": [
+            "0xa7c5b0",
+            "0xa7c65c",
+            "0xa66ca4",
+            "0xa66d30",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "guild_boss_start",
+          "parser": "0xa66d30",
+          "passed": true,
+          "writer": "0xa66ca4"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20d2aec0",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20d2aec0",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+          "passed": true,
+          "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+        },
+        "response_id": "response:1:e9cbf6a008b4",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "response_fields": {
+        "0x14": 1,
+        "0x27c": 9001,
+        "0x280": 7777
+      },
+      "boss_initialization": {
+        "input": {
+          "expected_card_id": 592,
+          "input_source": {
+            "body_sha256": "e9cbf6a008b46e4dff446bcb73912c8a49bcd8263ba7bf6741ca534c821a7663",
+            "native_parsed_response": "response:1:e9cbf6a008b4"
+          },
+          "native_tuple": {
+            "card_hp": 7777,
+            "nonnegative_gate": 9001,
+            "position": 1
+          },
+          "producer": "guild_boss_response",
+          "producer_code": {
+            "call_va": "0x7c1d14",
+            "entry_va": "0x7c19c4",
+            "fields": [
+              "0x14",
+              "0x27c",
+              "0x280"
+            ],
+            "tuple_fields": [
+              "0x14",
+              "0x27c",
+              "0x280"
+            ]
+          },
+          "response_fields": {
+            "0x14": 1,
+            "0x27c": 9001,
+            "0x280": 7777
+          },
+          "source_status": "explicit_input_not_independently_verified_server_response"
+        },
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 1,
+        "readbacks": [
+          {
+            "cards": [
+              {
+                "attack": 332,
+                "baseline_attack": 332,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20d2b300",
+                "primary_index": 0,
+                "side": "down"
+              },
+              {
+                "attack": 431,
+                "baseline_attack": 431,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20d2d930",
+                "primary_index": 0,
+                "side": "up"
+              },
+              {
+                "attack": 1300,
+                "baseline_attack": 1300,
+                "baseline_hp": 1000000000,
+                "baseline_hp_base": 1000000000,
+                "baseline_max_hp": 1000000000,
+                "boss_flag": true,
+                "card_id": 592,
+                "hp": 7777,
+                "hp_base": 7777,
+                "max_hp": 1000000000,
+                "native_instance": "0x20d2ff30",
+                "primary_index": 1,
+                "side": "up"
+              }
+            ],
+            "native_hp_snapshot_at_30": 7777,
+            "native_position": 1,
+            "native_tracked_hp": 9001,
+            "passed": true,
+            "stage": "after_original_initPlayers"
+          },
+          {
+            "cards": [
+              {
+                "attack": 332,
+                "baseline_attack": 332,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20d2b300",
+                "primary_index": 0,
+                "side": "down"
+              },
+              {
+                "attack": 431,
+                "baseline_attack": 431,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20d2d930",
+                "primary_index": 0,
+                "side": "up"
+              },
+              {
+                "attack": 1300,
+                "baseline_attack": 1300,
+                "baseline_hp": 1000000000,
+                "baseline_hp_base": 1000000000,
+                "baseline_max_hp": 1000000000,
+                "boss_flag": true,
+                "card_id": 592,
+                "hp": 7777,
+                "hp_base": 7777,
+                "max_hp": 1000000000,
+                "native_instance": "0x20d2ff30",
+                "primary_index": 1,
+                "side": "up"
+              }
+            ],
+            "native_hp_snapshot_at_30": 7777,
+            "native_position": 1,
+            "native_tracked_hp": 9001,
+            "passed": true,
+            "stage": "before_original_start"
+          }
+        ]
+      },
+      "special_info": null,
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 0,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 431.0,
+        "hp_float32": 3400.0,
+        "object_bytes_sha256": "0280c398a0e53ba227b2c4a891757f4ead6a219e987c542d7d7e38f5e4f93652",
+        "u16_at_38": 0,
+        "u16_at_3a": 0,
+        "uid_u64": 0
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 61,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 100000,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "ac9437b3581b1c0c7279911c0fa627eb9485be9f330d2a38f705a000406c0dba",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "cache_candidate",
+      "case": "guild_instance_start",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "configuration_scope": {
+        "base_release": "0.43.3",
+        "effective_search_path_verified": false,
+        "hot_update_included": true,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3.18",
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "server": null,
+        "server_equivalence_verified": false,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-guild_instance_start.json.gz",
+        "bytes": 8361,
+        "sha256": "9ea71abe0d530f65cbadb4fd19c7804f73fe1e0f03248142f0b6a05b4e9c9e91"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-guild_instance_start.body.bin",
+        "bytes": 604,
+        "sha256": "c48921d3437cf2ccee43d7fe69f22a27ad4ef683fef8c197a8b2aded86fe6759"
+      },
+      "command": 611,
+      "native_bytes_consumed": 604,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+        "passed": true,
+        "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa7fc54",
+            "0xa7fd00",
+            "0xa71c20",
+            "0xa71cc0",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "guild_instance_start",
+          "parser": "0xa71cc0",
+          "passed": true,
+          "writer": "0xa71c20"
+        },
+        {
+          "function_vas": [
+            "0xa7fc54",
+            "0xa7fd00",
+            "0xa71c20",
+            "0xa71cc0",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "guild_instance_start",
+          "parser": "0xa71cc0",
+          "passed": true,
+          "writer": "0xa71c20"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20d2ae60",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20d2ae60",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+          "passed": true,
+          "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+        },
+        "response_id": "response:1:c48921d3437c",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "response_fields": {
+        "0x14": 1,
+        "0x18": 9001,
+        "0x1c": 7777
+      },
+      "boss_initialization": {
+        "input": {
+          "expected_card_id": 592,
+          "input_source": {
+            "body_sha256": "c48921d3437cf2ccee43d7fe69f22a27ad4ef683fef8c197a8b2aded86fe6759",
+            "native_parsed_response": "response:1:c48921d3437c"
+          },
+          "native_tuple": {
+            "card_hp": 7777,
+            "nonnegative_gate": 9001,
+            "position": 1
+          },
+          "producer": "guild_instance_response",
+          "producer_code": {
+            "call_va": "0x7c8a18",
+            "entry_va": "0x7c87c0",
+            "fields": [
+              "0x14",
+              "0x18",
+              "0x1c"
+            ],
+            "tuple_fields": [
+              "0x14",
+              "0x18",
+              "0x1c"
+            ]
+          },
+          "response_fields": {
+            "0x14": 1,
+            "0x18": 9001,
+            "0x1c": 7777
+          },
+          "source_status": "explicit_input_not_independently_verified_server_response"
+        },
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 1,
+        "readbacks": [
+          {
+            "cards": [
+              {
+                "attack": 332,
+                "baseline_attack": 332,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20d2b2a0",
+                "primary_index": 0,
+                "side": "down"
+              },
+              {
+                "attack": 431,
+                "baseline_attack": 431,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20d2d8d0",
+                "primary_index": 0,
+                "side": "up"
+              },
+              {
+                "attack": 1300,
+                "baseline_attack": 1300,
+                "baseline_hp": 1000000000,
+                "baseline_hp_base": 1000000000,
+                "baseline_max_hp": 1000000000,
+                "boss_flag": true,
+                "card_id": 592,
+                "hp": 7777,
+                "hp_base": 7777,
+                "max_hp": 1000000000,
+                "native_instance": "0x20d2fed0",
+                "primary_index": 1,
+                "side": "up"
+              }
+            ],
+            "native_hp_snapshot_at_30": 7777,
+            "native_position": 1,
+            "native_tracked_hp": 9001,
+            "passed": true,
+            "stage": "after_original_initPlayers"
+          },
+          {
+            "cards": [
+              {
+                "attack": 332,
+                "baseline_attack": 332,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20d2b2a0",
+                "primary_index": 0,
+                "side": "down"
+              },
+              {
+                "attack": 431,
+                "baseline_attack": 431,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20d2d8d0",
+                "primary_index": 0,
+                "side": "up"
+              },
+              {
+                "attack": 1300,
+                "baseline_attack": 1300,
+                "baseline_hp": 1000000000,
+                "baseline_hp_base": 1000000000,
+                "baseline_max_hp": 1000000000,
+                "boss_flag": true,
+                "card_id": 592,
+                "hp": 7777,
+                "hp_base": 7777,
+                "max_hp": 1000000000,
+                "native_instance": "0x20d2fed0",
+                "primary_index": 1,
+                "side": "up"
+              }
+            ],
+            "native_hp_snapshot_at_30": 7777,
+            "native_position": 1,
+            "native_tracked_hp": 9001,
+            "passed": true,
+            "stage": "before_original_start"
+          }
+        ]
+      },
+      "special_info": null,
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 0,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 431.0,
+        "hp_float32": 3400.0,
+        "object_bytes_sha256": "0280c398a0e53ba227b2c4a891757f4ead6a219e987c542d7d7e38f5e4f93652",
+        "u16_at_38": 0,
+        "u16_at_3a": 0,
+        "uid_u64": 0
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 61,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 100000,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "295b9574b750347f38dc16516bdf731a7fa15633784b0ba220d7febfa9e4e66f",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "cache_candidate",
+      "case": "rog_start",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "configuration_scope": {
+        "base_release": "0.43.3",
+        "effective_search_path_verified": false,
+        "hot_update_included": true,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3.18",
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "server": null,
+        "server_equivalence_verified": false,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-rog_start.json.gz",
+        "bytes": 8080,
+        "sha256": "e0aafa3224733a8174d85fc32fa2c341da956662ae4e85ebd8aa59c8b0e720a0"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-rog_start.body.bin",
+        "bytes": 244,
+        "sha256": "620864a7126e5ec405d8d6d48267c0ad8bf4d3fb20a20e5b8a77a2aa47f7f23b"
+      },
+      "command": 1603,
+      "native_bytes_consumed": 244,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+        "passed": true,
+        "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa8328c",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "rog_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        },
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa8328c",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "rog_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20d29860",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20d29860",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+          "passed": true,
+          "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+        },
+        "response_id": "response:1:620864a7126e",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "response_fields": {},
+      "boss_initialization": {
+        "input": null,
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 0,
+        "readbacks": []
+      },
+      "special_info": {
+        "dialog_id": 0,
+        "extra_cards": [],
+        "victory_conditions": []
+      },
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 0,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 431.0,
+        "hp_float32": 3400.0,
+        "object_bytes_sha256": "0280c398a0e53ba227b2c4a891757f4ead6a219e987c542d7d7e38f5e4f93652",
+        "u16_at_38": 0,
+        "u16_at_3a": 0,
+        "uid_u64": 0
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 61,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 100000,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "19487eab7d3d34d15c6bf95f5cd3ca4c89a7c3f8cb217abeb3d70da14c477ad3",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "cache_candidate",
+      "case": "smash_start",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "configuration_scope": {
+        "base_release": "0.43.3",
+        "effective_search_path_verified": false,
+        "hot_update_included": true,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3.18",
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "server": null,
+        "server_equivalence_verified": false,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-smash_start.json.gz",
+        "bytes": 8081,
+        "sha256": "f25c2ce0a1604c6c8aee27a9ad81abebe6791f362f5dcaad9dbc531c871d5af9"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-smash_start.body.bin",
+        "bytes": 244,
+        "sha256": "83e8c14d08f77f0bbaf5e9bfdc8d58c6cf05f84eaa1ecc16ae6bc9bcaa7d0ff3"
+      },
+      "command": 1403,
+      "native_bytes_consumed": 244,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+        "passed": true,
+        "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa8323c",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "smash_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        },
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa8323c",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "smash_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20d29860",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20d29860",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+          "passed": true,
+          "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+        },
+        "response_id": "response:1:83e8c14d08f7",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "response_fields": {},
+      "boss_initialization": {
+        "input": null,
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 0,
+        "readbacks": []
+      },
+      "special_info": {
+        "dialog_id": 0,
+        "extra_cards": [],
+        "victory_conditions": []
+      },
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 0,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 431.0,
+        "hp_float32": 3400.0,
+        "object_bytes_sha256": "0280c398a0e53ba227b2c4a891757f4ead6a219e987c542d7d7e38f5e4f93652",
+        "u16_at_38": 0,
+        "u16_at_3a": 0,
+        "uid_u64": 0
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 61,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 100000,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "19487eab7d3d34d15c6bf95f5cd3ca4c89a7c3f8cb217abeb3d70da14c477ad3",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "cache_candidate",
+      "case": "special_body",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "configuration_scope": {
+        "base_release": "0.43.3",
+        "effective_search_path_verified": false,
+        "hot_update_included": true,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3.18",
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "server": null,
+        "server_equivalence_verified": false,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-special_body.json.gz",
+        "bytes": 11337,
+        "sha256": "a876cf88fb4cf22cc3cfe3ddbc9912ce3df59f95c7dcac1a7700e81e1a628f39"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-special_body.body.bin",
+        "bytes": 378,
+        "sha256": "7067c0dc3b3d898c7342580d0286384c937cc6ec01e6f48cf961cc45d000711f"
+      },
+      "command": 101,
+      "native_bytes_consumed": 378,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+        "passed": true,
+        "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa791cc",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "battle_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        },
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa791cc",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "battle_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20dea570",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20dea570",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+          "passed": true,
+          "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+        },
+        "response_id": "response:1:7067c0dc3b3d",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            },
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            },
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            },
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            },
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            }
+          ],
+          "victory_conditions": [
+            {
+              "down": false,
+              "type": 0,
+              "value": 0
+            }
+          ]
+        }
+      },
+      "response_fields": {},
+      "boss_initialization": {
+        "input": null,
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 0,
+        "readbacks": []
+      },
+      "special_info": {
+        "dialog_id": 0,
+        "extra_cards": [
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          },
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          },
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          },
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          },
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          }
+        ],
+        "victory_conditions": [
+          {
+            "down": false,
+            "type": 0,
+            "value": 0
+          }
+        ]
+      },
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 0,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 431.0,
+        "hp_float32": 3400.0,
+        "object_bytes_sha256": "0280c398a0e53ba227b2c4a891757f4ead6a219e987c542d7d7e38f5e4f93652",
+        "u16_at_38": 0,
+        "u16_at_3a": 0,
+        "uid_u64": 0
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 149,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 91919,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "6fc6219feb81a82154fba82cdb3181efb3d4617db95fcc1f39ee94c645bde0f5",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "cache_candidate",
+      "case": "tower_start",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "configuration_scope": {
+        "base_release": "0.43.3",
+        "effective_search_path_verified": false,
+        "hot_update_included": true,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3.18",
+        "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+        "server": null,
+        "server_equivalence_verified": false,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-tower_start.json.gz",
+        "bytes": 8080,
+        "sha256": "277188d7aa8876c82a55edbc9ac64b8e1f9b4ff3515a09a5fdff5dffcfa10670"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/cache_candidate-tower_start.body.bin",
+        "bytes": 244,
+        "sha256": "b0e1a588ae86e6970cc0665102c4ab33340c2b537a3d915355bf315911743364"
+      },
+      "command": 563,
+      "native_bytes_consumed": 244,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+        "passed": true,
+        "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa831ac",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "tower_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        },
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa831ac",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "tower_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20d29860",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20d29860",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+          "passed": true,
+          "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+        },
+        "response_id": "response:1:b0e1a588ae86",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "response_fields": {},
+      "boss_initialization": {
+        "input": null,
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 0,
+        "readbacks": []
+      },
+      "special_info": {
+        "dialog_id": 0,
+        "extra_cards": [],
+        "victory_conditions": []
+      },
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 0,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 431.0,
+        "hp_float32": 3400.0,
+        "object_bytes_sha256": "0280c398a0e53ba227b2c4a891757f4ead6a219e987c542d7d7e38f5e4f93652",
+        "u16_at_38": 0,
+        "u16_at_3a": 0,
+        "uid_u64": 0
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 61,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 100000,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "19487eab7d3d34d15c6bf95f5cd3ca4c89a7c3f8cb217abeb3d70da14c477ad3",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "packaged",
+      "case": "battle_start",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "configuration_scope": {
+        "hot_update_included": false,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/packaged-battle_start.json.gz",
+        "bytes": 7910,
+        "sha256": "e301931d2d479494883c5ec64b9e8e167c1b63cf91f9d50ac02b6ed0fd85944a"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/packaged-battle_start.body.bin",
+        "bytes": 244,
+        "sha256": "56cb609ea6ed0a5b9babb8b8d1cd69000d37651cf0bbdcba6e1e458002e1aaf2"
+      },
+      "command": 101,
+      "native_bytes_consumed": 244,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+        "passed": true,
+        "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa791cc",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "battle_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        },
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa791cc",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "battle_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20cf1290",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20cf1290",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+          "passed": true,
+          "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+        },
+        "response_id": "response:1:56cb609ea6ed",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "response_fields": {},
+      "boss_initialization": {
+        "input": null,
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 0,
+        "readbacks": []
+      },
+      "special_info": {
+        "dialog_id": 0,
+        "extra_cards": [],
+        "victory_conditions": []
+      },
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 0,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 431.0,
+        "hp_float32": 3400.0,
+        "object_bytes_sha256": "0280c398a0e53ba227b2c4a891757f4ead6a219e987c542d7d7e38f5e4f93652",
+        "u16_at_38": 0,
+        "u16_at_3a": 0,
+        "uid_u64": 0
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 61,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 100000,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "00c9eb361e4ebb5702b12d67735d3e706f5312cef478ad71ea1cfbfa2f8dc7e7",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "packaged",
+      "case": "boss_start",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "configuration_scope": {
+        "hot_update_included": false,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/packaged-boss_start.json.gz",
+        "bytes": 8178,
+        "sha256": "ee60676d366d6ceae6c6a425744f5546fcb3fbe9de0ed19d3348445c83beadb6"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/packaged-boss_start.body.bin",
+        "bytes": 600,
+        "sha256": "179f7619a2fb27cafd9c1bcfc7e8320219f7045f0ae62792a9db99982fa962a0"
+      },
+      "command": 1105,
+      "native_bytes_consumed": 600,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+        "passed": true,
+        "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa7bd80",
+            "0xa7be2c",
+            "0xa65d80",
+            "0xa65e10",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "boss_start",
+          "parser": "0xa65e10",
+          "passed": true,
+          "writer": "0xa65d80"
+        },
+        {
+          "function_vas": [
+            "0xa7bd80",
+            "0xa7be2c",
+            "0xa65d80",
+            "0xa65e10",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "boss_start",
+          "parser": "0xa65e10",
+          "passed": true,
+          "writer": "0xa65d80"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20cf2890",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20cf2890",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+          "passed": true,
+          "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+        },
+        "response_id": "response:1:179f7619a2fb",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "response_fields": {
+        "0x14": 1,
+        "0x18": 7777
+      },
+      "boss_initialization": {
+        "input": {
+          "expected_card_id": 592,
+          "input_source": {
+            "body_sha256": "179f7619a2fb27cafd9c1bcfc7e8320219f7045f0ae62792a9db99982fa962a0",
+            "native_parsed_response": "response:1:179f7619a2fb"
+          },
+          "native_tuple": {
+            "card_hp": 7777,
+            "nonnegative_gate": 7777,
+            "position": 1
+          },
+          "producer": "special_boss_response",
+          "producer_code": {
+            "call_va": "0x7c0cbc",
+            "entry_va": "0x7c0a60",
+            "fields": [
+              "0x14",
+              "0x18"
+            ],
+            "tuple_fields": [
+              "0x14",
+              "0x18",
+              "0x18"
+            ]
+          },
+          "response_fields": {
+            "0x14": 1,
+            "0x18": 7777
+          },
+          "source_status": "explicit_input_not_independently_verified_server_response"
+        },
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 1,
+        "readbacks": [
+          {
+            "cards": [
+              {
+                "attack": 332,
+                "baseline_attack": 332,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20cf2cd0",
+                "primary_index": 0,
+                "side": "down"
+              },
+              {
+                "attack": 431,
+                "baseline_attack": 431,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20cf5300",
+                "primary_index": 0,
+                "side": "up"
+              },
+              {
+                "attack": 1300,
+                "baseline_attack": 1300,
+                "baseline_hp": 1000000000,
+                "baseline_hp_base": 1000000000,
+                "baseline_max_hp": 1000000000,
+                "boss_flag": true,
+                "card_id": 592,
+                "hp": 7777,
+                "hp_base": 7777,
+                "max_hp": 1000000000,
+                "native_instance": "0x20cf7900",
+                "primary_index": 1,
+                "side": "up"
+              }
+            ],
+            "native_hp_snapshot_at_30": 7777,
+            "native_position": 1,
+            "native_tracked_hp": 7777,
+            "passed": true,
+            "stage": "after_original_initPlayers"
+          },
+          {
+            "cards": [
+              {
+                "attack": 332,
+                "baseline_attack": 332,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20cf2cd0",
+                "primary_index": 0,
+                "side": "down"
+              },
+              {
+                "attack": 431,
+                "baseline_attack": 431,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20cf5300",
+                "primary_index": 0,
+                "side": "up"
+              },
+              {
+                "attack": 1300,
+                "baseline_attack": 1300,
+                "baseline_hp": 1000000000,
+                "baseline_hp_base": 1000000000,
+                "baseline_max_hp": 1000000000,
+                "boss_flag": true,
+                "card_id": 592,
+                "hp": 7777,
+                "hp_base": 7777,
+                "max_hp": 1000000000,
+                "native_instance": "0x20cf7900",
+                "primary_index": 1,
+                "side": "up"
+              }
+            ],
+            "native_hp_snapshot_at_30": 7777,
+            "native_position": 1,
+            "native_tracked_hp": 7777,
+            "passed": true,
+            "stage": "before_original_start"
+          }
+        ]
+      },
+      "special_info": null,
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 0,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 431.0,
+        "hp_float32": 3400.0,
+        "object_bytes_sha256": "0280c398a0e53ba227b2c4a891757f4ead6a219e987c542d7d7e38f5e4f93652",
+        "u16_at_38": 0,
+        "u16_at_3a": 0,
+        "uid_u64": 0
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 61,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 100000,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "405c5e9bbb6c1fffe3e426d410b01f163ef8933ad94c54bb7b7da2ff43842154",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "packaged",
+      "case": "distinct_wire_metadata",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "configuration_scope": {
+        "hot_update_included": false,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/packaged-distinct_wire_metadata.json.gz",
+        "bytes": 7958,
+        "sha256": "c307eb98985fe34a4896b3acc4ab84287ac22d96aa2d2ff865f62290c9fff346"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/packaged-distinct_wire_metadata.body.bin",
+        "bytes": 244,
+        "sha256": "3393049e903f64b53992c3b794b51c14d31f20497fd0be787f535564b0f64fbc"
+      },
+      "command": 101,
+      "native_bytes_consumed": 244,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "f7a4d694ce7ac71ad526fc3738341332c45cf878653c5db3a79d1e895a28be3c",
+        "passed": true,
+        "runtime_input_vector_sha256": "f7a4d694ce7ac71ad526fc3738341332c45cf878653c5db3a79d1e895a28be3c"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa791cc",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "battle_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        },
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa791cc",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "battle_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20cf1290",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20cf1290",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "f7a4d694ce7ac71ad526fc3738341332c45cf878653c5db3a79d1e895a28be3c",
+          "passed": true,
+          "runtime_input_vector_sha256": "f7a4d694ce7ac71ad526fc3738341332c45cf878653c5db3a79d1e895a28be3c"
+        },
+        "response_id": "response:1:3393049e903f",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "response_fields": {},
+      "boss_initialization": {
+        "input": null,
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 0,
+        "readbacks": []
+      },
+      "special_info": {
+        "dialog_id": 0,
+        "extra_cards": [],
+        "victory_conditions": []
+      },
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 12345,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 1,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 12345.75,
+        "hp_float32": 54321.75,
+        "object_bytes_sha256": "a3c0adad45acc0ea7a3fb73c69f437390519b7daffcc38afa40a51bf6ed31af5",
+        "u16_at_38": 1,
+        "u16_at_3a": 2,
+        "uid_u64": 1234605616436508552
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 61,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 100000,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "00c9eb361e4ebb5702b12d67735d3e706f5312cef478ad71ea1cfbfa2f8dc7e7",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "packaged",
+      "case": "empty_primary_body",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "configuration_scope": {
+        "hot_update_included": false,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/packaged-empty_primary_body.json.gz",
+        "bytes": 9707,
+        "sha256": "7969166cae0031f12d5f474d00fcfc8ba253b246db64e35da68a54999da8e4e5"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/packaged-empty_primary_body.body.bin",
+        "bytes": 258,
+        "sha256": "29994bef24359af7d489bcd527bd25f34d90512c1ae64da938ce08728cab5462"
+      },
+      "command": 101,
+      "native_bytes_consumed": 258,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 0,
+        "parsed_vector_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": true,
+        "runtime_input_vector_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa791cc",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "battle_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        },
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa791cc",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "battle_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20db1d80",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20db1d80",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 0,
+          "parsed_vector_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true,
+          "runtime_input_vector_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "response_id": "response:1:29994bef2435",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            },
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            },
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            },
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            },
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            }
+          ],
+          "victory_conditions": [
+            {
+              "down": false,
+              "type": 0,
+              "value": 0
+            }
+          ]
+        }
+      },
+      "response_fields": {},
+      "boss_initialization": {
+        "input": null,
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 0,
+        "readbacks": []
+      },
+      "special_info": {
+        "dialog_id": 0,
+        "extra_cards": [
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          },
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          },
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          },
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          },
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          }
+        ],
+        "victory_conditions": [
+          {
+            "down": false,
+            "type": 0,
+            "value": 0
+          }
+        ]
+      },
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": null,
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": null,
+        "received_rune": null
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 144,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 92350,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "2d2b5fd637b7da1fff385c60bc2aba5e86472021b13b772ba313defe5fd1af58",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "packaged",
+      "case": "guild_boss_start",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "configuration_scope": {
+        "hot_update_included": false,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/packaged-guild_boss_start.json.gz",
+        "bytes": 8198,
+        "sha256": "16b2e0e521cf95f92906053085a4f7e43aafe072d0895e0ec5b506ad3d5fd676"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/packaged-guild_boss_start.body.bin",
+        "bytes": 632,
+        "sha256": "e9cbf6a008b46e4dff446bcb73912c8a49bcd8263ba7bf6741ca534c821a7663"
+      },
+      "command": 1205,
+      "native_bytes_consumed": 632,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+        "passed": true,
+        "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa7c5b0",
+            "0xa7c65c",
+            "0xa66ca4",
+            "0xa66d30",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "guild_boss_start",
+          "parser": "0xa66d30",
+          "passed": true,
+          "writer": "0xa66ca4"
+        },
+        {
+          "function_vas": [
+            "0xa7c5b0",
+            "0xa7c65c",
+            "0xa66ca4",
+            "0xa66d30",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "guild_boss_start",
+          "parser": "0xa66d30",
+          "passed": true,
+          "writer": "0xa66ca4"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20cf28f0",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20cf28f0",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+          "passed": true,
+          "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+        },
+        "response_id": "response:1:e9cbf6a008b4",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "response_fields": {
+        "0x14": 1,
+        "0x27c": 9001,
+        "0x280": 7777
+      },
+      "boss_initialization": {
+        "input": {
+          "expected_card_id": 592,
+          "input_source": {
+            "body_sha256": "e9cbf6a008b46e4dff446bcb73912c8a49bcd8263ba7bf6741ca534c821a7663",
+            "native_parsed_response": "response:1:e9cbf6a008b4"
+          },
+          "native_tuple": {
+            "card_hp": 7777,
+            "nonnegative_gate": 9001,
+            "position": 1
+          },
+          "producer": "guild_boss_response",
+          "producer_code": {
+            "call_va": "0x7c1d14",
+            "entry_va": "0x7c19c4",
+            "fields": [
+              "0x14",
+              "0x27c",
+              "0x280"
+            ],
+            "tuple_fields": [
+              "0x14",
+              "0x27c",
+              "0x280"
+            ]
+          },
+          "response_fields": {
+            "0x14": 1,
+            "0x27c": 9001,
+            "0x280": 7777
+          },
+          "source_status": "explicit_input_not_independently_verified_server_response"
+        },
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 1,
+        "readbacks": [
+          {
+            "cards": [
+              {
+                "attack": 332,
+                "baseline_attack": 332,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20cf2d30",
+                "primary_index": 0,
+                "side": "down"
+              },
+              {
+                "attack": 431,
+                "baseline_attack": 431,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20cf5360",
+                "primary_index": 0,
+                "side": "up"
+              },
+              {
+                "attack": 1300,
+                "baseline_attack": 1300,
+                "baseline_hp": 1000000000,
+                "baseline_hp_base": 1000000000,
+                "baseline_max_hp": 1000000000,
+                "boss_flag": true,
+                "card_id": 592,
+                "hp": 7777,
+                "hp_base": 7777,
+                "max_hp": 1000000000,
+                "native_instance": "0x20cf7960",
+                "primary_index": 1,
+                "side": "up"
+              }
+            ],
+            "native_hp_snapshot_at_30": 7777,
+            "native_position": 1,
+            "native_tracked_hp": 9001,
+            "passed": true,
+            "stage": "after_original_initPlayers"
+          },
+          {
+            "cards": [
+              {
+                "attack": 332,
+                "baseline_attack": 332,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20cf2d30",
+                "primary_index": 0,
+                "side": "down"
+              },
+              {
+                "attack": 431,
+                "baseline_attack": 431,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20cf5360",
+                "primary_index": 0,
+                "side": "up"
+              },
+              {
+                "attack": 1300,
+                "baseline_attack": 1300,
+                "baseline_hp": 1000000000,
+                "baseline_hp_base": 1000000000,
+                "baseline_max_hp": 1000000000,
+                "boss_flag": true,
+                "card_id": 592,
+                "hp": 7777,
+                "hp_base": 7777,
+                "max_hp": 1000000000,
+                "native_instance": "0x20cf7960",
+                "primary_index": 1,
+                "side": "up"
+              }
+            ],
+            "native_hp_snapshot_at_30": 7777,
+            "native_position": 1,
+            "native_tracked_hp": 9001,
+            "passed": true,
+            "stage": "before_original_start"
+          }
+        ]
+      },
+      "special_info": null,
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 0,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 431.0,
+        "hp_float32": 3400.0,
+        "object_bytes_sha256": "0280c398a0e53ba227b2c4a891757f4ead6a219e987c542d7d7e38f5e4f93652",
+        "u16_at_38": 0,
+        "u16_at_3a": 0,
+        "uid_u64": 0
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 61,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 100000,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "8661669227938c8cec275420879977bf62cbda3b946e5e48ba6484fae2933575",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "packaged",
+      "case": "guild_instance_start",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "configuration_scope": {
+        "hot_update_included": false,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/packaged-guild_instance_start.json.gz",
+        "bytes": 8188,
+        "sha256": "96b03abfb1d72ebbdfbe9ead79686f445605be6abc6ef99d6266838a2453aa9c"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/packaged-guild_instance_start.body.bin",
+        "bytes": 604,
+        "sha256": "c48921d3437cf2ccee43d7fe69f22a27ad4ef683fef8c197a8b2aded86fe6759"
+      },
+      "command": 611,
+      "native_bytes_consumed": 604,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+        "passed": true,
+        "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa7fc54",
+            "0xa7fd00",
+            "0xa71c20",
+            "0xa71cc0",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "guild_instance_start",
+          "parser": "0xa71cc0",
+          "passed": true,
+          "writer": "0xa71c20"
+        },
+        {
+          "function_vas": [
+            "0xa7fc54",
+            "0xa7fd00",
+            "0xa71c20",
+            "0xa71cc0",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "guild_instance_start",
+          "parser": "0xa71cc0",
+          "passed": true,
+          "writer": "0xa71c20"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20cf2890",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20cf2890",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+          "passed": true,
+          "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+        },
+        "response_id": "response:1:c48921d3437c",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "response_fields": {
+        "0x14": 1,
+        "0x18": 9001,
+        "0x1c": 7777
+      },
+      "boss_initialization": {
+        "input": {
+          "expected_card_id": 592,
+          "input_source": {
+            "body_sha256": "c48921d3437cf2ccee43d7fe69f22a27ad4ef683fef8c197a8b2aded86fe6759",
+            "native_parsed_response": "response:1:c48921d3437c"
+          },
+          "native_tuple": {
+            "card_hp": 7777,
+            "nonnegative_gate": 9001,
+            "position": 1
+          },
+          "producer": "guild_instance_response",
+          "producer_code": {
+            "call_va": "0x7c8a18",
+            "entry_va": "0x7c87c0",
+            "fields": [
+              "0x14",
+              "0x18",
+              "0x1c"
+            ],
+            "tuple_fields": [
+              "0x14",
+              "0x18",
+              "0x1c"
+            ]
+          },
+          "response_fields": {
+            "0x14": 1,
+            "0x18": 9001,
+            "0x1c": 7777
+          },
+          "source_status": "explicit_input_not_independently_verified_server_response"
+        },
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 1,
+        "readbacks": [
+          {
+            "cards": [
+              {
+                "attack": 332,
+                "baseline_attack": 332,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20cf2cd0",
+                "primary_index": 0,
+                "side": "down"
+              },
+              {
+                "attack": 431,
+                "baseline_attack": 431,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20cf5300",
+                "primary_index": 0,
+                "side": "up"
+              },
+              {
+                "attack": 1300,
+                "baseline_attack": 1300,
+                "baseline_hp": 1000000000,
+                "baseline_hp_base": 1000000000,
+                "baseline_max_hp": 1000000000,
+                "boss_flag": true,
+                "card_id": 592,
+                "hp": 7777,
+                "hp_base": 7777,
+                "max_hp": 1000000000,
+                "native_instance": "0x20cf7900",
+                "primary_index": 1,
+                "side": "up"
+              }
+            ],
+            "native_hp_snapshot_at_30": 7777,
+            "native_position": 1,
+            "native_tracked_hp": 9001,
+            "passed": true,
+            "stage": "after_original_initPlayers"
+          },
+          {
+            "cards": [
+              {
+                "attack": 332,
+                "baseline_attack": 332,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20cf2cd0",
+                "primary_index": 0,
+                "side": "down"
+              },
+              {
+                "attack": 431,
+                "baseline_attack": 431,
+                "baseline_hp": 3400,
+                "baseline_hp_base": 3400,
+                "baseline_max_hp": 3400,
+                "boss_flag": false,
+                "card_id": 220,
+                "hp": 3400,
+                "hp_base": 3400,
+                "max_hp": 3400,
+                "native_instance": "0x20cf5300",
+                "primary_index": 0,
+                "side": "up"
+              },
+              {
+                "attack": 1300,
+                "baseline_attack": 1300,
+                "baseline_hp": 1000000000,
+                "baseline_hp_base": 1000000000,
+                "baseline_max_hp": 1000000000,
+                "boss_flag": true,
+                "card_id": 592,
+                "hp": 7777,
+                "hp_base": 7777,
+                "max_hp": 1000000000,
+                "native_instance": "0x20cf7900",
+                "primary_index": 1,
+                "side": "up"
+              }
+            ],
+            "native_hp_snapshot_at_30": 7777,
+            "native_position": 1,
+            "native_tracked_hp": 9001,
+            "passed": true,
+            "stage": "before_original_start"
+          }
+        ]
+      },
+      "special_info": null,
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 0,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 431.0,
+        "hp_float32": 3400.0,
+        "object_bytes_sha256": "0280c398a0e53ba227b2c4a891757f4ead6a219e987c542d7d7e38f5e4f93652",
+        "u16_at_38": 0,
+        "u16_at_3a": 0,
+        "uid_u64": 0
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 61,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 100000,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "92911ccce4fbf8ad6cd69c27ef80d35cd2d74666dcfc4088ce4f37724b820da2",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "packaged",
+      "case": "rog_start",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "configuration_scope": {
+        "hot_update_included": false,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/packaged-rog_start.json.gz",
+        "bytes": 7907,
+        "sha256": "c067c08e71ec200c11d82c4bb2d6ca831e3e71a9b448172a1e3858b5ca181a0c"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/packaged-rog_start.body.bin",
+        "bytes": 244,
+        "sha256": "620864a7126e5ec405d8d6d48267c0ad8bf4d3fb20a20e5b8a77a2aa47f7f23b"
+      },
+      "command": 1603,
+      "native_bytes_consumed": 244,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+        "passed": true,
+        "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa8328c",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "rog_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        },
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa8328c",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "rog_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20cf1290",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20cf1290",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+          "passed": true,
+          "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+        },
+        "response_id": "response:1:620864a7126e",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "response_fields": {},
+      "boss_initialization": {
+        "input": null,
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 0,
+        "readbacks": []
+      },
+      "special_info": {
+        "dialog_id": 0,
+        "extra_cards": [],
+        "victory_conditions": []
+      },
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 0,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 431.0,
+        "hp_float32": 3400.0,
+        "object_bytes_sha256": "0280c398a0e53ba227b2c4a891757f4ead6a219e987c542d7d7e38f5e4f93652",
+        "u16_at_38": 0,
+        "u16_at_3a": 0,
+        "uid_u64": 0
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 61,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 100000,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "00c9eb361e4ebb5702b12d67735d3e706f5312cef478ad71ea1cfbfa2f8dc7e7",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "packaged",
+      "case": "smash_start",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "configuration_scope": {
+        "hot_update_included": false,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/packaged-smash_start.json.gz",
+        "bytes": 7909,
+        "sha256": "b51a798c7bc938389607fca712f1d0e6033e69939d063d819b7699f78b1a3718"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/packaged-smash_start.body.bin",
+        "bytes": 244,
+        "sha256": "83e8c14d08f77f0bbaf5e9bfdc8d58c6cf05f84eaa1ecc16ae6bc9bcaa7d0ff3"
+      },
+      "command": 1403,
+      "native_bytes_consumed": 244,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+        "passed": true,
+        "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa8323c",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "smash_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        },
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa8323c",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "smash_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20cf1290",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20cf1290",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+          "passed": true,
+          "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+        },
+        "response_id": "response:1:83e8c14d08f7",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "response_fields": {},
+      "boss_initialization": {
+        "input": null,
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 0,
+        "readbacks": []
+      },
+      "special_info": {
+        "dialog_id": 0,
+        "extra_cards": [],
+        "victory_conditions": []
+      },
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 0,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 431.0,
+        "hp_float32": 3400.0,
+        "object_bytes_sha256": "0280c398a0e53ba227b2c4a891757f4ead6a219e987c542d7d7e38f5e4f93652",
+        "u16_at_38": 0,
+        "u16_at_3a": 0,
+        "uid_u64": 0
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 61,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 100000,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "00c9eb361e4ebb5702b12d67735d3e706f5312cef478ad71ea1cfbfa2f8dc7e7",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "packaged",
+      "case": "special_body",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "configuration_scope": {
+        "hot_update_included": false,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/packaged-special_body.json.gz",
+        "bytes": 11156,
+        "sha256": "13e8135d80d41e83d42111d08be44604fb78a1eb180f36601fb22aa38b07e2e2"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/packaged-special_body.body.bin",
+        "bytes": 378,
+        "sha256": "7067c0dc3b3d898c7342580d0286384c937cc6ec01e6f48cf961cc45d000711f"
+      },
+      "command": 101,
+      "native_bytes_consumed": 378,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+        "passed": true,
+        "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa791cc",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "battle_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        },
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa791cc",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "battle_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20db1fa0",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20db1fa0",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+          "passed": true,
+          "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+        },
+        "response_id": "response:1:7067c0dc3b3d",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            },
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            },
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            },
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            },
+            {
+              "blessing1": 0,
+              "blessing2": 0,
+              "card_id": 514,
+              "down": false,
+              "level": 60,
+              "skin": 0,
+              "stars": 4
+            }
+          ],
+          "victory_conditions": [
+            {
+              "down": false,
+              "type": 0,
+              "value": 0
+            }
+          ]
+        }
+      },
+      "response_fields": {},
+      "boss_initialization": {
+        "input": null,
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 0,
+        "readbacks": []
+      },
+      "special_info": {
+        "dialog_id": 0,
+        "extra_cards": [
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          },
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          },
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          },
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          },
+          {
+            "blessing1": 0,
+            "blessing2": 0,
+            "card_id": 514,
+            "down": false,
+            "level": 60,
+            "skin": 0,
+            "stars": 4
+          }
+        ],
+        "victory_conditions": [
+          {
+            "down": false,
+            "type": 0,
+            "value": 0
+          }
+        ]
+      },
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 0,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 431.0,
+        "hp_float32": 3400.0,
+        "object_bytes_sha256": "0280c398a0e53ba227b2c4a891757f4ead6a219e987c542d7d7e38f5e4f93652",
+        "u16_at_38": 0,
+        "u16_at_3a": 0,
+        "uid_u64": 0
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 149,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 91919,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "543d4ca2814a9c1e210a03d8f0f89bf50fd4055f3b26f324cc3cb5f5a1c6cae7",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    },
+    {
+      "version": "packaged",
+      "case": "tower_start",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "configuration_scope": {
+        "hot_update_included": false,
+        "package": "org.longs.cardgame.google",
+        "platform": "android",
+        "release": "0.43.3",
+        "server": null,
+        "version_code": "102"
+      },
+      "full_receipt_and_trace": {
+        "file": "outputs/native-response-20261031/run-002/packaged-tower_start.json.gz",
+        "bytes": 7908,
+        "sha256": "2d49fb81666d84e1ce484bb2bf38ef4259b77883ee31033f50aedcfc0da8a566"
+      },
+      "native_body": {
+        "file": "outputs/native-response-20261031/run-002/packaged-tower_start.body.bin",
+        "bytes": 244,
+        "sha256": "b0e1a588ae86e6970cc0665102c4ab33340c2b537a3d915355bf315911743364"
+      },
+      "command": 563,
+      "native_bytes_consumed": 244,
+      "complete_native_roundtrip_bytes_equal": true,
+      "native_input_vector": {
+        "card_count": 2,
+        "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+        "passed": true,
+        "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+      },
+      "native_vtable_readbacks": [
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa831ac",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "tower_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        },
+        {
+          "function_vas": [
+            "0xa830b4",
+            "0xa831ac",
+            "0xa5cdb8",
+            "0xa5ce44",
+            "0xa5882c",
+            "0xa58880"
+          ],
+          "kind": "tower_start",
+          "parser": "0xa5ce44",
+          "passed": true,
+          "writer": "0xa5cdb8"
+        }
+      ],
+      "parsed_strategy": {
+        "field_10": 0,
+        "field_14": 0,
+        "id": 1,
+        "level": 45,
+        "uid": 0
+      },
+      "native_start_readback": {
+        "native_consumer_va": "0x9d6f98",
+        "native_player_constructor_calls": [
+          {
+            "logic": "0x20cf1290",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6cf8"
+          },
+          {
+            "logic": "0x20cf1290",
+            "native_stats_bool_w3": 0,
+            "return_va": "0x9d6d2c"
+          }
+        ],
+        "passed": true,
+        "primary_card_vector_readback": {
+          "card_count": 2,
+          "parsed_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542",
+          "passed": true,
+          "runtime_input_vector_sha256": "97fc418ebb6b4d9dfa5a5b7d6d8b0138e79f117346fd2c17d51a061f6b81a542"
+        },
+        "response_id": "response:1:b0e1a588ae86",
+        "runtime_enemy_strategy": {
+          "auto_enabled": true,
+          "command_mode": false,
+          "cooldown": -1,
+          "cooldown_reset_value": 2,
+          "gate_enabled": true,
+          "id": 1,
+          "level": 45,
+          "param_key": 1,
+          "param_value": 832,
+          "prototype": 1,
+          "round_gate": 3
+        },
+        "runtime_enemy_wall_hp": 123456,
+        "runtime_special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      "response_fields": {},
+      "boss_initialization": {
+        "input": null,
+        "limits": [
+          "No response bytes were fetched or authenticated",
+          "No XML baseHP to response HP substitution",
+          "No additional mode skills, scoring or rewards are synthesized"
+        ],
+        "native_code_overrides_added": false,
+        "original_native_call_count": 0,
+        "readbacks": []
+      },
+      "special_info": {
+        "dialog_id": 0,
+        "extra_cards": [],
+        "victory_conditions": []
+      },
+      "random_tape": [
+        1,
+        100,
+        50,
+        10,
+        90,
+        25,
+        75
+      ],
+      "raw_first_card": {
+        "0x14": 70,
+        "0x18": 0,
+        "0x1c": 3,
+        "0x20": 0,
+        "0x24": 2000,
+        "0x28": 6708,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x34": 0,
+        "0x8": 220,
+        "attack_float32": 431.0,
+        "hp_float32": 3400.0,
+        "object_bytes_sha256": "0280c398a0e53ba227b2c4a891757f4ead6a219e987c542d7d7e38f5e4f93652",
+        "u16_at_38": 0,
+        "u16_at_3a": 0,
+        "uid_u64": 0
+      },
+      "rune_6708_path": {
+        "without_rune_native_attack": 332,
+        "with_rune_native_attack": 431,
+        "received_rune": 6708
+      },
+      "final": {
+        "status": "native_battle_end",
+        "microsteps": 61,
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "wall_hp": {
+          "down": 100000,
+          "up": 123124
+        }
+      },
+      "trace_sha256": "00c9eb361e4ebb5702b12d67735d3e706f5312cef478ad71ea1cfbfa2f8dc7e7",
+      "config_checkpoint_full_reinitialization_replay_exact": true,
+      "all_observations_replay_exact": true,
+      "runner_sha256": "7005b9a4c5c4fcccab86a17a200033afa76b549e534d0578c681941279b77a13"
+    }
+  ],
+  "coverage_and_unknowns": {
+    "bound_response_kinds": 7,
+    "packaged_completed_cases": 10,
+    "cache_candidate_completed_cases": 10,
+    "native_end_cases": 20,
+    "config_checkpoint_exact_replays": 20,
+    "closed": [
+      "explicit complete body -> actual native parser -> final enemy vector<Card>",
+      "independent inscription/rune/skin and complete Card fields survive parser/vector copy",
+      "response side wall/strategy/RNG/SpecialInfo plus three distinct boss tuples reach original consumers"
+    ],
+    "not_claimed": [
+      "authenticated/current server payload capture",
+      "server generator from 972 legacy descriptors",
+      "request-to-response encounter identity or caller maxturn/player input derivation",
+      "full compressed network framing/header authentication",
+      "Expedition/Def/Extends or every named multiplayer mode",
+      "server account inventory/equipment legality, score or rewards",
+      "arbitrary adversarial packet/parser safety or nonfinite float acceptance policy",
+      "independent review of final adapter source"
+    ]
+  }
+}

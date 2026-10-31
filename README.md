@@ -6,6 +6,8 @@
 
 **已接通原生戰鬥核心，243張圖鑑卡均完成一場原生運算，尚未完成全遊戲建模。** 目前主要後端在隔離的AArch64 CPU模擬器內執行凍結客戶端的原始戰鬥程式，涵蓋卡牌初始化、出場、攻擊、技能與狀態、目標、召喚、複製、死亡／墓地、復活、兵法和判勝。尚待閉合關卡生成、魔王覆寫、帳號實卡合法性與實服校準。詳見[完整模型進度與使用入口](docs/full-game-model.md)。
 
+最新接續已取得327張持有卡的完整匿名實例，全部通過原生14欄解析及普通出生數值回查；477張Card／4332個唯一Skill的已載入運算欄位也與候選配置全量吻合。第一場受控魔王試打已用真實初始Replay、亂數帶及兵法紀錄重建：515個microstep終局，初期完整解碼狀態一致，結束前後可見城牆、回合及敵方卡牌AT／HP吻合。這是一場局部實服校準，逐事件、保留對局與伺服端積分公式仍未驗收。見[實例模型](docs/owned-roster.md)及[試打校準](docs/live-boss-calibration.md)。
+
 - 243／243圖鑑卡跑到原生終局，0執行失敗，觀測到103種技能exec入口。每張只有明示人工測試條件，不等於所有技能分支、合法養成及實服結果均已驗證。
 - 八份必要配置逐列回查；未知import、錯誤輸入、未初始化或超預算均失敗，不回傳可用戰果。7組整合案例的完整狀態與觀測可由checkpoint一致重播。
 - 勝負包括牌庫／手牌／場上全空、城牆生命、超時及特殊條件；墓地不計牌空。UI回合為 `ceil(nativeTurn/2)`，原生預設80對應UI40回合。
@@ -25,7 +27,7 @@
 | Google APK0.43.3／102，52表 | 472 | 4261／4261 | 125 | 241 |
 | 2026-10-31本機更新快取候選：28表覆蓋＋24份基底引用 | 477 | 4333／4332 | 126 | 243 |
 
-卡牌配置包括敵方、召喚、同名變體與占位，不是玩家可用武將數。快取有重複SkillID900，原生載入器採第一筆，保留被遮蔽原節點；不靜默去重。快取的實際搜尋路徑優先序及伺服器等價性仍未知。來源、雜湊及限制見[來源索引](docs/sources.md)、[全模型文件](docs/full-game-model.md)。
+卡牌配置包括敵方、召喚、同名變體與占位，不是玩家可用武將數。快取有重複SkillID900，原生載入器採第一筆，保留被遮蔽原節點；不靜默去重。已對照實際載入的Card／Skill運算欄位，全部一致；未擴稱全部52表搜尋路徑或伺服器等價。來源、雜湊及限制見[來源索引](docs/sources.md)、[全模型文件](docs/full-game-model.md)。
 
 可解釋的Python IR另有34族的部分參數域：快取1034 supported、626 partial、2673 unsupported（按原始節點計）。這是轉譯覆蓋率；未轉譯族仍可由原生後端執行，不能把兩者混成效果驗證率。
 
@@ -57,6 +59,7 @@ python -m unittest discover -s tests -v
 | 原生執行、必要依賴與機制 | [核心接口](docs/engine.md)、[機制](docs/native-mechanics-complete.md)、[依賴審核](docs/native-dependencies.md)、[判勝／回合](docs/native-victory.md) |
 | 版本、來源與正式資料 | [來源](docs/sources.md)、[規則](docs/rules.md)、[資料模型](docs/data-model.md) |
 | 魔王與帳號資料 | [魔王總覽](docs/boss.md)、[案例模型](docs/boss-model.md)、[研究授權界線](docs/account-research-scope.md) |
+| 完整玩家輸入與實服校準 | [持有實例](docs/owned-roster.md)、[玩家JSON](docs/native-player-initialization.md)、[response producer](docs/native-response-producer.md)、[完整Replay](docs/native-replay.md)、[牌組限制](docs/native-deck-constraints.md)、[魔王對照](docs/live-boss-calibration.md) |
 | 歷史與採集 | [舊局部模型](docs/executable-model.md)、[國際服採集](docs/international-session-20261031.md)、[圖鑑查核](evidence/catalog-model-check-20261031.json)、[本機採集](docs/local-capture.md) |
 | 下一步與完成標準 | [roadmap](docs/roadmap.md) |
 
@@ -66,6 +69,6 @@ python -m unittest discover -s tests -v
 
 依使用者最新指示，已刪除每30分鐘的heartbeat，改成本對話的持續執行目標，連續實作、驗證及獨立審核。完整模型尚未驗收，不因完成單批工作或全圖鑑單例運算就停止，也不提前轉入配隊推薦。歷史收據中的automation-8狀態只記錄建立當時，不代表排程仍存在。
 
-此批只讀取app的config，沒有帳號戰鬥、元寶或次數消耗；研究模擬器已停止。卡牌分解／熔煉、既有銘文改動及真金付款仍禁止。憑證、帳號識別、完整APK／ELF與原始媒體留本機，成果集中提交GitHub並回讀確認。
+最新批次使用國際28區的一次魔王試打，確認窗0元寶；前後元寶8075、正式次數10不變，試打標籤20→19。研究模擬器目前保持運行供接續驗證。卡牌分解／熔煉、既有銘文改動及真金付款仍禁止。憑證、帳號識別、完整APK／ELF與原始媒體留本機，成果集中提交GitHub並回讀確認。
 
 每次接續先讀最新 `main`、[AGENTS.md](AGENTS.md)、[規則](docs/rules.md)、[來源](docs/sources.md)及[全模型進度](docs/full-game-model.md)。

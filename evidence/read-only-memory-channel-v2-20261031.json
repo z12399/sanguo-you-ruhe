@@ -1,0 +1,87 @@
+{
+  "schema_version": 2,
+  "kind": "fixed_read_only_memory_channel_validation_v2",
+  "collected_at": "2026-10-31",
+  "scope": "Two fresh source-verified sessions; code20B reads only, no game operations/inventory/table or Replay acquisition",
+  "supersedes": {
+    "file": "evidence/read-only-memory-channel-20261031.json",
+    "sha256": "e7b18dbfe80b1fab6af413e18568e2cf391d339c2ebf1368a8599f0fae43d91b",
+    "claims": "Strengthens per-session helper provenance and absolute raw setup deadline. v1 evidence/source/captures remain unchanged and retain original scope."
+  },
+  "source_sha256": {
+    "tools/android-readonly-memory/reader.c": "e2177df9a5cde660624ef8fc39293c9478b690adca9c5ad236aae7e46e8a6076",
+    "tools/android-readonly-memory/build.ps1": "6289398881d7efda03a89ab6555bf79afd1ceda7cf9815f15f314c97f0f52bac",
+    "src/sanguo/read_only_memory.py": "ab834ea7d27875f9be953e768722816a0bda1e3799b31ff1614ffecc28b45ac6",
+    "tests/test_read_only_memory.py": "4b138b6132ad394134d231d03e914cbfea13b68a6837686186c9bad6981c572d"
+  },
+  "helper": {
+    "unchanged_from_v1": true,
+    "binary_sha256": "af71bcbd11d40d4d765a26524bef197c639657ed8126c46b9075715e23d321b1",
+    "bytes": 9200,
+    "C_source_changed": false,
+    "session_verification": "Fixed readonly adb shell sha256sum HELPER before raw exec; exact64hex digest and exact filename; no extra fields",
+    "per_session_expected_sha256_fixed": true,
+    "deploy_readback": "After push/chmod, fixed sha256sum must equal local binary and fixed filename before success",
+    "new_deploy_executed_this_revision": false,
+    "VerifyDeployed_only_real_test_passed": true
+  },
+  "deadline": {
+    "raw_setup": "One monotonic deadline_end; remaining timeout/check before and after connect/send/each recv; progress cannot reset deadline",
+    "normal_read": "Existing per-request Event.wait total deadline unchanged",
+    "drip_regression": {
+      "byte_interval_ms": 30,
+      "setup_deadline_ms": 40,
+      "result": "rejected_after_second_byte; no250ms successful handshake"
+    },
+    "abort_scope": "Local ADB tunnel/helper only; never signals game"
+  },
+  "validation": {
+    "mock_tests": 13,
+    "mock_status": "passed",
+    "independent_read_only_review": "executable_roster reviewed P2 fixes and reran13mocks; no new blocker",
+    "fresh_sessions": 2,
+    "per_session_helper_hash_checked": true,
+    "getter_va": "0x9d341c",
+    "getter_bytes": 20,
+    "getter_sha256": "197cb7478e05e77ee20d4f3401e94777b41c6390f4b237a000f5ac2816410a7f",
+    "hash_matched_reads": 10,
+    "session_statistics": [
+      {
+        "requests": 5,
+        "requested_bytes": 100,
+        "closed": true,
+        "transport": "fixed_local_ADB_server_raw_exec_SGR1",
+        "host_source_sha256": "ab834ea7d27875f9be953e768722816a0bda1e3799b31ff1614ffecc28b45ac6",
+        "remote_helper_verified_before_session": true,
+        "helper_sha256": "af71bcbd11d40d4d765a26524bef197c639657ed8126c46b9075715e23d321b1",
+        "per_request_deadline_seconds": 25.0
+      },
+      {
+        "requests": 5,
+        "requested_bytes": 100,
+        "closed": true,
+        "transport": "fixed_local_ADB_server_raw_exec_SGR1",
+        "host_source_sha256": "ab834ea7d27875f9be953e768722816a0bda1e3799b31ff1614ffecc28b45ac6",
+        "remote_helper_verified_before_session": true,
+        "helper_sha256": "af71bcbd11d40d4d765a26524bef197c639657ed8126c46b9075715e23d321b1",
+        "per_request_deadline_seconds": 25.0
+      }
+    ]
+  },
+  "prior_capture_scope": {
+    "v1_100_code_reads_not_rerun_as_v2": true,
+    "prior_477Card_4332Skill_or_Replay_captures_not_relabelled": true,
+    "prior_table_capture_scope": "Original host and original per-capture manual helper hash scope retained; this receipt does not cover those collections."
+  },
+  "privacy": {
+    "contains_runtime_addresses": false,
+    "contains_pid": false,
+    "contains_UIDs": false,
+    "raw_receipts_local_only": "outputs/android-readonly-memory/"
+  },
+  "limits": [
+    "Pre-exec file hash check is not an atomic attestation against privileged file replacement between hash and exec.",
+    "No real battle-state calibration or table inventory is proved by this code-only check.",
+    "Maps snapshot and sequential preads remain non-atomic; existing snapshot consistency checks still required."
+  ]
+}

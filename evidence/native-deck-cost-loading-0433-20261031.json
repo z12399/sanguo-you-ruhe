@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "id": "evidence:native-deck-cost-loading-0433-20261031",
+  "collected_at": "2026-10-31",
+  "scope": "packaged code static audit; base/runtime candidate configurations separate; no account inputs",
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "supersedes": {
+    "file": "evidence/native-deck-constraints-0433-20261031.json",
+    "sha256": "9a785c5d9e3bd4135249e47ec6afe7635fb3ddd8ef3899894153fa1616416dbd",
+    "claims": "Only CommonConfig numeric ABI fixture source binding and rare9 cost. Old nine-value fixture supplied XML L9 directly; its original results remain historical conditional results. Cost algorithm/UI/boss proofs unchanged."
+  },
+  "functions": [
+    {
+      "name": "CommonConfig.constructor",
+      "va": "0xa46258",
+      "size_bytes": 576,
+      "file_offset": "0xa46258",
+      "sha256": "454a62ed070d55eff95a0ec0e3e2a3a75e08d742d176f985fce8af680dededb1",
+      "first_32_bytes_hex": "f44fbea9fd7b01a9fd430091f30300aa1430069100a806916462f19768220791"
+    },
+    {
+      "name": "CommonConfig.Load",
+      "va": "0xa46498",
+      "size_bytes": 5048,
+      "file_offset": "0xa46498",
+      "sha256": "7fe21ddfe0639318c9b18e0cf3588e6b606f0e80c3f13de66d5f4f9fd4721f43",
+      "first_32_bytes_hex": "ff8302d1fc6f04a9fa6705a9f85f06a9f65707a9f44f08a9fd7b09a9fd430291"
+    },
+    {
+      "name": "CommonConfig.InscriptionCostLoadRange",
+      "va": "0xa465c0",
+      "size_bytes": 216,
+      "file_offset": "0xa465c0",
+      "sha256": "b3589652b3841f4b8b3fbf30ef235245f0998b74e1dccfd1d7e6d9074ee3ca2f",
+      "first_32_bytes_hex": "e00740f9812600b021dc3191add2f097f50300aa200600b4812600b021883191"
+    },
+    {
+      "name": "CommonConfig.getInscriptionCostAdd",
+      "va": "0xa47a8c",
+      "size_bytes": 196,
+      "file_offset": "0xa47a8c",
+      "sha256": "28f025dd6879a6cea963cfad7b2b7251855e4e322d97d4d99362ee3a39fed31d",
+      "first_32_bytes_hex": "f44fbea9fd7b01a9fd43009168400090085541f9f403012af30300aa08fddf08"
+    }
+  ],
+  "singleton_storage": {
+    "symbol": "_ZZN12CommonConfig8instanceEvE9_instance",
+    "symbol_va": "0x126fbc0",
+    "size_bytes": 672,
+    "section": ".bss",
+    "section_type": "SHT_NOBITS",
+    "section_va": "0x126d2b0",
+    "initialization": "ELF static storage NOBITS zero initialization before constructor; not an explicit constructor write",
+    "ninth_cost_offset": "0x6c",
+    "ninth_initial_value": 0
+  },
+  "loader": {
+    "inscription_loaded_keys": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6",
+      "L7",
+      "L8"
+    ],
+    "stores": [
+      {
+        "key": "L1",
+        "instruction_va": "0xa465ec",
+        "object_offset": "0x4c"
+      },
+      {
+        "key": "L2",
+        "instruction_va": "0xa46604",
+        "object_offset": "0x50"
+      },
+      {
+        "key": "L3",
+        "instruction_va": "0xa4661c",
+        "object_offset": "0x54"
+      },
+      {
+        "key": "L4",
+        "instruction_va": "0xa46634",
+        "object_offset": "0x58"
+      },
+      {
+        "key": "L5",
+        "instruction_va": "0xa4664c",
+        "object_offset": "0x5c"
+      },
+      {
+        "key": "L6",
+        "instruction_va": "0xa46664",
+        "object_offset": "0x60"
+      },
+      {
+        "key": "L7",
+        "instruction_va": "0xa4667c",
+        "object_offset": "0x64"
+      },
+      {
+        "key": "L8",
+        "instruction_va": "0xa46694",
+        "object_offset": "0x68"
+      }
+    ],
+    "next_section_starts_va": "0xa46698",
+    "unused_slot": "CommonConfig+0x6c is not written by constructor or Load",
+    "constructor_gap_proof": [
+      "0xa462cc stur x10,[x19,#0x64] covers0x64..0x6b",
+      "0xa4630c stur q3,[x19,#0x54] covers0x54..0x63",
+      "0xa4633c stp q4,q5,[x19,#0x70] starts0x70;0x6c..0x6f remains untouched"
+    ],
+    "getter_range": "rare1..9 inclusive; rare9 still reads+0x6c",
+    "effective_rule": "XML L1..L8 followed by static BSS initial0; do not copy XML L9 into untouched slot",
+    "live_observation_scope": "Parent reported ninth0 from exact live singleton; this artifact independently proves packaged loader behavior and contains no runtime pointer or account."
+  },
+  "snapshots": [
+    {
+      "manifest": "evidence/client-resources/game-google-0.43.3/manifest.json",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "xml_inscription_cost": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4
+      ],
+      "loader_effective_inscription_cost": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        0
+      ],
+      "xml_rune_cost": [
+        0,
+        0,
+        1
+      ],
+      "loader_effective_rune_cost": [
+        0,
+        0,
+        1
+      ],
+      "unconsumed_attributes": {
+        "InscriptionCost": [
+          "L9"
+        ]
+      },
+      "source": {
+        "path": "evidence/client-resources/boss-google-0.43.3/assets/config/CommonConfig.xml",
+        "bytes": 4731,
+        "sha256": "921a2f2c1ea969208454bb2b061f61b8a74e79842d991e4919a438219aab8f1a"
+      }
+    },
+    {
+      "manifest": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "xml_inscription_cost": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4
+      ],
+      "loader_effective_inscription_cost": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        0
+      ],
+      "xml_rune_cost": [
+        0,
+        0,
+        1
+      ],
+      "loader_effective_rune_cost": [
+        0,
+        0,
+        1
+      ],
+      "unconsumed_attributes": {
+        "InscriptionCost": [
+          "L9"
+        ]
+      },
+      "source": {
+        "path": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CommonConfig.xml",
+        "bytes": 4732,
+        "sha256": "fd859e1d57d328fb2486f218fed9df213017dd00538db225704e02ea26fccf3d",
+        "origin": "observed_app_resource_cache",
+        "storage": "new_original_runtime_cache_xml"
+      }
+    }
+  ],
+  "native_fixture_requirement": "Fresh isolated ELF BSS slot+0x6c must be0 before and after native constructor. Write only eight consumed XML inscription fields and three rune fields; re-read all9+3. Do not override slot9 to0 if nonzero: fail closed. Full CommonConfig.Load is still not executed."
+}

@@ -10,7 +10,7 @@
 
 每次戰鬥先經八表完整回查：CardBaseInfo、CardSkill、Skin、NumberConfig、Strategy、StrategyExpConfig、CardPool、Inscription。卡池缺失會影響召從、不可複製及排除卡；銘文表缺失會漏掉跨Prototype衝突；NumberConfig缺失會把兵法數值讀成0。因此僅有「程式能跑」不足以通過啟動門檻。依據見[依賴審核](native-dependencies.md)及[原生整合證據](../evidence/native-battle-bootstrap-0433-20261031.json)。
 
-卡牌六欄、雙方城牆、額外技能／預置卡、兵法、內部turn上限與亂數帶均在start前回讀原生狀態。SpecialInfo只接受凍結XML的節點引用，讓原生解析ExtraCard、Dialog及VictoryCondition，不另用猜測的Python條件取代。
+卡牌、雙方城牆、額外技能／預置卡、兵法、內部turn上限與亂數帶均在start前回讀原生狀態。六欄人工入口的SpecialInfo接受凍結XML節點；新完整Replay入口另外經原始JSON parser讀取完整Card及SpecialInfo。兩者均使用原生條件，未知欄位不補值。
 
 ## 全量資料及兩種範圍
 
@@ -19,7 +19,7 @@
 | Google APK0.43.3／102 | 472 | 4261 | 4261 | 125 | 241 |
 | 2026-10-31更新快取候選 | 477 | 4333 | 4332 | 126 | 243 |
 
-安裝包52份config XML已完整索引；快取候選以28份從研究模擬器app資源目錄唯讀取得的XML覆寫，另外24份引用原包。登入UI版本0.43.3.18是範圍上下文，不是XML內嵌版本。**目前還沒直接驗證FileUtils搜尋路徑選用了全部候選，也未證明伺服器等價。** 原包、快取與實戰資料保持分開。
+安裝包52份config XML已完整索引；快取候選以28份從研究模擬器app資源目錄唯讀取得的XML覆寫，另外24份引用原包。登入UI版本0.43.3.18是範圍上下文，不是XML內嵌版本。最新唯讀實機對照已確認實際載入477張Card與4332個唯一Skill的全部選定運算欄位，和原生讀取候選XML的結果零差異，見[全量對照](../evidence/live-active-config-match-20261031.json)。這不等於已驗證全部52表的FileUtils搜尋優先序或伺服器等價；舊候選manifest不回寫升格。
 
 快取Skill900有兩筆不同定義。原生載入器及實際lookup證明採第一筆Proto58，第二筆Proto66保留為shadowed，沒有無聲覆寫或丟棄。見[鍵選擇證據](../evidence/native-config-key-resolution-0433-20261031.json)。
 
@@ -94,10 +94,22 @@ python -m sanguo.game_catalog --manifest evidence/client-resources/runtime-cache
 
 快取新增rare9銘文與rare3符文依凍結UI都需evolve8，但同一快照MaxEvolveTimes仍為7。保留此候選版本衝突，不能為讓新項目通過就放寬上限，也不能外推伺服器永遠不可用。
 
-實卡完整初始化仍缺一項具體核對：玩家JSON的evolve會由Card複製到BattleCard；六欄makeInfo沒有傳該欄。不能以人工對局的0冒充帳號實例。現有審核未見JSON `bless`直接進AT／HP基值，但所有效果是否讀evolve與配隊成本仍須追蹤；目前不把六欄測試輸入稱為完整帳號模型。
+前批未閉合的完整Card初始化已由下節新增管線補上；六欄makeInfo仍保留原本人工案例範圍，不把兩者混為相同輸入。
 
 本次三個新模組的29項針對性測試全部通過、0跳過，含真正原生整合；原core與既有關卡底帳未改。獨立審核指出的造型滿星漏檢已補入回歸。版本、來源／測試雜湊、人工限制算例及仍缺的完整驗收見[接續整合收據](../evidence/full-model-continuation-20261031.json)。本次沒有重跑未變更的前批333項，不將兩批數字冒稱一次新的完整suite。
 
 使用者已取消半小時排程；automation-8已刪除，改成本對話的active goal持續執行完整建模及審核，無固定排程間隔。歷史收據保留建立當時狀態。完成仍以[完整模型契約](full-model-contract.md)及最新實證為準，不因單批變更提交或全圖鑑單例跑通就停止其餘建模。
 
-優先閉合legacy／boss輸入、帳號實例及銘文／符文合法性、未測分支與實戰對照，接著做最終獨立審核。此輪只讀取app的config資源，沒有操作帳號戰鬥、消耗元寶或次數；研究模擬器已停止。卡牌分解／熔煉及既有銘文改動持續禁止。
+### 2026-10-31接續：完整帳號實例、真Replay與首場校準
+
+[NativePlayerBattle](native-player-initialization.md)經原始RapidJSON／Card parser保留14欄及64B原生Card，evolve、exp、獨立銘文／符文不再由六欄0取代。實機持有327張卡、171個模板ID，兩次完整私有讀取一致；匿名模型全部通過原生完整欄位回查、evolve上限及普通出生AT／HP對照。這不是327場完整對局，持有與已知裝備限制通過也不自動代表各模式伺服器合法性。詳見[持有實例](owned-roster.md)。
+
+[NativeResponseBattle](native-response-producer.md)把七條原始Message writer／SocketPackage parser接到runtime Card；22個完整人工對局與checkpoint重播通過，另12個NaN／Inf負例明確拒絕。它閉合client對response的消費，伺服器如何產生一般關卡response仍未知。[NativeReplayBattle](native-replay.md)另外接完整雙側初始Replay、SpecialInfo及原生兵法command setter；11個測試方法、6場人工終局及重播通過。BP+0x60、Card+0x3a、Dialog、初始RNG位置不能由JSON表達的非零來源保持阻擋。
+
+[牌組成本與限制](native-deck-constraints.md)已以實機上限及原始getter檢查。目前選中普通牌組6卡、8槽、cost133／cap166，兵法ID11／Lv60；不套成所有模式固定限制。實機追查還更正一項原假設：CommonConfig loader只讀銘文L1至L8，L9位置來自BSS的0，XML中的L9=4未被該loader讀取；29個舊成本輸入加rare9案例共30個重新回查通過，保留原錯誤fixture及差異。
+
+[唯讀快照](live-battle-snapshot.md)與[初始Replay來源](live-replay-snapshot.md)透過受限[本機ADB通道](read-only-memory.md)取得；雙讀一致才有state，torn／場景失效不使用。首次實場為魔*曹植免費試打：使用真實9卡、256B亂數帶、兵法指令及具來源的魔王覆寫，離線515個microstep終局。初期turn5／phase2所有已解碼欄位完全相等；結束前後UI回合12、雙方城牆538／9960329、敵方5卡AT／HP和手牌符合模型，分屬未遮擋卡值及結算畫面，沒有合稱同時取得完整終局。魔王大HP顯示經f32，不能直接拿UI整數當底層int32。詳見[試打校準](live-boss-calibration.md)。
+
+UI分別顯示基礎832、倍率1.83與總分1524，與原生淨HP差83355分開保存；三個可見標籤不能當精確乘法，server damage→pts公式尚未知。只有一個實場和可見終局約束，尚未取得終局全部內存欄位／逐事件完整對照、保留對局及所有分支驗收，正式29項規則不因此自動升格。本批原始記錄與來源版本均保留，原生core未修改。
+
+此批消耗一次試打：確認窗0元寶，元寶8075及正式挑戰10前後不變，試打20→19。程式版本、各批測試與獨立審核集中於[完整輸入接續收據](../evidence/full-model-live-inputs-20261031.json)。研究模擬器保持運行。優先閉合各模式輸入、裝備／養成邊界、未測互動、保留實戰及計分，再完成最終獨立審核；卡牌分解／熔煉、既有銘文改動及真金付款持續禁止。

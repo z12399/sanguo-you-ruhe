@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0",
+  "id": "evidence:owned-roster-native-20261031",
+  "kind": "observed_anonymous_inventory_and_original_native_card_initialization",
+  "collected_date": "2026-10-31",
+  "scope": {
+    "platform": "android",
+    "package": "org.longs.cardgame.google",
+    "native_reference_release": "0.43.3/102",
+    "configuration_manifest": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "private_source": false
+    },
+    "evidence_domains": [
+      "observed_client_inventory",
+      "offline_original_native_initialization"
+    ],
+    "full_battles_run_for_this_327_card_batch": 0,
+    "live_battle_calibrated": false,
+    "server_ownership_or_loadout_acceptance_verified": false,
+    "formal_data_counts_changed": false
+  },
+  "privacy": {
+    "original_card_UIDs_exported": false,
+    "original_UID_hashes_exported": false,
+    "account_identity_exported": false,
+    "runtime_ASLR_addresses_exported": false,
+    "per_node_read_hashes_exported": false,
+    "private_source_whole_file_hashes_included": true,
+    "source_hash_scope": "來源整檔SHA僅作檔案追溯；不將個別UID、UID雜湊、節點讀取雜湊或程序位址當公開實例ID。",
+    "public_identity": "公開Card uid僅為1..327 snapshot-local ordinal；不得直接跨快照當永久身分。"
+  },
+  "inventory_observations": [
+    {
+      "source": {
+        "file": "outputs/continuous-model-20261031/inventory-run001/inventory.private.json",
+        "bytes": 234606,
+        "sha256": "b954e1d8a33607af464771ac50ae72a1a87862b4c26186e1eb6ceea9b820182c",
+        "private_source": true
+      },
+      "recorded_at_utc": "2026-10-31T10:48:55.409786+00:00",
+      "instances": 327,
+      "map_header_count_matches": true,
+      "all_nodes_reachable_from_recorded_root": true,
+      "begin_node_is_leftmost": true,
+      "child_parent_links_consistent": true,
+      "private_key_payload_uid_matches": true,
+      "private_key_duplicates": 0,
+      "signed_native_key_order_valid": true,
+      "header_rereads_match": 2,
+      "selected_getter_fingerprint_match": true,
+      "elf_machine": 183,
+      "max_cost": 166,
+      "slots_raw": 8,
+      "reads": {
+        "read_calls": 333,
+        "read_bytes": 34193,
+        "unique_regions": 332,
+        "repeated_regions": 1,
+        "all_recorded_repeats_equal": true,
+        "not_an_atomicity_proof": true
+      },
+      "original_UIds_or_addresses_exported": false
+    },
+    {
+      "source": {
+        "file": "outputs/continuous-model-20261031/inventory-run002/inventory.private.json",
+        "bytes": 234606,
+        "sha256": "df50445d64dc864930754f72fd47d28b5e494acaa5f483ea9625238463996cbf",
+        "private_source": true
+      },
+      "recorded_at_utc": "2026-10-31T10:58:37.726350+00:00",
+      "instances": 327,
+      "map_header_count_matches": true,
+      "all_nodes_reachable_from_recorded_root": true,
+      "begin_node_is_leftmost": true,
+      "child_parent_links_consistent": true,
+      "private_key_payload_uid_matches": true,
+      "private_key_duplicates": 0,
+      "signed_native_key_order_valid": true,
+      "header_rereads_match": 2,
+      "selected_getter_fingerprint_match": true,
+      "elf_machine": 183,
+      "max_cost": 166,
+      "slots_raw": 8,
+      "reads": {
+        "read_calls": 333,
+        "read_bytes": 34193,
+        "unique_regions": 332,
+        "repeated_regions": 1,
+        "all_recorded_repeats_equal": true,
+        "not_an_atomicity_proof": true
+      },
+      "original_UIds_or_addresses_exported": false
+    }
+  ],
+  "cross_capture_checks": {
+    "private_identity_sets_equal_checked_without_values_or_hash_export": true,
+    "anonymous_all14_gameplay_inputs_equal": true,
+    "public_model_matches_both_captures": true,
+    "all_observed_private_uids_nonzero": true,
+    "limit": "兩次分開的持有map觀測相符；不是原子快照，也不是逐卡全欄位的雙讀保證。"
+  },
+  "public_models": {
+    "roster": {
+      "file": "models/owned-roster-20261031.json",
+      "bytes": 391171,
+      "sha256": "30a6e4b5a763c3becaa81de5262899ed104b1d0fc57137b8d74f18c10be571b6",
+      "private_source": false
+    },
+    "resolved": {
+      "file": "models/owned-roster-resolved-20261031.json",
+      "bytes": 505202,
+      "sha256": "d580c0ac811f213018a2edb5753edc9c4563490db6430ba1d41179eedc9a9d6a",
+      "private_source": false
+    },
+    "source_native_result": {
+      "file": "outputs/continuous-model-20261031/owned-native-run002/resolved.json",
+      "bytes": 505202,
+      "sha256": "d580c0ac811f213018a2edb5753edc9c4563490db6430ba1d41179eedc9a9d6a",
+      "private_source": false
+    },
+    "resolved_output_bytes_identical_to_public_model": true,
+    "source_roster_sha256_retained": "30a6e4b5a763c3becaa81de5262899ed104b1d0fc57137b8d74f18c10be571b6"
+  },
+  "provenance_versions": {
+    "model_was_built_by_v1": {
+      "file": "outputs/owned-roster-v1-20261031/owned_roster.py",
+      "bytes": 9875,
+      "sha256": "5f9fbd137aee223f83556d13ef405ed8db3f41494a01eca88ff2746fe6a68499",
+      "private_source": false
+    },
+    "model_builder_source_hash_retained": "5f9fbd137aee223f83556d13ef405ed8db3f41494a01eca88ff2746fe6a68499",
+    "native_result_still_binds_original_roster_hash": true,
+    "v2_builder": {
+      "file": "src/sanguo/owned_roster.py",
+      "bytes": 9874,
+      "sha256": "63d38744721471a3e6f4b89941b9c48fc4fe109da287ea33d6ce711fded001c8",
+      "private_source": false
+    },
+    "v2_tests": {
+      "file": "tests/test_owned_roster.py",
+      "bytes": 4767,
+      "sha256": "cf9638b8afd078a507773dc296b5ad9874da764f256bdcf6b654324fb54934db",
+      "private_source": false
+    },
+    "v2_test_log": {
+      "file": "outputs/owned-roster-v2-tests-001.log",
+      "bytes": 1350,
+      "sha256": "d97b614a7ddbc49afd27e11365c078446173071119efb5add1b4d6230a703d7b",
+      "private_source": false
+    },
+    "v2_test_count": 7,
+    "v2_recheck": {
+      "file": "outputs/owned-roster-v2-recheck-001.json",
+      "bytes": 1464,
+      "sha256": "a1c2aaa6258711401f15e953ff23229e7ffb69d25332a69d370dabfb3440f297",
+      "private_source": false
+    },
+    "v2_policy": "新版明拒UID0 sentinel，避免將0提升為正ordinal；實際327張來源UID皆非0。",
+    "v2_same_frozen_input_result_equal_except_builder_source": true,
+    "no_native_rerun_or_model_relabeling_for_v2": true,
+    "preserved_comparison_issue": "First in-memory equality failed because int dict keys become strings in JSON. Comparison corrected by JSON round-trip; raw or model inputs unchanged."
+  },
+  "counts": {
+    "instances": 327,
+    "distinct_templates": 171,
+    "levels": {
+      "1": 156,
+      "3": 1,
+      "4": 1,
+      "8": 1,
+      "15": 1,
+      "16": 1,
+      "17": 1,
+      "18": 1,
+      "20": 8,
+      "26": 1,
+      "29": 1,
+      "30": 1,
+      "40": 2,
+      "44": 1,
+      "49": 1,
+      "50": 6,
+      "51": 2,
+      "55": 1,
+      "58": 1,
+      "60": 76,
+      "70": 60,
+      "80": 3
+    },
+    "evolve": {
+      "0": 150,
+      "1": 4,
+      "2": 2,
+      "3": 9,
+      "4": 96,
+      "5": 63,
+      "6": 3
+    },
+    "with_inscription": 187,
+    "with_rune": 0,
+    "with_skin": 0,
+    "constraint_violation_instances": 0,
+    "unknown_json_field_instances": 0
+  },
+  "native_initialization": {
+    "count": 327,
+    "all14_parser_readbacks": true,
+    "all_getMaxLevel_evolve_matches": true,
+    "after_int_conversion_AT_HP_matches": 327,
+    "exact_numeric_AT_HP_matches": 327,
+    "full_battles_run_for327": 0,
+    "initialized_unique_skill_ids": 758,
+    "initialized_prototype_count": 102,
+    "executor": {
+      "file": "src/sanguo/native_player.py",
+      "bytes": 17030,
+      "sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0",
+      "private_source": false
+    },
+    "mechanism_evidence": {
+      "file": "evidence/native-player-initialization-0433-20261031.json",
+      "bytes": 25748,
+      "sha256": "019d22e58db921aeb47a79029a3c89d5b986617f9706372880c7277d004f6f17",
+      "private_source": false
+    },
+    "input_field_count": 14,
+    "input_fields": [
+      "uid",
+      "id",
+      "attack",
+      "hp",
+      "level",
+      "exp",
+      "stars",
+      "locked",
+      "bless",
+      "lucky",
+      "evolve",
+      "inscription",
+      "rune",
+      "skin"
+    ],
+    "getMaxLevel_rule": "原生signed32(20+10*evolve)，327張皆匹配。",
+    "runtime_profile": "原始BattleCard constructor的false模式；原生配置getters產生normal AT/HP，來源Card float獨立保留。",
+    "skill_vector_metric": "758個唯一SkillID、102種Prototype為初始化物件覆蓋；不是技能exec覆蓋或分支／效果實測。",
+    "unknown_u16_0x3a": {
+      "observed_nonzero_instances": 0,
+      "public_values_preserved": true,
+      "semantics": "Unknown",
+      "future_nonzero_policy": "保留full_json_initialization_blockers；呼叫者不得忽略blocker而自行補0。"
+    },
+    "full14_into_Card_not_BattleCard": "uid/bless/lucky/locked等保留在原Card；BattleCard只承接原生constructor實際使用的欄位，不稱全14欄均成為BattleCard戰鬥屬性。"
+  },
+  "ordinary_selected_context": {
+    "source_public": {
+      "file": "outputs/continuous-model-20261031/context-run002/context.public.json",
+      "bytes": 1330,
+      "sha256": "41b2a7aa260c436740a6ea3b98bd6919e7fd01e10efc5bf318ef2b067df0435f",
+      "private_source": false
+    },
+    "source_private": {
+      "file": "outputs/continuous-model-20261031/context-run002/context.private.json",
+      "bytes": 422,
+      "sha256": "abdcff359fb17b1f3b25fd241696eff59e5b43c7423ff560c403c02b4308b682",
+      "private_source": true
+    },
+    "recorded_at_utc": "2026-10-31T11:05:21.589115+00:00",
+    "selected_index_raw": 2,
+    "slots": [
+      "owned-roster:20261031:1848:card:146",
+      "owned-roster:20261031:1848:card:192",
+      "owned-roster:20261031:1848:card:214",
+      "owned-roster:20261031:1848:card:153",
+      "owned-roster:20261031:1848:card:230",
+      "owned-roster:20261031:1848:card:123",
+      null,
+      null
+    ],
+    "slots_mapped_to_public_ordinals": true,
+    "active_cards": 6,
+    "null_holes": 2,
+    "strategy": {
+      "id": 11,
+      "level": 60,
+      "exp": 0,
+      "locked": 0,
+      "round_gate": 0
+    },
+    "native_Strategy_four_numeric_fields_match_private_payload": true,
+    "raw_XML_comparison_original_flag": false,
+    "observed_cost_arrays": {
+      "inscription": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        0
+      ],
+      "rune": [
+        0,
+        0,
+        1
+      ]
+    },
+    "raw_XML_cost_arrays": {
+      "inscription": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4
+      ],
+      "rune": [
+        0,
+        0,
+        1
+      ]
+    },
+    "raw_XML_differences": [
+      {
+        "field": "InscriptionCost",
+        "level": 9,
+        "observed": 0,
+        "raw_XML": 4
+      }
+    ]
+  },
+  "context_scope": "raw deck index2的普通編隊觀測，6張+2空洞與順序均保留；特殊模式可能另傳deck index，不自動套用。",
+  "failed_attempts_preserved": [
+    {
+      "run": "owned-native-run001",
+      "source": {
+        "file": "outputs/continuous-model-20261031/owned-native-run001/failure.json",
+        "bytes": 129,
+        "sha256": "4da96e09ca51e3be42828c71b867b6d3c687d449bb51ea7cc409d656078d25a4",
+        "private_source": true
+      },
+      "completed_before_failure": 0,
+      "accepted_result": false,
+      "details": "保留原始失敗；不以此run做327初始化成功依據。"
+    },
+    {
+      "run": "context-run001",
+      "source": {
+        "file": "outputs/continuous-model-20261031/context-run001/failure.private.json",
+        "bytes": 92,
+        "sha256": "d728c81182df3f9820b4bc5c2de290069681404eb9437ef95cf2907399b3a80f",
+        "private_source": true
+      },
+      "exception_type": "AssertionError",
+      "accepted_result": false,
+      "details": "原始錯誤與程序定位資料留在本機，不轉載到公用收據。"
+    }
+  ],
+  "limits": [
+    "持有是此客戶端map的觀測，不是伺服器完整庫存或可取得性認證。",
+    "327張是完整JSON及normal profile初始化，不是327場完整對戰。",
+    "所有client_constraints.player_legal維持null；正常養成檢查通過不等於完整配隊／模式合法。",
+    "新收據未新增正式data sources/claims/observations，129來源、226斷言、29 Unknown規則、6觀測不變。",
+    "本次只整理既有來源，沒有新讀取裝置、登入、切隊、開戰或消耗資源。"
+  ]
+}

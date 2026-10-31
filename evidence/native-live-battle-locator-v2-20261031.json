@@ -1,0 +1,357 @@
+{
+  "schema_version": "1.0",
+  "kind": "shared_scene_and_explicit_model_logic_observer",
+  "acquired_at": "2026-10-31",
+  "scope": {
+    "battle_rules_changed": false,
+    "frozen_native_battle_changed": false,
+    "actual_account_reads": false,
+    "avd_operations": false,
+    "actual_native_replay_integration_performed_by_this_batch": false,
+    "fake_memory_tests_only": true
+  },
+  "implementation": {
+    "file": "src/sanguo/live_battle_snapshot.py",
+    "bytes": 18077,
+    "sha256": "f788b3664dba15242e24b77edcceb0ff57b4c5db83670d851a56b5f38a5aa7e3"
+  },
+  "tests": {
+    "file": "tests/test_live_battle_snapshot.py",
+    "bytes": 20033,
+    "sha256": "cea49c768e9fa99454048a9005c08871f8b835647117074de418b4333b9d767d"
+  },
+  "documentation": {
+    "file": "docs/live-battle-snapshot.md",
+    "bytes": 7887,
+    "sha256": "adc83fcac6399cd477c342d06e8b8d60ec1bb4da98441d421231b64b6907d5e1"
+  },
+  "test_log": {
+    "file": "outputs/live-battle-snapshot-v2-tests-001.txt",
+    "bytes": 3650,
+    "sha256": "c256a9f32b2667a8939b9998a06766bf3d542c67387f657dfe6f849ca2cec115"
+  },
+  "test_count": 19,
+  "previous_tests_preserved_and_passing": 13,
+  "new_tests": 6,
+  "result": "PASS",
+  "unchanged_structure_evidence": {
+    "file": "evidence/native-live-structure-0433-20261031.json",
+    "bytes": 23205,
+    "sha256": "c98ebe3bb51f3a51885240740eaa682469fd1baca714c14954412824fdf6d28d"
+  },
+  "preserved_previous_sources": {
+    "file": "outputs/live-battle-snapshot-v1-20261031/manifest.json",
+    "bytes": 891,
+    "sha256": "6d3f63c6bd4f52f2f41a197f69cc6ad22f59644163c8988f992a8738f63c81d5"
+  },
+  "api": {
+    "scene": "LiveBattleSnapshot(reader,base).snapshot(retries=0,include_private=False)",
+    "model": "LiveBattleSnapshot(reader,base).snapshot_logic(model.logic,retries=0,include_private=False)",
+    "model_locator": "explicit_model_logic_pointer",
+    "model_kind": "read_only_model_logic_snapshot",
+    "scene_locator": "cocos_scene_graph",
+    "shared_decoder": "_capture_logic",
+    "version_bypass": false,
+    "version_checks": "same selected original function fingerprints before each snapshot; no cache added"
+  },
+  "verified_properties": [
+    "Graph and direct state schemas/values identical on same synthetic logic object",
+    "Direct mode does not read or fabricate Director/Scene/Layer roots",
+    "Raw deque slots preserve null entries and order, including512block crossing",
+    "Typed invalid direct pointers fail before any IO; valid unreadable pointers fail closed",
+    "Known field changes during second read returntorn without partialstate",
+    "Same budgets/retry/fence/public-pointer privacy and private optin policies",
+    "Default scene snapshot API retained, with explicit provenance locator added"
+  ],
+  "synthetic_examples": {
+    "scene": {
+      "schema_version": 1,
+      "kind": "read_only_live_battle_snapshot",
+      "locator": "cocos_scene_graph",
+      "scope": "audited_google_0.43.3_arm64_layout",
+      "source": {
+        "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+        "structure_evidence_sha256": "c98ebe3bb51f3a51885240740eaa682469fd1baca714c14954412824fdf6d28d",
+        "decoder_sha256": "f788b3664dba15242e24b77edcceb0ff57b4c5db83670d851a56b5f38a5aa7e3",
+        "library_check": "selected_original_function_bytes_not_whole_live_file"
+      },
+      "consistency": {
+        "atomic": false,
+        "method": "capture_then_reread_every_observed_region",
+        "observed_regions_stable": true
+      },
+      "coverage": {
+        "zones": [
+          "deck",
+          "hand",
+          "field",
+          "grave"
+        ],
+        "card_identity": "snapshot_local_alias",
+        "not_decoded": [
+          "account_UIDs",
+          "strategy",
+          "statuses",
+          "skills",
+          "pending_event_queue",
+          "full_replay_checkpoint"
+        ]
+      },
+      "status": "completed",
+      "state": {
+        "turn_internal": 12,
+        "phase": 4,
+        "next_phase": 5,
+        "max_native_turns": 80,
+        "current_side": "down",
+        "battle_end": false,
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": false,
+        "extra_card_started": false,
+        "random": {
+          "position": 2,
+          "tape": [
+            1,
+            100,
+            -128,
+            -1
+          ],
+          "length": 4,
+          "bytes_sha256": "66c6d12518658bbc41cfdc56559084694a36811d49b9f1cee6385f9f0782f071",
+          "position_within_tape": true,
+          "normal_generated_domain": false
+        },
+        "players": {
+          "down": {
+            "wall_hp": -10,
+            "wall_max_hp": 1000,
+            "zones": {
+              "deck": [
+                "card-0001",
+                null,
+                "card-0002"
+              ],
+              "hand": [],
+              "field": [
+                "card-0001"
+              ],
+              "grave": []
+            }
+          },
+          "up": {
+            "wall_hp": 2000,
+            "wall_max_hp": 3000,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [],
+              "grave": [
+                "card-0002"
+              ]
+            }
+          }
+        },
+        "cards": {
+          "card-0001": {
+            "card_id": 4,
+            "level": 40,
+            "stars": 5,
+            "blessing1": 2065,
+            "blessing2": 6700,
+            "skin": 12,
+            "remaining_wait": 0,
+            "evolve": 2,
+            "attack": -2147483647,
+            "attack_base": 580,
+            "hp": -2,
+            "hp_base": 5880,
+            "max_hp": 7000,
+            "state": 3
+          },
+          "card-0002": {
+            "card_id": 10,
+            "level": 40,
+            "stars": 5,
+            "blessing1": 2065,
+            "blessing2": 6700,
+            "skin": 12,
+            "remaining_wait": 0,
+            "evolve": 2,
+            "attack": -2147483647,
+            "attack_base": 580,
+            "hp": -2,
+            "hp_base": 5880,
+            "max_hp": 7000,
+            "state": 3
+          }
+        }
+      },
+      "attempts": 1,
+      "torn_attempts": [],
+      "reads": {
+        "calls": 81,
+        "bytes": 2540,
+        "budgets": {
+          "max_scene_nodes": 2048,
+          "max_children_per_node": 512,
+          "max_deque_items": 512,
+          "max_cards": 1024,
+          "max_tape_bytes": 262144,
+          "max_read_calls": 24000,
+          "max_read_bytes": 4194304,
+          "max_retries": 2
+        }
+      }
+    },
+    "model": {
+      "schema_version": 1,
+      "kind": "read_only_model_logic_snapshot",
+      "locator": "explicit_model_logic_pointer",
+      "scope": "audited_google_0.43.3_arm64_layout",
+      "source": {
+        "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+        "structure_evidence_sha256": "c98ebe3bb51f3a51885240740eaa682469fd1baca714c14954412824fdf6d28d",
+        "decoder_sha256": "f788b3664dba15242e24b77edcceb0ff57b4c5db83670d851a56b5f38a5aa7e3",
+        "library_check": "selected_original_function_bytes_not_whole_live_file"
+      },
+      "consistency": {
+        "atomic": false,
+        "method": "capture_then_reread_every_observed_region",
+        "observed_regions_stable": true
+      },
+      "coverage": {
+        "zones": [
+          "deck",
+          "hand",
+          "field",
+          "grave"
+        ],
+        "card_identity": "snapshot_local_alias",
+        "not_decoded": [
+          "account_UIDs",
+          "strategy",
+          "statuses",
+          "skills",
+          "pending_event_queue",
+          "full_replay_checkpoint"
+        ]
+      },
+      "status": "completed",
+      "state": {
+        "turn_internal": 12,
+        "phase": 4,
+        "next_phase": 5,
+        "max_native_turns": 80,
+        "current_side": "down",
+        "battle_end": false,
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": false,
+        "extra_card_started": false,
+        "random": {
+          "position": 2,
+          "tape": [
+            1,
+            100,
+            -128,
+            -1
+          ],
+          "length": 4,
+          "bytes_sha256": "66c6d12518658bbc41cfdc56559084694a36811d49b9f1cee6385f9f0782f071",
+          "position_within_tape": true,
+          "normal_generated_domain": false
+        },
+        "players": {
+          "down": {
+            "wall_hp": -10,
+            "wall_max_hp": 1000,
+            "zones": {
+              "deck": [
+                "card-0001",
+                null,
+                "card-0002"
+              ],
+              "hand": [],
+              "field": [
+                "card-0001"
+              ],
+              "grave": []
+            }
+          },
+          "up": {
+            "wall_hp": 2000,
+            "wall_max_hp": 3000,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [],
+              "grave": [
+                "card-0002"
+              ]
+            }
+          }
+        },
+        "cards": {
+          "card-0001": {
+            "card_id": 4,
+            "level": 40,
+            "stars": 5,
+            "blessing1": 2065,
+            "blessing2": 6700,
+            "skin": 12,
+            "remaining_wait": 0,
+            "evolve": 2,
+            "attack": -2147483647,
+            "attack_base": 580,
+            "hp": -2,
+            "hp_base": 5880,
+            "max_hp": 7000,
+            "state": 3
+          },
+          "card-0002": {
+            "card_id": 10,
+            "level": 40,
+            "stars": 5,
+            "blessing1": 2065,
+            "blessing2": 6700,
+            "skin": 12,
+            "remaining_wait": 0,
+            "evolve": 2,
+            "attack": -2147483647,
+            "attack_base": 580,
+            "hp": -2,
+            "hp_base": 5880,
+            "max_hp": 7000,
+            "state": 3
+          }
+        }
+      },
+      "attempts": 1,
+      "torn_attempts": [],
+      "reads": {
+        "calls": 61,
+        "bytes": 2364,
+        "budgets": {
+          "max_scene_nodes": 2048,
+          "max_children_per_node": 512,
+          "max_deque_items": 512,
+          "max_cards": 1024,
+          "max_tape_bytes": 262144,
+          "max_read_calls": 24000,
+          "max_read_bytes": 4194304,
+          "max_retries": 2
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Observer covers only already decoded fields, not skills/statuses/strategies/eventqueue/fullVM checkpoint.",
+    "Existing frozen NativeBattle trace filters null and is not relabeled as full state.",
+    "Explicit model locator is supplied by caller and does not prove live scene discovery.",
+    "No atomicity orABA proof is created by double-read equality.",
+    "Root will separately run actual NativeReplay VM integration; this receipt does not claim it."
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "kind": "actual_live_initial_replay_calibration",
+  "acquired_at_utc": "2026-10-31T11:47:16.562659+00:00",
+  "status": "partial_live_calibration_passed",
+  "scope": {
+    "platform": "Google Android",
+    "package_release": "0.43.3/102",
+    "login_ui_release": "0.43.3.18",
+    "server": 28,
+    "mode": "special_boss_free_trial",
+    "acquired_date": "2026-10-31"
+  },
+  "case": {
+    "file": "models/native-live-boss-trial001-20261031.json",
+    "bytes": 11119,
+    "sha256": "fa2efbbe8af2c6e87b3a0f338d90a396c1080909bccdcb71fef24d5f8663e85f"
+  },
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "manifest": {
+    "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+    "bytes": 31908,
+    "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+  },
+  "raw_media": {
+    "recording": {
+      "file": "outputs/continuous-model-20261031/boss-trial-controlled001.mp4",
+      "bytes": 204323299,
+      "sha256": "d364aaea3a9743362af0539aaac7c429adca93e1c8e7b3f05b3f23b6d378d82e"
+    },
+    "manifest": {
+      "file": "outputs/continuous-model-20261031/boss-trial-controlled001.mp4.manifest.json",
+      "bytes": 4738,
+      "sha256": "1c4d0c867fda0303f74d62eb09a9bab51bbdf8a7489e929dfa7e20abb5987410"
+    },
+    "ffprobe_duration_seconds": 599.767756,
+    "full_decode": {
+      "exit_code": 0,
+      "stderr": {
+        "file": "outputs/continuous-model-20261031/trial001-frames/full-decode-reviewed.stderr.txt",
+        "bytes": 883,
+        "sha256": "973f0a59704465d2ca697b394dd5851784798e676fff49363c0734c639057551"
+      },
+      "timestamp_warning_count": 7,
+      "status": "decoded_exit0_with_timestamp_warnings_not_clean",
+      "result": {
+        "file": "outputs/continuous-model-20261031/trial001-frames/full-decode-reviewed.result.json",
+        "bytes": 367,
+        "sha256": "e6af3d8dc8506f8638390ca364b495481a56891476218a4b1f992a983f836515"
+      },
+      "command": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-i",
+        "<recording>",
+        "-fps_mode",
+        "passthrough",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    "preserved_first_decode": "Null-mux decode exits0 but reports seven repeated/nonmonotonic output DTS warnings, also present with passthrough. Empty-stderr assertion failed and is preserved; no clean timestamp claim.",
+    "normal_scale_review": "Start confirmation, battle and settled result inspected; selected full-resolution frames reviewed, not every frame."
+  },
+  "inputs": {
+    "primary_card_counts": {
+      "down": 6,
+      "up": 3
+    },
+    "random_tape_length": 256,
+    "random_tape_sha256": "beb8cf7312f94714958135c8bd1a74f105b957a3346d7e312b7f4d3b46058c40",
+    "down_recorded_strategy_internal_turns": [
+      5,
+      11,
+      17,
+      23
+    ],
+    "all_native_full_card_readbacks_passed": true,
+    "unrepresentable_source_fields": {
+      "side_0x60": {
+        "down": 0,
+        "up": 0
+      },
+      "card_u16_0x3a": {
+        "down": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "up": [
+          0,
+          0,
+          0
+        ]
+      },
+      "dialog_id": 0,
+      "random_position": 0
+    },
+    "observed_max_native_turns": 80,
+    "observed_boss_initial_hp_snapshot": 1000000000
+  },
+  "early_state_comparison": {
+    "observed": {
+      "file": "outputs/continuous-model-20261031/trial001-initial-capture/live-state.public.json",
+      "bytes": 8861,
+      "sha256": "b223be31fe7b668ddf9e649afcdfaf812c65a98ccc971282afb048f68cff8d8f"
+    },
+    "model": {
+      "file": "outputs/continuous-model-20261031/trial001-native-run001/live-phase-candidate-023.json",
+      "bytes": 8903,
+      "sha256": "b4addadfa5375f924fd7565e90e709bcdfcd31c457bc204a28605002c2347ce9"
+    },
+    "native_microstep": 23,
+    "all_decoder_state_fields_equal": true,
+    "scope": "Both walls, sparse ordered zones, all nine card fields, phases/flags, random tape/position. Not skills/statuses/pending queues.",
+    "initial_observer_decoder_sha256": "2a8452e2046e593dc21165c4116287c64de9343918d3bdadfb3938c0b0787656",
+    "model_observer_decoder_sha256": "f788b3664dba15242e24b77edcceb0ff57b4c5db83670d851a56b5f38a5aa7e3",
+    "shared_decode_version_change": "v2 extracts shared logic decoder and adds explicit offline locator; original v1 preserved; equality is state-only."
+  },
+  "native_execution": {
+    "microsteps": 515,
+    "trace": {
+      "file": "outputs/continuous-model-20261031/trial001-native-run001/trace.json",
+      "bytes": 7313092,
+      "sha256": "ee8a39e92d6ae11adaa960fe852287b3a4fcbcd8efa59168a595802f2ec2b73d"
+    },
+    "terminal_state": {
+      "file": "outputs/continuous-model-20261031/trial001-native-run001/terminal-decoded.json",
+      "bytes": 10033,
+      "sha256": "150e9de02f5b71f8dea08d777dba8a48eae4314d60b1f92dc2c8641c3b662876"
+    },
+    "receipt": {
+      "file": "outputs/continuous-model-20261031/trial001-native-run001/receipt.json",
+      "bytes": 154331,
+      "sha256": "988a0219dbd893901070400cfd5f58a09cdc9cae063d97049daedc68fd7faafc"
+    },
+    "comparison": {
+      "file": "outputs/continuous-model-20261031/trial001-native-run001/comparison.json",
+      "bytes": 1485,
+      "sha256": "01199116212965151678b3f5899c7a63bcbb11d904c15c512ce9a9361a076345"
+    },
+    "runner": {
+      "file": "outputs/continuous-model-20261031/reconstruct_trial.py",
+      "bytes": 3566,
+      "sha256": "0740cc43ac651eac7ba1d05b182fa0416b46b5d90ad4632b860ecabf00d74830"
+    }
+  },
+  "terminal_visible_constraints": {
+    "source_full_resolution_frames": [
+      {
+        "file": "outputs/continuous-model-20261031/trial001-frames/result-415.png",
+        "bytes": 2021028,
+        "sha256": "9800b2a05779cb47a0b8269d0faadeafe743d0e814046ca83c8e5e349f3cd822"
+      },
+      {
+        "file": "outputs/continuous-model-20261031/trial001-frames/result-420.png",
+        "bytes": 1322901,
+        "sha256": "f9281e7f057a5c0f6fdf6a334f582477ccfd231248c228eebfa91ca525bf4e23"
+      },
+      {
+        "file": "outputs/continuous-model-20261031/trial001-frames/result-425.png",
+        "bytes": 1330511,
+        "sha256": "1d1e760334209ff0557259831d2f730917bee5313a140d3696c08ebbfc3da104"
+      }
+    ],
+    "observed_ui_round": 12,
+    "model_native_turn": 24,
+    "round_mapping": "ceil(nativeTurn/2)",
+    "observed_down_wall_hp": 538,
+    "observed_up_wall_hp": 9960329,
+    "wall_hp_equal": true,
+    "observed_down_field_empty": true,
+    "model_down_field_empty": true,
+    "observed_enemy_field_left_to_right": [
+      {
+        "card_id": 592,
+        "attack": 1550,
+        "displayed_hp": 999916672
+      },
+      {
+        "card_id": 1,
+        "attack": 2365,
+        "displayed_hp": 62763
+      },
+      {
+        "card_id": 58,
+        "attack": 3517,
+        "displayed_hp": 23300
+      },
+      {
+        "card_id": 58,
+        "attack": 3020,
+        "displayed_hp": 19300
+      },
+      {
+        "card_id": 220,
+        "attack": 822,
+        "displayed_hp": 1
+      }
+    ],
+    "model_enemy_field_ui_projection": [
+      {
+        "card_id": 592,
+        "attack": 1550,
+        "displayed_hp": 999916672
+      },
+      {
+        "card_id": 1,
+        "attack": 2365,
+        "displayed_hp": 62763
+      },
+      {
+        "card_id": 58,
+        "attack": 3517,
+        "displayed_hp": 23300
+      },
+      {
+        "card_id": 58,
+        "attack": 3020,
+        "displayed_hp": 19300
+      },
+      {
+        "card_id": 220,
+        "attack": 822,
+        "displayed_hp": 1
+      }
+    ],
+    "enemy_visible_at_hp_equal_after_native_display_projection": true,
+    "observed_up_hand_card_id": 2,
+    "model_up_hand_card_ids": [
+      2
+    ],
+    "terminal_live_memory_snapshot_available": false,
+    "frame_scope": "415s supports unobscured five enemy AT/HP values in the end sequence before the settled reward overlay. 420/425s support final wall HP, UI round and score; their overlay obscures most card values. These are sequential visible constraints, not one simultaneous full terminal observation.",
+    "limits": "Visible end-sequence constraints only. No terminal RNG/status/skill/queue full equality claim."
+  },
+  "score": {
+    "observed_settled_base_label": 832,
+    "observed_factor_label": 1.83,
+    "observed_trial_total_label": 1524,
+    "model_initial_boss_hp": 1000000000,
+    "model_tracked_boss_hp": 999916645,
+    "model_raw_net_boss_hp_difference": 83355,
+    "raw_hp_difference_is_ui_score": false,
+    "server_damage_to_score_formula_status": "unknown; UI base label is reverse-derived from server result/factor, separate evidence"
+  },
+  "resource_effect": {
+    "before_ui": {
+      "file": "outputs/continuous-model-20261031/008-home.png",
+      "bytes": 2189607,
+      "sha256": "4aa4d6c3941f5efa331dae807ce1bdcebe064a71ec2b979bd4efbae3dab9b0d4"
+    },
+    "confirmation": {
+      "file": "outputs/continuous-model-20261031/010-trial-request.png",
+      "bytes": 1713997,
+      "sha256": "cf9b1296894df4400b0ce9179557b02e1807399d96642f3fa1cb9cbfbe59b13f"
+    },
+    "after_boss_ui": {
+      "file": "outputs/continuous-model-20261031/014-trial-current.png",
+      "bytes": 2136447,
+      "sha256": "1a9e49b5108ead77b9110f2409f4db06bdf1c2f029b6bddb9427d662df8d279d"
+    },
+    "after_home_ui": {
+      "file": "outputs/continuous-model-20261031/015-posttrial-home.png",
+      "bytes": 2197240,
+      "sha256": "5576238df0fa465cea604b4eebd66ee67d85c0a5dfd18e0498b64c67619f4f88"
+    },
+    "confirmation_yuanbao": 0,
+    "yuanbao_before": 8075,
+    "yuanbao_after": 8075,
+    "formal_remaining_before": 10,
+    "formal_remaining_after": 10,
+    "trial_label_before": 20,
+    "trial_label_after": 19,
+    "trials_used": 1,
+    "formal_attempts_used": 0,
+    "cards_decomposed": 0,
+    "existing_inscriptions_changed": false
+  },
+  "preserved_rejected_results": {
+    "mid_capture_torn": {
+      "file": "outputs/continuous-model-20261031/trial001-mid-capture/live-state.public.json",
+      "bytes": 1556,
+      "sha256": "1036d6a3539906713ce8ae8901030bc809acd2a8aea78ad4b50fe98bc98e3569"
+    },
+    "note": "Mid capture torn/no state and subsequent failed root guard are not accepted calibration inputs."
+  },
+  "remaining_limits": [
+    "No per-event full visual transcript yet.",
+    "No withheld second live battle yet.",
+    "Client numeric tables match observed live snapshot separately; no global server configuration equivalence.",
+    "Formal data/rules/observations counts and statuses are unchanged. No strategy ranking."
+  ],
+  "review_correction": {
+    "preserved_previous_draft": {
+      "file": "outputs/continuous-model-20261031/trial001-calibration-v1-before-review.json",
+      "bytes": 10081,
+      "sha256": "e2bbc19d69c3a81fee091c1f7aaa677cfb39c34c7f229f5e451d146db75bfa39"
+    },
+    "change": "Independent review traced unobscured enemy values to415s rather than420/425s reward overlay; clarify sequential observations without changing inputs, model or observed values."
+  }
+}

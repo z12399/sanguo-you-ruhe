@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "id": "evidence:live-active-config-match-20261031",
+  "kind": "bounded_active_native_computational_record_comparison",
+  "collected_date": "2026-10-31",
+  "recorded_at_utc": "2026-10-31T11:22:41.314387+00:00",
+  "scope": {
+    "platform": "android",
+    "package": "org.longs.cardgame.google",
+    "reference_ELF_release": "0.43.3/102",
+    "reference_library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "target": "本機ConfigManager已載入Card/Skill的所列計算記錄，對照同ELF原生loader載入候選manifest的離線baseline。",
+    "whole_live_library_hashed": false,
+    "all_52_tables_compared": false,
+    "cache_file_search_path_precedence_verified": false,
+    "server_equivalence_verified": false,
+    "formal_rules_promoted_to_live_Verified": false
+  },
+  "sources": {
+    "active_configuration": {
+      "file": "outputs/continuous-model-20261031/active-config-run002/configuration.json",
+      "bytes": 1266275,
+      "sha256": "f5917b06fbc38e0e5a813496f114ba95fce8fbdea6b45bd0db6b89572914cd27",
+      "private_source": false
+    },
+    "active_private_read_trace": {
+      "file": "outputs/continuous-model-20261031/active-config-run002/read-trace.private.json",
+      "bytes": 5576336,
+      "sha256": "4987141dc7d1daa0f7f8778399167ed0256d1e868abdeed4ff591fb1020303cd",
+      "private_source": true
+    },
+    "comparison": {
+      "file": "outputs/continuous-model-20261031/active-config-run002/comparison.json",
+      "bytes": 103,
+      "sha256": "69a72696ddf6394ce71b7cb7874f961fae9f899f87c93bbb831c7ec72517a6c7",
+      "private_source": false
+    },
+    "offline_native_baseline": {
+      "file": "outputs/continuous-model-20261031/config-baseline-run001/baseline.json",
+      "bytes": 1266456,
+      "sha256": "b05a0fd15a9fd58ad08147f24c93a4fbde6b7717f5a02b00d7807ea84c9eb1ee",
+      "private_source": false
+    },
+    "candidate_manifest": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "private_source": false
+    },
+    "public_audit": {
+      "file": "outputs/continuous-model-20261031/public-evidence-audit001/audit.public.json",
+      "bytes": 9507,
+      "sha256": "4fb199cdde5bf6f2b356dd370233d568693645eba0818febbf012328eaf2d49f",
+      "private_source": false
+    }
+  },
+  "baseline_binding": {
+    "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+    "executor_sources": {
+      "native_battle_sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+      "native_oracle_sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+    },
+    "library_source": "同凍結ELF的原生配置loader與記憶體讀回；不是將XML文字直接假裝成live資料。"
+  },
+  "compared_domains": {
+    "CardConfig": {
+      "records": 477,
+      "fields": [
+        "id",
+        "shili",
+        "rare",
+        "pre",
+        "cost",
+        "maxstar",
+        "AT",
+        "HP",
+        "APL",
+        "HPL",
+        "female",
+        "skills"
+      ],
+      "skill_groups_per_record": 5,
+      "groups_scope": "依1..5星的5組有序SkillID列表；不表示每張卡最大星數均為5。",
+      "difference_count": 0,
+      "canonical_records_sha256": "c996b0b906cee46179c1af918069344ff568c685fddb10a67fa06a402926bb96"
+    },
+    "SkillConfig": {
+      "unique_records": 4332,
+      "fields": [
+        "id",
+        "prototype",
+        "summon_flag",
+        "condition_star_flag",
+        "params",
+        "conditions"
+      ],
+      "selected_record_prototype_count": 125,
+      "difference_count": 0,
+      "canonical_records_sha256": "a1d64523f04b3d934dff7ecf5f4bcf263f6b595d5d7d5f127d06adf45553c337",
+      "raw_XML_nodes": 4333,
+      "raw_XML_prototype_count": 126,
+      "duplicate_ID900": {
+        "selected_prototype": 58,
+        "selected_params": [
+          50,
+          1,
+          0,
+          0
+        ],
+        "shadowed_raw_variant_prototype": 66,
+        "resolution_evidence": {
+          "file": "evidence/native-config-key-resolution-0433-20261031.json",
+          "bytes": 2421,
+          "sha256": "9aa14b3a6330657b3264933b19f06269ccef419397d4d87772d9d66080241db1",
+          "private_source": false
+        }
+      }
+    }
+  },
+  "comparison": {
+    "live_card_count": 477,
+    "live_skill_count": 4332,
+    "difference_count": 0,
+    "differences": []
+  },
+  "canonical_comparison_policy": "重新比較兩域全部記錄，且sort_keys/緊密JSON序列化後bytes亦相等；canonical SHA只含遊戲配置資料，不含帳號、UID、程序位址或錄取時間。",
+  "live_code_fingerprint_samples": [
+    {
+      "source_run": "active-config-run002",
+      "reference_virtual_address": "0x75e1c4",
+      "symbol": "ClientInfoManager::getCardInfo(long, Card&)",
+      "bytes": 108,
+      "sha256": "f9a35a022c4523c41ec653c2ae51ea0f5b16ec0826541e7fe65edbe7ef9c80d3",
+      "matched_named_frozen_ELF": true,
+      "whole_live_library_verified": false
+    },
+    {
+      "source_run": "active-config-run002",
+      "reference_virtual_address": "0x9d341c",
+      "symbol": "Card::getMaxLevel()",
+      "bytes": 20,
+      "sha256": "197cb7478e05e77ee20d4f3401e94777b41c6390f4b237a000f5ac2816410a7f",
+      "matched_named_frozen_ELF": true,
+      "whole_live_library_verified": false
+    }
+  ],
+  "recorded_read_consistency": {
+    "read_calls": 30331,
+    "read_bytes": 1386224,
+    "unique_regions": 30329,
+    "repeated_regions": 2,
+    "all_recorded_repeats_equal": true,
+    "not_an_atomicity_proof": true
+  },
+  "read_consistency_limit": "只有來源實際重讀的區域可檢重複一致；未聲稱每個row全欄位雙讀、原子性或沒有ABA。",
+  "common_cost_boundary": {
+    "context_public_source": {
+      "file": "outputs/continuous-model-20261031/context-run002/context.public.json",
+      "bytes": 1330,
+      "sha256": "41b2a7aa260c436740a6ea3b98bd6919e7fd01e10efc5bf318ef2b067df0435f",
+      "private_source": false
+    },
+    "recorded_original_raw_XML_match_flag": false,
+    "observed_cost_arrays": {
+      "inscription": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        0
+      ],
+      "rune": [
+        0,
+        0,
+        1
+      ]
+    },
+    "raw_XML_arrays": {
+      "inscription": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4
+      ],
+      "rune": [
+        0,
+        0,
+        1
+      ]
+    },
+    "raw_XML_differences_preserved": [
+      {
+        "field": "InscriptionCost",
+        "level": 9,
+        "observed": 0,
+        "raw_XML": 4
+      }
+    ],
+    "matches_audited_loader_effective_arrays": true,
+    "explanation": "原始context flag對比原XML，所以L9觀測0對原XML4而為false。凍結CommonConfig.Load只載L1..L8，+0x6c來自未覆寫的BSS0；新loader審計有效值與觀測相符。未改原context或說成所有CommonConfig已核對。",
+    "loader_evidence": {
+      "file": "evidence/native-deck-cost-loading-0433-20261031.json",
+      "bytes": 6524,
+      "sha256": "a5d7be1b055ad1e86b3bb25b17a8ae6a0db6f103cd4512a6ac36f4aa1e5201dd",
+      "private_source": false
+    },
+    "cost_recheck": {
+      "file": "evidence/native-deck-cost-recheck-0433-20261031.json",
+      "bytes": 28514,
+      "sha256": "48b635b47719cdec972d2de64db2290f3fbb9adee037c2915faf7b31cfe2e1d0",
+      "private_source": false
+    }
+  },
+  "failed_attempts_preserved": [
+    {
+      "run": "active-config-run001",
+      "source": {
+        "file": "outputs/continuous-model-20261031/active-config-run001/failure.private.json",
+        "bytes": 65,
+        "sha256": "464964dbac523b9a45d51e8433d938029bcb3c34af8283e498b477b74c669b93",
+        "private_source": true
+      },
+      "exception_type": "AssertionError",
+      "accepted_result": false,
+      "details": "原始錯誤與程序定位資料留在本機，不轉載到公用收據。"
+    }
+  ],
+  "privacy": {
+    "account_or_Card_UID_fields_in_config_records": false,
+    "runtime_ASLR_addresses_exported": false,
+    "raw_read_regions_or_individual_read_hashes_exported": false,
+    "private_trace_retained_locally": true,
+    "reference_virtual_addresses_are_static_ELF_offsets_only": true
+  },
+  "not_verified": [
+    "其餘CommonConfig欄位、Stage、Strategy、Inscription、Rune、Skin、CardPool、CardGuide等表的完整活躍內容。",
+    "Card/Skill未列出的欄位，例如名稱、描述、圖片、動畫及其他未採欄位。",
+    "52表整體載入優先序、哪份實體檔案是唯一producer、未來熱更新行為或伺服器等價。",
+    "全部技能分支、機率、結算及實戰結果；此比對不提供勝率或最佳配隊結論。"
+  ],
+  "formal_data_counts_unchanged": {
+    "sources": 129,
+    "claims": 226,
+    "unknown_rules": 29,
+    "battle_observations": 6
+  }
+}

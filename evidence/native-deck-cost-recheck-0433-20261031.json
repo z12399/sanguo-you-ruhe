@@ -1,0 +1,821 @@
+{
+  "schema_version": 1,
+  "id": "evidence:native-deck-cost-recheck-0433-20261031",
+  "status": "passed",
+  "scope": "Isolated native original getters with audited loader-effective numeric ABI fixture; not real player ownership or full CommonConfig.Load",
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "cost_loading_evidence": {
+    "file": "evidence/native-deck-cost-loading-0433-20261031.json",
+    "sha256": "a5d7be1b055ad1e86b3bb25b17a8ae6a0db6f103cd4512a6ac36f4aa1e5201dd"
+  },
+  "supersedes": {
+    "file": "evidence/native-deck-constraints-0433-20261031.json",
+    "sha256": "9a785c5d9e3bd4135249e47ec6afe7635fb3ddd8ef3899894153fa1616416dbd",
+    "claims": "Original 29 inputs rechecked after correcting unconsumed XML L9. Old receipt remains byte-for-byte unchanged."
+  },
+  "code_sha256": {
+    "deck_constraints": "1ef3d156a0112b92ed5c2f365dcdb3c35f3709fceaed809f97d8ed7eca466e1d",
+    "native_battle": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+    "native_oracle": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+  },
+  "snapshots": [
+    {
+      "manifest": "evidence/client-resources/game-google-0.43.3/manifest.json",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "status": "passed",
+      "seconds": 36.35999999998603,
+      "readiness": {
+        "passed": true,
+        "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+        "native_loaded_tables": [
+          "CardBaseInfo.xml",
+          "CardSkill.xml",
+          "Skin.xml",
+          "Inscription.xml",
+          "Rune.xml"
+        ],
+        "common_configuration_mode": "loader_effective_numeric_ABI_fixture",
+        "effective_cost_arrays": {
+          "InscriptionCost": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            0
+          ],
+          "RuneCost": [
+            0,
+            0,
+            1
+          ]
+        },
+        "slot9_before_constructor": 0,
+        "slot9_after_constructor": 0,
+        "full_CommonConfig_Load_executed": false
+      },
+      "cases": [
+        {
+          "native_cost": 17,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 0,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 0,
+          "original_fixture_cost": 17,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 17,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 2000,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 1,
+          "original_fixture_cost": 17,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 17,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 2001,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 2,
+          "original_fixture_cost": 17,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 18,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 2002,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 3,
+          "original_fixture_cost": 18,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 18,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 2003,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 4,
+          "original_fixture_cost": 18,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 19,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 2004,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 5,
+          "original_fixture_cost": 19,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 19,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 1991,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 6,
+          "original_fixture_cost": 19,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 20,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 2276,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 7,
+          "original_fixture_cost": 20,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 20,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 2290,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 8,
+          "original_fixture_cost": 20,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 17,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 0,
+            "rune_skill_id": 6700
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 9,
+          "original_fixture_cost": 17,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 14,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 0,
+            "rune_skill_id": 6711
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 10,
+          "original_fixture_cost": 14,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 11,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 0,
+            "rune_skill_id": 6762
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 11,
+          "original_fixture_cost": 11,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": -5,
+          "native_country": 3,
+          "input": {
+            "card_id": 661,
+            "inscription_skill_id": 0,
+            "rune_skill_id": 6762
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 12,
+          "original_fixture_cost": -5,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "single_thread_cxx_abi",
+          "symbol": "__cxa_guard_acquire",
+          "semantics": "initialized-byte guard with recursion rejection; destructor registration retained",
+          "limitation": "no concurrent threads or VM finalization"
+        },
+        {
+          "kind": "single_thread_cxx_abi",
+          "symbol": "__cxa_guard_release",
+          "semantics": "initialized-byte guard with recursion rejection; destructor registration retained",
+          "limitation": "no concurrent threads or VM finalization"
+        },
+        {
+          "kind": "single_thread_cxx_abi",
+          "symbol": "__cxa_atexit",
+          "semantics": "initialized-byte guard with recursion rejection; destructor registration retained",
+          "limitation": "no concurrent threads or VM finalization"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "strtod",
+          "semantics": "finite ASCII decimal, binary64 result in D0, exact endptr",
+          "unsupported": "hex float, NaN/Inf, range/errno handling"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "__strlen_chk",
+          "semantics": "NUL must occur strictly within object bound; otherwise stop"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "memchr",
+          "semantics": "unsigned-byte search over exactly n bytes"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "__errno",
+          "semantics": "isolated single-thread errno int storage"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "strtol",
+          "semantics": "base10 signed64 prefix/endptr; overflow clamps and sets ERANGE",
+          "unsupported": "other bases and locale-dependent input"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "__vsnprintf_chk",
+          "semantics": "exact tinyxml2 Error/ID/line diagnostic format; AArch64 va_list",
+          "unsupported": "every other format string"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "isspace",
+          "semantics": "C-locale ASCII whitespace membership; EOF false"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "isalpha",
+          "semantics": "C-locale ASCII alphabet membership; EOF false"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "sscanf",
+          "semantics": "exact %d ASCII decimal prefix, signed32 out pointer",
+          "unsupported": "all other formats and out-of-range conversion"
+        },
+        {
+          "kind": "io_dependency_injection",
+          "native_getter_va": "0xb9747c",
+          "vtable_offset": "0x20",
+          "mode": "rb",
+          "returns": "owned oracle heap byte buffer; native delete[] allowed",
+          "allowlist": "exact manifest members with three explicit path aliases"
+        },
+        {
+          "kind": "abi_bootstrap",
+          "function_va": "0xa2fc54",
+          "object": "_ZZN13ConfigManager8instanceEvE9_instance",
+          "guard": "_ZGVZN13ConfigManager8instanceEvE9_instance",
+          "reason": "native constructor executed once in isolated address space"
+        },
+        {
+          "kind": "abi_bootstrap",
+          "function_va": "0xa46258",
+          "object": "_ZZN12CommonConfig8instanceEvE9_instance",
+          "reason": "original constructor before source-derived numeric ABI fixture"
+        },
+        {
+          "kind": "loader_effective_numeric_ABI_fixture",
+          "source": "CommonConfig.xml",
+          "native_object": "_ZZN12CommonConfig8instanceEvE9_instance",
+          "writes": {
+            "InscriptionCost": "CommonConfig+0x4c eight consumed int32; slot9 untouched BSS0",
+            "RuneCost": "CommonConfig+0xe8 three int32"
+          },
+          "unconsumed_XML_attributes": {
+            "InscriptionCost": [
+              "L9"
+            ]
+          },
+          "cost_loading_evidence": {
+            "file": "evidence/native-deck-cost-loading-0433-20261031.json",
+            "sha256": "a5d7be1b055ad1e86b3bb25b17a8ae6a0db6f103cd4512a6ac36f4aa1e5201dd"
+          },
+          "full_CommonConfig_Load_executed": false,
+          "reason": "Full loader enters unsupported DateTime C locale path; no result was accepted from failed attempts"
+        }
+      ],
+      "core_executor_sources": null
+    },
+    {
+      "manifest": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "status": "passed",
+      "seconds": 37.75,
+      "readiness": {
+        "passed": true,
+        "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+        "native_loaded_tables": [
+          "CardBaseInfo.xml",
+          "CardSkill.xml",
+          "Skin.xml",
+          "Inscription.xml",
+          "Rune.xml"
+        ],
+        "common_configuration_mode": "loader_effective_numeric_ABI_fixture",
+        "effective_cost_arrays": {
+          "InscriptionCost": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            0
+          ],
+          "RuneCost": [
+            0,
+            0,
+            1
+          ]
+        },
+        "slot9_before_constructor": 0,
+        "slot9_after_constructor": 0,
+        "full_CommonConfig_Load_executed": false
+      },
+      "cases": [
+        {
+          "native_cost": 17,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 0,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 0,
+          "original_fixture_cost": 17,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 17,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 2000,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 1,
+          "original_fixture_cost": 17,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 17,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 2001,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 2,
+          "original_fixture_cost": 17,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 18,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 2002,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 3,
+          "original_fixture_cost": 18,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 18,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 2003,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 4,
+          "original_fixture_cost": 18,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 19,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 2004,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 5,
+          "original_fixture_cost": 19,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 19,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 1991,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 6,
+          "original_fixture_cost": 19,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 20,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 2276,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 7,
+          "original_fixture_cost": 20,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 20,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 2290,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 8,
+          "original_fixture_cost": 20,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 17,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 6620,
+            "rune_skill_id": 0
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 9,
+          "original_fixture_cost": 21,
+          "difference_from_old_fixture": -4,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 17,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 0,
+            "rune_skill_id": 6700
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 10,
+          "original_fixture_cost": 17,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 14,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 0,
+            "rune_skill_id": 6711
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 11,
+          "original_fixture_cost": 14,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 11,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 0,
+            "rune_skill_id": 6762
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 12,
+          "original_fixture_cost": 11,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 18,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 0,
+            "rune_skill_id": 6800
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 13,
+          "original_fixture_cost": 18,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 18,
+          "native_country": 1,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 0,
+            "rune_skill_id": 6803
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 14,
+          "original_fixture_cost": 18,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": -5,
+          "native_country": 3,
+          "input": {
+            "card_id": 661,
+            "inscription_skill_id": 0,
+            "rune_skill_id": 6762
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "old_case_index": 15,
+          "original_fixture_cost": -5,
+          "difference_from_old_fixture": 0,
+          "matches_pure_model": true
+        },
+        {
+          "native_cost": 11,
+          "native_country": 0,
+          "input": {
+            "card_id": 4,
+            "inscription_skill_id": 6620,
+            "rune_skill_id": 6762
+          },
+          "synthetic_makeInfo_level": 1,
+          "synthetic_makeInfo_stars": 1,
+          "scope": "original getters; not a real owned-card progression instance",
+          "case_role": "added rare9 plus Proto507 regression",
+          "matches_pure_model": true
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "single_thread_cxx_abi",
+          "symbol": "__cxa_guard_acquire",
+          "semantics": "initialized-byte guard with recursion rejection; destructor registration retained",
+          "limitation": "no concurrent threads or VM finalization"
+        },
+        {
+          "kind": "single_thread_cxx_abi",
+          "symbol": "__cxa_guard_release",
+          "semantics": "initialized-byte guard with recursion rejection; destructor registration retained",
+          "limitation": "no concurrent threads or VM finalization"
+        },
+        {
+          "kind": "single_thread_cxx_abi",
+          "symbol": "__cxa_atexit",
+          "semantics": "initialized-byte guard with recursion rejection; destructor registration retained",
+          "limitation": "no concurrent threads or VM finalization"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "strtod",
+          "semantics": "finite ASCII decimal, binary64 result in D0, exact endptr",
+          "unsupported": "hex float, NaN/Inf, range/errno handling"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "__strlen_chk",
+          "semantics": "NUL must occur strictly within object bound; otherwise stop"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "memchr",
+          "semantics": "unsigned-byte search over exactly n bytes"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "__errno",
+          "semantics": "isolated single-thread errno int storage"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "strtol",
+          "semantics": "base10 signed64 prefix/endptr; overflow clamps and sets ERANGE",
+          "unsupported": "other bases and locale-dependent input"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "__vsnprintf_chk",
+          "semantics": "exact tinyxml2 Error/ID/line diagnostic format; AArch64 va_list",
+          "unsupported": "every other format string"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "isspace",
+          "semantics": "C-locale ASCII whitespace membership; EOF false"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "isalpha",
+          "semantics": "C-locale ASCII alphabet membership; EOF false"
+        },
+        {
+          "kind": "libc_dependency",
+          "symbol": "sscanf",
+          "semantics": "exact %d ASCII decimal prefix, signed32 out pointer",
+          "unsupported": "all other formats and out-of-range conversion"
+        },
+        {
+          "kind": "io_dependency_injection",
+          "native_getter_va": "0xb9747c",
+          "vtable_offset": "0x20",
+          "mode": "rb",
+          "returns": "owned oracle heap byte buffer; native delete[] allowed",
+          "allowlist": "exact manifest members with three explicit path aliases"
+        },
+        {
+          "kind": "abi_bootstrap",
+          "function_va": "0xa2fc54",
+          "object": "_ZZN13ConfigManager8instanceEvE9_instance",
+          "guard": "_ZGVZN13ConfigManager8instanceEvE9_instance",
+          "reason": "native constructor executed once in isolated address space"
+        },
+        {
+          "kind": "abi_bootstrap",
+          "function_va": "0xa46258",
+          "object": "_ZZN12CommonConfig8instanceEvE9_instance",
+          "reason": "original constructor before source-derived numeric ABI fixture"
+        },
+        {
+          "kind": "loader_effective_numeric_ABI_fixture",
+          "source": "CommonConfig.xml",
+          "native_object": "_ZZN12CommonConfig8instanceEvE9_instance",
+          "writes": {
+            "InscriptionCost": "CommonConfig+0x4c eight consumed int32; slot9 untouched BSS0",
+            "RuneCost": "CommonConfig+0xe8 three int32"
+          },
+          "unconsumed_XML_attributes": {
+            "InscriptionCost": [
+              "L9"
+            ]
+          },
+          "cost_loading_evidence": {
+            "file": "evidence/native-deck-cost-loading-0433-20261031.json",
+            "sha256": "a5d7be1b055ad1e86b3bb25b17a8ae6a0db6f103cd4512a6ac36f4aa1e5201dd"
+          },
+          "full_CommonConfig_Load_executed": false,
+          "reason": "Full loader enters unsupported DateTime C locale path; no result was accepted from failed attempts"
+        }
+      ],
+      "core_executor_sources": null
+    }
+  ],
+  "differences_from_old_fixture": [
+    {
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "old_case_index": 9,
+      "input": {
+        "card_id": 4,
+        "inscription_skill_id": 6620,
+        "rune_skill_id": 0
+      },
+      "old_fixture_cost": 21,
+      "loader_effective_cost": 17,
+      "difference": -4
+    }
+  ],
+  "original_inputs_rechecked": 29,
+  "total_native_cases": 30
+}

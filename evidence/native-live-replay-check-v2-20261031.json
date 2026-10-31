@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0",
+  "kind": "live_replay_decoder_fake_memory_validation",
+  "acquired_at": "2026-10-31",
+  "scope": {
+    "actual_account_read": false,
+    "avd_operations": false,
+    "native_game_calibrated": false,
+    "static_source_platform": "android-aarch64 Google0.43.3/102",
+    "reader": "synthetic sparse memory only"
+  },
+  "decoder": {
+    "file": "src/sanguo/live_replay_snapshot.py",
+    "bytes": 18350,
+    "sha256": "bb0d6128c71c42cb1b4c2a984e2217d2bdb42856c70b83a019d43e1a16d25afb"
+  },
+  "tests": {
+    "file": "tests/test_live_replay_snapshot.py",
+    "bytes": 13610,
+    "sha256": "3c44336e80c47aa3ccfcb2abdccd6769ceb2712d20a7c86a68d900fa36cf94f8"
+  },
+  "test_log": {
+    "file": "outputs/live-replay-snapshot-test-004.txt",
+    "bytes": 2395,
+    "sha256": "1caef2c87b2386ab6b0b11a6c34a88d5108b8bcb7f30be5d727360de32004b95"
+  },
+  "test_count": 13,
+  "test_result": "PASS",
+  "source_evidence": [
+    {
+      "file": "evidence/native-live-replay-source-0433-20261031.json",
+      "bytes": 14083,
+      "sha256": "4bf0687693de81ce8a914d94e32308e7103e3bdc73180a789e47c37a1e942fef"
+    },
+    {
+      "file": "evidence/native-live-replay-metadata-0433-20261031.json",
+      "bytes": 5695,
+      "sha256": "26a7b880ab112e97cebcd1217aac39a6ed0606fe5abf9c5c57467b75abfa7927"
+    }
+  ],
+  "documentation": {
+    "file": "docs/live-replay-snapshot.md",
+    "bytes": 4286,
+    "sha256": "5b5857971fadcaa7537c5cda19b2c3a0a9fa56b6709670bdb847e84e4154c8a2"
+  },
+  "default_budgets": {
+    "max_cards_per_side": 512,
+    "max_total_cards": 1024,
+    "max_tape_bytes": 262144,
+    "max_extra_cards": 64,
+    "max_victory_conditions": 256,
+    "max_strategy_commands": 512,
+    "max_read_calls": 10000,
+    "max_read_bytes": 4194304,
+    "max_retries": 2
+  },
+  "coverage": [
+    "fourteen Card JSON fields and unknown3a preserved",
+    "BP identity fields anonymous; mechanism fields exact",
+    "zero UID sentinel and distinct cross-side Card UIDs",
+    "separate Strategy/player/server namespaces; side+slot instance identity",
+    "no name-header reads; malicious pointer redirection into name ranges blocked",
+    "explicit private diagnostics only; no raw UID/address in default output",
+    "root and payload torn windows rejected; finite retry rebuilds fresh capture",
+    "static code fingerprints both before and after read window",
+    "empty/uninitialized replay unavailable",
+    "truncated reads, budgets, list backlinks, NaN/Inf reject without partial state",
+    "DateTime six signed16 source fields; trailing4B compared only"
+  ],
+  "synthetic_public_example": {
+    "schema_version": "1.0",
+    "kind": "live_initial_replay_snapshot",
+    "sources": {
+      "decoder_sha256": "bb0d6128c71c42cb1b4c2a984e2217d2bdb42856c70b83a019d43e1a16d25afb",
+      "evidence_sha256": "4bf0687693de81ce8a914d94e32308e7103e3bdc73180a789e47c37a1e942fef",
+      "metadata_evidence_sha256": "26a7b880ab112e97cebcd1217aac39a6ed0606fe5abf9c5c57467b75abfa7927",
+      "frozen_library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+    },
+    "scope": {
+      "status": "packaged_layout_applied_to_supplied_reader",
+      "game_calibrated": false,
+      "names_read": false,
+      "uid_policy": "zero preserved; Card, Strategy, playerid, serverid use separate ordinal namespaces; Card UIDs shared across sides; instances side+slot",
+      "stability": "two-pass observed equality; not atomicity/ABA proof",
+      "battle_usable": "requires external mode inputs and executor validation"
+    },
+    "status": "completed",
+    "attempts": 1,
+    "read_calls": 88,
+    "read_bytes": 6980,
+    "code_fingerprint_functions": 9,
+    "state": {
+      "players": {
+        "down": {
+          "fields": {
+            "0x18": 1,
+            "0x1c": 220,
+            "0x20": 70,
+            "0x24": 123456,
+            "0x28": 7,
+            "0x2c": 1,
+            "0x60": 99
+          },
+          "field_policy": {
+            "0x18": "anonymized_playerid",
+            "0x2c": "anonymized_serverid",
+            "others": "exact native numeric source values"
+          },
+          "strategy": {
+            "uid": 1,
+            "id": 11,
+            "level": 60,
+            "exp": 4321,
+            "locked": 65535
+          },
+          "strategy_round_gate": 7,
+          "strategy_uid_alias": "strategy-uid-0001",
+          "initial_wall_hp": 123456,
+          "cards": [
+            {
+              "slot": 0,
+              "instance_alias": "down-0000",
+              "card": {
+                "uid": 1,
+                "attack": 123.5,
+                "hp": 456.25,
+                "id": 220,
+                "level": 70,
+                "exp": 1234,
+                "stars": 3,
+                "bless": 2,
+                "inscription": 2000,
+                "rune": 6708,
+                "skin": 1,
+                "evolve": 7,
+                "lucky": 9,
+                "locked": 65535
+              },
+              "uid_alias": "card-uid-0001",
+              "unknown_u16_at_3a": 9,
+              "padding_at_3c": "compared_only_not_exposed"
+            },
+            {
+              "slot": 1,
+              "instance_alias": "down-0001",
+              "card": {
+                "uid": 2,
+                "attack": 123.5,
+                "hp": 456.25,
+                "id": 220,
+                "level": 70,
+                "exp": 1234,
+                "stars": 3,
+                "bless": 2,
+                "inscription": 2000,
+                "rune": 6708,
+                "skin": 1,
+                "evolve": 7,
+                "lucky": 9,
+                "locked": 65535
+              },
+              "uid_alias": "card-uid-0002",
+              "unknown_u16_at_3a": 9,
+              "padding_at_3c": "compared_only_not_exposed"
+            },
+            {
+              "slot": 2,
+              "instance_alias": "down-0002",
+              "card": {
+                "uid": 0,
+                "attack": 123.5,
+                "hp": 456.25,
+                "id": 220,
+                "level": 70,
+                "exp": 1234,
+                "stars": 3,
+                "bless": 2,
+                "inscription": 2000,
+                "rune": 6708,
+                "skin": 1,
+                "evolve": 7,
+                "lucky": 9,
+                "locked": 65535
+              },
+              "uid_alias": "card-uid-0000",
+              "unknown_u16_at_3a": 9,
+              "padding_at_3c": "compared_only_not_exposed"
+            }
+          ],
+          "name": "not_read_for_privacy"
+        },
+        "up": {
+          "fields": {
+            "0x18": 1,
+            "0x1c": 220,
+            "0x20": 70,
+            "0x24": 123456,
+            "0x28": 7,
+            "0x2c": 1,
+            "0x60": 99
+          },
+          "field_policy": {
+            "0x18": "anonymized_playerid",
+            "0x2c": "anonymized_serverid",
+            "others": "exact native numeric source values"
+          },
+          "strategy": {
+            "uid": 2,
+            "id": 11,
+            "level": 60,
+            "exp": 4321,
+            "locked": 65535
+          },
+          "strategy_round_gate": 7,
+          "strategy_uid_alias": "strategy-uid-0002",
+          "initial_wall_hp": 123456,
+          "cards": [
+            {
+              "slot": 0,
+              "instance_alias": "up-0000",
+              "card": {
+                "uid": 1,
+                "attack": 123.5,
+                "hp": 456.25,
+                "id": 220,
+                "level": 70,
+                "exp": 1234,
+                "stars": 3,
+                "bless": 2,
+                "inscription": 2000,
+                "rune": 6708,
+                "skin": 1,
+                "evolve": 7,
+                "lucky": 9,
+                "locked": 65535
+              },
+              "uid_alias": "card-uid-0001",
+              "unknown_u16_at_3a": 9,
+              "padding_at_3c": "compared_only_not_exposed"
+            },
+            {
+              "slot": 1,
+              "instance_alias": "up-0001",
+              "card": {
+                "uid": 0,
+                "attack": 123.5,
+                "hp": 456.25,
+                "id": 220,
+                "level": 70,
+                "exp": 1234,
+                "stars": 3,
+                "bless": 2,
+                "inscription": 2000,
+                "rune": 6708,
+                "skin": 1,
+                "evolve": 7,
+                "lucky": 9,
+                "locked": 65535
+              },
+              "uid_alias": "card-uid-0000",
+              "unknown_u16_at_3a": 9,
+              "padding_at_3c": "compared_only_not_exposed"
+            }
+          ],
+          "name": "not_read_for_privacy"
+        }
+      },
+      "random": {
+        "position": 2,
+        "tape": [
+          1,
+          100,
+          50,
+          128,
+          255
+        ],
+        "signed_byte_getter_values": [
+          1,
+          100,
+          50,
+          -128,
+          -1
+        ],
+        "existing_native_runner_tape_domain": false
+      },
+      "special_info": {
+        "dialog_id": 123,
+        "extra_cards": [
+          {
+            "down": false,
+            "id": 514,
+            "level": 60,
+            "stars": 5,
+            "inscription": 2000,
+            "rune": 6708,
+            "skin": 1
+          }
+        ],
+        "victory_conditions": [
+          {
+            "down": true,
+            "type": 2,
+            "value": 30
+          }
+        ]
+      },
+      "strategy_command_turns": {
+        "values": [
+          4,
+          -3
+        ],
+        "scope": "preserved native signed list; not interpreted or automatically scheduled"
+      },
+      "time": {
+        "json_fields": {
+          "year": 256,
+          "month": 770,
+          "day": 1284,
+          "hour": 1798,
+          "minute": 2312,
+          "second": 2826
+        },
+        "padding_0c_0f": "compared_only_not_exposed",
+        "scope": "native signed16 fields, no calendar validation; saveReplayToString updates DateTime.now"
+      },
+      "external_inputs": {
+        "boss_initialization_tuple": null,
+        "max_native_turns": null,
+        "source": "must be supplied from separately rooted LiveBattleSnapshot/mode producer; absent from BattleReplay"
+      }
+    },
+    "public_state_sha256": "ff21aefa3bbef0f31434f00e63cd552803f6e8aaf3b4846cfe1bce004abd1e98"
+  },
+  "limitations": [
+    "Two-pass equality is observed stability, not atomicity or ABA proof.",
+    "No real reader calibration performed by this developer.",
+    "Boss tuple/maxturn/encounter identity remain external; typed native replay adapter must validate unencoded fields."
+  ],
+  "supersedes": {
+    "evidence": "evidence/native-live-replay-check-20261031.json",
+    "sha256": "27051357c2657c0a61a8aa413835efd9be30ab162d2d59687fd38a540e7b1498",
+    "scope": "Documentation wording: native automatic strategy uses also append internal turns; decoder/tests unchanged."
+  },
+  "preserved_previous_documentation": {
+    "file": "outputs/live-replay-snapshot-doc-before-command-clarification.md",
+    "bytes": 4249,
+    "sha256": "c5e7dd6e510b4619fa770e96777ffca95ddcd073ac055bebfef94ed776e579b3"
+  },
+  "native_strategy_command_findings": {
+    "functions": [
+      {
+        "va": "0xa1064c",
+        "size_bytes": 204,
+        "sha256": "170ec102b746abd9f14ea52608939502488af72f6a1d896b9c3b226ce9178d42"
+      },
+      {
+        "va": "0xa0b328",
+        "size_bytes": 316,
+        "sha256": "2f3820d17810ed900464b9db362a7c41e14f11b1df09b2c03af4b62340dc5ebc"
+      },
+      {
+        "va": "0x7c94ac",
+        "size_bytes": 3432,
+        "sha256": "fb8a0d18677cb8ce145a3622909e96f53260c9b5865136ae9ede5c2604c9f00c"
+      }
+    ],
+    "confirmed": [
+      "battleReplayStart uses nonempty saved Replay+128 via setStrategyCommand before start, native call7c983c",
+      "setStrategyCommand sets player+15a=1 and copies signed list to+170 without modifying argument",
+      "execStrategy first requiresCD<=0; commandmode executes and pops front only when exact internalTurn equality; empty or unequal returns",
+      "auto mode also appends internalTurn after strategy use, so saved list is not exclusively manual commands"
+    ],
+    "decoder_scope": "Only retains actual ordered signed list; decoder does not execute or schedule it."
+  }
+}

@@ -1,0 +1,786 @@
+{
+  "id": "evidence:native-player-initialization-google-0433-20261031",
+  "kind": "native_player_full_json_initialization",
+  "collected_date": "2026-10-31",
+  "status": "code_derived_and_native_executed_not_live",
+  "scope": {
+    "platform": "Google Android arm64",
+    "binary_release": "0.43.3",
+    "binary_version_code": 102,
+    "configuration": "runtime cache overlay candidate",
+    "live_battle_verified": false,
+    "server_equivalence_verified": false,
+    "player_ownership_verified": false,
+    "artificial_fixture_only": true,
+    "account_identifiers_in_public_evidence": false
+  },
+  "source": {
+    "library_name": "libMyGame.so",
+    "bytes": 19307264,
+    "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "external_locator": "E:\\sanguo-you-ruhe-local\\apk-resources\\native-static-20261031-2m6aobg0\\libMyGame.so",
+    "manifest": {
+      "path": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    "frozen_core_source_sha256": {
+      "src/sanguo/native_battle.py": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+      "src/sanguo/native_oracle.py": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+    }
+  },
+  "implementation": {
+    "source": {
+      "path": "src/sanguo/native_player.py",
+      "bytes": 17030,
+      "sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0"
+    },
+    "tests": {
+      "path": "tests/test_native_player.py",
+      "bytes": 10340,
+      "sha256": "c5ecec9ff5f9f8916f4389ca43d20fb3a4e085e9148f5086e1a27c1a4e5a3aae"
+    },
+    "documentation": {
+      "path": "docs/native-player-initialization.md",
+      "bytes": 5227,
+      "sha256": "a8fa7bac39c863b98244261eb22d0689d9f402fe293f44dcdf91686059f67b71"
+    }
+  },
+  "functions": [
+    {
+      "name": "rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>, rapidjson::CrtAllocator>& rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>, rapidjson::CrtAllocator>::ParseStream<0u, rapidjson::UTF8<char>, rapidjson::GenericStringStream<rapidjson::UTF8<char>>>(rapidjson::GenericStringStream<rapidjson::UTF8<char>>&)",
+      "va": "0x9cbb20",
+      "size": 248,
+      "file_offset": 10271520,
+      "sha256": "df780decca0a28849fa40ff5a1c4381ef046c2b25e699630da510a489a40a47a"
+    },
+    {
+      "name": "Card::Card()",
+      "va": "0x9d2a7c",
+      "size": 20,
+      "file_offset": 10300028,
+      "sha256": "4e4fed5422b303fc8b2a35afbc0130b13176db61a07dbd2999e78bbc7aa70d57"
+    },
+    {
+      "name": "Card::getAttackBase() const",
+      "va": "0x9d2bb8",
+      "size": 520,
+      "file_offset": 10300344,
+      "sha256": "b7d9ebd182c9f7559dcbdb77f15e21d60d622bb5edeefb42965c4e1a81d85f31"
+    },
+    {
+      "name": "Card::getHPBase() const",
+      "va": "0x9d2dc0",
+      "size": 524,
+      "file_offset": 10300864,
+      "sha256": "496c09419465235587d50b03ea559854ae7f0bc3657bae28fc3dc06c2862caba"
+    },
+    {
+      "name": "Card::getMaxLevel()",
+      "va": "0x9d341c",
+      "size": 20,
+      "file_offset": 10302492,
+      "sha256": "197cb7478e05e77ee20d4f3401e94777b41c6390f4b237a000f5ac2816410a7f"
+    },
+    {
+      "name": "Card::parseFromJson(rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> const&)",
+      "va": "0x9d40d8",
+      "size": 4196,
+      "file_offset": 10305752,
+      "sha256": "216282839158618a33b8936ad9f14444dca039de6a4534831f6c6e5526ee54fb"
+    },
+    {
+      "name": "BattleCard::BattleCard(Card const&, bool)",
+      "va": "0x9da80c",
+      "size": 924,
+      "file_offset": 10332172,
+      "sha256": "e47e6de6f63e1ab24d475d850ae3946e7e04dee5bea2dc155c9181adec00b229"
+    },
+    {
+      "name": "BattleCard::getAttackBase()",
+      "va": "0x9db26c",
+      "size": 8,
+      "file_offset": 10334828,
+      "sha256": "cd8b1c00fd09e25518ba9d916b9fbcab824bc12777f48cce63e8a4b2e164e23e"
+    },
+    {
+      "name": "BattleCard::getHPBase()",
+      "va": "0x9db27c",
+      "size": 8,
+      "file_offset": 10334844,
+      "sha256": "51ad21e2fe8bdc1b8da0dd7eebed4fae933778faba29638c1f4d49978f42bada"
+    },
+    {
+      "name": "cocos2d::extension::CCComAttribute::CCComAttribute()",
+      "va": "0xaf6a68",
+      "size": 176,
+      "file_offset": 11496040,
+      "sha256": "1b23f3320af47ac24b08dc7194e81d5d905e4e06f1f3532b0ab8e44b737f8355"
+    },
+    {
+      "name": "cocos2d::extension::CCComAttribute::~CCComAttribute()",
+      "va": "0xaf6b18",
+      "size": 96,
+      "file_offset": 11496216,
+      "sha256": "fee4c896c12def7d7f9c78c3ee7a48bdb8900cfb99c305afeeb47d7825b785be"
+    },
+    {
+      "name": "cocos2d::extension::CCComAttribute::parse(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>> const&)",
+      "va": "0xaf8674",
+      "size": 380,
+      "file_offset": 11503220,
+      "sha256": "ff7a1fc77d567e922f022f639a47f5e7ef60301ab173e28f6bc45522ea34471c"
+    }
+  ],
+  "observations": [
+    {
+      "id": "native:full_player_json_path",
+      "status": "native_executed",
+      "path": [
+        "CCComAttribute constructor 0xaf6a68: actual owner/document/allocator",
+        "CCComAttribute.parse 0xaf8674: original r-mode FileUtils and ParseStream",
+        "GenericDocument.ParseStream 0x9cbb20: original JSON parsing",
+        "Card constructor 0x9d2a7c",
+        "Card.parseFromJson 0x9d40d8: actual native GenericValue reference",
+        "fourteen fields and native getMaxLevel/AT/HP getters readback",
+        "CCComAttribute destructor 0xaf6b18"
+      ],
+      "rapidjson_abi_constructed_in_python": false,
+      "document_offset_in_native_owner": "0x48",
+      "native_parse_error_offset_in_owner": "0xa0",
+      "native_card_bytes": 64
+    },
+    {
+      "id": "native:player_card_json_fields",
+      "fields": [
+        {
+          "json_key": "uid",
+          "card_offset": "0x0",
+          "native_storage_type": "u64",
+          "parser_store_va": "0x9d4220"
+        },
+        {
+          "json_key": "id",
+          "card_offset": "0x8",
+          "native_storage_type": "i32",
+          "parser_store_va": "0x9d4330"
+        },
+        {
+          "json_key": "attack",
+          "card_offset": "0xc",
+          "native_storage_type": "f32",
+          "parser_store_va": "0x9d44a4"
+        },
+        {
+          "json_key": "hp",
+          "card_offset": "0x10",
+          "native_storage_type": "f32",
+          "parser_store_va": "0x9d4600"
+        },
+        {
+          "json_key": "level",
+          "card_offset": "0x14",
+          "native_storage_type": "i32",
+          "parser_store_va": "0x9d4718"
+        },
+        {
+          "json_key": "exp",
+          "card_offset": "0x18",
+          "native_storage_type": "i32",
+          "parser_store_va": "0x9d4830"
+        },
+        {
+          "json_key": "stars",
+          "card_offset": "0x1c",
+          "native_storage_type": "i32",
+          "parser_store_va": "0x9d4948"
+        },
+        {
+          "json_key": "bless",
+          "card_offset": "0x20",
+          "native_storage_type": "i32",
+          "parser_store_va": "0x9d4b78"
+        },
+        {
+          "json_key": "inscription",
+          "card_offset": "0x24",
+          "native_storage_type": "i32",
+          "parser_store_va": "0x9d4ee0"
+        },
+        {
+          "json_key": "rune",
+          "card_offset": "0x28",
+          "native_storage_type": "i32",
+          "parser_store_va": "0x9d5008"
+        },
+        {
+          "json_key": "skin",
+          "card_offset": "0x2c",
+          "native_storage_type": "i32",
+          "parser_store_va": "0x9d5130"
+        },
+        {
+          "json_key": "evolve",
+          "card_offset": "0x30",
+          "native_storage_type": "i32",
+          "parser_store_va": "0x9d4da8"
+        },
+        {
+          "json_key": "lucky",
+          "card_offset": "0x34",
+          "native_storage_type": "i32",
+          "parser_store_va": "0x9d4c90"
+        },
+        {
+          "json_key": "locked",
+          "card_offset": "0x38",
+          "native_storage_type": "u16",
+          "parser_store_va": "0x9d4a60"
+        }
+      ],
+      "unknown_fields": [
+        {
+          "offset": "0x3a",
+          "type": "u16",
+          "source": "native constructor",
+          "json_key": null,
+          "account_fact": false
+        }
+      ],
+      "known_json_defaults_used": false,
+      "missing_or_unknown_keys": "blocked"
+    },
+    {
+      "id": "native:player_evolve_battle_copy",
+      "get_max_level": "signed32(20 + 10 * evolve)",
+      "card_evolve_offset": "0x30",
+      "battle_card_evolve_offset": "0x74",
+      "battle_card_exp_offset": "0x68",
+      "evolve_copy_va": [
+        "0x9da918",
+        "0x9da91c"
+      ],
+      "battle_constructor_native_fields": [
+        "id",
+        "level",
+        "stars",
+        "exp",
+        "inscription",
+        "rune",
+        "skin",
+        "evolve"
+      ],
+      "raw_card_14_fields_preserved": true,
+      "ordinary_battle_vector": "full64-byte Card copy; never six-field reconstruction"
+    },
+    {
+      "id": "native:player_constructor_runtime_stats",
+      "normal_mode": {
+        "card_id": 1,
+        "level": 70,
+        "stars": 5,
+        "blessing1": 0,
+        "blessing2": 0,
+        "skin": 0,
+        "attack": 1073,
+        "hp": 6850,
+        "max_hp": 6850,
+        "state": 0,
+        "skills": [
+          {
+            "skill_id": 5,
+            "prototype": 301,
+            "priority": 0
+          },
+          {
+            "skill_id": 10,
+            "prototype": 60,
+            "priority": 0
+          },
+          {
+            "skill_id": 15,
+            "prototype": 341,
+            "priority": 0
+          },
+          {
+            "skill_id": 1665,
+            "prototype": 300,
+            "priority": 0
+          }
+        ],
+        "evolve": 5,
+        "exp": 456,
+        "hp_base": 6850,
+        "attack_base": 1073,
+        "use_runtime_stats": false,
+        "inscription": 0,
+        "rune": 0
+      },
+      "runtime_stats_true_mode": {
+        "card_id": 1,
+        "level": 70,
+        "stars": 5,
+        "blessing1": 0,
+        "blessing2": 0,
+        "skin": 0,
+        "attack": 123,
+        "hp": 4567,
+        "max_hp": 6850,
+        "state": 0,
+        "skills": [
+          {
+            "skill_id": 5,
+            "prototype": 301,
+            "priority": 0
+          },
+          {
+            "skill_id": 10,
+            "prototype": 60,
+            "priority": 0
+          },
+          {
+            "skill_id": 15,
+            "prototype": 341,
+            "priority": 0
+          },
+          {
+            "skill_id": 1665,
+            "prototype": 300,
+            "priority": 0
+          }
+        ],
+        "evolve": 5,
+        "exp": 456,
+        "hp_base": 6850,
+        "attack_base": 1073,
+        "use_runtime_stats": true,
+        "inscription": 0,
+        "rune": 0
+      },
+      "native_false_behavior": "AT/HP obtained through Card config getters",
+      "native_true_behavior": "float32 Card.attack/hp -> fcvtzs currentAT/currentHP only; base and maxHP remain getter-derived",
+      "true_branch_va": "0x9daa00..0x9daa14",
+      "full_battle_mode_tested": false,
+      "note": "This observation compares original constructor bool modes; the completed ordinary battle uses false. The flag full_battle_mode_tested=false here refers to the true/carryover mode."
+    },
+    {
+      "id": "native:player_equipment_skin_uid",
+      "equipment": {
+        "card_id": 1,
+        "level": 90,
+        "stars": 5,
+        "blessing1": 2000,
+        "blessing2": 6761,
+        "skin": 0,
+        "attack": 1838,
+        "hp": 11970,
+        "max_hp": 11970,
+        "state": 0,
+        "skills": [
+          {
+            "skill_id": 5,
+            "prototype": 301,
+            "priority": 0
+          },
+          {
+            "skill_id": 10,
+            "prototype": 60,
+            "priority": 0
+          },
+          {
+            "skill_id": 15,
+            "prototype": 341,
+            "priority": 0
+          },
+          {
+            "skill_id": 1665,
+            "prototype": 300,
+            "priority": 0
+          },
+          {
+            "skill_id": 2000,
+            "prototype": 1,
+            "priority": 0
+          },
+          {
+            "skill_id": 6761,
+            "prototype": 506,
+            "priority": 0
+          }
+        ],
+        "evolve": 7,
+        "exp": 456,
+        "hp_base": 11970,
+        "attack_base": 1838,
+        "use_runtime_stats": false,
+        "inscription": 2000,
+        "rune": 6761
+      },
+      "skin": {
+        "card_id": 10,
+        "level": 70,
+        "stars": 5,
+        "blessing1": 0,
+        "blessing2": 0,
+        "skin": 1,
+        "attack": 2580,
+        "hp": 8880,
+        "max_hp": 8880,
+        "state": 0,
+        "skills": [
+          {
+            "skill_id": 6040,
+            "prototype": 338,
+            "priority": -500
+          },
+          {
+            "skill_id": 6300,
+            "prototype": 93,
+            "priority": 0
+          },
+          {
+            "skill_id": 6301,
+            "prototype": 331,
+            "priority": 0
+          },
+          {
+            "skill_id": 6302,
+            "prototype": 62,
+            "priority": 0
+          },
+          {
+            "skill_id": 6303,
+            "prototype": 62,
+            "priority": 0
+          },
+          {
+            "skill_id": 6304,
+            "prototype": 60,
+            "priority": 0
+          },
+          {
+            "skill_id": 6305,
+            "prototype": 342,
+            "priority": 0
+          },
+          {
+            "skill_id": 6002,
+            "prototype": 230,
+            "priority": 0
+          },
+          {
+            "skill_id": 6009,
+            "prototype": 340,
+            "priority": 0
+          }
+        ],
+        "evolve": 5,
+        "exp": 456,
+        "hp_base": 8880,
+        "attack_base": 2580,
+        "use_runtime_stats": false,
+        "inscription": 0,
+        "rune": 0
+      },
+      "uid_only_change_battlecard_equivalent": true,
+      "anonymous_contract_test_contains_real_account_data": false,
+      "proof_limit": "Only original BattleCard constructor outputs were compared; no claim about other UID consumers or ownership."
+    },
+    {
+      "id": "native:full_player_battle_checkpoint_replay",
+      "status": "native_battle_end",
+      "microsteps": 83,
+      "replay_equal": true,
+      "initialization": {
+        "full_player_cards": [
+          {
+            "side": "down",
+            "source_input": {
+              "input": {
+                "uid": 1,
+                "id": 1,
+                "attack": 123.5,
+                "hp": 4567.75,
+                "level": 70,
+                "exp": 456,
+                "stars": 5,
+                "locked": 1,
+                "bless": 2,
+                "lucky": 3,
+                "evolve": 5,
+                "inscription": 0,
+                "rune": 0,
+                "skin": 0
+              },
+              "input_source": {
+                "kind": "synthetic",
+                "description": "完整人工測試資料；不代表帳號持有。"
+              },
+              "fixture_path": "attributed/player/81db650198cb8f015a98d17876843cc6c2d6ddf3dece49b1b1dddd6fdcd900d9.json",
+              "fixture_sha256": "81db650198cb8f015a98d17876843cc6c2d6ddf3dece49b1b1dddd6fdcd900d9",
+              "native_card": {
+                "fields": {
+                  "id": 1,
+                  "level": 70,
+                  "exp": 456,
+                  "stars": 5,
+                  "bless": 2,
+                  "inscription": 0,
+                  "rune": 0,
+                  "skin": 0,
+                  "evolve": 5,
+                  "lucky": 3,
+                  "uid": 1,
+                  "attack": 123.5,
+                  "hp": 4567.75,
+                  "locked": 1
+                },
+                "get_max_level": 70,
+                "native_attack_base": 1073,
+                "native_hp_base": 6850,
+                "unnamed_u16_at_0x3a": 0,
+                "unnamed_field_source": "native Card constructor; not a JSON/account fact"
+              },
+              "defaults_used_for_known_json_fields": [],
+              "source_sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0",
+              "player_owned_or_server_legal": null
+            },
+            "battle_card": {
+              "card_id": 1,
+              "level": 70,
+              "stars": 5,
+              "blessing1": 0,
+              "blessing2": 0,
+              "skin": 0,
+              "attack": 1073,
+              "hp": 6850,
+              "max_hp": 6850,
+              "state": 0,
+              "skills": [
+                {
+                  "skill_id": 5,
+                  "prototype": 301,
+                  "priority": 0
+                },
+                {
+                  "skill_id": 10,
+                  "prototype": 60,
+                  "priority": 0
+                },
+                {
+                  "skill_id": 15,
+                  "prototype": 341,
+                  "priority": 0
+                },
+                {
+                  "skill_id": 1665,
+                  "prototype": 300,
+                  "priority": 0
+                }
+              ],
+              "evolve": 5,
+              "exp": 456,
+              "hp_base": 6850,
+              "attack_base": 1073,
+              "use_runtime_stats": false,
+              "inscription": 0,
+              "rune": 0
+            }
+          }
+        ],
+        "passed": true,
+        "source_sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0"
+      },
+      "native_effects_overridden": false,
+      "mode": "ordinary core false-ctor",
+      "wall_hp": [
+        100000,
+        100000
+      ],
+      "max_native_turns": 40,
+      "input_source": "artificial complete fourteen-field player fixture vs explicit Card.makeInfo enemy",
+      "all_snapshots_equal": true
+    }
+  ],
+  "host_dependency_boundaries": [
+    {
+      "kind": "single_thread_cxx_abi",
+      "symbol": "__cxa_guard_acquire",
+      "semantics": "initialized-byte guard with recursion rejection; destructor registration retained",
+      "limitation": "no concurrent threads or VM finalization"
+    },
+    {
+      "kind": "single_thread_cxx_abi",
+      "symbol": "__cxa_guard_release",
+      "semantics": "initialized-byte guard with recursion rejection; destructor registration retained",
+      "limitation": "no concurrent threads or VM finalization"
+    },
+    {
+      "kind": "single_thread_cxx_abi",
+      "symbol": "__cxa_atexit",
+      "semantics": "initialized-byte guard with recursion rejection; destructor registration retained",
+      "limitation": "no concurrent threads or VM finalization"
+    },
+    {
+      "kind": "libc_dependency",
+      "symbol": "strtod",
+      "semantics": "finite ASCII decimal, binary64 result in D0, exact endptr",
+      "unsupported": "hex float, NaN/Inf, range/errno handling"
+    },
+    {
+      "kind": "libc_dependency",
+      "symbol": "__strlen_chk",
+      "semantics": "NUL must occur strictly within object bound; otherwise stop"
+    },
+    {
+      "kind": "libc_dependency",
+      "symbol": "memchr",
+      "semantics": "unsigned-byte search over exactly n bytes"
+    },
+    {
+      "kind": "libc_dependency",
+      "symbol": "__errno",
+      "semantics": "isolated single-thread errno int storage"
+    },
+    {
+      "kind": "libc_dependency",
+      "symbol": "strtol",
+      "semantics": "base10 signed64 prefix/endptr; overflow clamps and sets ERANGE",
+      "unsupported": "other bases and locale-dependent input"
+    },
+    {
+      "kind": "libc_dependency",
+      "symbol": "__vsnprintf_chk",
+      "semantics": "exact tinyxml2 Error/ID/line diagnostic format; AArch64 va_list",
+      "unsupported": "every other format string"
+    },
+    {
+      "kind": "libc_dependency",
+      "symbol": "isspace",
+      "semantics": "C-locale ASCII whitespace membership; EOF false"
+    },
+    {
+      "kind": "libc_dependency",
+      "symbol": "isalpha",
+      "semantics": "C-locale ASCII alphabet membership; EOF false"
+    },
+    {
+      "kind": "libc_dependency",
+      "symbol": "sscanf",
+      "semantics": "exact %d ASCII decimal prefix, signed32 out pointer",
+      "unsupported": "all other formats and out-of-range conversion"
+    },
+    {
+      "kind": "io_dependency_injection",
+      "native_getter_va": "0xb9747c",
+      "vtable_offset": "0x20",
+      "xml_policy": "unchanged manifest-only rb reads",
+      "json_policy": "exact registered attributed/player/<content_sha256>.json path; text mode r; no host file read",
+      "source_sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0"
+    },
+    {
+      "kind": "libc_dependency",
+      "symbol": "memcmp",
+      "maximum_bytes": 1000000,
+      "semantics": "bounded bytewise comparison without NUL termination; first unequal unsigned-byte difference",
+      "source_sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0"
+    },
+    {
+      "kind": "libc_dependency",
+      "symbol": "realloc",
+      "maximum_bytes": 1000000,
+      "semantics": "new allocation and min(old allocation size,new size) byte copy; known live base pointers only; size zero frees",
+      "source_sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0"
+    },
+    {
+      "kind": "abi_bootstrap",
+      "function_va": "0xa2fc54",
+      "object": "_ZZN13ConfigManager8instanceEvE9_instance",
+      "guard": "_ZGVZN13ConfigManager8instanceEvE9_instance",
+      "reason": "native constructor executed once in isolated address space"
+    },
+    {
+      "kind": "abi_bootstrap",
+      "function_va": "0x9d51d0",
+      "object": "_ZZN8CardPool8instanceEvE9_instance",
+      "guard": "_ZGVZN8CardPool8instanceEvE9_instance",
+      "reason": "native CardPool constructor before native XML load"
+    }
+  ],
+  "new_dependency_policy": {
+    "fileutils": "manifest XML rb unchanged; registered attributed/player/<sha256>.json bytes r only; no arbitrary host file reads",
+    "memcmp": "bounded1MB unsigned byte comparison, no NUL stopping",
+    "realloc": "bounded1MB; owned live allocation base only; new allocation and byte-copy min(old tracked allocation size,new size); size0 frees; unknown/freed fails closed",
+    "native_effect_or_parser_replacement": false
+  },
+  "validation": {
+    "unit_tests": 6,
+    "native_integration_tests": 4,
+    "total_passed": 10,
+    "skipped": 0,
+    "command": "python -X utf8 -m unittest discover -s tests -p test_native_player.py -v",
+    "requires": "SANGUO_NATIVE_LIBRARY plus optional Unicorn/pyelftools paths",
+    "log": {
+      "path": "outputs/native-player-final-tests002.log",
+      "bytes": 1811,
+      "sha256": "902cb02ab160ae997fac83e42213722b4f73beb4457c453392bca07be5a22731"
+    },
+    "summary": {
+      "path": "outputs/native-player-20261031/final-tests002/summary.json",
+      "bytes": 853,
+      "sha256": "20549f611511a9315a5fb5de9f008125adef7cb605ba9450260404c117e9c34b"
+    },
+    "captures": [
+      {
+        "case": "battle-replay",
+        "path": "outputs/native-player-20261031/final-tests002/battle-replay.json.gz",
+        "bytes": 10361,
+        "sha256": "6e3b90c6f655eca2db4a33ca0f15f87effd8535f99c03be00139ca19c3d3846c"
+      },
+      {
+        "case": "equipment-skin-uid",
+        "path": "outputs/native-player-20261031/final-tests002/equipment-skin-uid.json.gz",
+        "bytes": 7216,
+        "sha256": "624997357fed4203daa49d7d96adb1ddc632ce08dc4ae806041223c70fc12318"
+      },
+      {
+        "case": "constructor-modes",
+        "path": "outputs/native-player-20261031/final-tests002/constructor-modes.json.gz",
+        "bytes": 6755,
+        "sha256": "b399a91778354d06f035530642b25d12ab0e68d54bc4ff98546ebdf0fea7a22d"
+      }
+    ],
+    "earlier_successful_probe": {
+      "path": "outputs/native-player-20261031/json-probe003/result.json",
+      "bytes": 276045,
+      "sha256": "4eabe43323928072f1128fb09e4b78549255f4184a2d555e56fabd177a4c7aaf"
+    }
+  },
+  "preserved_failures": [
+    {
+      "reason": "original XML-only provider rejected native JSON text mode r",
+      "artifact": {
+        "path": "outputs/native-player-20261031/json-probe001/failure.json",
+        "bytes": 1421,
+        "sha256": "003b15ffee5f2b3e0dcdbd756c52e3480ebab8ed98da69a0cbda23ff5782a752"
+      }
+    },
+    {
+      "reason": "original RapidJSON parser called unimplemented realloc; no Card/battle accepted",
+      "artifact": {
+        "path": "outputs/native-player-20261031/json-probe002/failure.json",
+        "bytes": 1859,
+        "sha256": "176fd28419ecbd92fc64275d026df40d1b986d61fc3d4ff279b3f7205db90fad"
+      }
+    }
+  ],
+  "limits": [
+    "No keys are inferred from a card name, current UI HP or another instance.",
+    "Full player preplaced extra_cards are blocked because frozen addExtraCard only carries six fields.",
+    "Equipment identity presence checks do not replace LoadoutModel, server acceptance or ownership checks.",
+    "Anonymized player snapshots require the caller to replace UID with an anonymous ordinal; this module does not perform account collection or UID anonymization.",
+    "bless/locked/lucky are preserved without inventing effects from their names.",
+    "True/carryover constructor mode is inspected explicitly, but upstream mode-specific producer and full battle initialization are not established here.",
+    "Public tests and receipts contain complete artificial fixtures, not collected account data."
+  ]
+}

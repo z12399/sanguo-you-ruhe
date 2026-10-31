@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "kind": "fixed_read_only_memory_channel_validation",
+  "collected_at": "2026-10-31",
+  "scope": "Fixed research AVD/package only; binary code reads, no inventory or UID collection",
+  "source_sha256": {
+    "tools/android-readonly-memory/reader.c": "e2177df9a5cde660624ef8fc39293c9478b690adca9c5ad236aae7e46e8a6076",
+    "tools/android-readonly-memory/build.ps1": "598609c6c0c52007e6100b00aae76e9687d3d64143f38f1d5fff7175be3eb183",
+    "src/sanguo/read_only_memory.py": "82c2247d2438a06d7b7867b312728e9686e24257610f2ce59309f0dd7e0d2e1c",
+    "tests/test_read_only_memory.py": "aa4eced01a3099f5dd045ea6609def76ac70ad4298b8a83355b7bd08184ec22c"
+  },
+  "helper": {
+    "binary_sha256": "af71bcbd11d40d4d765a26524bef197c639657ed8126c46b9075715e23d321b1",
+    "bytes": 9200,
+    "machine": "EM_X86_64",
+    "target": "x86_64-linux-android30",
+    "remote_sha_matches_local": true,
+    "undefined_imports": [
+      "__cxa_atexit",
+      "__errno",
+      "__libc_init",
+      "__register_atfork",
+      "__stack_chk_fail",
+      "close",
+      "free",
+      "malloc",
+      "open",
+      "pread",
+      "read",
+      "snprintf",
+      "strrchr",
+      "strtoul",
+      "strtoull",
+      "write"
+    ],
+    "mem_open_mode": "O_RDONLY|O_CLOEXEC",
+    "network_in_helper": false,
+    "pid_identity": "Exact cmdline first string plus before/after starttime; rejects PID reuse"
+  },
+  "transport": {
+    "metadata": "Fixed CLI argv;127.0.0.1:5037;emulator-5582/SanguoResearch11/org.longs.cardgame.google",
+    "data": "Localhost ADB smart socket; fixed transport+exec helper; TCP_NODELAY",
+    "requested_exec_out_pipes_not_used": "Observed Windows exec-out stdout-only; shell stdin changes LF and stops at0x1a. No protocol weakening; uses raw ADB service directly.",
+    "helper_protocol": "SGR1 then LEu64/u32 requests; LEi32errno/u32returned replies;1..1MiB",
+    "deadline_seconds": 25,
+    "scope": "Host socket only loopback127.0.0.1:5037; no arbitrary target/network/command API"
+  },
+  "validation": {
+    "mock_tests": 11,
+    "mock_status": "passed",
+    "guard_cases": [
+      {
+        "case": "missing_pid",
+        "exit_code": 64,
+        "no_magic_or_data": true
+      },
+      {
+        "case": "nonnumeric_pid",
+        "exit_code": 64,
+        "no_magic_or_data": true
+      },
+      {
+        "case": "other_package",
+        "exit_code": 65,
+        "no_magic_or_data": true
+      }
+    ],
+    "getter_va": "0x9d341c",
+    "getter_bytes": 20,
+    "getter_sha256": "197cb7478e05e77ee20d4f3401e94777b41c6390f4b237a000f5ac2816410a7f",
+    "persistent_hash_matches": 100,
+    "spawn_reference_hash_matches": 3,
+    "context_closed_after_test": true,
+    "persistent_median_ms": 0.8384500106330961,
+    "spawn_median_ms": 51.5261999971699
+  },
+  "privacy": {
+    "contains_runtime_addresses": false,
+    "contains_pid": false,
+    "contains_UIDs": false,
+    "raw_receipts_local_only": "outputs/android-readonly-memory/",
+    "read_inventory": false
+  },
+  "limitations": [
+    "Maps snapshot is not an atomic/fresh-per-read OS protection map; new mappings require explicit new binding.",
+    "Process may change state during sequential preads; snapshot decoder must independently detect torn windows.",
+    "Performance is one AVD and20-byte code reads only.",
+    "The helper does not supply OS read permission or attach/debug/modify the game."
+  ]
+}

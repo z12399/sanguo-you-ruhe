@@ -51,3 +51,15 @@ docs/full-model-contract.md text eol=lf
 src/sanguo/*.py text eol=lf
 tests/test_*.py text eol=lf
 pyproject.toml text eol=lf
+
+# Live acquisition receipts and local helper sources retain reviewed bytes.
+evidence/live-*.json -text whitespace=cr-at-eol
+evidence/owned-*.json -text whitespace=cr-at-eol
+evidence/read-only-*.json -text whitespace=cr-at-eol
+docs/live-*.md text eol=lf
+docs/owned-*.md text eol=lf
+docs/read-only-*.md text eol=lf
+tools/android-readonly-memory/* text eol=lf
+# Earlier Replay decoder receipts bind these original CRLF bytes.
+src/sanguo/live_replay_snapshot.py -text whitespace=cr-at-eol
+docs/live-replay-snapshot.md -text whitespace=cr-at-eol

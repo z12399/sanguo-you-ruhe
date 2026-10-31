@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "kind": "full_model_complete_input_and_first_live_calibration_integration",
+  "acquired_at_utc": "2026-10-31T11:55:06.100513+00:00",
+  "status": "coherent_batch_passed_full_goal_still_active",
+  "full_game_model_complete": false,
+  "final_independent_acceptance_completed": false,
+  "base_commit": "dbc005cec32e0d265300479be4f145ecbfe97e6a",
+  "scope": {
+    "native_library_release": "Google Android0.43.3/102",
+    "live_login_ui_release": "0.43.3.18",
+    "server": 28,
+    "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "manifest": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    "formal_data_counts_unchanged": {
+      "sources": 129,
+      "claims": 226,
+      "rules_unknown": 29,
+      "observations": 6
+    }
+  },
+  "frozen_core_unchanged": {
+    "src/sanguo/native_battle.py": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+    "src/sanguo/native_oracle.py": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2",
+    "src/sanguo/encounter_model.py": "af58ea78d15660cefa32bfa960fa4cda4bea5abb3081c2b471c8b11e8d845733"
+  },
+  "implementation": [
+    {
+      "file": "src/sanguo/native_player.py",
+      "bytes": 17030,
+      "sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0"
+    },
+    {
+      "file": "src/sanguo/native_response.py",
+      "bytes": 28586,
+      "sha256": "142fdd8a380dba81214f22cdc668fe4e1acfed13c2611d1f56d9c7a438a080d9"
+    },
+    {
+      "file": "src/sanguo/native_replay.py",
+      "bytes": 27653,
+      "sha256": "273541f051d2a3d1c3bce2ff83966fa092a7d22bfc66c286bd6c2acdeb1dc75b"
+    },
+    {
+      "file": "src/sanguo/deck_constraints.py",
+      "bytes": 20198,
+      "sha256": "1ef3d156a0112b92ed5c2f365dcdb3c35f3709fceaed809f97d8ed7eca466e1d"
+    },
+    {
+      "file": "src/sanguo/owned_roster.py",
+      "bytes": 9874,
+      "sha256": "63d38744721471a3e6f4b89941b9c48fc4fe109da287ea33d6ce711fded001c8"
+    },
+    {
+      "file": "src/sanguo/live_battle_snapshot.py",
+      "bytes": 18077,
+      "sha256": "f788b3664dba15242e24b77edcceb0ff57b4c5db83670d851a56b5f38a5aa7e3"
+    },
+    {
+      "file": "src/sanguo/live_replay_snapshot.py",
+      "bytes": 18350,
+      "sha256": "bb0d6128c71c42cb1b4c2a984e2217d2bdb42856c70b83a019d43e1a16d25afb"
+    },
+    {
+      "file": "src/sanguo/read_only_memory.py",
+      "bytes": 15578,
+      "sha256": "ab834ea7d27875f9be953e768722816a0bda1e3799b31ff1614ffecc28b45ac6"
+    }
+  ],
+  "tests": [
+    {
+      "file": "tests/test_native_player.py",
+      "bytes": 10340,
+      "sha256": "c5ecec9ff5f9f8916f4389ca43d20fb3a4e085e9148f5086e1a27c1a4e5a3aae"
+    },
+    {
+      "file": "tests/test_native_response.py",
+      "bytes": 12267,
+      "sha256": "7982b6f592392ae5bd70e2dd7fb3e088dc4eed924b0678ea5083ba7c561a025e"
+    },
+    {
+      "file": "tests/test_native_replay.py",
+      "bytes": 14030,
+      "sha256": "8ccbc84f1e7f208ee7c24e239384b7cd8bf1e5a1cb8f21076ae8bcaeb4b4db59"
+    },
+    {
+      "file": "tests/test_deck_constraints.py",
+      "bytes": 11122,
+      "sha256": "bb68309c1b1033204031e847aadccc0959caf5f1b488fc928381fcb782a89bd0"
+    },
+    {
+      "file": "tests/test_owned_roster.py",
+      "bytes": 4767,
+      "sha256": "cf9638b8afd078a507773dc296b5ad9874da764f256bdcf6b654324fb54934db"
+    },
+    {
+      "file": "tests/test_live_battle_snapshot.py",
+      "bytes": 20033,
+      "sha256": "cea49c768e9fa99454048a9005c08871f8b835647117074de418b4333b9d767d"
+    },
+    {
+      "file": "tests/test_live_replay_snapshot.py",
+      "bytes": 13610,
+      "sha256": "3c44336e80c47aa3ccfcb2abdccd6769ceb2712d20a7c86a68d900fa36cf94f8"
+    },
+    {
+      "file": "tests/test_read_only_memory.py",
+      "bytes": 13513,
+      "sha256": "4b138b6132ad394134d231d03e914cbfea13b68a6837686186c9bad6981c572d"
+    }
+  ],
+  "helper_sources": [
+    {
+      "file": "tools/android-readonly-memory/reader.c",
+      "bytes": 5976,
+      "sha256": "e2177df9a5cde660624ef8fc39293c9478b690adca9c5ad236aae7e46e8a6076"
+    },
+    {
+      "file": "tools/android-readonly-memory/build.ps1",
+      "bytes": 3216,
+      "sha256": "6289398881d7efda03a89ab6555bf79afd1ceda7cf9815f15f314c97f0f52bac"
+    }
+  ],
+  "evidence": [
+    {
+      "file": "evidence/native-player-initialization-0433-20261031.json",
+      "bytes": 25748,
+      "sha256": "019d22e58db921aeb47a79029a3c89d5b986617f9706372880c7277d004f6f17"
+    },
+    {
+      "file": "evidence/native-response-producer-0433-20261031.json",
+      "bytes": 179225,
+      "sha256": "6131a14e4cab81730c9cc0ed8d2b681b4deac0a71ae1066f45cf12426834226a"
+    },
+    {
+      "file": "evidence/native-response-finite-0433-20261031.json",
+      "bytes": 119786,
+      "sha256": "b715c1d5f24e52050f5f6758c7384cc99dbdd46dae3526fbf9554a7a06c30059"
+    },
+    {
+      "file": "evidence/native-replay-0433-20261031.json",
+      "bytes": 30208,
+      "sha256": "4d0b4c7d38225113fdd02fe82b948aee99280ab638473ad8722046f26d531798"
+    },
+    {
+      "file": "evidence/native-deck-constraints-0433-20261031.json",
+      "bytes": 42901,
+      "sha256": "9a785c5d9e3bd4135249e47ec6afe7635fb3ddd8ef3899894153fa1616416dbd"
+    },
+    {
+      "file": "evidence/native-deck-cost-loading-0433-20261031.json",
+      "bytes": 6524,
+      "sha256": "a5d7be1b055ad1e86b3bb25b17a8ae6a0db6f103cd4512a6ac36f4aa1e5201dd"
+    },
+    {
+      "file": "evidence/native-deck-cost-recheck-0433-20261031.json",
+      "bytes": 28514,
+      "sha256": "48b635b47719cdec972d2de64db2290f3fbb9adee037c2915faf7b31cfe2e1d0"
+    },
+    {
+      "file": "evidence/native-live-structure-0433-20261031.json",
+      "bytes": 23205,
+      "sha256": "c98ebe3bb51f3a51885240740eaa682469fd1baca714c14954412824fdf6d28d"
+    },
+    {
+      "file": "evidence/native-live-battle-locator-v2-20261031.json",
+      "bytes": 11332,
+      "sha256": "4dbe880ee529bb8b51650e1fead359194099a15eece37cce3a16ca148ae4cbbc"
+    },
+    {
+      "file": "evidence/native-live-replay-source-0433-20261031.json",
+      "bytes": 14083,
+      "sha256": "4bf0687693de81ce8a914d94e32308e7103e3bdc73180a789e47c37a1e942fef"
+    },
+    {
+      "file": "evidence/native-live-replay-metadata-0433-20261031.json",
+      "bytes": 5695,
+      "sha256": "26a7b880ab112e97cebcd1217aac39a6ed0606fe5abf9c5c57467b75abfa7927"
+    },
+    {
+      "file": "evidence/native-live-replay-check-20261031.json",
+      "bytes": 11007,
+      "sha256": "27051357c2657c0a61a8aa413835efd9be30ab162d2d59687fd38a540e7b1498"
+    },
+    {
+      "file": "evidence/native-live-replay-check-v2-20261031.json",
+      "bytes": 12701,
+      "sha256": "29878396ca2e17a82d0dbbcee291616020aa5fcff3a8f638ab82db375e2b7ae8"
+    },
+    {
+      "file": "evidence/read-only-memory-channel-20261031.json",
+      "bytes": 3384,
+      "sha256": "e7b18dbfe80b1fab6af413e18568e2cf391d339c2ebf1368a8599f0fae43d91b"
+    },
+    {
+      "file": "evidence/read-only-memory-channel-v2-20261031.json",
+      "bytes": 4305,
+      "sha256": "9d295de491101626339039069ffc127473526145749681bd057101a6ff202f0a"
+    },
+    {
+      "file": "evidence/owned-roster-native-20261031.json",
+      "bytes": 12752,
+      "sha256": "dac0066fde32e0e91469443c34826400e26c1f0316aa7bd53be8c68b1b0faacc"
+    },
+    {
+      "file": "evidence/live-active-config-match-20261031.json",
+      "bytes": 9008,
+      "sha256": "557dfc796fbe5dac0fd89db2ed26f03c0f96d33387213a3a2dadf023b421daea"
+    },
+    {
+      "file": "evidence/live-boss-trial001-calibration-20261031.json",
+      "bytes": 11074,
+      "sha256": "a244eb3c5095fb68f2883c8ef2cf0fda3d1100c612692398f1b5468f09a1b647"
+    },
+    {
+      "file": "evidence/native-boss-score-display-0433-20261031.json",
+      "bytes": 28734,
+      "sha256": "3c4f825a3eb43a38731a2d977676fe3566f24fa0490eda0352438b98ec89fc2d"
+    }
+  ],
+  "model_artifacts": [
+    {
+      "file": "models/owned-roster-20261031.json",
+      "bytes": 391171,
+      "sha256": "30a6e4b5a763c3becaa81de5262899ed104b1d0fc57137b8d74f18c10be571b6"
+    },
+    {
+      "file": "models/owned-roster-resolved-20261031.json",
+      "bytes": 505202,
+      "sha256": "d580c0ac811f213018a2edb5753edc9c4563490db6430ba1d41179eedc9a9d6a"
+    },
+    {
+      "file": "models/native-live-boss-trial001-20261031.json",
+      "bytes": 11119,
+      "sha256": "fa2efbbe8af2c6e87b3a0f338d90a396c1080909bccdcb71fef24d5f8663e85f"
+    }
+  ],
+  "validation_batches": [
+    {
+      "module": "native_player",
+      "passed_test_methods": 10,
+      "native_test_methods": 4,
+      "same_frozen_source": true
+    },
+    {
+      "module": "native_response_finite",
+      "passed_test_methods": 11,
+      "completed_battles": 22,
+      "nonfinite_negative_bodies": 12
+    },
+    {
+      "module": "native_replay",
+      "passed_test_methods": 11,
+      "completed_artificial_battles": 6,
+      "exact_battle_checkpoint_replays": 6
+    },
+    {
+      "module": "deck_constraints",
+      "pure_test_methods_passed": 12,
+      "corrected_original_native_cost_cases_passed": 30,
+      "limits": "Full CommonConfig loader unsupported; source-derived effective numeric fixture explicitly isolated."
+    },
+    {
+      "module": "live_battle_snapshot_v2",
+      "mock_tests_passed": 19,
+      "actual_initial_state_exact_comparison": 1,
+      "limits": "Shared decoded fields only; not entire battle VM."
+    },
+    {
+      "module": "live_replay_snapshot",
+      "mock_tests_passed": 13,
+      "actual_initial_and_end_source_captures_completed": true
+    },
+    {
+      "module": "read_only_memory_v2",
+      "mock_tests_passed": 13,
+      "fresh_session_code_hash_matches": 10,
+      "limits": "v1 actual acquisitions are not relabelled as v2 sessions."
+    },
+    {
+      "module": "owned_roster_v2",
+      "pure_tests_passed": 7,
+      "unchanged_anonymous327_input_rebuild": true,
+      "native_initializations_in_preserved_v1_batch": 327,
+      "complete_battles_for_each_owned_card_claimed": false
+    }
+  ],
+  "batch_file_check": {
+    "file": "outputs/continuous-model-20261031/batch-file-check002.json",
+    "bytes": 10133,
+    "sha256": "3f4893295da050dc4d4861b538a27bd78827811e9f994ea92caffc7255eab716"
+  },
+  "verification_policy": "Per-module frozen runs and justified revision regressions, not one newly executed aggregate suite; unchanged333+29 earlier tests not repeated.",
+  "actual_live_case": {
+    "case_count": 1,
+    "original_native_microsteps": 515,
+    "early_all_decoded_fields_equal": true,
+    "end_sequence_visible_constraints_match": true,
+    "complete_terminal_live_memory_equality": false,
+    "server_damage_to_score_formula_verified": false,
+    "held_out_second_live_battle_complete": false
+  },
+  "independent_reviews": [
+    {
+      "reviewer": "executable_roster",
+      "scope": "Replay implementation peer review and read-only channel P2 review; independent public327/config evidence audit."
+    },
+    {
+      "reviewer": "runtime_mechanics",
+      "scope": "Replay MRO/full64B/twoBP pointers/Special/command ABI; NaN input; deck cost; UID0 issue and v2 fix;43 public refs; score/display original code."
+    },
+    {
+      "reviewer": "model_search",
+      "scope": "Independent first-live evidence/state/hash/privacy review;415s versus420/425s source correction applied."
+    }
+  ],
+  "preserved_corrections": [
+    "Nonfinite wire float false-success rejected and original source retained.",
+    "InscriptionCost XML L9 not consumed by original loader; BSS zero kept without writing ninth slot.",
+    "Zero owned UID sentinel rejected; old327 model retains original builder source and native result provenance.",
+    "Read-only session verifies fixed helper hash and absolute raw-setup deadline; old sources/receipts retained.",
+    "415s unobscured card observations distinguished from420/425s reward overlay; original draft hash retained.",
+    "Full-decode exit0 retains seven DTS warnings; empty-stderr assertion failure not hidden."
+  ],
+  "resource_effect": {
+    "trials_used": 1,
+    "formal_attempts_used": 0,
+    "yuanbao_spent": 0,
+    "cards_decomposed": 0,
+    "existing_inscriptions_changed": false,
+    "real_money_spent": 0
+  },
+  "remaining_work": [
+    "Pre-registered held-out live battle and per-event constraints.",
+    "Other mode/producer input closures, carryover routes and unrepresented fields.",
+    "Uncovered effect/interaction and legal loadout branch regressions.",
+    "Server score formula remains Unknown; do not substitute raw HP difference or inverse UI base.",
+    "Final independent full-contract review before combination recommendations."
+  ],
+  "continuous_work": {
+    "half_hour_automation_deleted": true,
+    "active_goal_continues": true,
+    "new_schedule_created": false
+  },
+  "privacy_validation": {
+    "file": "outputs/continuous-model-20261031/privacy-final001.json",
+    "bytes": 195,
+    "sha256": "df894341b1f2036cafcde31fb97fa40e24e651aef7594430983e26975e90aacb",
+    "credentials_role_and327_original_UID_matches": 0,
+    "repository_reference_exception_only": true,
+    "secret_values_printed": false
+  },
+  "batch_file_check_scope": "Before this integration receipt and final cross-reference footer additions; implementation/test/model hashes remain the frozen values above."
+}

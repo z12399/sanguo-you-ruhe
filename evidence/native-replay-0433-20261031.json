@@ -1,0 +1,769 @@
+{
+  "schema_version": "1.0",
+  "id": "evidence:native-initial-replay-google-0433-20261031",
+  "kind": "original_replay_json_to_complete_initial_battle",
+  "collected_date": "2026-10-31",
+  "status": "code_derived_and_native_executed_not_live",
+  "scope": {
+    "platform": "Google Android arm64",
+    "native_release": "0.43.3/102",
+    "configuration": "runtime cache overlay candidate",
+    "live_battle_verified": false,
+    "server_equivalence_verified": false,
+    "account_or_process_operations": false,
+    "all_input_fixtures_artificial": true,
+    "full_current_state_checkpoint": false
+  },
+  "library": {
+    "name": "libMyGame.so",
+    "bytes": 19307264,
+    "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "external_locator": "E:\\sanguo-you-ruhe-local\\apk-resources\\native-static-20261031-2m6aobg0\\libMyGame.so"
+  },
+  "configuration_manifest": {
+    "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+    "bytes": 31908,
+    "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+  },
+  "frozen_sources_unchanged": {
+    "src/sanguo/native_battle.py": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+    "src/sanguo/native_oracle.py": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2",
+    "src/sanguo/native_player.py": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0",
+    "src/sanguo/native_boss.py": "60f045d298fe1332a5ea5f904f0725bbc85ded4622851970eaf7c99734532c6a"
+  },
+  "implementation": {
+    "source": {
+      "file": "src/sanguo/native_replay.py",
+      "bytes": 27653,
+      "sha256": "273541f051d2a3d1c3bce2ff83966fa092a7d22bfc66c286bd6c2acdeb1dc75b"
+    },
+    "tests": {
+      "file": "tests/test_native_replay.py",
+      "bytes": 14030,
+      "sha256": "8ccbc84f1e7f208ee7c24e239384b7cd8bf1e5a1cb8f21076ae8bcaeb4b4db59"
+    },
+    "documentation": {
+      "file": "docs/native-replay.md",
+      "bytes": 7334,
+      "sha256": "0e1134dba0c657ca161a0b893bbf6336a74523d74f2677f3406df049e9ac3b2a"
+    }
+  },
+  "functions": [
+    {
+      "symbol": "BattleReplay::BattleReplay()",
+      "va": "0x75dfd4",
+      "size_bytes": 496,
+      "file_offset": 7725012,
+      "sha256": "73154586e3a9f8b27ceb41f0e5d32b02f965bdfd787b5b4fdf91bf2a5dccfdde"
+    },
+    {
+      "symbol": "BattleReplay::createToJson(rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>, rapidjson::CrtAllocator>&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&) const",
+      "va": "0x9cf8c4",
+      "size_bytes": 764,
+      "file_offset": 10287300,
+      "sha256": "5d6da66aef1f5d096fa99ae0f189f0b534482f758b5de4dd7d709db0b5abb004"
+    },
+    {
+      "symbol": "BattleReplay::parseFromJson(rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>, rapidjson::CrtAllocator> const&)",
+      "va": "0x9cfbc0",
+      "size_bytes": 2208,
+      "file_offset": 10288064,
+      "sha256": "05b7cd1c03cc33b38c4ed34a8e8e0238c77c05328bf284280cb93845ad98557a"
+    },
+    {
+      "symbol": "BattlePlayerInfo::createToJson(rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&) const",
+      "va": "0x9d95e0",
+      "size_bytes": 1152,
+      "file_offset": 10327520,
+      "sha256": "1833cd43923f26cb027ad7b0a27328d80b3bbea1d73ab4dc573fb976226657ef"
+    },
+    {
+      "symbol": "BattlePlayerInfo::parseFromJson(rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> const&)",
+      "va": "0x9d9a60",
+      "size_bytes": 3128,
+      "file_offset": 10328672,
+      "sha256": "791e17187e383d8ce9571c011c5b1e1f59a823ea9cf5e0f7bbd50061a4fa2cf6"
+    },
+    {
+      "symbol": "Card::parseFromJson(rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> const&)",
+      "va": "0x9d40d8",
+      "size_bytes": 4196,
+      "file_offset": 10305752,
+      "sha256": "216282839158618a33b8936ad9f14444dca039de6a4534831f6c6e5526ee54fb"
+    },
+    {
+      "symbol": "Strategy::createToJson(rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&) const",
+      "va": "0xa518dc",
+      "size_bytes": 508,
+      "file_offset": 10819804,
+      "sha256": "200393dede49ebae00c87b7706d6afc8619a6028f359e01ced74c2c5d6717235"
+    },
+    {
+      "symbol": "Strategy::parseFromJson(rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> const&)",
+      "va": "0xa51ad8",
+      "size_bytes": 1516,
+      "file_offset": 10820312,
+      "sha256": "fd133cd838dcd09fda8eb6b5df3d849381fb8f0d7cedf47914ca7f769a3027e9"
+    },
+    {
+      "symbol": "BattleRandInfo::createToJson(rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&) const",
+      "va": "0xa525f0",
+      "size_bytes": 356,
+      "file_offset": 10823152,
+      "sha256": "fc13d1edbed941eae0608580e9f75659ee586db44341c1ef3f42eb128ad4e933"
+    },
+    {
+      "symbol": "BattleRandInfo::parseFromJson(rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> const&)",
+      "va": "0xa52754",
+      "size_bytes": 784,
+      "file_offset": 10823508,
+      "sha256": "a4a21bd251d76c83931aebdd26d13c51592bdadfdc673abffe56e6cb265ef8fe"
+    },
+    {
+      "symbol": "BattleSpecialInfo::createToJson(rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&) const",
+      "va": "0xa145a4",
+      "size_bytes": 580,
+      "file_offset": 10569124,
+      "sha256": "0a63ebd86d37a2694c42cde3d7433d0f7ad84d6c902d49ebc6de61a45fecb6f6"
+    },
+    {
+      "symbol": "BattleSpecialInfo::parseFromJson(rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> const&)",
+      "va": "0xa147e8",
+      "size_bytes": 1420,
+      "file_offset": 10569704,
+      "sha256": "9e2892cb6509f601ec460eb5a536ac252e640204de8d993b08227061aac49565"
+    },
+    {
+      "symbol": "ExtraCard::createToJson(rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&) const",
+      "va": "0xa12580",
+      "size_bytes": 596,
+      "file_offset": 10560896,
+      "sha256": "dcde39a8cf938deabb3e2a6a6c28733a9eba7d657622d0476c0bdd8dad572aec"
+    },
+    {
+      "symbol": "ExtraCard::parseFromJson(rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> const&)",
+      "va": "0xa127d4",
+      "size_bytes": 2164,
+      "file_offset": 10561492,
+      "sha256": "cd72171872f2c0a031e0bac3003e3921e8fdc4ff426c7194189d3500de828377"
+    },
+    {
+      "symbol": "VictoryCondition::createToJson(rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&) const",
+      "va": "0xa13170",
+      "size_bytes": 308,
+      "file_offset": 10563952,
+      "sha256": "15acf5bf3009c4a7f7bc256a18e6c912d894c4238f4370d5c9d460d05e25bdf3"
+    },
+    {
+      "symbol": "VictoryCondition::parseFromJson(rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> const&)",
+      "va": "0xa132a4",
+      "size_bytes": 960,
+      "file_offset": 10564260,
+      "sha256": "ca83697396e97ba92044c440e03dc7cdee59c3ea933e98af633fc893d344f753"
+    },
+    {
+      "symbol": "DateTime::createToJson(rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>&, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>&) const",
+      "va": "0xa9ac38",
+      "size_bytes": 520,
+      "file_offset": 11119672,
+      "sha256": "f54a807a1c3b880cf29d859fe27f2688d6cb5e6d5617b41b9fa7be71335bdd63"
+    },
+    {
+      "symbol": "DateTime::parseFromJson(rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> const&)",
+      "va": "0xa9ae40",
+      "size_bytes": 1804,
+      "file_offset": 11120192,
+      "sha256": "85c33b2b232d40a288871ee3703b00bbffba77af3035cec12d314ea3d304fb3c"
+    },
+    {
+      "symbol": "BattleLogic::initPlayers(std::__ndk1::vector<Card, std::__ndk1::allocator<Card>> const&, std::__ndk1::vector<Card, std::__ndk1::allocator<Card>> const&, int, int, int)",
+      "va": "0x9d6c88",
+      "size_bytes": 224,
+      "file_offset": 10316936,
+      "sha256": "40ae86beefeba939c4e335fc0ad3ed0c768c95274a7a34f9a1356f02834d498c"
+    },
+    {
+      "symbol": "BattleLogic::initPlayerInfos(BattlePlayerInfo*, BattlePlayerInfo*)",
+      "va": "0x9d6f98",
+      "size_bytes": 120,
+      "file_offset": 10317720,
+      "sha256": "dd48f2bec895bddb9525f930a4c50a2ee7e2314d903b0bda30c0d3c8d65c1541"
+    },
+    {
+      "symbol": "BattlePlayer::setStrategyCommand(std::__ndk1::list<int, std::__ndk1::allocator<int>>)",
+      "va": "0xa1064c",
+      "size_bytes": 204,
+      "file_offset": 10552908,
+      "sha256": "170ec102b746abd9f14ea52608939502488af72f6a1d896b9c3b226ce9178d42"
+    },
+    {
+      "symbol": "BattlePlayer::execStrategy(BattleLogic*)",
+      "va": "0xa0b328",
+      "size_bytes": 316,
+      "file_offset": 10531624,
+      "sha256": "2f3820d17810ed900464b9db362a7c41e14f11b1df09b2c03af4b62340dc5ebc"
+    },
+    {
+      "symbol": "CardBattleLayer::battleReplayStart()",
+      "va": "0x7c94ac",
+      "size_bytes": 3432,
+      "file_offset": 8164524,
+      "sha256": "fb8a0d18677cb8ce145a3622909e96f53260c9b5865136ae9ede5c2604c9f00c"
+    }
+  ],
+  "native_json_shape": {
+    "root": [
+      "playerinfodown",
+      "playerinfoup",
+      "randinfo",
+      "specialinfo",
+      "time",
+      "turnofstrategy"
+    ],
+    "BattlePlayerInfo": {
+      "name": "std::string+0",
+      "playerid": "i32+0x18; anonymized",
+      "level": "i32+0x1c",
+      "icon": "i32+0x20",
+      "hp": "i32+0x24",
+      "strategystartturn": "i32+0x28",
+      "serverid": "i32+0x2c; anonymized",
+      "strategy": "Strategy+0x30",
+      "card": "vector<Card>+0x48"
+    },
+    "Strategy": [
+      "uid",
+      "id",
+      "level",
+      "exp",
+      "locked"
+    ],
+    "Card": "all14 keys from evidence/native-player-initialization-0433-20261031.json",
+    "BattleRandInfo": [
+      "vectorrandom"
+    ],
+    "BattleSpecialInfo": [
+      "listextracard",
+      "listvictoryconditon"
+    ],
+    "ExtraCard": [
+      "downplayer",
+      "cardid",
+      "cardlevel",
+      "cardstar",
+      "cardins",
+      "cardrune",
+      "cardskin"
+    ],
+    "VictoryCondition": [
+      "downplayer",
+      "type",
+      "value"
+    ],
+    "DateTime": {
+      "keys": [
+        "year",
+        "month",
+        "day",
+        "hour",
+        "minute",
+        "second"
+      ],
+      "storage": "six signed16 at0,2,4,6,8,a",
+      "padding_0c_0f": "not an input field; not exported",
+      "calendar_validity_verified": false
+    },
+    "shape_evidence_status": "static native createToJson/parse binding; actual native parse executed; not a native JSON reserialization byte-roundtrip claim"
+  },
+  "observations": [
+    {
+      "id": "native:replay_original_json_parser",
+      "path": [
+        "registered attributed/replay content-addressed bytes",
+        "original CCComAttribute constructor/parse builds RapidJSON Document",
+        "BattleReplay.parseFromJson0x9cfbc0",
+        "BattlePlayerInfo.parseFromJson0x9d9a60",
+        "Card.parseFromJson0x9d40d8",
+        "all14 Card fields/BP six JSON fields and explicit raw+60/Strategy/RNG/Special/DateTime/list readback"
+      ],
+      "rapidjson_value_or_allocator_ABI_constructed_in_python": false,
+      "known_card_json_defaults_used": false
+    },
+    {
+      "id": "native:replay_full_card_initialization",
+      "normal_initializer_va": "0x9d6c88",
+      "player_info_initializer_va": "0x9d6f98",
+      "player_info_ABI": "(BattleLogic*, BattlePlayerInfo* down, BattlePlayerInfo* up)",
+      "both64byte_vectors_compared_before_original_initPlayers": true,
+      "both_full_BattleCard_identity_exp_evolve_checked_before_original_start": true,
+      "computed_AT_HP_skills_read_from_native": true,
+      "native_birth_stats_policy": "seven proven bool=false routes; raw JSON floats preserved separately; no UI/current-HP-as-base assumption",
+      "MRO": "NativeReplayBattle(NativePlayerBattle,NativeBossBattle); class-dispatched native core call supplemented by explicit full-player readbacks"
+    },
+    {
+      "id": "native:replay_command_consumer",
+      "UI_consumer": "CardBattleLayer.battleReplayStart0x7c94ac; source+0x128 copied to down iff nonempty",
+      "UI_count_check_va": "0x7c97bc",
+      "UI_setter_call_va": "0x7c983c",
+      "setter_va": "0xa1064c",
+      "setter_effect": "sets command mode+0x15a and copies full signed list to+0x170; source unchanged",
+      "exec_va": "0xa0b328",
+      "exec_policy": "strategy must exist and CD<=0; command-mode requires front==current internalTurn; then pop and exec. Empty source list retains auto mode.",
+      "python_command_scheduler": false,
+      "tested_command": [
+        5
+      ],
+      "observed_single_cast_internal_turn": 5
+    },
+    {
+      "id": "native:replay_unrepresented_fields",
+      "required_source_fields": [
+        "BP+0x60 per side",
+        "Card u16+0x3a per ordered Card",
+        "SpecialInfo Dialog",
+        "RNG position"
+      ],
+      "policy": "all required, source-known0 only; missing/nonzero blocked; native constructor/parser values rechecked rather than written to fake setters",
+      "example_unrepresented_defaults_not_account_facts": true
+    },
+    {
+      "id": "native:replay_identity_policy",
+      "live_bridge_source": "src/sanguo/live_replay_snapshot.py",
+      "Card_UID": "one shared down/up anonymous ordinal namespace;0 preserved",
+      "Strategy_UID": "separate ordinal namespace;0 preserved",
+      "BP_playerid_and_serverid": "separate anonymous ordinal namespaces;0 preserved",
+      "names": "caller-supplied anonymous labels; source names not read",
+      "raw_identifiers_or_pointer_hashes_used": false
+    }
+  ],
+  "validation": {
+    "total_test_methods": 11,
+    "pure_boundary_test_methods": 6,
+    "native_test_methods": 5,
+    "positive_completed_battle_cases": 6,
+    "exact_battle_checkpoint_replays": 6,
+    "configuration_checkpoint_full_rebuild_claimed": false,
+    "log": {
+      "file": "outputs/native-replay-final-tests002.log",
+      "bytes": 2087,
+      "sha256": "bb877034187245a83f637bd8514a864d38fae799e82fb49d3f13976c2e05f870"
+    },
+    "summary": {
+      "file": "outputs/native-replay-20261031/final-tests002/summary.json",
+      "bytes": 1949,
+      "sha256": "338646f64eaa3e60e458f570b103cdacff9f2a954fb77f47844b21949b5ca7d2"
+    },
+    "cases": [
+      {
+        "case": "two-sides",
+        "capture": {
+          "file": "outputs/native-replay-20261031/final-tests002/two-sides.json.gz",
+          "bytes": 13162,
+          "sha256": "5e30ba16d73e098b05d108a6c2967e878acb7ef3cd252259889ed3fb4ad0781d"
+        },
+        "microsteps": 65,
+        "battle_end": true,
+        "battle_checkpoint_replay_exact": true,
+        "configuration_checkpoint_reinitialization_tested": false,
+        "full_card_vector_readbacks": {
+          "down": {
+            "passed": true,
+            "card_count": 1,
+            "parsed_vector_sha256": "8391c8d57a9573a0960d4a9067b6d04481fdc28713f329dc3792558d8c84afe1",
+            "runtime_input_vector_sha256": "8391c8d57a9573a0960d4a9067b6d04481fdc28713f329dc3792558d8c84afe1"
+          },
+          "up": {
+            "passed": true,
+            "card_count": 1,
+            "parsed_vector_sha256": "074f96f689478241427fd980659fac9715f29dad485563d61401a1c790650b6b",
+            "runtime_input_vector_sha256": "074f96f689478241427fd980659fac9715f29dad485563d61401a1c790650b6b"
+          }
+        },
+        "source_json_all_field_readbacks_passed": true,
+        "down_command_mode": false,
+        "command_source": [],
+        "strategy_emissions": [
+          {
+            "strategy_id": 1,
+            "level": 45,
+            "turn_internal": 5,
+            "current_player": "0x20cf9d90"
+          }
+        ],
+        "boss_tuple": null,
+        "special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      {
+        "case": "strategy-command",
+        "capture": {
+          "file": "outputs/native-replay-20261031/final-tests002/strategy-command.json.gz",
+          "bytes": 13174,
+          "sha256": "173bc58f09cce05a6281d2bc99b7a2657c96c6caf862fb87cca5a003ceed7d20"
+        },
+        "microsteps": 65,
+        "battle_end": true,
+        "battle_checkpoint_replay_exact": true,
+        "configuration_checkpoint_reinitialization_tested": false,
+        "full_card_vector_readbacks": {
+          "down": {
+            "passed": true,
+            "card_count": 1,
+            "parsed_vector_sha256": "8391c8d57a9573a0960d4a9067b6d04481fdc28713f329dc3792558d8c84afe1",
+            "runtime_input_vector_sha256": "8391c8d57a9573a0960d4a9067b6d04481fdc28713f329dc3792558d8c84afe1"
+          },
+          "up": {
+            "passed": true,
+            "card_count": 1,
+            "parsed_vector_sha256": "074f96f689478241427fd980659fac9715f29dad485563d61401a1c790650b6b",
+            "runtime_input_vector_sha256": "074f96f689478241427fd980659fac9715f29dad485563d61401a1c790650b6b"
+          }
+        },
+        "source_json_all_field_readbacks_passed": true,
+        "down_command_mode": true,
+        "command_source": [
+          5
+        ],
+        "strategy_emissions": [
+          {
+            "strategy_id": 1,
+            "level": 45,
+            "turn_internal": 5,
+            "current_player": "0x20cf9db0"
+          }
+        ],
+        "boss_tuple": null,
+        "special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      {
+        "case": "empty-primary-special",
+        "capture": {
+          "file": "outputs/native-replay-20261031/final-tests002/empty-primary-special.json.gz",
+          "bytes": 12979,
+          "sha256": "5179959f942ceaca099fee1d9366d2fe60e9e3e6567a6c47314e5c2dc2392c71"
+        },
+        "microsteps": 59,
+        "battle_end": true,
+        "battle_checkpoint_replay_exact": true,
+        "configuration_checkpoint_reinitialization_tested": false,
+        "full_card_vector_readbacks": {
+          "down": {
+            "passed": true,
+            "card_count": 1,
+            "parsed_vector_sha256": "8391c8d57a9573a0960d4a9067b6d04481fdc28713f329dc3792558d8c84afe1",
+            "runtime_input_vector_sha256": "8391c8d57a9573a0960d4a9067b6d04481fdc28713f329dc3792558d8c84afe1"
+          },
+          "up": {
+            "passed": true,
+            "card_count": 0,
+            "parsed_vector_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "runtime_input_vector_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "source_json_all_field_readbacks_passed": true,
+        "down_command_mode": false,
+        "command_source": [],
+        "strategy_emissions": [
+          {
+            "strategy_id": 1,
+            "level": 45,
+            "turn_internal": 5,
+            "current_player": "0x20cf9d10"
+          }
+        ],
+        "boss_tuple": null,
+        "special_info": {
+          "dialog_id": 0,
+          "extra_cards": [
+            {
+              "down": false,
+              "card_id": 220,
+              "level": 70,
+              "stars": 3,
+              "blessing1": 0,
+              "blessing2": 0,
+              "skin": 0
+            }
+          ],
+          "victory_conditions": [
+            {
+              "down": false,
+              "type": 0,
+              "value": 0
+            }
+          ]
+        }
+      },
+      {
+        "case": "boss_start",
+        "capture": {
+          "file": "outputs/native-replay-20261031/final-tests002/boss_start.json.gz",
+          "bytes": 15328,
+          "sha256": "06bfed8958b6a5de155047fe68f3b782a5267e31c6221bf9013d0274bea1f044"
+        },
+        "microsteps": 65,
+        "battle_end": true,
+        "battle_checkpoint_replay_exact": true,
+        "configuration_checkpoint_reinitialization_tested": false,
+        "full_card_vector_readbacks": {
+          "down": {
+            "passed": true,
+            "card_count": 1,
+            "parsed_vector_sha256": "8391c8d57a9573a0960d4a9067b6d04481fdc28713f329dc3792558d8c84afe1",
+            "runtime_input_vector_sha256": "8391c8d57a9573a0960d4a9067b6d04481fdc28713f329dc3792558d8c84afe1"
+          },
+          "up": {
+            "passed": true,
+            "card_count": 2,
+            "parsed_vector_sha256": "699c0ac4835264567b8dfb1351cc9e1a8d69b7751fee96c753e8683e1749583f",
+            "runtime_input_vector_sha256": "699c0ac4835264567b8dfb1351cc9e1a8d69b7751fee96c753e8683e1749583f"
+          }
+        },
+        "source_json_all_field_readbacks_passed": true,
+        "down_command_mode": false,
+        "command_source": [],
+        "strategy_emissions": [
+          {
+            "strategy_id": 1,
+            "level": 45,
+            "turn_internal": 5,
+            "current_player": "0x20cfb300"
+          }
+        ],
+        "boss_tuple": {
+          "producer": "special_boss_response",
+          "response_fields": {
+            "0x14": 1,
+            "0x18": 7777
+          },
+          "expected_card_id": 592,
+          "input_source": {
+            "kind": "synthetic",
+            "description": "完整人工Replay fixture，沒有帳號或伺服器資料。"
+          },
+          "source_status": "explicit_input_not_independently_verified_server_response",
+          "native_tuple": {
+            "position": 1,
+            "nonnegative_gate": 7777,
+            "card_hp": 7777
+          },
+          "producer_code": {
+            "fields": [
+              "0x14",
+              "0x18"
+            ],
+            "tuple_fields": [
+              "0x14",
+              "0x18",
+              "0x18"
+            ],
+            "entry_va": "0x7c0a60",
+            "call_va": "0x7c0cbc"
+          }
+        },
+        "special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      {
+        "case": "guild_boss_start",
+        "capture": {
+          "file": "outputs/native-replay-20261031/final-tests002/guild_boss_start.json.gz",
+          "bytes": 15358,
+          "sha256": "38e1af267f1bfffdae680e0d68c07fc0e2051b14a47df9cb6608a88fd4489b27"
+        },
+        "microsteps": 65,
+        "battle_end": true,
+        "battle_checkpoint_replay_exact": true,
+        "configuration_checkpoint_reinitialization_tested": false,
+        "full_card_vector_readbacks": {
+          "down": {
+            "passed": true,
+            "card_count": 1,
+            "parsed_vector_sha256": "8391c8d57a9573a0960d4a9067b6d04481fdc28713f329dc3792558d8c84afe1",
+            "runtime_input_vector_sha256": "8391c8d57a9573a0960d4a9067b6d04481fdc28713f329dc3792558d8c84afe1"
+          },
+          "up": {
+            "passed": true,
+            "card_count": 2,
+            "parsed_vector_sha256": "699c0ac4835264567b8dfb1351cc9e1a8d69b7751fee96c753e8683e1749583f",
+            "runtime_input_vector_sha256": "699c0ac4835264567b8dfb1351cc9e1a8d69b7751fee96c753e8683e1749583f"
+          }
+        },
+        "source_json_all_field_readbacks_passed": true,
+        "down_command_mode": false,
+        "command_source": [],
+        "strategy_emissions": [
+          {
+            "strategy_id": 1,
+            "level": 45,
+            "turn_internal": 5,
+            "current_player": "0x20cfb300"
+          }
+        ],
+        "boss_tuple": {
+          "producer": "guild_boss_response",
+          "response_fields": {
+            "0x14": 1,
+            "0x27c": 9001,
+            "0x280": 7777
+          },
+          "expected_card_id": 592,
+          "input_source": {
+            "kind": "synthetic",
+            "description": "完整人工Replay fixture，沒有帳號或伺服器資料。"
+          },
+          "source_status": "explicit_input_not_independently_verified_server_response",
+          "native_tuple": {
+            "position": 1,
+            "nonnegative_gate": 9001,
+            "card_hp": 7777
+          },
+          "producer_code": {
+            "fields": [
+              "0x14",
+              "0x27c",
+              "0x280"
+            ],
+            "tuple_fields": [
+              "0x14",
+              "0x27c",
+              "0x280"
+            ],
+            "entry_va": "0x7c19c4",
+            "call_va": "0x7c1d14"
+          }
+        },
+        "special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      },
+      {
+        "case": "guild_instance_start",
+        "capture": {
+          "file": "outputs/native-replay-20261031/final-tests002/guild_instance_start.json.gz",
+          "bytes": 15355,
+          "sha256": "0a0c67a5d724ee97092797fed92e971a4e36c24fe1528b872197804659b9fda6"
+        },
+        "microsteps": 65,
+        "battle_end": true,
+        "battle_checkpoint_replay_exact": true,
+        "configuration_checkpoint_reinitialization_tested": false,
+        "full_card_vector_readbacks": {
+          "down": {
+            "passed": true,
+            "card_count": 1,
+            "parsed_vector_sha256": "8391c8d57a9573a0960d4a9067b6d04481fdc28713f329dc3792558d8c84afe1",
+            "runtime_input_vector_sha256": "8391c8d57a9573a0960d4a9067b6d04481fdc28713f329dc3792558d8c84afe1"
+          },
+          "up": {
+            "passed": true,
+            "card_count": 2,
+            "parsed_vector_sha256": "699c0ac4835264567b8dfb1351cc9e1a8d69b7751fee96c753e8683e1749583f",
+            "runtime_input_vector_sha256": "699c0ac4835264567b8dfb1351cc9e1a8d69b7751fee96c753e8683e1749583f"
+          }
+        },
+        "source_json_all_field_readbacks_passed": true,
+        "down_command_mode": false,
+        "command_source": [],
+        "strategy_emissions": [
+          {
+            "strategy_id": 1,
+            "level": 45,
+            "turn_internal": 5,
+            "current_player": "0x20cfb300"
+          }
+        ],
+        "boss_tuple": {
+          "producer": "guild_instance_response",
+          "response_fields": {
+            "0x14": 1,
+            "0x18": 9001,
+            "0x1c": 7777
+          },
+          "expected_card_id": 592,
+          "input_source": {
+            "kind": "synthetic",
+            "description": "完整人工Replay fixture，沒有帳號或伺服器資料。"
+          },
+          "source_status": "explicit_input_not_independently_verified_server_response",
+          "native_tuple": {
+            "position": 1,
+            "nonnegative_gate": 9001,
+            "card_hp": 7777
+          },
+          "producer_code": {
+            "fields": [
+              "0x14",
+              "0x18",
+              "0x1c"
+            ],
+            "tuple_fields": [
+              "0x14",
+              "0x18",
+              "0x1c"
+            ],
+            "entry_va": "0x7c87c0",
+            "call_va": "0x7c8a18"
+          }
+        },
+        "special_info": {
+          "dialog_id": 0,
+          "extra_cards": [],
+          "victory_conditions": []
+        }
+      }
+    ]
+  },
+  "preserved_failures": [
+    {
+      "capture": {
+        "file": "outputs/native-replay-20261031/probe001/failure.json",
+        "bytes": 61751,
+        "sha256": "b888e4182e5a812e88de4c2b02c8e83e8dad13b192ac825b3bd2908cfc00bf81"
+      },
+      "reason": "Initial host ABI incorrectly supplied bool instead of down BP pointer to initPlayerInfos; original native read stopped at0x9d6fbc; VM poisoned and no usable battle accepted",
+      "correction": "Disassembled actual two-pointer ABI and call once with both parsed BP pointers",
+      "successful_followup": {
+        "file": "outputs/native-replay-20261031/probe002/result.json",
+        "bytes": 302030,
+        "sha256": "1f39d8596b601dbfe25abf5c5fec6e711399109066c843744e789aa16cba5d7a"
+      }
+    },
+    {
+      "log": {
+        "file": "outputs/native-replay-final-tests001.log",
+        "bytes": 2691,
+        "sha256": "648d4df16520ee9570004c7efe3a2feafff6d9f7148ddd02fc6861a0078981aa"
+      },
+      "capture": {
+        "file": "outputs/native-replay-20261031/final-tests001/strategy-command.json.gz",
+        "bytes": 12852,
+        "sha256": "25d84ae80c67d7b797f1768357d5690ef51c23c3a0da473eeafdd31aafd02772"
+      },
+      "reason": "Test incorrectly expected an arbitrary command3 to cast; original CD gate prevented it. Native code/host command behavior unchanged.",
+      "retained_result": "command-mode enabled and source[3] preserved, zero strategy emissions",
+      "correction": "Use actual independent auto-case recorded command5 as positive replay input; assert exactly one native cast at5"
+    }
+  ],
+  "remaining_limits": [
+    "No source is accepted as authenticated/current server data or player loadout legality.",
+    "Initial Replay does not carry route,maxturn,boss tuple. All remain explicit external source inputs.",
+    "BP+0x60/Card+0x3a/Dialog nonzero and RNG position nonzero remain blocked by the JSON path.",
+    "No Expedition/Def/Extends/current state checkpoint; statuses/queues and midbattle card instances are not reconstructed.",
+    "Normal/tower/smash/rog route labels use already proven generic false-stats initializer; this does not recreate every mode controller, scoring, extra input or server generator.",
+    "The six positive native cases use one candidate configuration manifest and artificial complete inputs, not live-battle calibration.",
+    "Native createToJson supplied key/type evidence statically; this implementation does not claim a JSON-native-writer byte roundtrip."
+  ]
+}

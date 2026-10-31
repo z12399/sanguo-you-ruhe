@@ -6,6 +6,8 @@
 
 目前主要運算入口已擴為[原生全遊戲模型](full-game-model.md)。Google完整52表、更新快取候選與全圖鑑離線運算證據列於[本頁新增批次](#2026-10-31google全量配置與原生全圖鑑運算)，另存`evidence/`及`models/`；沒有藉此增加上述正式data計數或升格實戰Verified。
 
+接續已加入[327張完整持有實例](owned-roster.md)、[實際已載入Card／Skill欄位全量對照](../evidence/live-active-config-match-20261031.json)及[首場真實魔王Replay校準](live-boss-calibration.md)。資料版本、原始私有媒體位置／雜湊、匿名方式、拒絕結果及尚未驗收範圍均另有收據；本頁129來源、226斷言、29規則與6觀測的正式data計數未因此改寫。
+
 | 來源 ID | 連結 | 類型 |
 | --- | --- | --- |
 | `source:official-home-20261030` | [上海珑思网络官方主站](https://www.longsgame.com/) | official_website |
