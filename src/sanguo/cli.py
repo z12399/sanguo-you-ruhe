@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 from . import __version__
@@ -37,8 +38,11 @@ def readiness(data_dir: Path) -> dict:
         "project_version": __version__, "data_valid": not errors, "validation_errors": errors,
         "real_game_ready": False, "verified_game_adapter": False,
         "executable_model_available": True, "conditional_search": True,
-        "reason": "可執行候選模型已具備，正在校準，不是已驗證遊戲預測。",
-        "executable_model_command": "model-run --scenario models/caozhi-owned-v1.json",
+        "native_combat_backend": True,
+        "native_model_command": "native-run --scenario models/native-core-example-v1.json --output outputs/native-example.json",
+        "native_configuration_manifest": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+        "reason": "完整原生核心已可執行指定輸入；Python IR與關卡轉換仍有明示缺口，實服校準尚未通過。",
+        "executable_model_command": "native-run --scenario models/native-core-example-v1.json --output outputs/native-example.json",
         "rule_count": len(rules), "unresolved_rules": unresolved,
         "next_evidence": ["指定平台、伺服器、客戶端版本及資料取得日期",
                           "少量基礎卡的完整屬性與技能畫面",
@@ -62,6 +66,10 @@ def main(argv=None) -> int:
     p.add_argument("--data", type=Path, default=Path("data"))
     p.add_argument("--claim", required=True)
     p.add_argument("--var", action="append", default=[], metavar="NAME=VALUE")
+    p = sub.add_parser("native-run", help="以凍結客戶端原生戰鬥程式執行明示場景")
+    p.add_argument("--scenario", type=Path, required=True)
+    p.add_argument("--library", type=Path, default=os.environ.get("SANGUO_NATIVE_LIBRARY"))
+    p.add_argument("--output", type=Path, required=True, help="保存完整新結果；不覆寫既有檔案")
     for command in ("model-run", "model-search", "model-compare"):
         p = sub.add_parser(command, help="執行／搜尋／比對明示假說遊戲模型")
         p.add_argument("--scenario", type=Path, default=Path("models/caozhi-owned-v1.json"))
@@ -95,6 +103,20 @@ def main(argv=None) -> int:
             p.add_argument("--ui-float32", action="store_true", help="卡面attack/hp採用模型display_attack/display_hp；保留來源真值及內部數值")
     args = parser.parse_args(argv)
     try:
+        if args.command == "native-run":
+            from .native_runner import run_native_scenario
+            if args.output.exists():
+                raise ValueError("輸出已存在；拒絕覆寫原生執行結果。")
+            result = run_native_scenario(read_json(args.scenario), library=args.library)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            with args.output.open("x", encoding="utf-8", newline="\n") as stream:
+                json.dump(result, stream, ensure_ascii=False, indent=2, allow_nan=False)
+                stream.write("\n")
+            native = result.get("native") or {}
+            emit({"status": result["status"], "scenario_id": result["scenario_id"],
+                  "game_validated": False, "native_microsteps": native.get("microsteps"),
+                  "reason": result.get("reason"), "output": str(args.output)})
+            return 0 if result["status"] == "completed" else 2
         if args.command == "validate":
             from .data import load_dataset, validate_dataset
             dataset = load_dataset(args.data)

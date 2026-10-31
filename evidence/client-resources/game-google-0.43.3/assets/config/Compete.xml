@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Competes>
+	<!--0:普通模式 1:血战到底 2:阵营争霸 3:巾帼风采 4:A卡竞赛-->
+	<Compete type="0" name="普通模式" desc="无限制竞技，可使用任何卡牌进行决斗。每日22点结算名次！" startdayhour="0" enddayhour="22" pp="2" specialpp="2" mailtitle="普通模式竞技奖励" mailtext="    恭喜您在竞技场普通模式中获得第{}名,以下为排名奖励奖励"/>
+	<Compete type="1" name="血战到底" desc="双方城墙血量统一为999999，战斗持续到一方全灭或回合数到达40。每日22点结算名次！" startdayhour="0" enddayhour="22" pp="2" specialpp="2" mailtitle="血战模式竞技奖励" mailtext="    恭喜您在竞技场血战模式中获得第{}名,以下为排名奖励奖励"/>
+	<Compete type="2" name="阵营争霸" desc="参战卡组只能由单一势力卡牌组成。每日22点结算名次！" startdayhour="0" enddayhour="22" pp="2" specialpp="2" mailtitle="阵营模式竞技奖励" mailtext="    恭喜您在竞技场阵营模式中获得第{}名,以下为排名奖励奖励"/>
+	<Compete type="3" name="巾帼风采" desc="参战卡组只能由女性卡牌组成。每日22点结算名次！" startdayhour="0" enddayhour="22" pp="2" specialpp="2" mailtitle="巾帼模式竞技奖励" mailtext="    恭喜您在竞技场巾帼模式中获得第{}名,以下为排名奖励奖励"/>
+	<Compete type="4" name="A卡竞赛" desc="参战卡组只能由A级（及以下）卡牌组成。每日22点结算名次！" startdayhour="0" enddayhour="22" pp="2" specialpp="2" mailtitle="A卡模式竞技奖励" mailtext="    恭喜您在竞技场A卡模式中获得第{}名,以下为排名奖励奖励"/>
+	<RankRewardTemplate onlinestart="0" onlineend="50000">
+		<RankReward rankstart="1" rankend="1">
+			<Honor value="300"/>
+			<Money value="300"/>
+		</RankReward>
+		<RankReward rankstart="2" rankend="2">
+			<Honor value="250"/>
+			<Money value="250"/>
+		</RankReward>
+		<RankReward rankstart="3" rankend="3">
+			<Honor value="220"/>
+			<Money value="200"/>
+		</RankReward>
+		<RankReward rankstart="4" rankend="4">
+			<Honor value="200"/>
+			<Money value="180"/>
+		</RankReward>
+		<RankReward rankstart="5" rankend="5">
+			<Honor value="190"/>
+			<Money value="160"/>
+		</RankReward>
+		<RankReward rankstart="6" rankend="6">
+			<Honor value="180"/>
+			<Money value="150"/>
+		</RankReward>
+		<RankReward rankstart="7" rankend="7">
+			<Honor value="170"/>
+			<Money value="140"/>
+		</RankReward>
+		<RankReward rankstart="8" rankend="8">
+			<Honor value="160"/>
+			<Money value="130"/>
+		</RankReward>
+		<RankReward rankstart="9" rankend="9">
+			<Honor value="150"/>
+			<Money value="120"/>
+		</RankReward>
+		<RankReward rankstart="10" rankend="10">
+			<Honor value="140"/>
+			<Money value="110"/>
+		</RankReward>
+		<RankReward rankstart="11" rankend="12">
+			<Honor value="130"/>
+			<Money value="100"/>
+		</RankReward>
+		<RankReward rankstart="13" rankend="14">
+			<Honor value="120"/>
+			<Money value="90"/>
+		</RankReward>
+		<RankReward rankstart="15" rankend="16">
+			<Honor value="110"/>
+			<Money value="80"/>
+		</RankReward>
+		<RankReward rankstart="17" rankend="18">
+			<Honor value="100"/>
+			<Money value="70"/>
+		</RankReward>
+		<RankReward rankstart="19" rankend="20">
+			<Honor value="90"/>
+			<Money value="60"/>
+		</RankReward>
+		<RankReward rankstart="21" rankend="30">
+			<Honor value="80"/>
+			<Money value="50"/>
+		</RankReward>
+		<RankReward rankstart="31" rankend="50">
+			<Honor value="60"/>
+			<Money value="40"/>
+		</RankReward>
+		<RankReward rankstart="51" rankend="200">
+			<Honor value="30"/>
+			<Gold value="5000"/>
+		</RankReward>
+		<RankReward rankstart="201" rankend="500">
+			<Honor value="10"/>
+			<Gold value="3000"/>
+		</RankReward>
+		<RankReward rankstart="501" rankend="9999">
+			<Gold value="1000"/>
+		</RankReward>
+	</RankRewardTemplate>
+	<RankSpecialRewardTemplate onlinestart="0" onlineend="50000"/>
+</Competes>

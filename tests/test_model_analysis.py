@@ -313,7 +313,8 @@ class ModelCliTests(unittest.TestCase):
         self.assertTrue(result["executable_model_available"])
         self.assertTrue(result["conditional_search"])
         self.assertFalse(result["real_game_ready"])
-        self.assertIn("model-run", result["executable_model_command"])
+        self.assertTrue(result["native_combat_backend"])
+        self.assertIn("native-run", result["executable_model_command"])
 
 
 if __name__ == "__main__":

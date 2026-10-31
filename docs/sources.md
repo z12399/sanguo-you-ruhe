@@ -4,6 +4,8 @@
 
 初始調查9個來源、10項Reported資訊；加入新將、地牢、客戶端快照、國際服UI與普通戰報及魔王批次後，總計129個來源、226項欄位斷言（196 Reported、30 Unknown），另有29項Unknown規則與6項戰鬥觀測（2份完整普通劇情、1份完整魔王正式挑戰、3份部分試打）。來源被收錄不代表文中每一項資訊已驗證；官方商店、包內描述與實戰結算證據分開處理。
 
+目前主要運算入口已擴為[原生全遊戲模型](full-game-model.md)。Google完整52表、更新快取候選與全圖鑑離線運算證據列於[本頁新增批次](#2026-10-31google全量配置與原生全圖鑑運算)，另存`evidence/`及`models/`；沒有藉此增加上述正式data計數或升格實戰Verified。
+
 | 來源 ID | 連結 | 類型 |
 | --- | --- | --- |
 | `source:official-home-20261030` | [上海珑思网络官方主站](https://www.longsgame.com/) | official_website |
@@ -83,9 +85,9 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 
 原片、幀圖與工具命令日誌在本機`outputs/boss-owned-20261031/`，含識別不提交。小型來源、欄位斷言、事件觀測與[採集收據](../evidence/boss-owned-collection-20261031.json)納入Git；完整結果及限制見[魔王採集](boss.md)，資料分層與待驗證機制見[案例模型](boss-model.md)。
 
-## 2026-10-31：可執行候選模型與校準證據
+## 2026-10-31：早期Python候選與校準證據
 
-目前已有 `battle_model` 戰鬥引擎、`roster_model` 來源編譯器及 `model_analysis` 搜尋／比對工具，使用15個卡牌模板、65列譯入技能執行候選模型。這些工具及下列稽核收據另記於 `models/`、`evidence/`，沒有藉此新增或升格正式資料集記錄；本頁開頭的129個來源、226項欄位斷言、29項Unknown規則及6項戰鬥觀測計數維持不變。
+早期`battle_model`、`roster_model`及`model_analysis`以15個卡牌模板、65列技能完成曹植局部候選與搜尋。這不是目前原生主後端的全量範圍；720種牌序結果保留為歷史未校準研究。工具及下列收據另記於`models/`、`evidence/`，本頁開頭的129個來源、226項欄位斷言、29項Unknown規則及6項戰鬥觀測計數維持不變。
 
 | 證據 | 適用範圍與用途 |
 | --- | --- |
@@ -97,4 +99,28 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 
 排序補證已支持上述包內小向量範圍的穩定排序：一般卡先依XML `Skills_N` 子節點順序，再接祝福槽1、槽2；skin可能替換主列表，extra依供給向量追加。`skill_tie_reverse` 因此改分類為 **adversarial ordering stress（對抗排序壓力測試）**，不是另一套同等可能的原生規則。原 `declared-model` 仍是候選，因為模型技能列與實卡的skin、glyph／銘文及extra技能向量尚未完全綁定；初始化證據也不涵蓋所有動態複製／增刪技能的狀態。
 
-來源可追溯、模型可執行與規則已驗證分開處理。正式 `simulate` 的Verified規則門檻仍受限制，候選模型可用 `model-run`、`model-search`、`model-compare` 執行；新證據沒有把既有Unknown規則自動升格。操作及校準界線見[可執行模型](executable-model.md)，原生來源與機制範圍見[原生戰鬥機制](native-battle-mechanics.md)。
+來源可追溯、模型可執行與規則已驗證分開處理。正式`simulate`的Verified門檻仍受限制；`model-run/search/compare`保留為Python IR局部研究，新證據沒有把既有Unknown規則自動升格。歷史操作及校準界線見[早期可執行模型](executable-model.md)，目前主要入口見下節及[引擎](engine.md)。
+
+## 2026-10-31：Google全量配置與原生全圖鑑運算
+
+本批完整索引同一Google國際包0.43.3／102的52份`assets/config/*.xml`，原始bytes逐份列manifest，已有相同快照以引用保留；大型APK／ELF仍只存外部。簽章身分界線沿用前述Google鏡像收據，並未改稱官方Google公鑰已核實。
+
+| 配置範圍 | 原始來源與清單 | 配置數量與界線 |
+| --- | --- | --- |
+| Google APK0.43.3基底 | [52表manifest](../evidence/client-resources/game-google-0.43.3/manifest.json) | 472個Card配置、4261個Skill節點／唯一ID、125種Prototype、241個圖鑑列名；`packaged_not_live` |
+| 2026-10-31 app資源快取候選 | [唯讀採集收據](../evidence/runtime-config-collection-20261031.json)、[overlay manifest](../evidence/client-resources/runtime-cache-google-20261031/manifest.json) | 28份快取覆蓋加24份原包引用，共52表；477個Card、4333原始Skill節點／4332個唯一SkillID、126種原始Prototype、243個圖鑑列名 |
+
+登入UI的0.43.3.18只是候選版本上下文，不是XML內嵌標籤。快取狀態為`observed_cache_candidate`；**實際FileUtils搜尋路徑／快取優先順序與伺服器等價仍未知**。477個Card配置包含敵方、召從及特殊卡，不能當可用武將數；243個圖鑑列名也不證明所有養成／裝備組合合法。
+
+候選快取Skill900出現兩筆不同定義；[原生鍵選擇證據](../evidence/native-config-key-resolution-0433-20261031.json)以載入器及實際lookup確認第一筆Proto58被選用，後筆Proto66保留為shadowed。這解決該表的重複鍵選擇，不代表整份overlay已證實在實服生效。全量可查模板及原參數見[原包底帳](../models/game-catalog-0433.json)、[快取底帳](../models/game-catalog-runtime-20261031.json)與[全遊戲模型](full-game-model.md)。
+
+| 新證據 | 支持的成果與限制 |
+| --- | --- |
+| [完整原生技能機制](../evidence/native-mechanics-complete-0433-20261031.json) | 指定ELF的factory／類別／函數依據；效果可交原始客戶端函數執行，程式依據不等於live Verified |
+| [原生依賴審核](../evidence/native-dependency-audit-20261031.json) | 核對已知共用運算設定依賴；八表缺載時拒絕開戰，有界呼叫掃描不冒稱所有虛擬回呼已完備 |
+| [原生整合收據](../evidence/native-battle-bootstrap-0433-20261031.json) | 八表回查、21項測試、7組完整離線案例及checkpoint精確重播，涵蓋兵法、召從、VIP敵陣、預置卡與特殊勝利條件 |
+| [全部圖鑑ID原生運行](../evidence/native-guide-runtime-check-20261031.json) | 243／243個不同圖鑑CardID各一場指定人工對局終局，0執行失敗，觀測103種exec入口；完整gzip trace留本機並逐檔hash，不代表全部效果成功、分支／搭配覆蓋或實服校準 |
+| [原生基礎勝負／回合](../evidence/native-victory-0433-20261031.json) | 牌庫／手牌／場上全空可結束，墓地不計，城牆HP非唯一條件；保存超時、牌空、HP覆寫先後與獨立flags。UI直接支持ceil(nativeTurn/2)，預設80內部turn＝UI40 |
+| [敵方producer證據](../evidence/encounter-producers-0433-20261031.json)、[關卡覆蓋底帳](../models/encounter-coverage-runtime-20261031.json) | 1012個encounter、7340主要卡位、575預置卡、449特殊勝利條件；保留敵方instance身分與raw覆寫。972個legacy及20個boss／mode關卡尚有初始化缺口，不因可執行特殊條件就宣稱整關可執行 |
+
+目前以`native-run`執行明示輸入；使用方式見[全遊戲模型](full-game-model.md#執行與重建)。所有原生scenario保留`domain=hypothesis`，包內程式與候選cache範圍分開記錄。建構成功、exec入口、效果成功、分支覆蓋、完整終局及實服校準是不同層次；本批沒有新增正式戰報或改變129／226／29Unknown／6觀測的data計數，也未產生配隊推薦。

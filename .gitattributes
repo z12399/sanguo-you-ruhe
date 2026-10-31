@@ -36,3 +36,18 @@ evidence/native-mechanics-*.json -text whitespace=cr-at-eol
 evidence/native-skill-order-*.json -text whitespace=cr-at-eol
 evidence/catalog-model-check-*.json text eol=lf
 evidence/executable-model-integration-*.json text eol=lf
+
+# Complete configuration snapshots and native receipts retain their bound bytes.
+evidence/client-resources/**/*.xml -text
+evidence/client-resources/game-google-0.43.3/manifest.json -text whitespace=cr-at-eol
+evidence/client-resources/runtime-cache-google-20261031/manifest.json -text whitespace=cr-at-eol
+evidence/native-*.json -text whitespace=cr-at-eol
+evidence/encounter-producers-*.json -text whitespace=cr-at-eol
+evidence/runtime-config-collection-*.json -text whitespace=cr-at-eol
+evidence/full-model-*.json -text whitespace=cr-at-eol
+docs/native-*.md -text whitespace=cr-at-eol
+docs/full-game-model.md text eol=lf
+docs/full-model-contract.md text eol=lf
+src/sanguo/*.py text eol=lf
+tests/test_*.py text eol=lf
+pyproject.toml text eol=lf

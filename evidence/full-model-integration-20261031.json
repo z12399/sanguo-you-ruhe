@@ -1,0 +1,397 @@
+{
+  "schema_version": "1.0",
+  "id": "evidence:full-model-integration-20261031",
+  "recorded_on": "2026-10-31",
+  "timezone": "Asia/Taipei",
+  "kind": "native_core_and_full_catalog_checkpoint",
+  "full_game_objective_complete": false,
+  "game_validated": false,
+  "project_version": "0.3.0",
+  "software_tests": {
+    "status": "passed",
+    "tests": 333,
+    "seconds": 45.184,
+    "skipped": 0,
+    "raw_log": {
+      "file": "outputs/full-model-test-20261031.txt",
+      "bytes": 53864,
+      "sha256": "735c401af4ac8c5e24bf348af8e07712c999cce2e20602ab28270e320d272363"
+    }
+  },
+  "native_cli_example": {
+    "status": "completed",
+    "microsteps": 205,
+    "result": {
+      "file": "outputs/native-runner-20261031/example-run002.json",
+      "bytes": 1213082,
+      "sha256": "a2e9dfaa8fe45cbb91e007b02b035472ed7d230cd1db38d9b14c6383d23dbfaa"
+    },
+    "scenario": {
+      "file": "models/native-core-example-v1.json",
+      "bytes": 1715,
+      "sha256": "f2e95a06d58f4c595a47bd718a756d08d0a0786074d3a16583340f4d436cb753"
+    }
+  },
+  "configuration": {
+    "manifest": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    "counts": {
+      "resources": 52,
+      "cards": 477,
+      "skills": 4333,
+      "prototypes": 126,
+      "star_skill_groups": {
+        "Skills_1": 476,
+        "Skills_2": 471,
+        "Skills_3": 471,
+        "Skills_4": 443,
+        "Skills_5": 415
+      },
+      "skill_reference_occurrences": 9676,
+      "blank_name_or_description_skills": 1056,
+      "skins": 1,
+      "strategies": 16,
+      "inscriptions": 325,
+      "runes": 40,
+      "guide_listed_cards": 243,
+      "encounters": 1012,
+      "encounter_card_instances": 7340,
+      "unresolved_encounter_placeholder_slots": 212,
+      "native_classified_skill_records": 4331,
+      "uncompiled_global_skill_records": 4333,
+      "distinct_skill_ids": 4332,
+      "ambiguous_skill_ids": 0,
+      "duplicate_skill_ids": 1,
+      "native_resolved_duplicate_skill_ids": 1,
+      "shadowed_raw_skill_records": 1,
+      "distinct_effective_prototypes": 125
+    },
+    "resource_origins": {
+      "base_apk": 24,
+      "observed_app_resource_cache": 28
+    },
+    "effective_search_path_verified": false,
+    "server_equivalence_verified": false
+  },
+  "guide_runtime_evidence": {
+    "file": "evidence/native-guide-runtime-check-20261031.json",
+    "bytes": 191652,
+    "sha256": "794d10c2fa643dc0b3bfe73b3acceba5d0a2d8f3b7e54e109ce61c033c833f16"
+  },
+  "encounter_counts": {
+    "blocked_slots": 7137,
+    "dialog_nodes": 68,
+    "empty_primary_decks": 5,
+    "encounters": 1012,
+    "extra_card_instances": 575,
+    "fixed_slots": 6857,
+    "legacy_descriptor_encounters": 972,
+    "native_bound_extra_card_instances": 575,
+    "native_bound_slots": 203,
+    "native_direct_encounters": 40,
+    "native_source_bound_victory_conditions": 449,
+    "native_startable_encounters_with_explicit_inputs": 20,
+    "native_startable_victory_encounters_with_explicit_inputs": 0,
+    "random_card_candidates": 535,
+    "random_card_slots": 212,
+    "random_inscription_slots": 271,
+    "rune_attributes_not_consumed_by_legacy_parser": 196,
+    "slots": 7340,
+    "special_info_nodes": 580,
+    "victory_conditions": 449,
+    "zero_HP_encounters": 175
+  },
+  "formal_data_counts": {
+    "sources": 129,
+    "entities": 41,
+    "rules": 29,
+    "claims": 226,
+    "observations": 6
+  },
+  "sources": [
+    {
+      "file": "src/sanguo/__init__.py",
+      "bytes": 108,
+      "sha256": "ad2b87aafe42919aacf0171d368637c60de6ba4de37f53e4aa6b22d3267c2a59"
+    },
+    {
+      "file": "src/sanguo/__main__.py",
+      "bytes": 48,
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    },
+    {
+      "file": "src/sanguo/analysis.py",
+      "bytes": 3766,
+      "sha256": "c54628751331a6d7e0de0b6dd94490003f1a1c35ff984fabc512219bf0fd5737"
+    },
+    {
+      "file": "src/sanguo/battle_model.py",
+      "bytes": 57771,
+      "sha256": "48019bfdd36cad0adc894bfa64d9e62025b558d41cfb3db95f2feba6c3587125"
+    },
+    {
+      "file": "src/sanguo/capture.py",
+      "bytes": 14894,
+      "sha256": "c8f17c609c13604ab2384ab7a85103d21980fd3475ceed638dc9f04a5105e164"
+    },
+    {
+      "file": "src/sanguo/capture_scrcpy.py",
+      "bytes": 12085,
+      "sha256": "9f236ef98bbdfcb92ebc77b82c8828f8d7d515bcc5c0832dc11246ff6702c8e4"
+    },
+    {
+      "file": "src/sanguo/cli.py",
+      "bytes": 11948,
+      "sha256": "5557083c4fd66e2818977b987796ceb8d656af794160bfde51c2b6c0bd774853"
+    },
+    {
+      "file": "src/sanguo/client_catalog.py",
+      "bytes": 21565,
+      "sha256": "94b317d6a50a11d181841446de0218da2c011b22544710b3e7141cc200337389"
+    },
+    {
+      "file": "src/sanguo/data.py",
+      "bytes": 24092,
+      "sha256": "cb3ce4437c89d023874a410630fb3bdb0619e491deb5ba5d0ca02dcdd171b523"
+    },
+    {
+      "file": "src/sanguo/encounter_model.py",
+      "bytes": 38396,
+      "sha256": "af58ea78d15660cefa32bfa960fa4cda4bea5abb3081c2b471c8b11e8d845733"
+    },
+    {
+      "file": "src/sanguo/engine.py",
+      "bytes": 8934,
+      "sha256": "f05bc8751c4ae7841cd9cbcb7a8b341307c060ad4fb5fd99533c3d689862186d"
+    },
+    {
+      "file": "src/sanguo/formulas.py",
+      "bytes": 6217,
+      "sha256": "01daa9d62064b23c162e69116cf25d40ae21bc8db3b97d345b140b869de99095"
+    },
+    {
+      "file": "src/sanguo/game_catalog.py",
+      "bytes": 35213,
+      "sha256": "f735306c5804f2f34438b2a918fdd9c98ccac4e34a9eb9e63b05db230b6f3019"
+    },
+    {
+      "file": "src/sanguo/model_analysis.py",
+      "bytes": 35516,
+      "sha256": "abf5cd4cbf752f75dce1f17881d3d1e0ae286b45e799396b3a9f7ddbaa2fd4ae"
+    },
+    {
+      "file": "src/sanguo/model_ir.py",
+      "bytes": 11494,
+      "sha256": "24eac3c7eb13c5f88411d782469b44e8eb6a88cef35537f726e1f755e21dca01"
+    },
+    {
+      "file": "src/sanguo/native_battle.py",
+      "bytes": 70273,
+      "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+    },
+    {
+      "file": "src/sanguo/native_conditions.py",
+      "bytes": 10752,
+      "sha256": "45c3a120b55baa490e6502fa849f319d3d87417c3c278ace65a83bad9a1daf7b"
+    },
+    {
+      "file": "src/sanguo/native_oracle.py",
+      "bytes": 17738,
+      "sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+    },
+    {
+      "file": "src/sanguo/native_random.py",
+      "bytes": 13372,
+      "sha256": "f08c2b8874129ed77fb6fed0c130a8daecb31a509cf4f07af6739f6b065838ce"
+    },
+    {
+      "file": "src/sanguo/native_runner.py",
+      "bytes": 8503,
+      "sha256": "f7d5b21c4f5c3ed2d7ee2abd1b3daf966da5d4ae8184dea42014ce8cc5ffc11d"
+    },
+    {
+      "file": "src/sanguo/probes.py",
+      "bytes": 5912,
+      "sha256": "e28083bae6a81a7f4ec0ca5f132af78e39ef58cd40761ebdb4e72fc81c9fd8c0"
+    },
+    {
+      "file": "src/sanguo/roster_model.py",
+      "bytes": 55972,
+      "sha256": "12a878cbae0f496a1d45d7fbcbce651d8319c2bd0fb560a6aac7349d39060893"
+    },
+    {
+      "file": "src/sanguo/scenario_compiler.py",
+      "bytes": 11081,
+      "sha256": "b533e45cd108f575b99857b304a478eda1a130a6373d6b1f331476c40c917de1"
+    },
+    {
+      "file": "src/sanguo/skill_registry.py",
+      "bytes": 33076,
+      "sha256": "3c26500befe9482732dcfeab14caa55309a38b2caf1e2cd81cb99e6837727171"
+    }
+  ],
+  "test_sources": [
+    {
+      "file": "tests/test_analysis.py",
+      "bytes": 2103,
+      "sha256": "8b522a8809b6c38317369a7bb84cdb1332a6bf1d67237702611ba96cc0566126"
+    },
+    {
+      "file": "tests/test_battle_model.py",
+      "bytes": 14679,
+      "sha256": "4cd9b0e7d96f39805d24a009a09a381acce19724dfc0a7d13596e165a1441427"
+    },
+    {
+      "file": "tests/test_capture.py",
+      "bytes": 14760,
+      "sha256": "99cac441130a06901bbfe0444a00238aed1fe787425cb59a43b87fb2ce8e259d"
+    },
+    {
+      "file": "tests/test_capture_scrcpy.py",
+      "bytes": 15275,
+      "sha256": "2f64ca8798d1da99946ae2574a45075dee2b215cd5b13cd8edc748be8837f035"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "bytes": 1460,
+      "sha256": "294eb4777bf07e5ce431f6324e0e7fa9484635530d6a0299d80374513efc0541"
+    },
+    {
+      "file": "tests/test_client_catalog.py",
+      "bytes": 18755,
+      "sha256": "e7d39687d2c029b9d9dd3f0729266428d3a99130505b015c73518d6fa9cc267e"
+    },
+    {
+      "file": "tests/test_content_probe.py",
+      "bytes": 1889,
+      "sha256": "ff2fc90427fb74ced5b6b37c474136d6628e8ee076eb1cad5606fabf4736a274"
+    },
+    {
+      "file": "tests/test_data.py",
+      "bytes": 11929,
+      "sha256": "b80614e49914a3da8ef9976838cf2e01e2647a2cf1fabc59bd1d62497de24bad"
+    },
+    {
+      "file": "tests/test_encounter_model.py",
+      "bytes": 16360,
+      "sha256": "a2916b940dab777ad54a13691964cdb295628a3ab262ce81aa396689b1f7dc69"
+    },
+    {
+      "file": "tests/test_engine.py",
+      "bytes": 5075,
+      "sha256": "cc15f830c3901096e5fd281d9f33a1816c0b49be315ac82f143ba1fef3027b00"
+    },
+    {
+      "file": "tests/test_formulas.py",
+      "bytes": 4004,
+      "sha256": "a21479989550bbc28623bcf46d8e6d571ecb843cb36160785372a628cf149f3b"
+    },
+    {
+      "file": "tests/test_game_catalog.py",
+      "bytes": 13184,
+      "sha256": "dccf47dd72e9a26711a369b10d75eb4842484a9103faaa256e61e6e69c8e7b2c"
+    },
+    {
+      "file": "tests/test_model_analysis.py",
+      "bytes": 19537,
+      "sha256": "38834e8f1afa0ad2be324cefb655db0acd95fa73df27870f39604b1430518b02"
+    },
+    {
+      "file": "tests/test_model_ir.py",
+      "bytes": 7369,
+      "sha256": "4803c7f056970cd87025028fb7489c91e5c9456dee2145738f41a295c977e8f8"
+    },
+    {
+      "file": "tests/test_native_battle.py",
+      "bytes": 17130,
+      "sha256": "cb5ad3fda7294f5b187601dd7c659af61332eaf6ef580ea69b78263029817faa"
+    },
+    {
+      "file": "tests/test_native_conditions.py",
+      "bytes": 10716,
+      "sha256": "699171f6eb13c61be897d134a80c74a2e44115d57b06bb04a4b9591b1878dada"
+    },
+    {
+      "file": "tests/test_native_oracle.py",
+      "bytes": 4386,
+      "sha256": "77444c36d4520d0c90fb739e43f874f2aa004d3bda2a9af4510f0066e94cf0bd"
+    },
+    {
+      "file": "tests/test_native_random.py",
+      "bytes": 13842,
+      "sha256": "efe5c1e1f4c1cb65ae56d8aff8ef5afd6d69b766c66be4912ba7c3b57e45dd44"
+    },
+    {
+      "file": "tests/test_native_runner.py",
+      "bytes": 5458,
+      "sha256": "1aa9f45e232e3c22f12e9c1f49a7a85740922fef84d7512b2e601dacb08f917d"
+    },
+    {
+      "file": "tests/test_probes.py",
+      "bytes": 7731,
+      "sha256": "c4ba7fccbc775e572890cc02bea6834fb2288f93624b21704f6308c3b28ffe98"
+    },
+    {
+      "file": "tests/test_roster_model.py",
+      "bytes": 12605,
+      "sha256": "437c8aa092c687fdd58ada36bd4291c9c3e017f3d073d97d0f1267ec2a9dfdc0"
+    },
+    {
+      "file": "tests/test_skill_registry.py",
+      "bytes": 15103,
+      "sha256": "ab1fb6f73eed032fa5c9d456c471f17a97caf157633c24893be384176f628df0"
+    }
+  ],
+  "independent_reviews": {
+    "native_backend": "Completed by separate agents; fixes rechecked on final source fingerprints.",
+    "final_integration": "Read-only review found no code or acceptance blocker; initialization RNG wording narrowed.",
+    "exact_GPT_6_Extra_review_claimed": false,
+    "corrected_failures": [
+      "missing required combat tables",
+      "signed HP decoding",
+      "undefined data-import zero fallback",
+      "unsupported strtod false success",
+      "last-step budget classification",
+      "reuse after failed initialization",
+      "zero instruction limit disabling cap",
+      "runner fingerprint omission"
+    ]
+  },
+  "account_actions_this_checkpoint": {
+    "config_XML_read_only": true,
+    "game_ui_inputs": 0,
+    "battles": 0,
+    "yuanbao_spent": 0,
+    "attempts_spent": 0,
+    "cards_decomposed": 0,
+    "existing_inscriptions_modified": 0
+  },
+  "continuation": {
+    "kind": "thread_heartbeat",
+    "automation_id": "automation-8",
+    "name": "三國完整建模與獨立審核",
+    "interval_minutes": 30,
+    "status_at_creation": "ACTIVE",
+    "notify_unchanged_state": false,
+    "complete_goal_before_stopping": true
+  },
+  "remaining_acceptance": [
+    "legacy CardLevelInfo producer and independent initialization RNG",
+    "boss and mode initialization overrides",
+    "account inventory and card/equipment legality",
+    "uncovered effect branches and explainable parameter bindings",
+    "effective configuration precedence and version equivalence",
+    "controlled live and held-out battle calibration",
+    "boss score mapping",
+    "final independent full-model acceptance"
+  ],
+  "recommendations": [],
+  "limitations": [
+    "243 one-match artificial guide tests are not all-branch, legality or live calibration evidence.",
+    "The historical 15-card Python model and 720-order ranking are not current recommendations.",
+    "Native runtime flags and exec entries do not by themselves identify damage, scoring or successful effects."
+  ]
+}

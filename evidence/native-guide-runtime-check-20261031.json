@@ -1,0 +1,6645 @@
+{
+  "schema_version": "1.0",
+  "id": "evidence:native-guide-runtime-check-20261031",
+  "kind": "all_guide_listed_cards_native_runtime_check",
+  "domain": "hypothesis",
+  "game_validated": false,
+  "scope": {
+    "platform": "android",
+    "package": "org.longs.cardgame.google",
+    "release": "0.43.3.18",
+    "base_release": "0.43.3",
+    "version_code": "102",
+    "server": null,
+    "hot_update_included": true,
+    "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+    "effective_search_path_verified": false,
+    "server_equivalence_verified": false
+  },
+  "configuration_manifest": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+  "configuration_manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+  "executor_sources": {
+    "src/sanguo/native_oracle.py": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2",
+    "src/sanguo/native_battle.py": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+  },
+  "executor_changed_during_run": false,
+  "inputs": {
+    "tested_subject_cards": "all 243 distinct IDs listed in runtime CardGuide",
+    "subject_level": 70,
+    "subject_stars": "each CardConfig maxstar",
+    "opponent": {
+      "card_id": 220,
+      "level": 70,
+      "stars": 3
+    },
+    "wall_hp": [
+      100000,
+      100000
+    ],
+    "max_native_turns": 40,
+    "max_microsteps_per_case": 5000,
+    "random_tape": [
+      1,
+      100,
+      50,
+      17,
+      91,
+      44,
+      2,
+      65,
+      38,
+      72,
+      24,
+      86
+    ],
+    "strategies": [
+      null,
+      null
+    ],
+    "inscription_rune_skin": "explicit zero slots",
+    "isolation": "same verified eight-table configuration checkpoint restored before every case"
+  },
+  "results": {
+    "guide_listed": 243,
+    "attempted": 243,
+    "completed": 243,
+    "failed": 0,
+    "observed_exec_prototypes": 103,
+    "observed_exec_entry_counts": {
+      "15": 565,
+      "301": 27,
+      "300": 21,
+      "60": 53,
+      "338": 322,
+      "337": 148,
+      "341": 10,
+      "9": 35,
+      "4": 25,
+      "42": 23,
+      "231": 11,
+      "200": 13,
+      "204": 5,
+      "260": 26,
+      "203": 11,
+      "250": 63,
+      "336": 9,
+      "80": 29,
+      "205": 16,
+      "68": 20,
+      "73": 15,
+      "331": 23,
+      "207": 18,
+      "79": 19,
+      "74": 7,
+      "51": 21,
+      "232": 18,
+      "2": 34,
+      "52": 46,
+      "40": 39,
+      "270": 30,
+      "43": 175,
+      "252": 17,
+      "59": 10,
+      "57": 29,
+      "61": 49,
+      "94": 17,
+      "302": 43,
+      "69": 25,
+      "93": 48,
+      "3": 29,
+      "81": 23,
+      "251": 5,
+      "5": 15,
+      "14": 13,
+      "77": 17,
+      "95": 16,
+      "63": 7,
+      "56": 13,
+      "75": 10,
+      "92": 23,
+      "58": 6,
+      "1": 8,
+      "261": 6,
+      "50": 23,
+      "13": 5,
+      "10": 18,
+      "208": 23,
+      "85": 29,
+      "91": 2,
+      "71": 21,
+      "54": 21,
+      "97": 21,
+      "330": 13,
+      "7": 30,
+      "96": 22,
+      "62": 41,
+      "41": 6,
+      "221": 21,
+      "64": 28,
+      "98": 17,
+      "12": 28,
+      "230": 30,
+      "310": 7,
+      "253": 2,
+      "53": 14,
+      "332": 8,
+      "346": 22,
+      "202": 12,
+      "233": 8,
+      "344": 15,
+      "220": 6,
+      "65": 16,
+      "347": 25,
+      "100": 1,
+      "343": 7,
+      "311": 1,
+      "99": 3,
+      "84": 3,
+      "236": 1,
+      "206": 4,
+      "11": 10,
+      "76": 4,
+      "55": 3,
+      "262": 7,
+      "303": 2,
+      "104": 3,
+      "304": 7,
+      "348": 9,
+      "17": 28,
+      "234": 2,
+      "105": 14,
+      "8": 1
+    },
+    "seconds": 80.84400000001187
+  },
+  "full_summary": {
+    "file": "outputs/native-full-inventory-20261031/guide-battles-run001/summary.json",
+    "bytes": 811002,
+    "sha256": "9c2f83d5936c9940877b40ed940e4908eed8bed1d0a7abc2f9004b0fc1e50115"
+  },
+  "cases": [
+    {
+      "card_id": 1,
+      "name": "曹操",
+      "status": "completed",
+      "microsteps": 83,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "301": 1,
+        "300": 1,
+        "60": 3,
+        "338": 2,
+        "337": 1,
+        "341": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-1.json.gz",
+        "bytes": 10111,
+        "sha256": "2ab8c20e554e670c8246fe0647e3b1299abf32411f33ab641fbb77e14de09bd8",
+        "decoded_bytes": 267018,
+        "decoded_sha256": "732894404433c453737792b6c74b39bc49dcdb0ec80e9fd9243416f8c6e94509"
+      }
+    },
+    {
+      "card_id": 2,
+      "name": "郭嘉",
+      "status": "completed",
+      "microsteps": 93,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "9": 1,
+        "4": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 13,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-2.json.gz",
+        "bytes": 10078,
+        "sha256": "11ff685417d2fafadac93225afb2df21ac761c9e3bfe2d2f9e5f56c45cdd2de0",
+        "decoded_bytes": 278154,
+        "decoded_sha256": "f5d784a99e0c21548e40e46974c55e133e2c47ab80b74d545376494662ffb3ab"
+      }
+    },
+    {
+      "card_id": 3,
+      "name": "张辽",
+      "status": "completed",
+      "microsteps": 88,
+      "observed_effect_exec_entries": {
+        "15": 4,
+        "42": 2,
+        "231": 3,
+        "200": 2,
+        "204": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 12,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-3.json.gz",
+        "bytes": 10490,
+        "sha256": "d732392418216772aa86de45d557ca3e795a63b37ed584545a3f4679e75ead45",
+        "decoded_bytes": 294528,
+        "decoded_sha256": "500ed7f8477cb29d616584ddd67e07b13c8180d0acfb4d0138c75025735c5c3d"
+      }
+    },
+    {
+      "card_id": 4,
+      "name": "张郃",
+      "status": "completed",
+      "microsteps": 81,
+      "observed_effect_exec_entries": {
+        "260": 5,
+        "15": 2,
+        "203": 2,
+        "338": 2,
+        "250": 3,
+        "336": 3,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-4.json.gz",
+        "bytes": 10100,
+        "sha256": "68073d0be165b23147e2264145923c36cb1366f915dd177487af6c37b0c16174",
+        "decoded_bytes": 262107,
+        "decoded_sha256": "a1f6bb7ed773bada8a3603ad92a255dd6fdd3b1f260b1642d1f1833dc8027a1f"
+      }
+    },
+    {
+      "card_id": 5,
+      "name": "徐晃",
+      "status": "completed",
+      "microsteps": 74,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "60": 2,
+        "80": 2,
+        "205": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-5.json.gz",
+        "bytes": 9647,
+        "sha256": "ae7b605ee27f4130b80b4d2352a6ba14c07ad2d2d2ee4bc1e439e8da928cf222",
+        "decoded_bytes": 232856,
+        "decoded_sha256": "ce641f8d3e4ef7c0ca1465d503025021622971a67ff75181963a81748f5b1956"
+      }
+    },
+    {
+      "card_id": 6,
+      "name": "蔡文姬",
+      "status": "completed",
+      "microsteps": 66,
+      "observed_effect_exec_entries": {
+        "68": 3,
+        "80": 2,
+        "15": 2,
+        "338": 2,
+        "337": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-6.json.gz",
+        "bytes": 9521,
+        "sha256": "94f7ba646d00f5219fdbac6c5305bebb43038a89e7099ced9f599b1b706ecb5d",
+        "decoded_bytes": 213413,
+        "decoded_sha256": "a853433723add3c17c401cad99029ef9b2825b4ec5e44fb9bc505d8f783bddf5"
+      }
+    },
+    {
+      "card_id": 7,
+      "name": "王异",
+      "status": "completed",
+      "microsteps": 71,
+      "observed_effect_exec_entries": {
+        "73": 3,
+        "42": 3,
+        "15": 2,
+        "331": 3,
+        "207": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-7.json.gz",
+        "bytes": 9684,
+        "sha256": "2ea31a431eb7c2a5aa1d6d8004af927b1965f3b5865e0be9634debafb2eabae3",
+        "decoded_bytes": 235433,
+        "decoded_sha256": "b80717a5abf5d71fa38fdcd855ec62734a46868d052bb44f9b4e5c4b8a95012c"
+      }
+    },
+    {
+      "card_id": 8,
+      "name": "司马懿",
+      "status": "completed",
+      "microsteps": 44,
+      "observed_effect_exec_entries": {
+        "79": 2,
+        "15": 3,
+        "74": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-8.json.gz",
+        "bytes": 8705,
+        "sha256": "4310df1a8c633772903c99272da6a54213a4edd1d345903c462b18e9af3ca2f0",
+        "decoded_bytes": 157947,
+        "decoded_sha256": "a0d6ee73fd30de2f84f935098e0136dae6652bfa6a9b98542f51ba0cbb58815c"
+      }
+    },
+    {
+      "card_id": 9,
+      "name": "刘备",
+      "status": "completed",
+      "microsteps": 74,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "301": 1,
+        "300": 1,
+        "51": 2,
+        "232": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-9.json.gz",
+        "bytes": 9853,
+        "sha256": "8c7717fb63d7b3608c062d75b9c98666f826b86604ae758806c7d4d876fee006",
+        "decoded_bytes": 243950,
+        "decoded_sha256": "15a6f6ab93a1b8f898fffe514390ae039f4572b9a8961ac28d74c5309d7fb1af"
+      }
+    },
+    {
+      "card_id": 10,
+      "name": "诸葛亮",
+      "status": "completed",
+      "microsteps": 83,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "2": 3,
+        "60": 3,
+        "52": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-10.json.gz",
+        "bytes": 10267,
+        "sha256": "1f1b5f133149f6200b29caf542cbeb82375ff666e3db630ab27d99cf937a1e13",
+        "decoded_bytes": 268561,
+        "decoded_sha256": "28b7ab022a9fc83005adf4fcd27842da1930f31fc5a1d7d369eca2faf7e284e5"
+      }
+    },
+    {
+      "card_id": 11,
+      "name": "关羽",
+      "status": "completed",
+      "microsteps": 86,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "60": 3,
+        "40": 6,
+        "270": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-11.json.gz",
+        "bytes": 10298,
+        "sha256": "ecf8d79372dceeffedc64443d2334121dcaae671597c7138ac14d13c9e0cc0c7",
+        "decoded_bytes": 275627,
+        "decoded_sha256": "db54556929a3f6776f4338488ac7e71539c96407ea8a343724243ee8725744fd"
+      }
+    },
+    {
+      "card_id": 12,
+      "name": "张飞",
+      "status": "completed",
+      "microsteps": 102,
+      "observed_effect_exec_entries": {
+        "15": 7,
+        "43": 3,
+        "250": 4,
+        "252": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 13,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-12.json.gz",
+        "bytes": 11172,
+        "sha256": "52ad1232f93eeac7bf83381561a034992056e2297692f82efe2e9439d8b2d201",
+        "decoded_bytes": 333604,
+        "decoded_sha256": "e1ea818535bdd92fb8e5418e20744223a43120b1b8dca0b91173facd316cd8ad"
+      }
+    },
+    {
+      "card_id": 13,
+      "name": "赵云",
+      "status": "completed",
+      "microsteps": 88,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "252": 4,
+        "260": 4,
+        "207": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-13.json.gz",
+        "bytes": 10403,
+        "sha256": "d8ad777fc94805de0112ff32fa138f1e13449025ccd134ec93f77937a5fe02e5",
+        "decoded_bytes": 280756,
+        "decoded_sha256": "91896241e8c47ac7be03b39c6317efab27393210b20ffa7f3a5b9ec45462a42b"
+      }
+    },
+    {
+      "card_id": 14,
+      "name": "马超",
+      "status": "completed",
+      "microsteps": 78,
+      "observed_effect_exec_entries": {
+        "42": 3,
+        "59": 3,
+        "57": 3,
+        "270": 3,
+        "15": 2,
+        "200": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-14.json.gz",
+        "bytes": 10214,
+        "sha256": "be8cad158b3b4e0249728ecc960a43b2bc29f7c92fb9da55fa302224a31484f1",
+        "decoded_bytes": 267430,
+        "decoded_sha256": "eb740469fc228a147abdda8eec5fd665828f49456434bd4c2791fc0a49c1fbc4"
+      }
+    },
+    {
+      "card_id": 15,
+      "name": "黄忠",
+      "status": "completed",
+      "microsteps": 80,
+      "observed_effect_exec_entries": {
+        "43": 1,
+        "60": 8,
+        "61": 4,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-15.json.gz",
+        "bytes": 10055,
+        "sha256": "24d72c5f3960d933e6abe575df359a090ef0055df9b04de11674e2e8da1dc16a",
+        "decoded_bytes": 259801,
+        "decoded_sha256": "f2f3f598db0914a3f2f860ddbbaaf0f9b1ebb3476dfef2bc41f0cb359d72798c"
+      }
+    },
+    {
+      "card_id": 16,
+      "name": "庞统",
+      "status": "completed",
+      "microsteps": 59,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "94": 1,
+        "302": 1,
+        "69": 1,
+        "336": 1,
+        "60": 1,
+        "93": 1,
+        "73": 1,
+        "232": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-16.json.gz",
+        "bytes": 9697,
+        "sha256": "75bf3f717c296cf40111f134966cd36c4205680a51ff6087fc5ea1f5b0564e3f",
+        "decoded_bytes": 228449,
+        "decoded_sha256": "51670f752f9c8ab1022c473581c357bfac6eddc73e84a0ef63f8c0eb7368a0f5"
+      }
+    },
+    {
+      "card_id": 17,
+      "name": "孙权",
+      "status": "completed",
+      "microsteps": 85,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "301": 1,
+        "300": 1,
+        "3": 3,
+        "81": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-17.json.gz",
+        "bytes": 10188,
+        "sha256": "757ebf5c13865e8d8c8c9b27732d7e23d96e6269c46b5427403c91139b72a886",
+        "decoded_bytes": 272083,
+        "decoded_sha256": "e818d18a9d504063c47d6b9026d6c2a581783a021a367234aaf9e7abed38a659"
+      }
+    },
+    {
+      "card_id": 18,
+      "name": "孙策",
+      "status": "completed",
+      "microsteps": 86,
+      "observed_effect_exec_entries": {
+        "15": 1,
+        "302": 1,
+        "9": 3,
+        "251": 3,
+        "203": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-18.json.gz",
+        "bytes": 10108,
+        "sha256": "17ac8ab64b2c6a8a2955b6140338376b1f6859643f002f073e2ec0f1ce6a7e06",
+        "decoded_bytes": 261915,
+        "decoded_sha256": "7e4102fff17a3177c8a4d4ba5f2cdaa04863ebaf604c82f9841d22ca8cef6141"
+      }
+    },
+    {
+      "card_id": 19,
+      "name": "周瑜",
+      "status": "completed",
+      "microsteps": 68,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "3": 2,
+        "5": 2,
+        "81": 2,
+        "270": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-19.json.gz",
+        "bytes": 9665,
+        "sha256": "61dcaaa499b76e5ef83f020f6de962e03ad820ac2b8b9c5a8dacca8af9fcd4a1",
+        "decoded_bytes": 229336,
+        "decoded_sha256": "2fba398a3cff20d8c65dcd006707d7fe0a942fd776e04d612407f6be9731f56d"
+      }
+    },
+    {
+      "card_id": 20,
+      "name": "太史慈",
+      "status": "completed",
+      "microsteps": 69,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "42": 2,
+        "60": 2,
+        "14": 4,
+        "338": 2,
+        "200": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-20.json.gz",
+        "bytes": 9783,
+        "sha256": "71e77109ab23104f896a6f57674fb43bc3542eb3ebb023035410dd834497e6f6",
+        "decoded_bytes": 241667,
+        "decoded_sha256": "6830ecf453511a57ea536e7cce713bf9e4cd2504aa6aa9d9cd11c3d5c11fc73f"
+      }
+    },
+    {
+      "card_id": 21,
+      "name": "甘宁",
+      "status": "completed",
+      "microsteps": 87,
+      "observed_effect_exec_entries": {
+        "77": 4,
+        "15": 3,
+        "95": 2,
+        "338": 2,
+        "250": 2,
+        "337": 1,
+        "341": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-21.json.gz",
+        "bytes": 10314,
+        "sha256": "fe2d6696c65beb525e656d0d889325bb60dbf55a56a2521f0bf6a878ef40ad7e",
+        "decoded_bytes": 277725,
+        "decoded_sha256": "815c2deb5b2fa67376fc768cdc4a3ea46fbeca72311a1b8069ba598f9884b051"
+      }
+    },
+    {
+      "card_id": 22,
+      "name": "小乔",
+      "status": "completed",
+      "microsteps": 131,
+      "observed_effect_exec_entries": {
+        "63": 1,
+        "51": 7,
+        "69": 7,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 17,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-22.json.gz",
+        "bytes": 11601,
+        "sha256": "1689fd622aabd65eb34c80393617e35c97446835bfe4c75d45a9c91bfff8c5db",
+        "decoded_bytes": 371069,
+        "decoded_sha256": "0113f5ef4528debd4c7bb3bc1aee59ed36047dda3c4c20da78c5e4389929f4c8"
+      }
+    },
+    {
+      "card_id": 23,
+      "name": "大乔",
+      "status": "completed",
+      "microsteps": 67,
+      "observed_effect_exec_entries": {
+        "9": 3,
+        "56": 2,
+        "75": 2,
+        "15": 1,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-23.json.gz",
+        "bytes": 9465,
+        "sha256": "71a8f709e10ce2aa239dd44137a189e9e747594b7689b9c4903fd7867f2fc4aa",
+        "decoded_bytes": 215400,
+        "decoded_sha256": "0ec0398d02279cc4e35ebb64bd18d40e0f0aa0293f43e8ae3d08925d19226097"
+      }
+    },
+    {
+      "card_id": 24,
+      "name": "孙尚香",
+      "status": "completed",
+      "microsteps": 83,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "92": 3,
+        "58": 3,
+        "250": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-24.json.gz",
+        "bytes": 9946,
+        "sha256": "2e0236ab0edc25ee3470d7277018625e3be2ee27df304daab9a485cf5136ae19",
+        "decoded_bytes": 254732,
+        "decoded_sha256": "dc64682478ac33c7215581297e3a330d1e6852add33d401acaf2f9dedbcbbc82"
+      }
+    },
+    {
+      "card_id": 25,
+      "name": "吕布",
+      "status": "completed",
+      "microsteps": 70,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "60": 2,
+        "1": 2,
+        "43": 2,
+        "40": 2,
+        "338": 2,
+        "261": 2,
+        "337": 1,
+        "341": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-25.json.gz",
+        "bytes": 10082,
+        "sha256": "688ef359898d792dde1c94c0d64be5306a08f2fbe17250993e1a0700278ec2d7",
+        "decoded_bytes": 255652,
+        "decoded_sha256": "249fc2053f534a1db74f29a8e53d27b5558181d29f1c2bc6a01bc1192b9c5956"
+      }
+    },
+    {
+      "card_id": 26,
+      "name": "华佗",
+      "status": "completed",
+      "microsteps": 74,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "50": 2,
+        "13": 2,
+        "61": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-26.json.gz",
+        "bytes": 9676,
+        "sha256": "f63af5df0adfd43f1e66144e1d9e335adbdb0e7812cbd8ba4534fcc1cf40e444",
+        "decoded_bytes": 233057,
+        "decoded_sha256": "8d537d0d5c9d6eb21f771f77d016de7f88a9b4ffa88878f15b055fe16fd0ef06"
+      }
+    },
+    {
+      "card_id": 27,
+      "name": "貂蝉",
+      "status": "completed",
+      "microsteps": 67,
+      "observed_effect_exec_entries": {
+        "94": 1,
+        "43": 3,
+        "5": 3,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-27.json.gz",
+        "bytes": 9484,
+        "sha256": "8d810cb0767bd9cd9935a3fbfd038e086fdfed60c02d92a58a7addb8b24210f9",
+        "decoded_bytes": 215497,
+        "decoded_sha256": "21c1f70a4fe46746de0a32040e95caa16d6bd62f18f3355bfc407791b1db343c"
+      }
+    },
+    {
+      "card_id": 28,
+      "name": "张角",
+      "status": "completed",
+      "microsteps": 98,
+      "observed_effect_exec_entries": {
+        "15": 4,
+        "2": 3,
+        "68": 3,
+        "10": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 13,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-28.json.gz",
+        "bytes": 10307,
+        "sha256": "7d809899f941462442007f5b2e031cc894b813fcccc8cd1b57bab6d2f9caad37",
+        "decoded_bytes": 291466,
+        "decoded_sha256": "3923643e09d84cd25e44c6edfe84457250e9ec78997e6ea39f22cb386fb95e98"
+      }
+    },
+    {
+      "card_id": 29,
+      "name": "董卓",
+      "status": "completed",
+      "microsteps": 87,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "43": 3,
+        "208": 5,
+        "200": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-29.json.gz",
+        "bytes": 10086,
+        "sha256": "93cef8955b37a4577acd96231dd8180044c65ce9434f96be4f59f3d92161c2e1",
+        "decoded_bytes": 264202,
+        "decoded_sha256": "e41cbd624318157a120978aab4d90517ba192ab5a86881b2755d10eb6e825120"
+      }
+    },
+    {
+      "card_id": 30,
+      "name": "袁绍",
+      "status": "completed",
+      "microsteps": 83,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "95": 3,
+        "250": 3,
+        "331": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-30.json.gz",
+        "bytes": 9919,
+        "sha256": "d83392844d732e74d575b1f9f361bacaf3440683ca99362d0c0baf45a26124b2",
+        "decoded_bytes": 254092,
+        "decoded_sha256": "09ad14681250cfa06873fb7ae9eabcffb3fb61b3fbc7b4451cd3d8bf7d4deba7"
+      }
+    },
+    {
+      "card_id": 31,
+      "name": "孟获",
+      "status": "completed",
+      "microsteps": 98,
+      "observed_effect_exec_entries": {
+        "15": 4,
+        "300": 1,
+        "302": 1,
+        "85": 3,
+        "250": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 13,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-31.json.gz",
+        "bytes": 10493,
+        "sha256": "898999713e3f0f51b69831ccb72c735c8ea9666628dc21a8d55e54d570f4e7da",
+        "decoded_bytes": 291493,
+        "decoded_sha256": "1b9aca52a73d9cbe18967f197a0b0e473b775b4e331bf3f14633962dc7e241b7"
+      }
+    },
+    {
+      "card_id": 32,
+      "name": "周泰",
+      "status": "completed",
+      "microsteps": 65,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "60": 2,
+        "43": 2,
+        "91": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-32.json.gz",
+        "bytes": 9379,
+        "sha256": "619dd7239402682f616adbf670b314e996d71845fee38a23848276ea843f9434",
+        "decoded_bytes": 210593,
+        "decoded_sha256": "d540d4d3bffb210cb8d104dfc3dcaac3f2057666a46b353275008de88afdca96"
+      }
+    },
+    {
+      "card_id": 33,
+      "name": "乐进",
+      "status": "completed",
+      "microsteps": 68,
+      "observed_effect_exec_entries": {
+        "71": 3,
+        "79": 3,
+        "15": 2,
+        "338": 2,
+        "250": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-33.json.gz",
+        "bytes": 9556,
+        "sha256": "78f86208bd82d6ca3284e107c800a1511dd357859c0cea9668d33513c80eba34",
+        "decoded_bytes": 218504,
+        "decoded_sha256": "695b68dde66497d1d71466c063e64122892eee12e3008653a24361afff73b505"
+      }
+    },
+    {
+      "card_id": 34,
+      "name": "公孙瓒",
+      "status": "completed",
+      "microsteps": 94,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "81": 2,
+        "52": 2,
+        "94": 2,
+        "301": 3,
+        "3": 5,
+        "54": 5,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-34.json.gz",
+        "bytes": 12585,
+        "sha256": "a430627a1b4b64da8b441c96161e7255922e2e36dd1079b3998efbd22e071e7f",
+        "decoded_bytes": 421009,
+        "decoded_sha256": "53974cc73112da11be14b674b38d5196b5b9e19fc67c24493e2d6532611282db"
+      }
+    },
+    {
+      "card_id": 35,
+      "name": "甄姬",
+      "status": "completed",
+      "microsteps": 67,
+      "observed_effect_exec_entries": {
+        "61": 3,
+        "97": 3,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-35.json.gz",
+        "bytes": 9491,
+        "sha256": "549d37f4caf0187484bc64d3ef79f6b26c46e3cabc4e5eda63b8cc268eedeeec",
+        "decoded_bytes": 215725,
+        "decoded_sha256": "7f4ece5dbd19b6cdb85dcda2d6167684c46f50e103f84b5bfdbf745df530565e"
+      }
+    },
+    {
+      "card_id": 36,
+      "name": "关索",
+      "status": "completed",
+      "microsteps": 88,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "92": 3,
+        "270": 3,
+        "331": 3,
+        "330": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-36.json.gz",
+        "bytes": 10356,
+        "sha256": "57e24cf913751ebaaf9caa78876f0721faffd317ac6b9dbb2e7df20efca6f222",
+        "decoded_bytes": 280889,
+        "decoded_sha256": "aca8715e33d0875755d32d9d8e72d1238705d079a39e71b4f7a12ecc202e6b52"
+      }
+    },
+    {
+      "card_id": 37,
+      "name": "花曼",
+      "status": "completed",
+      "microsteps": 83,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "94": 3,
+        "7": 3,
+        "57": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-37.json.gz",
+        "bytes": 10019,
+        "sha256": "f360fd2a7028e6c14e0081bf244a509d1d95681f46750399acbbc0857ab909cf",
+        "decoded_bytes": 255177,
+        "decoded_sha256": "0627cb23b13ccad38cd9c79a51cb6e52e50cc37ccdddb5d5286fa2a946907c41"
+      }
+    },
+    {
+      "card_id": 38,
+      "name": "文鸯",
+      "status": "completed",
+      "microsteps": 79,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "96": 1,
+        "338": 2,
+        "270": 2,
+        "250": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-38.json.gz",
+        "bytes": 9730,
+        "sha256": "1e323ffad0b1a2f5d4858d7188f4244d654924f9c0de692e6625721e8160da7a",
+        "decoded_bytes": 244348,
+        "decoded_sha256": "a4e2b802c2ff3fc75aeee86d699f063be65a62a8b5bc3c07c004567d362f485b"
+      }
+    },
+    {
+      "card_id": 39,
+      "name": "文鸳",
+      "status": "completed",
+      "microsteps": 57,
+      "observed_effect_exec_entries": {
+        "79": 1,
+        "92": 2,
+        "62": 2,
+        "15": 2,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-39.json.gz",
+        "bytes": 9139,
+        "sha256": "0f50b1c7e79cfa841285be2dcb284b9b906813cce1b0ec35004bad77a97eff22",
+        "decoded_bytes": 190742,
+        "decoded_sha256": "e7ccdfc3332fe8e2a9f32058e919075605f04364500c2fed59b8138fa4a6ed1b"
+      }
+    },
+    {
+      "card_id": 40,
+      "name": "兀突骨",
+      "status": "completed",
+      "microsteps": 123,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "94": 3,
+        "302": 7,
+        "250": 6,
+        "93": 5,
+        "43": 5,
+        "208": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-40.json.gz",
+        "bytes": 13207,
+        "sha256": "1537d65d918f902bb418eb271ae7f77108d96d29daf587f91f5b3c2de35d1edb",
+        "decoded_bytes": 496350,
+        "decoded_sha256": "8d93f05d3b0c3a3d842d0d9f06153edcd4d5c8c545257432e7fe043428f9d62c"
+      }
+    },
+    {
+      "card_id": 41,
+      "name": "张绣",
+      "status": "completed",
+      "microsteps": 72,
+      "observed_effect_exec_entries": {
+        "42": 3,
+        "260": 3,
+        "15": 2,
+        "203": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-41.json.gz",
+        "bytes": 9799,
+        "sha256": "d97398d1ed516ded19f433b6e3871a697e1e2388f428944c9f0798324588ccd9",
+        "decoded_bytes": 239335,
+        "decoded_sha256": "c2fbe15eb1aa5acd3580af03d724af62f8c4a105a90c929d6b320f1556cde030"
+      }
+    },
+    {
+      "card_id": 42,
+      "name": "吕蒙",
+      "status": "completed",
+      "microsteps": 79,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "62": 1,
+        "41": 1,
+        "59": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-42.json.gz",
+        "bytes": 10117,
+        "sha256": "644359a73c5da6e046155bb5f949ea5874b91bd68ddd4499b953c911043b0347",
+        "decoded_bytes": 257699,
+        "decoded_sha256": "d8fbcc55beb4a76ade286d450480bd1913b0d1747e1d265a09c8de4f7cfbacf1"
+      }
+    },
+    {
+      "card_id": 43,
+      "name": "陆逊",
+      "status": "completed",
+      "microsteps": 83,
+      "observed_effect_exec_entries": {
+        "68": 5,
+        "93": 4,
+        "94": 4,
+        "15": 2,
+        "221": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-43.json.gz",
+        "bytes": 10993,
+        "sha256": "9292a3e2ea06902a0e737d6d479b38f8ca27ab5f5b6970d0ae8c1f771d9affd9",
+        "decoded_bytes": 312672,
+        "decoded_sha256": "33aba20c8ba12197382f321c646143271eab6ba898251b28e7348bbb11e3061e"
+      }
+    },
+    {
+      "card_id": 44,
+      "name": "徐盛",
+      "status": "completed",
+      "microsteps": 72,
+      "observed_effect_exec_entries": {
+        "7": 3,
+        "64": 3,
+        "15": 2,
+        "208": 5,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-44.json.gz",
+        "bytes": 9617,
+        "sha256": "5e5eb702d1b7f4ac4af19f977f52f9f3378c98bad6cad73a265e3348eda0d93d",
+        "decoded_bytes": 227648,
+        "decoded_sha256": "6dd669c7d9878b0d37273950eab738a5b90568bb97048f331a92efd8c69e441c"
+      }
+    },
+    {
+      "card_id": 45,
+      "name": "鲁肃",
+      "status": "completed",
+      "microsteps": 96,
+      "observed_effect_exec_entries": {
+        "98": 1,
+        "43": 4,
+        "7": 4,
+        "12": 8,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-45.json.gz",
+        "bytes": 11883,
+        "sha256": "a99ace8b25c15dd6971f469696c5537dd67b232d19d78689817d9253a3d21fb0",
+        "decoded_bytes": 385924,
+        "decoded_sha256": "8293767c011bcb680822e3dd97ef527b79bf818a128dac0a8d856a0165c74c2d"
+      }
+    },
+    {
+      "card_id": 46,
+      "name": "许褚",
+      "status": "completed",
+      "microsteps": 81,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "43": 2,
+        "230": 2,
+        "232": 2,
+        "338": 2,
+        "205": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-46.json.gz",
+        "bytes": 10421,
+        "sha256": "2ecacbfdf7a36f392e3b39fb68c1841650a13db3bc6cec03ee1d2e20f5a01773",
+        "decoded_bytes": 287642,
+        "decoded_sha256": "96f01075e864f095585d55228ebe70721caae112826ef023c0606d8c3f8d57c2"
+      }
+    },
+    {
+      "card_id": 47,
+      "name": "祝融",
+      "status": "completed",
+      "microsteps": 79,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "98": 1,
+        "302": 1,
+        "310": 1,
+        "68": 2,
+        "43": 2,
+        "253": 1,
+        "3": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-47.json.gz",
+        "bytes": 10735,
+        "sha256": "0305bced1733cb079a2cf386bb99e7bc39b84c6dbae5db13e9c639e963f36563",
+        "decoded_bytes": 302666,
+        "decoded_sha256": "0a3814515708bda66a8bbf48c46688fe9d3b7d70435bba0fb679f2e07a3b7b50"
+      }
+    },
+    {
+      "card_id": 48,
+      "name": "姜维",
+      "status": "completed",
+      "microsteps": 71,
+      "observed_effect_exec_entries": {
+        "53": 1,
+        "79": 1,
+        "1": 5,
+        "61": 2,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-48.json.gz",
+        "bytes": 9877,
+        "sha256": "055e4f952d630eca7d83ae9d9c45023ac8ee4d769a9c48396da97fdf34d5ded8",
+        "decoded_bytes": 247686,
+        "decoded_sha256": "4a1b4f3318a1eb78dc80973d5d5a9e303a2a308bf4c9ce787dd817dd3c69b804"
+      }
+    },
+    {
+      "card_id": 49,
+      "name": "贾诩",
+      "status": "completed",
+      "microsteps": 61,
+      "observed_effect_exec_entries": {
+        "302": 2,
+        "43": 1,
+        "10": 2,
+        "15": 2,
+        "338": 1,
+        "332": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-49.json.gz",
+        "bytes": 9259,
+        "sha256": "59c3f66295de58d166e440fc6f45a485823bf8a202a492179b9ca76fd6c40a7b",
+        "decoded_bytes": 200697,
+        "decoded_sha256": "0d222f6b3a74ee95e9334f9069bfcd364392eb50aa397dc0acd3533e7e162f5e"
+      }
+    },
+    {
+      "card_id": 50,
+      "name": "朵思大王",
+      "status": "completed",
+      "microsteps": 69,
+      "observed_effect_exec_entries": {
+        "7": 1,
+        "13": 1,
+        "15": 2,
+        "338": 2,
+        "337": 1,
+        "346": 1,
+        "74": 1,
+        "202": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-50.json.gz",
+        "bytes": 9738,
+        "sha256": "2d0a6d6ccdaa301160824c00a227dfe44c3a20cd815b74fb2a29e08b42f53ecc",
+        "decoded_bytes": 231061,
+        "decoded_sha256": "2898aa47f047588b4d64d394d3fc285720625d693b49382a13bf26083dcc545f"
+      }
+    },
+    {
+      "card_id": 51,
+      "name": "孟优",
+      "status": "completed",
+      "microsteps": 72,
+      "observed_effect_exec_entries": {
+        "96": 1,
+        "53": 1,
+        "52": 3,
+        "58": 3,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-51.json.gz",
+        "bytes": 9882,
+        "sha256": "1446d967ffe2f077ff35281d4858ccfa8d33cc0a3c035971c1f8c961b2ee995f",
+        "decoded_bytes": 250065,
+        "decoded_sha256": "71e1ed68d831337de38b03709bdc87638530035d129f0502c72a9b186d5422d8"
+      }
+    },
+    {
+      "card_id": 52,
+      "name": "严颜",
+      "status": "completed",
+      "microsteps": 70,
+      "observed_effect_exec_entries": {
+        "12": 6,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-52.json.gz",
+        "bytes": 9886,
+        "sha256": "6d7c56967309850da8169a9c0a86223f56ce74136a64cdf2155aacdfedf6f37a",
+        "decoded_bytes": 245182,
+        "decoded_sha256": "470381ab8ce820648d02aeedca93d8f8af13555017921ab5840b023509cff3a8"
+      }
+    },
+    {
+      "card_id": 53,
+      "name": "魏延",
+      "status": "completed",
+      "microsteps": 80,
+      "observed_effect_exec_entries": {
+        "42": 3,
+        "15": 2,
+        "208": 5,
+        "221": 2,
+        "338": 2,
+        "250": 4,
+        "252": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-53.json.gz",
+        "bytes": 10404,
+        "sha256": "ba47b7b95b7b8c9a87023568ab4fe915e4dd76d674c04fd1605d5ebc5221254b",
+        "decoded_bytes": 284320,
+        "decoded_sha256": "aaff651b1d596da005db0ccf56af086c7ac4f49578095a67abf26c89b1c3be04"
+      }
+    },
+    {
+      "card_id": 54,
+      "name": "高顺",
+      "status": "completed",
+      "microsteps": 66,
+      "observed_effect_exec_entries": {
+        "73": 3,
+        "41": 3,
+        "15": 1,
+        "233": 2,
+        "232": 2,
+        "338": 2,
+        "200": 1,
+        "205": 1,
+        "337": 1,
+        "252": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 7,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-54.json.gz",
+        "bytes": 10113,
+        "sha256": "24d6b3e6e2e9c6d8fc2b2a37b22229a8507e5b9ea6bdc33330195a9e74a5e541",
+        "decoded_bytes": 254977,
+        "decoded_sha256": "e64f4a049c9c129a8f49b0b1095e06ff2fb4550b75dae0e46b8ed6acfc13a6eb"
+      }
+    },
+    {
+      "card_id": 55,
+      "name": "廖化",
+      "status": "completed",
+      "microsteps": 95,
+      "observed_effect_exec_entries": {
+        "63": 1,
+        "62": 1,
+        "43": 4,
+        "15": 2,
+        "208": 5,
+        "338": 2,
+        "346": 2,
+        "94": 1,
+        "5": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 12,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-55.json.gz",
+        "bytes": 11197,
+        "sha256": "4639d0339419c390eab3ff642884145977747c843e24110d9f815f337893e14c",
+        "decoded_bytes": 340791,
+        "decoded_sha256": "1141808862f9b0836e80a521bafc67227aa58ad1b3963984005f82f676bd8631"
+      }
+    },
+    {
+      "card_id": 56,
+      "name": "曹丕",
+      "status": "completed",
+      "microsteps": 138,
+      "observed_effect_exec_entries": {
+        "79": 1,
+        "98": 4,
+        "302": 1,
+        "97": 6,
+        "10": 3,
+        "50": 4,
+        "80": 4,
+        "344": 4,
+        "95": 3,
+        "15": 2,
+        "230": 2,
+        "220": 2,
+        "338": 2,
+        "332": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-56.json.gz",
+        "bytes": 19759,
+        "sha256": "d49e71a533c5b53503d983285e2338bcadf7718882960dd232e9fedd79ce6f36",
+        "decoded_bytes": 923916,
+        "decoded_sha256": "52b23fac2ee6a5ecfef985cae30fc0eca9f16771b6be58aa444ec93e4f9204a3"
+      }
+    },
+    {
+      "card_id": 57,
+      "name": "曹仁",
+      "status": "completed",
+      "microsteps": 87,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "301": 1,
+        "80": 1,
+        "7": 3,
+        "75": 3,
+        "231": 3,
+        "203": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-57.json.gz",
+        "bytes": 10686,
+        "sha256": "b1dc790715c9ed855a19781baa156eb5f465908de53fc71d51b4728a7c73f7e5",
+        "decoded_bytes": 305580,
+        "decoded_sha256": "bfb2df84f6a8517d8d98f3ee6124b1adc7ef1d2d2a81dd63c4127a13062fa782"
+      }
+    },
+    {
+      "card_id": 58,
+      "name": "典韦",
+      "status": "completed",
+      "microsteps": 85,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "52": 3,
+        "40": 6,
+        "338": 2,
+        "337": 1,
+        "341": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-58.json.gz",
+        "bytes": 10626,
+        "sha256": "cfd68a22bd760e2010a5876fbda4ceb745128de1f844211c8c76990dbf4b22a8",
+        "decoded_bytes": 299317,
+        "decoded_sha256": "4972df3b8cb01b0efba78997ae44da0e873535c293a771b9748f69a5dda009a9"
+      }
+    },
+    {
+      "card_id": 59,
+      "name": "孙坚",
+      "status": "completed",
+      "microsteps": 113,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "301": 1,
+        "9": 2,
+        "5": 4,
+        "79": 2,
+        "98": 4,
+        "3": 2,
+        "338": 2,
+        "81": 2,
+        "270": 2,
+        "221": 1,
+        "337": 1,
+        "93": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 13,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-59.json.gz",
+        "bytes": 12939,
+        "sha256": "2a4fe4872a6217777a59cada9c4074673383c6578f3a7253a0a19095842c1813",
+        "decoded_bytes": 458138,
+        "decoded_sha256": "fa016bcb2a4d1022b0c3231df4f62c301cec620a3a719ec06fcf8caa45846d2a"
+      }
+    },
+    {
+      "card_id": 60,
+      "name": "陈宫",
+      "status": "completed",
+      "microsteps": 66,
+      "observed_effect_exec_entries": {
+        "43": 3,
+        "7": 4,
+        "15": 2,
+        "338": 2,
+        "346": 2,
+        "60": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-60.json.gz",
+        "bytes": 9626,
+        "sha256": "943bd65eba42143f39b0cd357da62dd64dba0bf0073b07bfeb064d29a12b6a78",
+        "decoded_bytes": 223921,
+        "decoded_sha256": "182d77b4f9058821e3284d92459429342ee7add58b697d112fe28308b9634630"
+      }
+    },
+    {
+      "card_id": 61,
+      "name": "徐庶",
+      "status": "completed",
+      "microsteps": 94,
+      "observed_effect_exec_entries": {
+        "94": 1,
+        "53": 2,
+        "65": 6,
+        "52": 6,
+        "2": 4,
+        "60": 4,
+        "15": 3,
+        "338": 2,
+        "346": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-61.json.gz",
+        "bytes": 11955,
+        "sha256": "d5ec2f76789cb51ebfd1aedba4f9480977343afe0e1ff1087aa4d92e4b5b7f92",
+        "decoded_bytes": 396016,
+        "decoded_sha256": "1b71ec4d3a84c6059d9a88f52d99f67c34d2bc354cc68365f3a796cc98e462bd"
+      }
+    },
+    {
+      "card_id": 62,
+      "name": "童渊",
+      "status": "completed",
+      "microsteps": 72,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "40": 2,
+        "252": 3,
+        "260": 3,
+        "338": 2,
+        "347": 2,
+        "52": 1,
+        "85": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-62.json.gz",
+        "bytes": 10369,
+        "sha256": "3e7451f850625aee01a3f51b943d638856cbd9fb538f5ea42a81d5113b949852",
+        "decoded_bytes": 273298,
+        "decoded_sha256": "9b7e7d6ec217620925be0cbad577bff6aa7d2314cf222cbae471be143d3668b1"
+      }
+    },
+    {
+      "card_id": 63,
+      "name": "司马徽",
+      "status": "completed",
+      "microsteps": 79,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "98": 1,
+        "93": 1,
+        "52": 1,
+        "77": 2,
+        "4": 2,
+        "338": 2,
+        "232": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-63.json.gz",
+        "bytes": 11053,
+        "sha256": "c7b83cb454be9781082c62a2e773b1787d379344f337457397b59b041dceb933",
+        "decoded_bytes": 319197,
+        "decoded_sha256": "26f2967447cd17a2b761a7c77b34eed6b3a9dbcd085119cf0f05afe13dee8c6d"
+      }
+    },
+    {
+      "card_id": 64,
+      "name": "左慈",
+      "status": "completed",
+      "microsteps": 76,
+      "observed_effect_exec_entries": {
+        "100": 1,
+        "71": 3,
+        "15": 2,
+        "233": 3,
+        "207": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-64.json.gz",
+        "bytes": 10408,
+        "sha256": "4f54fb27f2131f2413648789f442b5487c1f6d35e61c4cd2b5c48b7fe7c14e32",
+        "decoded_bytes": 285256,
+        "decoded_sha256": "216b98f032cac2fc08238e8a6a9846ad0c7e90ef90e51199b1932d832585a751"
+      }
+    },
+    {
+      "card_id": 65,
+      "name": "王越",
+      "status": "completed",
+      "microsteps": 92,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "64": 6,
+        "71": 3,
+        "40": 3,
+        "250": 2,
+        "347": 4,
+        "7": 2,
+        "43": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-65.json.gz",
+        "bytes": 11488,
+        "sha256": "46e508966d503fe420015f1934352d6127843d48471177c1e7c70fa16279e59f",
+        "decoded_bytes": 349343,
+        "decoded_sha256": "1f37a411591239ef3f193af3ab644fac4b77aaf48f3cc7fbb010922e454d0784"
+      }
+    },
+    {
+      "card_id": 66,
+      "name": "韩当",
+      "status": "completed",
+      "microsteps": 85,
+      "observed_effect_exec_entries": {
+        "302": 2,
+        "300": 2,
+        "60": 6,
+        "85": 9,
+        "15": 2,
+        "338": 2,
+        "251": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-66.json.gz",
+        "bytes": 10747,
+        "sha256": "e68a0a5599d9e6dadbd13d1bbb6d05b9226aedc667244c95408361d771171a27",
+        "decoded_bytes": 312105,
+        "decoded_sha256": "b575b0739bbd46241111376096a266b62a3e7465dbcabbf0808e4923d8b5a262"
+      }
+    },
+    {
+      "card_id": 67,
+      "name": "董袭",
+      "status": "completed",
+      "microsteps": 84,
+      "observed_effect_exec_entries": {
+        "302": 1,
+        "12": 2,
+        "52": 4,
+        "43": 4,
+        "15": 2,
+        "347": 2,
+        "56": 2,
+        "338": 2,
+        "343": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-67.json.gz",
+        "bytes": 10684,
+        "sha256": "78a5b7db7336fe0d247c8458df0aefe422c6a8ce85420dc22011db5a73677dbf",
+        "decoded_bytes": 297077,
+        "decoded_sha256": "9e1035ed94e8441893df53464c05d276e0b687e755ee529432c10383d805f710"
+      }
+    },
+    {
+      "card_id": 68,
+      "name": "陆抗",
+      "status": "completed",
+      "microsteps": 64,
+      "observed_effect_exec_entries": {
+        "3": 2,
+        "65": 2,
+        "79": 2,
+        "15": 2,
+        "338": 2,
+        "337": 1,
+        "346": 1,
+        "53": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-68.json.gz",
+        "bytes": 9550,
+        "sha256": "b09ea5bc1c5ccb4233fb5262cbc42a828bd9efd5ed0df8dd839c9f8390edefae",
+        "decoded_bytes": 218713,
+        "decoded_sha256": "d3af088b547fda55d342cfc4936864abc61bb06e6999114fb6f54ab8ee2fa091"
+      }
+    },
+    {
+      "card_id": 69,
+      "name": "于吉",
+      "status": "completed",
+      "microsteps": 74,
+      "observed_effect_exec_entries": {
+        "311": 1,
+        "43": 6,
+        "99": 3,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-69.json.gz",
+        "bytes": 10154,
+        "sha256": "d1327136c1d184704b6dd004c570500768e58261279ea5b6fe6239000d7a7e44",
+        "decoded_bytes": 267557,
+        "decoded_sha256": "b7627f5cd359575efb29b78a11f3d012338849ebbdbd6df5c48215909bb3eabf"
+      }
+    },
+    {
+      "card_id": 70,
+      "name": "宋朝",
+      "status": "completed",
+      "microsteps": 66,
+      "observed_effect_exec_entries": {
+        "15": 4,
+        "96": 2,
+        "270": 2,
+        "338": 2,
+        "250": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-70.json.gz",
+        "bytes": 9653,
+        "sha256": "4e94a6adbd2d6a75228efab3aa343357e97a49fbff38b38c6be3928118ba01f6",
+        "decoded_bytes": 223658,
+        "decoded_sha256": "77223470713d521fd63f7a23e98676bf1153637854df4788b16f3a87d8e39521"
+      }
+    },
+    {
+      "card_id": 71,
+      "name": "荀彧",
+      "status": "completed",
+      "microsteps": 95,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "10": 1,
+        "347": 2,
+        "98": 2,
+        "338": 2,
+        "337": 1,
+        "50": 2,
+        "344": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-71.json.gz",
+        "bytes": 11954,
+        "sha256": "d4644c7d3f307b9eafd645a10868c5ba57ca1245047ece79fe779b35ed9d8c29",
+        "decoded_bytes": 370627,
+        "decoded_sha256": "146068f9750ca34475bef136fbca23230ad9df0d3bf474c406ea63e91df5fa10"
+      }
+    },
+    {
+      "card_id": 72,
+      "name": "马岱",
+      "status": "completed",
+      "microsteps": 83,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "96": 10,
+        "331": 3,
+        "207": 2,
+        "347": 2,
+        "60": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-72.json.gz",
+        "bytes": 10853,
+        "sha256": "205f16678ff589dbbbe0eb29edf59b4001eb918bac1b0df5bea028b3d713cac0",
+        "decoded_bytes": 318684,
+        "decoded_sha256": "b1c224b772b2d9305949e9e3fad02de5aa7fd67db38a01b7db0109a362b1cef0"
+      }
+    },
+    {
+      "card_id": 73,
+      "name": "李儒",
+      "status": "completed",
+      "microsteps": 66,
+      "observed_effect_exec_entries": {
+        "302": 2,
+        "310": 2,
+        "3": 2,
+        "15": 2,
+        "338": 2,
+        "253": 1,
+        "337": 1,
+        "346": 1,
+        "56": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-73.json.gz",
+        "bytes": 9601,
+        "sha256": "79b420e15bb3bb10aac273b4dff68f3de486bcbf030202e6a91f65aeffbcb8ec",
+        "decoded_bytes": 223885,
+        "decoded_sha256": "d8ae35339dcad49c74510058d96460427fb6491e1f26ad0472eb655ddfd6843f"
+      }
+    },
+    {
+      "card_id": 74,
+      "name": "田丰",
+      "status": "completed",
+      "microsteps": 79,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "93": 2,
+        "63": 2,
+        "97": 2,
+        "232": 3,
+        "338": 2,
+        "205": 1,
+        "337": 1,
+        "346": 1,
+        "7": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-74.json.gz",
+        "bytes": 10439,
+        "sha256": "68964d8983895132e5111f762eb45f2619b5d32092f8635564057fff00c70208",
+        "decoded_bytes": 282051,
+        "decoded_sha256": "7b6b03bf85d10e2316469b87c1df254c8f16ab8b470d778da5aee055471fa3e5"
+      }
+    },
+    {
+      "card_id": 75,
+      "name": "南华",
+      "status": "completed",
+      "microsteps": 73,
+      "observed_effect_exec_entries": {
+        "85": 3,
+        "2": 3,
+        "53": 3,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-75.json.gz",
+        "bytes": 10015,
+        "sha256": "f44f70f4f2b5adf0c279331bc44f2d44685c09e841ba7ac5e812195b0d8cb71a",
+        "decoded_bytes": 253361,
+        "decoded_sha256": "5adfb3a17abce7a12dfcf20357cc6a972adb94ec802d1b6e8119ef30e5c421a7"
+      }
+    },
+    {
+      "card_id": 76,
+      "name": "鞠义",
+      "status": "completed",
+      "microsteps": 71,
+      "observed_effect_exec_entries": {
+        "60": 6,
+        "85": 1,
+        "43": 4,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-76.json.gz",
+        "bytes": 10080,
+        "sha256": "55aff2b17e2b8cff5dfd1c4f04b1e4c30b9c6e83c283b749e5464eb7d9def090",
+        "decoded_bytes": 258929,
+        "decoded_sha256": "f08ccf8f3a7d9843d77a28c9efbd95943ac12c5c9fec30e57355a0abdf26f9b5"
+      }
+    },
+    {
+      "card_id": 77,
+      "name": "吕绮玲",
+      "status": "completed",
+      "microsteps": 103,
+      "observed_effect_exec_entries": {
+        "15": 4,
+        "43": 1,
+        "95": 3,
+        "331": 3,
+        "207": 2,
+        "347": 4,
+        "97": 2,
+        "51": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 13,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-77.json.gz",
+        "bytes": 11560,
+        "sha256": "b95d119d542e30f7845a52ecbdad7549a3c33ff06b3fd95c4d5444cfd67353b5",
+        "decoded_bytes": 368024,
+        "decoded_sha256": "c6d84c4a23f48de6fd851d4c81da70cf6ce173d19c8b948bdd04fd02dc9edfe5"
+      }
+    },
+    {
+      "card_id": 78,
+      "name": "马腾",
+      "status": "completed",
+      "microsteps": 87,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "300": 1,
+        "301": 1,
+        "302": 1,
+        "75": 1,
+        "42": 3,
+        "57": 3,
+        "250": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-78.json.gz",
+        "bytes": 10755,
+        "sha256": "8f7025b6cf3dc525825a6ae97e4aeb94d11169e987bd7d64391ed5fc0fccc30c",
+        "decoded_bytes": 305562,
+        "decoded_sha256": "1add39bdab795183b313dfc390fbb0e0039de3fa3d501f0bdd22b94482e0c1ae"
+      }
+    },
+    {
+      "card_id": 79,
+      "name": "王平",
+      "status": "completed",
+      "microsteps": 82,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "65": 3,
+        "84": 3,
+        "207": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-79.json.gz",
+        "bytes": 9968,
+        "sha256": "f0f9ba6bc086bfc02f039909a03f166cc534fcd70ad831ba389660e4964898e2",
+        "decoded_bytes": 252565,
+        "decoded_sha256": "9aada44e3a88f0d39dbdae8c39a58016a8ed73a95442d9a41c6090059b4a6dc2"
+      }
+    },
+    {
+      "card_id": 80,
+      "name": "法正",
+      "status": "completed",
+      "microsteps": 58,
+      "observed_effect_exec_entries": {
+        "2": 2,
+        "10": 2,
+        "15": 2,
+        "338": 1,
+        "236": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-80.json.gz",
+        "bytes": 9157,
+        "sha256": "a1b09b785b0aaf956c1ca6456b19de63d74fa77d2f3d21577f22ca789f492cd3",
+        "decoded_bytes": 193443,
+        "decoded_sha256": "eae77c02067fc7a85a88168628964fb1be94527c22b8c43456457ae0af2dfd4b"
+      }
+    },
+    {
+      "card_id": 82,
+      "name": "魔*左慈",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-82.json.gz",
+        "bytes": 8769,
+        "sha256": "db6735f0ab789b552dbbd996a08f84efba74a234f93088e737364c9662be83f0",
+        "decoded_bytes": 173164,
+        "decoded_sha256": "6a1b17c78f7ac10939db813a381a7c069596f8c367dcfd84a7a42065adf901ea"
+      }
+    },
+    {
+      "card_id": 83,
+      "name": "魔*童渊",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-83.json.gz",
+        "bytes": 8770,
+        "sha256": "e98df76d214ed1e3a0ae747c3cb0a1d0e9f255d18ae2cca7fee801a75b3c30e9",
+        "decoded_bytes": 173164,
+        "decoded_sha256": "caddf09113a50ed0057535ba311a712f06b722f14440451099a3df0e0f696d01"
+      }
+    },
+    {
+      "card_id": 84,
+      "name": "魔*献帝",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-84.json.gz",
+        "bytes": 8767,
+        "sha256": "eb1daf3eba6f57fb89916b94beb94b4ee7abfe4018c8da610d3a6a01dda250cd",
+        "decoded_bytes": 173164,
+        "decoded_sha256": "9134d96967945af980b0d48e24c3da48ed3c778bdd7e40abc0cda9c6352d1a2d"
+      }
+    },
+    {
+      "card_id": 85,
+      "name": "魔*文鸯",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-85.json.gz",
+        "bytes": 8766,
+        "sha256": "3c9bacbcdf67c6d3d18a94508330a817070823008635d0c86948d4ea80bbb2c6",
+        "decoded_bytes": 173164,
+        "decoded_sha256": "90a02c9c4175a70e8f95328818bf267305335a2d25676bacd3f925478e92be3e"
+      }
+    },
+    {
+      "card_id": 86,
+      "name": "魔*刘备",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-86.json.gz",
+        "bytes": 8768,
+        "sha256": "4f0ad9412ff657728d5f720130d10a993b4191888939050e61f6046ab4cc1435",
+        "decoded_bytes": 173164,
+        "decoded_sha256": "54cbe2925751166e209fe238e03ccc3ee35a8755c8681f271999238e0ddb3ccf"
+      }
+    },
+    {
+      "card_id": 87,
+      "name": "魔*周瑜",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-87.json.gz",
+        "bytes": 8769,
+        "sha256": "fdfb7b4daeaa502caa44889455946bea6929d78eeffcd9013dd5bf3d727395c9",
+        "decoded_bytes": 173164,
+        "decoded_sha256": "adebacac2892b42bfe355d8dfbf0e17328f121281fc676e864a8a413bda015bd"
+      }
+    },
+    {
+      "card_id": 88,
+      "name": "魔*华佗",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-88.json.gz",
+        "bytes": 8768,
+        "sha256": "bff36ef47625d61957828cd94a746a479b19b5a37f2f11cabf0a0949aedf2e3e",
+        "decoded_bytes": 173164,
+        "decoded_sha256": "9310936ee32f2d1fb558222b500f8bd97b19d99e6ae81bedda9a7937c30b780f"
+      }
+    },
+    {
+      "card_id": 89,
+      "name": "魔*甄姬",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-89.json.gz",
+        "bytes": 8763,
+        "sha256": "3f33cb2a0976a250423c09f741b7a517e4dee1f1c5189be8d8b32d5b90ceff85",
+        "decoded_bytes": 173164,
+        "decoded_sha256": "9ac607c78a6a6cabebe9d4fc778a38cecc7297c95ab466a089a987677bb6ac44"
+      }
+    },
+    {
+      "card_id": 90,
+      "name": "魔*董卓",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-90.json.gz",
+        "bytes": 8763,
+        "sha256": "df3c6cc9e4a8f8eb683305b55afb77c7af36e28a1586bff7d829ebcd7d74c4e8",
+        "decoded_bytes": 173164,
+        "decoded_sha256": "2ad6d97af47d1c947c993c355627f55ef1504d367c052f44b20fd2ff7fc5d1b8"
+      }
+    },
+    {
+      "card_id": 91,
+      "name": "魔*张角",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-91.json.gz",
+        "bytes": 8768,
+        "sha256": "2a5c7d9158a98eccae687383f12a5677d7be9f3917490332a2dd44e185887093",
+        "decoded_bytes": 173164,
+        "decoded_sha256": "1b04dd442a18d5de1e5324cd08075f3eae58794891b55a722cf1151f1958188a"
+      }
+    },
+    {
+      "card_id": 92,
+      "name": "魔*吕布",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-92.json.gz",
+        "bytes": 8768,
+        "sha256": "7c9da6963fd00cfabb818711d0ba744eeb8125ec6f4669aae8ba20d46179bf3e",
+        "decoded_bytes": 173164,
+        "decoded_sha256": "ab0a1fdd9e90eb35d7f5be1c386b6814b4a4249931c8810ed9ca5af24110994e"
+      }
+    },
+    {
+      "card_id": 93,
+      "name": "魔*王异",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-93.json.gz",
+        "bytes": 8770,
+        "sha256": "a4bea8ca21e9b661cc90fd3f9517c15c805f3db6ee62062dfab82da228f1c8d4",
+        "decoded_bytes": 173164,
+        "decoded_sha256": "4b43e5168fa5202f5755050935073de7d80eef9d19240d72cb8e19d6a0160ad2"
+      }
+    },
+    {
+      "card_id": 94,
+      "name": "魔*曹操",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-94.json.gz",
+        "bytes": 8767,
+        "sha256": "28f098392aec988bf80aebe6e36082d9748d01527d5ac2426f26114f597b6326",
+        "decoded_bytes": 173164,
+        "decoded_sha256": "40077f3cc5b95f7a2396054c85b56c2e142b8cd77dd394b3740074a556389f7b"
+      }
+    },
+    {
+      "card_id": 95,
+      "name": "魔*孙权",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-95.json.gz",
+        "bytes": 8765,
+        "sha256": "327198c13c41684ebcd3d68d68ffe3415c1769feb7c765aa0bd8772444b577f9",
+        "decoded_bytes": 173164,
+        "decoded_sha256": "0422b95ca100311954d6792b7fd591934f3e2245093942d280db21ced06dd7c2"
+      }
+    },
+    {
+      "card_id": 96,
+      "name": "邪*孟获",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-96.json.gz",
+        "bytes": 8769,
+        "sha256": "57e73fb5f2150d1c4762dbb0823150b547c3c95b37808b19817de9fc6d544f75",
+        "decoded_bytes": 173164,
+        "decoded_sha256": "4cf3b8763bfacbdea93f9ab19dc70b81d3b6d5585ad3638990aa60af40f1df4e"
+      }
+    },
+    {
+      "card_id": 97,
+      "name": "邪*司马懿",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-97.json.gz",
+        "bytes": 8778,
+        "sha256": "ad5971d850a56f17a1a88db210beb42e7152af313599ad1c064ab108fa698be9",
+        "decoded_bytes": 173167,
+        "decoded_sha256": "d8ba9fed46c9aa416e4882eaa6882d21c6279989e00d67cc1d4e8ec61b5ded26"
+      }
+    },
+    {
+      "card_id": 98,
+      "name": "花*关索",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-98.json.gz",
+        "bytes": 8765,
+        "sha256": "3b54c08a9404cf03e921aff48151366f1b0176794609f34eaee03d6cddd1743d",
+        "decoded_bytes": 173164,
+        "decoded_sha256": "3e5ab2768f81ba94be28df09fd23170f46deb845924a5806b483150e9e97f134"
+      }
+    },
+    {
+      "card_id": 99,
+      "name": "猴腮雷",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-99.json.gz",
+        "bytes": 8763,
+        "sha256": "b8604cdde06dad0afeea04d8566e359715b330c40e51083adc2b3d7e5a42e440",
+        "decoded_bytes": 173163,
+        "decoded_sha256": "470c87e174223290bf994b3a0838dd2cd62f7493ee1de0bb4cd8d25a26583794"
+      }
+    },
+    {
+      "card_id": 100,
+      "name": "夏侯惇",
+      "status": "completed",
+      "microsteps": 85,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "43": 6,
+        "204": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-100.json.gz",
+        "bytes": 10116,
+        "sha256": "a216e88fc360eef9462f08199d138cc80494620a3352a5e9d2963bb93fc5b092",
+        "decoded_bytes": 260552,
+        "decoded_sha256": "423e985504336573f598f271d50f33afd03d842aaa65d07dee64b396de813f7f"
+      }
+    },
+    {
+      "card_id": 101,
+      "name": "夏侯渊",
+      "status": "completed",
+      "microsteps": 60,
+      "observed_effect_exec_entries": {
+        "42": 2,
+        "40": 2,
+        "270": 2,
+        "15": 2,
+        "200": 1,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-101.json.gz",
+        "bytes": 9331,
+        "sha256": "3122100a6b6293889303a35687841486e00608b4e310ea6edc44d43422caa5b2",
+        "decoded_bytes": 207521,
+        "decoded_sha256": "0b0bb1ae0b41685260ee7b525db7b8ba33729278f7f0de838b484f5f30082b3e"
+      }
+    },
+    {
+      "card_id": 102,
+      "name": "于禁",
+      "status": "completed",
+      "microsteps": 83,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "73": 3,
+        "93": 3,
+        "9": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-102.json.gz",
+        "bytes": 9963,
+        "sha256": "2ef11d7a7925d8cfe0877980a63ac89e84f46870b315b56429cef8e6ab718a10",
+        "decoded_bytes": 254908,
+        "decoded_sha256": "29cba9c6a5d5e3f10d5b6ea12c1dee135ae6a6ff1dd9c5f9a8e200b958b320b3"
+      }
+    },
+    {
+      "card_id": 103,
+      "name": "魔*司马徽",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-103.json.gz",
+        "bytes": 8791,
+        "sha256": "d9228c64493792b97dab028c088dd262ef6d7f19c7a2aa8f917f82eff03e9ee7",
+        "decoded_bytes": 173222,
+        "decoded_sha256": "2f711a21480ce06a3dda482384b43086adabae683ab40cc9821d1759c5738444"
+      }
+    },
+    {
+      "card_id": 104,
+      "name": "王元姬",
+      "status": "completed",
+      "microsteps": 94,
+      "observed_effect_exec_entries": {
+        "15": 6,
+        "64": 2,
+        "65": 2,
+        "338": 2,
+        "202": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 13,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-104.json.gz",
+        "bytes": 10245,
+        "sha256": "ffb58ce16a9b30a4e359140952ba9940dc184e3bd4d9e4a95e0d1e65d50430b8",
+        "decoded_bytes": 281142,
+        "decoded_sha256": "43f7798c0cfe62c097244580d579f25c125641b6db60cc6e22dd240238b85151"
+      }
+    },
+    {
+      "card_id": 105,
+      "name": "张春华",
+      "status": "completed",
+      "microsteps": 60,
+      "observed_effect_exec_entries": {
+        "50": 2,
+        "80": 2,
+        "344": 2,
+        "15": 2,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-105.json.gz",
+        "bytes": 9243,
+        "sha256": "0d116f33afd3a614726f9940dd3556edb7860e24c51b7428041ca8369762284f",
+        "decoded_bytes": 198139,
+        "decoded_sha256": "d92929f9404fdd1178d97f18558a9b30d6fe94254f165ec3cd1f9d8f5d8d61d1"
+      }
+    },
+    {
+      "card_id": 106,
+      "name": "黄月英",
+      "status": "completed",
+      "microsteps": 58,
+      "observed_effect_exec_entries": {
+        "54": 2,
+        "5": 2,
+        "79": 2,
+        "15": 2,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-106.json.gz",
+        "bytes": 9151,
+        "sha256": "c4130d5841c24b5373784705bb9e5f89cea05c1eedfbec0151478f97807df969",
+        "decoded_bytes": 193136,
+        "decoded_sha256": "779ef1b9dd05564b44b22aa15f4a429b33d6d7006f0592475caea475c7aa9430"
+      }
+    },
+    {
+      "card_id": 107,
+      "name": "夏侯霸",
+      "status": "completed",
+      "microsteps": 88,
+      "observed_effect_exec_entries": {
+        "15": 4,
+        "95": 2,
+        "230": 3,
+        "205": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 12,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-107.json.gz",
+        "bytes": 10370,
+        "sha256": "eb42f536aaa8b75383acbded471685b7ed59fdfcdd7bb76124959a1fcf7b8c9f",
+        "decoded_bytes": 280707,
+        "decoded_sha256": "584eec74b25cfeec333cd167f0da8f891996f5a07b7703c743d1301f4fecb655"
+      }
+    },
+    {
+      "card_id": 108,
+      "name": "鲍三娘",
+      "status": "completed",
+      "microsteps": 95,
+      "observed_effect_exec_entries": {
+        "302": 2,
+        "9": 4,
+        "74": 4,
+        "15": 1,
+        "338": 2,
+        "336": 3,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-108.json.gz",
+        "bytes": 10385,
+        "sha256": "fbc925a3789320b88bebdff4c67067b7416093602b67f4d111261969bb8063db",
+        "decoded_bytes": 284116,
+        "decoded_sha256": "77403860aae8a10c28a97ee8cb4e663461b6d9436348173e8c339e49b380cc54"
+      }
+    },
+    {
+      "card_id": 109,
+      "name": "关银屏",
+      "status": "completed",
+      "microsteps": 60,
+      "observed_effect_exec_entries": {
+        "302": 2,
+        "92": 2,
+        "15": 2,
+        "206": 1,
+        "338": 1,
+        "332": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-109.json.gz",
+        "bytes": 9238,
+        "sha256": "db2f70d7b5bd3529f484ab0d39c3d40eb3342781c4edf99fdac74e3063e45629",
+        "decoded_bytes": 198260,
+        "decoded_sha256": "760ce402ddfa8912d70957106aa958a2013f7d25d4b7d6619bfc3c63b609acf8"
+      }
+    },
+    {
+      "card_id": 110,
+      "name": "张星彩",
+      "status": "completed",
+      "microsteps": 67,
+      "observed_effect_exec_entries": {
+        "52": 3,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-110.json.gz",
+        "bytes": 9504,
+        "sha256": "fbc163dff5a28507caec1b8a4ea6dcb8cc7dbc69ca692d231e9a9d2ca1c7572d",
+        "decoded_bytes": 215366,
+        "decoded_sha256": "3b6c154a0231d88fb2473126d197cfd31132da1d4eb50c711509d462e41c15cb"
+      }
+    },
+    {
+      "card_id": 111,
+      "name": "夏侯涓",
+      "status": "completed",
+      "microsteps": 82,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "64": 3,
+        "93": 3,
+        "68": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-111.json.gz",
+        "bytes": 9943,
+        "sha256": "9fc25177d6f5d30905521b1d16695139742b0b8c16e164ff2d5adf8533054256",
+        "decoded_bytes": 252290,
+        "decoded_sha256": "ec98963defd40351a9714ddd211f212d3bb2808485b333bfe39f8c42e2891bad"
+      }
+    },
+    {
+      "card_id": 112,
+      "name": "凌统",
+      "status": "completed",
+      "microsteps": 81,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "69": 3,
+        "81": 3,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-112.json.gz",
+        "bytes": 9964,
+        "sha256": "c0b22466f2ab88b3868f23041c8add46af3977d8385140f41c3cfa7975561ee2",
+        "decoded_bytes": 250294,
+        "decoded_sha256": "3fb4800bee6a2d7dba441db450bd58d4d51d7dc763bb900797440f3157cbc80d"
+      }
+    },
+    {
+      "card_id": 113,
+      "name": "黄盖",
+      "status": "completed",
+      "microsteps": 69,
+      "observed_effect_exec_entries": {
+        "43": 3,
+        "15": 4,
+        "4": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-113.json.gz",
+        "bytes": 9581,
+        "sha256": "ff968e4787debca20b4292ec00dd8edf5afa4a01863a5a9f77922ec70f2e84c8",
+        "decoded_bytes": 220434,
+        "decoded_sha256": "fec11ef3f681aab2d0b590f58241532faf2964481e8d47aad34a53581eb61873"
+      }
+    },
+    {
+      "card_id": 114,
+      "name": "程普",
+      "status": "completed",
+      "microsteps": 93,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "9": 3,
+        "43": 3,
+        "205": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 12,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-114.json.gz",
+        "bytes": 10422,
+        "sha256": "4e2346c1168e29aa19931d6edfcfc15e2d5f2e85a9341c9cc63dee8b7c5fff52",
+        "decoded_bytes": 280225,
+        "decoded_sha256": "30c6de36ab33026bd88ec930436c83dda25c8824287167e42d547e5fb9818122"
+      }
+    },
+    {
+      "card_id": 115,
+      "name": "步练师",
+      "status": "completed",
+      "microsteps": 62,
+      "observed_effect_exec_entries": {
+        "3": 2,
+        "61": 2,
+        "15": 2,
+        "338": 2,
+        "346": 1,
+        "98": 1,
+        "205": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-115.json.gz",
+        "bytes": 9557,
+        "sha256": "a5aacf31f96956ecaa8183d90f53b312808bdd017227032f00fc5b3bdfdbd3bf",
+        "decoded_bytes": 211792,
+        "decoded_sha256": "a82a564ea14dfc2ff051a8173e2b9dc4d11b03ce480cbcccbd1ed91edef071ab"
+      }
+    },
+    {
+      "card_id": 116,
+      "name": "诸葛瑾",
+      "status": "completed",
+      "microsteps": 57,
+      "observed_effect_exec_entries": {
+        "56": 1,
+        "53": 1,
+        "93": 2,
+        "15": 2,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-116.json.gz",
+        "bytes": 9156,
+        "sha256": "94aea695ace904a110ca523ac35f4044a0f616317321057d59685fe975f79ee2",
+        "decoded_bytes": 190810,
+        "decoded_sha256": "5e0a48f23abee865be41543896e91df16a6f76199eb8dc0e362b57310902daae"
+      }
+    },
+    {
+      "card_id": 117,
+      "name": "孙鲁班",
+      "status": "completed",
+      "microsteps": 59,
+      "observed_effect_exec_entries": {
+        "75": 2,
+        "92": 2,
+        "15": 2,
+        "338": 1,
+        "346": 1,
+        "7": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-117.json.gz",
+        "bytes": 9213,
+        "sha256": "05a0b6602f4028647cda069c85f4be81396cb24f63951b3760dcc498a8d1eac2",
+        "decoded_bytes": 195954,
+        "decoded_sha256": "9c5ed62299f93b1407f97140f90ace2206cb6806afe7cca69a35c343703f425c"
+      }
+    },
+    {
+      "card_id": 118,
+      "name": "颜良",
+      "status": "completed",
+      "microsteps": 84,
+      "observed_effect_exec_entries": {
+        "15": 4,
+        "57": 2,
+        "250": 2,
+        "252": 2,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 12,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-118.json.gz",
+        "bytes": 10016,
+        "sha256": "2d8c83ee801be5ecd5159d9db74b6fceb032d7b2e8a500538c3a091d55879df9",
+        "decoded_bytes": 256834,
+        "decoded_sha256": "8df31ae91da85551e182423d181f244ced8e9a71da10f65cac5a7c2562f9956a"
+      }
+    },
+    {
+      "card_id": 119,
+      "name": "文丑",
+      "status": "completed",
+      "microsteps": 85,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "52": 3,
+        "3": 3,
+        "330": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-119.json.gz",
+        "bytes": 9990,
+        "sha256": "e33e6ff8619a10507a5d3896c458ed7036927d6ae5cceb1591dec81a7d2c7739",
+        "decoded_bytes": 259269,
+        "decoded_sha256": "84f4b91e7553638db5d3be116610c55480ce0f3cdec16c9b428e34d0dbfb7b8a"
+      }
+    },
+    {
+      "card_id": 120,
+      "name": "卢植",
+      "status": "completed",
+      "microsteps": 86,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "51": 3,
+        "11": 3,
+        "230": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-120.json.gz",
+        "bytes": 10022,
+        "sha256": "ed4164fbca2822a930ebce6920ca748128426bae05d15739c5a0bf4fffa87fde",
+        "decoded_bytes": 261912,
+        "decoded_sha256": "60e38fb81e888846de9d252fed4e653b62b188242a5edecfa828b899d69f0f28"
+      }
+    },
+    {
+      "card_id": 121,
+      "name": "张宝",
+      "status": "completed",
+      "microsteps": 39,
+      "observed_effect_exec_entries": {
+        "13": 1,
+        "51": 1,
+        "76": 1,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-121.json.gz",
+        "bytes": 8439,
+        "sha256": "db5fedec4b0bd5554e73dafa6e057eb4ecf8b63d64d5a654ef44969c7b2e5e42",
+        "decoded_bytes": 146061,
+        "decoded_sha256": "27ba670088a1bdf2340da067999bd57c31f9810c83dffc1e23b2d64744c59b10"
+      }
+    },
+    {
+      "card_id": 122,
+      "name": "张让",
+      "status": "completed",
+      "microsteps": 75,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "2": 1,
+        "13": 1,
+        "338": 2,
+        "202": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-122.json.gz",
+        "bytes": 9715,
+        "sha256": "042fc6b502f98a2d5608dadb11633881682105760400e881328cfac6962117fb",
+        "decoded_bytes": 235290,
+        "decoded_sha256": "507d182b9aad8979d01b996cec250b9b661b68514248fdcdd031a7a491f013e2"
+      }
+    },
+    {
+      "card_id": 123,
+      "name": "汉献帝",
+      "status": "completed",
+      "microsteps": 70,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "9": 2,
+        "79": 2,
+        "207": 1,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-123.json.gz",
+        "bytes": 9542,
+        "sha256": "c4a35669c860b1ab972413d35c3e2b1d59aaa1e226c3fe22d1fe9a4c900da914",
+        "decoded_bytes": 222505,
+        "decoded_sha256": "cb2470c2ccd15eda9e40bcb2ef7af7d0c6253cfa408f80fab161422e8dcd0912"
+      }
+    },
+    {
+      "card_id": 124,
+      "name": "王桃",
+      "status": "completed",
+      "microsteps": 72,
+      "observed_effect_exec_entries": {
+        "300": 1,
+        "80": 4,
+        "61": 4,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-124.json.gz",
+        "bytes": 9675,
+        "sha256": "5e3b3009d4a23dff99ad3be67c7145fe9209145421385920303688a6eef56789",
+        "decoded_bytes": 227957,
+        "decoded_sha256": "1083ceac4c873b3738c2417e786f69f7e37c5dfd7bf786daf03bf81afd77e471"
+      }
+    },
+    {
+      "card_id": 125,
+      "name": "王悦",
+      "status": "completed",
+      "microsteps": 38,
+      "observed_effect_exec_entries": {
+        "64": 1,
+        "260": 1,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-125.json.gz",
+        "bytes": 8386,
+        "sha256": "36bae8b0bc89ccdb02f88947d59dacc106d18f92e3d0d5e53e1919fd01b63b85",
+        "decoded_bytes": 143585,
+        "decoded_sha256": "0647481290db3735ee8dabad78295ee379b9c0885b91e774e2819232aa928725"
+      }
+    },
+    {
+      "card_id": 126,
+      "name": "华雄",
+      "status": "completed",
+      "microsteps": 79,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "96": 1,
+        "57": 3,
+        "338": 3,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-126.json.gz",
+        "bytes": 9922,
+        "sha256": "5237746bd0b6bfc440a761f6ed125958cffc16e5d42a004fc15193c80ebec9bf",
+        "decoded_bytes": 245558,
+        "decoded_sha256": "77caeff2d2ab5422d190361328e74dfdbb89ef15ae7824a0c307b629b4ddd2b4"
+      }
+    },
+    {
+      "card_id": 127,
+      "name": "潘凤",
+      "status": "completed",
+      "microsteps": 68,
+      "observed_effect_exec_entries": {
+        "40": 3,
+        "57": 3,
+        "15": 2,
+        "338": 3,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-127.json.gz",
+        "bytes": 9575,
+        "sha256": "e545c999eb6f92205a10a26a34a15013e77f9eecbae79cf2a6c195f8615225f4",
+        "decoded_bytes": 218771,
+        "decoded_sha256": "c6493dd5716b613bd5065bfd4f484ce9a432d192ab200eef3109d701ed271427"
+      }
+    },
+    {
+      "card_id": 128,
+      "name": "曹冲",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "50": 4,
+        "344": 4,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-128.json.gz",
+        "bytes": 8799,
+        "sha256": "ebd5bed6033a2a95c47b354ef31cc91b3878d5e99e302e7018db8246d862720d",
+        "decoded_bytes": 173002,
+        "decoded_sha256": "1050cd99602935a093a628052431265593f13b79b832dc2596eaf1450920e59b"
+      }
+    },
+    {
+      "card_id": 129,
+      "name": "孔融",
+      "status": "completed",
+      "microsteps": 38,
+      "observed_effect_exec_entries": {
+        "61": 1,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-129.json.gz",
+        "bytes": 8393,
+        "sha256": "2c86a9414f0edcab437a01a20c48f3c17e5b5bb15f063cb2cd06c13a0a7fe8f4",
+        "decoded_bytes": 143610,
+        "decoded_sha256": "815cf541d7750ef6a7ddd553f4bf144ac3679daee2c87e22ff904893ad2d7c4b"
+      }
+    },
+    {
+      "card_id": 130,
+      "name": "袁术",
+      "status": "completed",
+      "microsteps": 68,
+      "observed_effect_exec_entries": {
+        "43": 1,
+        "93": 3,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-130.json.gz",
+        "bytes": 9540,
+        "sha256": "ff8bc062edb4c119c5f433b703e66b6d957f25252f7a0411708d6e5839f067f0",
+        "decoded_bytes": 218157,
+        "decoded_sha256": "50d429acdd87b14e3ae0e5ff256049edb3beea729ffc4cdbbf82aeadfa14fd13"
+      }
+    },
+    {
+      "card_id": 131,
+      "name": "张昭",
+      "status": "completed",
+      "microsteps": 66,
+      "observed_effect_exec_entries": {
+        "51": 1,
+        "80": 1,
+        "93": 3,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-131.json.gz",
+        "bytes": 9469,
+        "sha256": "7aecd2cca2a4ecb7d863eea82f88a0817520cf476c4ef22c141ff7e37ced4b15",
+        "decoded_bytes": 213170,
+        "decoded_sha256": "c7adae3455fd6b324596483f61204a459850ee9ce5e2c05cb4f7ddb5dba9e11a"
+      }
+    },
+    {
+      "card_id": 132,
+      "name": "刘封",
+      "status": "completed",
+      "microsteps": 73,
+      "observed_effect_exec_entries": {
+        "71": 2,
+        "96": 2,
+        "15": 2,
+        "338": 2,
+        "346": 1,
+        "98": 1,
+        "341": 2,
+        "52": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-132.json.gz",
+        "bytes": 10053,
+        "sha256": "81786f9b327d9aa86408e308985b3c1bcb27a88d482577732305e0cc9c70c35b",
+        "decoded_bytes": 248590,
+        "decoded_sha256": "b21a6e3d15ad438b698930b0a4067e392e9805cff15a95c492ce3b61165cc79f"
+      }
+    },
+    {
+      "card_id": 133,
+      "name": "马云禄",
+      "status": "completed",
+      "microsteps": 75,
+      "observed_effect_exec_entries": {
+        "302": 3,
+        "97": 1,
+        "15": 2,
+        "346": 1,
+        "98": 1,
+        "92": 2,
+        "338": 2,
+        "332": 2,
+        "206": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-133.json.gz",
+        "bytes": 10349,
+        "sha256": "ce2c4a7e4693e30164803ce2dd43b3a09ce4e3c68faec300c27d48c94c0ebfee",
+        "decoded_bytes": 271233,
+        "decoded_sha256": "d572d587cf032fc30674dd657347b4c430266068e87fb01615d0b6fed78c3509"
+      }
+    },
+    {
+      "card_id": 134,
+      "name": "蒋钦",
+      "status": "completed",
+      "microsteps": 83,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "81": 3,
+        "250": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-134.json.gz",
+        "bytes": 9962,
+        "sha256": "110a8bd24b307b04c13f7d380b01dff3bd0caf9e43202d0ae811e673ecb95f0d",
+        "decoded_bytes": 254366,
+        "decoded_sha256": "2b6a93ffe9e3fffa4dd6cafc977e7f2561f49992f4f913edf0d5fea49341c646"
+      }
+    },
+    {
+      "card_id": 135,
+      "name": "周仓",
+      "status": "completed",
+      "microsteps": 58,
+      "observed_effect_exec_entries": {
+        "93": 2,
+        "14": 2,
+        "15": 2,
+        "200": 2,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-135.json.gz",
+        "bytes": 9178,
+        "sha256": "e9987d439df2d0bb81b1cc7d68a927ff332e3aae790b5cf8a66c077974a6ec0a",
+        "decoded_bytes": 193441,
+        "decoded_sha256": "472af363808e0d95c5364926dae9ecbf5eb904680259d7899f006fccba7a5c64"
+      }
+    },
+    {
+      "card_id": 136,
+      "name": "曹真",
+      "status": "completed",
+      "microsteps": 109,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "94": 1,
+        "301": 2,
+        "52": 3,
+        "4": 6,
+        "43": 6,
+        "206": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-136.json.gz",
+        "bytes": 12885,
+        "sha256": "ca8296aa22cfbc73239096d83a0c6fe30897a4614ff800596c0d15cea95c3ec1",
+        "decoded_bytes": 449486,
+        "decoded_sha256": "4c23a2bb93b5b94437ac4fe59fb38a01f5a4c052a07d85f4ae417b816ab7bd2c"
+      }
+    },
+    {
+      "card_id": 137,
+      "name": "王双",
+      "status": "completed",
+      "microsteps": 101,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "9": 4,
+        "43": 4,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 13,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-137.json.gz",
+        "bytes": 10634,
+        "sha256": "72b7d0526d7ad253e4735c4a8ae8cf47bc001321ffa2e593a04f0df90a6d2b85",
+        "decoded_bytes": 300183,
+        "decoded_sha256": "b00b8bedf544590f69ebbf9bfde44fce6332bc0c24ae14e3fe837ed3654192c2"
+      }
+    },
+    {
+      "card_id": 138,
+      "name": "马良",
+      "status": "completed",
+      "microsteps": 61,
+      "observed_effect_exec_entries": {
+        "98": 1,
+        "69": 3,
+        "57": 3,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 7,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-138.json.gz",
+        "bytes": 9939,
+        "sha256": "29100a6b728ab98c3650ffe60074a2a623d330ce78a4ca868788d7242aa4aa27",
+        "decoded_bytes": 243027,
+        "decoded_sha256": "88f995637ff0d58a5f6b5aa9d50b80a48335dcd3276f2bad182540c2487f546e"
+      }
+    },
+    {
+      "card_id": 139,
+      "name": "钟会",
+      "status": "completed",
+      "microsteps": 80,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "301": 1,
+        "300": 1,
+        "69": 3,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-139.json.gz",
+        "bytes": 10080,
+        "sha256": "bf32a098affeba4dd7e8e2cc9d54ff410a5f50f1614f8d800353a54b7a176431",
+        "decoded_bytes": 259933,
+        "decoded_sha256": "ea233ade6cadf3f567f5e29093aff3c896e6246f779a8940fb7edeca4f5460d1"
+      }
+    },
+    {
+      "card_id": 140,
+      "name": "陈武",
+      "status": "completed",
+      "microsteps": 62,
+      "observed_effect_exec_entries": {
+        "300": 2,
+        "69": 2,
+        "15": 2,
+        "338": 1,
+        "346": 2,
+        "43": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-140.json.gz",
+        "bytes": 9466,
+        "sha256": "9424d9e5c2b8e8b4cef99380b71c46e4ebb375a11e52c5db7a2cb4f0e339a621",
+        "decoded_bytes": 213086,
+        "decoded_sha256": "02729d4c811ad1dc4d5f0bc010e0379e40eed3b6a8ce4a4361b8b281fe4b1ce9"
+      }
+    },
+    {
+      "card_id": 141,
+      "name": "魔*关羽",
+      "status": "completed",
+      "microsteps": 89,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "85": 3,
+        "57": 3,
+        "59": 3,
+        "270": 3,
+        "230": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-141.json.gz",
+        "bytes": 11308,
+        "sha256": "791dd06a5b8f26e45d95c224cc3c8eec8355da30355cc0d97c1f2f1439503577",
+        "decoded_bytes": 339493,
+        "decoded_sha256": "6eb5f2454498dd3ca7477197db1998843c400a6f9baeeed82d1fbc194629785d"
+      }
+    },
+    {
+      "card_id": 142,
+      "name": "魔*孟获",
+      "status": "completed",
+      "microsteps": 84,
+      "observed_effect_exec_entries": {
+        "54": 3,
+        "52": 3,
+        "64": 3,
+        "56": 3,
+        "15": 2,
+        "331": 3,
+        "330": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-142.json.gz",
+        "bytes": 11384,
+        "sha256": "1a1a5d9413a4ab01ac9c79761fc3c3d306d81f94b23ad1b9d64af60ba39e2eef",
+        "decoded_bytes": 347826,
+        "decoded_sha256": "6cb6284782ed321b757be76779dbaac5d757333179071a8720dea02e4610ad72"
+      }
+    },
+    {
+      "card_id": 150,
+      "name": "魔*王越",
+      "status": "completed",
+      "microsteps": 82,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "7": 1,
+        "55": 1,
+        "262": 7,
+        "260": 7,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-150.json.gz",
+        "bytes": 10139,
+        "sha256": "1895f88fece4fa80fb6c761b59dfbae364f679dce3b0ab576e0f8ef47e482688",
+        "decoded_bytes": 266019,
+        "decoded_sha256": "ebea3ea2d6ea31b97f2d37913ad98002ef9dde17ed2b11c21acfcb8b6c932988"
+      }
+    },
+    {
+      "card_id": 151,
+      "name": "陈到",
+      "status": "completed",
+      "microsteps": 70,
+      "observed_effect_exec_entries": {
+        "4": 1,
+        "81": 3,
+        "15": 2,
+        "330": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-151.json.gz",
+        "bytes": 9555,
+        "sha256": "5c4d9182eed8e5cdd9d3353f9a4be45919b1cfd97737ddc0547bdcb1fd3dc301",
+        "decoded_bytes": 222689,
+        "decoded_sha256": "a1212943b047ff11028d5575aa7e73d6e9a67ff944b7e6bc6bb39d481286c451"
+      }
+    },
+    {
+      "card_id": 152,
+      "name": "猪队友",
+      "status": "completed",
+      "microsteps": 52,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "54": 1,
+        "96": 1,
+        "93": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-152.json.gz",
+        "bytes": 8851,
+        "sha256": "4c98829b1133b045e0f8328cfeb4b599ac6edb0aee8b239e38dca2763efe3ffa",
+        "decoded_bytes": 177759,
+        "decoded_sha256": "df234d728ca04dd1e2fc5aeff09b617cd5ed8d2bf011e2bd06354086e7b4a25b"
+      }
+    },
+    {
+      "card_id": 153,
+      "name": "董白",
+      "status": "completed",
+      "microsteps": 89,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "92": 3,
+        "95": 3,
+        "7": 3,
+        "85": 3,
+        "347": 2,
+        "43": 2,
+        "338": 2,
+        "337": 1,
+        "341": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-153.json.gz",
+        "bytes": 10768,
+        "sha256": "d8ae982303a245ae0eb64974cfeab9e5580706dfd9ba9e74bf91f0d01d98a2c2",
+        "decoded_bytes": 311724,
+        "decoded_sha256": "0b85bb6a31db14bc2f60cc2e7dc78f6755ac873553f3e87490bcf7c486b33e6c"
+      }
+    },
+    {
+      "card_id": 154,
+      "name": "诸葛恪",
+      "status": "completed",
+      "microsteps": 59,
+      "observed_effect_exec_entries": {
+        "303": 2,
+        "62": 1,
+        "93": 2,
+        "15": 2,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-154.json.gz",
+        "bytes": 9182,
+        "sha256": "6597d05eacebfd62f556cb72d70cd5e277329df7f150bdc9d3804a65158a90d7",
+        "decoded_bytes": 195672,
+        "decoded_sha256": "eff40e486176d3fe9e964fe83698d756386888f40c35bb83d65b1ceec58fdf57"
+      }
+    },
+    {
+      "card_id": 155,
+      "name": "诸葛果",
+      "status": "completed",
+      "microsteps": 70,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "92": 2,
+        "43": 2,
+        "338": 2,
+        "250": 2,
+        "331": 2,
+        "330": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-155.json.gz",
+        "bytes": 10005,
+        "sha256": "ab36dec246f0e2f30abd9ae312f44bcd20628e9bc9364b5d4d942fa03a4f5fc4",
+        "decoded_bytes": 255047,
+        "decoded_sha256": "1d3bfb69376315ab1fd08592c9f493b323a6f88d67b68ef3898deb60ae8a2d39"
+      }
+    },
+    {
+      "card_id": 156,
+      "name": "辛宪英",
+      "status": "completed",
+      "microsteps": 76,
+      "observed_effect_exec_entries": {
+        "51": 3,
+        "104": 3,
+        "2": 3,
+        "15": 2,
+        "331": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-156.json.gz",
+        "bytes": 10088,
+        "sha256": "77fa8ec1fc433300217eb4253df7e18df10dc0f97e1e4f13200539b8b1ed4d51",
+        "decoded_bytes": 261226,
+        "decoded_sha256": "93f87585265cf81ae980a0c05ada115690ffd1c599bef5e3f65c18c642c99abe"
+      }
+    },
+    {
+      "card_id": 157,
+      "name": "庞德",
+      "status": "completed",
+      "microsteps": 72,
+      "observed_effect_exec_entries": {
+        "301": 1,
+        "57": 4,
+        "261": 4,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-157.json.gz",
+        "bytes": 10041,
+        "sha256": "5ca4102cc16823ea8ff60f07c74a84d54452213e38e1c18773a83a0c870541fe",
+        "decoded_bytes": 250932,
+        "decoded_sha256": "4d3ce9ca729581e8068dc570abf45cba5797f2fa1221af9f29fe60f9812da6ef"
+      }
+    },
+    {
+      "card_id": 158,
+      "name": "张仲景",
+      "status": "completed",
+      "microsteps": 74,
+      "observed_effect_exec_entries": {
+        "304": 1,
+        "76": 3,
+        "54": 3,
+        "61": 3,
+        "53": 3,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-158.json.gz",
+        "bytes": 10274,
+        "sha256": "31f8507de292b8a0d9e3aba5907917926fa60bc049d9a0be0a865b7bc57a93d7",
+        "decoded_bytes": 263938,
+        "decoded_sha256": "7836dda971fcebc71dbbe0285991c26f9b02ad34ef9a7025aa9e39b5daf90e8a"
+      }
+    },
+    {
+      "card_id": 159,
+      "name": "曹植",
+      "status": "completed",
+      "microsteps": 74,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "304": 1,
+        "93": 2,
+        "232": 3,
+        "338": 2,
+        "207": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-159.json.gz",
+        "bytes": 9928,
+        "sha256": "4a9dac485100c2bc0d07642ec607fe33667048967535690357bc7af5ba4dd54c",
+        "decoded_bytes": 250336,
+        "decoded_sha256": "e4dff29a445a6ffa6aa51e9c0498fa1ce30813254a6c58f7e2368c6e23b9945a"
+      }
+    },
+    {
+      "card_id": 160,
+      "name": "紫虚",
+      "status": "completed",
+      "microsteps": 74,
+      "observed_effect_exec_entries": {
+        "10": 3,
+        "12": 3,
+        "15": 2,
+        "230": 3,
+        "207": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-160.json.gz",
+        "bytes": 10005,
+        "sha256": "15304dcb98ab69bb64bb7a9a167acd0e0a76fa6f1ba67b9665f1ef161d177a60",
+        "decoded_bytes": 255814,
+        "decoded_sha256": "7883d1db9f34b96bcdb0b937265f2f7d114e1d4830477b39c612a4bd2ac0429a"
+      }
+    },
+    {
+      "card_id": 161,
+      "name": "邓艾",
+      "status": "completed",
+      "microsteps": 57,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "64": 2,
+        "2": 1,
+        "270": 1,
+        "338": 2,
+        "232": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-161.json.gz",
+        "bytes": 9569,
+        "sha256": "4a4feafbdc783bae992fd7d2288836fc83a65c7fd1038bd2651bce8ce4f01f86",
+        "decoded_bytes": 217832,
+        "decoded_sha256": "3f1508d9a8cdce4d874b3921ec0d5e27c531533136fadd27dd73902fe8153c00"
+      }
+    },
+    {
+      "card_id": 162,
+      "name": "关平",
+      "status": "completed",
+      "microsteps": 70,
+      "observed_effect_exec_entries": {
+        "64": 1,
+        "80": 1,
+        "93": 3,
+        "15": 2,
+        "338": 2,
+        "337": 1,
+        "346": 1,
+        "62": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-162.json.gz",
+        "bytes": 9720,
+        "sha256": "0722a98beefb091b59b825475edb48059479af0d3191c402812324cd78cd57dd",
+        "decoded_bytes": 233703,
+        "decoded_sha256": "4ee0c954355b6e3636540be2f6c7f3f05e9432e7600422ebd144f69f026dc1ec"
+      }
+    },
+    {
+      "card_id": 163,
+      "name": "朱然",
+      "status": "completed",
+      "microsteps": 77,
+      "observed_effect_exec_entries": {
+        "310": 1,
+        "302": 2,
+        "43": 6,
+        "15": 2,
+        "338": 2,
+        "343": 2,
+        "250": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-163.json.gz",
+        "bytes": 10350,
+        "sha256": "4e8a7cb6ec0c3c3bdac2b67700b964a0db2cac32a205c255d05e00d2b95e0a5d",
+        "decoded_bytes": 276625,
+        "decoded_sha256": "c00044f5d7cf3ffdbabed386eb9c533d7d0790bd7d7a39193f47918312ef1789"
+      }
+    },
+    {
+      "card_id": 164,
+      "name": "卑弥呼",
+      "status": "completed",
+      "microsteps": 73,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "92": 2,
+        "270": 2,
+        "250": 2,
+        "332": 2,
+        "230": 2,
+        "207": 1,
+        "204": 1,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-164.json.gz",
+        "bytes": 10485,
+        "sha256": "834c0dddc625024e1a2db028286095ea18bd5edea81b33257c89b22af0999d15",
+        "decoded_bytes": 287033,
+        "decoded_sha256": "b82aa819d9dc47b8d87ee0e4b6a53435e8d37ef579729703ca38d2332822eb38"
+      }
+    },
+    {
+      "card_id": 165,
+      "name": "贺齐",
+      "status": "completed",
+      "microsteps": 86,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "96": 1,
+        "77": 3,
+        "270": 2,
+        "338": 2,
+        "230": 2,
+        "337": 1,
+        "341": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-165.json.gz",
+        "bytes": 11236,
+        "sha256": "ea7bbde0ccd4d5857a6398146048dd878212065c7d379cb18358d5f970d6a883",
+        "decoded_bytes": 341789,
+        "decoded_sha256": "617abc0040eb7194b2477c1ac954312d9eaa1ef377aa6939631bb32da61cc18e"
+      }
+    },
+    {
+      "card_id": 166,
+      "name": "程昱",
+      "status": "completed",
+      "microsteps": 66,
+      "observed_effect_exec_entries": {
+        "304": 1,
+        "3": 3,
+        "40": 3,
+        "15": 2,
+        "348": 3,
+        "43": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-166.json.gz",
+        "bytes": 9715,
+        "sha256": "5424787e88edbefdbe2eaaef4caa658a094c311a99ea004203a9273f3b460c00",
+        "decoded_bytes": 222522,
+        "decoded_sha256": "41cda0758b518b2de8f2f233e1aa8250b34e5fe2022546c333751bdcc58ac504"
+      }
+    },
+    {
+      "card_id": 167,
+      "name": "戏志才",
+      "status": "completed",
+      "microsteps": 78,
+      "observed_effect_exec_entries": {
+        "50": 3,
+        "62": 3,
+        "43": 8,
+        "15": 2,
+        "348": 3,
+        "347": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-167.json.gz",
+        "bytes": 10637,
+        "sha256": "7ddeb2d1902ca7e78674a4a7504abeedd21efc76cf0c79773cb6a25880a0a09d",
+        "decoded_bytes": 292896,
+        "decoded_sha256": "d455402444569f827391d45466da8da8a1ff20702b67ed6508610d8ce2f83912"
+      }
+    },
+    {
+      "card_id": 168,
+      "name": "郝昭",
+      "status": "completed",
+      "microsteps": 86,
+      "observed_effect_exec_entries": {
+        "77": 4,
+        "15": 3,
+        "338": 2,
+        "200": 1,
+        "347": 1,
+        "43": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-168.json.gz",
+        "bytes": 10732,
+        "sha256": "bba62fb5d505df2762c6b9b9c7779bc98c97be326320b819bcf6547cbfdcdc71",
+        "decoded_bytes": 302785,
+        "decoded_sha256": "423e914c68571e8da1a2179bafcdf905920185c7c06b017e15b7f8d1d4984ecf"
+      }
+    },
+    {
+      "card_id": 169,
+      "name": "凌操",
+      "status": "completed",
+      "microsteps": 94,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "4": 1,
+        "64": 1,
+        "55": 1,
+        "338": 2,
+        "230": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 13,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-169.json.gz",
+        "bytes": 11060,
+        "sha256": "f67e81c3e0de45ce2da6d15e3be8e161ee0127a504f4d7bd6a77523f199ac2f2",
+        "decoded_bytes": 339004,
+        "decoded_sha256": "3cf441c3c00cc44d06ac61ed465f22d35cc67bff2de20c436074c6fcc10dc153"
+      }
+    },
+    {
+      "card_id": 170,
+      "name": "沙摩柯",
+      "status": "completed",
+      "microsteps": 61,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "60": 2,
+        "1": 1,
+        "338": 2,
+        "14": 2,
+        "230": 2,
+        "347": 1,
+        "43": 1,
+        "205": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-170.json.gz",
+        "bytes": 10030,
+        "sha256": "3aaf940a1594c746c4358998f969a5b2106be9ebb03861a53b4b3026bb916f2b",
+        "decoded_bytes": 249059,
+        "decoded_sha256": "c194e905a55c028326748389509fcc6988c40e5ad369031ca6093cd82fb9bc46"
+      }
+    },
+    {
+      "card_id": 171,
+      "name": "孟达",
+      "status": "completed",
+      "microsteps": 79,
+      "observed_effect_exec_entries": {
+        "65": 3,
+        "54": 3,
+        "61": 3,
+        "56": 3,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-171.json.gz",
+        "bytes": 10451,
+        "sha256": "c834968cbf8f6bb67821f8ff5ad77d8099786e8b5d72d5ac8dfb950d811a09a5",
+        "decoded_bytes": 282007,
+        "decoded_sha256": "910212b0a84681e728ce1789b93e276e090f72e84979036bd861a7703e0d641b"
+      }
+    },
+    {
+      "card_id": 172,
+      "name": "曹节",
+      "status": "completed",
+      "microsteps": 85,
+      "observed_effect_exec_entries": {
+        "64": 1,
+        "43": 7,
+        "71": 4,
+        "15": 6,
+        "348": 3,
+        "347": 2,
+        "52": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-172.json.gz",
+        "bytes": 10965,
+        "sha256": "4c0e61dab2cb6198d2b20ff598e4be050028c96d73ffcc8c8955faa59df7b126",
+        "decoded_bytes": 314703,
+        "decoded_sha256": "98ede0fac016c5be1a0da14e551a285c919237b88905cfe4168293d073bca780"
+      }
+    },
+    {
+      "card_id": 173,
+      "name": "张温",
+      "status": "completed",
+      "microsteps": 51,
+      "observed_effect_exec_entries": {
+        "7": 1,
+        "55": 1,
+        "69": 2,
+        "75": 2,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 7,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-173.json.gz",
+        "bytes": 9141,
+        "sha256": "3e19ff4d5cb56b039633a996b738a3fbbdb36f353d2dd57d5fc35e253de84de6",
+        "decoded_bytes": 191873,
+        "decoded_sha256": "ed27206c77b0bce995a5302a52ae52094c6f9fb762b7b3aaf957ec3ae0d99fba"
+      }
+    },
+    {
+      "card_id": 174,
+      "name": "伏皇后",
+      "status": "completed",
+      "microsteps": 78,
+      "observed_effect_exec_entries": {
+        "43": 9,
+        "15": 2,
+        "231": 3,
+        "203": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-174.json.gz",
+        "bytes": 10310,
+        "sha256": "4b7833f79e0c6f2f9001d9be7d649e36719d1b0612e01e4d64c134bcf4e24110",
+        "decoded_bytes": 278824,
+        "decoded_sha256": "af414444d39046201d14b7bcd02b239addef5d8e0a3077c95c129ffc853793bc"
+      }
+    },
+    {
+      "card_id": 175,
+      "name": "黄承彦",
+      "status": "completed",
+      "microsteps": 141,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "304": 2,
+        "11": 6,
+        "17": 6,
+        "2": 6,
+        "40": 6,
+        "207": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 18,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-175.json.gz",
+        "bytes": 12584,
+        "sha256": "8f16fe91c3f298694920150a93079966ab78344d053f95ffa540f96e1df898ed",
+        "decoded_bytes": 454288,
+        "decoded_sha256": "3c92cebe341a02860ada44d4e0fd2521f4a280ebf8f682931013799d1577cbee"
+      }
+    },
+    {
+      "card_id": 176,
+      "name": "曹彰",
+      "status": "completed",
+      "microsteps": 82,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "17": 1,
+        "64": 1,
+        "43": 4,
+        "200": 1,
+        "205": 1,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-176.json.gz",
+        "bytes": 10464,
+        "sha256": "9b6965519fd0053a2e06098222af59a179225f7fc4c1c9ee9613fcb8d3f68a09",
+        "decoded_bytes": 290067,
+        "decoded_sha256": "510b98226e133d707589707794741e8065f644701a6b06b8bad1a38fce69728c"
+      }
+    },
+    {
+      "card_id": 177,
+      "name": "周处",
+      "status": "completed",
+      "microsteps": 79,
+      "observed_effect_exec_entries": {
+        "302": 1,
+        "17": 1,
+        "43": 3,
+        "52": 3,
+        "80": 3,
+        "15": 2,
+        "220": 2,
+        "338": 2,
+        "336": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-177.json.gz",
+        "bytes": 10600,
+        "sha256": "c45a481a4ace5d52d7f1a1a5dc96899875f13027c12c31008aca27c5bcd1e957",
+        "decoded_bytes": 294055,
+        "decoded_sha256": "d6d4a8b3848c207ad5bc640633bc1db79cd4e135e6b4acd4e42b1606ce7826f1"
+      }
+    },
+    {
+      "card_id": 178,
+      "name": "张宁",
+      "status": "completed",
+      "microsteps": 80,
+      "observed_effect_exec_entries": {
+        "304": 1,
+        "17": 3,
+        "43": 6,
+        "61": 3,
+        "40": 3,
+        "15": 2,
+        "234": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-178.json.gz",
+        "bytes": 10909,
+        "sha256": "7e612ea7e5d1caf1efede3319e090bc0997f0bf3a6496096a4b27756420ff2f7",
+        "decoded_bytes": 299493,
+        "decoded_sha256": "3a86239dea37370c865d6910b20358ce2cf7548cdf67ef4def7adeb0dfe0f2f4"
+      }
+    },
+    {
+      "card_id": 179,
+      "name": "臧霸",
+      "status": "completed",
+      "microsteps": 64,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "300": 1,
+        "301": 1,
+        "96": 1,
+        "62": 1,
+        "69": 2,
+        "230": 1,
+        "347": 1,
+        "52": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-179.json.gz",
+        "bytes": 9954,
+        "sha256": "9abdbfbe8b2205dfb4f2724ba8c07460bc6a24c24d0b9c56f1639b5d87b654a2",
+        "decoded_bytes": 247813,
+        "decoded_sha256": "89f46aff80b3920c60b3b21123c180b7db61b63d9e2bbaefbd6b5fb57c6044c3"
+      }
+    },
+    {
+      "card_id": 180,
+      "name": "孙鲁育",
+      "status": "completed",
+      "microsteps": 318,
+      "observed_effect_exec_entries": {
+        "301": 1,
+        "97": 1,
+        "61": 14,
+        "105": 14,
+        "62": 27,
+        "43": 14,
+        "221": 14,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 31,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-180.json.gz",
+        "bytes": 23534,
+        "sha256": "aedc680b0de30ac3177f3c762ba0a064118f5c2780a75787e5ee63f99ab645c5",
+        "decoded_bytes": 1278369,
+        "decoded_sha256": "26f3d9d4b2734e0cc6c6f57bcae193307696e3a09db121dcc45b43b25cbb4a84"
+      }
+    },
+    {
+      "card_id": 181,
+      "name": "关兴",
+      "status": "completed",
+      "microsteps": 76,
+      "observed_effect_exec_entries": {
+        "304": 1,
+        "61": 3,
+        "43": 3,
+        "81": 3,
+        "15": 2,
+        "330": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-181.json.gz",
+        "bytes": 10391,
+        "sha256": "411f8c287a8529c8b0f027744716b0513108d315032de0f6123dc526f40177f1",
+        "decoded_bytes": 281573,
+        "decoded_sha256": "f0652f348ce12aa3163670975f00d4d25e1dc8fdf18fc2a4f98bcfc3ff66da46"
+      }
+    },
+    {
+      "card_id": 182,
+      "name": "沮授",
+      "status": "completed",
+      "microsteps": 71,
+      "observed_effect_exec_entries": {
+        "64": 1,
+        "68": 3,
+        "2": 3,
+        "14": 3,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-182.json.gz",
+        "bytes": 9777,
+        "sha256": "6a0189f029232bb43edd3b426634b1df079b22e77a4e62a1cefd2a3d3367027e",
+        "decoded_bytes": 237118,
+        "decoded_sha256": "b01b69f034c57e37266e9125c3055af603e4c13dffea35cc6173781a4b01f867"
+      }
+    },
+    {
+      "card_id": 183,
+      "name": "曹婴",
+      "status": "completed",
+      "microsteps": 290,
+      "observed_effect_exec_entries": {
+        "15": 18,
+        "43": 6,
+        "93": 6,
+        "346": 6,
+        "97": 6,
+        "202": 6
+      },
+      "final_native_flags": {
+        "turn_internal": 40,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": true
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-183.json.gz",
+        "bytes": 16416,
+        "sha256": "dd08a577ee082c72495d0fee9b26aa9174acfa201e527d21854ea02f7b47c618",
+        "decoded_bytes": 804140,
+        "decoded_sha256": "9888cb62d353f8c9ff3cfd8ba695cc9f72fcdc7ac43d954b209ea219ab226e21"
+      }
+    },
+    {
+      "card_id": 184,
+      "name": "祢衡",
+      "status": "completed",
+      "microsteps": 102,
+      "observed_effect_exec_entries": {
+        "15": 4,
+        "17": 3,
+        "77": 4,
+        "85": 2,
+        "2": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 13,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-184.json.gz",
+        "bytes": 11234,
+        "sha256": "45e2a10a78648140da412b2e18ae7310f4c4cd97e6944ac49ede28a141ee0147",
+        "decoded_bytes": 348020,
+        "decoded_sha256": "2f7612eb9add0681c2f26bf9f5a31fe01b09772affbd3031fbda3e946afaea92"
+      }
+    },
+    {
+      "card_id": 185,
+      "name": "文钦",
+      "status": "completed",
+      "microsteps": 71,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "96": 2,
+        "338": 2,
+        "81": 2,
+        "17": 2,
+        "71": 2,
+        "230": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-185.json.gz",
+        "bytes": 10395,
+        "sha256": "77ef2df01266c5e8ee523d19c5e7a2bc585da2a4ad38a99b742b51761799fba0",
+        "decoded_bytes": 280701,
+        "decoded_sha256": "6b52782ede9d52d311d1acfdd883537ee5b42583e3df4801e2dfc59c8677b76e"
+      }
+    },
+    {
+      "card_id": 186,
+      "name": "徐芸",
+      "status": "completed",
+      "microsteps": 83,
+      "observed_effect_exec_entries": {
+        "310": 1,
+        "17": 12,
+        "80": 8,
+        "15": 1,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-186.json.gz",
+        "bytes": 11019,
+        "sha256": "2d8346f70385b274fee0e504c911ff0e011065e613a395c9369421996f8b1975",
+        "decoded_bytes": 322694,
+        "decoded_sha256": "423c4d0a06449f2d9e37718a8f65306071f42f1f9fbe0aff945f7553e918af75"
+      }
+    },
+    {
+      "card_id": 200,
+      "name": "刘晔",
+      "status": "completed",
+      "microsteps": 39,
+      "observed_effect_exec_entries": {
+        "54": 1,
+        "50": 1,
+        "53": 1,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-200.json.gz",
+        "bytes": 8443,
+        "sha256": "04f30ea563765a1e4ed931c26bd45889b777b25db0e76a48943de9f83f1bdc70",
+        "decoded_bytes": 145911,
+        "decoded_sha256": "941fd5b0fb09e875fbdf7073d211a5ec141e3e741f54e42d10379f25e8e76e93"
+      }
+    },
+    {
+      "card_id": 201,
+      "name": "曹洪",
+      "status": "completed",
+      "microsteps": 74,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "80": 1,
+        "52": 2,
+        "205": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-201.json.gz",
+        "bytes": 9756,
+        "sha256": "b18546c27088a86f9ba834eeaaabae3ad81adf2cb7fbb4d1226af43b2a434e15",
+        "decoded_bytes": 233026,
+        "decoded_sha256": "bc45082a3803e2646a093319812de17a290395e99d669da146062ab95a61c028"
+      }
+    },
+    {
+      "card_id": 202,
+      "name": "卞氏",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "301": 2,
+        "60": 1,
+        "8": 1,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-202.json.gz",
+        "bytes": 8502,
+        "sha256": "06bfd221c42da9eac6534bd039e66bbfb23e2f60b6f27ee05ea895280e9ace27",
+        "decoded_bytes": 148337,
+        "decoded_sha256": "c14ba6ea7813e1e4ce88334a41b19472ad75feaa4e89cb16d6a3527a99598e60"
+      }
+    },
+    {
+      "card_id": 203,
+      "name": "李典",
+      "status": "completed",
+      "microsteps": 75,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "3": 2,
+        "50": 2,
+        "40": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-203.json.gz",
+        "bytes": 9751,
+        "sha256": "20fb9c63c4a11c1fe963cd3a69b189ff37f6e824595dc76528a6e01fc02c74ce",
+        "decoded_bytes": 235798,
+        "decoded_sha256": "fbf730ad649c43525041433344b3d3a36f8d769954a891a23bc445e95d712c9d"
+      }
+    },
+    {
+      "card_id": 204,
+      "name": "甘氏",
+      "status": "completed",
+      "microsteps": 39,
+      "observed_effect_exec_entries": {
+        "54": 1,
+        "61": 1,
+        "53": 1,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-204.json.gz",
+        "bytes": 8443,
+        "sha256": "7769ab8c55b26546ed10ac45aa77dba8841ef0f136f9ee4e8d67284bcc301a2d",
+        "decoded_bytes": 145911,
+        "decoded_sha256": "c21955511eff33d4dc4433b62b1e38f91ad22c9b0d46f0ef129d60fedcd3d429"
+      }
+    },
+    {
+      "card_id": 205,
+      "name": "糜氏",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "337": 1,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-205.json.gz",
+        "bytes": 8515,
+        "sha256": "6060c02ee620a3860345eb219f7ea5f5ba49d2bb5188e70b60759fe4bba2eb80",
+        "decoded_bytes": 148786,
+        "decoded_sha256": "df7c8dee3c178ff8f68e31a56ebfc575710bcaeada27d86351a0a97c9ae338c6"
+      }
+    },
+    {
+      "card_id": 206,
+      "name": "张苞",
+      "status": "completed",
+      "microsteps": 71,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "43": 2,
+        "250": 2,
+        "252": 2,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-206.json.gz",
+        "bytes": 9593,
+        "sha256": "f3cadd946ae57e42f2c26df751496b0e47b452752271d863a314db6427097248",
+        "decoded_bytes": 225021,
+        "decoded_sha256": "7f766751729e898cfe4dff0acfe72a80f2a5baa2685501b2d0fe86b3498c670b"
+      }
+    },
+    {
+      "card_id": 207,
+      "name": "刘禅",
+      "status": "completed",
+      "microsteps": 88,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "43": 3,
+        "233": 3,
+        "220": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-207.json.gz",
+        "bytes": 10141,
+        "sha256": "9d748b00545cb717048d2b196f1a42e5cf3dc98f0027f1acc042799f06df9863",
+        "decoded_bytes": 267221,
+        "decoded_sha256": "f5d3fe0c9441b9ca529788681ed5e8adc98aa80f514686b54a353596ca54201f"
+      }
+    },
+    {
+      "card_id": 208,
+      "name": "丁奉",
+      "status": "completed",
+      "microsteps": 44,
+      "observed_effect_exec_entries": {
+        "302": 2,
+        "5": 2,
+        "41": 2,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-208.json.gz",
+        "bytes": 8715,
+        "sha256": "127d412905ecae5045364ead2a7dc3045538dbc89d89e1e1c620a2f86f29934d",
+        "decoded_bytes": 158565,
+        "decoded_sha256": "c9bd7879697fe5832ff8496dd82591f62dd9cbba750aeaf478eb75941d9f6106"
+      }
+    },
+    {
+      "card_id": 209,
+      "name": "吴国太",
+      "status": "completed",
+      "microsteps": 53,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "301": 2,
+        "54": 1,
+        "51": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-209.json.gz",
+        "bytes": 8926,
+        "sha256": "41b219275aed6958262f39f0ee8636e507f49fe4548410709e791d2cab00c85c",
+        "decoded_bytes": 180275,
+        "decoded_sha256": "d9edb0c6748ea55c15806b8a2e649072b2aa2c528ed6c5018d3d332d5ca1d41f"
+      }
+    },
+    {
+      "card_id": 210,
+      "name": "太史享",
+      "status": "completed",
+      "microsteps": 77,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "73": 3,
+        "12": 3,
+        "344": 3,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-210.json.gz",
+        "bytes": 9809,
+        "sha256": "adce4ba3b58a5a10221acf74d3b1f528935aa3c5c0a189a7f3c1514edd703bd0",
+        "decoded_bytes": 240297,
+        "decoded_sha256": "697bc79a9e202998fcb6a96f8d79f77e22cf16c1050ea7843a963dadec94877d"
+      }
+    },
+    {
+      "card_id": 211,
+      "name": "虞翻",
+      "status": "completed",
+      "microsteps": 41,
+      "observed_effect_exec_entries": {
+        "11": 1,
+        "56": 1,
+        "15": 1,
+        "202": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-211.json.gz",
+        "bytes": 8536,
+        "sha256": "6c439a9186280b1cd98ac020bf1d5c03e07d1d77c50479afb3ad578a9abd708b",
+        "decoded_bytes": 150955,
+        "decoded_sha256": "aa1bdbdf03dd111338ba5f21aa3bbc7901cc6ae188d58e7ee92673a847f3ebc9"
+      }
+    },
+    {
+      "card_id": 212,
+      "name": "赵忠",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "3": 1,
+        "69": 1,
+        "10": 1,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-212.json.gz",
+        "bytes": 8463,
+        "sha256": "0bff1b1ebb5808899e309e06ca741171fdf0786cf5276c9b3d239700d5d09890",
+        "decoded_bytes": 148299,
+        "decoded_sha256": "4f1c83fc480eebcb1720317e5e63d6f522e872eaeaca586711049e275c456e97"
+      }
+    },
+    {
+      "card_id": 213,
+      "name": "张梁",
+      "status": "completed",
+      "microsteps": 73,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "43": 2,
+        "270": 2,
+        "250": 2,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-213.json.gz",
+        "bytes": 9613,
+        "sha256": "df3ad60491d39a923ef3950d6b109c7e8c6654471087d4ec4db677d015f50a38",
+        "decoded_bytes": 229729,
+        "decoded_sha256": "1bef63ae4b1671f683d7021ce6595831d4fd3f5b9614ad9a445fbcd845e7b954"
+      }
+    },
+    {
+      "card_id": 214,
+      "name": "皇甫嵩",
+      "status": "completed",
+      "microsteps": 44,
+      "observed_effect_exec_entries": {
+        "300": 2,
+        "43": 2,
+        "71": 2,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-214.json.gz",
+        "bytes": 8736,
+        "sha256": "d3ec99e72fccff83da4def43ad2e9a8f74f169fa81b646bff747d7b5c0aeaf99",
+        "decoded_bytes": 158525,
+        "decoded_sha256": "90e8de8a975767df430ba51be3871aa5c83a054a8a330fce1eefcdae026972d3"
+      }
+    },
+    {
+      "card_id": 215,
+      "name": "朱俊",
+      "status": "completed",
+      "microsteps": 61,
+      "observed_effect_exec_entries": {
+        "301": 2,
+        "302": 2,
+        "63": 2,
+        "15": 2,
+        "338": 1,
+        "250": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-215.json.gz",
+        "bytes": 9282,
+        "sha256": "00e258d5a7fcc9df3509a4e99ab8ec740ff40461add085a5ad8b96f67b70e072",
+        "decoded_bytes": 200425,
+        "decoded_sha256": "0b81e3699f6f4c1102cade5a28fa1be386f1829e62298c8318b9baf541a9fd64"
+      }
+    },
+    {
+      "card_id": 216,
+      "name": "虎豹骑",
+      "status": "completed",
+      "microsteps": 97,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "301": 1,
+        "4": 4,
+        "43": 4,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 13,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-216.json.gz",
+        "bytes": 10520,
+        "sha256": "9ea7c722e48e7478f20cf8768c0b8e379107d0cdff3f092a8a02ab1ff4a37fdf",
+        "decoded_bytes": 290007,
+        "decoded_sha256": "97a2e025f56e2afa635ba3cdabdb2718e7fe74c5cdb799db0cc3dfbe7c33a309"
+      }
+    },
+    {
+      "card_id": 217,
+      "name": "无当飞军",
+      "status": "completed",
+      "microsteps": 58,
+      "observed_effect_exec_entries": {
+        "300": 2,
+        "12": 2,
+        "9": 2,
+        "15": 1,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-217.json.gz",
+        "bytes": 9195,
+        "sha256": "bc7317fd7e2d06a584d2f1701ff5b22a036083f9547a6c9583209742353e7458",
+        "decoded_bytes": 193190,
+        "decoded_sha256": "0f774031de15ac2baff91af6314f168ac26288730eceb64f1b43823e2ca6b76d"
+      }
+    },
+    {
+      "card_id": 218,
+      "name": "霸王花",
+      "status": "completed",
+      "microsteps": 57,
+      "observed_effect_exec_entries": {
+        "92": 2,
+        "15": 2,
+        "330": 1,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-218.json.gz",
+        "bytes": 9122,
+        "sha256": "d1c0ed665a723a8fb70fdcfa17c1cde324ef291c43938645a6a10dc17b423880",
+        "decoded_bytes": 190698,
+        "decoded_sha256": "682801fa8a347196bce5bc6b897d215787c96cb38437a952054865c87fde8415"
+      }
+    },
+    {
+      "card_id": 219,
+      "name": "藤甲兵",
+      "status": "completed",
+      "microsteps": 59,
+      "observed_effect_exec_entries": {
+        "310": 2,
+        "52": 2,
+        "15": 2,
+        "330": 1,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-219.json.gz",
+        "bytes": 9228,
+        "sha256": "a1bb7113527eff4deb4bd1a3f77e0d9b25c0732bb94a63c6f95dfb3bed521a2b",
+        "decoded_bytes": 195608,
+        "decoded_sha256": "ece6bab25a44b23937bbe17c2f098efa4d62a2eea6840b7c3c3b020594f9d382"
+      }
+    },
+    {
+      "card_id": 220,
+      "name": "青州兵",
+      "status": "completed",
+      "microsteps": 58,
+      "observed_effect_exec_entries": {
+        "15": 4,
+        "338": 4,
+        "337": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-220.json.gz",
+        "bytes": 9053,
+        "sha256": "5a040641342665a094b1bff59d406286020428e39f6c0eaae96d4fc3ddf8dbc4",
+        "decoded_bytes": 194114,
+        "decoded_sha256": "89f6fba3b32fffecee0f92f723875fc12c20e556b4d825ae3cced509ebe4ae5b"
+      }
+    },
+    {
+      "card_id": 221,
+      "name": "蒋干",
+      "status": "completed",
+      "microsteps": 38,
+      "observed_effect_exec_entries": {
+        "85": 1,
+        "43": 1,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-221.json.gz",
+        "bytes": 8450,
+        "sha256": "9fc2629d83f97ad833f4bc02dc0f8b851d3c6593eaf62a929ec6c35791d37e72",
+        "decoded_bytes": 143764,
+        "decoded_sha256": "ae81a00004da96649bd11be0b6dc7b4e0c97fff82c99a68651df564c0ae45a4e"
+      }
+    },
+    {
+      "card_id": 222,
+      "name": "马谡",
+      "status": "completed",
+      "microsteps": 39,
+      "observed_effect_exec_entries": {
+        "68": 1,
+        "51": 1,
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-222.json.gz",
+        "bytes": 8415,
+        "sha256": "8e4a4e77a250cb2f744ef734038087aea7f964773d61b20c062f06598aa6a68f",
+        "decoded_bytes": 145890,
+        "decoded_sha256": "d6efef334a24168266a68369d3267e43acdab6129223fd0d56534f9ce3ab1de6"
+      }
+    },
+    {
+      "card_id": 223,
+      "name": "潘璋",
+      "status": "completed",
+      "microsteps": 57,
+      "observed_effect_exec_entries": {
+        "85": 1,
+        "15": 2,
+        "203": 1,
+        "338": 1,
+        "202": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-223.json.gz",
+        "bytes": 9149,
+        "sha256": "8c0a2249d4829e71324d689e6d44f26187ddb0fd5ff1ef03985802bc189b6936",
+        "decoded_bytes": 190771,
+        "decoded_sha256": "96effcbfa2d12c6e213c910d9e8eb144e038a95477ac7f332683ed6757675e66"
+      }
+    },
+    {
+      "card_id": 224,
+      "name": "何进",
+      "status": "completed",
+      "microsteps": 73,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "302": 2,
+        "42": 2,
+        "343": 2,
+        "338": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-224.json.gz",
+        "bytes": 9638,
+        "sha256": "bdc699f01f4974ce9df05d6100ecec1a8c5080f0ac46951f51b2d894a9fc53c1",
+        "decoded_bytes": 229759,
+        "decoded_sha256": "7d697a857f66989f2c99abda1a26f0714ec1e9822b61b8e1cdbf8594379db771"
+      }
+    },
+    {
+      "card_id": 230,
+      "name": "魔*于吉",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-230.json.gz",
+        "bytes": 8780,
+        "sha256": "dc4cda4996baee91104aae303e30f4a8c4fc1d959c24df98641d3cc1c017be47",
+        "decoded_bytes": 173219,
+        "decoded_sha256": "82e3b63715a1ed8d55c285e44ee7dd455a4e1c4d75592d80b29e4d3b1179bdbe"
+      }
+    },
+    {
+      "card_id": 231,
+      "name": "魔*吕绮玲",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-231.json.gz",
+        "bytes": 8789,
+        "sha256": "9c757cbc27142bd73da8166df2a67a58ed8963faf5805da35a6a4efcab48c3b2",
+        "decoded_bytes": 173222,
+        "decoded_sha256": "3e26d8d35ace44576c9fa7ddcce4b048da857df3033075c6729ca0c41673c1ee"
+      }
+    },
+    {
+      "card_id": 232,
+      "name": "魔*宋朝",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-232.json.gz",
+        "bytes": 8780,
+        "sha256": "252056b9b053c590182344b4d62507ef5096a6bb6e8d0cb17986b54e170441f8",
+        "decoded_bytes": 173219,
+        "decoded_sha256": "c2ed7ec5b8154d6bf57ef2aa78410a7ac23d7d6c1d78a40a7a0a872951a150dd"
+      }
+    },
+    {
+      "card_id": 233,
+      "name": "魔*南华",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-233.json.gz",
+        "bytes": 8783,
+        "sha256": "38a7649aec8bcf590590fa4286559eb1c77b8ccc20d8dacbdb0831d6031a4438",
+        "decoded_bytes": 173219,
+        "decoded_sha256": "de06097f37213c7b32d49bc55b451cb4bf295459b6d53adba1b74e54e4434993"
+      }
+    },
+    {
+      "card_id": 234,
+      "name": "魔*张仲景",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-234.json.gz",
+        "bytes": 8789,
+        "sha256": "00cc0172c95174fa485f4ff47f31fd3e20c9fb8da06bcac567ed20f60a619988",
+        "decoded_bytes": 173222,
+        "decoded_sha256": "7b661efa0dfee8aa52322d1273988b57816340c4b137337f920aad385440f449"
+      }
+    },
+    {
+      "card_id": 235,
+      "name": "魔*诸葛果",
+      "status": "completed",
+      "microsteps": 50,
+      "observed_effect_exec_entries": {
+        "15": 2
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-235.json.gz",
+        "bytes": 8788,
+        "sha256": "90d127af63e333368c9e15e91e1f82d3d6e651f68720b99cb6def0de5de1f827",
+        "decoded_bytes": 173222,
+        "decoded_sha256": "c758f757374eed6de62cb75537c0bd9af3a30e894d55b26a40973a8fec5e7596"
+      }
+    },
+    {
+      "card_id": 250,
+      "name": "蔡瑁",
+      "status": "completed",
+      "microsteps": 141,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "301": 2,
+        "302": 2,
+        "9": 6,
+        "250": 6,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 17,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-250.json.gz",
+        "bytes": 12034,
+        "sha256": "a7d75ce38768bb6973c15eace6ce57f4086dce53139cb2c7dfc3191455e596b9",
+        "decoded_bytes": 397614,
+        "decoded_sha256": "afd67c6ad4b5f2624f437644d440c8075d5724e8f0e2abf5d5173eb808132c43"
+      }
+    },
+    {
+      "card_id": 251,
+      "name": "张允",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "300": 2,
+        "15": 2,
+        "43": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-251.json.gz",
+        "bytes": 8525,
+        "sha256": "71fdff8a3e1ba18e2555509aca221a70ec52b285b86b40cf5f126b63aedaeb35",
+        "decoded_bytes": 148503,
+        "decoded_sha256": "471e8b98c368fc82442bd6aadafa2de8d00f1d9c6bee329f46c2e71ed7c17397"
+      }
+    },
+    {
+      "card_id": 252,
+      "name": "糜芳",
+      "status": "completed",
+      "microsteps": 75,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "64": 2,
+        "260": 3,
+        "338": 3
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-252.json.gz",
+        "bytes": 9724,
+        "sha256": "dc85a70dffffad55a69d92398009e0c5955d12a50855c5b8a6d8d4a9cc31026e",
+        "decoded_bytes": 235163,
+        "decoded_sha256": "2668b0164c1dbb4fc2dcb6447ff7cb5484960739d2e71080625466e9fcd5017f"
+      }
+    },
+    {
+      "card_id": 253,
+      "name": "糜竺",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "61": 1,
+        "54": 1,
+        "50": 1,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-253.json.gz",
+        "bytes": 8480,
+        "sha256": "d3877fc65bbd9bd69075a99e1cb22424c5c58ee1c3ae4f42c96f6543661292b7",
+        "decoded_bytes": 148342,
+        "decoded_sha256": "1e79223854911e07c6ded0242e7fcaa2b03bace26526a3bcb37fd8dea8876e82"
+      }
+    },
+    {
+      "card_id": 254,
+      "name": "孙匡",
+      "status": "completed",
+      "microsteps": 39,
+      "observed_effect_exec_entries": {
+        "62": 1,
+        "61": 1,
+        "15": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-254.json.gz",
+        "bytes": 8491,
+        "sha256": "8edf246571e94b5d68d202b0f2c0773a5dfb499c81fc32b0ba0afc2047203525",
+        "decoded_bytes": 146078,
+        "decoded_sha256": "cbeda303888d1b58181694a980d51ebfd31c8c2ac0827f70e6a8a88f5003ce32"
+      }
+    },
+    {
+      "card_id": 255,
+      "name": "孙静",
+      "status": "completed",
+      "microsteps": 55,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "302": 2,
+        "69": 1,
+        "5": 1,
+        "343": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-255.json.gz",
+        "bytes": 8973,
+        "sha256": "2f8e4e10ca7f63f628ea0d750d6d6e1d2ba6aee01360010480a623c6f398e741",
+        "decoded_bytes": 185082,
+        "decoded_sha256": "c6791d82ce539da98df021a6311242629dc57c249e5a983c8d6178c559b8b647"
+      }
+    },
+    {
+      "card_id": 256,
+      "name": "程远志",
+      "status": "completed",
+      "microsteps": 39,
+      "observed_effect_exec_entries": {
+        "4": 1,
+        "59": 1,
+        "270": 1,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-256.json.gz",
+        "bytes": 8426,
+        "sha256": "9c22e28322822f70a02fc0a6eb691709c04b6b91b8ac23d189da6c312bb28dfa",
+        "decoded_bytes": 145996,
+        "decoded_sha256": "d0ef0f333c53dbaf582e905d728dc59f6891c7c3bcef8a3f46ce0ffd4cc905c1"
+      }
+    },
+    {
+      "card_id": 257,
+      "name": "邓茂",
+      "status": "completed",
+      "microsteps": 44,
+      "observed_effect_exec_entries": {
+        "302": 2,
+        "4": 2,
+        "14": 2,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-257.json.gz",
+        "bytes": 8690,
+        "sha256": "f5c91cb4ce619a565a6c8fdc588ac23f639424aeb6d68808a18ecd4dbae94004",
+        "decoded_bytes": 158093,
+        "decoded_sha256": "ec846ae401a785c182ce680a3d0177eb920ecd16c8e924e3a039f80af9685a18"
+      }
+    },
+    {
+      "card_id": 280,
+      "name": "骑兵",
+      "status": "completed",
+      "microsteps": 39,
+      "observed_effect_exec_entries": {
+        "4": 1,
+        "15": 1,
+        "208": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-280.json.gz",
+        "bytes": 8411,
+        "sha256": "8b8f16379312e0f50a7064ce32ed16be1cd249b244e5b158bf84ceacae9071ec",
+        "decoded_bytes": 145980,
+        "decoded_sha256": "afcead02756d49e13ad0c00fbbe6d6760477cbc801066c804a104f76f8d42d13"
+      }
+    },
+    {
+      "card_id": 281,
+      "name": "弓兵",
+      "status": "completed",
+      "microsteps": 44,
+      "observed_effect_exec_entries": {
+        "300": 2,
+        "12": 2,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-281.json.gz",
+        "bytes": 8698,
+        "sha256": "9c29ac5146a1c367fb387dbdb580811969faa99d9a83c1d44f901d1bb85f1050",
+        "decoded_bytes": 158224,
+        "decoded_sha256": "d73b96ad2dd844e7b9e715ca2803a1afaf231bb6fdd85583d025e12ca3a78d61"
+      }
+    },
+    {
+      "card_id": 282,
+      "name": "女兵",
+      "status": "completed",
+      "microsteps": 44,
+      "observed_effect_exec_entries": {
+        "73": 2,
+        "50": 2,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-282.json.gz",
+        "bytes": 8617,
+        "sha256": "9ea38e7827df085ddf216f892cc6da5a7a5575128bbb192dd8ee979b3f465e0a",
+        "decoded_bytes": 158180,
+        "decoded_sha256": "34eecccb39af52fb017f092279fae84db7d75b3f778b3ae37d2fecc602f6663a"
+      }
+    },
+    {
+      "card_id": 283,
+      "name": "黄巾兵",
+      "status": "completed",
+      "microsteps": 60,
+      "observed_effect_exec_entries": {
+        "15": 2,
+        "231": 2,
+        "338": 1,
+        "252": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 8,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-283.json.gz",
+        "bytes": 9268,
+        "sha256": "d07a0e7df69d95a2d4963f82301b151e740aa2da351d1ba34f3b81d78e22e682",
+        "decoded_bytes": 198212,
+        "decoded_sha256": "fe655d4d971b5faa107ccd00eb0f2938c4e23674a3b5fd2a748cac00c09b8a4f"
+      }
+    },
+    {
+      "card_id": 300,
+      "name": "烧饼",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-300.json.gz",
+        "bytes": 8234,
+        "sha256": "3fdc89ff70d2cf88a38729c9bb1ca10d517c24a6094dfcaeb8c3b53f13d49335",
+        "decoded_bytes": 135735,
+        "decoded_sha256": "e8365fd16598a793f19573cb4cc95f6323971df6f2db60e2f41a9cf45e1db75d"
+      }
+    },
+    {
+      "card_id": 301,
+      "name": "烤鸭",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-301.json.gz",
+        "bytes": 8221,
+        "sha256": "50f9bb3b461b7448b64dd9087ef462a78c0dfbe164c8045a9895faf17f3ec336",
+        "decoded_bytes": 135735,
+        "decoded_sha256": "ae4f8ac24b88aa55c9d6e056340ac1b2932305800dbb7cbac233d92d76c0807b"
+      }
+    },
+    {
+      "card_id": 302,
+      "name": "烤羊",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-302.json.gz",
+        "bytes": 8217,
+        "sha256": "b3615732481bf1bd99a8b0462220a915c1a24e1ceb7a2bb32e652ccb4d9416c2",
+        "decoded_bytes": 135735,
+        "decoded_sha256": "10f74f09f353278539cc5b881583fb4361540596ceb11b5711aa80fbf76ac3ce"
+      }
+    },
+    {
+      "card_id": 303,
+      "name": "元宵",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-303.json.gz",
+        "bytes": 8223,
+        "sha256": "c5ff8be221a2af755f1f1a27c974a930e82b3973287cd3cefbc1282920cf24e0",
+        "decoded_bytes": 135735,
+        "decoded_sha256": "7623fd01322e9d26d509acbc3f2d93c3c6b3081692b14081f01fc05b9ff9f10f"
+      }
+    },
+    {
+      "card_id": 304,
+      "name": "粽子",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-304.json.gz",
+        "bytes": 8220,
+        "sha256": "79d93ef65be0e4d773c9d9e69282dea355b98220bdfaac9085fac43b2db62af3",
+        "decoded_bytes": 135735,
+        "decoded_sha256": "e3b8e9b75cae5c708f2893c3113721c883d32dafbfd721ab86624fd9f782671e"
+      }
+    },
+    {
+      "card_id": 305,
+      "name": "月饼",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-305.json.gz",
+        "bytes": 8216,
+        "sha256": "1d42ebc70275b7359e34cc53c4e4a5c7d04dff72175c56823e0098b4c0699e27",
+        "decoded_bytes": 135735,
+        "decoded_sha256": "e3486c13007fe8f855e5ca72cc94377344ea61e3e46c76255a2e9f47f05755e9"
+      }
+    },
+    {
+      "card_id": 306,
+      "name": "黄粽",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-306.json.gz",
+        "bytes": 8216,
+        "sha256": "3768aae7be1437569b829097b86b30d1ad618a39b58dd95732ddecff00df4d7b",
+        "decoded_bytes": 135735,
+        "decoded_sha256": "1ea63b259da46a174be2930d4d78a424a6db84e1b8c6cad043502735f05e80d5"
+      }
+    },
+    {
+      "card_id": 307,
+      "name": "红粽",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-307.json.gz",
+        "bytes": 8220,
+        "sha256": "cb716db176ba7839cb0cc2031918852a0a38b5e004a7a9765bcbeb9c3e10a2db",
+        "decoded_bytes": 135735,
+        "decoded_sha256": "c1aa9a1b69e914cbb58307a194aaf67e8be1480386c836c70fc9231a1c7d7651"
+      }
+    },
+    {
+      "card_id": 308,
+      "name": "青粽",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-308.json.gz",
+        "bytes": 8224,
+        "sha256": "0512676fc55c082492dfd4df6ef94fcaac0f8d7629757b0eed542a001693c2b7",
+        "decoded_bytes": 135735,
+        "decoded_sha256": "1cdb43898a4ba5e6d5dc15cf429d74a5bd376c080ec5f7a7beaa6fbd9763a4e2"
+      }
+    },
+    {
+      "card_id": 309,
+      "name": "月饼",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-309.json.gz",
+        "bytes": 8218,
+        "sha256": "c0ef2c6b7f0e816e9da92e74d74e378a5fb714d29ca220f2a37647cfed77f10a",
+        "decoded_bytes": 135735,
+        "decoded_sha256": "73a599c9ce7d9d1e147ef80080ef0a430fcdbfccb4f1d5349a3edeff9efab633"
+      }
+    },
+    {
+      "card_id": 310,
+      "name": "苍雪",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-310.json.gz",
+        "bytes": 8215,
+        "sha256": "9ce6168db275231ccf22062dc8e634e375c1828ab8d59b631b320fb920a21927",
+        "decoded_bytes": 135735,
+        "decoded_sha256": "76bc50c8c87b3f17324aaa8516d3fc913f60f62876f2b69bfffe20d88536c71f"
+      }
+    },
+    {
+      "card_id": 314,
+      "name": "草包",
+      "status": "completed",
+      "microsteps": 78,
+      "observed_effect_exec_entries": {
+        "15": 5,
+        "63": 1,
+        "4": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 12,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-314.json.gz",
+        "bytes": 9670,
+        "sha256": "a8e35544db42ea677f5c3e105e8ffef7e60898c8860290ffbcec8804948fbb51",
+        "decoded_bytes": 241692,
+        "decoded_sha256": "7e9c71432804c0be7a5848ef5f7b7501d07e43c202b16131bded24f46fc068f6"
+      }
+    },
+    {
+      "card_id": 315,
+      "name": "黄舞蝶",
+      "status": "completed",
+      "microsteps": 69,
+      "observed_effect_exec_entries": {
+        "15": 1,
+        "43": 1,
+        "9": 2,
+        "12": 2,
+        "71": 2,
+        "338": 2,
+        "337": 1,
+        "341": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-315.json.gz",
+        "bytes": 10323,
+        "sha256": "8162a7461f02d4e2be75c7f64fff3c8c514f650ffd8ca9e1ee5aa5e0ac446e43",
+        "decoded_bytes": 274124,
+        "decoded_sha256": "fd0215a828002213d44bbd91d8d774b7be3a7d0d193f1787889505f700cf4fb3"
+      }
+    },
+    {
+      "card_id": 702,
+      "name": "魔*吕布",
+      "status": "completed",
+      "microsteps": 72,
+      "observed_effect_exec_entries": {
+        "301": 2,
+        "43": 3,
+        "60": 3,
+        "85": 2,
+        "61": 2,
+        "15": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 9,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-702.json.gz",
+        "bytes": 10035,
+        "sha256": "644cb425a750b53868866e8390c15df898a96b892b42a87487cbd62e6cce1c4c",
+        "decoded_bytes": 251049,
+        "decoded_sha256": "cffb98ba01ac0482908a7209127c494037b09885bb17b50a24c201c4180fc9d8"
+      }
+    },
+    {
+      "card_id": 703,
+      "name": "花*关索",
+      "status": "completed",
+      "microsteps": 115,
+      "observed_effect_exec_entries": {
+        "15": 5,
+        "302": 1,
+        "300": 1,
+        "301": 1,
+        "43": 3,
+        "7": 3,
+        "250": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 15,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-703.json.gz",
+        "bytes": 11376,
+        "sha256": "bb55b1d86c2303477c3a4f48afab160dcca768e2eabee24c898b68a8ddcd495a",
+        "decoded_bytes": 367944,
+        "decoded_sha256": "d8897ac083fdf40314f331063d81ef8ef60099446eb8180d828c165928ff93e9"
+      }
+    },
+    {
+      "card_id": 713,
+      "name": "虎痴",
+      "status": "completed",
+      "microsteps": 79,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "43": 2,
+        "60": 2,
+        "57": 2,
+        "338": 2,
+        "250": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-713.json.gz",
+        "bytes": 10182,
+        "sha256": "c6a78e93a7af0fda954dc0b2ee046fa97ea78aff864be35cf10377bdcb4c63c1",
+        "decoded_bytes": 269424,
+        "decoded_sha256": "e71317e2033b087f3060668826b5161348ef27528dde6b817bfc56a632d077ae"
+      }
+    },
+    {
+      "card_id": 714,
+      "name": "黄金粽",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "93": 2,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-714.json.gz",
+        "bytes": 8248,
+        "sha256": "6ec853c6dacc1f6100cc70b63699db6385082851cdda8165c80091d13fe21c40",
+        "decoded_bytes": 135874,
+        "decoded_sha256": "b85cee4decf79182fc02041922683fe3e9d1f210bdac555934154091d858c8e7"
+      }
+    },
+    {
+      "card_id": 715,
+      "name": "红魔粽",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "15": 3
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-715.json.gz",
+        "bytes": 8232,
+        "sha256": "4f0e2f19afb40adea07aba7fbb3621a24a37d7cfb9571b9d2028405029e22c7e",
+        "decoded_bytes": 135859,
+        "decoded_sha256": "ee8f9b1db77d29b1cd3e70431a6e2712e709e81f55a572ac60bc3de1ddbed099"
+      }
+    },
+    {
+      "card_id": 716,
+      "name": "青灵粽",
+      "status": "completed",
+      "microsteps": 40,
+      "observed_effect_exec_entries": {
+        "93": 2,
+        "15": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 6,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-716.json.gz",
+        "bytes": 8250,
+        "sha256": "65b05272f2934e1d9672bfd9604e786d958b61192df7dd95c1243c6fbca6b3a5",
+        "decoded_bytes": 135874,
+        "decoded_sha256": "333698c1c1601a15caa1eaaddeae6742f7fd9edb8580975f81d54e83fb1ad301"
+      }
+    },
+    {
+      "card_id": 743,
+      "name": "魔*张角",
+      "status": "completed",
+      "microsteps": 86,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "10": 3,
+        "79": 3,
+        "2": 3,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-743.json.gz",
+        "bytes": 10141,
+        "sha256": "a505761ed5d2035ba6b7e213e820ac73f100eb85211f37354748a253ea9eb82e",
+        "decoded_bytes": 263257,
+        "decoded_sha256": "5e5270708036e42e032162635564ae3db620ebc928b0d7c1be654df5f89c8141"
+      }
+    },
+    {
+      "card_id": 744,
+      "name": "魔*凌操",
+      "status": "completed",
+      "microsteps": 68,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "64": 1,
+        "40": 1,
+        "338": 2,
+        "205": 1,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 10,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-744.json.gz",
+        "bytes": 9658,
+        "sha256": "bd4ab175a4b60a58b0c809a52864aa7a1ae508e524498a5c6bca4078388bc12f",
+        "decoded_bytes": 228322,
+        "decoded_sha256": "d7c8b2821913e4fd6a6652c84a11f8e70a510966cf3700f90f05e7ea977d82f8"
+      }
+    },
+    {
+      "card_id": 747,
+      "name": "魔姬",
+      "status": "completed",
+      "microsteps": 85,
+      "observed_effect_exec_entries": {
+        "15": 3,
+        "62": 3,
+        "230": 3,
+        "221": 2,
+        "338": 2,
+        "337": 1
+      },
+      "final_native_flags": {
+        "turn_internal": 11,
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false
+      },
+      "trace": {
+        "file": "outputs/native-full-inventory-20261031/guide-battles-run001/card-747.json.gz",
+        "bytes": 10244,
+        "sha256": "5d8a77191123365d62599538fdf5f239fa041bd0e3397e20144ceca7956d91c0",
+        "decoded_bytes": 273022,
+        "decoded_sha256": "66df37bdc1dcb0bb7fa377afb942fa7d512db947bd95c610aceeb2aa26684f7f"
+      }
+    }
+  ],
+  "recommendations": [],
+  "limitations": [
+    "Guide-listed does not establish player ownership or legal deck construction.",
+    "All matchups and tapes are explicit artificial runtime tests, not game recommendations.",
+    "Exec entry counts do not establish effect success, branch coverage, damage attribution or live calibration.",
+    "Configuration cache precedence/server equivalence remain unverified.",
+    "This is one artificial matchup per guide card; lower stars, other opponents, equipment and seeds require separate coverage.",
+    "A maxstar/level70 test input is not a proof that every such input is legal for player acquisition or progression.",
+    "Configuration/factory construction, exec entry, successful effect, branch coverage and live calibration are separate measures."
+  ]
+}

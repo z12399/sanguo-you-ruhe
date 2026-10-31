@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Competes>
+	<Event starttime="24" endtime="167" dailycount="10" desc="活动时间是周二到周日23点，周日23点根据跨服排名发放跨服奖励！每场战斗胜利后根据积分差和战斗回合数计算获得积分，对方扣除部分积分。失败则双方积分不变。">
+		<Reward>
+			<!--全服排名奖励-->
+			<RankReward rankstart="1" rankend="1">
+				<RandomBox type="3010" count="5"/>
+				<Crystal value="15000" />
+			</RankReward>
+			<RankReward rankstart="2" rankend="2">
+				<RandomBox type="3010" count="3"/>
+				<Crystal value="10000" />
+			</RankReward>
+			<RankReward rankstart="3" rankend="3">
+				<RandomBox type="3010" count="3"/>
+				<Crystal value="5000" />
+			</RankReward>
+			<RankReward rankstart="4" rankend="5">
+				<RandomBox type="3010" count="2"/>
+				<Crystal value="5000" />
+			</RankReward>
+			<RankReward rankstart="6" rankend="10">
+				<RandomBox type="3010" count="1"/>
+				<Crystal value="4000" />
+			</RankReward>
+			<RankReward rankstart="11" rankend="15">
+				<CardEvolvePill type="6" value="8"/>
+				<Crystal value="3000" />
+			</RankReward>
+			<RankReward rankstart="16" rankend="20">
+				<CardEvolvePill type="6" value="6"/>
+				<Crystal value="2000" />
+			</RankReward>
+			<RankReward rankstart="21" rankend="30">
+				<CardEvolvePill type="6" value="4"/>
+				<Crystal value="1500" />
+			</RankReward>
+			<RankReward rankstart="31" rankend="50">
+				<CardEvolvePill type="6" value="2"/>
+				<Crystal value="1000" />
+			</RankReward>
+		</Reward>
+	</Event>
+	<!--0:普通模式 1:阵营争霸 2:巾帼风采 3:男子气概 -->
+	<!-- <Compete type="0" name="普通模式" desc="无限制竞技，可使用任何卡牌进行决斗。" mailtitle="普通跨服竞技奖励" mailtext="    恭喜您在跨服竞技场普通模式中获得第{}名,以下为排名奖励奖励"/>
+	<Compete type="1" name="阵营争霸" desc="参战卡组只能由单一势力卡牌组成。" mailtitle="阵营跨服竞技奖励" mailtext="    恭喜您在跨服竞技场阵营模式中获得第{}名,以下为排名奖励奖励"/> -->
+	<Compete type="2" name="巾帼风采" desc="参战卡组只能由女性卡牌组成。" mailtitle="巾帼跨服竞技奖励" mailtext="    恭喜您在跨服竞技场巾帼模式中获得第{}名,以下为排名奖励奖励"/>
+	<Compete type="3" name="男子气概" desc="参战卡组只能由男性卡牌组成。" mailtitle="男卡跨服竞技奖励" mailtext="    恭喜您在跨服竞技场男卡模式中获得第{}名,以下为排名奖励奖励"/>
+	<Compete type="4" name="魏国争霸" desc="参战卡组只能由魏国卡牌组成。" mailtitle="魏国跨服竞技奖励" mailtext="    恭喜您在跨服竞技场魏国模式中获得第{}名,以下为排名奖励奖励"/>
+	<Compete type="5" name="蜀国争霸" desc="参战卡组只能由蜀国卡牌组成。" mailtitle="蜀国跨服竞技奖励" mailtext="    恭喜您在跨服竞技场蜀国模式中获得第{}名,以下为排名奖励奖励"/>
+	<Compete type="6" name="吴国争霸" desc="参战卡组只能由吴国卡牌组成。" mailtitle="吴国跨服竞技奖励" mailtext="    恭喜您在跨服竞技场吴国模式中获得第{}名,以下为排名奖励奖励"/>
+	<Compete type="7" name="群雄争霸" desc="参战卡组只能由群雄卡牌组成。" mailtitle="群雄跨服竞技奖励" mailtext="    恭喜您在跨服竞技场群雄模式中获得第{}名,以下为排名奖励奖励"/>
+	<Compete type="8" name="血战到底" desc="血战到底竞技，可使用任何卡牌进行决斗" mailtitle="血战跨服竞技奖励" mailtext="    恭喜您在跨服竞技场血战模式中获得第{}名,以下为排名奖励奖励"/>
+	<Compete type="9" cardpool = "0" name="选卡模式" desc="参战卡组只能由指定卡牌组成。" mailtitle="选卡跨服竞技奖励" mailtext="    恭喜您在跨服竞技场选卡模式中获得第{}名,以下为排名奖励奖励"/>
+</Competes>

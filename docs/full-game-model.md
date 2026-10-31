@@ -1,0 +1,87 @@
+# 全遊戲模型：目前實作與接續工作
+
+更新：2026-10-31（Asia/Taipei）。使用者交付的是完整戰鬥與卡牌模型，完成後才研究搭配；工作由代理持續推進及審核，不需要使用者逐項操作或驗收。**目前已接通原生客戶端戰鬥核心及全部圖鑑卡的運算；關卡輸入、合法性與實服校準仍有缺口，尚未宣稱全遊戲建模結束。**
+
+## 模型如何執行
+
+主要後端現在是 [native_battle.py](../src/sanguo/native_battle.py)：在隔離的AArch64 CPU模擬器內執行已凍結 `libMyGame.so` 的原始戰鬥函數。卡牌、技能、狀態、目標選擇、數值、出場、死亡／墓地、召喚、複製、復活、兵法及判勝由原生程式處理，沒有把未翻譯的Python效果替換為空效果。
+
+[native_oracle.py](../src/sanguo/native_oracle.py)載入ELF與重定位，只注入已列明的檔案、有限libc及單執行緒ABI邊界；未知函數／資料import、錯誤輸入與超預算會失敗，不產生可用戰果。原生碼與素材不在真實遊戲程序內執行，這些運算不會消耗帳號資源。
+
+每次戰鬥先經八表完整回查：CardBaseInfo、CardSkill、Skin、NumberConfig、Strategy、StrategyExpConfig、CardPool、Inscription。卡池缺失會影響召從、不可複製及排除卡；銘文表缺失會漏掉跨Prototype衝突；NumberConfig缺失會把兵法數值讀成0。因此僅有「程式能跑」不足以通過啟動門檻。依據見[依賴審核](native-dependencies.md)及[原生整合證據](../evidence/native-battle-bootstrap-0433-20261031.json)。
+
+卡牌六欄、雙方城牆、額外技能／預置卡、兵法、內部turn上限與亂數帶均在start前回讀原生狀態。SpecialInfo只接受凍結XML的節點引用，讓原生解析ExtraCard、Dialog及VictoryCondition，不另用猜測的Python條件取代。
+
+## 全量資料及兩種範圍
+
+| 快照 | 卡牌配置 | 原始技能節點 | 唯一SkillID | Prototype | 圖鑑列名 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Google APK0.43.3／102 | 472 | 4261 | 4261 | 125 | 241 |
+| 2026-10-31更新快取候選 | 477 | 4333 | 4332 | 126 | 243 |
+
+安裝包52份config XML已完整索引；快取候選以28份從研究模擬器app資源目錄唯讀取得的XML覆寫，另外24份引用原包。登入UI版本0.43.3.18是範圍上下文，不是XML內嵌版本。**目前還沒直接驗證FileUtils搜尋路徑選用了全部候選，也未證明伺服器等價。** 原包、快取與實戰資料保持分開。
+
+快取Skill900有兩筆不同定義。原生載入器及實際lookup證明採第一筆Proto58，第二筆Proto66保留為shadowed，沒有無聲覆寫或丟棄。見[鍵選擇證據](../evidence/native-config-key-resolution-0433-20261031.json)。
+
+| 模型／資料 | 入口 |
+| --- | --- |
+| 所有CardID、各星技能、level成長、造型、銘文／符文及參數向量 | [GameCatalog](../src/sanguo/game_catalog.py)、[原包底帳](../models/game-catalog-0433.json)、[快取底帳](../models/game-catalog-runtime-20261031.json) |
+| 逐SkillID可解釋Python IR | [SkillRegistry](../src/sanguo/skill_registry.py)、[快取覆蓋](../models/skill-coverage-runtime-20261031.json) |
+| 原生任意明示卡牌／兵法／特殊條件場景 | [NativeRunner](../src/sanguo/native_runner.py)、[可運行範例](../models/native-core-example-v1.json) |
+| 敵方關卡身份、卡位與覆寫 | [EncounterModel](../src/sanguo/encounter_model.py)、[關卡覆蓋](../models/encounter-coverage-runtime-20261031.json) |
+| 原生條件、亂數帶及選取邏輯的獨立模型 | [native_conditions.py](../src/sanguo/native_conditions.py)、[native_random.py](../src/sanguo/native_random.py) |
+
+Python IR目前只完整表達特定參數子case：34族有明確分支；快取4333原始列中1034 supported、626 partial、2673 unsupported。這是**Python翻譯層**的覆蓋，不是把其餘原生效果判成不存在；原生後端執行原始實作。兩種後端均保留 `domain=hypothesis`，不冒稱現行遊戲已校準。
+
+## 基礎機制已補到的具體規格
+
+- 既有手牌先減等待，再抽新卡；新抽卡不同次減等待。就緒卡同批放完，之後才依優先佇列處理入場效果。
+- 每張卡依序完成技能、普攻及收尾；新召喚、被動、傷害、移動／死亡與入場技有各自的佇列優先權。
+- 原生復活helper回手牌，滿則回牌庫前；另有固定回牌庫helper。不能把復活、重生、模板召喚與複製合成同一操作。
+- 豪氣、天罡、被動封鎖與各種控制的門檻不同；Proto65建立臨時技能、執行、刪除，並非永久偷學。Proto100重建Card，並非複製敵人當下受傷／增益狀態。
+- 將緣條件包含自身，還有額外勢力／性別及有序萬用見證規則；不能用名稱相似或簡單AND代替。
+- 戰鬥亂數是可回繞byte帶；選卡有「全選不耗值」及「過濾後逐張耗值」等分支，輸出按位置排序。Python seed不等於原生同seed；關卡初始化的 `std::rand` 是另一個來源。
+- 牌庫、手牌、場上全空可觸發結束，墓地不計；不必先把城牆打到0。結算中超時、牌空、HP有先後與覆寫，`timeOver`及`downWin`可同真，不能把單一flag擅自換成勝率或平手。
+- 已從實際UI更新函數確認 `ceil(nativeTurn/2)`；原生預設80對應UI40回合，180為setter上限。魔王等三條開戰路徑將配置limitTurn乘二。
+
+完整函數位址、雜湊與適用邊界見[原生機制](native-mechanics-complete.md)、[勝負／回合](native-victory.md)；已確認的是指定原包程式，未把所有大類正式規則升為實服Verified。
+
+## 已做的運行與審核
+
+[全圖鑑測試](../evidence/native-guide-runtime-check-20261031.json)對243個不同CardID各建立一場明示人工對局：**243／243原生終局，0執行失敗，觀測到103種exec入口**。每場都從同一已驗八表checkpoint復原，完整原始trace以gzip留本機並逐檔核對雜湊。
+
+另有7組較完整原生整合案例，包含兵法、更新快取新卡、曹植卡池召從、VIP敵方陣容、五張預置卡與特殊勝利條件；各例checkpoint重播的完整狀態及觀測一致。這些均是指定輸入的軟體測試，不是實服同條件戰報。
+
+獨立審核已找到並促成修正：有號HP解碼、資料import靜默0、strtod不支援格式假成功、最後一步誤判超限、半初始化失敗後繼續執行、零指令預算取消上限，以及未載卡池／銘文／兵法數值表的缺口。原生函數未被Python效果override；所有IO／ABI邊界和不支援範圍留在收據。
+
+最後完整軟體測試333項通過、0跳過；CLI範例也由最終程式完成205個microstep並保留runner指紋。資料驗證及SQLite重建通過。檔案雜湊、測試原始記錄與後續阻擋見[整合收據](../evidence/full-model-integration-20261031.json)。
+
+「建構成功」「進入exec」「效果成功」「分支覆蓋」「實服校準」分開統計。243張各一種人工對手／星級／等級／亂數帶不等於全組合、全合法養成或所有分支已驗證。模型不輸出配隊推薦或遊戲積分推算。
+
+## 敵方關卡模型仍在完成
+
+快取共1012筆encounter、7340主要卡位、575預置特殊卡、449勝利條件。每張敵卡保留encounter／slot身份、原XML位置與覆寫，不回寫成玩家通用卡。
+
+212個表面無id的卡位其實有RandomCard候選，另有271個隨機銘文卡位；已解析候選，並識別出獨立的初始化RNG，尚未接入其完整原生生成流程。40筆direct-producer關卡的203主要卡位、全部575特殊卡已綁原生六欄；其中20關能在補齊顯式玩家／tape／回合輸入後啟動。其餘972個legacy關卡的CardLevelInfo到runtime Card／server payload，以及20個boss／mode關卡的覆寫tuple仍未閉合。196個rune欄未被該legacy loader讀取，不能套另一條路徑的規則。
+
+449條勝利條件可交原生SpecialInfo解析，但它們全部位於legacy關卡；不能因此把整關標為可執行。來源與逐項阻擋見[producer證據](../evidence/encounter-producers-0433-20261031.json)及覆蓋底帳。
+
+## 執行與重建
+
+一般資料檢查仍只需Python3.12標準函式庫。原生後端另外使用固定版本 `unicorn==2.1.4`、`pyelftools==0.32`，可安裝專案的 `native` optional dependencies。本機已將這兩個依賴安裝在 `outputs/native-oracle-deps/`；原生二進位只留外部，必須符合凍結SHA。
+
+```powershell
+$env:PYTHONPATH = 'src;outputs/native-oracle-deps'
+$env:PYTHONIOENCODING = 'utf-8'
+# SANGUO_NATIVE_LIBRARY 指向本機已凍結的libMyGame.so；憑證不用作原生運算輸入。
+python -m sanguo native-run --scenario models/native-core-example-v1.json --output outputs/native-example.json
+python -m sanguo.game_catalog --manifest evidence/client-resources/runtime-cache-google-20261031/manifest.json summary
+```
+
+輸出拒絕覆寫，完整結果保存後CLI只顯示摘要。原生後端缺依賴、表未初始化、輸入回查不符或未達終局均不回報完成。舊 `model-run/search/compare` 繼續作Python IR局部研究；[六卡舊版](executable-model.md)與720牌序排名屬歷史候選，不應作目前遊戲推薦。
+
+## 持續工作與完成門檻
+
+目前接續任務為app內heartbeat「三國完整建模與獨立審核」，每30分鐘在本對話接續。狀態不變時保持安靜；重要完成、失敗或確需外部資訊才通知。完成仍以[完整模型契約](full-model-contract.md)及最新實證為準，不因已跑通全圖鑑就停止其餘建模。
+
+優先閉合legacy／boss輸入、帳號實例及銘文／符文合法性、未測分支與實戰對照，接著做最終獨立審核。此輪只讀取app的config資源，沒有操作帳號戰鬥、消耗元寶或次數；研究模擬器已停止。卡牌分解／熔煉及既有銘文改動持續禁止。

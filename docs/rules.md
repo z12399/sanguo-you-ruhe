@@ -6,6 +6,8 @@
 
 目前 **18 項核心規則均為 Unknown**，另新增11項地牢專屬待確認規格（`data/rules/dungeon-20261030.json`，詳見 [地牢研究](dungeon.md)），沒有已通過實戰驗證的正式規則。規則問題中列出的防禦、資源、槽位等概念是調查範圍，不表示已證實遊戲一定存在該屬性。
 
+這張正式規則表的Unknown不代表沒有包內機制依據。目前已接通原生戰鬥核心及全部243個圖鑑列名ID的人工對局；新成果保存於`evidence/`與`models/`，尚未使29項正式規則升為實服Verified。主要模型、適用版本與未完工作見[全遊戲模型](full-game-model.md)。
+
 | 規則 ID | 待確認問題 | 狀態 |
 | --- | --- | --- |
 | `rule:initial_state` | 初始生命、城池、待命區、資源及先手如何初始化？ | Unknown |
@@ -31,11 +33,27 @@
 
 正式模擬須滿足必要規則完整、範圍一致、無未解衝突及通過保留實戰案例；目前舊 CLI `simulate` 明確阻擋的是這項 Verified 適配器啟用。軟體人工算例不會把這張表升為 Verified。
 
-## 候選規格已可執行，正式規則狀態不變
+## 原生模型已可執行，正式規則狀態不變
 
-`sanguo.roster_model` 已將持有卡、當輪敵方與召喚候選編成15個模板、65列技能，交由 `sanguo.battle_model` 執行；`sanguo.model_analysis` 提供 `model-run`、`model-search`、`model-compare`。這些使用 `domain=hypothesis` 的獨立候選規格，不以0或空效果回填上述Unknown規則。詳見[可執行模型](executable-model.md)與[原生機制來源](native-battle-mechanics.md)。
+目前主要後端為`native_oracle`／`native_battle`，`native-run`將明示scenario交給凍結Google國際客戶端0.43.3／102的原始AArch64戰鬥函數。卡牌、技能、狀態、死亡、召喚、兵法及判勝由原生執行；八表依賴與輸入先逐項回查，未知import與未達終局會阻擋，不把未翻譯效果替換為空效果。詳見[引擎入口](engine.md)、[依賴審核](native-dependencies.md)及[原生機制](native-mechanics-complete.md)。
 
-[完整搜尋收據](../evidence/executable-model-run-20261031.json)已保存720種六卡牌序、相同3個seed與2種設定的4,320次可用模擬，以及實戰約束差異。`completed`、無未支援效果及全枚舉是可執行覆蓋證據，不是規則校準通過，29項正式規則仍為Unknown。
+[全圖鑑檢查](../evidence/native-guide-runtime-check-20261031.json)已完成243／243不同CardID的指定人工對局，0執行失敗，觀測到103種exec入口；另有7組整合案例及checkpoint精確重播。這些是離線軟體證據，每卡一種輸入不代表全搭配、所有分支、養成合法性或實服校準已完成。兩種後端均保留`domain=hypothesis`，正式資料129個來源、226項欄位斷言、29項Unknown規則、6項戰鬥觀測計數不變。
+
+指定原包已能確認的基礎勝負與回合規格，包括：
+
+- 牌庫、手牌、場上全空可觸發敗北，墓地不參與；城牆生命不必先歸零。僅檢查城牆的早期Python判勝不足以表示原生核心。
+- end phase依序判超時、牌空及HP，後面的判定可覆寫勝方；`downWin`、`conditionSuccess`及`timeOver`分開保存，不能擅自把超時當平手。
+- 實際UI更新函數支持`ceil(nativeTurn/2)`。原生預設80內部turn對應UI40回合，180為setter上限；魔王等三條開戰路徑將配置limitTurn乘二。
+
+函數位址、雜湊、完整離線案例與狹義probe見[勝負／回合](native-victory.md)及[證據](../evidence/native-victory-0433-20261031.json)。這些是`packaged_not_live`的程式依據，沒有把上表中跨版本、跨模式且需實戰校準的大類規則直接改成Verified。
+
+目前配置採用[Google52表基底](../evidence/client-resources/game-google-0.43.3/manifest.json)及另一份[快取候選](../evidence/client-resources/runtime-cache-google-20261031/manifest.json)：後者由28份快取覆蓋與24份原包引用組成，477筆Card、4333個原始Skill節點／4332個唯一SkillID、243個圖鑑列名。快取實際搜尋優先順序及伺服器等價仍未知，不能混稱現行完整規則。
+
+關卡仍有獨立輸入缺口：1012筆encounter中，972個legacy關卡的CardLevelInfo到runtime Card／server payload，以及20個boss／mode關卡的覆寫tuple尚未閉合；原生能判449條特殊勝利條件，不代表這些關卡已全部能按真實輸入初始化。詳見[關卡覆蓋](../models/encounter-coverage-runtime-20261031.json)。
+
+## 歷史Python案例與排序
+
+早期`roster_model`／`battle_model`以15個模板、65列技能建立曹植局部候選，`model-run/search/compare`繼續保留供局部研究，已非目前主要後端。[歷史搜尋收據](../evidence/executable-model-run-20261031.json)保存720種六卡牌序、相同3個seed與2種設定的4,320次模擬及實戰約束差異；結果未校準，不作目前配隊推薦。
 
 [原生排序補充證據](../evidence/native-skill-order-0433-20261031.json)支持包內非null且N≤30技能向量的同priority保序；因此反轉設定 `skill_tie_reverse` 已重分類為 **adversarial ordering stress**，不是另一套同等可能原生規則。`declared-model` 尚未完整綁定實卡skin、祝福及glyph／extra輸入技能向量，仍為候選。剩餘缺口是實卡輸入與現行版本的對應，不能僅由壓力測試改變排名推成原生排序有兩套等可能機制。
 

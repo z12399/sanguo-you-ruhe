@@ -4,10 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sanguo-you-ruhe"
-version = "0.2.0"
+version = "0.3.0"
 description = "Evidence-first analysis foundation for 三國又如何"
 requires-python = ">=3.12"
 dependencies = []
+
+[project.optional-dependencies]
+native = ["unicorn==2.1.4", "pyelftools==0.32"]
 
 [project.scripts]
 sanguo = "sanguo.cli:main"

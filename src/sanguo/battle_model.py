@@ -12,6 +12,9 @@ from fractions import Fraction
 import random
 import struct
 
+from .model_ir import IRValidationError, STATUSES, validate_condition, validate_effect, validate_number, validate_skill
+from .native_conditions import NativeConditionError, evaluate as evaluate_native_condition
+
 
 class ModelError(ValueError):
     pass
@@ -86,6 +89,8 @@ class Unit:
     aura_attack: int = 0
     aura_hp: int = 0
     slot: int = -1
+    turn_attack_bonus: int = 0
+    native_identity: dict = field(default_factory=dict)
 
 
 class Battle:
@@ -125,6 +130,15 @@ class Battle:
 
     def _validate(self):
         r = self.rules
+        extra_rules = set(r) - set(DEFAULT_RULES)
+        if extra_rules:
+            raise ModelError(f"Unsupported rule keys: {sorted(extra_rules)}")
+        for key, allowed in {"skill_tie_order": {"declared", "reverse"},
+                             "action_order": {"left_to_right"}, "death_order": {"field_order"},
+                             "queue_policy": {"native_priority"}, "revive_destination": {"hand_or_deck", "deck", "field"},
+                             "probability_over_one": {"clamp", "reject"}}.items():
+            if r[key] not in allowed:
+                raise ModelError(f"Unsupported {key}: {r[key]!r}")
         for key in ("round_limit", "board_size", "hand_limit", "max_events", "max_units"):
             if type(r[key]) is not int or r[key] <= 0:
                 raise ModelError(f"{key} must be positive integer")
@@ -154,9 +168,25 @@ class Battle:
                     raise ModelError(f"Invalid {key}.{stat}")
             for skill in card.get("skills", []):
                 effect_check(skill.get("effect"), key)
+                try:
+                    validate_skill(skill, f"cards.{key}.{skill.get('id')}")
+                except IRValidationError as exc:
+                    raise ModelError(str(exc)) from exc
+            for status in card.get("initial_statuses", []):
+                kind = status if isinstance(status, str) else status.get("kind")
+                if kind not in STATUSES:
+                    raise ModelError(f"Unsupported initial status {kind!r}")
         if unsupported:
             raise ModelError("Unsupported effects: " + repr(unsupported))
         resolutions = self.scenario.get("semantic_resolutions", {})
+        for name, resolution in resolutions.items():
+            if resolution.get("mode") == "implemented":
+                try:
+                    validate_effect(resolution.get("effect"), "semantic_resolutions." + name)
+                except IRValidationError as exc:
+                    raise ModelError(str(exc)) from exc
+                if resolution["effect"]["op"] != "modifier":
+                    raise ModelError("Implemented status resolution needs a modifier effect")
         for unresolved in self.scenario.get("unresolved_semantics", []):
             resolution = resolutions.get(unresolved["id"], {})
             if resolution.get("mode") not in {"implemented", "inactive_ablation"} or not resolution.get("assumption_id"):
@@ -168,6 +198,14 @@ class Battle:
             for key in spec.get("deck", []):
                 if key not in self.templates:
                     raise ModelError(f"Unknown card template {key}")
+            strategy = spec.get("strategy")
+            if strategy is not None:
+                try:
+                    validate_effect(strategy.get("effect"), side + ".strategy")
+                except (IRValidationError, AttributeError) as exc:
+                    raise ModelError(str(exc)) from exc
+                if type(strategy.get("cooldown", 1)) is not int or strategy.get("cooldown", 1) <= 0:
+                    raise ModelError("Strategy cooldown must be a positive integer")
 
     def other(self, side):
         return "enemy" if side == "player" else "player"
@@ -199,6 +237,10 @@ class Battle:
         return q if mode == "floor" else q + bool(rem) if mode == "ceil" else (int(value) if mode == "truncate" else q + (2 * rem >= value.denominator))
 
     def amount(self, value, source=None, target=None):
+        try:
+            validate_number(value)
+        except IRValidationError as exc:
+            raise ModelError(str(exc)) from exc
         if isinstance(value, dict):
             if "stat" in value:
                 path = value["stat"]
@@ -206,7 +248,9 @@ class Battle:
                 obj = source if owner == "source" else target if owner == "target" else self.last if owner == "last" else None
                 if obj is None:
                     raise ModelError(f"Unavailable stat {path}")
-                val = obj.get(attr, 0) if isinstance(obj, dict) else getattr(obj, attr)
+                if isinstance(obj, dict) and attr not in obj:
+                    raise ModelError(f"Unavailable stat {path}")
+                val = obj[attr] if isinstance(obj, dict) else getattr(obj, attr)
             elif "op" in value:
                 vals = [self.amount(v, source, target) for v in value.get("args", [])]
                 op = value["op"]
@@ -219,9 +263,19 @@ class Battle:
                 elif op == "min": val = min(vals)
                 elif op == "max": val = max(vals)
                 elif op == "subtract" and len(vals) == 2: val = vals[0] - vals[1]
+                elif op == "divide" and len(vals) == 2:
+                    if vals[1] == 0: raise ModelError("Division by zero in model expression")
+                    val = vals[0] / vals[1]
+                elif op == "truncate" and len(vals) == 1: val = int(vals[0])
+                elif op == "int32" and len(vals) == 1:
+                    val = int(vals[0]) & 0xFFFFFFFF
+                    if val >= 0x80000000: val -= 0x100000000
+                elif op == "float32" and len(vals) == 1:
+                    try: val = Fraction.from_float(struct.unpack("<f", struct.pack("<f", float(vals[0])))[0])
+                    except (OverflowError, ValueError) as exc: raise ModelError("Float32 expression outside finite range") from exc
                 else: raise ModelError(f"Unsupported arithmetic {op}")
             else:
-                val = value.get("value", 0)
+                val = value["value"]
             val = ratio(val) * ratio(value.get("multiply", 1)) + ratio(value.get("add", 0))
             if "cap" in value: val = min(val, self.amount(value["cap"], source, target))
             if "min" in value: val = max(val, self.amount(value["min"], source, target))
@@ -261,6 +315,7 @@ class Battle:
                     max(0, c["wait"] + self.rules["entry_delay_offset"]),
                     [s for _,s in indexed], deepcopy(origin))
         self.units[unit.id] = unit
+        unit.native_identity = {**deepcopy(c.get("native_identity", {})), "id": unit.id}
         self.metrics["units"][unit.id] = {"template_id": template, "side": side, "damage": 0, "healing": 0, "kills": 0}
         for status in c.get("initial_statuses",[]):
             kind=status if isinstance(status,str) else status["kind"]
@@ -277,9 +332,23 @@ class Battle:
             self.hands[side].append(u)
             self.emit("draw", u, remaining=u.remaining)
 
-    def _condition(self, source, cond=None, target=None):
+    def _condition(self, source, cond=None, target=None, damage_kind=None):
+        try:
+            validate_condition(cond)
+        except IRValidationError as exc:
+            raise ModelError(str(exc)) from exc
         if not cond: return True
-        if isinstance(cond, list): return all(self._condition(source, c, target) for c in cond)
+        if isinstance(cond, list): return all(self._condition(source, c, target, damage_kind) for c in cond)
+        if cond.get("damage_kind") not in {None, damage_kind}:
+            return False
+        if "native_requirements" in cond:
+            try:
+                checked = evaluate_native_condition(cond["native_requirements"], source.native_identity,
+                    [unit.native_identity for unit in self._alive(source.side)])
+            except NativeConditionError as exc:
+                raise ModelError(f"Incomplete native condition identity: {exc}") from exc
+            if checked["passed"] is not True:
+                return False
         allies = [u for u in self._alive(source.side) if u.id != source.id]
         req = cond.get("min_allies_faction")
         if req and sum(u.faction == req["faction"] for u in allies) < req["count"]: return False
@@ -308,6 +377,9 @@ class Battle:
         elif selector in {"random_ally", "random_allies"}:
             pool = [u for u in allies if not e.get("exclude_self", True) or u.id != source.id]
             result = self.rng.sample(pool, min(len(pool), e.get("count", 1)))
+        elif selector == "random_wounded_allies":
+            pool = [u for u in allies if u.hp < u.max_hp]
+            result = self.rng.sample(pool, min(len(pool), e.get("count", 1)))
         elif selector in {"lowest_hp_enemy", "highest_hp_enemy"}:
             result = sorted(enemies, key=lambda u: (u.hp, u.slot), reverse=selector.startswith("highest"))[:e.get("count", 1)]
         elif selector in {"highest_hp_ally", "lowest_hp_ally"}:
@@ -320,6 +392,8 @@ class Battle:
             result = pool if selector == "all_graveyard_allies" else self.rng.sample(pool, min(len(pool), e.get("count", 1)))
         elif selector in {"slowest_hand_ally", "highest_wait_ally", "slowest_ally_hand"}:
             result = sorted(self.hands[source.side], key=lambda u: u.remaining, reverse=True)[:e.get("count", 1)]
+        elif selector in {"fastest_hand_ally", "lowest_wait_ally"}:
+            result = sorted(self.hands[source.side], key=lambda u: u.remaining)[:e.get("count", 1)]
         elif selector == "last_targets":
             result = [self.units[i] for i in self.last.get("targets", []) if self.units[i].zone == "board"]
         else: raise ModelError(f"Unsupported target selector {selector}")
@@ -351,8 +425,7 @@ class Battle:
             triggers = s.get("trigger", "")
             if name not in (triggers if isinstance(triggers, list) else [triggers]): continue
             if s["effect"]["op"] in PASSIVES: continue
-            if s.get("condition", {}).get("damage_kind") not in {None, context.get("damage_type")}: continue
-            if not self._condition(unit, s.get("condition"), context.get("target")): continue
+            if not self._condition(unit, s.get("condition"), context.get("target"), context.get("damage_type")): continue
             if not self.chance(s.get("chance", 1)): continue
             if s.get("once_per_entry") and unit.counters.get(s["id"]): continue
             cooldown=s.get("cooldown",s["effect"].get("cooldown",0))
@@ -500,14 +573,19 @@ class Battle:
             if m.get("magic_immune") or "magic_immune" in target.statuses:
                 self.emit("immune", source, target, damage_type=damage_type); return 0
             value *= ratio(m.get("magic_vulnerability_multiplier", 1)) * (1 + ratio(m.get("magic_vulnerability", 0)))
+            value = max(0, value-ratio(m.get("magic_reduction", 0)))
         if damage_type == "physical":
             if not (flags.get("ignore_evade") or sm.get("ignore_evade")) and self.chance(m.get("evade_chance", 0)):
                 self.emit("evade", source, target); return 0
             if not (flags.get("ignore_reduction") or sm.get("ignore_physical_reduction")):
                 value = max(0, value-ratio(m.get("physical_reduction", m.get("flat_physical_reduction", 0))))
-            cap = m.get("physical_cap", m.get("physical_damage_cap"))
-            if cap is not None and not (flags.get("ignore_cap") or sm.get("ignore_physical_cap")):
-                value = min(value, ratio(cap))
+            if not (flags.get("ignore_cap") or sm.get("ignore_physical_cap")):
+                # Each passive owns its chance. Aggregating the smallest cap
+                # before rolling would silently make probabilistic caps certain.
+                for passive in self._effects(target, "modifier"):
+                    cap = passive.get("physical_cap", passive.get("physical_damage_cap"))
+                    if cap is not None and self.chance(passive.get("physical_cap_chance", 1)):
+                        value = min(value, ratio(cap))
         value = self.integer(value)
         before = target.hp
         if value >= before:
@@ -571,6 +649,15 @@ class Battle:
             self.emit("confused_attack", source, target)
         else:
             target = next((u for u in self._alive(enemy_side) if u.slot == source.slot), None)
+        if target is not None:
+            for passive in self._effects(source, "modifier"):
+                critical = passive.get("critical_bonus_one_turn")
+                if critical and self.chance(critical["chance"]):
+                    bonus = self.integer(source.attack*ratio(critical["ratio"]))
+                    source.attack += bonus
+                    source.turn_attack_bonus += bonus
+                    amount += bonus
+                    self.emit("critical_attack_bonus", source, target, bonus=bonus, attack_after=source.attack)
         if target and mods.get("attack_multiplier_vs_defenses"):
             defenses = self._mods(target)
             if any(defenses.get(k) for k in ("physical_cap", "physical_reduction", "evade_chance")):
@@ -596,15 +683,21 @@ class Battle:
         self.trigger(source,"after_attack",target=target,damage=total_attack_damage)
         self.drain()
         if not extra and source.zone == "board":
-            if self.chance(mods.get("extra_attack_chance", 0)):
+            if (target is not None or not mods.get("extra_attack_requires_opposite")) and self.chance(mods.get("extra_attack_chance", 0)):
                 for _ in range(int(mods.get("extra_attacks", 1))): self._attack(source, extra=True)
             for e in self._effects(source, "extra_attack"):
+                if e.get("require_opposite") and target is None:
+                    continue
                 if self.chance(e.get("chance", 1)):
                     for _ in range(e.get("count", 1)): self._attack(source, extra=True)
 
     def effect(self, source, e, context=None):
+        try:
+            validate_effect(e)
+        except IRValidationError as exc:
+            raise ModelError(str(exc)) from exc
         context = context or {}
-        if not self._condition(source, e.get("condition"), context.get("target")): return
+        if not self._condition(source, e.get("condition"), context.get("target"), context.get("damage_type")): return
         if not self.chance(e.get("chance", 1)): return
         op = e["op"]
         if op in PASSIVES: return
@@ -627,6 +720,10 @@ class Battle:
                 if len(self.boards[source.side]) >= self.rules["board_size"]: break
                 tid = self.rng.choice(candidates)
                 if tid not in self.templates: raise ModelError(f"Missing summoned template {tid}")
+                maximum = e.get("max_matching_per_source")
+                if maximum is not None and sum(u.template_id == tid and u.origin.get("source_id") == source.id for u in self._alive(source.side)) >= maximum:
+                    self.emit("summon_limit", source, template_id=tid, maximum=maximum)
+                    continue
                 u = self._new(tid, source.side, {"kind": "summon", "source_id": source.id, "despawn_with_source": e.get("despawn_with_source", False), "death_destination": e.get("death_destination")})
                 self.emit("summon", source, u, template_id=tid)
                 self._place(u)
@@ -651,7 +748,10 @@ class Battle:
                 for u in self.targets(source, selector, e):
                     skills = [s for s in u.skills if s.get("trigger") == "active" and s.get("copyable", True) and s["effect"].get("copyable", True) and s["effect"]["op"] != "copy_skill"]
                     if skills:
-                        s = self.rng.choice(skills);self.emit("copy_skill", source, u, skill_id=s.get("id"));self.effect(source, s["effect"], context)
+                        s = self.rng.choice(skills)
+                        self.emit("copy_skill", source, u, skill_id=s.get("id"))
+                        if self._condition(source, s.get("condition")) and self.chance(s.get("chance", 1)):
+                            self.effect(source, s["effect"], context)
             return
         default_target = "random_graveyard_ally" if op == "revive" else "random_enemy" if op in {"damage", "execute", "confuse", "chain_damage", "copy_card", "devour"} else "self"
         select_effect = {**e, "exclude_self": True} if op == "copy_stats" else e
@@ -750,6 +850,7 @@ class Battle:
             elif op == "copy_card":
                 if len(self.boards[source.side]) >= self.rules["board_size"]:break
                 skills = [s for s in target.skills if s.get("copyable", True) and s["effect"].get("copyable",True)]
+                if not e.get("copy_skills", True): skills = []
                 u = self._new(target.template_id, source.side, {"kind": "copy", "source_id": source.id, "copied_from_id": target.id}, attack=e.get("attack", 1), hp=e.get("hp", 1), skills=skills)
                 self.emit("copy_card", source, u, copied_from_id=target.id);self._place(u)
                 self.enqueue("conjure",lambda copied=u:self._enter(copied,callback_only=True))
@@ -774,7 +875,7 @@ class Battle:
         def state(side):
             return {"wall_hp": self.wall[side],
                     "hand": [{"id":u.id,"template_id":u.template_id,"remaining":u.remaining} for u in self.hands[side]],
-                    "board": [{"id":u.id,"template_id":u.template_id,"name":u.name,"slot":u.slot,"attack":u.attack,"hp":u.hp,"max_hp":u.max_hp,"display_hp":label_number(u.hp),"display_attack":label_number(u.attack),"statuses":deepcopy(u.statuses),"origin":deepcopy(u.origin)} for u in self.boards[side]],
+                    "board": [{"id":u.id,"template_id":u.template_id,"name":u.name,"slot":u.slot,"attack":u.attack,"hp":u.hp,"max_hp":u.max_hp,"display_hp":label_number(u.hp),"display_attack":label_number(u.attack),"statuses":deepcopy(u.statuses),"origin":deepcopy(u.origin),"native_identity":deepcopy(u.native_identity)} for u in self.boards[side]],
                     "graveyard": [{"id":u.id,"template_id":u.template_id} for u in self.graves[side]]}
         self.states.append({"round":self.round,"turn_internal":self.turn_internal,"phase":phase,"player":state("player"),"enemy":state("enemy")})
 
@@ -817,6 +918,10 @@ class Battle:
                 self.trigger(u, "active")
             self._attack(u)
             self.drain()
+            if u.turn_attack_bonus:
+                u.attack -= u.turn_attack_bonus
+                self.emit("clear_turn_attack_bonus", u, amount=u.turn_attack_bonus, attack_after=u.attack)
+                u.turn_attack_bonus = 0
             self.snapshot("action")
             if self._winner is not None:
                 return

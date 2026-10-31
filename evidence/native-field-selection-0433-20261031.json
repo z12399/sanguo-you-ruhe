@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "collected_at": "2026-10-31",
+  "scope": "packaged_not_live",
+  "platform": "Android Google international arm64 0.43.3/102",
+  "source": {
+    "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "local_locator": "E:\\sanguo-you-ruhe-local\\apk-resources\\native-static-20261031-2m6aobg0\\libMyGame.so",
+    "predecessor": "evidence/native-mechanics-complete-0433-20261031.json",
+    "predecessor_sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+  },
+  "functions": [
+    {
+      "name": "BattlePlayer::getAllCardsInField()",
+      "va": "0xa0d0bc",
+      "size_bytes": 300,
+      "file_offset": "0xa0d0bc",
+      "sha256": "2f6f83ca47bd4436c7673ed37631ee2e35443185eaab9cce63a37d291d2af8f2",
+      "first_32_bytes_hex": "f657bda9f44f01a9fd7b02a9fd830091082100a91f0900f9f30308aa084440f9"
+    }
+  ],
+  "observations": [
+    {
+      "id": "native:get_all_field_filters_state2",
+      "confidence": "high_static",
+      "confirmed": "getAllCardsInField traverses field deque in current deque order, skips null pointers and all cards whose getState()!=2, appends remaining cards in the same order. Thus chooseCardsInField fastpath (exclude=null and raw field count<=requested) performs this filter even though it consumes zero random tape bytes.",
+      "instruction_evidence": [
+        "0xa0d12c ldr x0,[x21]",
+        "0xa0d130 cbz x0,0xa0d16c",
+        "0xa0d134 bl BattleCard::getState",
+        "0xa0d138 cmp w0,#2",
+        "0xa0d13c b.ne 0xa0d16c",
+        "0xa0d140..164 appends qualifying card to return list"
+      ]
+    },
+    {
+      "id": "native:normal_selection_null_guard",
+      "confidence": "high_static",
+      "confirmed": "chooseCardsInField normal candidate collection also skips null pointers before getState() and excludes non-state2 or the explicit excluded instance.",
+      "instruction_evidence": [
+        "0xa0cf00 ldr x0,[x23]",
+        "0xa0cf04 cbz x0,0xa0cf48",
+        "0xa0cf08 getState",
+        "0xa0cf0c cmp w0,#2",
+        "0xa0cf10 b.ne skip",
+        "0xa0cf18 cmp x8,x22; b.eq skip"
+      ]
+    }
+  ]
+}

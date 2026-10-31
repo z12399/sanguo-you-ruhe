@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "collected_at": "2026-10-31",
+  "scope": "packaged_native_engine_with_observed_cache_candidate",
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "cache_manifest": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+  "cache_manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+  "runtime_receipt": "outputs/native-battle-cache-smoke.json",
+  "runtime_receipt_sha256": "5f4fd17254d0f004dda3c1dbde36e70215538356069f834ce665455bedd33df2",
+  "native_lookup_900": {
+    "id": 900,
+    "prototype": 58,
+    "params": [
+      50,
+      1,
+      0,
+      0
+    ]
+  },
+  "raw_candidates": [
+    {
+      "source_order": 1,
+      "prototype": 58,
+      "params": [
+        50,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "source_order": 2,
+      "prototype": 66,
+      "params": [
+        20000,
+        1,
+        3,
+        0
+      ]
+    }
+  ],
+  "rule": "first definition wins within one loadSkillConfig pass after the table is cleared",
+  "functions": [
+    {
+      "va": "0xa3416c",
+      "size_bytes": 4328,
+      "file_offset": "0xa3416c",
+      "sha256": "db968359c21f6dd3ec58bdeb992945ae311b1f9b906c4e2ed468ee93d9e163ac"
+    },
+    {
+      "va": "0xa4240c",
+      "size_bytes": 284,
+      "file_offset": "0xa4240c",
+      "sha256": "f753f619d0e6b8dcbacf93c8e40080b4ee6845399bb493984ed91ce3b334667a"
+    },
+    {
+      "va": "0xa38754",
+      "size_bytes": 72,
+      "file_offset": "0xa38754",
+      "sha256": "d3ec5f8c55396a4a1270d78069ba31d88fc5c901527dd51b8991df1603c6db8b"
+    }
+  ],
+  "instruction_evidence": [
+    "0xa34e98 loadSkillConfig calls __emplace_unique_key_args",
+    "0xa42440..64 compares incoming key with existing node; equality routes 0xa42480",
+    "0xa42480 reads existing node; 0xa42484 nonnull skips allocation",
+    "0xa42488 sets inserted=false; 0xa4248c jumps return existing",
+    "0xa4249c allocation/SkillConfig copy only when no existing node"
+  ],
+  "limits": [
+    "This verifies the packaged native loader under the explicitly selected cache manifest.",
+    "Effective runtime FileUtils search paths and server equivalence remain unverified.",
+    "Raw duplicate nodes must both be preserved; this resolution is loader behavior, not permission to overwrite provenance."
+  ]
+}
