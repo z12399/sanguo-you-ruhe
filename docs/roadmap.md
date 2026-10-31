@@ -10,6 +10,8 @@
 
 [Def Replay](native-def-replay.md)與[Expedition Replay](native-expedition-replay.md)已有獨立、具來源的false／true路由；後者核到birth、start及首次draw，不重做response前處理。[神速](native-haste.md)及[傷害／吸血／治療](native-damage-heal.md)再補指定時序與數值差分，其它參數域及整體E／F仍待完成。
 
+新增[法術／免疫／反彈](native-magic-damage.md)的4項測試、12次完整原生終點及6次分層API差分：免疫與零傷callback分開，400→180反彈有真caller與遞延鏈回查。divine配置只驗實裝230／232，233僅靜態路徑；230非空清單、其它抗性／吸收、致死與反彈迴圈、機率與取整邊界仍待補。來源、首輪失敗、comment-only版本界線與兩次peer澄清見[整合收據](../evidence/full-model-magic-integration-20261031.json)，沒有降低E／F、實服或完整模型的門檻。
+
 [復活／複製](native-revive-copy.md)已補原實例／新實例、鎮魂閘、滿手牌目的地與所測繼承欄位；[地牢狀態適配器](native-rog-state.md)已接六種成功response及原生編隊查詢，尚未形成完整探索或server轉移模型。下一步補實際模式狀態、Common依賴、單場context及跨層對照，不以普通帳號統率或任意HP補值。Replay時間解碼更正保留八個原生short，舊六欄採集及預測均不回填。
 
 接續[地牢實服來源](live-rog-calibration.md)已補七卡保存編隊：原v1遇合法空槽0時拒絕且保留失敗，獨立v2實讀八格原值／七卡／無兵法；真來源前戰bridge的原生成本119對上UI119/124。這批不含地牢戰鬥、scene診斷或posthoc，完整模式尚未完成。新[原生context](native-rog-context.md)的50／18800／124仍是綁v1來源的條件運算，不自動接v2，完整Load、live RoleExp與server等價限制及舊null不變。下一個驗收切口仍是完整初始化、預先固定的對局及跨層對照，不能從保存成功推成整體模式合法性或自行生成下一層。

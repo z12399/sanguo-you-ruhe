@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "kind": "synthetic_original_native_configured_magic_regression",
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "scope": "packaged machine code; packaged and cache_candidate configurations kept distinct; synthetic blessing combinations, not legal loadout/live evidence",
+  "profiles": [
+    {
+      "name": "packaged",
+      "manifest": "evidence/client-resources/game-google-0.43.3/manifest.json"
+    },
+    {
+      "name": "cache_candidate",
+      "manifest": "evidence/client-resources/runtime-cache-google-20261031/manifest.json"
+    }
+  ],
+  "card": {
+    "id": 220,
+    "level": 70,
+    "stars": 1,
+    "expected_attack": 332,
+    "expected_hp": 3400,
+    "retained_original_skills": [
+      950,
+      876,
+      953
+    ]
+  },
+  "random_tape": [
+    1
+  ],
+  "max_native_turns": 4,
+  "wall_hp": [
+    1000000,
+    1000000
+  ],
+  "budgets": {
+    "microsteps": 1200,
+    "observer_events": 6000,
+    "instruction_limit_per_native_call": 2000000,
+    "configuration_loader_instruction_limit": 100000000
+  },
+  "skill_inputs": {
+    "764": {
+      "id": 764,
+      "name": "倚天",
+      "prototype": 60,
+      "params": [
+        1200,
+        5,
+        100,
+        0,
+        0,
+        0
+      ],
+      "condition": "",
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[764]"
+      }
+    },
+    "1019": {
+      "id": 1019,
+      "name": "邪剑",
+      "prototype": 60,
+      "params": [
+        1500,
+        5,
+        100,
+        0,
+        1,
+        0
+      ],
+      "condition": "",
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[1019]"
+      }
+    },
+    "574": {
+      "id": 574,
+      "name": "信仰",
+      "prototype": 230,
+      "params": [],
+      "condition": "",
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[574]"
+      }
+    },
+    "513": {
+      "id": 513,
+      "name": "符甲5",
+      "prototype": 233,
+      "params": [
+        800
+      ],
+      "condition": "",
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[513]"
+      }
+    },
+    "595": {
+      "id": 595,
+      "name": "帝星",
+      "prototype": 233,
+      "params": [
+        9999999
+      ],
+      "condition": "",
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[595]"
+      }
+    },
+    "701": {
+      "id": 701,
+      "name": "反噬1",
+      "prototype": 232,
+      "params": [
+        100,
+        45,
+        1
+      ],
+      "condition": "",
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[701]"
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "magic_plain",
+      "attacker_skill": 764,
+      "defender_skills": [
+        0,
+        0
+      ],
+      "divine": false,
+      "immune": false,
+      "reduced": false,
+      "expected_damage": 1200,
+      "expected_reflect": 0
+    },
+    {
+      "name": "magic_immune_reflect",
+      "attacker_skill": 764,
+      "defender_skills": [
+        574,
+        701
+      ],
+      "divine": false,
+      "immune": true,
+      "reduced": false,
+      "expected_damage": 0,
+      "expected_reflect": 0
+    },
+    {
+      "name": "fixed800_reflect45",
+      "attacker_skill": 764,
+      "defender_skills": [
+        513,
+        701
+      ],
+      "divine": false,
+      "immune": false,
+      "reduced": true,
+      "expected_damage": 400,
+      "expected_reflect": 180
+    },
+    {
+      "name": "fixed9999999_zero_reflect45",
+      "attacker_skill": 764,
+      "defender_skills": [
+        595,
+        701
+      ],
+      "divine": false,
+      "immune": false,
+      "reduced": true,
+      "expected_damage": 0,
+      "expected_reflect": 0
+    },
+    {
+      "name": "configured_divine_bypasses_immunity_reflect",
+      "attacker_skill": 1019,
+      "defender_skills": [
+        574,
+        701
+      ],
+      "divine": true,
+      "immune": false,
+      "reduced": false,
+      "expected_damage": 1500,
+      "expected_reflect": 0
+    }
+  ]
+}

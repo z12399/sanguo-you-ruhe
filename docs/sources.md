@@ -179,3 +179,11 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 [實戰校準收據](../evidence/live-rog-stage001-posthoc-calibration-20261031.json)保留實際7對8初始Replay、256B tape、原兵法、582步及checkpoint重播，與原影片的UI13、敗北、0／7584及六張場上卡值／位置吻合。原生與視讀分別獨立審核；max80僅靜態條件，完整terminal／逐事件／RNG／狀態／佇列未驗。原[預註冊](../evidence/live-rog-stage001-preregistration-20261031.json)不修改，[計畫偏差](../evidence/live-rog-stage001-policy-deviation-20261031.json)明列手動流程未成立與scene快照錯誤，不將事後吻合當forecast。
 
 [RogEnd路由證據](../evidence/native-rog-end-route-0433-20261031.json)分開正常mode15敗北send、aux非零跳過及回頁Get流程；後採15／0並不證明首戰當時路由或server是否接受End。原媒體／失敗／時間均留本機，DTS警告未清除或掩蓋；版本及界線集中於[本批整合](../evidence/full-model-rog-stage001-calibration-integration-20261031.json)。正式data計數不變，完整遊戲與地牢模式仍未完成。
+
+## 2026-10-31：法術免疫、零傷與反彈的局部回歸
+
+新[機制說明](native-magic-damage.md)及[原生證據](../evidence/native-magic-damage-0433-20261031.json)對Google國際ELF `0.43.3/102`、原包與快取候選分別建場。真配置764／60、574／230、513與595／233、701／232補上免疫與零傷的不同callback、遞延400與反彈180；1019／60的divine格只實裝230／232，對233僅有靜態分流依據，沒有配置實驗。人工blessing組合不宣稱玩家可合法裝備。
+
+[固定輸入](../models/native-magic-damage-0433-v1.json)與[4項測試](../tests/test_native_magic_damage.py)保存12次完整原生終點、6次獨立API差分及1組checkpoint精確觀測重播。首輪錯窗失敗、run002實跑test來源與現comment-only AST相等界線，以及兩次peer的範圍／觀測欄位澄清，均保存在[整合收據](../evidence/full-model-magic-integration-20261031.json)。原始65份引用、23個完整函數與12段指令已獨立窄審；本次文件整合不重跑VM或該整批核對。
+
+只覆蓋所列SkillID、空條件、單目標、固定成功亂數帶及非致死首次施放；未將低層繞入口、exec入口或同一終局HP當完整效果證明。原生core、兩份配置及正式129來源／226斷言／29Unknown／6觀測不變，E／F整體、實服及server等價仍未驗收。
