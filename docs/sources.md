@@ -235,3 +235,9 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 ## 2026-11-01：神速完整族與六族查詢
 
 [62神速](native-prototype62-haste.md)原包45／快取46個raw選定定義、12條語義經獨立full peer接受；24主／2configCP與舊16API／16CP／4自然終局分期，空手牌錯oracle及202校正不抹除。新六族178／181、聯集181及119個其他Unknown分開；6303原包60／cache62保留，63xx不是跨版本一律套用。原五族24087B前綴及通用完整ref守門未改，18formal pure／6答3拒CLI／兩版共6 fresh入口另記，0新原生／UI。見[整合收據](../evidence/full-model-prototype62-query6-integration-v2-20261101.json)，B主0／972、0／20、client6／20與正式129／226／29Unknown／6觀測不升。
+
+## 2026-11-01：當次338卡、銘文記錄與成本查詢
+
+[玩家輸入子域](player-current-input-model.md)新增同窗338Card14／實收Common48B／三cap、原UID與64B的匿名跨窗對應及其獨立peer、338原getCost＋整份338 CP、11新增Card原14JSON與normal false出生＋11 CP及各自結果peer。當次338模型是327相同輸入舊結果沿用＋11新結果；共同12欄338與base／本批出生CP僅11分開，不重標舊結果或補缺欄。完整匿名庫存另列111正ID/count與raw0，不宣稱可裝類別或完整Rune庫存。
+
+[成本／限制查詢](observed-player-input-query.md)新增兩個純資料模組、獨立binding與單一應用composition；六族／原327保持，23新formal pure／6答5拒CLI／6fresh入口有獨立審核及來源移位AST對照，0新native矩陣。私有父目錄、真原API／身分proof矛盾和同64B對應欄位均保留原反例及修正。原碼／預註冊以UTF8 exact archive保存、private journal仍本機；候選／proposed等原字句保留生成時點，正式存放與審核見[整合收據](../evidence/full-model-current-player-input-integration-20261101.json)。正式129來源／226斷言／29Unknown／6觀測、B主0／972與0／20、client6／20、A–H0／8不變。

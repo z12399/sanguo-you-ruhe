@@ -1,0 +1,312 @@
+{
+  "kind": "independent_joint_current_cost_and_three_UI_caps_source_callback_prereg_review",
+  "status": "PASS_NO_BLOCKER_FOR_ROOT_READONLY_CAPTURE_DECISION",
+  "reviewed_at_utc": "2026-10-31T21:19:25.673998+00:00",
+  "author_v1_manifest": {
+    "file": "outputs/player-current-cost-source-20261101/manifest001.public.json",
+    "bytes": 1637,
+    "sha256": "05ddb514599b865f433616115fdc5695fbee07232c770f9772c1673750eccd3d"
+  },
+  "author_v2_manifest": {
+    "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/manifest002.public.json",
+    "bytes": 1976,
+    "sha256": "8afd69037b8d6750e0c752cdf31a9daa9a0230960ee8bed98dbd417b1f6c310c"
+  },
+  "author_QA": {
+    "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/QA002.public.json",
+    "bytes": 6529,
+    "sha256": "4fe053a5a2c6d6415882faef5613ddf106a824d0c9b3dee0b742ebdcb4fc3ea1"
+  },
+  "prereg": {
+    "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/prereg003.public.json",
+    "bytes": 8137,
+    "sha256": "2d8566af3487676c24d155b2681e2de71cf4f7c61379c4d2d952b32d947f7552"
+  },
+  "source_checks": {
+    "complete_functions_ELF_dynsym_bytes": 8,
+    "anchor_bytes": 9,
+    "typed_GOT_RELA_symbols_size": 4,
+    "recursive_public_file_refs": 36,
+    "reused_inventory_reader_layout_shared_reader_exact": true,
+    "formal_PlayerCapSnapshot9570_and_source3495_exact": true
+  },
+  "mechanism_source_review": {
+    "Card_cost_inputs": "OnlyCard.id/inscription/rune; sourcecostSigned32ADDW notAT/HP/level/evolve/skin/UID orUIcaps. Card14 is provenance, no invented currentCost source from an old capture.",
+    "current_Common": "Readall9+3i32=48B includingninthslot; notXMLL9 orBSS0 substitution.",
+    "CardConfig": "ID+30/cost+40 onfirstmatchingf0-stridevectorrecord; duplicateIDs firstmatch preserved.",
+    "maps": "Actualroot+80/+e0/+68, nodekey+20/value+28; boundedlower_bound path validatesparent/order/cycle andrequiredkey. This isneededpaths,notfulltable validation.",
+    "rarity": "Unsignedoriginalrare-1indexrange matcheshost1..9ins and1..3rune. Out-of-rangebaseAdd0; Rune507SUBWstillappliesasrecorded.",
+    "Rune507": "Readactualsame-IDSkillConfigProto+4candonly507param0vector+60. Non507unusedparamsnotread. SignedSUBWthenADDWwrap,no0clamp.",
+    "strict_domain": "MissingpositiveID/invalid507/negativeequipmentareblockedexplicitly,notnativefallback0calledfreeorlegal."
+  },
+  "joint_fence_control": {
+    "original_v1_7subjects_unchanged": true,
+    "constructor_validates_pinned_local_dependencies_before_transport_or_any_callback": true,
+    "one_outer_callback_wraps_both_completed_children": true,
+    "final_outer_fence_includes_inventory_Card64_ConfigPaths_Common48_and_caps_all_consumedregions": true,
+    "cost_changed_after_innercompletion_orcapstage_orfinalfence_has_no_jointstate": true,
+    "anyshort_error_budget_code_root_guard_failure_no_partial_state": true,
+    "byteguard_bit0_only_not_fullLoad_loginproof": true,
+    "no_retries_noAtomic_ABAclaim": true
+  },
+  "privacy_and_collector": {
+    "anonymousCard14_UID0_preserved_template_instances_distinct": true,
+    "UID_nodes_rawCard64_unknown3a_tail_callbackframes_private_only": true,
+    "public_no_dynamic_addresses_private_hashes_names_or_oldPID": true,
+    "new_child_dir_no_overwrite_ROOTcorrect": true,
+    "fixed_pinned_transport20s_per_request180s_total_readbefore_after_checks": true,
+    "private_fsync_closed_before_public_and_privatewritefailure_no_public": true,
+    "read_only_no_gamefunction_UI_or_memorywrite_calls": true,
+    "reviewer_did_not_import_or_run_collector_main": true
+  },
+  "saved_pure_evidence_reviewed_not_rerun": {
+    "v1_tests": 20,
+    "v2_tests": 9,
+    "results": [
+      {
+        "file": "outputs/player-current-cost-source-20261101/pure-final-run001.public.json",
+        "bytes": 133,
+        "sha256": "0fc291c7f8bc050b10b58259a7ee985282a5c27bcc40cc40f2ff0c427db7bda2"
+      },
+      {
+        "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/pure-v2-run002.public.json",
+        "bytes": 132,
+        "sha256": "48eefd042d034ab1b18e0867826a302d383ad2d546758f3ec75cfc19c4de7a4f"
+      }
+    ],
+    "logs": [
+      {
+        "file": "outputs/player-current-cost-source-20261101/pure-final-run001.log",
+        "bytes": 3375,
+        "sha256": "6b27897dce62e9a37018361429e6f7106a7f08f8a288d34e85dee07d48476a9c"
+      },
+      {
+        "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/pure-v2-run002.log",
+        "bytes": 1722,
+        "sha256": "643d845562db6381eafb036ffd0546097ff785b0fa6c482701c5b229c919794a"
+      }
+    ],
+    "reviewed_tests_source": [
+      "L9changes,manual27cost,out-of-range507,int32wrap,positiveIDmissing,parent/order/cycle,allguards/fence/privacy/private-first",
+      "outercostchange_aftercostchild,cap/Cardfinalfence,shortread_no_state,ROOTlocalpreflight,strictbudgetdict,mockfullcollector_privatefirst"
+    ],
+    "earlier_draft_and8testepoch_preserved": true,
+    "new_reviewer_pure_or_native_runs": 0
+  },
+  "stage_scope": {
+    "stable_current_cache_capture": "Preparedonly; rootownsactualdecisionandcapture",
+    "host_source_derived_formula": "Code/sourceand20syntheticpurenotnativeAPI",
+    "original_Card_getCost": "notexecuted; futurewholecurrentlist<=1000,typedimports+configmatch+read-domain+CPconditional",
+    "UI_visible_cost_comparison": "notperformed",
+    "not_allinventory_sum_vs166": true,
+    "ownership_session_manifest_CommonLoad_all_modes_server_or_playerlegal": "unverified",
+    "B_server_producer_increment": 0
+  },
+  "prereg_review": {
+    "actual_capture_required_first_and_current_ref_null": true,
+    "all_current_cards_no_truncation_no338constant": true,
+    "Common48_plus_actual_guard_import_only_not_ctorLoad": true,
+    "read_domain_rejects_unobserved_Common_fields_and_unknown_native_boundaries": true,
+    "neededCardConfig_rare_Proto_param_match_before_API_no_forceoverwrite": true,
+    "original_privateCard64_valueABI_not_claimconstructor": true,
+    "actualoriginalgetCost_signedW0_thenwholequeryCP_unexecuted": true,
+    "no_old30costmatrix_or_battles_rerun": true
+  },
+  "minor_nonblocking_notes": [
+    "Runeout-of-rangeraritybaseadd0canstillhave507reduction;reader/test/pseudocodecorrect. Interpretcontractzeroadditionnarrowly,notguaranteedtotalrune0.",
+    "Achildtornmaybesurfacedascompositionerror;bothrefusejointstateandpreserveprivatecause. Finaloutertornhasexplicittornstatus. Nofalsecompleted."
+  ],
+  "scope_of_this_peer": {
+    "new_ADB_UI_Git_VM_actualprocess_reads": 0,
+    "private_files_read": 0,
+    "author_files_modified": 0,
+    "actual_read_or_native_equivalence_not_claimed": true
+  },
+  "source_refs": [
+    {
+      "file": "outputs/player-current-cost-source-20261101/current-cost-source001.public.json",
+      "bytes": 13632,
+      "sha256": "b331be193677a854b5a5b8791f7dd1d96e73fe290f2070317237195b7b3f6c9e"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/current_cost_snapshot.py",
+      "bytes": 14631,
+      "sha256": "ec57f3b3a1b13a8893235dbe3c460e62f877a15f6015c3f61f3935d45cfa8ccc"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/capture_cost.py",
+      "bytes": 5110,
+      "sha256": "1b652e4f1fbf5fea60b6d47a536da2b95b65327473deda6acab40cf23b057ac7"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/test_current_cost_snapshot.py",
+      "bytes": 17303,
+      "sha256": "0bd30ed5cbc7a2b1e7a435a52bbddf73940258418892b1943d3f48e9570d7d3d"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/README.contract001.md",
+      "bytes": 6257,
+      "sha256": "582593714fb5de4dc96b4c95486a431a295ea25e4688b06cf37699b2a923aa6f"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/prereg001.public.json",
+      "bytes": 5893,
+      "sha256": "1b1dea79ed4ae1465c50edfa10945b394b384b92e3ff8a672288c2d1dbb5a740"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/build_cost_source001.py",
+      "bytes": 6885,
+      "sha256": "c422a489bf9c0654ab096480d703494c0deeaef79e456de0e052b1863ace61f7"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/manifest001.public.json",
+      "bytes": 1637,
+      "sha256": "05ddb514599b865f433616115fdc5695fbee07232c770f9772c1673750eccd3d"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/commands.draft.json",
+      "bytes": 691,
+      "sha256": "775cb9840d50016400f3ae5b04bb79731e6cd514813ce6fee55ddb5c4e1c5408"
+    },
+    {
+      "file": "outputs/rog-inventory-invariant-20261031/v3-zero-record/reader.py",
+      "bytes": 12259,
+      "sha256": "3c4eac359cc20deffa7891bdae9f0b1a0d664f382352d84cdd0cf0833c14ce25"
+    },
+    {
+      "file": "outputs/rog-inventory-invariant-20261031/v3-zero-record/layout.public.json",
+      "bytes": 32241,
+      "sha256": "97e10cb7b50c48191b4e7751895dc1bddc82f95ad336333253fdc831f8109c2c"
+    },
+    {
+      "file": "src/sanguo/live_battle_snapshot.py",
+      "bytes": 19345,
+      "sha256": "03d4d20845f6200f3739810f21732f67d8449882e381ef0e0f28fff84858b313"
+    },
+    {
+      "file": "evidence/native-deck-constraints-0433-20261031.json",
+      "bytes": 42901,
+      "sha256": "9a785c5d9e3bd4135249e47ec6afe7635fb3ddd8ef3899894153fa1616416dbd"
+    },
+    {
+      "file": "evidence/native-deck-cost-loading-0433-20261031.json",
+      "bytes": 6524,
+      "sha256": "a5d7be1b055ad1e86b3bb25b17a8ae6a0db6f103cd4512a6ac36f4aa1e5201dd"
+    },
+    {
+      "file": "evidence/native-deck-cost-recheck-0433-20261031.json",
+      "bytes": 28514,
+      "sha256": "48b635b47719cdec972d2de64db2290f3fbb9adee037c2915faf7b31cfe2e1d0"
+    },
+    {
+      "file": "evidence/native-player-ui-limits-source-0433-20261101.json",
+      "bytes": 48821,
+      "sha256": "3495d1e6a90efd4c502e134bcada13c2580e9a43b38aa4a56f66d38a13cabc35"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/pure-final-run001.log",
+      "bytes": 3375,
+      "sha256": "6b27897dce62e9a37018361429e6f7106a7f08f8a288d34e85dee07d48476a9c"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/pure-final-run001.public.json",
+      "bytes": 133,
+      "sha256": "0fc291c7f8bc050b10b58259a7ee985282a5c27bcc40cc40f2ff0c427db7bda2"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/prior-draft-before-stage-labels/pure-draft-run001.log",
+      "bytes": 2639,
+      "sha256": "537dd315effc990d5f7df11a96ab6acaabc0375b8f6014c69d8a289b5c726b54"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/prior-draft-before-stage-labels/manifest.public.json",
+      "bytes": 1132,
+      "sha256": "2a0df689761f9d3b137d196015e8385dcfb486e681f2e5c662a25cfb7c81cced"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/composition-source001.public.json",
+      "bytes": 2032,
+      "sha256": "46c4fcb7b03b19f790bc2bf2dda487d0eb7b3a75e24eb235a3d52840407a2a93"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/current_cost_with_limits.py",
+      "bytes": 5025,
+      "sha256": "bb139830dfb553c77ec693062106325481968f5b3804217bcab1f8f026798a23"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/capture_joint.py",
+      "bytes": 5224,
+      "sha256": "330c7d5f572492888bbfe876747fd58191f833e0424c24f4203a20bb12250e71"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/test_joint_limits.py",
+      "bytes": 8124,
+      "sha256": "9f2bff1e16d857976ed0a90777c878df2e22ae39f6af3bdfc87befde2537221f"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/README.contract003.md",
+      "bytes": 3308,
+      "sha256": "dfe3942786b45ae3fd3c788a72c9f1303f9d14680a6f878637605c48dead7a47"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/prereg003.public.json",
+      "bytes": 8137,
+      "sha256": "2d8566af3487676c24d155b2681e2de71cf4f7c61379c4d2d952b32d947f7552"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/commands.draft.json",
+      "bytes": 731,
+      "sha256": "3363936946102f8e6b56aecbd237fa055a0ef07819260b49dc4fdab06ff76763"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/manifest002.public.json",
+      "bytes": 1976,
+      "sha256": "8afd69037b8d6750e0c752cdf31a9daa9a0230960ee8bed98dbd417b1f6c310c"
+    },
+    {
+      "file": "src/sanguo/live_player_ui_limits.py",
+      "bytes": 5843,
+      "sha256": "9570d96fe6dc5bb3b176b735d8398796122f3de094326d252bcc51a244b93780"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/QA001.public.json",
+      "bytes": 5507,
+      "sha256": "f2272d20405dc76f78a04064b099ac755264bf961a62e39d53405238ee8dc2e3"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/pure-v2-run002.log",
+      "bytes": 1722,
+      "sha256": "643d845562db6381eafb036ffd0546097ff785b0fa6c482701c5b229c919794a"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/pure-v2-run002.public.json",
+      "bytes": 132,
+      "sha256": "48eefd042d034ab1b18e0867826a302d383ad2d546758f3ec75cfc19c4de7a4f"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/prior-before-budget-interface-clarification/pure-v2-run001.log",
+      "bytes": 1510,
+      "sha256": "3b8e04b8b70d603ec43d016f124df8a5feeaf1301dfdf43a454002deb5a6c81c"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/prior-before-budget-interface-clarification/current_cost_with_limits.py",
+      "bytes": 4680,
+      "sha256": "ba6654d65c66d99b7e9c3c62818d09af6f029a76c011b9912acfaa220b577294"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/prior-before-budget-interface-clarification/test_joint_limits.py",
+      "bytes": 7506,
+      "sha256": "e8bec99626fb4de5b7dd4741d91cf56d4916db5aa64f7ad75d52ab349be7b317"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/prior-before-budget-interface-clarification/prereg002.public.json",
+      "bytes": 7600,
+      "sha256": "c4882d47e427b22d4b96d1de8a0d402dbbf8e13c43b8cd03dcda9225bb9c9d34"
+    }
+  ],
+  "reviewer_source": {
+    "file": "outputs/player-current-cost-peer-20261101/review_cost_caps001.py",
+    "bytes": 9912,
+    "sha256": "1d9fd2c152c8606766eb0967549d658569f24f3f6def78b78efe95288a31f9b8"
+  }
+}

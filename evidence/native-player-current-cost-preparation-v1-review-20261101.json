@@ -1,0 +1,135 @@
+{
+  "kind": "independent_original_getCost_preparation_review_v1",
+  "reviewed_at_utc": "2026-10-31T21:38:17.578010+00:00",
+  "status": "BLOCKED_DEADLINE_ACCEPTANCE_GUARD",
+  "subjects": [
+    {
+      "file": "outputs/player-current-cost-native-api-20261101/source_inputs.py",
+      "bytes": 8337,
+      "sha256": "93f4dd0044667b4e1b6a782d54ba2861e6028e856e5f3b4b66a812107634bf5d"
+    },
+    {
+      "file": "outputs/player-current-cost-native-api-20261101/cost_api_worker.py",
+      "bytes": 16888,
+      "sha256": "9ab1a70fa50421ca82e1e35d78a1ec84755d2ca33368d3da549d1c5d291c4f18"
+    },
+    {
+      "file": "outputs/player-current-cost-native-api-20261101/test_worker_pure.py",
+      "bytes": 6575,
+      "sha256": "f46b5ed92429fae0637a352bf02c07940fea474cd44574a1fc53614eb0d0ae24"
+    },
+    {
+      "file": "outputs/player-current-cost-native-api-20261101/host-oracle001.public.json",
+      "bytes": 123300,
+      "sha256": "d832c1e6c38cec8523307586ef300308c2251e016bbe3297b9e091886b95d8e7"
+    },
+    {
+      "file": "outputs/player-current-cost-native-api-20261101/prereg001.public.json",
+      "bytes": 5615,
+      "sha256": "2ef579423b240b6e799c28001bff11450e234a68640f267ac319fdf7c2ed2366"
+    },
+    {
+      "file": "outputs/player-current-cost-native-api-20261101/README.prereg001.md",
+      "bytes": 4361,
+      "sha256": "9f5bdc80f4a54bd487ca36eb9d41c5d2c03210724b6dbdda6306eb5187d19e7e"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/capture001/snapshot.public.json",
+      "bytes": 233057,
+      "sha256": "0d12ff62e30745306ed0c3c8a0b0bc49c7829db9305f2a0e03a76d78ee0eed12"
+    },
+    {
+      "file": "outputs/player-current-cost-native-api-20261101/manifest001.public.json",
+      "bytes": 1808,
+      "sha256": "f3f761f6ada93eb5a3dfb9e607148be9d9718b83c5646de2de22015f397f13b1"
+    },
+    {
+      "file": "outputs/player-current-cost-native-api-20261101/pure-worker002.log",
+      "bytes": 1757,
+      "sha256": "c01cf6bd0464d573b684b18c57eb7f8a6f4056f88807aed334fa719a479b0264"
+    },
+    {
+      "file": "outputs/player-current-cost-native-api-20261101/pure-worker002.public.json",
+      "bytes": 145,
+      "sha256": "ede076bb1f1733515644e33e0ffe7e913f831af67fb3c64fb69bf7500a1db429"
+    },
+    {
+      "file": "outputs/player-current-cost-native-api-20261101/prior-pure001-before-global-overlap-guards/pure-worker001.log",
+      "bytes": 1697,
+      "sha256": "89f24ce2192f822ef8123cdea27f6bb90e9cbc50ea66a5a3a12c120c06564c57"
+    },
+    {
+      "file": "outputs/player-current-cost-native-api-20261101/prior-pure001-before-global-overlap-guards/test_worker_pure.py",
+      "bytes": 6478,
+      "sha256": "f797144ae2334f2a0e5cf34e4792d3b16c4eee9451b078e1aa724a467bdd9cd2"
+    },
+    {
+      "file": "outputs/player-current-cost-native-api-20261101/prior-pure001-before-global-overlap-guards/cost_api_worker.py",
+      "bytes": 16646,
+      "sha256": "6ba93f819f50e41aa156a62e8c7e3dbe0ff1a3bb35a91d9b40c487db58f26677"
+    },
+    {
+      "file": "outputs/player-current-cost-native-api-20261101/prior-pure001-before-global-overlap-guards/epoch.public.json",
+      "bytes": 459,
+      "sha256": "58fb2cd1b55c5dd45765cc533f059560b258f3fa13b9fadc41fbad2eb9825718"
+    },
+    {
+      "file": "src/sanguo/native_battle.py",
+      "bytes": 70273,
+      "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+    },
+    {
+      "file": "src/sanguo/native_oracle.py",
+      "bytes": 17738,
+      "sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+    },
+    {
+      "file": "outputs/player-current-cost-native-api-20261101/QA001.public.json",
+      "bytes": 5987,
+      "sha256": "d62c258f1d76e0d5fd137cf38b6559e7f7e689d335bafe3049949bbdf70b5548"
+    },
+    {
+      "file": "outputs/player-current-cost-source-20261101/v2-with-ui-limits/current_cost_with_limits.py",
+      "bytes": 5025,
+      "sha256": "bb139830dfb553c77ec693062106325481968f5b3804217bcab1f8f026798a23"
+    }
+  ],
+  "review_scope": {
+    "source_and_control_read": true,
+    "private_capture_read": false,
+    "actual_paired_identity_reverified": false,
+    "native_VM": 0,
+    "ADB": 0,
+    "Git": 0,
+    "old_native_matrix_or_battle_repeated": 0,
+    "author_source_modified": false
+  },
+  "checks": {
+    "source_module_exact_public_binding_and_dictionary_replay": "static verified; author actual local replay only, not repeated by reviewer",
+    "explicit_profile_no_default_XML_then_original_native_required_fields": true,
+    "original_Card64_byte_import_without_UID_or_makeInfo_substitution": true,
+    "Common_actual48_and_guard_byte0_not_ctor_or_Load": true,
+    "global_overlap_Common_and_current_Card_guest_domains_failclosed": true,
+    "Common_symbol_addresses": "native_oracle symbols are BASE+st_value, not unbased ELF offsets",
+    "checkpoint_host_state": "frozen NativeBattle captures/restores all subclass attributes except oracle/provider; hooks refer to restored self",
+    "private_first_and_fixed_public_failure": true,
+    "sample_scope": "338 inputs,187 inscriptions rare1..6,zero Rune; no new rare7..9/Rune507/server/all-mode acceptance"
+  },
+  "blocking_finding": {
+    "severity": "P2",
+    "field": "prereg.budgets.worker_seconds=180 / failure_policy timeout",
+    "source": "ImportedCostSession.run_pass only checks before each call; execute_native has no deadline check after last call or before completed",
+    "exact_AST_fake_clock_counterexample": {
+      "start_before_calls": 179.0,
+      "deadline": 180.0,
+      "last_fake_call_finished": 181.0,
+      "returned_all_results": 2,
+      "inputs_verified": true,
+      "exception_raised": false,
+      "native_or_VM_or_private_execution": false
+    },
+    "requested_fix": "Keep v1 bytes. New epoch must check the same absolute deadline after calls/preparation/checkpoint stages and before accepting completed. Timeouts stay failure; add a pure late-final-call regression."
+  },
+  "not_a_native_verdict": true,
+  "native_results_CP_and_guest_hook_execution_still_unverified": true
+}

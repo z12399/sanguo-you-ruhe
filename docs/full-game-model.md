@@ -9,7 +9,7 @@
 | 門檻 | 整體已過／總數 | 已完成的可核對子域 | 還差什麼才能通過 |
 | --- | ---: | --- | --- |
 | A：來源與目錄 | 0／1 | 兩份52表已索引；快取477張Card、4333原始Skill列／4332唯一ID；已載Card／Skill選定欄位全量吻合 | 完整引用閉包、非戰鬥／占位分類、跨表及伺服器來源範圍仍須總驗收；原始目錄數不是語義完成數 |
-| B：玩家與敵方實例 | 0／1 | 初次327／327匿名持有實例完成原生14欄解析；後續唯讀捕捉338張，原327張完整64B未改；普通牌組cost166／8槽與繼續升階UI閾值7已有獨立唯讀來源；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通 | **最終producer已閉合0／972個legacy、0／20個boss／mode**；給定完整response的client context另為6／20，不能加入server主分子。完整模式覆寫、持有／裝備／布陣合法性未閉合 |
+| B：玩家與敵方實例 | 0／1 | [當次338卡](player-current-input-model.md)共同12欄固定profile出生來源綁定（327同輸入沿用＋11新增／CP），原327缺基礎AT／HP欄位不補；338成本原API＋338整份CP全等；同窗Common48B／cost166、8槽、繼續升階UI閾7及111正ID銘文記錄分域；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通 | **最終producer已閉合0／972個legacy、0／20個boss／mode**；給定完整response的client context另為6／20，不能加入server主分子。完整模式覆寫、持有／裝備／布陣合法性未閉合 |
 | C：明文與隱藏效果 | 0／1 | 243／243圖鑑Card各有一次原生終局；Python IR為1034 supported原始列；完整可讀規格獨立接受55／62／64／206／207／240，原包178／快取181個選定SkillID | **完整人類可讀規格審核通過6／125個選定Prototype族**；逐族覆蓋觸發、條件、目標、數值／取整、到期及互動；oracle可執行不代替理解 |
 | D：基礎流程 | 0／1 | 已有抽牌／等待／入場佇列、死亡／復活／複製、勝負與UI回合映射的指定版本證據 | 尚無覆蓋契約全部流程分支的封閉清單及整體驗收；個別時序回歸保持各自範圍 |
 | E：抗性與互動 | 0／1 | 豪氣、異常、神速、物理／法術傷害、治療／吸血、反彈、復活／複製與304／311附加光環已有指定案例 | 每種效果的允許／免疫／bypass／驅散／到期／重入／疊加矩陣未齊；任意initial extra入口仍阻擋 |
@@ -332,3 +332,11 @@ UI056顯示「陣容保存成功」、無兵法及119/124。原v1在`deck001`因
 [62神速](native-prototype62-haste.md)原包45／快取46個選定SkillID經12條完整獨立審核接受；24新主對局＋2完整config checkpoint與舊16API／16CP／4自然終局分期。101嚴格counter>1、202只減一次99998後嚴格>2，與空手牌提前返回分開；不能把初始99999說成一定首次施放。65真臨時owner及刪除、100依來源模板原生重建與Summon不重播均保留來源；「附身」仍無精確ID，不猜別名。修正空手牌的錯oracle只重驗保存結果，沒有重跑原矩陣。
 
 同一registry追加typed62，保留原五族24087B完整前綴及未改通用facade；binding-v5精確綁不可變v6，current鏡像同批更新。6303在原包是實際Proto60，該版不接受成62；6302兩版原參數亦不混。原包178／快取181、119個其他Unknown與29正式Unknown／9原生子條款／取得v8／舊327持有來源分域。新正式18pure、6答3拒CLI、兩版各3 fresh入口通；007只是limits兩文字的後繼，00618pure／13CLI／20fresh保留原時期。見[原子整合收據](../evidence/full-model-prototype62-query6-integration-v2-20261101.json)。B主0／972、0／20及給定response的client6／20不變，本批無新實服、UI或帳號動作。
+
+### 2026-11-01當次玩家輸入與查詢：推進B與H，主producer仍0／972、0／20
+
+[338輸入模型](player-current-input-model.md)將當次完整匿名Card14依真UID／64B對應到原327出生來源，加上11新增原14JSON／normal false出生及整份11 CP。共同12欄、完整14及getMaxLevel的338是來源綁定、混合時期，沒有重跑327；ATBase／HPBase及本批出生CP只新11，缺欄不以其他數值補。原327模型及其原生結果原樣保存。另公開同窗338Card14／111正ID InscriptionInfo／raw0一筆的匿名庫存字典，不等於111件或可裝技能。
+
+真成本函數逐338張＋整份338 CP與先凍期望完全相等，必要171 Card.cost／94銘文rare與所選XML及native欄逐值吻合；Common48B及初始化guard是實收匯入，沒有呼Common ctor／fullLoad、套XML L9或以BSS0充來源。樣本187張帶銘文只rare1–6、零Rune，沒有新增rare7–9／Rune／507原API覆蓋。早期末筆超時接受缺口在實跑前修正，原反例及v1／v2保留。
+
+[統一查詢](observed-player-input-query.md)以單一應用composition加入純provider，六族完整ref／37551B Domain／83e2 facade與舊327來源維持。新增player_constraints standard及卡牌旁列observed_current_cost，每instance依manifest必要欄判定；原API只執行快取profile，原包只匹配必要欄不冒新實跑。23 formal pure／6答5拒CLI／兩版共6 fresh入口通，私有父目錄read前與矛盾proof／327全14對應守門均經獨立反例修正，0重原生矩陣。見[整合收據](../evidence/full-model-current-player-input-integration-20261101.json)。來源／原API／CP／純衍生／查詢分期，player_legal=null；六族6／125、9原生子條款、29正式Unknown、A–H0／8、B主0／972與0／20、client6／20不升。下一優先回到具體關卡／魔王producer輸入，避免以玩家或C子域替代主缺口。

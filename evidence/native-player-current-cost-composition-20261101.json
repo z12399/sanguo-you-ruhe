@@ -1,0 +1,44 @@
+{
+  "kind": "joint_cost_source_and_current_UI_limits_composition_contract",
+  "prepared_at_utc": "2026-10-31T21:10:16.944216+00:00",
+  "cost_module": {
+    "file": "outputs/player-current-cost-source-20261101/current_cost_snapshot.py",
+    "bytes": 14631,
+    "sha256": "ec57f3b3a1b13a8893235dbe3c460e62f877a15f6015c3f61f3935d45cfa8ccc"
+  },
+  "cost_source": {
+    "file": "outputs/player-current-cost-source-20261101/current-cost-source001.public.json",
+    "bytes": 13632,
+    "sha256": "b331be193677a854b5a5b8791f7dd1d96e73fe290f2070317237195b7b3f6c9e"
+  },
+  "cost_manifest": {
+    "file": "outputs/player-current-cost-source-20261101/manifest001.public.json",
+    "bytes": 1637,
+    "sha256": "05ddb514599b865f433616115fdc5695fbee07232c770f9772c1673750eccd3d"
+  },
+  "UI_module": {
+    "file": "src/sanguo/live_player_ui_limits.py",
+    "bytes": 5843,
+    "sha256": "9570d96fe6dc5bb3b176b735d8398796122f3de094326d252bcc51a244b93780"
+  },
+  "UI_source": {
+    "file": "evidence/native-player-ui-limits-source-0433-20261101.json",
+    "bytes": 48821,
+    "sha256": "3495d1e6a90efd4c502e134bcada13c2580e9a43b38aa4a56f66d38a13cabc35"
+  },
+  "delta": "Wrap exact frozen cost observer and exact formal9570 PlayerCapSnapshot inside one new outer callback region fence. No old live capture input, no algorithm change.",
+  "current_UI_fields": [
+    "standard_deck_max_cost",
+    "standard_deck_unlocked_slots_raw",
+    "further_evolve_UI_threshold_raw"
+  ],
+  "required": "Both child snapshots completed plus new outer every-read-region fence; otherwise no final state. No retries. Actual values never default to earlier166/8/7.",
+  "private": "Original UID/Card64/read-frame addresses and their hashes private only; public preserves same Card14 local ordinals/zero.",
+  "stages": "Source cache, host source-derived formula, future native API and future visible UI comparison remain separate. Native API and UI comparison flags stayFalse here.",
+  "execution": {
+    "VM": 0,
+    "ADB": 0,
+    "real_game_reads": 0,
+    "Git": 0
+  }
+}

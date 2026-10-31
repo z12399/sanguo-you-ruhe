@@ -1,6 +1,6 @@
 # 三國又如何：戰鬥與卡牌模型
 
-以可追溯資料、可重播運算和獨立審核，建立完整遊戲模型，再研究卡牌組合。私人儲存庫：[z12399/sanguo-you-ruhe](https://github.com/z12399/sanguo-you-ruhe)，主分支 `main`。更新：2026-10-31（Asia/Taipei）。
+以可追溯資料、可重播運算和獨立審核，建立完整遊戲模型，再研究卡牌組合。私人儲存庫：[z12399/sanguo-you-ruhe](https://github.com/z12399/sanguo-you-ruhe)，主分支 `main`。更新：2026-11-01（Asia/Taipei）。
 
 ## 目前進度
 
@@ -18,7 +18,9 @@
 
 新增[統一查詢入口](docs/evidence-query.md)：`python -m sanguo.query`可連查精確CardID、各星技能、匿名持有快照、敵方raw覆寫與Card／CardPiece取得來源。正式29項規則保持Unknown，旁列9個版本化`native_confirmed`子條款；例如內部turn11→UI6、牌空與判勝順序已有有界證據，不再只留下未知問題。未綁狀態、同族其他技能及整體規則仍不自動升格。
 
-最新接續已取得327張持有卡的完整匿名實例，全部通過原生14欄解析及普通出生數值回查；477張Card／4332個唯一Skill的已載入選定欄位也與候選配置全量吻合。兩場受控魔王試打已完成條件對照，第二場在恢復自動戰鬥前固定預測並同步GitHub：第19回合、雙方城牆0／9960329、六次兵法與可見卡牌AT／HP吻合。這仍不是所有模式、逐事件或伺服端積分公式的整體驗收。見[實例模型](docs/owned-roster.md)及[試打校準](docs/live-boss-calibration.md)。
+先前已取得327張持有卡的完整匿名實例，全部通過原生14欄解析及普通出生數值回查；477張Card／4332個唯一Skill的已載入選定欄位也與候選配置全量吻合。兩場受控魔王試打已完成條件對照，第二場在恢復自動戰鬥前固定預測並同步GitHub：第19回合、雙方城牆0／9960329、六次兵法與可見卡牌AT／HP吻合。這仍不是所有模式、逐事件或伺服端積分公式的整體驗收。見[實例模型](docs/owned-roster.md)及[試打校準](docs/live-boss-calibration.md)。
+
+新增[當次338卡輸入模型](docs/player-current-input-model.md)：共同12欄的固定profile出生結果來源綁定338，含327原完整14欄相同輸入沿用與11新原生出生／CP；舊327未保存的ATBase／HPBase不補。338成本原API及整份338 CP全等，同窗48B成本／166、8、7普通UI限制與111非零ID銘文記錄分域。`python -m sanguo.query player_constraints standard`可查限制，卡牌查詢旁列`observed_current_cost`，原327來源與六族不重標；完整合法性與B主0／972、0／20仍未閉合。
 
 - 243／243圖鑑卡跑到原生終局，0執行失敗，觀測到103種技能exec入口。每張只有明示人工測試條件，不等於所有技能分支、合法養成及實服結果均已驗證。
 - 八份必要配置逐列回查；未知import、錯誤輸入、未初始化或超預算均失敗，不回傳可用戰果。7組整合案例的完整狀態與觀測可由checkpoint一致重播。

@@ -82,3 +82,7 @@
 2026-11-01事實更正：[地牢2063賦予](live-rog-inscription-choice.md)已發生，原「尚未賦予」保留為候選時點；主帳327卡及110筆銘文0變動只限該兩窗，含raw0另分類，不證server永久隔離。後續抽取新增獎勵另計。[B閉合定義](native-encounter-producer-closure.md)採真正最終producer與來源差分，0／972、0／20和6／20給定response client context分開，不為分子增加而降低標準。正式29Unknown及全模型驗收不變。
 
 2026-11-01新增[玩家UI限制來源](player-ui-limits.md)：普通牌組cost166、slotsraw8及min8、Common繼續升階UI閾值7只屬當次穩定快取與原生consumer。Rolelevel、場上同時單位數、既有卡合法性與這三值分開；initialized guard不證Login／CommonLoad／manifest／server接受，player_legal仍null。11項新formal可攜純測與源／promotion獨立peer不改29正式Unknown或B主分子。
+
+## 2026-11-01：當次玩家輸入子域
+
+[338卡與成本模型](player-current-input-model.md)已將同窗來源、原327相同14欄輸入沿用、11新原生出生／CP及338成本原API／CP接回版本化資料。成本查詢逐instance匹配必要配置；166／8／7分屬成本／布陣UI槽／繼續升階閾值，111是非零ID銘文記錄而非可裝技能數。新的player_constraints與observed_current_cost是有界來源層，並不把29正式Unknown升Verified；全配置fresh、養成／裝備／模式／server合法性及B主producer仍未通過。舊327未記的ATBase／HPBase保持缺口，原六族與9子條款不改。
