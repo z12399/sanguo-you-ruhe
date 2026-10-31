@@ -1,0 +1,110 @@
+{
+  "kind": "second_Rog_nonpaused_conditional_forecast_registration",
+  "status": "root_approved_registration",
+  "prepared_at_utc": "2026-10-31T14:57:35.962279+00:00",
+  "source_sha256": {
+    "evidence/client-resources/runtime-cache-google-20261031/manifest.json": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+    "evidence/native-rog-end-route-0433-20261031.json": "3d64833f917f2cea0ffaeefdc8aa0d3b9f4241f84d05bec839759b8be995f1da",
+    "outputs/rog-stage002-prospective-20261031/collector.py": "c7bdfc1f21a350dee6a4e84c74b310ec59360552f9936a4ade63eb3b58420448",
+    "outputs/rog-stage002-prospective-20261031/commands.draft.json": "42e612e25920bb4ef0b4bf4643abe731ffa1df95251d142be18250edfa512dc5",
+    "outputs/rog-stage002-prospective-20261031/observe_later.py": "e3cf1da0f0cd54688b39d6634da3bfb8d9e746e4d5321f95aafe3d6781931fcc",
+    "outputs/rog-stage002-prospective-20261031/prepare.py": "f2849280ec5e0800a40009974dab609efabb2bce11e2b1a5a19b7fbae2e36d17",
+    "outputs/rog-stage002-prospective-20261031/protocol.py": "61c9239ce9e46bff03b8e3182465484b14798cba57e6801d4f26a5c1f1a250a7",
+    "outputs/rog-stage002-prospective-20261031/publish.py": "97d2c3dfb98d7f471e59bc1c6677c03968313363c56d2077e9b4ecbdd95d21a4",
+    "outputs/rog-stage002-prospective-20261031/README.md": "b3c81232c1653e778c1e71c1a44f32b6e17fd3cca2702edab3787cfa4fa658e7",
+    "outputs/rog-stage002-prospective-20261031/test_deadline.py": "9f448bbaa10fe9a6b35e0f098ee2daab5b63b668dfef5acc395c54bdab6de38c",
+    "outputs/rog-stage002-prospective-20261031/test_protocol.py": "adad87db03f80ce33ca17c1b982406599606498e7b459162f4972e8058232748",
+    "outputs/rog-stage002-prospective-20261031/test_publisher_guards.py": "7e216e1caa992a4b7979e92b3200e644c9a5231aa1cd7fa097b561457f65a9bd",
+    "outputs/rog-stage002-prospective-20261031/worker.py": "2b476a4b5a8933af7b50cf30004b340d7542900e75dcb7e91a1d766b7914dfb4",
+    "src/sanguo/capture.py": "c8f17c609c13604ab2384ab7a85103d21980fd3475ceed638dc9f04a5105e164",
+    "src/sanguo/game_catalog.py": "f735306c5804f2f34438b2a918fdd9c98ccac4e34a9eb9e63b05db230b6f3019",
+    "src/sanguo/live_battle_snapshot.py": "03d4d20845f6200f3739810f21732f67d8449882e381ef0e0f28fff84858b313",
+    "src/sanguo/live_replay_snapshot.py": "87f9536682f7042e732d11df90e2c85de5ee5c8f1a2edff8cecfef3b41154af2",
+    "src/sanguo/native_battle.py": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+    "src/sanguo/native_boss.py": "60f045d298fe1332a5ea5f904f0725bbc85ded4622851970eaf7c99734532c6a",
+    "src/sanguo/native_oracle.py": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2",
+    "src/sanguo/native_player.py": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0",
+    "src/sanguo/native_replay.py": "273541f051d2a3d1c3bce2ff83966fa092a7d22bfc66c286bd6c2acdeb1dc75b",
+    "src/sanguo/read_only_memory.py": "ab834ea7d27875f9be953e768722816a0bda1e3799b31ff1614ffecc28b45ac6"
+  },
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "observed_saved_deck": {
+    "file": "outputs/continuous-model-20261031/rog-live-strategy001/cache.public.json",
+    "bytes": 11895,
+    "sha256": "4be0b2817540875600d50a856f135974c4ff37e5139b24b1c3059607509c3389"
+  },
+  "formation": [
+    49,
+    4,
+    41,
+    106,
+    52,
+    206,
+    7
+  ],
+  "empty_slot_indices": [
+    7
+  ],
+  "strategy": {
+    "id": 1,
+    "level": 60,
+    "start_turn": 0
+  },
+  "source_gate": {
+    "stable_decoder_completed": true,
+    "strategy_changed_from_previous0_to1": true,
+    "ordered_card_ids_exact": [
+      49,
+      4,
+      41,
+      106,
+      52,
+      206,
+      7
+    ],
+    "random_position": 0,
+    "native_time_eight_shorts_all_zero": true,
+    "freshness_scope": "frozen-client initial-Replay discriminator; not a calendar or unacted-battle proof"
+  },
+  "policy": {
+    "require_manual_or_pause": false,
+    "native_strategy_policy": "explicit_native_auto_from_start",
+    "raw_commands": "preserve unmodified source and prefix; set only projected turnofstrategy=[] explicitly, then require native auto emissions begin with prefix",
+    "route": "rog_start",
+    "boss_initialization": null,
+    "max_turns": 80,
+    "max_turn_scope": "conditional constructor-derived value from named normal Rog path; no successful live max observation means conditional, not G acceptance",
+    "no_outcome_conditioning": "do not choose card, tape, commands, level or stop point after seeing results; no second attempt replacing a failed/late candidate"
+  },
+  "budgets": {
+    "source_attempts": 120,
+    "source_wall_seconds": 180,
+    "poll_seconds": 0.25,
+    "worker_input_wait_seconds": 900,
+    "native_max_steps": 20000,
+    "publication_lag_seconds": 180
+  },
+  "sequence": [
+    "root approve registration",
+    "worker warms frozen config and writes ready",
+    "root starts UI-only recording and saves recording-ready metadata",
+    "collector opens approved read-only helper and writes armed before root starts battle",
+    "root starts battle once; no pause/Manual requirement",
+    "first matching stable Replay is saved and source gate atomically written immediately",
+    "worker runs fixed auto policy and saves full trace/terminal plus public forecast",
+    "root-approved publisher pushes only three reviewed public files and verifies remoteHEAD; root purpose tool reads exact commit separately",
+    "independent video UTC terminal bound determines eligibility; no bound means pending"
+  ],
+  "acceptance": {
+    "publication_before_terminal_required": true,
+    "forecast_before_terminal_required": true,
+    "video_Auto_policy_review_required": true,
+    "raw_prefix_match_required": true,
+    "unknown_or_early_terminal_policy": "mark ineligible/pending; preserve every failure; do not rerun or relabel as prospective",
+    "max_live_read_failure_policy": "preserve error separately, never default missing live field to80",
+    "score_cross_floor_server_prediction": null
+  },
+  "privacy": "source decoders anonymize IDs and never read names; real image PID/base is local input only; raw native trace/receipt stay outputs, only reviewed public bundle is publishable",
+  "prior_stage001": "all existing files immutable; no source/result/policy backfill",
+  "registered_at_utc": "2026-10-31T14:57:35.966276+00:00"
+}
