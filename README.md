@@ -17,7 +17,7 @@
 - [神速入場](docs/native-haste.md)與[物理傷害／吸血／治療](docs/native-damage-heal.md)已有獨立時序及數值回歸；包含等待歸零即入場、滿場與機率分支，以及227→90→56的兩階段取整，沒有改寫原生效果。
 - [復活／複製](docs/native-revive-copy.md)補上同一實例回手／牌庫與新模板重建的差異；[地牢狀態](docs/native-rog-state.md)可原生接收、保存、置換及查詢六種response，探索轉移、模式HP／統率與實服跨層仍待驗。Replay時間另已[更正為八個原生short](docs/live-replay-snapshot.md)，原JSON只表達其中六欄，舊證據未回填。
 
-新一批[地牢實服來源](docs/live-rog-calibration.md)已接到二十候選、八張初選卡包及空布陣：UI八槽／統率124，尚未加入本批地牢戰鬥或跨層觀測。模式level／HP／統率已有[有源條件原生context](docs/native-rog-context.md)，完整Common Load、實機RoleExp等價及server轉移仍未驗收。另以稍後第二場Replay完成990B[裸wire codec](docs/native-wire-replay.md)往返，只有編解碼，沒有初始化／run或改寫舊預測。
+新一批[地牢實服來源](docs/live-rog-calibration.md)已接到二十候選、八張初選卡包及七卡保存編隊。原生空槽0補證後，獨立[快照v2](docs/live-rog-snapshot-v2.md)保留八格原向量，原getter解析成七張卡、無兵法；真來源離線bridge的原生成本119與UI119/124吻合。這批截止於前戰輸入，沒有地牢對局或跨層驗收，完整模式仍未完成。模式level／HP／統率的[原生context](docs/native-rog-context.md)仍屬綁定v1來源的條件子域，不自動接受v2；完整Common Load、實機RoleExp等價及server轉移未驗。另以稍後第二場Replay完成990B[裸wire codec](docs/native-wire-replay.md)往返，只有編解碼，沒有初始化／run或改寫舊預測。
 
 舊版15模板／65技能的Python模型與720牌序結果保留為[歷史局部實驗](docs/executable-model.md)。它的城牆判勝不足以代表完整原生規則，排名不能作現在的推薦。
 

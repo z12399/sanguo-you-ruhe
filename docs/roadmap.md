@@ -12,7 +12,7 @@
 
 [復活／複製](native-revive-copy.md)已補原實例／新實例、鎮魂閘、滿手牌目的地與所測繼承欄位；[地牢狀態適配器](native-rog-state.md)已接六種成功response及原生編隊查詢，尚未形成完整探索或server轉移模型。下一步補實際模式狀態、Common依賴、單場context及跨層對照，不以普通帳號統率或任意HP補值。Replay時間解碼更正保留八個原生short，舊六欄採集及預測均不回填。
 
-接續[地牢實服來源](live-rog-calibration.md)已到20候選／8張初選卡包與045空布陣，還沒有本批地牢戰鬥。新[原生context](native-rog-context.md)能以有源Common50／5與raw進度0運算50／18800／124，保留完整Load、live RoleExp與server等價限制；舊null來源不回填。下一個驗收切口是有源保存編隊、真正初始化及預先固定的對局／跨層對照，不從卡包直接聲稱已可合法部署或自行推下一層。
+接續[地牢實服來源](live-rog-calibration.md)已補七卡保存編隊：原v1遇合法空槽0時拒絕且保留失敗，獨立v2實讀八格原值／七卡／無兵法；真來源前戰bridge的原生成本119對上UI119/124。這批不含地牢戰鬥、scene診斷或posthoc，完整模式尚未完成。新[原生context](native-rog-context.md)的50／18800／124仍是綁v1來源的條件運算，不自動接v2，完整Load、live RoleExp與server等價限制及舊null不變。下一個驗收切口仍是完整初始化、預先固定的對局及跨層對照，不能從保存成功推成整體模式合法性或自行生成下一層。
 
 另完成[裸wire](native-wire-replay.md)來源表達：人工ordinary兩場／CP綁舊source，v2匿名helper另跑pure；稍後真Replay990B只作codec，未初始化、未run、不改舊預測。Card64B live尾部、非零source RNG的resume及boss tuple仍不是裸body可代補的資訊。
 

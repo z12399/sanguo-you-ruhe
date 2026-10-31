@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "id": "evidence:live-rog-snapshot-v2-check-20261031",
+  "kind": "read_callback_Rog_zero_slot_v2_pure_mock_QA",
+  "collected_at": "2026-10-31",
+  "scope": {
+    "real_account_or_device_reads": false,
+    "native_VM_runs": 0,
+    "game_UI_or_network_operations": false
+  },
+  "sources": [
+    {
+      "file": "src/sanguo/live_rog_snapshot_v2.py",
+      "bytes": 15040,
+      "sha256": "387026f0c133f528821014f4c954d73c084b335b2106b3e94662a5ab5960ef5f"
+    },
+    {
+      "file": "tests/test_live_rog_snapshot_v2.py",
+      "bytes": 17044,
+      "sha256": "983b5410c749ee8945229b12cdad63d9806529f5599e3a69bc5975f7f72e1c36"
+    },
+    {
+      "file": "docs/live-rog-snapshot-v2.md",
+      "bytes": 3822,
+      "sha256": "b230ef143ba42229b85209af84d6decd01fc50171f8873a595829ac4b6e4dff6"
+    },
+    {
+      "file": "evidence/native-live-rog-layout-v2-0433-20261031.json",
+      "bytes": 69072,
+      "sha256": "b3b24733d9c981d544c9e0fa3a82f78212928b7c3538d1997bf6207a1d94905f"
+    },
+    {
+      "file": "src/sanguo/live_rog_snapshot.py",
+      "bytes": 14308,
+      "sha256": "208a9344e4338cf6529b103e6a8a2417b14c384cd88126bd4a90e6c0827034cd"
+    },
+    {
+      "file": "tests/test_live_rog_snapshot.py",
+      "bytes": 14441,
+      "sha256": "fbfacdf270cd5a8b957ae8eb3e51c5608003c551e4a1788358fce55d0af6cb86"
+    },
+    {
+      "file": "docs/live-rog-snapshot.md",
+      "bytes": 6596,
+      "sha256": "02639957c7db35f806d880869fc5190fd88bf3b08cb20133926504c3dad7173e"
+    },
+    {
+      "file": "evidence/native-live-rog-check-20261031.json",
+      "bytes": 5876,
+      "sha256": "40fa05e5dd9425df082a34505d4ca01b37858ddaa758d3f064a0c1078443d031"
+    }
+  ],
+  "correction": {
+    "empty_slot": 0,
+    "no_strategy": 0,
+    "arbitrary_negative_sentinel_claimed": false,
+    "raw_signed64_values_preserved": true,
+    "operational_domain": "0 or positive signed32 IDs only; no truncation; unsupported raw negative/large64 fails without partial state",
+    "raw_slot_vector_and_compact_battle_card_vector_are_distinct": true,
+    "cause": "v1 excluded a source-proven empty0 slot; root reported real saved seven-card/eight-slot formation followed by fail-closed decoder error",
+    "root_failed_capture_read_by_this_task": false,
+    "existing_captures_or_frozen_receipts_relabelled": false
+  },
+  "accepted_tests": {
+    "log": {
+      "file": "outputs/rog-deck-sentinel-20261031/decoder-tests-run001.log",
+      "bytes": 3563,
+      "sha256": "2fd26884c7644d5f7f1873cd01e29193b056bf6ed646cc1b57f6ddbf763e80a7"
+    },
+    "methods": 19,
+    "passed": 19,
+    "skipped": 0,
+    "seconds": 1.038,
+    "original_mock_methods_retained": 15,
+    "new_mock_methods": 4,
+    "all27_code_fingerprints_rejected_when_individually_modified": true,
+    "slot0_torn_second_pass_rejected": true,
+    "no_name_read_or_rawUID_public_regression": true
+  },
+  "layout": {
+    "full_original_function_fingerprints": 27,
+    "new_full_functions": 10,
+    "new_slot_anchors": 25,
+    "old_layout_preserved": true
+  },
+  "completion_contract": {
+    "completed": "stable client cache view only",
+    "server_response_received_verified": false,
+    "atomicity_or_ABA_proof": false
+  },
+  "future_capture": "Root performs any live collection separately; this receipt only binds code/layout/mocks.",
+  "independent_review": {
+    "status": "pending_at_assembly",
+    "scope": "read-only code/function-bytes/privacy/fence review; no VM run"
+  }
+}

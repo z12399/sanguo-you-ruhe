@@ -1,0 +1,430 @@
+{
+  "schema_version": 2,
+  "id": "evidence:native-rog-state-v2-zero-slot-20261031",
+  "kind": "original_RogGet_wire_and_getter_empty0_slot_regression",
+  "collected_at": "2026-10-31",
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "scope": {
+    "real_account_or_device_reads": false,
+    "game_UI_or_network_operations": false,
+    "native_battles": 0,
+    "synthetic_offline_fixture_only": true,
+    "v1_six_kind_suite_reexecuted": false,
+    "this_batch_message_kind": "rog_get"
+  },
+  "sources": [
+    {
+      "file": "src/sanguo/native_rog_state_v2.py",
+      "bytes": 18149,
+      "sha256": "0afef4de8ee6cac89ed3b5b8b9df8a4760ade59fb5da3b93e0f0d4e8de12c842"
+    },
+    {
+      "file": "tests/test_native_rog_state_v2.py",
+      "bytes": 4706,
+      "sha256": "895dfebdf037e1a055437aeefb5994bc49cab9c981a92c6df451e47add35fff6"
+    },
+    {
+      "file": "docs/native-rog-state-v2.md",
+      "bytes": 2174,
+      "sha256": "a59e0dcfb0378997d5291cadf801b387600fce147a8da6436ae05c375d6f0624"
+    },
+    {
+      "file": "src/sanguo/native_rog_state.py",
+      "bytes": 16862,
+      "sha256": "e60dd03a963e52d8536bbe9efe26ace914bd2e67abfea9ebdcd8658aa3130f6f"
+    },
+    {
+      "file": "tests/test_native_rog_state.py",
+      "bytes": 9500,
+      "sha256": "a23cb6bc36faa11488e795e94d68d21261fe7633f15d9a53a3d2aa65bf18d7f1"
+    },
+    {
+      "file": "evidence/native-rog-state-0433-20261031.json",
+      "bytes": 99675,
+      "sha256": "aaf41967551cbc75a30bdd12e254bc507a157cca5871c426165b2f2eee53bfa2"
+    },
+    {
+      "file": "evidence/native-live-rog-layout-v2-0433-20261031.json",
+      "bytes": 69072,
+      "sha256": "b3b24733d9c981d544c9e0fa3a82f78212928b7c3538d1997bf6207a1d94905f"
+    },
+    {
+      "file": "src/sanguo/native_player.py",
+      "bytes": 17030,
+      "sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0"
+    },
+    {
+      "file": "src/sanguo/native_response.py",
+      "bytes": 28586,
+      "sha256": "142fdd8a380dba81214f22cdc668fe4e1acfed13c2611d1f56d9c7a438a080d9"
+    },
+    {
+      "file": "src/sanguo/native_battle.py",
+      "bytes": 70273,
+      "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+    },
+    {
+      "file": "src/sanguo/native_oracle.py",
+      "bytes": 17738,
+      "sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+    },
+    {
+      "file": "outputs/rog-deck-sentinel-20261031/build_native_check.py",
+      "bytes": 5578,
+      "sha256": "78fdfdaf3ebda8151a38a0e720db7680901a45cff4192232fcbd5bbf4442714a"
+    }
+  ],
+  "verification_functions": [
+    {
+      "name": "Deck::create(SocketPackage*) const",
+      "va": "0xa50c44",
+      "size_bytes": 276,
+      "file_offset": 10816580,
+      "bytes_hex": "ff4301d1f70b00f9f65702a9f44f03a9fd7b04a9fd03019156d03bd5c81640f9f30301aaf40300aa0160009182008052e00313aae80700f9a144f19788024039890640f9e1030091420080520afd41d31f0100724801899ae00313aae80300799744f19788024039890a40f9e2034079e00313aa1f0100722115949a9044f197882643a9e113009182008052e00313aa280108cb08fd43d3e80700b98844f197955e43a9bf0217eb0001005402018052e00313aae10315aa8144f197b5220091ff0215eb41ffff548182009102018052e00313aa7a44f19781a2009182008052e00313aa7644f197c81640f9e90740f91f0109ebe1000054fd7b44a9f44f43a9f65742a9f70b40f9ff430191c0035fd633e9f097",
+      "sha256": "db7165388baa49a03b449002ba09ad07315544d162afadb0c704fd9f0c22789c"
+    },
+    {
+      "name": "Deck::parse(SocketPackageIn*)",
+      "va": "0xa50d58",
+      "size_bytes": 448,
+      "file_offset": 10816856,
+      "bytes_hex": "ff8301d1f71300f9f65703a9f44f04a9fd7b05a9fd43019156d03bd5c81640f9f30301aaf40300aa016000918200805223008052e00313aae80f00f96bdef097600a0036e12300914200805223008052e00313aa65def097a0090036890240398a0640f9e81340792bfd41d33f0100726a018a9a5f0108ebc200005401010acbe00314aae2031f2a3cb2f0970a000014c90000378902088b08791f533f0500398802003904000014890a40f93f692838880600f988024039890a40f9e2134079230080521f0100722115949ae00313aa46def097c0050036e15300918200805223008052e00313aa40def09700050036881a40f9881e00f9e81740b908030034f7031f2a95c2009108000014e1230091e00315aa5d16f197e81740b9f7060011ff02086bc2010054e12300910201805223008052e00313aa2cdef0978002003688a643a91f0109eb22feff54e90740f9098500f8881e00f9f0ffff17818200910201805223008052e00313aa1fdef097e000003681a200918200805223008052e00313aa19def09702000014e0031f2ac81640f9e90f40f91f0109eb01010054fd7b45a9f44f44a9f65743a9f71340f900000012ff830191c0035fd6c3e8f097",
+      "sha256": "041b352e04d1e86658f2946580b119f34f4706a20dbe2a9a19d3d1e348b22027"
+    },
+    {
+      "name": "RogInfo::getPlayerCurrentDeckInfo()",
+      "va": "0xa96470",
+      "size_bytes": 340,
+      "file_offset": 11101296,
+      "bytes_hex": "ff0303d1f85f08a9f65709a9f44f0aa9fd7b0ba9fdc3029155d03bd5f30308aaa81640f909098052a8831cf87f7e00a97f0a00f9084082b91f2003d50801099b165d4ca9df0217eb00060054e8030091f40300aa1831009114000014090140f9ea0b00b968aa40a9e00b42ade11bc03de90300f91f010aeb0003803d028700adc0030054e10341ade30b40ad09010191010101ad030900ad690600f9d6220091df0217eb20030054e0030091fdf8ef9788a644a91f0109eb20ffff54ca0240b90b0940b90c3d40b900c1c23c01c1c13c02c1c03c7f010a6bec7300b9e18302ade213803dc0fbff54080101913f0108eb81feff54eaffff17e1030091e00313aae8a2ef97e6ffff17a81640f9a9835cf81f0109ebe1000054fd7b4ba9f44f4aa9f65749a9f85f48a9ff030391c0035fd620d3ef97680240f9f40300aa880000b4e00308aa680600f9a6bdef97e00314aa0c97ef97",
+      "sha256": "66d88540ee78b4dfe35ea9f9921ef997601405be32ae17fa44739b9636ee9d1e"
+    },
+    {
+      "name": "RogInfo::getPlayerCurrentStrategyInfo()",
+      "va": "0xa965c4",
+      "size_bytes": 32,
+      "file_offset": 11101636,
+      "bytes_hex": "1f7d00a91fe100f8e20308aa084082b9090980520801099b01b140b98cdeef17",
+      "sha256": "fd2f6293c6475fa1d0f5a634c4f54db233684ca5bfdfb215552e2373d6884cdc"
+    },
+    {
+      "name": "RogInfo::getPlayerCurrentStrategyStartTurn()",
+      "va": "0xa965e4",
+      "size_bytes": 20,
+      "file_offset": 11101668,
+      "bytes_hex": "084082b9090980520801099b00b940b9c0035fd6",
+      "sha256": "ba22ea2f640fca8dd09d4d8522035ffccc6f6f900e84bc7f065c46aa2f9c430e"
+    },
+    {
+      "name": "RogInfo::getRogStrategyInfo(int, Strategy&)",
+      "va": "0xa96358",
+      "size_bytes": 280,
+      "file_offset": 11101016,
+      "bytes_hex": "f50f1df8f44f01a9fd7b02a9fd830091f53d00b0b55641f9f30302aaf403012aa8fedf0848020036e03d00b0008447f9e103142aed01f097200100b4740a00b9a8fedf0888030036e03d00b0008447f94e1af097600e00b920008052fd7b42a9f44f41a9f50743f8c0035fd6e03d00b0005441f921edef9780fdff34e03d00b0008447f995afef97e03d00b0e13d00b0000440f9218447f94235009042800091fee5ef97e03d00b0005441f90f07f097deffff17e03d00b0005441f90fedef9740fcff34e03d00b0008447f983afef97e03d00b0e13d00b0000440f9218447f94235009042800091ece5ef97e03d00b0005441f9fd06f097d4ffff1701000014f30300aae03d00b0005441f917e6ef97e00313aa6197ef97",
+      "sha256": "42e82068e585f075099ed1ee4e69f6c5589f9a3d0ad9b8147feed6e10cc2583b"
+    },
+    {
+      "name": "RogInfo::RogInfo()",
+      "va": "0xa95bb0",
+      "size_bytes": 240,
+      "file_offset": 11099056,
+      "bytes_hex": "f30f1ef8fd7b01a9fd430091f30300aa004000910f24f09760d200910d24f09700e4006f08008012692204917f5a00f97fba00b97f7e00f97f0201b96082893c6082883c6082873c6082863c6082853c6082843c68aa00b9600206ad603a803d68f200b92001803d696204912001803d69a204912001803d69620691683a01b97fa200f97f4a01b960820aad605e803d688201b97fc600f97f9201b92001803d69a206912001803d69e206912001803d68ca01b97fea00f97fda01b960820fad607a803d681202b97f0e01f97f2202b97f1a01f97f1601f97f1e01f9680200b97f4202b9fd7b41a9f30742f8c0035fd6",
+      "sha256": "78f06db1d264dab892f91577285fc0d8e1f35bd5711695e7ec5a880f4c3af8a5"
+    },
+    {
+      "name": "RogInfo::create(SocketPackage*) const",
+      "va": "0xa95ca0",
+      "size_bytes": 572,
+      "file_offset": 11099296,
+      "bytes_hex": "ff4301d1f70b00f9f65702a9f44f03a9fd7b04a9fd03019156d03bd5c81640f9f40300aaf30301aa82008052e00301aae10314aae80700f98a30f0978112009182008052e00313aa8630f0978122009182008052e00313aa8230f0978132009182008052e00313aa7e30f09781420091e00313aac32bf0978182009182008052e00313aa7730f0978192009182008052e00313aa7330f09781a2009182008052e00313aa6f30f09781b2009182008052e00313aa6b30f09781c2009182008052e00313aa6730f09781d20091e00313aaac2bf0978112019182008052e00313aa6030f09788a644a9e113009182008052e00313aa280108cb08fd46d3e80700b95830f09795de44a9bf0217ebe0000054e00315aae10313aa72dbef97b5020191ff0215eb61ffff54882646a9e113009182008052e00313aa280108cb08fd42d3e80700b94730f097955e46a9bf0217eb0001005482008052e00313aae10315aa4030f097b5120091ff0215eb41ffff5488a647a9e113009182008052e00313aa280108cb08fd42d3e80700b93530f09795de47a9bf0217eb0001005482008052e00313aae10315aa2e30f097b5120091ff0215eb41ffff5480420291e10313aa28adef9780620391e10313aa25adef9780820491e10313aa22adef9780a20591e10313aa1fadef9780c20691e10313aa1cadef9780e20791e10313aa19adef978102099182008052e00313aa1530f097c81640f9e90740f91f0109ebe1000054fd7b44a9f44f43a9f65742a9f70b40f9ff430191c0035fd6d2d4ef97",
+      "sha256": "8a605c0342cc99fc569fca5c723caadce61b28774e14111147a2e701836ae27b"
+    },
+    {
+      "name": "RogInfo::parse(SocketPackageIn*)",
+      "va": "0xa95edc",
+      "size_bytes": 932,
+      "file_offset": 11099868,
+      "bytes_hex": "ff4302d1f65706a9f44f07a9fd7b08a9fd03029155d03bd5a81640f9f40300aaf30301aa8200805223008052e00301aae10314aaa8831df80bcaef9760150036811200918200805223008052e00313aa05caef97a0140036812200918200805223008052e00313aaffc9ef97e0130036813200918200805223008052e00313aaf9c9ef97201300368142009122008052e00313aaf4e8ef9780120036818200918200805223008052e00313aaeec9ef97c0110036819200918200805223008052e00313aae8c9ef970011003681a200918200805223008052e00313aae2c9ef974010003681b200918200805223008052e00313aadcc9ef97800f003681c200918200805223008052e00313aad6c9ef97c00e003681d2009122008052e00313aad1e8ef97200e0036811201918200805223008052e00313aacbc9ef97600d0036e15300918200805223008052e00313aac5c9ef97a00c0036882640f9f50700f9882a00f9e81740b9a8030034f6031f2a9522019108000014e1630091e00315aa250ff097e81740b9d6060011df02086b62020054e063009127faef97e0630091e10313aa009bef97e0090036882645a91f0109eb22feff54e083c43ce183c33ce283c23ce383c13c09010191010101ad030900ad892a00f9ebffff17e16300918200805223008052e00313aa9ec9ef97a0070036883240f9883600f9e81b40b908030034f6031f2a9582019108000014e1530091e00315aa83f9ef97e81b40b9d6060011df02086bc2010054e15300918200805223008052e00313aa8ac9ef972005003688a646a91f0109eb22feff54e91740b9094500b8883600f9f0ffff17e16300918200805223008052e00313aa7dc9ef9780030036883e40f9884200f9e81b40b968040034f6031f2a95e2019108000014e1530091e00315aa62f9ef97e81b40b9d6060011df02086b22030054e15300918200805223008052e00313aa69c9ef9700010036882648a91f0109eb22feff54e91740b9094500b8884200f9f0ffff17f50740f9a81640f9a9835df81f0109eb61050054e0031f2afd7b48a9f44f47a9f65746a9ff430291c0035fd680420291e10313aa67e6ef97f50740f940fe073680620391e10313aa62e6ef97c0fd073680820491e10313aa5ee6ef9740fd073680a20591e10313aa5ae6ef97c0fc073680c20691e10313aa56e6ef9740fc073680e20791e10313aa52e6ef97c0fb0736810209918200805223008052e00313aa38c9ef97a81640f9a9835df81f0109eb6100005400000012d8ffff17e9d3ef97",
+      "sha256": "055d4144219b71390fba4d91d43a25de1f2dab7a0b42721d99e9decd56cdf333"
+    },
+    {
+      "name": "MessageReturnRogGet::MessageReturnRogGet()",
+      "va": "0xa76994",
+      "size_bytes": 76,
+      "file_offset": 10971540,
+      "bytes_hex": "f30f1ef8fd7b01a9fd430091c82300901f1000b9009143fd083f00d0081144f9f30300aa000400fd08410091080000f9006000915e42f09728c88052680a00b9fd7b41a9f30742f8c0035fd6",
+      "sha256": "66aaa72fbb6359352fe83c7e6ca7da66d5d63404b233207ecd760f513359f3ec"
+    },
+    {
+      "name": "MessageReturnRogGet::create(SocketPackage*)",
+      "va": "0xa769e0",
+      "size_bytes": 88,
+      "file_offset": 10971616,
+      "bytes_hex": "f44fbea9fd7b01a9fd430091f30301aaf40300aa0120009182008052e00313aa40adf0978132009182008052e00313aa3cadf0978142009182008052e00313aa38adf097fd7b41a980620091e10313aaf44fc2a81367f017",
+      "sha256": "3243c5500d632d4b735188da815ad80c86f5f342072cfc2f93282c0241278bd9"
+    },
+    {
+      "name": "MessageReturnRogGet::parse(SocketPackageIn*)",
+      "va": "0xa76a38",
+      "size_bytes": 112,
+      "file_offset": 10971704,
+      "bytes_hex": "f44fbea9fd7b01a9fd430091280840b9f30301aaf40300aa01300091080800b98200805223008052e00313aa3747f09780010036814200918200805223008052e00313aa3147f097c0000036fd7b41a980620091e10313aaf44fc2a857a9f017fd7b41a9e0031f2af44fc2a8c0035fd6",
+      "sha256": "241d715e0922161496f595fdf197fce6480ae1fd920f5e9dfdf0ea34734a84d6"
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "packaged",
+      "manifest": {
+        "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+        "bytes": 19777,
+        "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+      },
+      "cases": [
+        {
+          "raw_slot_ids": [
+            58,
+            220,
+            58,
+            220,
+            58,
+            220,
+            58,
+            0
+          ],
+          "active_card_ids": [
+            58,
+            220,
+            58,
+            220,
+            58,
+            220,
+            58
+          ],
+          "native_compact_card_count": 7,
+          "raw_strategy_id": 0,
+          "strategy_getter_all_zero": true,
+          "body_sha256": "6b7faf03a5d7a3ff665949a91f957311a5fa68c8bedeb195e7f9225c1e8e5f71",
+          "complete_roundtrip_equal": true,
+          "query_checkpoint_replay_equal": true,
+          "full64_pool_cards_equal": true,
+          "source_unchanged": true
+        },
+        {
+          "raw_slot_ids": [
+            0,
+            58,
+            0,
+            220,
+            0,
+            58,
+            0,
+            220
+          ],
+          "active_card_ids": [
+            58,
+            220,
+            58,
+            220
+          ],
+          "native_compact_card_count": 4,
+          "raw_strategy_id": 0,
+          "strategy_getter_all_zero": true,
+          "body_sha256": "db6340bdcab91b656b0ee9c4235cc2829081e80018122302b2f60c548e066162",
+          "complete_roundtrip_equal": true,
+          "query_checkpoint_replay_equal": true,
+          "full64_pool_cards_equal": true,
+          "source_unchanged": true
+        },
+        {
+          "raw_slot_ids": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "active_card_ids": [],
+          "native_compact_card_count": 0,
+          "raw_strategy_id": 0,
+          "strategy_getter_all_zero": true,
+          "body_sha256": "d52e6297bba815c7e051e4e5f0e2f8e10b6de76bab883562ad03e33e35304072",
+          "complete_roundtrip_equal": true,
+          "query_checkpoint_replay_equal": true,
+          "full64_pool_cards_equal": true,
+          "source_unchanged": true
+        },
+        {
+          "raw_slot_ids": [],
+          "active_card_ids": [],
+          "native_compact_card_count": 0,
+          "raw_strategy_id": 0,
+          "strategy_getter_all_zero": true,
+          "body_sha256": "6fd5ea07ff86363002bc5642e823fbc3cbe4d10a634fb1ee3f9a76af631d5b2d",
+          "complete_roundtrip_equal": true,
+          "query_checkpoint_replay_equal": true,
+          "full64_pool_cards_equal": true,
+          "source_unchanged": true
+        }
+      ],
+      "raw_capture": {
+        "file": "outputs/rog-deck-sentinel-20261031/native-run001/packaged-zero-slots.json.gz",
+        "bytes": 9714,
+        "sha256": "70f32c1ae2943ed695e12806b67eca0c03c50f6fe1660d077bc06bc448bbe421"
+      }
+    },
+    {
+      "profile": "cache_candidate",
+      "manifest": {
+        "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+        "bytes": 31908,
+        "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+      },
+      "cases": [
+        {
+          "raw_slot_ids": [
+            58,
+            220,
+            58,
+            220,
+            58,
+            220,
+            58,
+            0
+          ],
+          "active_card_ids": [
+            58,
+            220,
+            58,
+            220,
+            58,
+            220,
+            58
+          ],
+          "native_compact_card_count": 7,
+          "raw_strategy_id": 0,
+          "strategy_getter_all_zero": true,
+          "body_sha256": "6b7faf03a5d7a3ff665949a91f957311a5fa68c8bedeb195e7f9225c1e8e5f71",
+          "complete_roundtrip_equal": true,
+          "query_checkpoint_replay_equal": true,
+          "full64_pool_cards_equal": true,
+          "source_unchanged": true
+        },
+        {
+          "raw_slot_ids": [
+            0,
+            58,
+            0,
+            220,
+            0,
+            58,
+            0,
+            220
+          ],
+          "active_card_ids": [
+            58,
+            220,
+            58,
+            220
+          ],
+          "native_compact_card_count": 4,
+          "raw_strategy_id": 0,
+          "strategy_getter_all_zero": true,
+          "body_sha256": "db6340bdcab91b656b0ee9c4235cc2829081e80018122302b2f60c548e066162",
+          "complete_roundtrip_equal": true,
+          "query_checkpoint_replay_equal": true,
+          "full64_pool_cards_equal": true,
+          "source_unchanged": true
+        },
+        {
+          "raw_slot_ids": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "active_card_ids": [],
+          "native_compact_card_count": 0,
+          "raw_strategy_id": 0,
+          "strategy_getter_all_zero": true,
+          "body_sha256": "d52e6297bba815c7e051e4e5f0e2f8e10b6de76bab883562ad03e33e35304072",
+          "complete_roundtrip_equal": true,
+          "query_checkpoint_replay_equal": true,
+          "full64_pool_cards_equal": true,
+          "source_unchanged": true
+        },
+        {
+          "raw_slot_ids": [],
+          "active_card_ids": [],
+          "native_compact_card_count": 0,
+          "raw_strategy_id": 0,
+          "strategy_getter_all_zero": true,
+          "body_sha256": "6fd5ea07ff86363002bc5642e823fbc3cbe4d10a634fb1ee3f9a76af631d5b2d",
+          "complete_roundtrip_equal": true,
+          "query_checkpoint_replay_equal": true,
+          "full64_pool_cards_equal": true,
+          "source_unchanged": true
+        }
+      ],
+      "raw_capture": {
+        "file": "outputs/rog-deck-sentinel-20261031/native-run001/cache_candidate-zero-slots.json.gz",
+        "bytes": 10121,
+        "sha256": "df32af20e17d8b8acd5b79067e4fbc66e9a18595975c3ecee298496f5fd91601"
+      }
+    }
+  ],
+  "accepted_tests": {
+    "log": {
+      "file": "outputs/rog-deck-sentinel-20261031/native-tests-run001.log",
+      "bytes": 520,
+      "sha256": "cb8ffc426691d5a5af826e2f42d2185e4cba601e54bdd057620dce05ab19b41f"
+    },
+    "methods": 2,
+    "passed": 2,
+    "skipped": 0,
+    "seconds": 80.396,
+    "native_profiles": 2,
+    "original_response_create_parse_roundtrips": 8,
+    "query_checkpoint_pairs": 8,
+    "negative_or_large_ID_pure_input_rejections": 5,
+    "source_UID0_explicit_and_preserved": true
+  },
+  "source_policy": {
+    "raw_signed64_slots": "Preserved in source/wire, including0 and original order.",
+    "supported_operation_domain": "0 or positive signed32; negative/large does not gain a sentinel meaning.",
+    "compact_cards": "Must equal ordered positive IDs; missing positive pool IDs remain blocked.",
+    "no_strategy0": "Original getter full Strategy fields must all be0; no synthetic enable or level default.",
+    "roundtrip": "Original Message writer/parser plus full body native reserialization; no host binary codec.",
+    "host_fixture_boundary": "Inherited artificial native source-object writes remain declared; no native effect/getter replacement."
+  },
+  "retained_v1": {
+    "source": {
+      "file": "src/sanguo/native_rog_state.py",
+      "bytes": 16862,
+      "sha256": "e60dd03a963e52d8536bbe9efe26ace914bd2e67abfea9ebdcd8658aa3130f6f"
+    },
+    "evidence": {
+      "file": "evidence/native-rog-state-0433-20261031.json",
+      "bytes": 99675,
+      "sha256": "aaf41967551cbc75a30bdd12e254bc507a157cca5871c426165b2f2eee53bfa2"
+    },
+    "unchanged": true,
+    "old_results_relabelled": false
+  },
+  "limitations": [
+    "No real server response, deployment legality, native battle, cross-floor carryover or charge is inferred.",
+    "This new batch only reruns the RogGet empty-slot subdomain, not all six original state messages.",
+    "Raw8slot vector, active positive ID projection and original compact Card vector are not interchangeable."
+  ],
+  "independent_review": {
+    "status": "pending_at_assembly",
+    "scope": "read-only source/ABI/refs only; no native rerun claimed"
+  }
+}

@@ -165,3 +165,13 @@ Replay來源另有[八short時間更正](live-replay-snapshot.md)：weekday與ye
 新[裸wire Replay](native-wire-replay.md)保留原JSON未表達的Card3a、BP60、Dialog及八時間欄。v1 run003兩場ordinary人工對局及CP仍綁舊source；v2只補純converter匿名域門檻並另跑4pure，原4檔bytes與收據保留定位。稍後第二場真Replay另產990B匿名derived body，獨立byte解碼完整吻合6+3卡／8short／256B tape；該次沒有initialize或run，沒有真server packet或boss終局校準宣稱，原預測不改。
 
 新[匿名初選模型](../models/rog-initial-draft-observed-20261031.json)只保存有源公開欄位，`complete_mode=false`且不是完整RogInfo fixture。整合收據見[地牢／wire接續](../evidence/full-model-rog-live-wire-20261031.json)。正式129／226／29Unknown／6觀測保持不變，完整模式與A至H驗收門檻未降低。
+
+### 2026-10-31接續：地牢空槽修正與前戰bridge
+
+UI056顯示「陣容保存成功」、無兵法及119/124。原v1在`deck001`因合法空槽0回傳`deck_identifier_outside_proven_domain`，沒有state；此失敗及已正式保存的v1原檔／收據保留。原生Rog編輯器會保留八格向量中的0，只有全0才縮成空向量；[快照v2](live-rog-snapshot-v2.md)因此新增有源0域及位置投影，負數／large64仍拒。19項mock通過，原17加新增10個函數bytes皆在雙讀fence內。
+
+根代理以v2重新取得`deckv2001`，152次／48638B唯讀、helper已驗且關閉；pool仍為八張，current Deck原值為`[49,4,41,106,52,206,7,0]`、strategy0／turn0。[NativeRogStateV2](native-rog-state-v2.md)保留原卡位，原getter回傳壓縮後的七張Card；兩配置四種卡位格共八次原RogGet往返及八對query checkpoint通過，沒有重標v1六種response原測試。
+
+另以這份已保存來源完成[匿名衍生fixture bridge](../evidence/rog-deckv2-real-bridge-20261031.json)：完整必要unknown只在私有outputs中傳入原writer／parser、assignment與getter；成本直接取已assignment狀態的原生七卡vector，得到119，與該次UI約束吻合。沒有把衍生body說成攔截server封包，沒有公開unknown值／個別hash，wire60也不冒稱live64尾部全等。原生context的v1 sourcebinding與條件範圍不自動擴到v2。
+
+本批[整合收據](../evidence/full-model-rog-zero-slot-20261031.json)只到保存編隊與前戰bridge；不含本次地牢戰鬥、scene診斷或posthoc，不建立manual holdout或完整模式通過結論。正式129／226／29Unknown／6觀測、`complete_mode=false`及server等價未知均不變。

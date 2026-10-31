@@ -159,3 +159,17 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 | [新地牢整合與實來源稽核](../evidence/full-model-rog-live-wire-20261031.json) | initial001/002、choice001、20候選popup、drafted001及九圖有限投影審核；另有稍後第二場Replay990B derived codec獨立解碼，沒有初始化／run、真server packet或改寫原預測 |
 
 活動說明八段有獨立轉錄審核，保留50／100邊界文字重疊、100關後頻率未明及排名嚴格高於50層。文字、原生client程式、cache觀測、條件運算及server規則分層；新證據不自動改變正式129來源／226斷言／29Unknown／6觀測計數。
+
+## 2026-10-31：地牢空槽v2、保存編隊與前戰bridge
+
+本批[整合收據](../evidence/full-model-rog-zero-slot-20261031.json)截止於`deckv2001`及其前戰bridge，原v1／前批收據已正式保存且不重標。056圖只取「陣容保存成功」、無兵法與119/124的有限UI約束，原圖含識別只留本機；沒有合併本次地牢戰鬥、scene error或後續posthoc。
+
+| 證據／來源 | 支持的範圍 |
+| --- | --- |
+| `deck001/cache.public.json` | v1的60次／34786B唯讀後在decks階段拒絕空槽，沒有state；helper已驗、連線關閉，原失敗保留 |
+| [v2布局](../evidence/native-live-rog-layout-v2-0433-20261031.json)、[19項mock QA](../evidence/live-rog-snapshot-v2-check-20261031.json) | 原生Rog編輯／保存／getter證明空槽0；raw signed64位置向量完整保留，27函數指紋與雙讀，未證負數／large64仍拒 |
+| `deckv2001/cache.public.json` | 根代理152次／48638B實讀，helper已驗並關閉；pool八張不變，八格`49,4,41,106,52,206,7,0`，strategy0／turn0；安穩client cache仍不是server received旗標 |
+| [原生狀態v2](../evidence/native-rog-state-v2-zero-slot-20261031.json) | 只重跑兩配置的四種RogGet空槽案例、八次往返及八對query CP；沒有冒稱重跑v1六kind套件 |
+| [真來源離線bridge](../evidence/rog-deckv2-real-bridge-20261031.json) | 已保存cache→匿名derived fixture→原writer／parser／assignment／七卡getter；原生成本119對單一UI約束，Common成本域實際讀0次，不是完整Common Load或serverbody |
+
+未知scalar／兩日期／opaque／Card3a與尾欄只保私有輸入結果，不公開值或個別hash。原context綁v1來源，未因v2出現而自動放寬；正式129／226／29Unknown／6觀測、完整模式未完成及server等價未知均維持。

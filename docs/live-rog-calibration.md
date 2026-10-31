@@ -1,8 +1,8 @@
-# 地牢實服來源：初選卡包與尚未開戰的界線
+# 地牢實服來源：卡包、保存編隊與前戰bridge
 
-本批截止於 2026-10-31 的 `drafted001` 公開 cache 與 `045` 空布陣畫面：已讀到二十張初選候選、選卡中七張已選，以及完成初選後的八張卡包；尚無本批地牢戰鬥、終局或跨層觀測。這份文件把實際來源接到已可執行的子模型，沒有把完整地牢模式標為完成。
+前批截止於 2026-10-31 的 `drafted001` 公開cache與`045`空布陣：二十張初選候選、選卡中七張已選及初選後八張卡包。接續零槽批另到`deckv2001`七卡保存編隊及真來源離線前戰bridge；兩批收據、source與截止點分開保留。本頁不合併本次地牢戰鬥、scene診斷或posthoc，沒有已成立的manual holdout、終局／跨層校準或完整模式通過結論。
 
-匿名有限模型為 [rog-initial-draft-observed-20261031.json](../models/rog-initial-draft-observed-20261031.json)，整合來源與程式版本見 [full-model-rog-live-wire-20261031.json](../evidence/full-model-rog-live-wire-20261031.json)。正式資料仍為129來源、226斷言、29項Unknown規則與6項戰鬥觀測；以下新來源沒有自動新增正式戰報或升格規則。
+前批匿名有限模型為[rog-initial-draft-observed-20261031.json](../models/rog-initial-draft-observed-20261031.json)，原整合來源見[full-model-rog-live-wire-20261031.json](../evidence/full-model-rog-live-wire-20261031.json)；新零槽批見[full-model-rog-zero-slot-20261031.json](../evidence/full-model-rog-zero-slot-20261031.json)。正式資料仍為129來源、226斷言、29項Unknown規則與6項戰鬥觀測；新來源沒有自動新增正式戰報或升格規則。
 
 ## 已取得的來源鏈
 
@@ -51,7 +51,19 @@ context持續標示 `DerivedVerified=False`、`server_response_received_verified
 
 目前四層分開：原生RogInfo能接六種response並置換狀態；LiveRog／popup能讀有界來源；NativeRogContext能作條件運算；本批實服投影只到卡包／空布陣。尚缺完整初始化producer、非公開必要欄、實際編隊合法性、地牢戰鬥與跨層server資料，所以 `complete_mode=False`、`server_response_received_verified=False`。沒有將新模型作為可直接啟動的完整RogInfo fixture。
 
-截止點之後另發現v1支援域缺口：UI保存七卡加一空槽成功後，v1 decoder以固定碼 `deck_identifier_outside_proven_domain` 拒絕，沒有回傳state，原失敗保留。空槽0的原生consumer補證與獨立v2修正屬下一批；本批空Deck模型仍有效，不能將v1說成已能讀全部合法編隊，也不將後續七卡／空槽來源或戰鬥併入此批。
+前批截止點之後另發現v1支援域缺口：UI保存七卡加一空槽成功後，v1 decoder以固定碼`deck_identifier_outside_proven_domain`拒絕，沒有回傳state，原失敗保留。前批空Deck模型仍有效，不能將v1說成已能讀全部合法編隊；空槽0的原生補證、獨立v2及七卡來源由以下接續批另外記錄，不回標前批收據。
+
+## 接續零槽批：保存編隊與前戰bridge
+
+056原圖可見「陣容保存成功」、無兵法及119/124。原`deck001`的v1採集60次／34786B後在decks階段回傳error，沒有部分state，helper已驗及連線關閉；失敗碼和原檔均保留。原生`RogDeckNode`以0補足或清除卡位，保存時保留中間／末尾0，只有全0才縮成空vector。獨立[LiveRog v2](live-rog-snapshot-v2.md)承認這個有源0域，仍不承認任意負數或large64 sentinel。v1已正式保存，不修改其source／收據或把新欄回標舊結果。
+
+根代理重採`deckv2001`：152次／48638B唯讀、helper已驗且關閉。pool仍為原八張，current Deck0的完整raw slots為`[49,4,41,106,52,206,7,0]`、strategy0／turn0。raw八槽與原生getter壓縮後七張Card分開保存；這次只是前七張按畫面順序存入，非最佳牌序或配隊推薦，也不使八張總136能部署於124。
+
+[NativeRogStateV2](native-rog-state-v2.md)只為零槽新跑兩配置四格，共八次原RogGet往返與八對query checkpoint，沒有重跑或重標v1六種response套件。另以這份真實已保存cache作[匿名衍生fixture bridge](../evidence/rog-deckv2-real-bridge-20261031.json)：完整必要私有原值→原writer／parser→assignment／resolve，保留raw8並解析七卡、無兵法；accept/query重播一致。Message成功wrapper與Deck匿名名字由caller明示提供，沒有攔截或認證真serverbody，`server_response_received_verified=False`。
+
+成本直接對已assignment狀態的原getter七卡vector呼叫`ConfigManager.calcCost`，得到119，逐卡原getter合計相同，與056的119/124吻合。此無裝備案例的成本運算未讀Common body／guard，沒有手填成本表，也沒有因此通過完整Common Load、全部成本分支或實機RoleExp等價。Card十四欄及匿名UID後的0..3b來源byte私下回查相等；3a數值、兩日期／opaque／未知scalar／Deck私有欄及body／其hash不公開。尾四bytes不回填，wire60不冒稱live64全等。
+
+原NativeRogContext仍嚴格綁v1 decoder／layout來源，不自動接v2；其50／18800／124維持有源條件子域。這批止於前戰保存狀態與離線bridge，完整初始化、對局保留驗證及跨層server轉移仍待各自證據；後續戰鬥、scene error與posthoc另立批次，不能併入本次驗收。
 
 ## 另一條線：稍後Replay只做wire codec
 
