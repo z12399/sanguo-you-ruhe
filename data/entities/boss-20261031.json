@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "kind": "entities",
+  "records": [
+    {
+      "id": "mode:boss",
+      "entity_type": "mode",
+      "name": "魔王入侵（包內模式候選）",
+      "official_id": null,
+      "claims": [
+        "claim:boss-packaged:open-record-20261031",
+        "claim:boss-packaged:daily-event-20261031",
+        "claim:boss-packaged:help-20261031",
+        "claim:boss-packaged:ui-templates-20261031",
+        "claim:boss-ui-20261031:entry-level-gate-text",
+        "claim:boss-ui-20261031:level10-status-panel",
+        "claim:boss-ui-20261031:unexpanded-open-level-message",
+        "claim:boss-ui-20261031:unexpanded-open-level-number",
+        "claim:boss-ui-20261031:trial-20-meaning",
+        "claim:boss-ui-20261031:round-reward-explanation-text",
+        "claim:boss-ui-20261031:weekly-reward-explanation-text",
+        "claim:boss-ui-20261031:weekly-reward-table",
+        "claim:boss-ui-20261031:round-reward-table",
+        "claim:boss-ui-20261031:control-attempts-ui-result",
+        "claim:boss-ui-20261031:previous-review-empty-visible-list",
+        "claim:boss-ui-20261031:reward-icon-formal-names",
+        "claim:boss-ui-20261031:help-01-round-schedule-text",
+        "claim:boss-ui-20261031:help-02-shared-health-text",
+        "claim:boss-ui-20261031:help-03-score-and-bonus-text",
+        "claim:boss-ui-20261031:help-04-kill-reward-text",
+        "claim:boss-ui-20261031:help-05-weekly-ranking-text"
+      ],
+      "relations": [
+        {
+          "relation": "has_packaged_boss_candidate",
+          "target_id": "general:boss-packaged:zhugeguo"
+        },
+        {
+          "relation": "has_packaged_boss_candidate",
+          "target_id": "general:boss-packaged:wangping"
+        },
+        {
+          "relation": "has_packaged_boss_candidate",
+          "target_id": "general:boss-packaged:huaman"
+        },
+        {
+          "relation": "has_packaged_boss_candidate",
+          "target_id": "general:boss-packaged:xinxianying"
+        },
+        {
+          "relation": "has_packaged_boss_candidate",
+          "target_id": "general:boss-packaged:fazheng"
+        },
+        {
+          "relation": "has_packaged_boss_candidate",
+          "target_id": "general:boss-packaged:caozhi"
+        }
+      ]
+    },
+    {
+      "id": "mode:guild-boss",
+      "entity_type": "mode",
+      "name": "軍團邪神（包內模式候選）",
+      "official_id": null,
+      "claims": [
+        "claim:boss-packaged:guild-event-20261031",
+        "claim:boss-packaged:guild-ui-templates-20261031",
+        "claim:boss-ui-20261031:guild-entry-membership-message",
+        "claim:boss-ui-20261031:help-06-guild-ranking-text",
+        "claim:boss-ui-20261031:help-07-guild-kill-reward-limit-text"
+      ],
+      "relations": [
+        {
+          "relation": "has_packaged_boss_candidate",
+          "target_id": "general:boss-packaged:dongbai"
+        },
+        {
+          "relation": "has_packaged_boss_candidate",
+          "target_id": "general:boss-packaged:zhangliao"
+        }
+      ]
+    },
+    {
+      "id": "general:boss-packaged:zhugeguo",
+      "entity_type": "general",
+      "name": "魔*諸葛果（包內魔王候選）",
+      "official_id": null,
+      "claims": [
+        "claim:boss-packaged:zhugeguo-boss-info-20261031",
+        "claim:boss-packaged:zhugeguo-card-records-20261031"
+      ],
+      "relations": [
+        {
+          "relation": "appears_in_packaged_mode",
+          "target_id": "mode:boss"
+        }
+      ]
+    },
+    {
+      "id": "general:boss-packaged:wangping",
+      "entity_type": "general",
+      "name": "魔*王平（包內魔王候選）",
+      "official_id": null,
+      "claims": [
+        "claim:boss-packaged:wangping-boss-info-20261031",
+        "claim:boss-packaged:wangping-card-records-20261031"
+      ],
+      "relations": [
+        {
+          "relation": "appears_in_packaged_mode",
+          "target_id": "mode:boss"
+        }
+      ]
+    },
+    {
+      "id": "general:boss-packaged:huaman",
+      "entity_type": "general",
+      "name": "魔*花曼（包內魔王候選）",
+      "official_id": null,
+      "claims": [
+        "claim:boss-packaged:huaman-boss-info-20261031",
+        "claim:boss-packaged:huaman-card-records-20261031"
+      ],
+      "relations": [
+        {
+          "relation": "appears_in_packaged_mode",
+          "target_id": "mode:boss"
+        }
+      ]
+    },
+    {
+      "id": "general:boss-packaged:xinxianying",
+      "entity_type": "general",
+      "name": "魔*辛憲英（包內魔王候選）",
+      "official_id": null,
+      "claims": [
+        "claim:boss-packaged:xinxianying-boss-info-20261031",
+        "claim:boss-packaged:xinxianying-card-records-20261031"
+      ],
+      "relations": [
+        {
+          "relation": "appears_in_packaged_mode",
+          "target_id": "mode:boss"
+        }
+      ]
+    },
+    {
+      "id": "general:boss-packaged:fazheng",
+      "entity_type": "general",
+      "name": "魔*法正（包內魔王候選）",
+      "official_id": null,
+      "claims": [
+        "claim:boss-packaged:fazheng-boss-info-20261031",
+        "claim:boss-packaged:fazheng-card-records-20261031"
+      ],
+      "relations": [
+        {
+          "relation": "appears_in_packaged_mode",
+          "target_id": "mode:boss"
+        }
+      ]
+    },
+    {
+      "id": "general:boss-packaged:caozhi",
+      "entity_type": "general",
+      "name": "魔*曹植（包內魔王候選）",
+      "official_id": null,
+      "claims": [
+        "claim:boss-packaged:caozhi-boss-info-20261031",
+        "claim:boss-packaged:caozhi-card-records-20261031"
+      ],
+      "relations": [
+        {
+          "relation": "appears_in_packaged_mode",
+          "target_id": "mode:boss"
+        }
+      ]
+    },
+    {
+      "id": "general:boss-packaged:dongbai",
+      "entity_type": "general",
+      "name": "邪*董白（包內魔王候選）",
+      "official_id": null,
+      "claims": [
+        "claim:boss-packaged:dongbai-boss-info-20261031",
+        "claim:boss-packaged:dongbai-card-records-20261031"
+      ],
+      "relations": [
+        {
+          "relation": "appears_in_packaged_mode",
+          "target_id": "mode:guild-boss"
+        }
+      ]
+    },
+    {
+      "id": "general:boss-packaged:zhangliao",
+      "entity_type": "general",
+      "name": "邪*張遼（包內魔王候選）",
+      "official_id": null,
+      "claims": [
+        "claim:boss-packaged:zhangliao-boss-info-20261031",
+        "claim:boss-packaged:zhangliao-card-records-20261031"
+      ],
+      "relations": [
+        {
+          "relation": "appears_in_packaged_mode",
+          "target_id": "mode:guild-boss"
+        }
+      ]
+    }
+  ]
+}

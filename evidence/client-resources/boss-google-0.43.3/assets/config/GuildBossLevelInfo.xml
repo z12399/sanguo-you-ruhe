@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SpecialBossLevelInfo>
+	<BossInfoList>
+		<BossInfo id="1100" name="董白" limitTurn="40" baseHP="500000000" bossPos="0" effectParam = "3">
+			<SpecialForce id="0"/>
+			<SpecialForce id="2"/>
+			<Battle name="邪*董白" icon="585" level="80" HP="500000000" StrategyID = "1" StrategyLevel ="60" AI="7" effectParam = "3">
+				<Card id="585" level="80" star="5"/>
+			</Battle>
+		</BossInfo>
+		<BossInfo id="1101" name="张辽" limitTurn="40" baseHP="500000000" bossPos="0" effectParam = "3">
+			<SpecialForce id="1"/>
+			<SpecialForce id="3"/>
+			<Battle name="邪*张辽" icon="586" level="80" HP="500000000" StrategyID = "5" StrategyLevel ="60" AI="7" effectParam = "3">
+				<Card id="586" level="80" star="5"/>
+				<Card id="587" level="80" star="3"/>
+				<Card id="587" level="80" star="3"/>
+				<Card id="587" level="80" star="3"/>
+				<Card id="587" level="80" star="3"/>
+			</Battle>
+		</BossInfo>
+	</BossInfoList>
+	<SpecialLevels ptstrade="0" ranktrade="0">
+		<SpecialLevel maxfight="10" name="军团邪神活动" type="guildboss" starttime="0" endtime="166" eventdesc="每轮军团成员有10次挑战机会，每对邪神造成100点伤害获得1分。根据军团所有成员积分总和计算排名，按名次对军团全体成员发放奖励！" weekdesc="每天23点结算奖励！">
+			<BossLevel starttime="132" endtime="143" reborn="10" bossid="1100" />
+			<BossLevel starttime="156" endtime="167" reborn="10" bossid="1101" />
+			<FightTestPrice>
+				<FightTest price="0"/>
+				<FightTest price="0"/>
+				<FightTest price="0"/>
+				<FightTest price="25"/>
+				<FightTest price="25"/>
+				<FightTest price="25"/>
+				<FightTest price="25"/>
+				<FightTest price="25"/>
+				<FightTest price="25"/>
+				<FightTest price="25"/>
+				<FightTest price="25"/>
+				<FightTest price="25"/>
+				<FightTest price="25"/>
+				<FightTest price="25"/>
+				<FightTest price="25"/>
+				<FightTest price="25"/>
+				<FightTest price="25"/>
+				<FightTest price="25"/>
+				<FightTest price="25"/>
+				<FightTest price="25"/>
+			</FightTestPrice>
+			<!--boss击杀奖励-->
+			<SlayReward>
+				<Gold value="50000" />
+				<Contribute value="10"/>
+				<Token value="10" />
+				<Money value="100" />
+			</SlayReward>
+			<Reward>
+				<!--单轮排名奖励-->
+				<RankReward rankstart="1" rankend="1">
+					<Money value="600" />
+					<Contribute value="100"/>
+				</RankReward>
+				<RankReward rankstart="2" rankend="2">
+					<Money value="500" />
+					<Contribute value="80"/>
+				</RankReward>
+				<RankReward rankstart="3" rankend="3">
+					<Money value="400" />
+					<Contribute value="60"/>
+				</RankReward>
+				<RankReward rankstart="4" rankend="4">
+					<Money value="300" />
+					<Contribute value="50"/>
+				</RankReward>
+				<RankReward rankstart="5" rankend="5">
+					<Money value="250" />
+					<Contribute value="40"/>
+				</RankReward>
+				<RankReward rankstart="6" rankend="6">
+					<Money value="200" />
+					<Inscription id="0" value="5"/>
+				</RankReward>
+				<RankReward rankstart="7" rankend="7">
+					<Money value="150" />
+					<Inscription id="0" value="4"/>
+				</RankReward>
+				<RankReward rankstart="8" rankend="8">
+					<Money value="100" />
+					<Inscription id="0" value="3"/>
+				</RankReward>
+				<RankReward rankstart="9" rankend="9">
+					<Money value="80" />
+					<Inscription id="0" value="2"/>
+				</RankReward>
+				<RankReward rankstart="10" rankend="10">
+					<Money value="60" />
+					<Inscription id="0" value="1"/>
+				</RankReward>
+				<RankReward rankstart="11" rankend="20">
+					<Money value="40" />
+					<Inscription id="0" value="1"/>
+				</RankReward>
+				<!--积分奖励-->
+				<PtsReward pts="10000">
+					<Token value="5" />
+					<Gold value="20000" />
+				</PtsReward>
+				<PtsReward pts="50000">
+					<Token value="5" />
+					<Gold value="30000" />
+				</PtsReward>
+				<PtsReward pts="100000">
+					<Token value="5" />
+					<Gold value="40000" />
+				</PtsReward>
+				<PtsReward pts="250000">
+					<Token value="5" />
+					<Gold value="50000" />
+				</PtsReward>
+				<PtsReward pts="500000">
+					<Token value="5" />
+					<Gold value="60000" />
+				</PtsReward>
+				<PtsReward pts="750000">
+					<Token value="5" />
+					<Gold value="70000" />
+				</PtsReward>
+				<PtsReward pts="1000000">
+					<Token value="5" />
+					<Gold value="80000" />
+				</PtsReward>
+			</Reward>
+		</SpecialLevel>
+	</SpecialLevels>
+</SpecialBossLevelInfo>

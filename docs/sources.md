@@ -2,7 +2,7 @@
 
 取得日期：2026-10-31（Asia/Taipei）。來源按批次保存在 `data/sources/`，支持的欄位斷言在 `data/claims/`；下表為初始公開調查來源，後續快照批次列於文末。
 
-初始調查9個來源、10項 Reported 資訊；加入新將、地牢及兩批本機客戶端資源後，加入2026-10-31國際服UI與普通戰報後，總計46個來源、75項欄位斷言（71 Reported、4 Unknown），另有29項 Unknown 規則與2項實戰觀測。來源被收錄不代表文中每一項資訊已驗證；官方商店、包內描述與實戰結算證據分開處理。
+初始調查9個來源、10項Reported資訊；加入新將、地牢、客戶端快照、國際服UI與普通戰報及魔王批次後，總計80個來源、119項欄位斷言（112 Reported、7 Unknown），另有29項Unknown規則與2項實戰觀測。來源被收錄不代表文中每一項資訊已驗證；官方商店、包內描述與實戰結算證據分開處理。
 
 | 來源 ID | 連結 | 類型 |
 | --- | --- | --- |
@@ -57,3 +57,12 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 - `data/sources/campaign-baselines-20261031.json`：7來源，支持`data/observations/campaign-baselines-20261031.json`的2場獨立普通劇情重打。B錄到開戰至結算，C另含升級及返圖；角色等級／生命不同，不當同條件控制實驗。登入截圖被兩批分別作上下文引用，來源記錄數不是唯一原檔數。
 
 圖鑑文字與教學說明維持Reported，戰報只記可見事件及保守偏序；沒有規則升為Verified。原始媒體含識別只留本機，Git來源記錄位置與SHA；未把後拍截圖拼進影片。候選A只錄到戰前，不計實戰。逐項取得時間、限制與雜湊見JSON，採集流程及缺口見[本輪紀錄](international-session-20261031.md)和[收據](../evidence/international-session-20261031.json)。
+
+## 2026-10-31魔王資料
+
+- `data/sources/boss-packaged-20261031.json`：8來源，支持24項Reported斷言及10個候選實體。四份新凍結XML為CommonConfig、SpecialBossLevelInfo、GuildBossLevelInfo與GuildConfig，另引用既有CardBaseInfo、CardSkill、help與TextStrings。六類魔王共12個BossInfo變體；另存兩類邪神，不混用模式。10筆主卡記錄及44個唯一技能引用保留原節點；[八個魔王主卡ID的36筆Skills_5文字](boss-skills-0433.md)另供閱讀。
+- `data/sources/boss-ui-20261031.json`：現行國際客戶端登入／入口上下文、Lv10魔*曹植頁、周總與本輪獎表、各灰色按鈕嘗試及軍團邪神入口提示；另引用同日早一批活動說明七條。來源記錄數含不同批次對同一原圖的上下文引用，不等於唯一原檔數。
+
+新XML取自Google鏡像base APK0.43.3／102，與TapTap指定member逐bytes相同；原兩批九份XML與manifest未改。新目錄透過`.gitattributes`停用XML換行轉換，完整來源與信任界線見[包內說明](boss-packaged-0433.md)及[manifest](../evidence/client-resources/boss-google-0.43.3/manifest.json)。它們不代表0.43.3.18熱更新或現行伺服端配置。
+
+現行UI說明與獎勵表只記Reported，沒有魔王戰鬥觀測。外門顯示10級開放，Lv10能進入內頁，開戰提示卻停在未填值的「%d」；不以包內boss=30填補實測缺口。特殊卡區域被提示遮擋，部分獎勵道具只有圖示，未自行補名字或ID。[魔王總覽](boss.md)與[採集收據](../evidence/boss-collection-20261031.json)記錄本輪80張新畫面、免費升級及所有限制；原圖含識別，只保留本機。

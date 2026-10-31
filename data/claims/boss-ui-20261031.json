@@ -1,0 +1,1052 @@
+{
+  "schema_version": "1.0",
+  "kind": "claims",
+  "records": [
+    {
+      "id": "claim:boss-ui-20261031:entry-level-gate-text",
+      "subject_id": "mode:boss",
+      "field": "ui_boss_entry_level_gate_reported_text",
+      "value": "10級 開放",
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:entry-level-gate-004"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "boss_entry"
+      },
+      "observed_at": "2026-10-31T11:22:45+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "Lv5研究角色由主頁點「魔王」後的當次外部入口提示；只支持UI原文「10級 開放」，未確認10級後能否進入、其他條件、子功能、模式規則或實際戰鬥。本次UI10不替代或覆寫另一包內boss30候選；來源版本與入口層級不同，兩者關聯未知，不將其登記為已證衝突。等級與主頁入口上下文另見source:boss-ui-20261031:home-entry-context-003，顯示版本及伺服器上下文另見source:boss-ui-20261031:login-context-002。APK版本0.43.3／102與顯示版0.43.3.18分開記錄；原圖與manifest不改，原始媒體僅本機保留，不轉錄帳號、角色名、ID或他人跑馬燈識別。沒有規則提升為Verified，未新增魔王實戰observations。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:level10-status-panel",
+      "subject_id": "mode:boss",
+      "field": "ui_boss_status_panel_context",
+      "value": {
+        "protagonist_level_context": 10,
+        "protagonist_level_context_source_id": "source:boss-ui-20261031:level10-home-017",
+        "page_title": "魔王入侵",
+        "boss_name_core": "曹植",
+        "boss_name_prefix": "魔",
+        "round_limit_display": "40",
+        "remaining_challenges_display": "10",
+        "ranking_display": "未參加活動",
+        "score_display": "0",
+        "historical_high_score_display": "0",
+        "total_damage_display": "0",
+        "countdown_samples": [
+          {
+            "source_id": "source:boss-ui-20261031:level10-status-entry-018",
+            "text": "3:03:58 後結束"
+          },
+          {
+            "source_id": "source:boss-ui-20261031:status-019",
+            "text": "3:03:19 後結束"
+          }
+        ],
+        "controls_visible": [
+          "陣容",
+          "試打(20)",
+          "挑戰"
+        ],
+        "controls_appearance": "灰色呈現"
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:level10-home-017",
+        "source:boss-ui-20261031:level10-status-entry-018",
+        "source:boss-ui-20261031:status-019"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "boss"
+      },
+      "observed_at": "2026-10-31T11:56:43+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "017提供Lv10主頁上下文，018與019提供狀態頁；曹植名稱旁有裝飾分隔符，不將該符號補成官方ID。灰色外觀不等於已證停用。狀態頁可到達不代表試打或挑戰可執行，未抄錄被提示遮擋的特殊卡完整名單或禁用卡內容。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:unexpanded-open-level-message",
+      "subject_id": "mode:boss",
+      "field": "ui_boss_unexpanded_open_level_message",
+      "value": "魔王活動 %d 級開放",
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:level10-status-entry-018",
+        "source:boss-ui-20261031:status-019"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "boss"
+      },
+      "observed_at": "2026-10-31T11:56:43+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "018及019再次擷取均可見未代入的%d字面；不將%d填成10或30，也不把提示自行解讀為可用等級。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:unexpanded-open-level-number",
+      "subject_id": "mode:boss",
+      "field": "ui_boss_unexpanded_open_level_numeric_value",
+      "value": null,
+      "status": "Unknown",
+      "source_ids": [
+        "source:boss-ui-20261031:level10-status-entry-018",
+        "source:boss-ui-20261031:status-019"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "boss"
+      },
+      "observed_at": "2026-10-31T11:56:43+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "未知的是%d提示應代入何數，不否定004已觀測的外門「10級 開放」。包內event10與boss30的層級關聯仍未知，未登記實證衝突。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:trial-20-meaning",
+      "subject_id": "mode:boss",
+      "field": "ui_boss_trial_button_parenthesized_20_meaning",
+      "value": null,
+      "status": "Unknown",
+      "source_ids": [
+        "source:boss-ui-20261031:level10-status-entry-018",
+        "source:boss-ui-20261031:status-019",
+        "source:boss-ui-20261031:trial-attempt-033"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "boss"
+      },
+      "observed_at": "2026-10-31T12:04:36+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "按鈕可讀「試打(20)」，括號20的含義未知；不填費用、剩餘次數、倒數或挑戰次數。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:round-reward-explanation-text",
+      "subject_id": "mode:boss",
+      "field": "ui_boss_round_reward_explanation_text",
+      "value": "每輪活動玩家有10次挑戰魔王機會，每對魔王造成100點傷害獲得1分。上場卡組每存在一張對應的特殊卡牌，都可獲得積分額外加成!",
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:round-rewards-top-028"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "boss_rewards"
+      },
+      "observed_at": "2026-10-31T12:01:24+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "本輪獎勵頁原文合併換行；未核實100傷害計分的取整、特殊卡加成比例或疊加方式，也未證明可累領各門檻。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:weekly-reward-explanation-text",
+      "subject_id": "mode:boss",
+      "field": "ui_boss_weekly_reward_explanation_text",
+      "value": "每周六24點根據玩家所有魔王戰積分總和排名發放單服獎勵!",
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:weekly-rewards-top-020"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "boss_rewards"
+      },
+      "observed_at": "2026-10-31T11:57:22+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "020實際為周總獎勵頂部而非獨立規則正文；周六24點保持UI原詞，不補伺服器時區或實際發放時間。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:weekly-reward-table",
+      "subject_id": "mode:boss",
+      "field": "ui_boss_weekly_rank_reward_rows",
+      "value": {
+        "page_title": "周總獎勵",
+        "reward_icons_in_display_order": [
+          {
+            "icon_ref": "orange_black_round_token",
+            "visual_description": "橙黑圓幣形圖示",
+            "displayed_name": null
+          },
+          {
+            "icon_ref": "gold_ingot_shape",
+            "visual_description": "金色元寶形圖示",
+            "displayed_name": null
+          }
+        ],
+        "rows": [
+          {
+            "rank_label": "第1名",
+            "rank_from": 1,
+            "rank_to": 1,
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "20000"
+              },
+              {
+                "icon_ref": "gold_ingot_shape",
+                "amount_display": "4000"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:weekly-rewards-top-020"
+            ]
+          },
+          {
+            "rank_label": "第2名",
+            "rank_from": 2,
+            "rank_to": 2,
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "10000"
+              },
+              {
+                "icon_ref": "gold_ingot_shape",
+                "amount_display": "3000"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:weekly-rewards-top-020"
+            ]
+          },
+          {
+            "rank_label": "第3名",
+            "rank_from": 3,
+            "rank_to": 3,
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "6000"
+              },
+              {
+                "icon_ref": "gold_ingot_shape",
+                "amount_display": "2000"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:weekly-rewards-top-020"
+            ]
+          },
+          {
+            "rank_label": "第4名",
+            "rank_from": 4,
+            "rank_to": 4,
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "4000"
+              },
+              {
+                "icon_ref": "gold_ingot_shape",
+                "amount_display": "1500"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:weekly-rewards-3-5-021"
+            ]
+          },
+          {
+            "rank_label": "第5名",
+            "rank_from": 5,
+            "rank_to": 5,
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "3000"
+              },
+              {
+                "icon_ref": "gold_ingot_shape",
+                "amount_display": "1200"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:weekly-rewards-3-5-021"
+            ]
+          },
+          {
+            "rank_label": "第6名",
+            "rank_from": 6,
+            "rank_to": 6,
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "2000"
+              },
+              {
+                "icon_ref": "gold_ingot_shape",
+                "amount_display": "1000"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:weekly-rewards-6-8-022"
+            ]
+          },
+          {
+            "rank_label": "第7名",
+            "rank_from": 7,
+            "rank_to": 7,
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "1500"
+              },
+              {
+                "icon_ref": "gold_ingot_shape",
+                "amount_display": "800"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:weekly-rewards-6-8-022"
+            ]
+          },
+          {
+            "rank_label": "第8名",
+            "rank_from": 8,
+            "rank_to": 8,
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "1200"
+              },
+              {
+                "icon_ref": "gold_ingot_shape",
+                "amount_display": "600"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:weekly-rewards-8-10-023"
+            ]
+          },
+          {
+            "rank_label": "第9名",
+            "rank_from": 9,
+            "rank_to": 9,
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "1000"
+              },
+              {
+                "icon_ref": "gold_ingot_shape",
+                "amount_display": "500"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:weekly-rewards-8-10-023"
+            ]
+          },
+          {
+            "rank_label": "第10名",
+            "rank_from": 10,
+            "rank_to": 10,
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "800"
+              },
+              {
+                "icon_ref": "gold_ingot_shape",
+                "amount_display": "400"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:weekly-rewards-8-10-023"
+            ]
+          },
+          {
+            "rank_label": "11到20名",
+            "rank_from": 11,
+            "rank_to": 20,
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "700"
+              },
+              {
+                "icon_ref": "gold_ingot_shape",
+                "amount_display": "300"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:weekly-rewards-10-30-024"
+            ]
+          },
+          {
+            "rank_label": "21到30名",
+            "rank_from": 21,
+            "rank_to": 30,
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "600"
+              },
+              {
+                "icon_ref": "gold_ingot_shape",
+                "amount_display": "250"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:weekly-rewards-10-30-024"
+            ]
+          },
+          {
+            "rank_label": "31到40名",
+            "rank_from": 31,
+            "rank_to": 40,
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "500"
+              },
+              {
+                "icon_ref": "gold_ingot_shape",
+                "amount_display": "200"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:weekly-rewards-31-100-026"
+            ]
+          },
+          {
+            "rank_label": "41到50名",
+            "rank_from": 41,
+            "rank_to": 50,
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "400"
+              },
+              {
+                "icon_ref": "gold_ingot_shape",
+                "amount_display": "150"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:weekly-rewards-31-100-026"
+            ]
+          },
+          {
+            "rank_label": "51到100名",
+            "rank_from": 51,
+            "rank_to": 100,
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "300"
+              },
+              {
+                "icon_ref": "gold_ingot_shape",
+                "amount_display": "100"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:weekly-rewards-31-100-026"
+            ]
+          }
+        ],
+        "visible_rank_band_count": 15,
+        "rewards_received_verified": false,
+        "unseen_rank_bands": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:weekly-rewards-top-020",
+        "source:boss-ui-20261031:weekly-rewards-3-5-021",
+        "source:boss-ui-20261031:weekly-rewards-6-8-022",
+        "source:boss-ui-20261031:weekly-rewards-8-10-023",
+        "source:boss-ui-20261031:weekly-rewards-10-30-024",
+        "source:boss-ui-20261031:weekly-rewards-31-100-026"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "boss_rewards"
+      },
+      "observed_at": "2026-10-31T12:00:00+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "15個階梯逐列照錄，數量字串對應原圖X數字，圖示未獲tooltip正式名稱。026與027只是表內容重複，原檔因其他畫面內容不同而hash不同；不增加階梯或外推第100名以後獎勵。未觀測獎勵已發放或領取。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:round-reward-table",
+      "subject_id": "mode:boss",
+      "field": "ui_boss_round_score_reward_rows",
+      "value": {
+        "page_title": "本輪獎勵",
+        "reward_icons_in_display_order": [
+          {
+            "icon_ref": "orange_black_round_token",
+            "visual_description": "橙黑圓幣形圖示",
+            "displayed_name": null
+          },
+          {
+            "icon_ref": "red_gem_hundun",
+            "visual_description": "紅色寶石形圖示",
+            "displayed_label": "混沌"
+          }
+        ],
+        "rows": [
+          {
+            "threshold_label": "積分500",
+            "threshold_score_display": "500",
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "10"
+              },
+              {
+                "icon_ref": "red_gem_hundun",
+                "displayed_label": "混沌",
+                "amount_display": "2"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:round-rewards-top-028"
+            ]
+          },
+          {
+            "threshold_label": "積分1000",
+            "threshold_score_display": "1000",
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "15"
+              },
+              {
+                "icon_ref": "red_gem_hundun",
+                "displayed_label": "混沌",
+                "amount_display": "2"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:round-rewards-top-028"
+            ]
+          },
+          {
+            "threshold_label": "積分2000",
+            "threshold_score_display": "2000",
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "20"
+              },
+              {
+                "icon_ref": "red_gem_hundun",
+                "displayed_label": "混沌",
+                "amount_display": "2"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:round-rewards-top-028"
+            ]
+          },
+          {
+            "threshold_label": "積分5000",
+            "threshold_score_display": "5000",
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "25"
+              },
+              {
+                "icon_ref": "red_gem_hundun",
+                "displayed_label": "混沌",
+                "amount_display": "2"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:round-rewards-2000-10000-029"
+            ]
+          },
+          {
+            "threshold_label": "積分10000",
+            "threshold_score_display": "10000",
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "30"
+              },
+              {
+                "icon_ref": "red_gem_hundun",
+                "displayed_label": "混沌",
+                "amount_display": "2"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:round-rewards-2000-10000-029"
+            ]
+          },
+          {
+            "threshold_label": "積分20000",
+            "threshold_score_display": "20000",
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "35"
+              },
+              {
+                "icon_ref": "red_gem_hundun",
+                "displayed_label": "混沌",
+                "amount_display": "2"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:round-rewards-20000-30000-030"
+            ]
+          },
+          {
+            "threshold_label": "積分30000",
+            "threshold_score_display": "30000",
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "40"
+              },
+              {
+                "icon_ref": "red_gem_hundun",
+                "displayed_label": "混沌",
+                "amount_display": "2"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:round-rewards-20000-30000-030"
+            ]
+          },
+          {
+            "threshold_label": "積分50000",
+            "threshold_score_display": "50000",
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "45"
+              },
+              {
+                "icon_ref": "red_gem_hundun",
+                "displayed_label": "混沌",
+                "amount_display": "2"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:round-rewards-50000-100000-031"
+            ]
+          },
+          {
+            "threshold_label": "積分70000",
+            "threshold_score_display": "70000",
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "50"
+              },
+              {
+                "icon_ref": "red_gem_hundun",
+                "displayed_label": "混沌",
+                "amount_display": "2"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:round-rewards-50000-100000-031"
+            ]
+          },
+          {
+            "threshold_label": "積分100000",
+            "threshold_score_display": "100000",
+            "rewards": [
+              {
+                "icon_ref": "orange_black_round_token",
+                "amount_display": "50"
+              },
+              {
+                "icon_ref": "red_gem_hundun",
+                "displayed_label": "混沌",
+                "amount_display": "2"
+              }
+            ],
+            "evidence_source_ids": [
+              "source:boss-ui-20261031:round-rewards-50000-100000-031"
+            ]
+          }
+        ],
+        "visible_threshold_count": 10,
+        "rewards_received_verified": false,
+        "threshold_cumulative_collection_verified": false,
+        "unseen_thresholds": null
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:round-rewards-top-028",
+        "source:boss-ui-20261031:round-rewards-2000-10000-029",
+        "source:boss-ui-20261031:round-rewards-20000-30000-030",
+        "source:boss-ui-20261031:round-rewards-50000-100000-031"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "boss_rewards"
+      },
+      "observed_at": "2026-10-31T12:02:22+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "10個門檻逐列照錄；紅色寶石只保留明示「混沌」標籤，不自行加物品ID。未驗證達標判定、是否累領或已實得，未外推100000以上門檻。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:control-attempts-ui-result",
+      "subject_id": "mode:boss",
+      "field": "ui_boss_normal_control_attempt_visible_results",
+      "value": {
+        "operator_record_origin": "本輪主代理正常UI操作紀錄",
+        "before_source_id": "source:boss-ui-20261031:status-return-032",
+        "attempts": [
+          {
+            "target_text": "試打(20)",
+            "tap_position": [
+              540,
+              1467
+            ],
+            "after_source_id": "source:boss-ui-20261031:trial-attempt-033"
+          },
+          {
+            "target_text": "挑戰",
+            "tap_position": [
+              850,
+              1467
+            ],
+            "after_source_id": "source:boss-ui-20261031:challenge-attempt-034"
+          },
+          {
+            "target_text": "陣容",
+            "tap_position": [
+              235,
+              1467
+            ],
+            "after_source_id": "source:boss-ui-20261031:formation-attempt-035"
+          },
+          {
+            "target_description": "曹植頭像",
+            "tap_position": [
+              260,
+              1090
+            ],
+            "after_source_id": "source:boss-ui-20261031:portrait-attempt-036"
+          }
+        ],
+        "reviewed_after_captures_page_title": "魔王入侵",
+        "unexpanded_message_still_visible": "魔王活動 %d 級開放",
+        "remaining_challenges_display": "10",
+        "score_display": "0",
+        "total_damage_display": "0",
+        "new_page_or_battle_seen_in_reviewed_after_captures": false
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:status-return-032",
+        "source:boss-ui-20261031:trial-attempt-033",
+        "source:boss-ui-20261031:challenge-attempt-034",
+        "source:boss-ui-20261031:formation-attempt-035",
+        "source:boss-ui-20261031:portrait-attempt-036"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "boss"
+      },
+      "observed_at": "2026-10-31T12:05:07+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "座標與點擊目標來自主代理操作紀錄，PNG只支持操作後所見狀態；倒數及跑馬燈在變，不稱圖像或bytes完全相同。僅記這輪四次操作後未見新頁／戰鬥，不判斷控制必定停用、後端無請求或永久無法進入。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:previous-review-empty-visible-list",
+      "subject_id": "mode:boss",
+      "field": "ui_boss_previous_review_visible_list",
+      "value": {
+        "operator_selected_control": "上期回顧",
+        "page_title": "周總排行",
+        "other_control_text": "本輪排行",
+        "visible_list_entries_in_reviewed_captures": 0,
+        "capture_interval_seconds": 11
+      },
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:previous-review-037",
+        "source:boss-ui-20261031:previous-review-later-038"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "boss_review"
+      },
+      "observed_at": "2026-10-31T12:05:27+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "兩張樣本的排行列表區可見空白；未確認載入是否完成，不能據此推斷無參加者、所有玩家零分或服務端沒有資料。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:guild-entry-membership-message",
+      "subject_id": "mode:guild-boss",
+      "field": "ui_guild_boss_entry_membership_reported_text",
+      "value": "你還沒有加入軍團",
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:guild-entry-message-039"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "guild_boss"
+      },
+      "observed_at": "2026-10-31T12:05:39+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "點軍團邪神後的當次提示，未加入軍團、未進入邪神；不把文字提升為所有帳號的完整進入規則。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:reward-icon-formal-names",
+      "subject_id": "mode:boss",
+      "field": "ui_boss_orange_token_and_gold_ingot_formal_names",
+      "value": null,
+      "status": "Unknown",
+      "source_ids": [
+        "source:boss-ui-20261031:weekly-rewards-top-020",
+        "source:boss-ui-20261031:weekly-icon-attempt-041"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "boss_rewards"
+      },
+      "observed_at": "2026-10-31T12:06:02+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "周總獎勵只有橙黑圓幣形、金色元寶形圖示，未獲正式名稱tooltip。041為主代理點橙黑圓幣形圖示後的擷取，仍未見tooltip；040誤點「獎品」文字，不算點中圖示。金色圖示沒有已成功取得名稱的tooltip證據，不以外觀或包內配置替代UI識別。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:help-01-round-schedule-text",
+      "subject_id": "mode:boss",
+      "field": "ui_help_boss_round_schedule_reported_text",
+      "value": "周一至周六每天有2輪魔王活動",
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:help-earlier-125"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "help"
+      },
+      "observed_at": "2026-10-31T10:03:05+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "只轉錄同日較早Lv5流程的125活動說明中「魔王入侵」七條之對應一條，合併換行並保留「周」「在于」及「上場存指定卡牌時」等原用字；不收同圖最強王者。可能是較舊內建說明，未當現行排程、共享血量、計分公式、加成政策或實際發放的驗證。取得時間為原manifest 10:03:05+08:00，不冒充本輪Lv10新拍。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:help-02-shared-health-text",
+      "subject_id": "mode:boss",
+      "field": "ui_help_boss_shared_health_reported_text",
+      "value": "魔王血量對全服玩家共享",
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:help-earlier-125"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "help"
+      },
+      "observed_at": "2026-10-31T10:03:05+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "只轉錄同日較早Lv5流程的125活動說明中「魔王入侵」七條之對應一條，合併換行並保留「周」「在于」及「上場存指定卡牌時」等原用字；不收同圖最強王者。可能是較舊內建說明，未當現行排程、共享血量、計分公式、加成政策或實際發放的驗證。取得時間為原manifest 10:03:05+08:00，不冒充本輪Lv10新拍。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:help-03-score-and-bonus-text",
+      "subject_id": "mode:boss",
+      "field": "ui_help_boss_score_and_bonus_reported_text",
+      "value": "每輪活動玩家有10次挑戰機會，每對魔王造成100點傷害就獲得1分，上場存指定卡牌時，會獲得積分額外加成",
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:help-earlier-125"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "help"
+      },
+      "observed_at": "2026-10-31T10:03:05+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "只轉錄同日較早Lv5流程的125活動說明中「魔王入侵」七條之對應一條，合併換行並保留「周」「在于」及「上場存指定卡牌時」等原用字；不收同圖最強王者。可能是較舊內建說明，未當現行排程、共享血量、計分公式、加成政策或實際發放的驗證。取得時間為原manifest 10:03:05+08:00，不冒充本輪Lv10新拍。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:help-04-kill-reward-text",
+      "subject_id": "mode:boss",
+      "field": "ui_help_boss_kill_reward_reported_text",
+      "value": "魔王每次被殺死，所有參與玩家都會獲得擊殺獎勵",
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:help-earlier-125"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "help"
+      },
+      "observed_at": "2026-10-31T10:03:05+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "只轉錄同日較早Lv5流程的125活動說明中「魔王入侵」七條之對應一條，合併換行並保留「周」「在于」及「上場存指定卡牌時」等原用字；不收同圖最強王者。可能是較舊內建說明，未當現行排程、共享血量、計分公式、加成政策或實際發放的驗證。取得時間為原manifest 10:03:05+08:00，不冒充本輪Lv10新拍。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:help-05-weekly-ranking-text",
+      "subject_id": "mode:boss",
+      "field": "ui_help_boss_weekly_ranking_reported_text",
+      "value": "周六24點根據玩家本周魔王戰積分總和計算周排名，根據名次發放獎勵",
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:help-earlier-125"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "help"
+      },
+      "observed_at": "2026-10-31T10:03:05+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "只轉錄同日較早Lv5流程的125活動說明中「魔王入侵」七條之對應一條，合併換行並保留「周」「在于」及「上場存指定卡牌時」等原用字；不收同圖最強王者。可能是較舊內建說明，未當現行排程、共享血量、計分公式、加成政策或實際發放的驗證。取得時間為原manifest 10:03:05+08:00，不冒充本輪Lv10新拍。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:help-06-guild-ranking-text",
+      "subject_id": "mode:guild-boss",
+      "field": "ui_help_guild_boss_ranking_reported_text",
+      "value": "軍團邪神玩法與魔王入侵類似，差別在于根據軍團成員總積分來排名",
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:help-earlier-125"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "help"
+      },
+      "observed_at": "2026-10-31T10:03:05+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "只轉錄同日較早Lv5流程的125活動說明中「魔王入侵」七條之對應一條，合併換行並保留「周」「在于」及「上場存指定卡牌時」等原用字；不收同圖最強王者。可能是較舊內建說明，未當現行排程、共享血量、計分公式、加成政策或實際發放的驗證。取得時間為原manifest 10:03:05+08:00，不冒充本輪Lv10新拍。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    },
+    {
+      "id": "claim:boss-ui-20261031:help-07-guild-kill-reward-limit-text",
+      "subject_id": "mode:guild-boss",
+      "field": "ui_help_guild_boss_kill_reward_limit_reported_text",
+      "value": "軍團邪神最多發放30次擊殺獎勵",
+      "status": "Reported",
+      "source_ids": [
+        "source:boss-ui-20261031:help-earlier-125"
+      ],
+      "scope": {
+        "platform": "android",
+        "release": "0.43.3.18",
+        "server": "116區擒孟達",
+        "mode": "help"
+      },
+      "observed_at": "2026-10-31T10:03:05+08:00",
+      "verification": {
+        "method": null,
+        "evidence_ids": []
+      },
+      "conflicts_with": [],
+      "notes": "只轉錄同日較早Lv5流程的125活動說明中「魔王入侵」七條之對應一條，合併換行並保留「周」「在于」及「上場存指定卡牌時」等原用字；不收同圖最強王者。可能是較舊內建說明，未當現行排程、共享血量、計分公式、加成政策或實際發放的驗證。取得時間為原manifest 10:03:05+08:00，不冒充本輪Lv10新拍。 只記當次可見UI或說明文字，全部不是公式、排程、獎勵發放或戰鬥機制Verified；未新增魔王實戰observations。原圖可能含識別，只留本機，不轉錄帳號、角色名、ID或跑馬燈玩家名稱。APK0.43.3／102與顯示版0.43.3.18分開，伺服器規則版本未知。"
+    }
+  ]
+}
