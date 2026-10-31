@@ -1,0 +1,22 @@
+{
+  "kind": "root_record_of_independent_reviewed_C206_receiver_wording_clarification",
+  "written_at_utc": "2026-10-31T19:12:39.599859+00:00",
+  "reviewer": "runtime_mechanics",
+  "review_source": "direct collaboration message in this task; separate final integration peer will bind the resulting bytes",
+  "prior_file": {
+    "file": "docs/native-prototype206-block.md",
+    "bytes": 4615,
+    "sha256": "c8c3125a4cbed1b1fe8a26c60ec1dc99186bb970488ca82273d1d132a8d43843",
+    "git_commit": "063478341e540f7d8118985c009197e819ccf30b"
+  },
+  "final_file": {
+    "file": "docs/native-prototype206-block.md",
+    "bytes": 4656,
+    "sha256": "16ee35675f1930fd0cf91bf56d01c1350dcdcfac90ef4a098e72413b7bc1489e"
+  },
+  "changed_from": "接收器還可能截斷致死、觸發假死等，206只決定這一步請求，不能把其請求一律當真實HP-loss。",
+  "changed_to": "原接收器的回傳／回呼傷害可能因致死、假死等與請求不同；raw HP欄位變化另記，三者不能互代。206只決定這一步減傷請求。",
+  "all_other_bytes_exact_by_inverse_replacement": true,
+  "scope": "Clarify requested damage vs rawHP difference vs receiver return/callback. No206formula/spec/row/native-case/input/criterion/status/query binding change.",
+  "new_native_tests": 0
+}

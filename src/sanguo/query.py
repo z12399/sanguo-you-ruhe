@@ -11,12 +11,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 from .game_catalog import GameCatalog, RUNTIME_MANIFEST
 from .native_evidence import NativeEvidenceError
-from .query_facade import GameQuery
+from .readable_query import ReadableGameQuery as GameQuery
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="查詢有源配置／原生子條款／匿名持有／cached取得途徑；不執行對局")
-    parser.add_argument("kind", choices=["card", "skill", "rule", "enemy", "name", "status", "ui_round"])
+    parser.add_argument("kind", choices=["card", "skill", "rule", "enemy", "name", "status", "ui_round", "prototype"])
     parser.add_argument("identifier")
     parser.add_argument("--star", type=int)
     parser.add_argument("--manifest", default=str(RUNTIME_MANIFEST))
@@ -26,11 +26,11 @@ def main(argv=None):
         if args.star is not None and args.kind != "card":
             raise NativeEvidenceError("--star_only_supported_for_card_queries")
         identifier = args.identifier
-        if args.kind in {"card", "skill", "ui_round"}:
+        if args.kind in {"card", "skill", "ui_round", "prototype"}:
             if not re.fullmatch("0|[1-9][0-9]*", identifier):
                 raise NativeEvidenceError("canonical_decimal_integer_identifier_required")
             identifier = int(identifier)
-        bindings = "models/native-query-bindings-20261101-v1.json"
+        bindings = "models/native-readable-query-bindings-20261101-v1.json"
         query = GameQuery(GameCatalog(args.manifest, repo_root=ROOT), ROOT, bindings)
         answer = query.query(args.kind, identifier, **({"star": args.star} if args.kind == "card" else {}))
         raw = (json.dumps(answer, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8")

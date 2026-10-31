@@ -8,7 +8,7 @@
 
 真正calc為`x=int32_wrap(incoming-param1); result=x>=0?x:0`。SUB W後用符號位BIC清負，不是任意精度相減；INT_MIN減105會wrap為2147483543，不能把它寫成總是減小傷害。這是原helper有界極值，未稱合法負攻擊。每個active reducer輸出交下一個；206同priority用穩定原輸入序，207priority0先於206。
 
-至少一個reducer active，就加入type0 CardDamageTemp並返回-1，稍後normal receiver／callback才執行，包含減到0。沒有active時走同步；同步return<1的doAttackCard不呼callback。接收器還可能截斷致死、觸發假死等，206只決定這一步請求，不能把其請求一律當真實HP-loss。
+至少一個reducer active，就加入type0 CardDamageTemp並返回-1，稍後normal receiver／callback才執行，包含減到0。沒有active時走同步；同步return<1的doAttackCard不呼callback。原接收器的回傳／回呼傷害可能因致死、假死等與請求不同；raw HP欄位變化另記，三者不能互代。206只決定這一步減傷請求。
 
 ## 新舊證據與數字分開
 

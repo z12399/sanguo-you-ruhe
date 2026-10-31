@@ -10,6 +10,8 @@
 
 2026-11-01新增獨立[原生證據子條款與統一查詢](evidence-query.md)：9項有界子條款可由`python -m sanguo.query rule rule:victory`等入口取得，與原記錄的Unknown／null並存。每條都有版本、原函數及來源雜湊、已測範圍與未驗域；`native_confirmed`不是Verified別名，也不把其中一條已證子規則當成整項大問題完成。原始`data/rules`、四種正式status、readiness及simulate門檻維持原樣。
 
+再接[完整可讀規格查詢](accepted-readable-query.md)：55／206兩族的精確18＋11個SkillID，可在兩固定manifest／ELF與原定義全符時取得`accepted_readable`。這是選定定義族的獨立語義接受，與9個原生子條款、29項正式Unknown分開；未選ID、同族別列或其他版本不繼承。
+
 後續[FirstBattle真XML producer](native-firstbattle-source.md)及[軍團副本六個接收端](native-guild-instance.md)增加有源輸入轉換；前者保留原false返回與條件性初始化，後者分開request／callback-time ID並要求完整server response。它們沒有提供一般關卡或所有模式的server生成規則，29項Unknown不因此升格。
 
 接續加入[原生關卡生成](native-encounters.md)、[魔王response覆寫](native-boss-initialization.md)及[玩家養成／裝備約束](native-loadout-legality.md)。972關的descriptor已可執行，但最終producer、部分rune及實際response仍有缺口。魔王第三值覆寫currentHP與HPBase，並非maxHP；玩家evolve來源、滿星與兩類裝備門檻分開建模。這些指定版本的原生／配置證據沒有自動驗證實服、持有卡或配隊合法性。

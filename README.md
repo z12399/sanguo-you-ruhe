@@ -12,6 +12,8 @@
 
 [FirstBattle來源](docs/native-firstbattle-source.md)已接通固定原XML的真正Card producer與明示條件出生，保留原load回0；[軍團副本六個context](docs/native-guild-instance.md)已接通request／callback兩時間ID、config回合上限與必填完整response。新增可攜5＋12項純回歸，沒有為移位重跑native。這些只閉合指定來源／接收端，972個legacy及20個boss／mode的server生成、合法性與完整實服仍未完成。
 
+[統一查詢已接入完整可讀規格](docs/accepted-readable-query.md)：`prototype 55/206`可查兩族完整規格，精確18＋11個SkillID才有`accepted_readable`；其餘123族不自動升格。兩個固定manifest／ELF／完整屬性及有序參數須全符，來源v8的整卡／卡魂／銘文名稱另分域。9項原生子條款與29項正式Unknown仍並存；16項正式純測試及10個CLI案例通過，不執行對局或修改帳號。
+
 新增[統一查詢入口](docs/evidence-query.md)：`python -m sanguo.query`可連查精確CardID、各星技能、匿名持有快照、敵方raw覆寫與Card／CardPiece取得來源。正式29項規則保持Unknown，旁列9個版本化`native_confirmed`子條款；例如內部turn11→UI6、牌空與判勝順序已有有界證據，不再只留下未知問題。未綁狀態、同族其他技能及整體規則仍不自動升格。
 
 最新接續已取得327張持有卡的完整匿名實例，全部通過原生14欄解析及普通出生數值回查；477張Card／4332個唯一Skill的已載入選定欄位也與候選配置全量吻合。兩場受控魔王試打已完成條件對照，第二場在恢復自動戰鬥前固定預測並同步GitHub：第19回合、雙方城牆0／9960329、六次兵法與可見卡牌AT／HP吻合。這仍不是所有模式、逐事件或伺服端積分公式的整體驗收。見[實例模型](docs/owned-roster.md)及[試打校準](docs/live-boss-calibration.md)。

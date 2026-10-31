@@ -2,6 +2,8 @@
 
 日期：2026-11-01。本入口可查有來源的規則子條款、卡牌與技能、匿名持有快照及取得候選，不執行對局或讀取帳號。正式29項規則仍為`Unknown`、value仍為`null`；九項`native_confirmed`只是一個獨立、受版本與範圍限制的證據軸，沒有將整項問題改為Verified。
 
+後續[完整可讀規格查詢](accepted-readable-query.md)已接入55／206兩族、精確29個選定SkillID與取得來源v8，新增`prototype`入口。預設CLI改用獨立extension bindings，原basebindings／九子條款及本頁原來源版本保留；`accepted_readable`是另一個範圍標記，不能當整項正式規則Verified。以下原生子條款與輸出限制仍適用。
+
 ## 直接使用
 
 在專案根目錄執行，只需Python標準函式庫與專案已有JSON／XML；不需unicorn或本機ELF：

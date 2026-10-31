@@ -69,6 +69,14 @@ v6勢力139整卡／40共用卡魂、VIP差集及過期日期均原樣保留；�
 
 本批不是把972或20個server生成器判完成，也沒有新增完整Prototype族、玩家合法性或實服通過；正式29Unknown及既有core不改。
 
+### 2026-11-01完整規格接入統一查詢：推進B／C／H可查子域，整體0／8、C2／125不變
+
+[新的查詢層](accepted-readable-query.md)直接接正式55／206規格、接受底帳與取得來源v8。`prototype 55/206`回完整規格；Skill僅精確18＋11個選定ID，在兩份指定manifest／ELF及全部attrs／有序param相同時才回`accepted_readable`。其他123族、未選同族ID、900被遮蔽定義、第三版或不同ELF不繼承接受。這個29個SkillID與29項正式Unknown規則是不同計數單位，不能互換。
+
+正式16項純測試及10個CLI實問通過，fresh composition禁止ignored來源／外部ELF／VM建構仍可查。原native_evidence、query_facade、basebindings、data及readiness不改，9子條款與29Unknown保持；取得v8的卡魂／名稱binding不等於已抽得、持有、合法、免費或付費獨占。舊CLI及改動前的evidence-query文件來源在原Git提交精確解讀，舊doc時期另保留，草稿16／13.834秒與正式16／12.298秒不混。首次整合漏標舊doc時期的失敗收據保留，未忽略hash。見[整合收據v2](../evidence/full-model-readable-query-integration-v2-20261101.json)。
+
+另只澄清206文件一句：減傷請求、raw HP欄變化、receiver回傳／callback傷害要分開，避免「截斷致死」被誤解為raw HP必夾0；其公式／機器規格／原案例及接受數不變，未重跑VM。
+
 ## 模型如何執行
 
 主要後端現在是 [native_battle.py](../src/sanguo/native_battle.py)：在隔離的AArch64 CPU模擬器內執行已凍結 `libMyGame.so` 的原始戰鬥函數。卡牌、技能、狀態、目標選擇、數值、出場、死亡／墓地、召喚、複製、復活、兵法及判勝由原生程式處理，沒有把未翻譯的Python效果替換為空效果。
