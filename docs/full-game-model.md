@@ -143,3 +143,13 @@ UI分別顯示基礎832、倍率1.83與總分1524，與原生淨HP差83355分開
 [傷害／吸血／治療](native-damage-heal.md)的5項測試包含14個自動案例及4次額外checkpoint基準／重播，共18次原生終局，另有直接heal及f32／signed32邊界。原AT332、減105後實扣227，吸血按實際event得到90，再受重傷37%得到56；合併一次取整57的候選被排除。格擋700至0、上限200至80及所測334 bypass都有實扣／返回event／FIFO／heal鏈回查；同步與遞延caller分開。人工API的INTMAX加法wrap另存，不當正常可達技能或全算法結論。
 
 本批原生core、既有配置及帳號均未變更。各組測試分開驗收，未重跑原333或243單例，也未新增配隊建議。版本、失敗沿革與獨立審核見[整合收據](../evidence/full-model-expedition-haste-numeric-20261031.json)。
+
+### 2026-10-31接續：復活身分、地牢狀態與時間來源更正
+
+[復活／複製](native-revive-copy.md)新增5項原生回歸。兩配置各一場完整自動重生案例及checkpoint重播，共4次終局，均保留同一BattleCard及永久技能物件；另18個原方法情境分開核回手牌／滿手回牌庫、鎮魂值0與正值、原模板複製。所測100配置建立新實例，保留ID／level／star／skin／第一裝備，exp／evolve／第二裝備為0；受傷與增益不照搬。人工移墓API、真致死caller及全自動流程明確分開，未外推所有復活或召喚清理分支。
+
+[地牢原生狀態](native-rog-state.md)補Get／Reset／Refresh／Restart／EventPay／End六種成功response，兩配置共12次原writer／parser往返與12對assignment重播、2個狀態置換及10個負例，5項測試通過。完整Card池、六份保存Deck與目前編隊依原getter查詢；六Deck不是六部署槽。此批零戰鬥，不自行推進樓層或扣命。CommonConfig真Load因未支援pthread_mutex_lock而阻擋，原錯誤保留；模式level／牆HP／cost保持null，未借普通帳號值或假mutex結果補通。
+
+Replay來源另有[八short時間更正](live-replay-snapshot.md)：weekday與year_day是原生DateTime欄位，並非padding；原JSON parser／writer只表達前六欄，沒有自動推導另外兩欄。18項人工記憶體測試及獨立重跑通過。root稍後的[唯讀實機採集](../evidence/live-replay-datetime-later-check-20261031.json)讀到八欄，舊六值及明列的遊戲來源欄吻合；這是後採集證據，沒有回填原預測或聲稱歷史兩欄相等。Card+0x3a是真wire欄位，尾+0x3c僅未序列化，亦不再統稱全域無用padding。
+
+三批來源、原失敗、審核及驗收界線見[整合收據](../evidence/full-model-rog-lifecycle-datetime-20261031.json)。正式129／226／29Unknown／6觀測計數不變；地牢實服與完整模式、全部互動及最終審核仍在進行。

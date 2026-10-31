@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "kind": "synthetic_original_native_revive_copy_identity_regression",
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "profiles": [
+    {
+      "name": "packaged",
+      "manifest": "evidence/client-resources/game-google-0.43.3/manifest.json"
+    },
+    {
+      "name": "cache_candidate",
+      "manifest": "evidence/client-resources/runtime-cache-google-20261031/manifest.json"
+    }
+  ],
+  "wall_hp": [
+    1000000,
+    1000000
+  ],
+  "max_native_turns": 20,
+  "random_tape": [
+    100
+  ],
+  "metadata_card": {
+    "uid": 11,
+    "id": 10,
+    "attack": 123.5,
+    "hp": 4567.75,
+    "level": 70,
+    "exp": 456,
+    "stars": 3,
+    "locked": 1,
+    "bless": 2,
+    "lucky": 3,
+    "evolve": 5,
+    "inscription": 1093,
+    "rune": 2200,
+    "skin": 1
+  },
+  "gate_card": {
+    "uid": 12,
+    "id": 4,
+    "attack": 123.5,
+    "hp": 4567.75,
+    "level": 70,
+    "exp": 456,
+    "stars": 1,
+    "locked": 1,
+    "bless": 2,
+    "lucky": 3,
+    "evolve": 5,
+    "inscription": 1093,
+    "rune": 2200,
+    "skin": 0
+  },
+  "automatic_card": {
+    "uid": 13,
+    "id": 4,
+    "attack": 123.5,
+    "hp": 4567.75,
+    "level": 1,
+    "exp": 456,
+    "stars": 1,
+    "locked": 1,
+    "bless": 2,
+    "lucky": 3,
+    "evolve": 5,
+    "inscription": 1093,
+    "rune": 2200,
+    "skin": 0
+  },
+  "copy_target": {
+    "uid": 14,
+    "id": 10,
+    "attack": 123.5,
+    "hp": 4567.75,
+    "level": 70,
+    "exp": 456,
+    "stars": 3,
+    "locked": 1,
+    "bless": 2,
+    "lucky": 3,
+    "evolve": 5,
+    "inscription": 2200,
+    "rune": 6708,
+    "skin": 1
+  },
+  "automatic_enemy": {
+    "id": 220,
+    "level": 200,
+    "stars": 1,
+    "inscription": 0,
+    "rune": 0,
+    "skin": 0
+  },
+  "skill_inputs": {
+    "1093": {
+      "id": 1093,
+      "prototype": 202,
+      "params": [
+        100
+      ],
+      "summon": "",
+      "condition": ""
+    },
+    "1228": {
+      "id": 1228,
+      "prototype": 53,
+      "params": [
+        100,
+        0,
+        1
+      ],
+      "summon": "1",
+      "condition": ""
+    },
+    "8007": {
+      "id": 8007,
+      "prototype": 100,
+      "params": [
+        100,
+        1,
+        0
+      ],
+      "summon": "",
+      "condition": ""
+    },
+    "2868": {
+      "id": 2868,
+      "prototype": 100,
+      "params": [
+        100,
+        1,
+        1
+      ],
+      "summon": "1",
+      "condition": ""
+    },
+    "2200": {
+      "id": 2200,
+      "prototype": 240,
+      "params": [],
+      "summon": "",
+      "condition": ""
+    },
+    "6708": {
+      "id": 6708,
+      "prototype": 506,
+      "params": [
+        1,
+        30,
+        0
+      ],
+      "summon": "",
+      "condition": ""
+    }
+  },
+  "helper_cases": [
+    {
+      "name": "revive_to_hand",
+      "method_va": "0xa0ada4",
+      "fill_hand": 0,
+      "expected_zone": "hand",
+      "expected_state": 1
+    },
+    {
+      "name": "revive_full_hand_to_deck_front",
+      "method_va": "0xa0ada4",
+      "fill_hand": 5,
+      "expected_zone": "deck",
+      "expected_state": 0
+    },
+    {
+      "name": "revive_to_deck_front_even_empty_hand",
+      "method_va": "0xa0afb0",
+      "fill_hand": 0,
+      "expected_zone": "deck",
+      "expected_state": 0
+    }
+  ],
+  "native_api_mutations": {
+    "attack_delta": 17,
+    "max_hp_delta": 53,
+    "nonlethal_divine_damage": 123,
+    "wound": 37,
+    "curse": 1
+  },
+  "limits": [
+    "Full Card14 inputs are synthetic; no ownership or equipment legality claim.",
+    "Nonzero skin helper cells use explicit original dieCard movement API, not a lethal-damage proof; original fake-death skills are retained.",
+    "202/53 gate cells and100 exec are original-native API interventions; only the separate202 battle is entirely automatic.",
+    "The exact same BattleCard is reused by revival; copy100 creates another pointer via Card.makeInfo/conjureCard and is not called revival.",
+    "No host writes AT/HP/state/flags/iterator and no original skill/effect removal."
+  ]
+}

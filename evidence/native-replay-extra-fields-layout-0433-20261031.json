@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "id": "evidence:native-replay-extra-fields-layout-google-0433-20261031",
+  "kind": "bounded_source_audit_of_replay_json_omissions_and_datetime_correction",
+  "collected_at": "2026-10-31",
+  "scope": "Frozen ELF offline static analysis only; no account/device/game operations or native battle repeated",
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "original_functions": [
+    {
+      "name": "_ZN4CardC1Ev",
+      "va": "0x9d2a7c",
+      "size_bytes": 20,
+      "file_offset": 10300028,
+      "sha256": "4e4fed5422b303fc8b2a35afbc0130b13176db61a07dbd2999e78bbc7aa70d57"
+    },
+    {
+      "name": "_ZNK4Card6createEP13SocketPackage",
+      "va": "0x9d2fcc",
+      "size_bytes": 268,
+      "file_offset": 10301388,
+      "sha256": "02d63b76f965f45174b19830f432e2f9d19103ab5bb8cd0ffd9bf707b391077c"
+    },
+    {
+      "name": "_ZN4Card5parseEP15SocketPackageIn",
+      "va": "0x9d30d8",
+      "size_bytes": 400,
+      "file_offset": 10301656,
+      "sha256": "4d2705c09489e4b0d9fd1e199100bbade38f25d9f00e771df411b3f03603293d"
+    },
+    {
+      "name": "_ZNK4Card12createToJsonERN9rapidjson12GenericValueINS0_4UTF8IcEENS0_19MemoryPoolAllocatorINS0_12CrtAllocatorEEEEERS6_",
+      "va": "0x9d3c68",
+      "size_bytes": 1136,
+      "file_offset": 10304616,
+      "sha256": "09846474cee121027af8474a9e4c54953607001ebef2cc05ca39d265da1c6ed1"
+    },
+    {
+      "name": "_ZN4Card13parseFromJsonERKN9rapidjson12GenericValueINS0_4UTF8IcEENS0_19MemoryPoolAllocatorINS0_12CrtAllocatorEEEEE",
+      "va": "0x9d40d8",
+      "size_bytes": 4196,
+      "file_offset": 10305752,
+      "sha256": "216282839158618a33b8936ad9f14444dca039de6a4534831f6c6e5526ee54fb"
+    },
+    {
+      "name": "_ZN10BattleCardC2ERK4Cardb",
+      "va": "0x9da80c",
+      "size_bytes": 924,
+      "file_offset": 10332172,
+      "sha256": "e47e6de6f63e1ab24d475d850ae3946e7e04dee5bea2dc155c9181adec00b229"
+    },
+    {
+      "name": "_ZNK4Card13getAttackBaseEv",
+      "va": "0x9d2bb8",
+      "size_bytes": 520,
+      "file_offset": 10300344,
+      "sha256": "b7d9ebd182c9f7559dcbdb77f15e21d60d622bb5edeefb42965c4e1a81d85f31"
+    },
+    {
+      "name": "_ZNK4Card9getHPBaseEv",
+      "va": "0x9d2dc0",
+      "size_bytes": 524,
+      "file_offset": 10300864,
+      "sha256": "496c09419465235587d50b03ea559854ae7f0bc3657bae28fc3dc06c2862caba"
+    },
+    {
+      "name": "_ZNK4Card10getCountryEv",
+      "va": "0x9d3430",
+      "size_bytes": 324,
+      "file_offset": 10302512,
+      "sha256": "500c071121dea30a6eab50602cc1031d24bff366664da33bcc2bad36248ff1c0"
+    },
+    {
+      "name": "_ZNK4Card8isFemaleEv",
+      "va": "0x9d3574",
+      "size_bytes": 332,
+      "file_offset": 10302836,
+      "sha256": "1cffdd4daa698364bb0e0754f74403adbc6eb5aa05d3a73cbfb1758c288ac77a"
+    },
+    {
+      "name": "_ZNK4Card8getSpeedEv",
+      "va": "0x9d36c0",
+      "size_bytes": 340,
+      "file_offset": 10303168,
+      "sha256": "a14f3a20af5f41840c9f85967547045ff68942d4fb6195ade8a0bc2eef0c8757"
+    },
+    {
+      "name": "_ZNK4Card9getSkillsEv",
+      "va": "0x9d3814",
+      "size_bytes": 1108,
+      "file_offset": 10303508,
+      "sha256": "421cf0ff7020bbd86813228467d5fcdf4efc006306bac9482321f27fe45280a5"
+    },
+    {
+      "name": "_ZN18BuyCardDetailLayer17startCCBAnimationEv",
+      "va": "0x98f4cc",
+      "size_bytes": 1184,
+      "file_offset": 10024140,
+      "sha256": "0882c6faae30e1cf874896b4b1322b192178e52beaf5561b40c0290da7b098e7"
+    },
+    {
+      "name": "_ZNK16BattlePlayerInfo6createEP13SocketPackage",
+      "va": "0x9d9240",
+      "size_bytes": 348,
+      "file_offset": 10326592,
+      "sha256": "d6c68a5ad4254b7d2911d85b3e0f6ff8adeaf94a9ece01ad7b3f49ce92cecb92"
+    },
+    {
+      "name": "_ZN16BattlePlayerInfo5parseEP15SocketPackageIn",
+      "va": "0x9d939c",
+      "size_bytes": 580,
+      "file_offset": 10326940,
+      "sha256": "7f6eb1734146f332728146ea9e06f0be418ac4d793c442543413a8672262f7bf"
+    },
+    {
+      "name": "_ZNK16BattlePlayerInfo12createToJsonERN9rapidjson12GenericValueINS0_4UTF8IcEENS0_19MemoryPoolAllocatorINS0_12CrtAllocatorEEEEERS6_",
+      "va": "0x9d95e0",
+      "size_bytes": 1152,
+      "file_offset": 10327520,
+      "sha256": "1833cd43923f26cb027ad7b0a27328d80b3bbea1d73ab4dc573fb976226657ef"
+    },
+    {
+      "name": "_ZN16BattlePlayerInfo13parseFromJsonERKN9rapidjson12GenericValueINS0_4UTF8IcEENS0_19MemoryPoolAllocatorINS0_12CrtAllocatorEEEEE",
+      "va": "0x9d9a60",
+      "size_bytes": 3128,
+      "file_offset": 10328672,
+      "sha256": "791e17187e383d8ce9571c011c5b1e1f59a823ea9cf5e0f7bbd50061a4fa2cf6"
+    },
+    {
+      "name": "_ZN11BattleLogic15initPlayerInfosEP16BattlePlayerInfoS1_",
+      "va": "0x9d6f98",
+      "size_bytes": 120,
+      "file_offset": 10317720,
+      "sha256": "dd48f2bec895bddb9525f930a4c50a2ee7e2314d903b0bda30c0d3c8d65c1541"
+    },
+    {
+      "name": "_ZNK17BattleSpecialInfo6createEP13SocketPackage",
+      "va": "0xa140ec",
+      "size_bytes": 212,
+      "file_offset": 10567916,
+      "sha256": "8641f29bac13d54304c7bec993ab97f8fd6367c3bf5b877843a3665b766faa06"
+    },
+    {
+      "name": "_ZN17BattleSpecialInfo5parseEP15SocketPackageIn",
+      "va": "0xa142b0",
+      "size_bytes": 92,
+      "file_offset": 10568368,
+      "sha256": "7f04d623f8e984b1a37d9cb1819ee2f8ca662086895cd723646f4df189648c52"
+    },
+    {
+      "name": "_ZN17BattleSpecialInfoaSERKS_",
+      "va": "0x7d70e8",
+      "size_bytes": 380,
+      "file_offset": 8220904,
+      "sha256": "e0cc3904dfc0c4ec576678be1267d45dcdc05ae23f2af80ae937d79786ba72f0"
+    },
+    {
+      "name": "_ZN11BattleLogic24setCardBattleSpecialInfoE17BattleSpecialInfo",
+      "va": "0x9d70e4",
+      "size_bytes": 120,
+      "file_offset": 10318052,
+      "sha256": "cd7b1b9bc0f2564f857c788b039c7bce843de1edee80e23a78337f4b3e636b26"
+    },
+    {
+      "name": "_ZN15CardBattleLayer17battleReplayStartEv",
+      "va": "0x7c94ac",
+      "size_bytes": 3432,
+      "file_offset": 8164524,
+      "sha256": "fb8a0d18677cb8ce145a3622909e96f53260c9b5865136ae9ede5c2604c9f00c"
+    },
+    {
+      "name": "_ZNK14BattleRandInfo6createEP13SocketPackage",
+      "va": "0xa523dc",
+      "size_bytes": 152,
+      "file_offset": 10822620,
+      "sha256": "c7cd4119ae737ca5941b81416f1ae050e53604bce3c9ca896adabcade7345ead"
+    },
+    {
+      "name": "_ZN14BattleRandInfo5parseEP15SocketPackageIn",
+      "va": "0xa52474",
+      "size_bytes": 380,
+      "file_offset": 10822772,
+      "sha256": "cdbc4b2db34b1180e32fc0f516d3bba99e9ee3f2d14c74e025c3c902e4aaf4a6"
+    },
+    {
+      "name": "_ZN14BattleRandInfo13resetPositionEv",
+      "va": "0xa523d4",
+      "size_bytes": 8,
+      "file_offset": 10822612,
+      "sha256": "b548554fe29a48732fe008eb690013d4206099b8ae6b38738eb9ca2cd25f6fdc"
+    },
+    {
+      "name": "_ZN14BattleRandInfo14getRandomValueEv",
+      "va": "0xa52158",
+      "size_bytes": 64,
+      "file_offset": 10821976,
+      "sha256": "19b7246212f1e58fd8fa3afd40ba8952f8c4ee39d6e1d96390c44eb9a835a79b"
+    },
+    {
+      "name": "_ZN11BattleLogic21setCardBattleRandInfoE14BattleRandInfo",
+      "va": "0x9d7010",
+      "size_bytes": 64,
+      "file_offset": 10317840,
+      "sha256": "986d4712cd126205238ff5be1c7762c3a753028889c99ac0826c9668b2dbf925"
+    },
+    {
+      "name": "_ZNK12BattleReplay6createEP13SocketPackage",
+      "va": "0x9cf65c",
+      "size_bytes": 208,
+      "file_offset": 10286684,
+      "sha256": "1b12f05be7a924769053a8cd2a5eca5650bd58084d85a203db606ec6fdfedada"
+    },
+    {
+      "name": "_ZN12BattleReplay5parseEP15SocketPackageIn",
+      "va": "0x9cf72c",
+      "size_bytes": 132,
+      "file_offset": 10286892,
+      "sha256": "9fb76148f76f442dd14d869eb6a52036edc04b95f66922f4a6fd99bd726a0944"
+    },
+    {
+      "name": "_ZN12BattleReplayC2Ev",
+      "va": "0x75dfd4",
+      "size_bytes": 496,
+      "file_offset": 7725012,
+      "sha256": "73154586e3a9f8b27ceb41f0e5d32b02f965bdfd787b5b4fdf91bf2a5dccfdde"
+    },
+    {
+      "name": "_ZN8DateTimeC1Ev",
+      "va": "0xa9a918",
+      "size_bytes": 8,
+      "file_offset": 11118872,
+      "sha256": "2908f43acd7f69c3391b2d09341ead52a842d67f5c8b8eed6f80e4a21bdc4987"
+    },
+    {
+      "name": "_ZN8DateTimeC2Essssss",
+      "va": "0xa9a920",
+      "size_bytes": 272,
+      "file_offset": 11118880,
+      "sha256": "618cdda41aec6f00308fa6bd4a33fa9a2d17158b02eb434d4cb06a23f7864311"
+    },
+    {
+      "name": "_ZN8DateTime3setERKl",
+      "va": "0xa9aa30",
+      "size_bytes": 188,
+      "file_offset": 11119152,
+      "sha256": "8a25d0ffe9b0249cb06f476f67d59ead978e159a11c06b4446e5f01bb8d7a511"
+    },
+    {
+      "name": "_ZNK8DateTime12getDayOfWeekEv",
+      "va": "0xa9c694",
+      "size_bytes": 8,
+      "file_offset": 11126420,
+      "sha256": "09796b95f19c9d6c812d7a83a44e96295141074ebdb4c7bbf8371a1b47dec132"
+    },
+    {
+      "name": "_ZNK8DateTime11getWeekHourEv",
+      "va": "0xa9c69c",
+      "size_bytes": 20,
+      "file_offset": 11126428,
+      "sha256": "47122d38d710d853537546ce35603ea88c578acd20cf84866c01463c069b368a"
+    },
+    {
+      "name": "_ZN8DateTime13parseFromJsonERKN9rapidjson12GenericValueINS0_4UTF8IcEENS0_19MemoryPoolAllocatorINS0_12CrtAllocatorEEEEE",
+      "va": "0xa9ae40",
+      "size_bytes": 1804,
+      "file_offset": 11120192,
+      "sha256": "85c33b2b232d40a288871ee3703b00bbffba77af3035cec12d314ea3d304fb3c"
+    },
+    {
+      "name": "_ZNK8DateTime12createToJsonERN9rapidjson12GenericValueINS0_4UTF8IcEENS0_19MemoryPoolAllocatorINS0_12CrtAllocatorEEEEERS6_",
+      "va": "0xa9ac38",
+      "size_bytes": 520,
+      "file_offset": 11119672,
+      "sha256": "f54a807a1c3b880cf29d859fe27f2688d6cb5e6d5617b41b9fa7be71335bdd63"
+    },
+    {
+      "name": "_ZN13SocketPackage13writeDateTimeERK8DateTime",
+      "va": "0xa48d10",
+      "size_bytes": 8,
+      "file_offset": 10784016,
+      "sha256": "2816576e0d0ac6b5adc80ff0fd148d05309e84c4638cb229ac4aa149283f828e"
+    },
+    {
+      "name": "_ZN15SocketPackageIn12readDateTimeER8DateTimeb",
+      "va": "0xa49084",
+      "size_bytes": 60,
+      "file_offset": 10784900,
+      "sha256": "bd759197d5024ad444572c29b05ce90f6c1d84f22ea301621607292d411c1296"
+    },
+    {
+      "name": "_ZN8DateTimeC2ERKS_",
+      "va": "0xa9ac2c",
+      "size_bytes": 12,
+      "file_offset": 11119660,
+      "sha256": "03644c9499a57327198f6cd07662de02fe54fa3f94027cd47cefa626de0d3fe8"
+    }
+  ],
+  "verification_functions": [
+    {
+      "name": "_ZN8DateTimeC2Essssss",
+      "va": "0xa9a920",
+      "size_bytes": 272,
+      "file_offset": 11118880,
+      "sha256": "618cdda41aec6f00308fa6bd4a33fa9a2d17158b02eb434d4cb06a23f7864311",
+      "bytes_hex": "ff8301d1f44f04a9fd7b05a9fd43019154d03bd5881640f9493c0013f30300aa6a3c0013a8831ef8283c00130100007902040079030800798b3c0013040c0079ac3c001305100079cd3c0013061400790e00801208b11d51290500511f0c00b9e0030091ee2300b9e9230229eb2b0129ed3300296bf2ef9708fca08ae0030091e80300f983fcef9708284079699284522949b27208b11d11680200790820407908050011680600790000c03d0008a04e0040006e0028610e604200fc081840b908190011097d299b29fd60d32901080b2a7d0253497d490b290d094b0801090b681a0079081c40b9681e0079881640f9a9835ef81f0109eba1000054fd7b45a9f44f44a9ff830191c0035fd6fdc1ef97"
+    },
+    {
+      "name": "_ZN8DateTime3setERKl",
+      "va": "0xa9aa30",
+      "size_bytes": 188,
+      "file_offset": 11119152,
+      "sha256": "8a25d0ffe9b0249cb06f476f67d59ead978e159a11c06b4446e5f01bb8d7a511",
+      "bytes_hex": "ffc300d1f44f01a9fd7b02a9fd83009154d03bd5881640f9f30300aae0030091e80700f9280040f908fda88ae80300f954fcef9708284079699284522949b27208b11d11680200790820407908050011680600790000c03d0008a04e0040006e0028610e604200fc081840b908190011097d299b29fd60d32901080b2a7d0253497d490b290d094b0801090b681a0079081c40b9681e0079881640f9e90740f91f0109eba1000054fd7b42a9f44f41a9ffc30091c0035fd6cec1ef97"
+    },
+    {
+      "name": "_ZNK8DateTime12getDayOfWeekEv",
+      "va": "0xa9c694",
+      "size_bytes": 8,
+      "file_offset": 11126420,
+      "sha256": "09796b95f19c9d6c812d7a83a44e96295141074ebdb4c7bbf8371a1b47dec132",
+      "bytes_hex": "0018c079c0035fd6"
+    },
+    {
+      "name": "_ZN8DateTime13parseFromJsonERKN9rapidjson12GenericValueINS0_4UTF8IcEENS0_19MemoryPoolAllocatorINS0_12CrtAllocatorEEEEE",
+      "va": "0xa9ae40",
+      "size_bytes": 1804,
+      "file_offset": 11120192,
+      "sha256": "85c33b2b232d40a288871ee3703b00bbffba77af3035cec12d314ea3d304fb3c",
+      "bytes_hex": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191280440f92b0040b9090680520a240090f40301aaf30300aa6921099b4a012b91ec0308aa6b0300346c050b8b2faf8c52ad0280528eed7cd32f4cae72ec0308aa04000014cec100f18cc10091800200549155c039902d4079800140b9b101114b1f0214721100911a3f120071c1feff54910540f91f02147230028c9a1f020aeb80000054100240b91f020f6bc1fdff543f010ceba100005470010014ec0309aa3f010ceba02d0054f63d00b0d6be45f94b0300346c050b8b2daf8c52ab0280528ced7cd32d4cae72040000148cc100f108c10091a00200540f55c0390e2d4079100140b96f010f4bdf0114720f028f1aff110071c1feff540f0540f9df011472ee01889adf010aeb80000054ce0140b9df010d6bc1fdff541f0109eb60000054081940b904000014e8031f2adf7e00a9df0a00f968020079970640f9990240b90806805215240090b5162b91385f089bfa0317aa590300342807198b1bed7cd3bc028052fa0317aa040000147bc300f15ac30091a00e00544957c039482f40794a0340b98903094b1f0114724901891a3f150071c1feff54490740f91f01147221019a9a3f0015eba0000054a2008052e00315aa98faef97a0fdff351f031aebc0240054390300342807198b19ed7cd3ba0280520400001439c300f1f7c20091c0020054e956c039e82e4079ea0240b94903094b1f0114724901891a3f150071c1feff54e90640f91f0114722101979a3f0015eba0000054a2008052e00315aa7dfaef97a0fdff35ff0218eb60000054e81a40b904000014e8031f2adf7e00a9df0a00f968060079970640f9990240b908068052952400b0b52e0a91385f089bfa0317aa590300342807198b1bed7cd3bc028052fa0317aa040000147bc300f15ac30091800b00544957c039482f40794a0340b98903094b1f0114724901891a3f0d0071c1feff54490740f91f01147221019a9a3f0015eba000005462008052e00315aa54faef97a0fdff351f031aeb401c0054390300342807198b19ed7cd3ba0280520400001439c300f1f7c2009140030054e956c039e82e4079ea0240b94903094b1f0114724901891a3f0d0071c1feff54e90640f91f0114722101979a3f0015eba000005462008052e00315aa39faef97a0fdff35ff0218ebe0000054e81a40b908000014fa0318aa1f031aeba1f3ff54c1000014e8031f2adf7e00a9df0a00f9680a0079880640f98b0240b909068052ca2300f04a5523916921099bec0308aa2b0400346c050b8b0fed8d52ad0280528eed7cd3af4eae72ec0308aa04000014cec100f18cc10091c00200549155c039902d4079800140b9b101114b1f0214721100911a3f120071c1feff54910540f91f02147230028c9a1f020aeb40010054100240b91f020f6bc1fdff5406000014fa0318aa1f031aebc1f6ff5496000014ec0309aa3f010ceb601200544b0300346c050b8b0ded8d52ab0280528ced7cd3ad4eae72040000148cc100f108c10091a00200540f55c0390e2d4079100140b96f010f4bdf0114720f028f1aff110071c1feff540f0540f9df011472ee01889adf010aeb80000054ce0140b9df010d6bc1fdff541f0109eb60000054081940b904000014e8031f2adf7e00a9df0a00f9680e0079970640f9990240b908068052f5230090b5b23391385f089bfa0317aa990300342807198b1bed7cd3bc028052fa0317aa040000147bc300f15ac30091600200544957c039482f40794a0340b98903094b1f0114724901891a3f190071c1feff54490740f91f01147221019a9a3f0015ebe0000054c2008052e00315aac0f9ef97a0fdff3502000014fa0318aa1f031aeb80090054390300342807198b19ed7cd3ba0280520400001439c300f1f7c20091c0020054e956c039e82e4079ea0240b94903094b1f0114724901891a3f190071c1feff54e90640f91f0114722101979a3f0015eba0000054c2008052e00315aaa3f9ef97a0fdff35ff0218eb60000054e81a40b904000014e8031f2adf7e00a9df0a00f968120079950640f9980240b908068052f42300f0942e2b911757089bf90315aa980300340807188b1aed7cd3bb028052f90315aa040000145ac300f139c30091600200542957c039282f40792a0340b96903094b1f0114724901891a3f190071c1feff54290740f91f0114722101999a3f0014ebe0000054c2008052e00314aa7af9ef97a0fdff3502000014f90317aaff0219ebc0000054380400340807188b18ed7cd3b90280520c000014e0031f2afd7b45a9f44f44a9f65743a9f85f42a9fa6741a9fc6fc6a8c0035fd618c300f1b5c20091c0020054a956c039a82e4079aa0240b92903094b1f0114724901891a3f190071c1feff54a90640f91f0114722101959a3f0014eba0000054c2008052e00314aa55f9ef97a0fdff35bf0217eb60000054a81a40b904000014e8031f2adf7e00a9df0a00f92000805268160079dcffff17"
+    },
+    {
+      "name": "_ZN13SocketPackage13writeDateTimeERK8DateTime",
+      "va": "0xa48d10",
+      "size_bytes": 8,
+      "file_offset": 10784016,
+      "sha256": "2816576e0d0ac6b5adc80ff0fd148d05309e84c4638cb229ac4aa149283f828e",
+      "bytes_hex": "020280527b64f117"
+    },
+    {
+      "name": "_ZN15SocketPackageIn12readDateTimeER8DateTimeb",
+      "va": "0xa49084",
+      "size_bytes": 60,
+      "file_offset": 10784900,
+      "sha256": "bd759197d5024ad444572c29b05ce90f6c1d84f22ea301621607292d411c1296",
+      "bytes_hex": "09a041290a4100115f01096b69000054e0031f2ac0035fd6090040f92069e83c2000803d82000036081040b908410011081000b920008052c0035fd6"
+    }
+  ],
+  "datetime": {
+    "layout": [
+      {
+        "name": "year",
+        "offset": "0x0",
+        "storage": "signed16"
+      },
+      {
+        "name": "month",
+        "offset": "0x2",
+        "storage": "signed16"
+      },
+      {
+        "name": "day",
+        "offset": "0x4",
+        "storage": "signed16"
+      },
+      {
+        "name": "hour",
+        "offset": "0x6",
+        "storage": "signed16"
+      },
+      {
+        "name": "minute",
+        "offset": "0x8",
+        "storage": "signed16"
+      },
+      {
+        "name": "second",
+        "offset": "0xa",
+        "storage": "signed16"
+      },
+      {
+        "name": "weekday",
+        "offset": "0xc",
+        "storage": "signed16"
+      },
+      {
+        "name": "year_day",
+        "offset": "0xe",
+        "storage": "signed16"
+      }
+    ],
+    "weekday_producer": "DateTime six-short ctor0xa9aa00 and set0xa9aabc store(mapped tm_wday+6)%7 at+c; getDayOfWeek0xa9c694 ldrsh+c",
+    "year_day_producer": "0xa9aa04..08 and0xa9aac0..c4 load native localtime tm_yday at+1c and store signed16 at+e",
+    "JSON_projection": "createToJson/parseFromJson use only six keys; parse0xa9b544 writes+a and returns, no reconstruction of+c/e",
+    "wire": "writeDateTime0xa48d10 writes16bytes; readDateTime0xa490a0 copies16bytes",
+    "copy": "DateTime copy0xa9ac2c copies16bytes",
+    "correction": "The old decoder/doc label padding_0c_0f was wrong. These are real derived-calendar storage fields. New decoder reads raw values; no host calendar computation or old-capture backfill.",
+    "calendar_validity": "Unknown; signed16 values are retained including negative or inconsistent inputs. No timezone assumption."
+  },
+  "card": {
+    "opaque_u16_at_3a": {
+      "wire": true,
+      "writer": "0x9d30c4..d4 writes2bytes at+3a",
+      "parser": "0x9d3240..54 reads2bytes at+3a",
+      "JSON": "Absent from fourteen-key producer/parser",
+      "observed_consumer": "BuyCardDetailLayer.startCCBAnimation0x98f538..48 readsCardvector[index*64]+3a and branches to separate animation when zero (under rarity/layer gates)",
+      "semantic_name": null,
+      "semantic_status": "Unknown; observed UI animation gate, not globally unused or padding"
+    },
+    "unserialized_tail_3c_3f": {
+      "constructor": "Card default ctor0x9d2a7c clears0..3b, leaves3c..3f unwritten",
+      "wire_bytes": 60,
+      "object_stride": 64,
+      "copy_example": "BP socket parse0x9d9528..40 copiesall64bytes from localCard, including uninitialized/unserialized tail",
+      "bounded_conclusion": "Tail is outside this wire/JSON representation. Its raw bytes may be copied; no global proof of non-influence. Do not publish uninitialized tail bytes or replace them with imagined gameplay fields."
+    },
+    "BattleCard_boundary": "Full constructor and called Card getters recorded. Card3a is not promoted to a BattleCard attribute by this audit; no global no-effect claim."
+  },
+  "BP_opaque_i32_at_60": {
+    "wire": true,
+    "writer": "0x9d9360..6c",
+    "parser": "0x9d9594..a4",
+    "JSON": "Absent from six named numeric fields",
+    "core_initializer_boundary": "Complete initPlayerInfos0x9d6f98/120B readsBP24,38,3c,28 only and does not retain BP pointer/+60",
+    "semantic_name": null,
+    "global_role": "Unknown outside bounded initialization; retain as opaque source value, not padding/noop"
+  },
+  "special_dialog": {
+    "storage": "signed32 atBattleSpecialInfo+0",
+    "wire_writer": "0xa14184..90",
+    "wire_parser": "0xa142e4..f8",
+    "JSON": "Omitted; source XML Dialog is independently supported",
+    "core_boundary": "setCardBattleSpecialInfo copies full object atlogic+128; directly iteratesExtraCard list, no Dialog UI execution",
+    "UI_consumer": "battleReplayStart0x7c9c28..70 readsmanager+19f8 and callsLoginScene.showDialog if>=1; otherwise0x7c9c94 directly callsplayBattleStartEffect",
+    "scope": "Real UI workflow field; no assertion that its entire callback/UI sequence is simulated by native core"
+  },
+  "random_position": {
+    "storage": "signed32 atBattleRandInfo+0; real cyclic getter state",
+    "wire": "create0xa523dc writes onlyvectorlength/bytes; parse0xa525b0 setsposition0",
+    "JSON": "Only vectorrandom, no position",
+    "initial_replay_consumer": "setCardBattleRandInfo0x9d701c copies sourceposition then0x9d704c callsresetPosition0xa523d4 whichwrites0",
+    "bounded_conclusion": "Nonzero source position is not a resume point for native initialReplay. A future bridge may preserve metadata and explicitly apply native reset, never silently claim ongoing-battle restoration."
+  },
+  "implementation_scope": {
+    "this_change": "Only LiveReplaySnapshot eight-short DateTime exposure, additive source evidence/fences and doc correction",
+    "not_implemented": [
+      "wireReplaybridge",
+      "nonzero extra-field initialization policy",
+      "global unused/padding classification",
+      "source-to-server legality"
+    ]
+  },
+  "historical_preservation": {
+    "file": "outputs/live-replay-datetime-20261031/preservation.json",
+    "sha256": "362c9af3404c596afe0c08ae63974317b34c00168c1511f80ca43b5f5ab94cf3"
+  },
+  "supersedes_interpretation_only": {
+    "old_decoder_sha256": "bb0d6128c71c42cb1b4c2a984e2217d2bdb42856c70b83a019d43e1a16d25afb",
+    "wrong_label": "DateTime+0c..0f padding",
+    "old_evidence_and_captures_unchanged": true,
+    "old_captures_not_backfilled": true
+  }
+}

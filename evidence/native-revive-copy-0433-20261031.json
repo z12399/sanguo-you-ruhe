@@ -1,0 +1,4020 @@
+{
+  "schema_version": 1,
+  "kind": "original_native_death_rebirth_revive_and_template_copy_identity_regression",
+  "collected_at": "2026-10-31",
+  "scope": "Frozen ELF offline synthetic evidence; two distinct packaged/cache-candidate configuration profiles; no game/account/device operations",
+  "library": {
+    "external_locator": "E:\\sanguo-you-ruhe-local\\apk-resources\\native-static-20261031-2m6aobg0\\libMyGame.so",
+    "bytes": 19307264,
+    "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+  },
+  "sources": [
+    {
+      "file": "models/native-revive-copy-0433-v1.json",
+      "bytes": 4181,
+      "sha256": "f676ca303d7d4df5484c41b7332b76de816aba958e9d294e2ed8c8026500805d"
+    },
+    {
+      "file": "tests/test_native_revive_copy.py",
+      "bytes": 23448,
+      "sha256": "60c96dad75d679d698e674fcbebd4c5cfa37906aef215a6a746358db65333bce"
+    },
+    {
+      "file": "docs/native-revive-copy.md",
+      "bytes": 6873,
+      "sha256": "e7222a9d67bdc2dce852246b3276cac73e27b6307259eaff8383cb02c9ff7b51"
+    },
+    {
+      "file": "src/sanguo/native_player.py",
+      "bytes": 17030,
+      "sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0"
+    },
+    {
+      "file": "src/sanguo/native_battle.py",
+      "bytes": 70273,
+      "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+    },
+    {
+      "file": "src/sanguo/native_oracle.py",
+      "bytes": 17738,
+      "sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+    },
+    {
+      "file": "evidence/native-mechanics-0433-20261031.json",
+      "bytes": 120100,
+      "sha256": "92476f61d034f326534e3435e12daa63262f8da7574735ededd2e5f31aff94fb"
+    },
+    {
+      "file": "evidence/native-mechanics-complete-0433-20261031.json",
+      "bytes": 423697,
+      "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Card::Card()",
+      "va": "0x9d2a7c",
+      "size_bytes": 20,
+      "file_offset": 10300028,
+      "sha256": "4e4fed5422b303fc8b2a35afbc0130b13176db61a07dbd2999e78bbc7aa70d57"
+    },
+    {
+      "name": "Card::makeInfo(int, int, int, int, int, int)",
+      "va": "0x9d2aa4",
+      "size_bytes": 276,
+      "file_offset": 10300068,
+      "sha256": "82e14f29b57e5d8baa2db2f2035b74c7c8a29e13f179b0c827f21d958846ca14"
+    },
+    {
+      "name": "BattleCard::BattleCard(Card const&, bool)",
+      "va": "0x9da80c",
+      "size_bytes": 924,
+      "file_offset": 10332172,
+      "sha256": "e47e6de6f63e1ab24d475d850ae3946e7e04dee5bea2dc155c9181adec00b229"
+    },
+    {
+      "name": "BattlePlayer::drawCardFromDeck()",
+      "va": "0xa09904",
+      "size_bytes": 384,
+      "file_offset": 10524932,
+      "sha256": "118f4ef51a5e969dc63567666a8c704d87a5f1cb4a41408d22f7f314ce854bb8"
+    },
+    {
+      "name": "BattlePlayer::specialSummonCard(BattleCard*)",
+      "va": "0xa09fc4",
+      "size_bytes": 400,
+      "file_offset": 10526660,
+      "sha256": "5ed8c3e61d82066ac5f0d1c1bdff77c899069d3909304d5164fa4ef90c4f253a"
+    },
+    {
+      "name": "BattlePlayer::dieCard(BattleCard*)",
+      "va": "0xa0ac08",
+      "size_bytes": 412,
+      "file_offset": 10529800,
+      "sha256": "69a11af091be0b1a383d8eb3d99bc56f15729441b45d338e60236205477835db"
+    },
+    {
+      "name": "BattlePlayer::reviveCard(BattleCard*)",
+      "va": "0xa0ada4",
+      "size_bytes": 524,
+      "file_offset": 10530212,
+      "sha256": "4e3cc7bd26c7b3fbfcec91a3f826acc108a4c20a07eb06c7087b9d9d6e8ac57f"
+    },
+    {
+      "name": "BattlePlayer::reviveCardToDeck(BattleCard*)",
+      "va": "0xa0afb0",
+      "size_bytes": 416,
+      "file_offset": 10530736,
+      "sha256": "f6abcd59f253de469107b24210f893cc3e1162b6c9563a2222a20ba3c28cbc3e"
+    },
+    {
+      "name": "BattleCard::resetAttribute(bool)",
+      "va": "0x9deda4",
+      "size_bytes": 224,
+      "file_offset": 10349988,
+      "sha256": "74e104963fb4085f08cd0fcc4882bf6a33c26c69aca29401c7eb5dc725312983"
+    },
+    {
+      "name": "BattleCard::onLeaveField(bool)",
+      "va": "0x9de29c",
+      "size_bytes": 332,
+      "file_offset": 10347164,
+      "sha256": "5f39764d53355d691ce0667e482670a04bc77efe05733a1e976404f2c6ad58c5"
+    },
+    {
+      "name": "BattleCard::onDied()",
+      "va": "0x9de5dc",
+      "size_bytes": 628,
+      "file_offset": 10347996,
+      "sha256": "bd471019adc1bd8b946c900a5d0bc4ef8148d0fb55aa386d38d34a2e6153207c"
+    },
+    {
+      "name": "PassiveSkillRevive::exec(BattleLogic*)",
+      "va": "0x9f9acc",
+      "size_bytes": 656,
+      "file_offset": 10459852,
+      "sha256": "3d5a2b7c94e3f63f3e4216a4576f9fc120da26f30c93d54adafd41860071997e"
+    },
+    {
+      "name": "PassiveSkillRevive::onTrigger(BattleCard*)",
+      "va": "0x9f9d5c",
+      "size_bytes": 152,
+      "file_offset": 10460508,
+      "sha256": "706cd5f91b27e0577317d30794772e4f37dd8aa5bdc163eb4187d02a4dcd4d54"
+    },
+    {
+      "name": "ActiveSkillReviveToDeck::exec(BattleLogic*)",
+      "va": "0x9ebe34",
+      "size_bytes": 1536,
+      "file_offset": 10403380,
+      "sha256": "39aa42f998b33f99d04f98c0444e58016f1f6a24c10bcc97388eea5ec0390640"
+    },
+    {
+      "name": "ActiveSkillConjureRandomEnemyField::exec(BattleLogic*)",
+      "va": "0x9f7804",
+      "size_bytes": 1292,
+      "file_offset": 10450948,
+      "sha256": "aed5d1e6b04c09189c55f2a8f540c83fdd434e1149d8bd7c10687f8dd940c69a"
+    },
+    {
+      "name": "BattlePlayer::conjureCard(Card const&, BattleCard*, bool)",
+      "va": "0xa0a2dc",
+      "size_bytes": 288,
+      "file_offset": 10527452,
+      "sha256": "b38b4abf1a9852e4995eef25d73683a76186e2610b56bdb55f890555b21d02f6"
+    },
+    {
+      "name": "BattlePlayer::dieConjureCard(BattleCard*)",
+      "va": "0xa0a3fc",
+      "size_bytes": 320,
+      "file_offset": 10527740,
+      "sha256": "f6380f700c342e7326d97a82cb8239338d83cf517e867cd93cbf62366c34af22"
+    },
+    {
+      "name": "BattleLogic::onCardMoving(BattleCard*)",
+      "va": "0x9d8c38",
+      "size_bytes": 88,
+      "file_offset": 10325048,
+      "sha256": "3a611a70967368706ea5d7f264bb56f5b9e7a366fb85f0ef9a45299252438819"
+    },
+    {
+      "name": "BattleLogic::execMovingCard()",
+      "va": "0x9d8160",
+      "size_bytes": 580,
+      "file_offset": 10322272,
+      "sha256": "96d65945593420ac5f8676cf2781bcebdd5aa47f99e24a731117de33df21420b"
+    },
+    {
+      "name": "BattleCard::receiveDamage(int)",
+      "va": "0x9dd05c",
+      "size_bytes": 348,
+      "file_offset": 10342492,
+      "sha256": "5a97e8736b098291c4eb7794d87ae712c507c0b273fa22858980027e15c36229"
+    },
+    {
+      "name": "BattleCard::receiveDivineDamage(int, BattleCard*)",
+      "va": "0x9dd2b0",
+      "size_bytes": 220,
+      "file_offset": 10343088,
+      "sha256": "9a6ddc8e0eac3b938d2b1238e40902eb7cafd07fa3b4cfb638833decda450ac3"
+    },
+    {
+      "name": "BattleCard::attackChange(int)",
+      "va": "0x9de938",
+      "size_bytes": 20,
+      "file_offset": 10348856,
+      "sha256": "f6c8515c60423ebd9c13bfbc95b60f35ba3c6454ccb3d762292f14d31f4581da"
+    },
+    {
+      "name": "BattleCard::hpMaxChange(int)",
+      "va": "0x9de94c",
+      "size_bytes": 104,
+      "file_offset": 10348876,
+      "sha256": "eda526940004730653da3b1a13586edf0a02677aed82011fa6d9430c90d7923c"
+    },
+    {
+      "name": "BattleCard::receiveAffliction(int, int)",
+      "va": "0x9dec60",
+      "size_bytes": 160,
+      "file_offset": 10349664,
+      "sha256": "f29cbab198cf76f036ba5313596c30c7b967264a7f9e28c3476c17c0f7b3f0c5"
+    },
+    {
+      "name": "BattleCard::isConjureCard()",
+      "va": "0x9db610",
+      "size_bytes": 16,
+      "file_offset": 10335760,
+      "sha256": "73b12120ffc4452a05459df9febef06e3dce022abc4a8baf45a65bfbef55423f"
+    },
+    {
+      "name": "BattleCard::getAttack()",
+      "va": "0x9db25c",
+      "size_bytes": 16,
+      "file_offset": 10334812,
+      "sha256": "09417fcde7854204a91cbf017adaf7089f898a57bd664d43a2771777b9f81717"
+    },
+    {
+      "name": "BattleCard::getHP()",
+      "va": "0x9db274",
+      "size_bytes": 8,
+      "file_offset": 10334836,
+      "sha256": "f8624d7969562f5af832d5fa8165f1b9a9c7227f539e1974b5c0f43ad37c509a"
+    },
+    {
+      "name": "BattleCard::getMaxHP()",
+      "va": "0x9db284",
+      "size_bytes": 8,
+      "file_offset": 10334852,
+      "sha256": "2dbd2746adc93b8fb228e003c62604b638835691df1fd2ae4b6b8c913295f847"
+    }
+  ],
+  "instruction_anchors": [
+    {
+      "va": "0xa0acc4",
+      "instruction_bytes_hex": "a750f297",
+      "statement": "dieCard asks original isConjureCard"
+    },
+    {
+      "va": "0xa0acd8",
+      "instruction_bytes_hex": "d25bf297",
+      "statement": "conjure death delegates dieConjureCard before removing field pointer"
+    },
+    {
+      "va": "0xa0ad00",
+      "instruction_bytes_hex": "889600b9",
+      "statement": "ordinary dieCard state3"
+    },
+    {
+      "va": "0xa0ad5c",
+      "instruction_bytes_hex": "14792af8",
+      "statement": "append same pointer to ordinary grave"
+    },
+    {
+      "va": "0xa0ad64",
+      "instruction_bytes_hex": "ff47f297",
+      "statement": "ordinary death onLeaveField(true)"
+    },
+    {
+      "va": "0x9de33c",
+      "instruction_bytes_hex": "9fe200f1",
+      "statement": "death onLeaveField skips affliction pointer index7 while deleting other statuses"
+    },
+    {
+      "va": "0x9de368",
+      "instruction_bytes_hex": "00013fd6",
+      "statement": "delete a non7 status object"
+    },
+    {
+      "va": "0x9de36c",
+      "instruction_bytes_hex": "bf6a34f8",
+      "statement": "clear that status slot"
+    },
+    {
+      "va": "0x9d81a0",
+      "instruction_bytes_hex": "1f0c0071",
+      "statement": "moving queue checks state3"
+    },
+    {
+      "va": "0x9d81b0",
+      "instruction_bytes_hex": "1f100071",
+      "statement": "moving queue also treats state4 as onDied"
+    },
+    {
+      "va": "0x9d81bc",
+      "instruction_bytes_hex": "b1b2f297",
+      "statement": "original queue consumer calls onDied"
+    },
+    {
+      "va": "0x9de694",
+      "instruction_bytes_hex": "68a640f9",
+      "statement": "onDied checks NoPassive8 pointer/value before scheduling passive skills"
+    },
+    {
+      "va": "0x9de6fc",
+      "instruction_bytes_hex": "1f290071",
+      "statement": "onDied selects original trigger-type10"
+    },
+    {
+      "va": "0x9de710",
+      "instruction_bytes_hex": "98bcf297",
+      "statement": "onDied calls triggerPassiveSkill for the original instance"
+    },
+    {
+      "va": "0x9f9b10",
+      "instruction_bytes_hex": "1f0c0071",
+      "statement": "202 exec requires original source state3"
+    },
+    {
+      "va": "0x9f9b28",
+      "instruction_bytes_hex": "e1008052",
+      "statement": "202 reads affliction7"
+    },
+    {
+      "va": "0x9f9b34",
+      "instruction_bytes_hex": "2c0a0054",
+      "statement": "positive7 returns without revival, value0 continues"
+    },
+    {
+      "va": "0x9f9b44",
+      "instruction_bytes_hex": "2766f297",
+      "statement": "202 uses original RNG chance againstp1"
+    },
+    {
+      "va": "0x9f9c30",
+      "instruction_bytes_hex": "6892f297",
+      "statement": "202 actual reviveCard caller; LR0x9f9c34"
+    },
+    {
+      "va": "0xa0ae54",
+      "instruction_bytes_hex": "1f0113eb",
+      "statement": "reviveCard pointer-identity check in grave"
+    },
+    {
+      "va": "0xa0ae64",
+      "instruction_bytes_hex": "1f0c0071",
+      "statement": "reviveCard state3 check"
+    },
+    {
+      "va": "0xa0aeb4",
+      "instruction_bytes_hex": "f3dff197",
+      "statement": "revival removes pending summon skills for that instance"
+    },
+    {
+      "va": "0xa0aec4",
+      "instruction_bytes_hex": "0bc0f197",
+      "statement": "same BattleCard resetAttribute(true)"
+    },
+    {
+      "va": "0xa0aed0",
+      "instruction_bytes_hex": "1f1500f1",
+      "statement": "reviveCard hand size threshold5"
+    },
+    {
+      "va": "0xa0aed8",
+      "instruction_bytes_hex": "769600b9",
+      "statement": "free hand sets original pointer state1"
+    },
+    {
+      "va": "0xa0af24",
+      "instruction_bytes_hex": "33792af8",
+      "statement": "append same pointer to hand"
+    },
+    {
+      "va": "0xa0af2c",
+      "instruction_bytes_hex": "7f9600b9",
+      "statement": "full hand sets state0 instead"
+    },
+    {
+      "va": "0xa0af78",
+      "instruction_bytes_hex": "53811ff8",
+      "statement": "full hand places same pointer before existing deck front"
+    },
+    {
+      "va": "0xa0b070",
+      "instruction_bytes_hex": "1f0c0071",
+      "statement": "reviveCardToDeck also requires state3 in ordinary grave"
+    },
+    {
+      "va": "0xa0b0d0",
+      "instruction_bytes_hex": "88bff197",
+      "statement": "reviveCardToDeck uses resetAttribute(true)"
+    },
+    {
+      "va": "0xa0b11c",
+      "instruction_bytes_hex": "53811ff8",
+      "statement": "reviveCardToDeck puts pointer before existing deckfront"
+    },
+    {
+      "va": "0x9dedbc",
+      "instruction_bytes_hex": "697e40b9",
+      "statement": "reset true reads stored ATBase"
+    },
+    {
+      "va": "0x9dedc0",
+      "instruction_bytes_hex": "688a40b9",
+      "statement": "reset true reads HPBase"
+    },
+    {
+      "va": "0x9dedc4",
+      "instruction_bytes_hex": "697a00b9",
+      "statement": "restore current AT component from ATBase"
+    },
+    {
+      "va": "0x9dedc8",
+      "instruction_bytes_hex": "688600b9",
+      "statement": "restore current HP from HPBase"
+    },
+    {
+      "va": "0x9dedd4",
+      "instruction_bytes_hex": "688e00b9",
+      "statement": "maxHP becomes HPBase"
+    },
+    {
+      "va": "0x9dedf0",
+      "instruction_bytes_hex": "7f8200b9",
+      "statement": "clear AT modifier"
+    },
+    {
+      "va": "0x9dee0c",
+      "instruction_bytes_hex": "059bf297",
+      "statement": "remove all remaining statuses, including7"
+    },
+    {
+      "va": "0x9dee14",
+      "instruction_bytes_hex": "7fadf297",
+      "statement": "reset removes strategy skills; this extra domain not separately tested"
+    },
+    {
+      "va": "0x9dee1c",
+      "instruction_bytes_hex": "71bff297",
+      "statement": "reset removes once skills; this extra domain not separately tested"
+    },
+    {
+      "va": "0x9dee38",
+      "instruction_bytes_hex": "3eccf297",
+      "statement": "reset existing permanent skill objects instead of new initSkills"
+    },
+    {
+      "va": "0x9ec148",
+      "instruction_bytes_hex": "028cf297",
+      "statement": "53 reads selected target affliction7"
+    },
+    {
+      "va": "0x9ec154",
+      "instruction_bytes_hex": "0bffff54",
+      "statement": "53 keeps only value<1; positive7 target removed"
+    },
+    {
+      "va": "0x9ec28c",
+      "instruction_bytes_hex": "d9a6f297",
+      "statement": "53 actual reviveCardToDeck caller; LR0x9ec290"
+    },
+    {
+      "va": "0x9f7970",
+      "instruction_bytes_hex": "6449f297",
+      "statement": "100 checks original initialized CardPool NotCopyable list"
+    },
+    {
+      "va": "0x9f797c",
+      "instruction_bytes_hex": "e573f297",
+      "statement": "100 constructs a separate original Card"
+    },
+    {
+      "va": "0x9f798c",
+      "instruction_bytes_hex": "3f1100f1",
+      "statement": "100 p4 branch only when at least4params"
+    },
+    {
+      "va": "0x9f7998",
+      "instruction_bytes_hex": "1f050071",
+      "statement": "p4 must equal1 to pass second equipment; untested for real configured inputs here"
+    },
+    {
+      "va": "0x9f79b8",
+      "instruction_bytes_hex": "810a4929",
+      "statement": "configured3param branch copies sourceCardID/level"
+    },
+    {
+      "va": "0x9f79bc",
+      "instruction_bytes_hex": "83124a29",
+      "statement": "copy source stars/first equipment"
+    },
+    {
+      "va": "0x9f79c0",
+      "instruction_bytes_hex": "865e40b9",
+      "statement": "copy nonzero source skin"
+    },
+    {
+      "va": "0x9f79c8",
+      "instruction_bytes_hex": "e5031f2a",
+      "statement": "second equipment argument forced0"
+    },
+    {
+      "va": "0x9f79cc",
+      "instruction_bytes_hex": "7d66f297",
+      "statement": "original makeInfo receives only the chosen six fields"
+    },
+    {
+      "va": "0x9d2a80",
+      "instruction_bytes_hex": "00c0823c",
+      "statement": "Card ctor zeroes initialized body through0x3b, including evolve/locked; tail not globally called padding"
+    },
+    {
+      "va": "0x9d2b04",
+      "instruction_bytes_hex": "77da0429",
+      "statement": "makeInfo writes the two equipment args"
+    },
+    {
+      "va": "0x9d2b08",
+      "instruction_bytes_hex": "752e00b9",
+      "statement": "makeInfo writes skin"
+    },
+    {
+      "va": "0x9d2b20",
+      "instruction_bytes_hex": "38d5f297",
+      "statement": "makeInfo original ATBase getter"
+    },
+    {
+      "va": "0x9d2b30",
+      "instruction_bytes_hex": "2032f397",
+      "statement": "makeInfo original HPBase getter"
+    },
+    {
+      "va": "0x9f79d8",
+      "instruction_bytes_hex": "1f050071",
+      "statement": "p3 selects normalfalse or1/1true constructor mode"
+    },
+    {
+      "va": "0x9f79f4",
+      "instruction_bytes_hex": "071ff297",
+      "statement": "normalcopy conjureCard(false)"
+    },
+    {
+      "va": "0x9f79fc",
+      "instruction_bytes_hex": "00f6030f",
+      "statement": "p3=1 creates two float32 literals1"
+    },
+    {
+      "va": "0x9f7a00",
+      "instruction_bytes_hex": "e04307fc",
+      "statement": "store1/1 into newly created Card floats"
+    },
+    {
+      "va": "0x9f7a14",
+      "instruction_bytes_hex": "ff1ef297",
+      "statement": "1/1copy conjureCard(true)"
+    },
+    {
+      "va": "0xa0a320",
+      "instruction_bytes_hex": "9c08f297",
+      "statement": "allocate new0x188-byte BattleCard and invoke original constructor"
+    },
+    {
+      "va": "0xa0a33c",
+      "instruction_bytes_hex": "edc2f197",
+      "statement": "new conjure reset bool is inverse of runtime-stats bool"
+    },
+    {
+      "va": "0xa0a344",
+      "instruction_bytes_hex": "745600a9",
+      "statement": "new BattleCard owner player and caster source pointer"
+    },
+    {
+      "va": "0xa0a348",
+      "instruction_bytes_hex": "689600b9",
+      "statement": "new conjure state2"
+    },
+    {
+      "va": "0x9db610",
+      "instruction_bytes_hex": "080440f9",
+      "statement": "isConjureCard reads source pointer+8, not CardID/UID"
+    },
+    {
+      "va": "0xa0a4c4",
+      "instruction_bytes_hex": "689600b9",
+      "statement": "dieConjureCard sets state4"
+    },
+    {
+      "va": "0xa0a51c",
+      "instruction_bytes_hex": "13792af8",
+      "statement": "append to separate dying-conjure deque, not ordinary grave"
+    }
+  ],
+  "profiles": [
+    {
+      "profile": {
+        "name": "packaged",
+        "manifest": "evidence/client-resources/game-google-0.43.3/manifest.json"
+      },
+      "manifest": {
+        "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+        "bytes": 19777,
+        "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+      },
+      "configuration_capture": {
+        "file": "outputs/native-revive-copy-20261031/run001/configuration-packaged.json.gz",
+        "bytes": 5816,
+        "sha256": "f26b1a51921f0f2c213b6bf9a23e2fbdf4d379b2808082958317b5cf3f47b67e"
+      },
+      "automatic": {
+        "capture": {
+          "file": "outputs/native-revive-copy-20261031/run001/packaged-automatic-accepted.json.gz",
+          "bytes": 17160,
+          "sha256": "aa6f1ad07287899ff79a2e37c45c7824de88f10eef5b2e8be71b7c578d039243"
+        },
+        "microsteps": 168,
+        "checkpoint_replay_equal": true,
+        "input_Card14": {
+          "id": 4,
+          "level": 1,
+          "exp": 456,
+          "stars": 1,
+          "bless": 2,
+          "inscription": 1093,
+          "rune": 2200,
+          "skin": 0,
+          "evolve": 5,
+          "lucky": 3,
+          "uid": 13,
+          "attack": 123.5,
+          "hp": 4567.75,
+          "locked": 1
+        },
+        "birth_instance": {
+          "card_id": 4,
+          "level": 1,
+          "stars": 1,
+          "inscription": 1093,
+          "rune": 2200,
+          "skin": 0,
+          "exp": 456,
+          "wait": 1,
+          "evolve": 5,
+          "current_AT_component": 251,
+          "AT_base": 251,
+          "AT_modifier": 0,
+          "HP": 970,
+          "HP_base": 970,
+          "max_HP": 970,
+          "state": 0,
+          "position": -1,
+          "instance": "instance-1",
+          "conjure_source_instance": null,
+          "statuses": {},
+          "skills": [
+            {
+              "skill_id": 51,
+              "prototype": 203,
+              "instance": "skill-instance-1"
+            },
+            {
+              "skill_id": 46,
+              "prototype": 250,
+              "instance": "skill-instance-2"
+            },
+            {
+              "skill_id": 56,
+              "prototype": 260,
+              "instance": "skill-instance-3"
+            },
+            {
+              "skill_id": 976,
+              "prototype": 336,
+              "instance": "skill-instance-4"
+            },
+            {
+              "skill_id": 1093,
+              "prototype": 202,
+              "instance": "skill-instance-5"
+            },
+            {
+              "skill_id": 2200,
+              "prototype": 240,
+              "instance": "skill-instance-6"
+            }
+          ]
+        },
+        "independent_cycle_checks": [
+          {
+            "on_died_step": 37,
+            "original202_exec_step": 38,
+            "revive_helper_step": 38,
+            "after_move_step": 38,
+            "instance": "instance-1",
+            "before_state": 3,
+            "after_state": 1,
+            "after_HP": 970,
+            "after_AT_component": 251,
+            "same_permanent_skill_instances": true
+          },
+          {
+            "on_died_step": 59,
+            "original202_exec_step": 60,
+            "revive_helper_step": 60,
+            "after_move_step": 60,
+            "instance": "instance-1",
+            "before_state": 3,
+            "after_state": 1,
+            "after_HP": 970,
+            "after_AT_component": 251,
+            "same_permanent_skill_instances": true
+          },
+          {
+            "on_died_step": 81,
+            "original202_exec_step": 82,
+            "revive_helper_step": 82,
+            "after_move_step": 82,
+            "instance": "instance-1",
+            "before_state": 3,
+            "after_state": 1,
+            "after_HP": 970,
+            "after_AT_component": 251,
+            "same_permanent_skill_instances": true
+          },
+          {
+            "on_died_step": 105,
+            "original202_exec_step": 106,
+            "revive_helper_step": 106,
+            "after_move_step": 106,
+            "instance": "instance-1",
+            "before_state": 3,
+            "after_state": 1,
+            "after_HP": 970,
+            "after_AT_component": 251,
+            "same_permanent_skill_instances": true
+          },
+          {
+            "on_died_step": 147,
+            "original202_exec_step": 148,
+            "revive_helper_step": 148,
+            "after_move_step": 148,
+            "instance": "instance-1",
+            "before_state": 3,
+            "after_state": 1,
+            "after_HP": 970,
+            "after_AT_component": 251,
+            "same_permanent_skill_instances": true
+          }
+        ]
+      },
+      "API_cells": [
+        {
+          "name": "packaged-copy2868.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/packaged-copy2868.json.gz",
+            "bytes": 1559,
+            "sha256": "a1a33823de51f6ad09c4996ec6dbb429495cc18abaab4cac4090fd67a4b320fb"
+          },
+          "skill_id": 2868,
+          "source_modified": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 2200,
+            "rune": 6708,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 3371,
+            "AT_base": 3354,
+            "AT_modifier": 0,
+            "HP": 8810,
+            "HP_base": 8880,
+            "max_HP": 8933,
+            "state": 2,
+            "position": 0,
+            "instance": "instance-2",
+            "conjure_source_instance": null,
+            "statuses": {
+              "6": 37,
+              "7": 1
+            },
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-9"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 203,
+                "instance": "skill-instance-10"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-11"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-12"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 60,
+                "instance": "skill-instance-13"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 310,
+                "instance": "skill-instance-14"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-15"
+              },
+              {
+                "skill_id": 6708,
+                "prototype": 506,
+                "instance": "skill-instance-16"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-17"
+              }
+            ]
+          },
+          "new_instance": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 2200,
+            "rune": 0,
+            "skin": 1,
+            "exp": 0,
+            "wait": 3,
+            "evolve": 0,
+            "current_AT_component": 1,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 1,
+            "HP_base": 8880,
+            "max_HP": 8880,
+            "state": 2,
+            "position": 1,
+            "instance": "instance-4",
+            "conjure_source_instance": "instance-3",
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-22"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 203,
+                "instance": "skill-instance-23"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-24"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-25"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 60,
+                "instance": "skill-instance-26"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 310,
+                "instance": "skill-instance-27"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-28"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-29"
+              }
+            ]
+          },
+          "transient_original_Card14": {
+            "id": 10,
+            "level": 70,
+            "exp": 0,
+            "stars": 3,
+            "bless": 0,
+            "inscription": 2200,
+            "rune": 0,
+            "skin": 1,
+            "evolve": 0,
+            "lucky": 0,
+            "uid": 0,
+            "attack": 1.0,
+            "hp": 1.0,
+            "locked": 0
+          },
+          "copied_death_state": 4,
+          "after_zones": {
+            "deck": [],
+            "hand": [],
+            "field": [
+              "instance-3"
+            ],
+            "grave": [],
+            "conjure_owned": [],
+            "conjure_dying": [
+              "instance-4"
+            ]
+          }
+        },
+        {
+          "name": "packaged-copy8007.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/packaged-copy8007.json.gz",
+            "bytes": 1557,
+            "sha256": "35300894197fbef3266b3ba41b8caa151fb560c124d40b29f245fb47582c8fca"
+          },
+          "skill_id": 8007,
+          "source_modified": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 2200,
+            "rune": 6708,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 3371,
+            "AT_base": 3354,
+            "AT_modifier": 0,
+            "HP": 8810,
+            "HP_base": 8880,
+            "max_HP": 8933,
+            "state": 2,
+            "position": 0,
+            "instance": "instance-2",
+            "conjure_source_instance": null,
+            "statuses": {
+              "6": 37,
+              "7": 1
+            },
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-9"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 203,
+                "instance": "skill-instance-10"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-11"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-12"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 60,
+                "instance": "skill-instance-13"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 310,
+                "instance": "skill-instance-14"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-15"
+              },
+              {
+                "skill_id": 6708,
+                "prototype": 506,
+                "instance": "skill-instance-16"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-17"
+              }
+            ]
+          },
+          "new_instance": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 2200,
+            "rune": 0,
+            "skin": 1,
+            "exp": 0,
+            "wait": 3,
+            "evolve": 0,
+            "current_AT_component": 2580,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8880,
+            "HP_base": 8880,
+            "max_HP": 8880,
+            "state": 2,
+            "position": 1,
+            "instance": "instance-4",
+            "conjure_source_instance": "instance-3",
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-22"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 203,
+                "instance": "skill-instance-23"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-24"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-25"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 60,
+                "instance": "skill-instance-26"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 310,
+                "instance": "skill-instance-27"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-28"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-29"
+              }
+            ]
+          },
+          "transient_original_Card14": {
+            "id": 10,
+            "level": 70,
+            "exp": 0,
+            "stars": 3,
+            "bless": 0,
+            "inscription": 2200,
+            "rune": 0,
+            "skin": 1,
+            "evolve": 0,
+            "lucky": 0,
+            "uid": 0,
+            "attack": 2580.0,
+            "hp": 8880.0,
+            "locked": 0
+          },
+          "copied_death_state": 4,
+          "after_zones": {
+            "deck": [],
+            "hand": [],
+            "field": [
+              "instance-3"
+            ],
+            "grave": [],
+            "conjure_owned": [],
+            "conjure_dying": [
+              "instance-4"
+            ]
+          }
+        },
+        {
+          "name": "packaged-helper-revive_full_hand_to_deck_front.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/packaged-helper-revive_full_hand_to_deck_front.json.gz",
+            "bytes": 1260,
+            "sha256": "325476fb3fec72609222d7f4f5c30c7a7ddfc723cb58da17fae7e5bc1c7ffc1e"
+          },
+          "input": {
+            "name": "revive_full_hand_to_deck_front",
+            "method_va": "0xa0ada4",
+            "fill_hand": 5,
+            "expected_zone": "deck",
+            "expected_state": 0
+          },
+          "baseline": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2580,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8880,
+            "HP_base": 8880,
+            "max_HP": 8880,
+            "state": 2,
+            "position": 0,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 203,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 60,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 310,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-9"
+              }
+            ]
+          },
+          "grave": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2597,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8810,
+            "HP_base": 8880,
+            "max_HP": 8933,
+            "state": 3,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {
+              "7": 1
+            },
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 203,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 60,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 310,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-9"
+              }
+            ]
+          },
+          "after": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2580,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8880,
+            "HP_base": 8880,
+            "max_HP": 8880,
+            "state": 0,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 203,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 60,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 310,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-9"
+              }
+            ]
+          },
+          "after_zones": {
+            "deck": [
+              "instance-1",
+              "instance-2"
+            ],
+            "hand": [
+              "instance-3",
+              "instance-4",
+              "instance-5",
+              "instance-6",
+              "instance-7"
+            ],
+            "field": [],
+            "grave": [],
+            "conjure_owned": [],
+            "conjure_dying": []
+          }
+        },
+        {
+          "name": "packaged-helper-revive_to_deck_front_even_empty_hand.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/packaged-helper-revive_to_deck_front_even_empty_hand.json.gz",
+            "bytes": 1263,
+            "sha256": "5de610c404e6420352104c2fceb6a6861e54d73bd14fe822d3d46b2670c98eb4"
+          },
+          "input": {
+            "name": "revive_to_deck_front_even_empty_hand",
+            "method_va": "0xa0afb0",
+            "fill_hand": 0,
+            "expected_zone": "deck",
+            "expected_state": 0
+          },
+          "baseline": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2580,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8880,
+            "HP_base": 8880,
+            "max_HP": 8880,
+            "state": 2,
+            "position": 0,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 203,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 60,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 310,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-9"
+              }
+            ]
+          },
+          "grave": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2597,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8810,
+            "HP_base": 8880,
+            "max_HP": 8933,
+            "state": 3,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {
+              "7": 1
+            },
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 203,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 60,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 310,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-9"
+              }
+            ]
+          },
+          "after": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2580,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8880,
+            "HP_base": 8880,
+            "max_HP": 8880,
+            "state": 0,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 203,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 60,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 310,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-9"
+              }
+            ]
+          },
+          "after_zones": {
+            "deck": [
+              "instance-1",
+              "instance-2",
+              "instance-3",
+              "instance-4",
+              "instance-5",
+              "instance-6",
+              "instance-7"
+            ],
+            "hand": [],
+            "field": [],
+            "grave": [],
+            "conjure_owned": [],
+            "conjure_dying": []
+          }
+        },
+        {
+          "name": "packaged-helper-revive_to_hand.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/packaged-helper-revive_to_hand.json.gz",
+            "bytes": 1247,
+            "sha256": "c91c23ae22af2bdbd4c1f66f75daf06b2d67d2f48c6222116a862b9550bc9d72"
+          },
+          "input": {
+            "name": "revive_to_hand",
+            "method_va": "0xa0ada4",
+            "fill_hand": 0,
+            "expected_zone": "hand",
+            "expected_state": 1
+          },
+          "baseline": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2580,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8880,
+            "HP_base": 8880,
+            "max_HP": 8880,
+            "state": 2,
+            "position": 0,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 203,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 60,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 310,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-9"
+              }
+            ]
+          },
+          "grave": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2597,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8810,
+            "HP_base": 8880,
+            "max_HP": 8933,
+            "state": 3,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {
+              "7": 1
+            },
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 203,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 60,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 310,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-9"
+              }
+            ]
+          },
+          "after": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2580,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8880,
+            "HP_base": 8880,
+            "max_HP": 8880,
+            "state": 1,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 203,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 60,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 310,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-9"
+              }
+            ]
+          },
+          "after_zones": {
+            "deck": [
+              "instance-2",
+              "instance-3",
+              "instance-4",
+              "instance-5",
+              "instance-6",
+              "instance-7"
+            ],
+            "hand": [
+              "instance-1"
+            ],
+            "field": [],
+            "grave": [],
+            "conjure_owned": [],
+            "conjure_dying": []
+          }
+        },
+        {
+          "name": "packaged-skill202-curse0.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/packaged-skill202-curse0.json.gz",
+            "bytes": 934,
+            "sha256": "cba383232647d10d5734a964e0d200042b83cbc0ce4fd727ef2116b122350975"
+          },
+          "prototype": 202,
+          "curse": 0,
+          "grave_state": 3,
+          "after": {
+            "card_id": 4,
+            "level": 70,
+            "stars": 1,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 0,
+            "exp": 456,
+            "wait": 1,
+            "evolve": 5,
+            "current_AT_component": 1493,
+            "AT_base": 1493,
+            "AT_modifier": 0,
+            "HP": 5800,
+            "HP_base": 5800,
+            "max_HP": 5800,
+            "state": 1,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 51,
+                "prototype": 203,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 46,
+                "prototype": 250,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 56,
+                "prototype": 260,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 976,
+                "prototype": 336,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-6"
+              }
+            ]
+          },
+          "after_zones": {
+            "deck": [],
+            "hand": [
+              "instance-1"
+            ],
+            "field": [],
+            "grave": [],
+            "conjure_owned": [],
+            "conjure_dying": []
+          }
+        },
+        {
+          "name": "packaged-skill202-curse1.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/packaged-skill202-curse1.json.gz",
+            "bytes": 859,
+            "sha256": "92134adc0d210be56a1c4672716daf26fa1dead478743a5013e59f888828b812"
+          },
+          "prototype": 202,
+          "curse": 1,
+          "grave_state": 3,
+          "after": {
+            "card_id": 4,
+            "level": 70,
+            "stars": 1,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 0,
+            "exp": 456,
+            "wait": 1,
+            "evolve": 5,
+            "current_AT_component": 1510,
+            "AT_base": 1493,
+            "AT_modifier": 0,
+            "HP": -1,
+            "HP_base": 5800,
+            "max_HP": 5853,
+            "state": 3,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {
+              "7": 1
+            },
+            "skills": [
+              {
+                "skill_id": 51,
+                "prototype": 203,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 46,
+                "prototype": 250,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 56,
+                "prototype": 260,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 976,
+                "prototype": 336,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-6"
+              }
+            ]
+          },
+          "after_zones": {
+            "deck": [],
+            "hand": [],
+            "field": [],
+            "grave": [
+              "instance-1"
+            ],
+            "conjure_owned": [],
+            "conjure_dying": []
+          }
+        },
+        {
+          "name": "packaged-skill53-curse0.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/packaged-skill53-curse0.json.gz",
+            "bytes": 1030,
+            "sha256": "922a455c85971574b76bb6c80b6788c3fea170b6f809a7a6219abe2e61b27be7"
+          },
+          "prototype": 53,
+          "curse": 0,
+          "grave_state": 3,
+          "after": {
+            "card_id": 4,
+            "level": 70,
+            "stars": 1,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 0,
+            "exp": 456,
+            "wait": 1,
+            "evolve": 5,
+            "current_AT_component": 1493,
+            "AT_base": 1493,
+            "AT_modifier": 0,
+            "HP": 5800,
+            "HP_base": 5800,
+            "max_HP": 5800,
+            "state": 0,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 51,
+                "prototype": 203,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 46,
+                "prototype": 250,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 56,
+                "prototype": 260,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 976,
+                "prototype": 336,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-6"
+              }
+            ]
+          },
+          "after_zones": {
+            "deck": [
+              "instance-1"
+            ],
+            "hand": [],
+            "field": [
+              "instance-2"
+            ],
+            "grave": [],
+            "conjure_owned": [],
+            "conjure_dying": []
+          }
+        },
+        {
+          "name": "packaged-skill53-curse1.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/packaged-skill53-curse1.json.gz",
+            "bytes": 953,
+            "sha256": "9b3fb8716287063a9717ffe9554ece5f9fa9b4cfa9266de51fc70538fbea489c"
+          },
+          "prototype": 53,
+          "curse": 1,
+          "grave_state": 3,
+          "after": {
+            "card_id": 4,
+            "level": 70,
+            "stars": 1,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 0,
+            "exp": 456,
+            "wait": 1,
+            "evolve": 5,
+            "current_AT_component": 1510,
+            "AT_base": 1493,
+            "AT_modifier": 0,
+            "HP": -1,
+            "HP_base": 5800,
+            "max_HP": 5853,
+            "state": 3,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {
+              "7": 1
+            },
+            "skills": [
+              {
+                "skill_id": 51,
+                "prototype": 203,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 46,
+                "prototype": 250,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 56,
+                "prototype": 260,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 976,
+                "prototype": 336,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-6"
+              }
+            ]
+          },
+          "after_zones": {
+            "deck": [],
+            "hand": [],
+            "field": [
+              "instance-2"
+            ],
+            "grave": [
+              "instance-1"
+            ],
+            "conjure_owned": [],
+            "conjure_dying": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "cache_candidate",
+        "manifest": "evidence/client-resources/runtime-cache-google-20261031/manifest.json"
+      },
+      "manifest": {
+        "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+        "bytes": 31908,
+        "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+      },
+      "configuration_capture": {
+        "file": "outputs/native-revive-copy-20261031/run001/configuration-cache_candidate.json.gz",
+        "bytes": 6230,
+        "sha256": "e9580c215cbf8f0bf86d8e6cf0bc884edeaa1eb1f89d83fca11207dd8b4ffb99"
+      },
+      "automatic": {
+        "capture": {
+          "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-automatic-accepted.json.gz",
+          "bytes": 17595,
+          "sha256": "532fa926767ad5835a3575a6b2c854842c306a1d9aee6bfa6fa9249b8819bf44"
+        },
+        "microsteps": 168,
+        "checkpoint_replay_equal": true,
+        "input_Card14": {
+          "id": 4,
+          "level": 1,
+          "exp": 456,
+          "stars": 1,
+          "bless": 2,
+          "inscription": 1093,
+          "rune": 2200,
+          "skin": 0,
+          "evolve": 5,
+          "lucky": 3,
+          "uid": 13,
+          "attack": 123.5,
+          "hp": 4567.75,
+          "locked": 1
+        },
+        "birth_instance": {
+          "card_id": 4,
+          "level": 1,
+          "stars": 1,
+          "inscription": 1093,
+          "rune": 2200,
+          "skin": 0,
+          "exp": 456,
+          "wait": 1,
+          "evolve": 5,
+          "current_AT_component": 251,
+          "AT_base": 251,
+          "AT_modifier": 0,
+          "HP": 970,
+          "HP_base": 970,
+          "max_HP": 970,
+          "state": 0,
+          "position": -1,
+          "instance": "instance-1",
+          "conjure_source_instance": null,
+          "statuses": {},
+          "skills": [
+            {
+              "skill_id": 51,
+              "prototype": 203,
+              "instance": "skill-instance-1"
+            },
+            {
+              "skill_id": 46,
+              "prototype": 250,
+              "instance": "skill-instance-2"
+            },
+            {
+              "skill_id": 56,
+              "prototype": 260,
+              "instance": "skill-instance-3"
+            },
+            {
+              "skill_id": 976,
+              "prototype": 336,
+              "instance": "skill-instance-4"
+            },
+            {
+              "skill_id": 1093,
+              "prototype": 202,
+              "instance": "skill-instance-5"
+            },
+            {
+              "skill_id": 2200,
+              "prototype": 240,
+              "instance": "skill-instance-6"
+            }
+          ]
+        },
+        "independent_cycle_checks": [
+          {
+            "on_died_step": 37,
+            "original202_exec_step": 38,
+            "revive_helper_step": 38,
+            "after_move_step": 38,
+            "instance": "instance-1",
+            "before_state": 3,
+            "after_state": 1,
+            "after_HP": 970,
+            "after_AT_component": 251,
+            "same_permanent_skill_instances": true
+          },
+          {
+            "on_died_step": 59,
+            "original202_exec_step": 60,
+            "revive_helper_step": 60,
+            "after_move_step": 60,
+            "instance": "instance-1",
+            "before_state": 3,
+            "after_state": 1,
+            "after_HP": 970,
+            "after_AT_component": 251,
+            "same_permanent_skill_instances": true
+          },
+          {
+            "on_died_step": 81,
+            "original202_exec_step": 82,
+            "revive_helper_step": 82,
+            "after_move_step": 82,
+            "instance": "instance-1",
+            "before_state": 3,
+            "after_state": 1,
+            "after_HP": 970,
+            "after_AT_component": 251,
+            "same_permanent_skill_instances": true
+          },
+          {
+            "on_died_step": 105,
+            "original202_exec_step": 106,
+            "revive_helper_step": 106,
+            "after_move_step": 106,
+            "instance": "instance-1",
+            "before_state": 3,
+            "after_state": 1,
+            "after_HP": 970,
+            "after_AT_component": 251,
+            "same_permanent_skill_instances": true
+          },
+          {
+            "on_died_step": 147,
+            "original202_exec_step": 148,
+            "revive_helper_step": 148,
+            "after_move_step": 148,
+            "instance": "instance-1",
+            "before_state": 3,
+            "after_state": 1,
+            "after_HP": 970,
+            "after_AT_component": 251,
+            "same_permanent_skill_instances": true
+          }
+        ]
+      },
+      "API_cells": [
+        {
+          "name": "cache_candidate-copy2868.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-copy2868.json.gz",
+            "bytes": 1623,
+            "sha256": "06b63e97fe2c710cde84cb23cda5a2632aa00a3b8d37363f6a274ac7f6ec9c1a"
+          },
+          "skill_id": 2868,
+          "source_modified": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 2200,
+            "rune": 6708,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 3371,
+            "AT_base": 3354,
+            "AT_modifier": 0,
+            "HP": 8810,
+            "HP_base": 8880,
+            "max_HP": 8933,
+            "state": 2,
+            "position": 0,
+            "instance": "instance-2",
+            "conjure_source_instance": null,
+            "statuses": {
+              "6": 37,
+              "7": 1
+            },
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-11"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 93,
+                "instance": "skill-instance-12"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-13"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-14"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 62,
+                "instance": "skill-instance-15"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 60,
+                "instance": "skill-instance-16"
+              },
+              {
+                "skill_id": 6305,
+                "prototype": 342,
+                "instance": "skill-instance-17"
+              },
+              {
+                "skill_id": 6002,
+                "prototype": 230,
+                "instance": "skill-instance-18"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-19"
+              },
+              {
+                "skill_id": 6708,
+                "prototype": 506,
+                "instance": "skill-instance-20"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-21"
+              }
+            ]
+          },
+          "new_instance": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 2200,
+            "rune": 0,
+            "skin": 1,
+            "exp": 0,
+            "wait": 3,
+            "evolve": 0,
+            "current_AT_component": 1,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 1,
+            "HP_base": 8880,
+            "max_HP": 8880,
+            "state": 2,
+            "position": 1,
+            "instance": "instance-4",
+            "conjure_source_instance": "instance-3",
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-26"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 93,
+                "instance": "skill-instance-27"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-28"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-29"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 62,
+                "instance": "skill-instance-30"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 60,
+                "instance": "skill-instance-31"
+              },
+              {
+                "skill_id": 6305,
+                "prototype": 342,
+                "instance": "skill-instance-32"
+              },
+              {
+                "skill_id": 6002,
+                "prototype": 230,
+                "instance": "skill-instance-33"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-34"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-35"
+              }
+            ]
+          },
+          "transient_original_Card14": {
+            "id": 10,
+            "level": 70,
+            "exp": 0,
+            "stars": 3,
+            "bless": 0,
+            "inscription": 2200,
+            "rune": 0,
+            "skin": 1,
+            "evolve": 0,
+            "lucky": 0,
+            "uid": 0,
+            "attack": 1.0,
+            "hp": 1.0,
+            "locked": 0
+          },
+          "copied_death_state": 4,
+          "after_zones": {
+            "deck": [],
+            "hand": [],
+            "field": [
+              "instance-3"
+            ],
+            "grave": [],
+            "conjure_owned": [],
+            "conjure_dying": [
+              "instance-4"
+            ]
+          }
+        },
+        {
+          "name": "cache_candidate-copy8007.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-copy8007.json.gz",
+            "bytes": 1623,
+            "sha256": "106ece18dbffb4e42ef1174f7466e86ab2e07ba0097080e802126e4f25d8f680"
+          },
+          "skill_id": 8007,
+          "source_modified": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 2200,
+            "rune": 6708,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 3371,
+            "AT_base": 3354,
+            "AT_modifier": 0,
+            "HP": 8810,
+            "HP_base": 8880,
+            "max_HP": 8933,
+            "state": 2,
+            "position": 0,
+            "instance": "instance-2",
+            "conjure_source_instance": null,
+            "statuses": {
+              "6": 37,
+              "7": 1
+            },
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-11"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 93,
+                "instance": "skill-instance-12"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-13"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-14"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 62,
+                "instance": "skill-instance-15"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 60,
+                "instance": "skill-instance-16"
+              },
+              {
+                "skill_id": 6305,
+                "prototype": 342,
+                "instance": "skill-instance-17"
+              },
+              {
+                "skill_id": 6002,
+                "prototype": 230,
+                "instance": "skill-instance-18"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-19"
+              },
+              {
+                "skill_id": 6708,
+                "prototype": 506,
+                "instance": "skill-instance-20"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-21"
+              }
+            ]
+          },
+          "new_instance": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 2200,
+            "rune": 0,
+            "skin": 1,
+            "exp": 0,
+            "wait": 3,
+            "evolve": 0,
+            "current_AT_component": 2580,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8880,
+            "HP_base": 8880,
+            "max_HP": 8880,
+            "state": 2,
+            "position": 1,
+            "instance": "instance-4",
+            "conjure_source_instance": "instance-3",
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-26"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 93,
+                "instance": "skill-instance-27"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-28"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-29"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 62,
+                "instance": "skill-instance-30"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 60,
+                "instance": "skill-instance-31"
+              },
+              {
+                "skill_id": 6305,
+                "prototype": 342,
+                "instance": "skill-instance-32"
+              },
+              {
+                "skill_id": 6002,
+                "prototype": 230,
+                "instance": "skill-instance-33"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-34"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-35"
+              }
+            ]
+          },
+          "transient_original_Card14": {
+            "id": 10,
+            "level": 70,
+            "exp": 0,
+            "stars": 3,
+            "bless": 0,
+            "inscription": 2200,
+            "rune": 0,
+            "skin": 1,
+            "evolve": 0,
+            "lucky": 0,
+            "uid": 0,
+            "attack": 2580.0,
+            "hp": 8880.0,
+            "locked": 0
+          },
+          "copied_death_state": 4,
+          "after_zones": {
+            "deck": [],
+            "hand": [],
+            "field": [
+              "instance-3"
+            ],
+            "grave": [],
+            "conjure_owned": [],
+            "conjure_dying": [
+              "instance-4"
+            ]
+          }
+        },
+        {
+          "name": "cache_candidate-helper-revive_full_hand_to_deck_front.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-helper-revive_full_hand_to_deck_front.json.gz",
+            "bytes": 1310,
+            "sha256": "726bc163ff8757e1bdf86afff25f2989df096aa3c2046d398cf4b07224d69af6"
+          },
+          "input": {
+            "name": "revive_full_hand_to_deck_front",
+            "method_va": "0xa0ada4",
+            "fill_hand": 5,
+            "expected_zone": "deck",
+            "expected_state": 0
+          },
+          "baseline": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2580,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8880,
+            "HP_base": 8880,
+            "max_HP": 8880,
+            "state": 2,
+            "position": 0,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 93,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 62,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 60,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6305,
+                "prototype": 342,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 6002,
+                "prototype": 230,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-9"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-10"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-11"
+              }
+            ]
+          },
+          "grave": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2597,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8810,
+            "HP_base": 8880,
+            "max_HP": 8933,
+            "state": 3,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {
+              "7": 1
+            },
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 93,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 62,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 60,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6305,
+                "prototype": 342,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 6002,
+                "prototype": 230,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-9"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-10"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-11"
+              }
+            ]
+          },
+          "after": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2580,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8880,
+            "HP_base": 8880,
+            "max_HP": 8880,
+            "state": 0,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 93,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 62,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 60,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6305,
+                "prototype": 342,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 6002,
+                "prototype": 230,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-9"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-10"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-11"
+              }
+            ]
+          },
+          "after_zones": {
+            "deck": [
+              "instance-1",
+              "instance-2"
+            ],
+            "hand": [
+              "instance-3",
+              "instance-4",
+              "instance-5",
+              "instance-6",
+              "instance-7"
+            ],
+            "field": [],
+            "grave": [],
+            "conjure_owned": [],
+            "conjure_dying": []
+          }
+        },
+        {
+          "name": "cache_candidate-helper-revive_to_deck_front_even_empty_hand.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-helper-revive_to_deck_front_even_empty_hand.json.gz",
+            "bytes": 1313,
+            "sha256": "c283b17ee7bf5f29c6b18cece4d6cd6718e1dd2c7888189053be36001bf14871"
+          },
+          "input": {
+            "name": "revive_to_deck_front_even_empty_hand",
+            "method_va": "0xa0afb0",
+            "fill_hand": 0,
+            "expected_zone": "deck",
+            "expected_state": 0
+          },
+          "baseline": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2580,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8880,
+            "HP_base": 8880,
+            "max_HP": 8880,
+            "state": 2,
+            "position": 0,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 93,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 62,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 60,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6305,
+                "prototype": 342,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 6002,
+                "prototype": 230,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-9"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-10"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-11"
+              }
+            ]
+          },
+          "grave": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2597,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8810,
+            "HP_base": 8880,
+            "max_HP": 8933,
+            "state": 3,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {
+              "7": 1
+            },
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 93,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 62,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 60,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6305,
+                "prototype": 342,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 6002,
+                "prototype": 230,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-9"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-10"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-11"
+              }
+            ]
+          },
+          "after": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2580,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8880,
+            "HP_base": 8880,
+            "max_HP": 8880,
+            "state": 0,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 93,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 62,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 60,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6305,
+                "prototype": 342,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 6002,
+                "prototype": 230,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-9"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-10"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-11"
+              }
+            ]
+          },
+          "after_zones": {
+            "deck": [
+              "instance-1",
+              "instance-2",
+              "instance-3",
+              "instance-4",
+              "instance-5",
+              "instance-6",
+              "instance-7"
+            ],
+            "hand": [],
+            "field": [],
+            "grave": [],
+            "conjure_owned": [],
+            "conjure_dying": []
+          }
+        },
+        {
+          "name": "cache_candidate-helper-revive_to_hand.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-helper-revive_to_hand.json.gz",
+            "bytes": 1297,
+            "sha256": "87b463d7758cdfc918202ff3f56fabcaf97ddc997dc66823fd01e055ad1fed61"
+          },
+          "input": {
+            "name": "revive_to_hand",
+            "method_va": "0xa0ada4",
+            "fill_hand": 0,
+            "expected_zone": "hand",
+            "expected_state": 1
+          },
+          "baseline": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2580,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8880,
+            "HP_base": 8880,
+            "max_HP": 8880,
+            "state": 2,
+            "position": 0,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 93,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 62,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 60,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6305,
+                "prototype": 342,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 6002,
+                "prototype": 230,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-9"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-10"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-11"
+              }
+            ]
+          },
+          "grave": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2597,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8810,
+            "HP_base": 8880,
+            "max_HP": 8933,
+            "state": 3,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {
+              "7": 1
+            },
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 93,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 62,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 60,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6305,
+                "prototype": 342,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 6002,
+                "prototype": 230,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-9"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-10"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-11"
+              }
+            ]
+          },
+          "after": {
+            "card_id": 10,
+            "level": 70,
+            "stars": 3,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 1,
+            "exp": 456,
+            "wait": 3,
+            "evolve": 5,
+            "current_AT_component": 2580,
+            "AT_base": 2580,
+            "AT_modifier": 0,
+            "HP": 8880,
+            "HP_base": 8880,
+            "max_HP": 8880,
+            "state": 1,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 6040,
+                "prototype": 338,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 6300,
+                "prototype": 93,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 6301,
+                "prototype": 331,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 6302,
+                "prototype": 62,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 6303,
+                "prototype": 62,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 6304,
+                "prototype": 60,
+                "instance": "skill-instance-6"
+              },
+              {
+                "skill_id": 6305,
+                "prototype": 342,
+                "instance": "skill-instance-7"
+              },
+              {
+                "skill_id": 6002,
+                "prototype": 230,
+                "instance": "skill-instance-8"
+              },
+              {
+                "skill_id": 6009,
+                "prototype": 340,
+                "instance": "skill-instance-9"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-10"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-11"
+              }
+            ]
+          },
+          "after_zones": {
+            "deck": [
+              "instance-2",
+              "instance-3",
+              "instance-4",
+              "instance-5",
+              "instance-6",
+              "instance-7"
+            ],
+            "hand": [
+              "instance-1"
+            ],
+            "field": [],
+            "grave": [],
+            "conjure_owned": [],
+            "conjure_dying": []
+          }
+        },
+        {
+          "name": "cache_candidate-skill202-curse0.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-skill202-curse0.json.gz",
+            "bytes": 934,
+            "sha256": "cba383232647d10d5734a964e0d200042b83cbc0ce4fd727ef2116b122350975"
+          },
+          "prototype": 202,
+          "curse": 0,
+          "grave_state": 3,
+          "after": {
+            "card_id": 4,
+            "level": 70,
+            "stars": 1,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 0,
+            "exp": 456,
+            "wait": 1,
+            "evolve": 5,
+            "current_AT_component": 1493,
+            "AT_base": 1493,
+            "AT_modifier": 0,
+            "HP": 5800,
+            "HP_base": 5800,
+            "max_HP": 5800,
+            "state": 1,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 51,
+                "prototype": 203,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 46,
+                "prototype": 250,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 56,
+                "prototype": 260,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 976,
+                "prototype": 336,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-6"
+              }
+            ]
+          },
+          "after_zones": {
+            "deck": [],
+            "hand": [
+              "instance-1"
+            ],
+            "field": [],
+            "grave": [],
+            "conjure_owned": [],
+            "conjure_dying": []
+          }
+        },
+        {
+          "name": "cache_candidate-skill202-curse1.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-skill202-curse1.json.gz",
+            "bytes": 859,
+            "sha256": "92134adc0d210be56a1c4672716daf26fa1dead478743a5013e59f888828b812"
+          },
+          "prototype": 202,
+          "curse": 1,
+          "grave_state": 3,
+          "after": {
+            "card_id": 4,
+            "level": 70,
+            "stars": 1,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 0,
+            "exp": 456,
+            "wait": 1,
+            "evolve": 5,
+            "current_AT_component": 1510,
+            "AT_base": 1493,
+            "AT_modifier": 0,
+            "HP": -1,
+            "HP_base": 5800,
+            "max_HP": 5853,
+            "state": 3,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {
+              "7": 1
+            },
+            "skills": [
+              {
+                "skill_id": 51,
+                "prototype": 203,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 46,
+                "prototype": 250,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 56,
+                "prototype": 260,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 976,
+                "prototype": 336,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-6"
+              }
+            ]
+          },
+          "after_zones": {
+            "deck": [],
+            "hand": [],
+            "field": [],
+            "grave": [
+              "instance-1"
+            ],
+            "conjure_owned": [],
+            "conjure_dying": []
+          }
+        },
+        {
+          "name": "cache_candidate-skill53-curse0.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-skill53-curse0.json.gz",
+            "bytes": 1030,
+            "sha256": "922a455c85971574b76bb6c80b6788c3fea170b6f809a7a6219abe2e61b27be7"
+          },
+          "prototype": 53,
+          "curse": 0,
+          "grave_state": 3,
+          "after": {
+            "card_id": 4,
+            "level": 70,
+            "stars": 1,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 0,
+            "exp": 456,
+            "wait": 1,
+            "evolve": 5,
+            "current_AT_component": 1493,
+            "AT_base": 1493,
+            "AT_modifier": 0,
+            "HP": 5800,
+            "HP_base": 5800,
+            "max_HP": 5800,
+            "state": 0,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {},
+            "skills": [
+              {
+                "skill_id": 51,
+                "prototype": 203,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 46,
+                "prototype": 250,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 56,
+                "prototype": 260,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 976,
+                "prototype": 336,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-6"
+              }
+            ]
+          },
+          "after_zones": {
+            "deck": [
+              "instance-1"
+            ],
+            "hand": [],
+            "field": [
+              "instance-2"
+            ],
+            "grave": [],
+            "conjure_owned": [],
+            "conjure_dying": []
+          }
+        },
+        {
+          "name": "cache_candidate-skill53-curse1.json.gz",
+          "capture": {
+            "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-skill53-curse1.json.gz",
+            "bytes": 953,
+            "sha256": "9b3fb8716287063a9717ffe9554ece5f9fa9b4cfa9266de51fc70538fbea489c"
+          },
+          "prototype": 53,
+          "curse": 1,
+          "grave_state": 3,
+          "after": {
+            "card_id": 4,
+            "level": 70,
+            "stars": 1,
+            "inscription": 1093,
+            "rune": 2200,
+            "skin": 0,
+            "exp": 456,
+            "wait": 1,
+            "evolve": 5,
+            "current_AT_component": 1510,
+            "AT_base": 1493,
+            "AT_modifier": 0,
+            "HP": -1,
+            "HP_base": 5800,
+            "max_HP": 5853,
+            "state": 3,
+            "position": -1,
+            "instance": "instance-1",
+            "conjure_source_instance": null,
+            "statuses": {
+              "7": 1
+            },
+            "skills": [
+              {
+                "skill_id": 51,
+                "prototype": 203,
+                "instance": "skill-instance-1"
+              },
+              {
+                "skill_id": 46,
+                "prototype": 250,
+                "instance": "skill-instance-2"
+              },
+              {
+                "skill_id": 56,
+                "prototype": 260,
+                "instance": "skill-instance-3"
+              },
+              {
+                "skill_id": 976,
+                "prototype": 336,
+                "instance": "skill-instance-4"
+              },
+              {
+                "skill_id": 1093,
+                "prototype": 202,
+                "instance": "skill-instance-5"
+              },
+              {
+                "skill_id": 2200,
+                "prototype": 240,
+                "instance": "skill-instance-6"
+              }
+            ]
+          },
+          "after_zones": {
+            "deck": [],
+            "hand": [],
+            "field": [
+              "instance-2"
+            ],
+            "grave": [
+              "instance-1"
+            ],
+            "conjure_owned": [],
+            "conjure_dying": []
+          }
+        }
+      ]
+    }
+  ],
+  "test_run": {
+    "log": {
+      "file": "outputs/native-revive-copy-20261031/tests-run001.log",
+      "bytes": 1091,
+      "sha256": "7964639b21c1dba5ef68fcf00dc2c54e38594cdfa04556af0b7d423de34ff742"
+    },
+    "test_methods": 5,
+    "passed": 5,
+    "seconds": 97.523,
+    "first_formal_run": true,
+    "helper_API_cells": 6,
+    "actual202_53_method_gate_API_cells": 8,
+    "copy100_API_cells": 4,
+    "fully_automatic_scenarios": 2,
+    "fully_automatic_runs_including_CP": 4,
+    "observed_rebirth_cycles_first_run_per_profile": [
+      5,
+      5
+    ],
+    "complete_VM_serialization_claimed": false
+  },
+  "facts": [
+    {
+      "id": "lifecycle:true_automatic202",
+      "status": "confirmed_in_frozen_native_synthetic_cases",
+      "statement": "Unmodified primary-deck execution produces dieCard/state3→execMovingCard/onDied/type10→original1093/202→reviveCard→same pointer hand/state1→same pointer field/state2. Each profile168microsteps,5successful original helpers; checkpoint observed states/events exact. All mapped metadata and permanent skill instances retained."
+    },
+    {
+      "id": "lifecycle:helper_identity_destination",
+      "status": "confirmed_in_original_helper_API_cases",
+      "statement": "reviveCard requires the exact original state3 pointer in ordinary grave, erases it, resetAttribute(true), hand<5 appends hand/state1; hand5 pushes same pointer before existing deckfront/state0. reviveCardToDeck always pushes front. Metadata skin1/exp456/evolve5/two equipment and original permanent skills unchanged; no new template."
+    },
+    {
+      "id": "lifecycle:reset_and_curse_layers",
+      "status": "confirmed_static_and_API_differential",
+      "statement": "dieCard.onLeaveField(true) preserves7 object/value while deleting tested6. Helpers do not gate positive7 and reset clears it. Actual202 and53 methods separately reject positive7 but accept existing value0. Helper bypass is not advertised as legal skill bypass. Reset restores currentAT/HP/max from base and clears modifier/status; rawCard64 remains unchanged."
+    },
+    {
+      "id": "lifecycle:copy_new_template",
+      "status": "confirmed_in_original100_exec_API_cases",
+      "statement": "Original8007[100,1,0] and2868[100,1,1] create another Card via ctor/makeInfo and another BattleCard via conjureCard. Source fullCard10/70/3/skin1/ins2200/rune6708/exp456/evolve5/currentAT3371/HP8810 is unchanged; copy retains first five identifying fields but rune/exp/evolve0, new skill objects, no source injury/buff/status. Original fresh six-field template baseline is2580/8880; normal gets2580/8880,1/1branch gets1/1 yet ATBase2580/HPBase/max8880."
+    },
+    {
+      "id": "lifecycle:conjure_not_ordinary_grave",
+      "status": "confirmed_static_and_direct_API",
+      "statement": "Original isConjureCard uses source pointer+8. dieCard delegates dieConjureCard for these copies, sets4 and appends separate dying-conjure deque instead of ordinarygrave3. Immediate ordinaryreviveCard does not retrieve it. No advance of cleanup and no immediate deletion or universal non-revivability claim."
+    }
+  ],
+  "preliminary_probe_history": {
+    "scope": "Exploratory probe, not part of5formaltests; no old output overwritten",
+    "rejected_preparation_assumption": "Card10 skin1 has original340/338. Attempted direct seal8 did not land; lethal request yielded fake-death HP1/state2, and reviveCard correctly did nothing. Probe artifact named api is not accepted as death/revival. Formal nonzero-skin helper cases explicitly use original dieCard movement API; true lethal caller is tested independently on Card4.",
+    "artifacts": [
+      {
+        "file": "outputs/native-revive-copy-20261031/probe001.py",
+        "bytes": 3145,
+        "sha256": "9e2770bc75919ac010ade02fbf12a979c70c2acd2afb9c74fc8773216a76606b"
+      },
+      {
+        "file": "outputs/native-revive-copy-20261031/probe001.log",
+        "bytes": 33,
+        "sha256": "9f5689adfa4b74f43810d6d9587bbfb45b3247639eacd264af445a5a66b8af9e"
+      },
+      {
+        "file": "outputs/native-revive-copy-20261031/probe001-birth.json",
+        "bytes": 1241,
+        "sha256": "4826c2e0eff987a51c2cbaa6636ff8de7d70cf1001df487433f09cdb32df55bb"
+      },
+      {
+        "file": "outputs/native-revive-copy-20261031/probe001-api.json",
+        "bytes": 4975,
+        "sha256": "a532e86975878ddb2f984c51c7bc4e37de77796c60bec1de0e2bb79ee40defac"
+      },
+      {
+        "file": "outputs/native-revive-copy-20261031/probe001-auto.json",
+        "bytes": 724741,
+        "sha256": "666beb47788a0d154be20d3245b075ae828827302ac3ec2b61ab6e96e553894d"
+      }
+    ]
+  },
+  "capture_files": [
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-automatic-accepted.json.gz",
+      "bytes": 17595,
+      "sha256": "532fa926767ad5835a3575a6b2c854842c306a1d9aee6bfa6fa9249b8819bf44"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-automatic-captured.json.gz",
+      "bytes": 8568,
+      "sha256": "ea15faf84e2a0b193ff25b697da15e79804663e0a8908da2b9633a18ac354a1f"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-copy2868.json.gz",
+      "bytes": 1623,
+      "sha256": "06b63e97fe2c710cde84cb23cda5a2632aa00a3b8d37363f6a274ac7f6ec9c1a"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-copy8007.json.gz",
+      "bytes": 1623,
+      "sha256": "106ece18dbffb4e42ef1174f7466e86ab2e07ba0097080e802126e4f25d8f680"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-helper-revive_full_hand_to_deck_front.json.gz",
+      "bytes": 1310,
+      "sha256": "726bc163ff8757e1bdf86afff25f2989df096aa3c2046d398cf4b07224d69af6"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-helper-revive_to_deck_front_even_empty_hand.json.gz",
+      "bytes": 1313,
+      "sha256": "c283b17ee7bf5f29c6b18cece4d6cd6718e1dd2c7888189053be36001bf14871"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-helper-revive_to_hand.json.gz",
+      "bytes": 1297,
+      "sha256": "87b463d7758cdfc918202ff3f56fabcaf97ddc997dc66823fd01e055ad1fed61"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-skill202-curse0.json.gz",
+      "bytes": 934,
+      "sha256": "cba383232647d10d5734a964e0d200042b83cbc0ce4fd727ef2116b122350975"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-skill202-curse1.json.gz",
+      "bytes": 859,
+      "sha256": "92134adc0d210be56a1c4672716daf26fa1dead478743a5013e59f888828b812"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-skill53-curse0.json.gz",
+      "bytes": 1030,
+      "sha256": "922a455c85971574b76bb6c80b6788c3fea170b6f809a7a6219abe2e61b27be7"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/cache_candidate-skill53-curse1.json.gz",
+      "bytes": 953,
+      "sha256": "9b3fb8716287063a9717ffe9554ece5f9fa9b4cfa9266de51fc70538fbea489c"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/configuration-cache_candidate.json.gz",
+      "bytes": 6230,
+      "sha256": "e9580c215cbf8f0bf86d8e6cf0bc884edeaa1eb1f89d83fca11207dd8b4ffb99"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/configuration-packaged.json.gz",
+      "bytes": 5816,
+      "sha256": "f26b1a51921f0f2c213b6bf9a23e2fbdf4d379b2808082958317b5cf3f47b67e"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/packaged-automatic-accepted.json.gz",
+      "bytes": 17160,
+      "sha256": "aa6f1ad07287899ff79a2e37c45c7824de88f10eef5b2e8be71b7c578d039243"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/packaged-automatic-captured.json.gz",
+      "bytes": 8568,
+      "sha256": "cdec215c732d9dc4ce8759b79217c77094539d2eb3879f4397914803e0798dfc"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/packaged-copy2868.json.gz",
+      "bytes": 1559,
+      "sha256": "a1a33823de51f6ad09c4996ec6dbb429495cc18abaab4cac4090fd67a4b320fb"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/packaged-copy8007.json.gz",
+      "bytes": 1557,
+      "sha256": "35300894197fbef3266b3ba41b8caa151fb560c124d40b29f245fb47582c8fca"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/packaged-helper-revive_full_hand_to_deck_front.json.gz",
+      "bytes": 1260,
+      "sha256": "325476fb3fec72609222d7f4f5c30c7a7ddfc723cb58da17fae7e5bc1c7ffc1e"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/packaged-helper-revive_to_deck_front_even_empty_hand.json.gz",
+      "bytes": 1263,
+      "sha256": "5de610c404e6420352104c2fceb6a6861e54d73bd14fe822d3d46b2670c98eb4"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/packaged-helper-revive_to_hand.json.gz",
+      "bytes": 1247,
+      "sha256": "c91c23ae22af2bdbd4c1f66f75daf06b2d67d2f48c6222116a862b9550bc9d72"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/packaged-skill202-curse0.json.gz",
+      "bytes": 934,
+      "sha256": "cba383232647d10d5734a964e0d200042b83cbc0ce4fd727ef2116b122350975"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/packaged-skill202-curse1.json.gz",
+      "bytes": 859,
+      "sha256": "92134adc0d210be56a1c4672716daf26fa1dead478743a5013e59f888828b812"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/packaged-skill53-curse0.json.gz",
+      "bytes": 1030,
+      "sha256": "922a455c85971574b76bb6c80b6788c3fea170b6f809a7a6219abe2e61b27be7"
+    },
+    {
+      "file": "outputs/native-revive-copy-20261031/run001/packaged-skill53-curse1.json.gz",
+      "bytes": 953,
+      "sha256": "9b3fb8716287063a9717ffe9554ece5f9fa9b4cfa9266de51fc70538fbea489c"
+    }
+  ],
+  "limits": [
+    "No frozen core/player/oracle or machine code modified; observer hooks read only; Card inputs use original parser and source attribution.",
+    "Nonzero-skin helpers use original dieCard as explicit movement intervention, not an observed lethal damage/counter sequence.",
+    "Actual202/53 gate tests and100 copy tests explicitly call original methods; only separate202 scenarios are completely autonomous.",
+    "Card14 source retains UID/locked/lucky/bless unchanged, but BattleCard identity claim covers only its actual mapped fields; no UID merge or claim all14 copied into BattleCard.",
+    "No all-skill resurrection, fake-death counter lifecycle, extra/once/strategy inheritance, every death queue ordering, all skins/gear or live legality certification.",
+    "p4=1copy/equipment-retain path, full-field copy failure, all NotCopyable targets and all condition/chance selectors remain outside dynamic coverage.",
+    "state4conjure cleanup was not advanced in direct API cells; no premature free/UAF read and no claim no other resurrection route can exist.",
+    "CP equality uses recorded observer views, not serialized fullVM bits; two profiles remain separate and no formalUnknown or server-equivalence claim changed."
+  ]
+}

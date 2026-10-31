@@ -15,6 +15,7 @@
 - 獨立程式審核已促成原生依賴、數值、失敗恢復及執行邊界修正；軟體測試和實服校準分開判定。目前不提供最佳配隊、勝率或積分結論。
 - 新增[豪氣／異常互動差分](docs/native-interactions-affliction.md)：兩配置共180個路由格、8次完整原生運行及7項測試通過；直接API介入與真正技能caller分開，未外推所有抗性或E／F整體驗收。
 - [神速入場](docs/native-haste.md)與[物理傷害／吸血／治療](docs/native-damage-heal.md)已有獨立時序及數值回歸；包含等待歸零即入場、滿場與機率分支，以及227→90→56的兩階段取整，沒有改寫原生效果。
+- [復活／複製](docs/native-revive-copy.md)補上同一實例回手／牌庫與新模板重建的差異；[地牢狀態](docs/native-rog-state.md)可原生接收、保存、置換及查詢六種response，探索轉移、模式HP／統率與實服跨層仍待驗。Replay時間另已[更正為八個原生short](docs/live-replay-snapshot.md)，原JSON只表達其中六欄，舊證據未回填。
 
 舊版15模板／65技能的Python模型與720牌序結果保留為[歷史局部實驗](docs/executable-model.md)。它的城牆判勝不足以代表完整原生規則，排名不能作現在的推薦。
 

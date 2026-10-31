@@ -37,7 +37,9 @@ excluded_fields = {
 
 以上僅是人工例子；每個0必須來自輸入，不能替未知欄位代填。任一欄缺失或非0即阻擋；解析後還會核原生constructor／parser產生值與來源相等。下一步可另接原生socket Replay路徑支援非零變體，本版沒有直接寫記憶體假裝這些欄已經過parser。
 
-時間只保留原生六個signed16。其尾端`+0x0c..0x0f`的對齊區不視為時間欄，也不公開可能的殘留位元。RNG本版須明示非空1–100 tape及起點0，不能將已消耗的遊戲中RNG位置重設後宣稱同一場重播。
+此凍結入口的時間只保留原生 JSON 的六個signed16鍵，並非完整原生 DateTime。新[布局證據](../evidence/native-replay-extra-fields-layout-0433-20261031.json)確認`+0x0c/+0x0e`另為weekday／year_day兩個signed16，原生wire寫入全部16 bytes；先前將尾四bytes稱為對齊區的說法已更正。新[Replay decoder](live-replay-snapshot.md)直接保存八欄raw值，但這個既有JSON bridge仍只輸出`time.json_fields`六鍵投影，不由六鍵推算、回填或聲稱保留另外兩欄。舊文件bytes與舊capture維持歷史內容，未重標當時的採集範圍。
+
+RNG本版仍須明示非空1–100 tape及起點0。新證據另確認原生初始Replay的`setCardBattleRandInfo`最後會呼叫`resetPosition`，wire parser也重設0；這是該初始路徑的行為，不能將已消耗的遊戲中RNG位置重設後宣稱同一場進行中對局重播。新wire bridge或其他非零欄位範圍尚未在本入口啟用。
 
 ## 真正的初始化與回查
 

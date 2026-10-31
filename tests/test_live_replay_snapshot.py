@@ -4,7 +4,7 @@ import struct
 import unittest
 
 from sanguo.live_replay_snapshot import (
-    CLIENT_GLOBAL, CLIENT_GUARD, CLIENT_GOT, GUARD_GOT, EVIDENCE, METADATA_EVIDENCE,
+    CLIENT_GLOBAL, CLIENT_GUARD, CLIENT_GOT, GUARD_GOT, EVIDENCE, METADATA_EVIDENCE, DATETIME_EVIDENCE,
     LiveReplaySnapshot, REPLAY_OFFSET, ReplayBudgets,
 )
 
@@ -41,7 +41,7 @@ class Memory:
 class Fixture:
     def __init__(self, *, empty=False):
         self.memory, self.base = Memory(), 0x10000000
-        for path in (EVIDENCE, METADATA_EVIDENCE):
+        for path in (EVIDENCE, METADATA_EVIDENCE, DATETIME_EVIDENCE):
             evidence = json.loads(path.read_text(encoding="utf-8"))
             for item in evidence["verification_functions"]:
                 self.memory.put(self.base + int(item["va"], 16), bytes.fromhex(item["bytes_hex"]))
@@ -123,7 +123,83 @@ class LiveReplaySnapshotTest(unittest.TestCase):
         self.assertEqual(state["strategy_command_turns"]["values"], [4, -3])
         self.assertIsNone(state["external_inputs"]["max_native_turns"])
         self.assertEqual(state["time"]["json_fields"]["year"], 256)
-        self.assertEqual(state["time"]["padding_0c_0f"], "compared_only_not_exposed")
+        self.assertEqual(state["time"]["native_fields"]["weekday"], 3340)
+        self.assertEqual(state["time"]["native_fields"]["year_day"], 3854)
+        self.assertNotIn("padding_0c_0f", state["time"])
+        self.assertEqual(state["time"]["json_omits_native_fields"], ["weekday", "year_day"])
+
+    def test_datetime_last_two_signed_shorts_are_raw_not_calendar_derived(self):
+        fixture = Fixture()
+        fixture.memory.put(fixture.replay + 0x140, struct.pack("<8h", 2026, 10, 31, 17, 3, 4, -32768, -1))
+        result = fixture.snapshot()
+        self.assertEqual(result["status"], "completed")
+        value = result["state"]["time"]
+        self.assertEqual(value["native_fields"], {"year": 2026, "month": 10, "day": 31,
+            "hour": 17, "minute": 3, "second": 4, "weekday": -32768, "year_day": -1})
+        self.assertEqual(value["json_fields"], {k: v for k, v in value["native_fields"].items()
+                                                if k not in {"weekday", "year_day"}})
+
+    def test_datetime_missing_bytes_or_short_read_never_fills_zero(self):
+        for mode in ("missing", "short"):
+            fixture = Fixture()
+            if mode == "missing":
+                for offset in range(12, 16):
+                    del fixture.memory.data[fixture.replay + 0x140 + offset]
+            else:
+                fixture.memory.hook = lambda address, size: bytes(12) if address == fixture.replay + 0x140 else None
+            result = fixture.snapshot()
+            self.assertEqual(result["status"], "error")
+            self.assertEqual(result["error_code"], "memory_read_failed" if mode == "missing" else "short_memory_read")
+            self.assertNotIn("state", result)
+
+    def test_datetime_weekday_and_year_day_are_in_second_pass_fence(self):
+        for offset in (12, 14):
+            fixture, reads = Fixture(), 0
+            def hook(address, size):
+                nonlocal reads
+                if address == fixture.replay + 0x140:
+                    reads += 1
+                    if reads == 2:
+                        fixture.memory.put(address + offset, struct.pack("<h", -123))
+            fixture.memory.hook = hook
+            result = fixture.snapshot()
+            self.assertEqual(result["status"], "torn")
+            self.assertNotIn("state", result)
+
+    def test_frozen_json_bridge_still_projects_six_keys_without_backfilling_two(self):
+        from sanguo.native_replay import replay_json_from_snapshot
+        fixture = Fixture()
+        fixture.memory.put(fixture.replay + 0x140, struct.pack("<8h", 2026, 10, 31, 17, 3, 4, 5, 303))
+        for offset in (0, 0x68):
+            fixture.memory.i(fixture.replay + offset + 0x60, 0)
+        for begin, count in ((fixture.down_cards, 3), (fixture.up_cards, 2)):
+            for index in range(count):
+                fixture.memory.put(begin + index * 64 + 0x3A, b"\0\0")
+        fixture.memory.i(fixture.replay + 0xD0, 0)
+        fixture.memory.i(fixture.replay + 0xF0, 0)
+        fixture.memory.put(fixture.tape, bytes([1, 100, 50, 2, 3]))
+        snapshot = fixture.snapshot()
+        self.assertEqual(snapshot["state"]["time"]["native_fields"]["year_day"], 303)
+        bridge = replay_json_from_snapshot(snapshot, name_aliases={"down": "anon-down", "up": "anon-up"},
+            input_source={"kind": "synthetic", "description": "人工快照的六鍵JSON投影回歸，沒有帳號資料。"})
+        self.assertEqual(bridge["native_replay_json"]["time"], snapshot["state"]["time"]["json_fields"])
+        self.assertEqual(set(bridge["native_replay_json"]["time"]), {"year", "month", "day", "hour", "minute", "second"})
+
+    def test_new_datetime_code_fingerprint_is_required_and_fenced(self):
+        fixture = Fixture()
+        address = fixture.base + 0xA9C694
+        fixture.memory.put(address, b"\xff")
+        result = fixture.snapshot()
+        self.assertEqual(result["error_code"], "library_code_mismatch")
+        fixture, reads = Fixture(), 0
+        def hook(pointer, size):
+            nonlocal reads
+            if pointer == address:
+                reads += 1
+                if reads == 2:
+                    fixture.memory.put(pointer, b"\xff")
+        fixture.memory.hook = hook
+        self.assertEqual(fixture.snapshot()["status"], "torn")
 
     def test_aliases_preserve_zero_and_cross_side_identity_without_merging_instances(self):
         state = Fixture().snapshot()["state"]

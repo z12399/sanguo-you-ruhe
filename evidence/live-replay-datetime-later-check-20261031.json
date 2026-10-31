@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "kind": "later_persisted_replay_eight_datetime_short_readback",
+  "acquired_at_utc": "2026-10-31T12:55:06.274448+00:00",
+  "status": "completed_read_only_observation",
+  "current_capture": {
+    "file": "outputs/continuous-model-20261031/trial002-replay-datetime-later.public.json",
+    "bytes": 18808,
+    "sha256": "59f9d55a87bec315162ce0f4ca020283befd706da5838e65f972e4b30891f8b9"
+  },
+  "prior_six_field_capture": {
+    "file": "outputs/continuous-model-20261031/trial002-end-candidate-replay.public.json",
+    "bytes": 15479,
+    "sha256": "f640ec416d6f4e8c987a6d7d228e0078e6c27fad7b515557bd4d1a8e46f6c6da"
+  },
+  "decoder_source": {
+    "file": "src/sanguo/live_replay_snapshot.py",
+    "bytes": 19599,
+    "sha256": "87f9536682f7042e732d11df90e2c85de5ee5c8f1a2edff8cecfef3b41154af2"
+  },
+  "new_layout_evidence": {
+    "file": "evidence/native-replay-extra-fields-layout-0433-20261031.json",
+    "bytes": 21995,
+    "sha256": "3e0ae7d26cdaefc0a5a5cc9b1ab601e741d131c9c46988eb016dd0ef42dd2cb8"
+  },
+  "raw_datetime_now_observed": {
+    "year": 2026,
+    "month": 10,
+    "day": 31,
+    "hour": 20,
+    "minute": 6,
+    "second": 10,
+    "weekday": 5,
+    "year_day": 303
+  },
+  "prior_six_json_values_equal": true,
+  "gameplay_sources_equal_after_explicit_annotation_projection": true,
+  "annotation_projection": {
+    "old_key": "cards[].padding_at_3c",
+    "new_key": "cards[].unserialized_tail_at_3c",
+    "card_count": 9,
+    "prior_policy": "compared_only_not_exposed",
+    "new_policy": "compared_only_not_exposed; no global padding/unused claim",
+    "only_these_non_numeric_annotations_excluded": true
+  },
+  "transport": {
+    "requests": 104,
+    "requested_bytes": 12690,
+    "closed": true,
+    "transport": "fixed_local_ADB_server_raw_exec_SGR1",
+    "host_source_sha256": "ab834ea7d27875f9be953e768722816a0bda1e3799b31ff1614ffecc28b45ac6",
+    "remote_helper_verified_before_session": true,
+    "helper_sha256": "af71bcbd11d40d4d765a26524bef197c639657ed8126c46b9075715e23d321b1",
+    "per_request_deadline_seconds": 25.0
+  },
+  "account_mutation_or_native_process_calls": false,
+  "preserved_capture_wrapper_failure": {
+    "source": {
+      "file": "outputs/continuous-model-20261031/capture_replay_datetime_later.failed-v1.py",
+      "bytes": 1850,
+      "sha256": "0291bfa159828425e972ca1d08d3b3dd4a1e6778c0a8e7db939701d2e30a08a7"
+    },
+    "type": "TypeError",
+    "reason": "statistics is a property, not a callable; wrapper failed after closing session and before saving target. Corrected wrapper reread in a fresh verified session."
+  },
+  "preserved_comparison_failures": "Initial exact-state comparison and rename-only attempt failed because the explanatory annotation text also changed; all gameplay fields match after projecting only those explicitly listed annotations.",
+  "successful_collector": {
+    "file": "outputs/continuous-model-20261031/capture_replay_datetime_later.py",
+    "bytes": 1848,
+    "sha256": "7feadf27e5ad3b676c8f591d737f03e9b8d21d51113af5a3e6b04df11de7e2a8"
+  },
+  "limits": [
+    "This is a later capture, not a substitute for original live input or prediction.",
+    "Prior weekday/year_day values were fenced but not exported; no backfill or historical equality claim for these two values.",
+    "Current raw weekday5/year_day303 came from native memory, not standard calendar derivation.",
+    "Original JSON bridge remains its six-key DateTime projection. Nonzero omitted fields require a separate bridge or stay blocked."
+  ],
+  "receipt_created_at_utc": "2026-10-31T12:57:05.607805+00:00",
+  "metadata_correction": {
+    "reason": "Independent integration review distinguished actual capture time from later receipt construction time; original capture unchanged.",
+    "prior_receipt": {
+      "file": "outputs/continuous-model-20261031/live-replay-datetime-later-check.receipt-time-original.json",
+      "bytes": 3518,
+      "sha256": "4861f687155d633588d7c54c6890753b5399723959ad3d7b2362d71850b17a33"
+    },
+    "original_capture_bytes_modified": false
+  }
+}

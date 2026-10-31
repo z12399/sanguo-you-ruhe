@@ -136,3 +136,12 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 - [原生legacy關卡生成](../evidence/native-legacy-encounter-0433-20261031.json)：972關／7137個descriptor的真正load/getCard回查、483個顯式初始化libc返回值，以及固定卡／隨機卡／隨機銘文／特殊勝利條件的4類完整實驗對局與重播。154個nested RandomCard.rune候選、74個卡位在新wrapper保留阻擋；加上196個外層rune卡位共270個卡位／34關。最終runtime Card producer未證，沒有把972關升格為已校準對局。
 
 以上為離線來源／模型證據，沒有新增帳號操作、正式戰報或data層Verified規則。
+
+## 2026-10-31：地牢狀態、復活身分與Replay時間更正
+
+- [地牢原生狀態收據](../evidence/native-rog-state-0433-20261031.json)：凍結Google國際ELF及原包／快取候選的六種成功response，完整RogInfo／Card池、六個保存Deck、原getter及assignment；12次往返與12對checkpoint、2個置換及10個負例，零戰鬥。CommonConfig Load原始失敗保留，模式level／HP／統率仍阻擋；付費閘及結束狀態consumer不當server費率／剩餘命數。
+- [死亡／復活／複製收據](../evidence/native-revive-copy-0433-20261031.json)：兩配置、18個原方法情境及4次完整自動原生運行，分開同一實例復活與100重建新模板、鎮魂閘及所測繼承欄。原假死準備失敗、API移墓與真正致死caller不混算。
+- [額外欄位布局](../evidence/native-replay-extra-fields-layout-0433-20261031.json)及[解碼更正](../evidence/live-replay-datetime-eight-short-20261031.json)：DateTime16B有八個signed16，原JSON僅六鍵；Card+0x3a、BP+0x60、Dialog與RNG初始reset各有獨立依據。18項mock通過及獨立重跑，不回填舊採集。
+- [稍後實機唯讀核對](../evidence/live-replay-datetime-later-check-20261031.json)：取得當時八欄時間，舊六值及明列遊戲來源欄一致。這不是原預測的新來源或全terminal快照；受限ADB通道已驗helper、完成104次／12690B唯讀後關閉，未修改帳號。
+
+各批來源版本、原始失敗、獨立審核與界線集中於[接續整合收據](../evidence/full-model-rog-lifecycle-datetime-20261031.json)。這些證據沒有新增正式data戰報或把Unknown自動升為Verified。

@@ -10,6 +10,8 @@
 
 [Def Replay](native-def-replay.md)與[Expedition Replay](native-expedition-replay.md)已有獨立、具來源的false／true路由；後者核到birth、start及首次draw，不重做response前處理。[神速](native-haste.md)及[傷害／吸血／治療](native-damage-heal.md)再補指定時序與數值差分，其它參數域及整體E／F仍待完成。
 
+[復活／複製](native-revive-copy.md)已補原實例／新實例、鎮魂閘、滿手牌目的地與所測繼承欄位；[地牢狀態適配器](native-rog-state.md)已接六種成功response及原生編隊查詢，尚未形成完整探索或server轉移模型。下一步補實際模式狀態、Common依賴、單場context及跨層對照，不以普通帳號統率或任意HP補值。Replay時間解碼更正保留八個原生short，舊六欄採集及預測均不回填。
+
 全表分為Google APK基底及本機更新快取候選，不混用版本。Python IR有獨立的逐SkillID／參數域支援矩陣，不能以handler存在推成整族已還原。正式資料的29項Unknown仍未升為實服Verified。
 
 舊15模板／65技能及720牌序結果屬[歷史局部實驗](executable-model.md)，舊判勝不完整，排名不能作目前推薦。後續優先完成整體模型，不擴大舊排名。

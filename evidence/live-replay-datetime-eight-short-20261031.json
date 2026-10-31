@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "id": "evidence:live-replay-datetime-eight-short-20261031",
+  "kind": "read_only_decoder_datetime_field_correction",
+  "scope": "Static frozenELF layout plus artificial memory tests only; no native VM,battle,ADB,account or device operation",
+  "decoder_schema_version": "1.1",
+  "decoder_revision": "datetime-eight-short-20261031",
+  "sources": [
+    {
+      "file": "src/sanguo/live_replay_snapshot.py",
+      "bytes": 19599,
+      "sha256": "87f9536682f7042e732d11df90e2c85de5ee5c8f1a2edff8cecfef3b41154af2"
+    },
+    {
+      "file": "tests/test_live_replay_snapshot.py",
+      "bytes": 17840,
+      "sha256": "d73780bb1fdcc89a299b2b416219f7395f87281ce254552c6261a55ccfa644b2"
+    },
+    {
+      "file": "evidence/native-replay-extra-fields-layout-0433-20261031.json",
+      "bytes": 21995,
+      "sha256": "3e0ae7d26cdaefc0a5a5cc9b1ab601e741d131c9c46988eb016dd0ef42dd2cb8"
+    },
+    {
+      "file": "docs/live-replay-snapshot.md",
+      "bytes": 5869,
+      "sha256": "8bb79f4c4319b473b8ddd974e80c595621256b254a9d56edc65a69b385725437"
+    },
+    {
+      "file": "docs/native-replay.md",
+      "bytes": 8055,
+      "sha256": "ee54fc7e01fc0806695892c3092ade5e8dbfc4a220209370fd3c3c2706076a64"
+    }
+  ],
+  "frozen_json_bridge": {
+    "source": {
+      "file": "src/sanguo/native_replay.py",
+      "bytes": 27653,
+      "sha256": "273541f051d2a3d1c3bce2ff83966fa092a7d22bfc66c286bd6c2acdeb1dc75b"
+    },
+    "modified": false,
+    "time_keys_preserved": [
+      "year",
+      "month",
+      "day",
+      "hour",
+      "minute",
+      "second"
+    ],
+    "native_fields_not_serialized_by_that_JSON_bridge": [
+      "weekday",
+      "year_day"
+    ],
+    "no_old_capture_backfill": true
+  },
+  "layout_verification": {
+    "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "original_full_functions_VA_size_SHA_rechecked": 41,
+    "new_runtime_code_fingerprint_functions": 6,
+    "total_decoder_code_fingerprint_functions": 15,
+    "checks": "ELF PT_LOAD mapping,dynsym fullfunction size,original functionSHA,bytes_hex fingerprint equal"
+  },
+  "time_read_contract": {
+    "read_bytes": 16,
+    "format": "eight little-endian raw signed16",
+    "native_fields": [
+      "year",
+      "month",
+      "day",
+      "hour",
+      "minute",
+      "second",
+      "weekday",
+      "year_day"
+    ],
+    "field_offsets": {
+      "weekday": "0xc",
+      "year_day": "0xe"
+    },
+    "calendar_derivation_used": false,
+    "calendar_or_timezone_validated": false,
+    "new_values_exposed_from_existing_fenced_16byte_region": true,
+    "missing_bytes_policy": "error with no state; never fills zero",
+    "torn_policy": "raw timestamp16bytes included in repeated equality fence; no state on change"
+  },
+  "tests": {
+    "log": {
+      "file": "outputs/live-replay-datetime-20261031/tests-datetime-eight-short-run002.txt",
+      "bytes": 3320,
+      "sha256": "08fac191fca68b012917a280c715899c269de00c3a0620d685398a281e0e1024"
+    },
+    "source_binding": {
+      "file": "outputs/live-replay-datetime-20261031/test-source-binding-run002.json",
+      "bytes": 678,
+      "sha256": "4665d03296778391a44ad719afb0f31f1bbe2294538a612c6d12741ce08d61ab"
+    },
+    "passed": 18,
+    "skipped": 0,
+    "seconds": 0.157,
+    "new_regression_tests": 5,
+    "coverage": [
+      "raw signednegative weekday/year_day preserved without derivation",
+      "missing bytes and short reads do not manufacture zeros",
+      "weekday andyear_day changes each returntorn insecondpass",
+      "original JSONbridge exports onlysix oldkeys anddoesnot imply eight-field lossless roundtrip",
+      "new DateTimecode fingerprints are checked and fenced",
+      "prior anonymity/container/root/float/read-budget tests unchanged in scope"
+    ]
+  },
+  "public_artificial_examples": {
+    "file": "outputs/live-replay-datetime-20261031/public-mock-examples.json",
+    "bytes": 18541,
+    "sha256": "bcdf18bcbc404cf3caad982513a058abe79a1fcda56b370369586dfe31dae166"
+  },
+  "historical_preservation": {
+    "manifest": {
+      "file": "outputs/live-replay-datetime-20261031/preservation.json",
+      "bytes": 1193,
+      "sha256": "362c9af3404c596afe0c08ae63974317b34c00168c1511f80ca43b5f5ab94cf3"
+    },
+    "old_decoder": {
+      "file": "outputs/live-replay-datetime-20261031/prior-six-field/live_replay_snapshot.py",
+      "bytes": 18350,
+      "sha256": "bb0d6128c71c42cb1b4c2a984e2217d2bdb42856c70b83a019d43e1a16d25afb"
+    },
+    "old_tests": {
+      "file": "outputs/live-replay-datetime-20261031/prior-six-field/test_live_replay_snapshot.py",
+      "bytes": 13610,
+      "sha256": "3c44336e80c47aa3ccfcb2abdccd6769ceb2712d20a7c86a68d900fa36cf94f8"
+    },
+    "old_decoder_doc": {
+      "file": "outputs/live-replay-datetime-20261031/prior-six-field/live-replay-snapshot.md",
+      "bytes": 4286,
+      "sha256": "5b5857971fadcaa7537c5cda19b2c3a0a9fa56b6709670bdb847e84e4154c8a2"
+    },
+    "old_native_replay_doc": {
+      "file": "outputs/live-replay-datetime-20261031/prior-six-field/native-replay.md",
+      "bytes": 7334,
+      "sha256": "0e1134dba0c657ca161a0b893bbf6336a74523d74f2677f3406df049e9ac3b2a"
+    },
+    "old_evidence_unchanged": [
+      {
+        "file": "evidence/native-live-replay-source-0433-20261031.json",
+        "bytes": 14083,
+        "sha256": "4bf0687693de81ce8a914d94e32308e7103e3bdc73180a789e47c37a1e942fef"
+      },
+      {
+        "file": "evidence/native-live-replay-metadata-0433-20261031.json",
+        "bytes": 5695,
+        "sha256": "26a7b880ab112e97cebcd1217aac39a6ed0606fe5abf9c5c57467b75abfa7927"
+      },
+      {
+        "file": "evidence/native-live-replay-check-20261031.json",
+        "bytes": 11007,
+        "sha256": "27051357c2657c0a61a8aa413835efd9be30ab162d2d59687fd38a540e7b1498"
+      }
+    ],
+    "scope": "Old source/tests/docs bytes retained; old captures not rewritten or backfilled; not relabelled as having exposed8fields."
+  },
+  "preserved_failed_test_attempt": {
+    "reason": "Fingerprint test used0 as tamperbyte when original first opcode bytewas0. Decoder correctly accepted unchangedcode; markerfixedtoff andtests rerun.",
+    "log": {
+      "file": "outputs/live-replay-datetime-20261031/tests-datetime-eight-short-run001.txt",
+      "bytes": 3967,
+      "sha256": "82da8a0a44bcc18f82c46b196ab50d72334376eab570c27fb1ab53cec67931b3"
+    },
+    "failure_record": {
+      "file": "outputs/live-replay-datetime-20261031/failed-run001/failure.json",
+      "bytes": 761,
+      "sha256": "c0af91780367cc94710d6a1e1fe0b66efb96fecb08a48694b0bbd6fb59153c0f"
+    },
+    "test_source": {
+      "file": "outputs/live-replay-datetime-20261031/failed-run001/test_live_replay_snapshot.py",
+      "bytes": 17836,
+      "sha256": "868aaff8ae2d969cea56b440d003fa20444c67bf306dafdeea425af7985c24d0"
+    }
+  },
+  "other_field_audit_scope": {
+    "record": {
+      "file": "evidence/native-replay-extra-fields-layout-0433-20261031.json",
+      "bytes": 21995,
+      "sha256": "3e0ae7d26cdaefc0a5a5cc9b1ab601e741d131c9c46988eb016dd0ef42dd2cb8"
+    },
+    "Card_3a": "Real wire field with UI animation gate; semantic name Unknown, preserved opaque source",
+    "Card_3c_3f": "Unserialized/uninitialized tail carriedby64-bytecopies, not published or globally labelled unused",
+    "BP_60": "Opaque32-bit wire value; not consumed by bounded initPlayerInfos, global role Unknown",
+    "Dialog": "Real wire/UI field; UI sequence not executed by isolated battle core",
+    "RNG_position": "Real getterstate, but wire/JSON omit it andnativeinitialReplay resets0; no resume claim",
+    "wire_bridge_implemented": false
+  },
+  "limits": [
+    "This revision only adds raw DateTime visibility and truthful scope; no full game calibration status changes.",
+    "Six JSON time keys are a projection, not all native DateTime fields.",
+    "Observed two-pass stability is not atomicity or ABA proof.",
+    "No originalsource or oldcapture values were recomputed from a calendar.",
+    "Card/BP/Dialog/nonzero RNG input gates of frozen Replay adapters remain unchanged."
+  ]
+}

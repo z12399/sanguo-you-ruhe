@@ -23,8 +23,11 @@ EVIDENCE = Path(__file__).resolve().parents[2] / "evidence/native-live-replay-so
 EVIDENCE_SHA256 = "4bf0687693de81ce8a914d94e32308e7103e3bdc73180a789e47c37a1e942fef"
 METADATA_EVIDENCE = EVIDENCE.with_name("native-live-replay-metadata-0433-20261031.json")
 METADATA_EVIDENCE_SHA256 = "26a7b880ab112e97cebcd1217aac39a6ed0606fe5abf9c5c57467b75abfa7927"
+DATETIME_EVIDENCE = EVIDENCE.with_name("native-replay-extra-fields-layout-0433-20261031.json")
+DATETIME_EVIDENCE_SHA256 = "3e0ae7d26cdaefc0a5a5cc9b1ab601e741d131c9c46988eb016dd0ef42dd2cb8"
 SOURCE_SHA256 = sha256(Path(__file__).read_bytes()).hexdigest()
 SIDE_FIELDS = (0x18, 0x1C, 0x20, 0x24, 0x28, 0x2C, 0x60)
+TIME_FIELDS = ("year", "month", "day", "hour", "minute", "second", "weekday", "year_day")
 
 
 class ReplaySnapshotError(ValueError):
@@ -131,10 +134,17 @@ class LiveReplaySnapshot:
         if sha256(raw).hexdigest() != METADATA_EVIDENCE_SHA256:
             raise ValueError("Replay metadata evidence fingerprint mismatch")
         self.metadata = json.loads(raw.decode("utf-8"))
+        raw = DATETIME_EVIDENCE.read_bytes()
+        if sha256(raw).hexdigest() != DATETIME_EVIDENCE_SHA256:
+            raise ValueError("Replay eight-short DateTime evidence fingerprint mismatch")
+        self.datetime_evidence = json.loads(raw.decode("utf-8"))
+        if self.datetime_evidence["library_sha256"] != LIBRARY_SHA256:
+            raise ValueError("Replay eight-short DateTime library binding mismatch")
         self.callback, self.base = memory_reader, library_base
 
     def _validate(self, reader):
-        for entry in self.evidence["verification_functions"] + self.metadata["verification_functions"]:
+        for entry in (self.evidence["verification_functions"] + self.metadata["verification_functions"]
+                      + self.datetime_evidence["verification_functions"]):
             raw = reader.read(self.base + int(entry["va"], 16), entry["size_bytes"])
             if sha256(raw).hexdigest() != entry["sha256"]:
                 raise ReplaySnapshotError("library_code_mismatch", reader.stage)
@@ -209,7 +219,7 @@ class LiveReplaySnapshot:
             cards.append({"slot": index, "instance_alias": f"{label}-{index:04d}", "card": card,
                           "uid_alias": f"card-uid-{card['uid']:04d}",
                           "unknown_u16_at_3a": struct.unpack_from("<H", value, 0x3A)[0],
-                          "padding_at_3c": "compared_only_not_exposed"})
+                          "unserialized_tail_at_3c": "compared_only_not_exposed; no global padding/unused claim"})
         private["side_card_vectors"][label] = {"address": start, "count": len(cards)}
         return {"fields": fields, "field_policy": {"0x18": "anonymized_playerid", "0x2c": "anonymized_serverid",
                     "others": "exact native numeric source values"},
@@ -259,6 +269,7 @@ class LiveReplaySnapshot:
         commands = self._list(reader, replay + 0x128, 4, self.budgets.max_strategy_commands,
                               lambda value: struct.unpack("<i", value)[0])
         timestamp = reader.read(replay + 0x140, 16)
+        native_time = dict(zip(TIME_FIELDS, struct.unpack("<8h", timestamp)))
         private["uid_mapping"] = {kind: [{"alias": alias, "raw_uid": str(raw)} for raw, alias in aliases[kind].items()]
                                   for kind in ("card", "strategy")}
         if not tape and not any(side["cards"] for side in players.values()) and not special["extra_cards"]:
@@ -270,9 +281,10 @@ class LiveReplaySnapshot:
                     "existing_native_runner_tape_domain": all(1 <= byte <= 100 for byte in tape)},
                 "special_info": special,
                 "strategy_command_turns": {"values": commands, "scope": "preserved native signed list; not interpreted or automatically scheduled"},
-                "time": {"json_fields": dict(zip(("year", "month", "day", "hour", "minute", "second"), struct.unpack_from("<6h", timestamp))),
-                    "padding_0c_0f": "compared_only_not_exposed",
-                    "scope": "native signed16 fields, no calendar validation; saveReplayToString updates DateTime.now"},
+                "time": {"json_fields": {key: native_time[key] for key in TIME_FIELDS[:6]},
+                    "native_fields": native_time,
+                    "json_omits_native_fields": list(TIME_FIELDS[6:]),
+                    "scope": "eight raw native signed16 fields; no calendar validation or derivation; JSON keeps only six keys; saveReplayToString updates DateTime.now"},
                 "external_inputs": {"boss_initialization_tuple": None, "max_native_turns": None,
                     "source": "must be supplied from separately rooted LiveBattleSnapshot/mode producer; absent from BattleReplay"}}, None
 
@@ -281,9 +293,11 @@ class LiveReplaySnapshot:
             raise TypeError("includePrivate must be bool")
         if type(retries) is not int or not 0 <= retries <= self.budgets.max_retries:
             raise ValueError("retries outside configured budget")
-        result = {"schema_version": "1.0", "kind": "live_initial_replay_snapshot",
+        result = {"schema_version": "1.1", "kind": "live_initial_replay_snapshot",
+                  "decoder_revision": "datetime-eight-short-20261031",
                   "sources": {"decoder_sha256": SOURCE_SHA256, "evidence_sha256": EVIDENCE_SHA256,
                               "metadata_evidence_sha256": METADATA_EVIDENCE_SHA256,
+                              "datetime_evidence_sha256": DATETIME_EVIDENCE_SHA256,
                               "frozen_library_sha256": LIBRARY_SHA256},
                   "scope": {"status": "packaged_layout_applied_to_supplied_reader", "game_calibrated": False,
                             "names_read": False, "uid_policy": "zero preserved; Card, Strategy, playerid, serverid use separate ordinal namespaces; Card UIDs shared across sides; instances side+slot",
@@ -298,7 +312,9 @@ class LiveReplaySnapshot:
                 reader.verify()
                 result.update({"status": "completed" if state is not None else "not_available",
                                "attempts": attempt + 1, "read_calls": reader.calls, "read_bytes": reader.byte_count,
-                               "code_fingerprint_functions": len(self.evidence["verification_functions"]) + len(self.metadata["verification_functions"])})
+                               "code_fingerprint_functions": (len(self.evidence["verification_functions"])
+                                    + len(self.metadata["verification_functions"])
+                                    + len(self.datetime_evidence["verification_functions"]))})
                 if state is not None:
                     result["state"] = state
                     result["public_state_sha256"] = sha256(json.dumps(state, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
