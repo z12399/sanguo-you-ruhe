@@ -1,0 +1,2316 @@
+{
+  "kind": "native_configured_extra_aura_producer_and_iterator_lifecycle_regression_draft",
+  "date": "2026-10-31",
+  "status": "completed_bounded_native_regression_pending_independent_review",
+  "scope": {
+    "library": "Google0.43.3/102 frozen ELF",
+    "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "profiles_separate": true,
+    "synthetic_cards_no_ownership_or_legality_claim": true,
+    "ADB_or_account_or_game_actions": 0,
+    "Git_operations": 0,
+    "frozen_sources_modified": false
+  },
+  "subject_files": {
+    "fixture": {
+      "file": "outputs/extra-skill-producer-followup-20261031/native-extra-aura-0433-v1.draft.json",
+      "bytes": 316864,
+      "sha256": "64b19beb4e1db80d3f756f37cbe6715e1e2f2bab687b6fc0d55b755b34076322"
+    },
+    "tests": {
+      "file": "outputs/extra-skill-producer-followup-20261031/test_extra_aura.py",
+      "bytes": 16560,
+      "sha256": "6b357f737be47ed03e2016f47fafb62fe20f2a0084f648138f6ac41f59caadfe"
+    },
+    "documentation": {
+      "file": "outputs/extra-skill-producer-followup-20261031/README.v2.draft.md",
+      "bytes": 6416,
+      "sha256": "9b1df8d9e5599aadd90937a5c740a345106051667baca9804133a682385d6851"
+    }
+  },
+  "configured_inputs": {
+    "cards": [
+      158,
+      45,
+      17,
+      24,
+      4,
+      69,
+      57,
+      283
+    ],
+    "skill3471": {
+      "prototype": 304,
+      "ordered_raw_param_values": [
+        3476,
+        0,
+        1
+      ]
+    },
+    "skill3476": {
+      "prototype": 338,
+      "ordered_raw_param_values": [
+        1,
+        0
+      ],
+      "effect_not_exercised_by_this_batch": "lethal/revive semantics"
+    },
+    "skill2379": {
+      "prototype": 311,
+      "ordered_raw_param_values": [
+        75
+      ],
+      "param1_is_not_a_SkillID_reference": true
+    },
+    "skill2664": {
+      "prototype": 80,
+      "ordered_raw_param_values": [
+        100,
+        1500,
+        5,
+        0
+      ],
+      "Summon": "1"
+    },
+    "initial_extra_skill_ids": [],
+    "equipment_slots_and_skin": 0,
+    "strategies": [
+      null,
+      null
+    ],
+    "initial_primary_birth_skill_multisets_asserted": true,
+    "birth_multiset_assertion_scope": "exactly8 initial input cards per case before native start; late native conjured Card10 is not claimed as part of this multiset assertion",
+    "later_birth_observation_scope": "recorded current-null/nonempty-vector fields remain; no new original-skill multiset coverage claimed"
+  },
+  "new_full_functions": [
+    {
+      "name": "Card::getSkills() const",
+      "va": "0x9d3814",
+      "bytes": 1108,
+      "sha256": "421cf0ff7020bbd86813228467d5fcdf4efc006306bac9482321f27fe45280a5",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0x9d3814.txt",
+        "bytes": 11560,
+        "sha256": "4a0b47dbc38166333c9aba5b702c3b6b348fdeb97c7b6db2cb4f98317f1b6bb3"
+      }
+    },
+    {
+      "name": "BattleCard::initExtraAuraSkill(std::__ndk1::vector<int, std::__ndk1::allocator<int>> const&, int)",
+      "va": "0x9db7b8",
+      "bytes": 416,
+      "sha256": "f1c705641ef1d95073e63380319791a7ab4783dc716583c0042eea45065e2b84",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0x9db7b8.txt",
+        "bytes": 5778,
+        "sha256": "8291281d73ca0262afefc2b97c82da5900690ee39d7aa396cece8ff2bb5663cc"
+      }
+    },
+    {
+      "name": "BattleCard::removeExtraAuraSkills()",
+      "va": "0x9db958",
+      "bytes": 224,
+      "sha256": "9eee28f2fb38e650626e0fa81dd05ef3e9f6de91631510f6b0f94f1a0382f3cb",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0x9db958.txt",
+        "bytes": 2557,
+        "sha256": "34b1ccfd0e4c3f60f27a7b4201323dc78ebe75fcf586626b22104875b846c93b"
+      }
+    },
+    {
+      "name": "BattleCard::removeExtraAuraSkills(int)",
+      "va": "0x9dba38",
+      "bytes": 228,
+      "sha256": "58c12a584df7eeb9207bcb061a05be36e7494500b0f95be3fd06acf9dc8da668",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0x9dba38.txt",
+        "bytes": 2624,
+        "sha256": "b42c622e0f9480640b48aee2b9121569a01ad522f8301244f9202e7848bf0416"
+      }
+    },
+    {
+      "name": "BattleCard::addStrategySkill(int, int, int)",
+      "va": "0x9def6c",
+      "bytes": 436,
+      "sha256": "002d42c5c90ff7d40db67ff868a6c38135b93e41f90cb311ae74507d5cd8e0ec",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0x9def6c.txt",
+        "bytes": 5039,
+        "sha256": "9bbc23532da2896fffb5b311ec341716668e605a44719c40427a932da6669286"
+      }
+    },
+    {
+      "name": "BattleCard::addAfflictionSkill(int, int, int, int)",
+      "va": "0x9df120",
+      "bytes": 440,
+      "sha256": "6da020db43c8f5ae0b48f2a9c864c6c329b1a9e51d039dff6445f6fbda356281",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0x9df120.txt",
+        "bytes": 5140,
+        "sha256": "50b1a8f59c35c0f22e0776ea055658923871a7ef4ec9e3116fc648a30a75aa6d"
+      }
+    },
+    {
+      "name": "BattleCard::createOnceSkill(int, int, int)",
+      "va": "0x9df41c",
+      "bytes": 280,
+      "sha256": "f9847a48c52c833417c9c816f0abfd1560301bef50b0f71d958d661712600074",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0x9df41c.txt",
+        "bytes": 3119,
+        "sha256": "1a21f0c3fe8cc25db8d0f6b86ae1472b6aeb715dd55a9c559f518206af25ce50"
+      }
+    },
+    {
+      "name": "PrototypeAddSkillStrategy::addSkill(BattleLogic*)",
+      "va": "0x9e1378",
+      "bytes": 476,
+      "sha256": "8b4deb3e7b3b99417d9e200c1ccbea37120400f3e8db2bb901a16c3054fd7bed",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0x9e1378.txt",
+        "bytes": 5417,
+        "sha256": "c54f53c4258d1cd1bf075c679cb0763bd47ae6297f7eb1adf496f51b7b2e7068"
+      }
+    },
+    {
+      "name": "ConfigManager::createSkill(int, BattleCard*)",
+      "va": "0xa3a214",
+      "bytes": 3960,
+      "sha256": "b165ae28d4ad15760821e86fae0e7de8dfb873732aa29b7c7a8256177fb1cd22",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0xa3a214.txt",
+        "bytes": 54416,
+        "sha256": "a605c96321a3518e68f32e122d0a63df8b9824fb857ae72661ea39257d813459"
+      }
+    },
+    {
+      "name": "PassiveSkillAuraSkillsEffect::PassiveSkillAuraSkillsEffect(BattleCard*)",
+      "va": "0xa01dcc",
+      "bytes": 128,
+      "sha256": "d32ba313354506ab5b485a0a98a7189ad6d9f685fc118def3a0bcbd9e20b6db9",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0xa01dcc.txt",
+        "bytes": 1498,
+        "sha256": "c6147a4f7b2351c7d7a8c263a1a262f6579c01538dc7ebcf4e044e9841aeef6b"
+      }
+    },
+    {
+      "name": "PassiveSkillAuraSkillsEffect::exec(BattleLogic*)",
+      "va": "0xa01e4c",
+      "bytes": 876,
+      "sha256": "513ce241d7b7d2490ad7c2f46fc35a98e902c88247c732d6e4d14456e0f1c382",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0xa01e4c.txt",
+        "bytes": 10507,
+        "sha256": "84ff5138e3b537d249061df585957b0e70f4a4b6e70b048bf381be2cb3324722"
+      }
+    },
+    {
+      "name": "PassiveSkillAuraSkillsEffect::onTrigger(BattleCard*)",
+      "va": "0xa021b8",
+      "bytes": 132,
+      "sha256": "e161457e0d8ee697423cd5cb72b91b2eedf1cb11ae3af1bdce8773f669704ca1",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0xa021b8.txt",
+        "bytes": 1571,
+        "sha256": "5596b697a6f6a6824e84a5475b1d4089185e7e5efa3791eb7c9bebaa2ce3f897"
+      }
+    },
+    {
+      "name": "PassiveSkillAuraSkillsEffect::onTriggerNewMember(BattleCard*)",
+      "va": "0xa0223c",
+      "bytes": 312,
+      "sha256": "f5776785f996cfc5fb6f0e2318bf5549e35603f70365b8884e81929dc8c0e7d3",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0xa0223c.txt",
+        "bytes": 4124,
+        "sha256": "8c15050a93914795d2fd5afa5e8a953e1b1936de7a5574cc6232408b550e542d"
+      }
+    },
+    {
+      "name": "PassiveSkillAuraSummon::PassiveSkillAuraSummon(BattleCard*)",
+      "va": "0xa057bc",
+      "bytes": 132,
+      "sha256": "77048e511601aebfb6175294e77b501e99524bca7640a03bd34621ebca70619f",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0xa057bc.txt",
+        "bytes": 1538,
+        "sha256": "6592e34842f3cf4a4ce8fff14713004f9d998c4af26635538dedaa88d4639856"
+      }
+    },
+    {
+      "name": "PassiveSkillAuraSummon::exec(BattleLogic*)",
+      "va": "0xa05840",
+      "bytes": 288,
+      "sha256": "6345b90039dd55184d2f9df64367fac055ccaf1d2b6f7fd14c15673878c026a5",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0xa05840.txt",
+        "bytes": 3633,
+        "sha256": "d05b20b953f8de65d1addc9fdd7307488b0fa0904bcc1c537860b632509650d0"
+      }
+    },
+    {
+      "name": "PassiveSkillAuraSummon::onTrigger(BattleCard*)",
+      "va": "0xa05960",
+      "bytes": 132,
+      "sha256": "e1c1eddbd8f0b3bdfd76564253a91aeb020bc248a6949d19f6829ba13a5c96f5",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0xa05960.txt",
+        "bytes": 1547,
+        "sha256": "c441b74a82d6400e30f64f96f08d9413a834bb8573fbb87e65b0092ec93c07ab"
+      }
+    },
+    {
+      "name": "PassiveSkillAuraSummon::onTriggerNewMember(BattleCard*)",
+      "va": "0xa059e4",
+      "bytes": 272,
+      "sha256": "4654f5a650db8578e66eb3791ec5603e2ae0d12464b6ec01374a287e25adaf14",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0xa059e4.txt",
+        "bytes": 3491,
+        "sha256": "10f248e2eb2e7eeca773aa3822340ff30a580cbd6215e69f2a7733dc042fa127"
+      }
+    },
+    {
+      "name": "BattlePlayer::checkAura(BattleCard*)",
+      "va": "0xa09f70",
+      "bytes": 84,
+      "sha256": "a909389cce51a10f4ca1c462ead4f492c20e460827b7ea8ae58e67e7fa0287a4",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0xa09f70.txt",
+        "bytes": 1004,
+        "sha256": "b3902705b768de8ea2b20e5966023ca868a17dc0567e4f2d6e947346270181c1"
+      }
+    },
+    {
+      "name": "BattlePlayer::insertToEmptyPositionOnField(BattleCard*)",
+      "va": "0xa0a154",
+      "bytes": 392,
+      "sha256": "3335926bbc3985310802e4df96a0b6b6177042c10fc70ccba5180f60694d2d05",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0xa0a154.txt",
+        "bytes": 4709,
+        "sha256": "6857d9ddc057f5089c9977eb61892adab4ded8cc1f6d325be14187538743182b"
+      }
+    },
+    {
+      "name": "BattlePlayer::auraAdd(PassiveSkillAura*)",
+      "va": "0xa10718",
+      "bytes": 88,
+      "sha256": "9740d3f47097b3e85eae6c4eded0998cd13422a6f0b9c301e9a311ba1403a7ee",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0xa10718.txt",
+        "bytes": 1064,
+        "sha256": "bafc36594d3fb42234fd1d309fff899c0b6f2cc18e71af5fa84c30c47b816233"
+      }
+    },
+    {
+      "name": "BattleLogic::execPassiveSkillInList()",
+      "va": "0x9d76a8",
+      "bytes": 392,
+      "sha256": "7b3fb361ce86eee06a8f0d6176d00bfd11d67dbe50df5434eadc254d7f52b1e5",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0x9d76a8.txt",
+        "bytes": 4400,
+        "sha256": "43b1ade429ffd0eccd39b64c9fee87bcb244269775f441809be16d032f16aebb"
+      }
+    },
+    {
+      "name": "ActiveSkillDoubleSkill::exec(BattleLogic*)",
+      "va": "0x9f7d64",
+      "bytes": 308,
+      "sha256": "504511d0f938e18323700190949c722b3a144681917cbfa173eb780f67ec430d",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0x9f7d64.txt",
+        "bytes": 4064,
+        "sha256": "4f2be1cce7846ec32a5c8d309a1464e58e6d973f7e8f62546f6661c9883d0aad"
+      }
+    },
+    {
+      "name": "BattlePlayer::summonCard()",
+      "va": "0xa09a84",
+      "bytes": 436,
+      "sha256": "62af20dea0e96386a46335516f8f9b4b4c1d2dd23dd304646598f138229d0d1f",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0xa09a84.txt",
+        "bytes": 4742,
+        "sha256": "0315f6531af629f8d72f891c444033fb6442e9a034f3f1330df7f922a74d4ad3"
+      }
+    },
+    {
+      "name": "ActiveSkillAddShield::exec(BattleLogic*)",
+      "va": "0x9f339c",
+      "bytes": 1168,
+      "sha256": "5a1580f99dd024abed7d00a5db414565d604e065c692c5b02043c37687b69ab1",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0x9f339c.txt",
+        "bytes": 13246,
+        "sha256": "3444d1a789eb981d14accb5adb68d3c835ebb3654c92525d3bb243a9718a4ba7"
+      }
+    },
+    {
+      "name": "BattleCard::onGotoField()",
+      "va": "0x9ddfa4",
+      "bytes": 332,
+      "sha256": "349f0259aac21c5bcd493dca2d07298d3c391f831d25a9b7bc247a80f155ab79",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/0x9ddfa4.txt",
+        "bytes": 3788,
+        "sha256": "be468c6415d07082c662e4226162efb886731dfa3a18cd44612d8ab3841ab272"
+      }
+    }
+  ],
+  "new_anchors": [
+    {
+      "va": "0xa022fc",
+      "bytes": 32,
+      "sha256": "261b28280f70c37e459f8ba8972c0ba4205db42991962e60ce634a4a3c4b5eaa",
+      "meaning": "304 param1 inserted into int vector then true initExtraAuraSkill caller"
+    },
+    {
+      "va": "0xa05a54",
+      "bytes": 64,
+      "sha256": "e893f959700354a304ab08b45ac46586d2a1c6beb1f14fc018f651176f42c478",
+      "meaning": "311 scans Summon flag+15, copies actual target SkillConfig.ID+48, not probability as a SkillID"
+    },
+    {
+      "va": "0x9db7e4",
+      "bytes": 32,
+      "sha256": "7968cc09df391e50160200b05ba6cbdf3b86cf9b53f75b58964d7c3244f70dd0",
+      "meaning": "empty input skips; nonempty snapshots current iterator and dereferences current skill"
+    },
+    {
+      "va": "0x9db8b4",
+      "bytes": 88,
+      "sha256": "360e43ed67988660e7579155ff4b5711afd9b327af10f0a961a65bf6872be92e",
+      "meaning": "sort actual new skill vector and recover same current skill pointer"
+    },
+    {
+      "va": "0x9d3a2c",
+      "bytes": 120,
+      "sha256": "d127ea956b07d121a1ae8f59990f41908256960cdfef23e9ed139adc05c0b98c",
+      "meaning": "known Card inscription/rune source slots append to original skill ID list"
+    },
+    {
+      "va": "0x9dedec",
+      "bytes": 24,
+      "sha256": "d6fdd1020fb1051aadbdff819242a4e103f5003c905af7e16a4fa96cfa94b602",
+      "meaning": "normal reset establishes iterator from populated skill-vector begin"
+    },
+    {
+      "va": "0xa09b68",
+      "bytes": 8,
+      "sha256": "5edbf39d138b342a9242266922ba5444a8adcaeaa58a52312639a27a11ffe753",
+      "meaning": "normal summon writes state2 and native position"
+    },
+    {
+      "va": "0xa09be8",
+      "bytes": 40,
+      "sha256": "b8c454e4f72e89684f6ac8c157f402d646e3066b0412d4555796246677565439",
+      "meaning": "inline aura new-member vptr+20 call; then onGotoField"
+    },
+    {
+      "va": "0xa0586c",
+      "bytes": 40,
+      "sha256": "22c676960318581092b27563e2f768b7554e1eaae5bd74ad62f8b4e35e018bd1",
+      "meaning": "configured311 p1 threshold, original RNG draw and greater-than rejection"
+    }
+  ],
+  "vtable_relocations": [
+    {
+      "vtable": "vtable for ActiveSkillAddShield",
+      "vtable_va": "0x11dad78",
+      "offset": "0x10",
+      "vptr_relative_offset": "0x0",
+      "type": 257,
+      "symbol": "_ZN14PrototypeSkillD2Ev",
+      "symbol_va": "0xa075b4",
+      "addend": 0,
+      "target_va": "0xa075b4"
+    },
+    {
+      "vtable": "vtable for ActiveSkillAddShield",
+      "vtable_va": "0x11dad78",
+      "offset": "0x8",
+      "vptr_relative_offset": "-0x8",
+      "type": 257,
+      "symbol": "_ZTI20ActiveSkillAddShield",
+      "symbol_va": "0x11dc280",
+      "addend": 0,
+      "target_va": "0x11dc280"
+    },
+    {
+      "vtable": "vtable for ActiveSkillAddShield",
+      "vtable_va": "0x11dad78",
+      "offset": "0x18",
+      "vptr_relative_offset": "0x8",
+      "type": 257,
+      "symbol": "_ZN20ActiveSkillAddShieldD0Ev",
+      "symbol_va": "0xa0769c",
+      "addend": 0,
+      "target_va": "0xa0769c"
+    },
+    {
+      "vtable": "vtable for ActiveSkillAddShield",
+      "vtable_va": "0x11dad78",
+      "offset": "0x20",
+      "vptr_relative_offset": "0x10",
+      "type": 257,
+      "symbol": "_ZN20ActiveSkillAddShield4execEP11BattleLogic",
+      "symbol_va": "0x9f339c",
+      "addend": 0,
+      "target_va": "0x9f339c"
+    },
+    {
+      "vtable": "vtable for PassiveSkillAuraSkillsEffect",
+      "vtable_va": "0x11db7a0",
+      "offset": "0x10",
+      "vptr_relative_offset": "0x0",
+      "type": 257,
+      "symbol": "_ZN12PassiveSkillD2Ev",
+      "symbol_va": "0xa07dc0",
+      "addend": 0,
+      "target_va": "0xa07dc0"
+    },
+    {
+      "vtable": "vtable for PassiveSkillAuraSummon",
+      "vtable_va": "0x11dbb50",
+      "offset": "0x10",
+      "vptr_relative_offset": "0x0",
+      "type": 257,
+      "symbol": "_ZN12PassiveSkillD2Ev",
+      "symbol_va": "0xa07dc0",
+      "addend": 0,
+      "target_va": "0xa07dc0"
+    },
+    {
+      "vtable": "vtable for PassiveSkillAuraSkillsEffect",
+      "vtable_va": "0x11db7a0",
+      "offset": "0x38",
+      "vptr_relative_offset": "0x28",
+      "type": 257,
+      "symbol": "_ZN16PassiveSkillAura19checkPositionInAuraEP10BattleCard",
+      "symbol_va": "0xa005a0",
+      "addend": 0,
+      "target_va": "0xa005a0"
+    },
+    {
+      "vtable": "vtable for PassiveSkillAuraSummon",
+      "vtable_va": "0x11dbb50",
+      "offset": "0x38",
+      "vptr_relative_offset": "0x28",
+      "type": 257,
+      "symbol": "_ZN16PassiveSkillAura19checkPositionInAuraEP10BattleCard",
+      "symbol_va": "0xa005a0",
+      "addend": 0,
+      "target_va": "0xa005a0"
+    },
+    {
+      "vtable": "vtable for PassiveSkillAuraSkillsEffect",
+      "vtable_va": "0x11db7a0",
+      "offset": "0x8",
+      "vptr_relative_offset": "-0x8",
+      "type": 257,
+      "symbol": "_ZTI28PassiveSkillAuraSkillsEffect",
+      "symbol_va": "0x11dc790",
+      "addend": 0,
+      "target_va": "0x11dc790"
+    },
+    {
+      "vtable": "vtable for PassiveSkillAuraSkillsEffect",
+      "vtable_va": "0x11db7a0",
+      "offset": "0x18",
+      "vptr_relative_offset": "0x8",
+      "type": 257,
+      "symbol": "_ZN28PassiveSkillAuraSkillsEffectD0Ev",
+      "symbol_va": "0xa0810c",
+      "addend": 0,
+      "target_va": "0xa0810c"
+    },
+    {
+      "vtable": "vtable for PassiveSkillAuraSkillsEffect",
+      "vtable_va": "0x11db7a0",
+      "offset": "0x20",
+      "vptr_relative_offset": "0x10",
+      "type": 257,
+      "symbol": "_ZN28PassiveSkillAuraSkillsEffect4execEP11BattleLogic",
+      "symbol_va": "0xa01e4c",
+      "addend": 0,
+      "target_va": "0xa01e4c"
+    },
+    {
+      "vtable": "vtable for PassiveSkillAuraSkillsEffect",
+      "vtable_va": "0x11db7a0",
+      "offset": "0x28",
+      "vptr_relative_offset": "0x18",
+      "type": 257,
+      "symbol": "_ZN28PassiveSkillAuraSkillsEffect9onTriggerEP10BattleCard",
+      "symbol_va": "0xa021b8",
+      "addend": 0,
+      "target_va": "0xa021b8"
+    },
+    {
+      "vtable": "vtable for PassiveSkillAuraSkillsEffect",
+      "vtable_va": "0x11db7a0",
+      "offset": "0x30",
+      "vptr_relative_offset": "0x20",
+      "type": 257,
+      "symbol": "_ZN28PassiveSkillAuraSkillsEffect18onTriggerNewMemberEP10BattleCard",
+      "symbol_va": "0xa0223c",
+      "addend": 0,
+      "target_va": "0xa0223c"
+    },
+    {
+      "vtable": "vtable for PassiveSkillAuraSummon",
+      "vtable_va": "0x11dbb50",
+      "offset": "0x8",
+      "vptr_relative_offset": "-0x8",
+      "type": 257,
+      "symbol": "_ZTI22PassiveSkillAuraSummon",
+      "symbol_va": "0x11dc8f8",
+      "addend": 0,
+      "target_va": "0x11dc8f8"
+    },
+    {
+      "vtable": "vtable for PassiveSkillAuraSummon",
+      "vtable_va": "0x11dbb50",
+      "offset": "0x18",
+      "vptr_relative_offset": "0x8",
+      "type": 257,
+      "symbol": "_ZN22PassiveSkillAuraSummonD0Ev",
+      "symbol_va": "0xa08304",
+      "addend": 0,
+      "target_va": "0xa08304"
+    },
+    {
+      "vtable": "vtable for PassiveSkillAuraSummon",
+      "vtable_va": "0x11dbb50",
+      "offset": "0x20",
+      "vptr_relative_offset": "0x10",
+      "type": 257,
+      "symbol": "_ZN22PassiveSkillAuraSummon4execEP11BattleLogic",
+      "symbol_va": "0xa05840",
+      "addend": 0,
+      "target_va": "0xa05840"
+    },
+    {
+      "vtable": "vtable for PassiveSkillAuraSummon",
+      "vtable_va": "0x11dbb50",
+      "offset": "0x28",
+      "vptr_relative_offset": "0x18",
+      "type": 257,
+      "symbol": "_ZN22PassiveSkillAuraSummon9onTriggerEP10BattleCard",
+      "symbol_va": "0xa05960",
+      "addend": 0,
+      "target_va": "0xa05960"
+    },
+    {
+      "vtable": "vtable for PassiveSkillAuraSummon",
+      "vtable_va": "0x11dbb50",
+      "offset": "0x30",
+      "vptr_relative_offset": "0x20",
+      "type": 257,
+      "symbol": "_ZN22PassiveSkillAuraSummon18onTriggerNewMemberEP10BattleCard",
+      "symbol_va": "0xa059e4",
+      "addend": 0,
+      "target_va": "0xa059e4"
+    }
+  ],
+  "related_method_relocations": [
+    {
+      "section": ".rela.plt",
+      "relocation_va": "0x123ce78",
+      "symbol": "_ZN10BattleCard16addStrategySkillEiii",
+      "symbol_va": "0x9def6c",
+      "addend": 0,
+      "type": 1026,
+      "PLT": "0x67a250"
+    },
+    {
+      "section": ".rela.plt",
+      "relocation_va": "0x123d438",
+      "symbol": "_ZN10BattleCard15resetSkillPhaseEP14PrototypeSkill",
+      "symbol_va": "0x9dbba8",
+      "addend": 0,
+      "type": 1026,
+      "PLT": "0x67add0"
+    },
+    {
+      "section": ".rela.plt",
+      "relocation_va": "0x123d4c8",
+      "symbol": "_ZN10BattleCard14resetAttributeEb",
+      "symbol_va": "0x9deda4",
+      "addend": 0,
+      "type": 1026,
+      "PLT": "0x67aef0"
+    },
+    {
+      "section": ".rela.plt",
+      "relocation_va": "0x12405d8",
+      "symbol": "_ZN10BattleCard18initExtraAuraSkillERKNSt6__ndk16vectorIiNS0_9allocatorIiEEEEi",
+      "symbol_va": "0x9db7b8",
+      "addend": 0,
+      "type": 1026,
+      "PLT": "0x681110"
+    },
+    {
+      "section": ".rela.plt",
+      "relocation_va": "0x124a8e0",
+      "symbol": "_ZN10BattleCard18addAfflictionSkillEiiii",
+      "symbol_va": "0x9df120",
+      "addend": 0,
+      "type": 1026,
+      "PLT": "0x695720"
+    },
+    {
+      "section": ".rela.plt",
+      "relocation_va": "0x124cca8",
+      "symbol": "_ZN10BattleCard14initExtraSkillERKNSt6__ndk16vectorIiNS0_9allocatorIiEEEE",
+      "symbol_va": "0x9db620",
+      "addend": 0,
+      "type": 1026,
+      "PLT": "0x699eb0"
+    },
+    {
+      "section": ".rela.plt",
+      "relocation_va": "0x124e6a8",
+      "symbol": "_ZN10BattleCard15resetSkillPhaseEv",
+      "symbol_va": "0x9dbb28",
+      "addend": 0,
+      "type": 1026,
+      "PLT": "0x69d2b0"
+    },
+    {
+      "section": ".rela.plt",
+      "relocation_va": "0x124f1b8",
+      "symbol": "_ZN10BattleCard15createOnceSkillEiii",
+      "symbol_va": "0x9df41c",
+      "addend": 0,
+      "type": 1026,
+      "PLT": "0x69e8d0"
+    }
+  ],
+  "bounded_scan": {
+    "source": {
+      "file": "outputs/extra-skill-producer-followup-20261031/scan001.public.json",
+      "bytes": 19971,
+      "sha256": "d0b2b08fa944455381b2e18eeed11437582539b9a5ecdbfcb33ec72fa330cf0c"
+    },
+    "direct_related_calls": 17,
+    "extra_ctor_ADR_ADRP_ADD_candidates": [],
+    "BattleCard_region": {
+      "va": "0x9da80c",
+      "bytes": 21112,
+      "method_count": 92,
+      "sha256": "11762bfbc2cc6838d65562a1c62e8b31551948163e42cb7532a755749dc69fb4",
+      "disassembly": {
+        "file": "outputs/extra-skill-producer-followup-20261031/BattleCard-all-methods-original.txt",
+        "bytes": 241838,
+        "sha256": "90f24de1e222ddecbbe93e77a51e4398dc6a836be5e749c8f358ee704dc5f020"
+      }
+    },
+    "e0_e8_f0_access_filter_count": 30,
+    "not_an_exhaustive_alias_write_or_indirect_caller_proof": true
+  },
+  "true_lifecycle": [
+    "BattleCard original constructor: complete configured base skills but current iterator0",
+    "original normal draw/resetAttribute(false) establishes current from populated vector.begin",
+    "BattlePlayer.summonCard writes state2 and inserts field card",
+    "its inline aura loop invokes vptr+20 at0xa09bf8; observed callback LR0xa09bfc",
+    "configured304 or311 real onTriggerNewMember produces actual int SkillID vector",
+    "native initExtraAuraSkill creates/sorts additions and relocates the same current skill object",
+    "then native onGotoField queues actual Summon skills; distinct2664 instances execute2 vs1"
+  ],
+  "standalone_checkAura_observer_entries_in_final_cases": {
+    "all_cards_total": 2,
+    "primary_target_total": 0,
+    "entries": [
+      {
+        "profile": "packaged",
+        "case": "aura304_existing_same_country_male",
+        "card_id": 10,
+        "step": 13,
+        "caller_va": "0x9d7460"
+      },
+      {
+        "profile": "cache_candidate",
+        "case": "aura304_existing_same_country_male",
+        "card_id": 10,
+        "step": 13,
+        "caller_va": "0x9d7460"
+      }
+    ]
+  },
+  "final_native_run": {
+    "receipt": {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/run-receipt.public.json",
+      "bytes": 1875,
+      "sha256": "4bb73dfa3e6cdbe7d3ee2cdc8313a3423efa6c477f09c9cf70550bfd3dd11b0f"
+    },
+    "tests": 4,
+    "test_seconds": 93.154,
+    "native_sessions": 2,
+    "configured_battles": 12,
+    "checkpoint_battles": 2,
+    "native_end_total": 14,
+    "case_results": [
+      {
+        "profile": "packaged",
+        "case": "aura304_existing_same_country_male",
+        "status": "native_end_and_assertions_passed",
+        "source_card_id": 158,
+        "target_card_id": 45,
+        "configured_family": 304,
+        "native_microsteps": 190,
+        "snapshot_count": 191,
+        "observer_events": 42,
+        "birth_populated_skill_vector_but_null_current": 9,
+        "target_new_member_callback_count": 0,
+        "new_member_caller_vas": [],
+        "nonempty_target_append_count": 1,
+        "first_target_append": {
+          "step": 63,
+          "caller_va": "0xa0208c",
+          "requested_ids": [
+            3476
+          ],
+          "target_instance": "instance-1",
+          "target_state": 2,
+          "current_skill_before": {
+            "instance": "skill-1",
+            "id": 1424,
+            "prototype": 43,
+            "summon": false,
+            "aura_source_card_id": 0
+          },
+          "current_skill_after": {
+            "instance": "skill-1",
+            "id": 1424,
+            "prototype": 43,
+            "summon": false,
+            "aura_source_card_id": 0
+          },
+          "skills_before": [
+            {
+              "instance": "skill-1",
+              "id": 1424,
+              "prototype": 43,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-2",
+              "id": 1429,
+              "prototype": 7,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-3",
+              "id": 1434,
+              "prototype": 98,
+              "summon": true,
+              "aura_source_card_id": 0
+            }
+          ],
+          "skills_after": [
+            {
+              "instance": "skill-31",
+              "id": 3476,
+              "prototype": 338,
+              "summon": false,
+              "aura_source_card_id": 158
+            },
+            {
+              "instance": "skill-1",
+              "id": 1424,
+              "prototype": 43,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-2",
+              "id": 1429,
+              "prototype": 7,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-3",
+              "id": 1434,
+              "prototype": 98,
+              "summon": true,
+              "aura_source_card_id": 0
+            }
+          ],
+          "prior_normal_reset_step": 0
+        },
+        "configured_311_first_probability": null,
+        "target_2664_effect_execs": [],
+        "raw_capture": {
+          "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-packaged-aura304_existing_same_country_male.json.gz",
+          "bytes": 28108,
+          "sha256": "cd086e962ac38400ebf020f9b33aebf647271c0853cf51fbf66f6277210b2179"
+        }
+      },
+      {
+        "profile": "packaged",
+        "case": "aura304_new_same_country_male",
+        "status": "native_end_and_assertions_passed",
+        "source_card_id": 158,
+        "target_card_id": 17,
+        "configured_family": 304,
+        "native_microsteps": 187,
+        "snapshot_count": 188,
+        "observer_events": 39,
+        "birth_populated_skill_vector_but_null_current": 8,
+        "target_new_member_callback_count": 1,
+        "new_member_caller_vas": [
+          "0xa09bfc"
+        ],
+        "nonempty_target_append_count": 1,
+        "first_target_append": {
+          "step": 74,
+          "caller_va": "0xa0231c",
+          "requested_ids": [
+            3476
+          ],
+          "target_instance": "instance-2",
+          "target_state": 2,
+          "current_skill_before": {
+            "instance": "skill-6",
+            "id": 1,
+            "prototype": 301,
+            "summon": false,
+            "aura_source_card_id": 0
+          },
+          "current_skill_after": {
+            "instance": "skill-6",
+            "id": 1,
+            "prototype": 301,
+            "summon": false,
+            "aura_source_card_id": 0
+          },
+          "skills_before": [
+            {
+              "instance": "skill-6",
+              "id": 1,
+              "prototype": 301,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-7",
+              "id": 227,
+              "prototype": 3,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-8",
+              "id": 232,
+              "prototype": 81,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-9",
+              "id": 1661,
+              "prototype": 300,
+              "summon": false,
+              "aura_source_card_id": 0
+            }
+          ],
+          "skills_after": [
+            {
+              "instance": "skill-29",
+              "id": 3476,
+              "prototype": 338,
+              "summon": false,
+              "aura_source_card_id": 158
+            },
+            {
+              "instance": "skill-6",
+              "id": 1,
+              "prototype": 301,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-7",
+              "id": 227,
+              "prototype": 3,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-8",
+              "id": 232,
+              "prototype": 81,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-9",
+              "id": 1661,
+              "prototype": 300,
+              "summon": false,
+              "aura_source_card_id": 0
+            }
+          ],
+          "prior_normal_reset_step": 10
+        },
+        "configured_311_first_probability": null,
+        "target_2664_effect_execs": [],
+        "raw_capture": {
+          "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-packaged-aura304_new_same_country_male.json.gz",
+          "bytes": 25940,
+          "sha256": "fbbb8a86c108bf089b8331a57047afb89a02e77d6bb92ebb124f251f4753abf4"
+        }
+      },
+      {
+        "profile": "packaged",
+        "case": "aura304_new_female_rejected",
+        "status": "native_end_and_assertions_passed",
+        "source_card_id": 158,
+        "target_card_id": 24,
+        "configured_family": 304,
+        "native_microsteps": 185,
+        "snapshot_count": 186,
+        "observer_events": 37,
+        "birth_populated_skill_vector_but_null_current": 8,
+        "target_new_member_callback_count": 1,
+        "new_member_caller_vas": [
+          "0xa09bfc"
+        ],
+        "nonempty_target_append_count": 0,
+        "first_target_append": null,
+        "configured_311_first_probability": null,
+        "target_2664_effect_execs": [],
+        "raw_capture": {
+          "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-packaged-aura304_new_female_rejected.json.gz",
+          "bytes": 24213,
+          "sha256": "95d015c22c3f20208e4cb37d7ca9123fb71e93fe98d73e92a6bb0c5f12737cf9"
+        }
+      },
+      {
+        "profile": "packaged",
+        "case": "aura304_other_country_male_rejected",
+        "status": "native_end_and_assertions_passed",
+        "source_card_id": 158,
+        "target_card_id": 4,
+        "configured_family": 304,
+        "native_microsteps": 198,
+        "snapshot_count": 199,
+        "observer_events": 36,
+        "birth_populated_skill_vector_but_null_current": 8,
+        "target_new_member_callback_count": 0,
+        "new_member_caller_vas": [],
+        "nonempty_target_append_count": 0,
+        "first_target_append": null,
+        "configured_311_first_probability": null,
+        "target_2664_effect_execs": [],
+        "raw_capture": {
+          "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-packaged-aura304_other_country_male_rejected.json.gz",
+          "bytes": 26640,
+          "sha256": "06163686e49f3e0fe06659cf9cee6bf88bc89250d43e3dce9f17b1e441e098da"
+        }
+      },
+      {
+        "profile": "packaged",
+        "case": "aura311_summon_copy_success",
+        "status": "native_end_and_assertions_passed",
+        "source_card_id": 69,
+        "target_card_id": 57,
+        "configured_family": 311,
+        "native_microsteps": 188,
+        "snapshot_count": 189,
+        "observer_events": 40,
+        "birth_populated_skill_vector_but_null_current": 8,
+        "target_new_member_callback_count": 1,
+        "new_member_caller_vas": [
+          "0xa09bfc"
+        ],
+        "nonempty_target_append_count": 1,
+        "first_target_append": {
+          "step": 74,
+          "caller_va": "0xa05a94",
+          "requested_ids": [
+            2664
+          ],
+          "target_instance": "instance-2",
+          "target_state": 2,
+          "current_skill_before": {
+            "instance": "skill-7",
+            "id": 2684,
+            "prototype": 231,
+            "summon": false,
+            "aura_source_card_id": 0
+          },
+          "current_skill_after": {
+            "instance": "skill-7",
+            "id": 2684,
+            "prototype": 231,
+            "summon": false,
+            "aura_source_card_id": 0
+          },
+          "skills_before": [
+            {
+              "instance": "skill-7",
+              "id": 2684,
+              "prototype": 231,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-8",
+              "id": 2689,
+              "prototype": 203,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-9",
+              "id": 2664,
+              "prototype": 80,
+              "summon": true,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-10",
+              "id": 2669,
+              "prototype": 7,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-11",
+              "id": 2674,
+              "prototype": 301,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-12",
+              "id": 2679,
+              "prototype": 75,
+              "summon": false,
+              "aura_source_card_id": 0
+            }
+          ],
+          "skills_after": [
+            {
+              "instance": "skill-7",
+              "id": 2684,
+              "prototype": 231,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-8",
+              "id": 2689,
+              "prototype": 203,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-9",
+              "id": 2664,
+              "prototype": 80,
+              "summon": true,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-10",
+              "id": 2669,
+              "prototype": 7,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-11",
+              "id": 2674,
+              "prototype": 301,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-12",
+              "id": 2679,
+              "prototype": 75,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-31",
+              "id": 2664,
+              "prototype": 80,
+              "summon": true,
+              "aura_source_card_id": 69
+            }
+          ],
+          "prior_normal_reset_step": 10
+        },
+        "configured_311_first_probability": {
+          "kind": "aura311_probability",
+          "stage": "autonomous_normal_draw_entry",
+          "step": 25,
+          "draw": 1,
+          "threshold": 75,
+          "skill": {
+            "instance": "skill-4",
+            "id": 2379,
+            "prototype": 311,
+            "summon": false,
+            "aura_source_card_id": 0
+          }
+        },
+        "target_2664_effect_execs": [
+          {
+            "step": 76,
+            "skill_instance": "skill-9",
+            "id": 2664,
+            "prototype": 80
+          },
+          {
+            "step": 77,
+            "skill_instance": "skill-31",
+            "id": 2664,
+            "prototype": 80
+          }
+        ],
+        "raw_capture": {
+          "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-packaged-aura311_summon_copy_success.json.gz",
+          "bytes": 26237,
+          "sha256": "0d352e24e4cfecf3128a7866563ccbb7eb34ad37697396a25dada46965e457df"
+        }
+      },
+      {
+        "profile": "packaged",
+        "case": "aura311_probability_rejected",
+        "status": "native_end_and_assertions_passed",
+        "source_card_id": 69,
+        "target_card_id": 57,
+        "configured_family": 311,
+        "native_microsteps": 187,
+        "snapshot_count": 188,
+        "observer_events": 35,
+        "birth_populated_skill_vector_but_null_current": 8,
+        "target_new_member_callback_count": 0,
+        "new_member_caller_vas": [],
+        "nonempty_target_append_count": 0,
+        "first_target_append": null,
+        "configured_311_first_probability": {
+          "kind": "aura311_probability",
+          "stage": "autonomous_normal_draw_entry",
+          "step": 25,
+          "draw": 100,
+          "threshold": 75,
+          "skill": {
+            "instance": "skill-4",
+            "id": 2379,
+            "prototype": 311,
+            "summon": false,
+            "aura_source_card_id": 0
+          }
+        },
+        "target_2664_effect_execs": [
+          {
+            "step": 76,
+            "skill_instance": "skill-9",
+            "id": 2664,
+            "prototype": 80
+          }
+        ],
+        "raw_capture": {
+          "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-packaged-aura311_probability_rejected.json.gz",
+          "bytes": 25830,
+          "sha256": "2597f02964a46f0e45e2a5676e7683e0319065ef6e6e653adaef4b9e72a5898e"
+        }
+      },
+      {
+        "profile": "cache_candidate",
+        "case": "aura304_existing_same_country_male",
+        "status": "native_end_and_assertions_passed",
+        "source_card_id": 158,
+        "target_card_id": 45,
+        "configured_family": 304,
+        "native_microsteps": 190,
+        "snapshot_count": 191,
+        "observer_events": 42,
+        "birth_populated_skill_vector_but_null_current": 9,
+        "target_new_member_callback_count": 0,
+        "new_member_caller_vas": [],
+        "nonempty_target_append_count": 1,
+        "first_target_append": {
+          "step": 63,
+          "caller_va": "0xa0208c",
+          "requested_ids": [
+            3476
+          ],
+          "target_instance": "instance-1",
+          "target_state": 2,
+          "current_skill_before": {
+            "instance": "skill-1",
+            "id": 1424,
+            "prototype": 43,
+            "summon": false,
+            "aura_source_card_id": 0
+          },
+          "current_skill_after": {
+            "instance": "skill-1",
+            "id": 1424,
+            "prototype": 43,
+            "summon": false,
+            "aura_source_card_id": 0
+          },
+          "skills_before": [
+            {
+              "instance": "skill-1",
+              "id": 1424,
+              "prototype": 43,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-2",
+              "id": 1429,
+              "prototype": 7,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-3",
+              "id": 1434,
+              "prototype": 98,
+              "summon": true,
+              "aura_source_card_id": 0
+            }
+          ],
+          "skills_after": [
+            {
+              "instance": "skill-31",
+              "id": 3476,
+              "prototype": 338,
+              "summon": false,
+              "aura_source_card_id": 158
+            },
+            {
+              "instance": "skill-1",
+              "id": 1424,
+              "prototype": 43,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-2",
+              "id": 1429,
+              "prototype": 7,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-3",
+              "id": 1434,
+              "prototype": 98,
+              "summon": true,
+              "aura_source_card_id": 0
+            }
+          ],
+          "prior_normal_reset_step": 0
+        },
+        "configured_311_first_probability": null,
+        "target_2664_effect_execs": [],
+        "raw_capture": {
+          "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-cache_candidate-aura304_existing_same_country_male.json.gz",
+          "bytes": 28596,
+          "sha256": "b69c1ca536e379b870d3422ea24d376e3a4a363294736cbba8302f2c26bc4068"
+        }
+      },
+      {
+        "profile": "cache_candidate",
+        "case": "aura304_new_same_country_male",
+        "status": "native_end_and_assertions_passed",
+        "source_card_id": 158,
+        "target_card_id": 17,
+        "configured_family": 304,
+        "native_microsteps": 187,
+        "snapshot_count": 188,
+        "observer_events": 39,
+        "birth_populated_skill_vector_but_null_current": 8,
+        "target_new_member_callback_count": 1,
+        "new_member_caller_vas": [
+          "0xa09bfc"
+        ],
+        "nonempty_target_append_count": 1,
+        "first_target_append": {
+          "step": 74,
+          "caller_va": "0xa0231c",
+          "requested_ids": [
+            3476
+          ],
+          "target_instance": "instance-2",
+          "target_state": 2,
+          "current_skill_before": {
+            "instance": "skill-6",
+            "id": 1,
+            "prototype": 301,
+            "summon": false,
+            "aura_source_card_id": 0
+          },
+          "current_skill_after": {
+            "instance": "skill-6",
+            "id": 1,
+            "prototype": 301,
+            "summon": false,
+            "aura_source_card_id": 0
+          },
+          "skills_before": [
+            {
+              "instance": "skill-6",
+              "id": 1,
+              "prototype": 301,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-7",
+              "id": 227,
+              "prototype": 3,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-8",
+              "id": 232,
+              "prototype": 81,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-9",
+              "id": 1661,
+              "prototype": 300,
+              "summon": false,
+              "aura_source_card_id": 0
+            }
+          ],
+          "skills_after": [
+            {
+              "instance": "skill-29",
+              "id": 3476,
+              "prototype": 338,
+              "summon": false,
+              "aura_source_card_id": 158
+            },
+            {
+              "instance": "skill-6",
+              "id": 1,
+              "prototype": 301,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-7",
+              "id": 227,
+              "prototype": 3,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-8",
+              "id": 232,
+              "prototype": 81,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-9",
+              "id": 1661,
+              "prototype": 300,
+              "summon": false,
+              "aura_source_card_id": 0
+            }
+          ],
+          "prior_normal_reset_step": 10
+        },
+        "configured_311_first_probability": null,
+        "target_2664_effect_execs": [],
+        "raw_capture": {
+          "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-cache_candidate-aura304_new_same_country_male.json.gz",
+          "bytes": 26489,
+          "sha256": "e0ae16e42cbf4086586fa62bf86c374922dc1001856bdce2c4d3b52a6afc38cf"
+        }
+      },
+      {
+        "profile": "cache_candidate",
+        "case": "aura304_new_female_rejected",
+        "status": "native_end_and_assertions_passed",
+        "source_card_id": 158,
+        "target_card_id": 24,
+        "configured_family": 304,
+        "native_microsteps": 185,
+        "snapshot_count": 186,
+        "observer_events": 37,
+        "birth_populated_skill_vector_but_null_current": 8,
+        "target_new_member_callback_count": 1,
+        "new_member_caller_vas": [
+          "0xa09bfc"
+        ],
+        "nonempty_target_append_count": 0,
+        "first_target_append": null,
+        "configured_311_first_probability": null,
+        "target_2664_effect_execs": [],
+        "raw_capture": {
+          "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-cache_candidate-aura304_new_female_rejected.json.gz",
+          "bytes": 24840,
+          "sha256": "ed6e828ba974833180650367927521083f2e0e3e8ae4bba4888413d11dfced82"
+        }
+      },
+      {
+        "profile": "cache_candidate",
+        "case": "aura304_other_country_male_rejected",
+        "status": "native_end_and_assertions_passed",
+        "source_card_id": 158,
+        "target_card_id": 4,
+        "configured_family": 304,
+        "native_microsteps": 198,
+        "snapshot_count": 199,
+        "observer_events": 36,
+        "birth_populated_skill_vector_but_null_current": 8,
+        "target_new_member_callback_count": 0,
+        "new_member_caller_vas": [],
+        "nonempty_target_append_count": 0,
+        "first_target_append": null,
+        "configured_311_first_probability": null,
+        "target_2664_effect_execs": [],
+        "raw_capture": {
+          "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-cache_candidate-aura304_other_country_male_rejected.json.gz",
+          "bytes": 26955,
+          "sha256": "99462540295d00e33a25c559c4cb4cb839d72f33a97c9d5152d5a51ab56d0bd2"
+        }
+      },
+      {
+        "profile": "cache_candidate",
+        "case": "aura311_summon_copy_success",
+        "status": "native_end_and_assertions_passed",
+        "source_card_id": 69,
+        "target_card_id": 57,
+        "configured_family": 311,
+        "native_microsteps": 188,
+        "snapshot_count": 189,
+        "observer_events": 40,
+        "birth_populated_skill_vector_but_null_current": 8,
+        "target_new_member_callback_count": 1,
+        "new_member_caller_vas": [
+          "0xa09bfc"
+        ],
+        "nonempty_target_append_count": 1,
+        "first_target_append": {
+          "step": 74,
+          "caller_va": "0xa05a94",
+          "requested_ids": [
+            2664
+          ],
+          "target_instance": "instance-2",
+          "target_state": 2,
+          "current_skill_before": {
+            "instance": "skill-7",
+            "id": 2684,
+            "prototype": 231,
+            "summon": false,
+            "aura_source_card_id": 0
+          },
+          "current_skill_after": {
+            "instance": "skill-7",
+            "id": 2684,
+            "prototype": 231,
+            "summon": false,
+            "aura_source_card_id": 0
+          },
+          "skills_before": [
+            {
+              "instance": "skill-7",
+              "id": 2684,
+              "prototype": 231,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-8",
+              "id": 2689,
+              "prototype": 203,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-9",
+              "id": 2664,
+              "prototype": 80,
+              "summon": true,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-10",
+              "id": 2669,
+              "prototype": 7,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-11",
+              "id": 2674,
+              "prototype": 301,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-12",
+              "id": 2679,
+              "prototype": 75,
+              "summon": false,
+              "aura_source_card_id": 0
+            }
+          ],
+          "skills_after": [
+            {
+              "instance": "skill-7",
+              "id": 2684,
+              "prototype": 231,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-8",
+              "id": 2689,
+              "prototype": 203,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-9",
+              "id": 2664,
+              "prototype": 80,
+              "summon": true,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-10",
+              "id": 2669,
+              "prototype": 7,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-11",
+              "id": 2674,
+              "prototype": 301,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-12",
+              "id": 2679,
+              "prototype": 75,
+              "summon": false,
+              "aura_source_card_id": 0
+            },
+            {
+              "instance": "skill-31",
+              "id": 2664,
+              "prototype": 80,
+              "summon": true,
+              "aura_source_card_id": 69
+            }
+          ],
+          "prior_normal_reset_step": 10
+        },
+        "configured_311_first_probability": {
+          "kind": "aura311_probability",
+          "stage": "autonomous_normal_draw_entry",
+          "step": 25,
+          "draw": 1,
+          "threshold": 75,
+          "skill": {
+            "instance": "skill-4",
+            "id": 2379,
+            "prototype": 311,
+            "summon": false,
+            "aura_source_card_id": 0
+          }
+        },
+        "target_2664_effect_execs": [
+          {
+            "step": 76,
+            "skill_instance": "skill-9",
+            "id": 2664,
+            "prototype": 80
+          },
+          {
+            "step": 77,
+            "skill_instance": "skill-31",
+            "id": 2664,
+            "prototype": 80
+          }
+        ],
+        "raw_capture": {
+          "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-cache_candidate-aura311_summon_copy_success.json.gz",
+          "bytes": 26673,
+          "sha256": "2d9d368fbade72bcdb00f6f5404d89c58935e305b669cca2da2e3c9439a362a2"
+        }
+      },
+      {
+        "profile": "cache_candidate",
+        "case": "aura311_probability_rejected",
+        "status": "native_end_and_assertions_passed",
+        "source_card_id": 69,
+        "target_card_id": 57,
+        "configured_family": 311,
+        "native_microsteps": 187,
+        "snapshot_count": 188,
+        "observer_events": 35,
+        "birth_populated_skill_vector_but_null_current": 8,
+        "target_new_member_callback_count": 0,
+        "new_member_caller_vas": [],
+        "nonempty_target_append_count": 0,
+        "first_target_append": null,
+        "configured_311_first_probability": {
+          "kind": "aura311_probability",
+          "stage": "autonomous_normal_draw_entry",
+          "step": 25,
+          "draw": 100,
+          "threshold": 75,
+          "skill": {
+            "instance": "skill-4",
+            "id": 2379,
+            "prototype": 311,
+            "summon": false,
+            "aura_source_card_id": 0
+          }
+        },
+        "target_2664_effect_execs": [
+          {
+            "step": 76,
+            "skill_instance": "skill-9",
+            "id": 2664,
+            "prototype": 80
+          }
+        ],
+        "raw_capture": {
+          "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-cache_candidate-aura311_probability_rejected.json.gz",
+          "bytes": 26251,
+          "sha256": "a619bdfe88f02b017d3cb289462447ddc58cb8987c1dbde1fa18334fb91fa133"
+        }
+      }
+    ],
+    "checkpoint": {
+      "source": {
+        "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/checkpoint-packaged.json.gz",
+        "bytes": 37549,
+        "sha256": "b8cb2565ea4690bde5bd544c8ef7c0abdf01725fde530c043f0e80c7584e432e"
+      },
+      "exact_snapshots_PC_events_and_saved_observations_equal": true,
+      "first_microsteps": 188,
+      "second_microsteps": 188,
+      "whole_VM_memory_equality": false
+    },
+    "budgets": {
+      "microsteps": 1200,
+      "observer_events": 12000,
+      "skill_vector_items": 512,
+      "instruction_limit_per_native_call": 2000000,
+      "configuration_loader_instruction_limit": 100000000
+    },
+    "max_native_turns": 14,
+    "failure_or_incomplete_result_accepted": false
+  },
+  "prior_run_preserved": {
+    "receipt": {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/run-receipt.public.json",
+      "bytes": 1875,
+      "sha256": "85c2268768ed3a19c8b979d13ebcddda4db9bf75238813710073efd4b25b8538"
+    },
+    "tests": 4,
+    "test_seconds": 94.925,
+    "native_end_total": 14,
+    "not_added_as_new_coverage_cells": true,
+    "different_test_source_relabelled": false,
+    "run002_changes": [
+      "readonly new-member LR observer",
+      "readonly true AddShield.exec observer",
+      "two distinct2664 exec instance assertions"
+    ],
+    "all_other_test_AST_equal_including_input_setup_runner_and_CP_logic": true,
+    "new_VM_run_required_and_performed_after_observer_assertion_change": true
+  },
+  "builder_syntax_failure_preserved": {
+    "source": {
+      "file": "outputs/extra-skill-producer-followup-20261031/build_final_report-v1-before-syntaxfix.py",
+      "bytes": 14863,
+      "sha256": "1666e834eb17c0452d6a26fd4d22b9f3fe8570b5fffe8609c58f761aa8c27283"
+    },
+    "record": {
+      "file": "outputs/extra-skill-producer-followup-20261031/build-final-report-syntax-failure001.txt",
+      "bytes": 271,
+      "sha256": "f71423629c5aa6512511e0640071431331f27e2a1aeccc9c69580858062804ef"
+    },
+    "scope": "syntax error before execution; no VM or final receipt written; corrected in this builder only"
+  },
+  "initial_extra_domain": {
+    "status": "still_blocked",
+    "preflight_rejection_for_both_sides_pure_tested": true,
+    "existing_original_failure": {
+      "source": {
+        "file": "outputs/native-capabilities-20261031/tests-run002.txt",
+        "bytes": 3862,
+        "sha256": "6ce8842a0b8e5b338061e34592115b47a3dbb228002cd68738dcb60de204c04f"
+      },
+      "reference_kind": "peer-preserved_failed_native_test_not_rerun_by_this_static_audit",
+      "failure": "Native execution stopped at0x9db668: Invalid memory read (UC_ERR_READ_UNMAPPED)",
+      "accepted_result": false
+    },
+    "fresh_iterator_or_effect_not_manually_repaired": true,
+    "supports_arbitrary_nonempty_initial_extra_skill_ids": false,
+    "unresolved": [
+      "reachable valid initial-vector mode producer",
+      "other indirect/external constructor callers",
+      "other client versions"
+    ]
+  },
+  "implementation_cutpoint": "Use real source Cards with original configured304/311 skills through existing empty-initial-extra NativeBattle entry; do not move runtime helper calls before draw or introduce a new arbitrary initial skill vector.",
+  "static_only_not_runtime_tested_here": [
+    "PrototypeAddSkillStrategy->addStrategySkill",
+    "affliction skill append",
+    "once-skill separate list",
+    "other constructor or mode callers"
+  ],
+  "not_claimed": [
+    "shield becomes3000",
+    "lethal3476 effect",
+    "all304 sex/faction/position/parameter interactions",
+    "all311 probability/cooldown/Conjure/removal cases",
+    "account/legal loadouts",
+    "live or server validation",
+    "full game E/F/G passed"
+  ],
+  "formal_data_counts_unchanged": {
+    "sources": 129,
+    "claims": 226,
+    "Unknown_rules": 29,
+    "observations": 6
+  },
+  "file_references": [
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0x9d3814.txt",
+      "bytes": 11560,
+      "sha256": "4a0b47dbc38166333c9aba5b702c3b6b348fdeb97c7b6db2cb4f98317f1b6bb3"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0x9d76a8.txt",
+      "bytes": 4400,
+      "sha256": "43b1ade429ffd0eccd39b64c9fee87bcb244269775f441809be16d032f16aebb"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0x9db7b8.txt",
+      "bytes": 5778,
+      "sha256": "8291281d73ca0262afefc2b97c82da5900690ee39d7aa396cece8ff2bb5663cc"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0x9db958.txt",
+      "bytes": 2557,
+      "sha256": "34b1ccfd0e4c3f60f27a7b4201323dc78ebe75fcf586626b22104875b846c93b"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0x9dba38.txt",
+      "bytes": 2624,
+      "sha256": "b42c622e0f9480640b48aee2b9121569a01ad522f8301244f9202e7848bf0416"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0x9ddfa4.txt",
+      "bytes": 3788,
+      "sha256": "be468c6415d07082c662e4226162efb886731dfa3a18cd44612d8ab3841ab272"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0x9def6c.txt",
+      "bytes": 5039,
+      "sha256": "9bbc23532da2896fffb5b311ec341716668e605a44719c40427a932da6669286"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0x9df120.txt",
+      "bytes": 5140,
+      "sha256": "50b1a8f59c35c0f22e0776ea055658923871a7ef4ec9e3116fc648a30a75aa6d"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0x9df41c.txt",
+      "bytes": 3119,
+      "sha256": "1a21f0c3fe8cc25db8d0f6b86ae1472b6aeb715dd55a9c559f518206af25ce50"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0x9e1378.txt",
+      "bytes": 5417,
+      "sha256": "c54f53c4258d1cd1bf075c679cb0763bd47ae6297f7eb1adf496f51b7b2e7068"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0x9f339c.txt",
+      "bytes": 13246,
+      "sha256": "3444d1a789eb981d14accb5adb68d3c835ebb3654c92525d3bb243a9718a4ba7"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0x9f7d64.txt",
+      "bytes": 4064,
+      "sha256": "4f2be1cce7846ec32a5c8d309a1464e58e6d973f7e8f62546f6661c9883d0aad"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0xa01dcc.txt",
+      "bytes": 1498,
+      "sha256": "c6147a4f7b2351c7d7a8c263a1a262f6579c01538dc7ebcf4e044e9841aeef6b"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0xa01e4c.txt",
+      "bytes": 10507,
+      "sha256": "84ff5138e3b537d249061df585957b0e70f4a4b6e70b048bf381be2cb3324722"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0xa021b8.txt",
+      "bytes": 1571,
+      "sha256": "5596b697a6f6a6824e84a5475b1d4089185e7e5efa3791eb7c9bebaa2ce3f897"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0xa0223c.txt",
+      "bytes": 4124,
+      "sha256": "8c15050a93914795d2fd5afa5e8a953e1b1936de7a5574cc6232408b550e542d"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0xa057bc.txt",
+      "bytes": 1538,
+      "sha256": "6592e34842f3cf4a4ce8fff14713004f9d998c4af26635538dedaa88d4639856"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0xa05840.txt",
+      "bytes": 3633,
+      "sha256": "d05b20b953f8de65d1addc9fdd7307488b0fa0904bcc1c537860b632509650d0"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0xa05960.txt",
+      "bytes": 1547,
+      "sha256": "c441b74a82d6400e30f64f96f08d9413a834bb8573fbb87e65b0092ec93c07ab"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0xa059e4.txt",
+      "bytes": 3491,
+      "sha256": "10f248e2eb2e7eeca773aa3822340ff30a580cbd6215e69f2a7733dc042fa127"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0xa09a84.txt",
+      "bytes": 4742,
+      "sha256": "0315f6531af629f8d72f891c444033fb6442e9a034f3f1330df7f922a74d4ad3"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0xa09f70.txt",
+      "bytes": 1004,
+      "sha256": "b3902705b768de8ea2b20e5966023ca868a17dc0567e4f2d6e947346270181c1"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0xa0a154.txt",
+      "bytes": 4709,
+      "sha256": "6857d9ddc057f5089c9977eb61892adab4ded8cc1f6d325be14187538743182b"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0xa10718.txt",
+      "bytes": 1064,
+      "sha256": "bafc36594d3fb42234fd1d309fff899c0b6f2cc18e71af5fa84c30c47b816233"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/0xa3a214.txt",
+      "bytes": 54416,
+      "sha256": "a605c96321a3518e68f32e122d0a63df8b9824fb857ae72661ea39257d813459"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/BattleCard-all-methods-original.txt",
+      "bytes": 241838,
+      "sha256": "90f24de1e222ddecbbe93e77a51e4398dc6a836be5e749c8f358ee704dc5f020"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/build-final-report-syntax-failure001.txt",
+      "bytes": 271,
+      "sha256": "f71423629c5aa6512511e0640071431331f27e2a1aeccc9c69580858062804ef"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/build_final_report-v1-before-syntaxfix.py",
+      "bytes": 14863,
+      "sha256": "1666e834eb17c0452d6a26fd4d22b9f3fe8570b5fffe8609c58f761aa8c27283"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/build_final_report.py",
+      "bytes": 15296,
+      "sha256": "46153a03bfd153fcb15251fc3b04e74c522a6d64d48b7547ad31198aea8ce696"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/build_fixture.py",
+      "bytes": 3591,
+      "sha256": "56085b6dc4f77b3b2b7bab3a46743bf7f89dd64878b2a53d79a9ba65f96d30ff"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/closure-functions001.public.json",
+      "bytes": 6351,
+      "sha256": "477e56fadf1569ae034161b5a32c652b097140a801046ae38195ef0a0fcb2116"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/extract_closure.py",
+      "bytes": 2981,
+      "sha256": "db5bf5a8013b711d4ada33dd93064eb59ddedbf885701443b50e9fef61416e5a"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/extract_runtime_callers.py",
+      "bytes": 3787,
+      "sha256": "338eec2f01131f6cfbb946b99bfe21b70eae235def60ffb8e90af26eddad8ff7"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/inspect_static.py",
+      "bytes": 8455,
+      "sha256": "b45aa72482e6ab50876913da62122a0b75339e63cdbf90486ad4bf6c148e6ff7"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/native-extra-aura-0433-v1.draft.json",
+      "bytes": 316864,
+      "sha256": "64b19beb4e1db80d3f756f37cbe6715e1e2f2bab687b6fc0d55b755b34076322"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/README.draft.md",
+      "bytes": 6196,
+      "sha256": "7ef1c17eb3014a7a5b1d8c38081d03eec0649f279060a9bdf595c66ef28207d0"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/runtime-callers002.public.json",
+      "bytes": 8888,
+      "sha256": "5f3f6e04de391ec396a40ee256e090022625151a2ed296cbbb3d112324a95e10"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run_tests.py",
+      "bytes": 2463,
+      "sha256": "fa053de6a5eb2c356dfe07d6b0727922c4b297a9fdee71cae35d29524d329454"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/scan001.public.json",
+      "bytes": 19971,
+      "sha256": "d0b2b08fa944455381b2e18eeed11437582539b9a5ecdbfcb33ec72fa330cf0c"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/test_extra_aura.py",
+      "bytes": 16560,
+      "sha256": "6b357f737be47ed03e2016f47fafb62fe20f2a0084f648138f6ac41f59caadfe"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/run-receipt.public.json",
+      "bytes": 1875,
+      "sha256": "85c2268768ed3a19c8b979d13ebcddda4db9bf75238813710073efd4b25b8538"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/tests.log",
+      "bytes": 701,
+      "sha256": "69c83dd7813b822d0fc3ad23d19f85e3fc8a8c9bc24783d7602107fcb54278fd"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/run-receipt.public.json",
+      "bytes": 1875,
+      "sha256": "4bb73dfa3e6cdbe7d3ee2cdc8313a3423efa6c477f09c9cf70550bfd3dd11b0f"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/tests.log",
+      "bytes": 701,
+      "sha256": "3075155e819e0ff0e5126a7faee73f3858425da6d64a900c68b05f3d6f5fc6f5"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/checkpoint-packaged.json.gz",
+      "bytes": 37173,
+      "sha256": "a5e8736388578c7871d7ddbafb7e09b2dd596bbde55fbaf3654680de367e08d3"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/configuration-cache_candidate.json.gz",
+      "bytes": 5562,
+      "sha256": "ffd7a20224daa8fd9fd59909f45520347b0160f9959881c66fbc8abb92636cca"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/configuration-packaged.json.gz",
+      "bytes": 5147,
+      "sha256": "21553d82ff4d54a595cc18142ef903606be2587a81b2d9b7b806cd5f5e52c476"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/raw-cache_candidate-aura304_existing_same_country_male.json.gz",
+      "bytes": 28596,
+      "sha256": "b69c1ca536e379b870d3422ea24d376e3a4a363294736cbba8302f2c26bc4068"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/raw-cache_candidate-aura304_new_female_rejected.json.gz",
+      "bytes": 24722,
+      "sha256": "17801fd6e2648219101fc01e683457773a4db0bc529da34ce89a12af96440fc7"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/raw-cache_candidate-aura304_new_same_country_male.json.gz",
+      "bytes": 26390,
+      "sha256": "f78b2834e495120ffb38ef4604f07efc3e8d94634775cc87b29e722ffbae3665"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/raw-cache_candidate-aura304_other_country_male_rejected.json.gz",
+      "bytes": 26955,
+      "sha256": "99462540295d00e33a25c559c4cb4cb839d72f33a97c9d5152d5a51ab56d0bd2"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/raw-cache_candidate-aura311_probability_rejected.json.gz",
+      "bytes": 26185,
+      "sha256": "2ad6212fad054fbceb5ba982378c360aaf13549ad7c66fcf7461491a2240a491"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/raw-cache_candidate-aura311_summon_copy_success.json.gz",
+      "bytes": 26500,
+      "sha256": "a8f930cc9dd4c29d8214f92bdc226a2bdd35eb07d6e156af97763ec247d04a11"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/raw-packaged-aura304_existing_same_country_male.json.gz",
+      "bytes": 28108,
+      "sha256": "cd086e962ac38400ebf020f9b33aebf647271c0853cf51fbf66f6277210b2179"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/raw-packaged-aura304_new_female_rejected.json.gz",
+      "bytes": 24097,
+      "sha256": "0cf8fbe3cd641418151d198df15dbbc60a9f5268dcf3a6124fa7f0c5547bac75"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/raw-packaged-aura304_new_same_country_male.json.gz",
+      "bytes": 25845,
+      "sha256": "a151d2a5f5cdd04b2e2de8e07edd02f8f3b83374ffeb93c648f95b82c4aeeed9"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/raw-packaged-aura304_other_country_male_rejected.json.gz",
+      "bytes": 26640,
+      "sha256": "06163686e49f3e0fe06659cf9cee6bf88bc89250d43e3dce9f17b1e441e098da"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/raw-packaged-aura311_probability_rejected.json.gz",
+      "bytes": 25764,
+      "sha256": "fbb71df6a32014585a1d0306a0586e011660b78968adddcbe656b9e36e2ebc16"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/raw-packaged-aura311_summon_copy_success.json.gz",
+      "bytes": 26060,
+      "sha256": "6cbb53b8ac724b7e6e4054051e917ee4858305ee44d8f452c4e49da17536806c"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/verdict-cache_candidate.json.gz",
+      "bytes": 1059,
+      "sha256": "e04f09b777f33531059ca9432d0a1d1556aa0e8909a182d2a1eebb255a199dca"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/captures/verdict-packaged.json.gz",
+      "bytes": 1059,
+      "sha256": "e04f09b777f33531059ca9432d0a1d1556aa0e8909a182d2a1eebb255a199dca"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/source/native-extra-aura-0433-v1.draft.json",
+      "bytes": 316864,
+      "sha256": "64b19beb4e1db80d3f756f37cbe6715e1e2f2bab687b6fc0d55b755b34076322"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/source/run_tests.py",
+      "bytes": 2463,
+      "sha256": "da1a2d4105ee5827004bb6763a6efa010f7b4bc8a0b4139e9fa6222248a06be8"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run001/source/test_extra_aura.py",
+      "bytes": 15077,
+      "sha256": "d31cc66c5677d94a4c269808d6c2cf074953b8fdbad0e3bfb2839df1a1275db5"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/checkpoint-packaged.json.gz",
+      "bytes": 37549,
+      "sha256": "b8cb2565ea4690bde5bd544c8ef7c0abdf01725fde530c043f0e80c7584e432e"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/configuration-cache_candidate.json.gz",
+      "bytes": 5559,
+      "sha256": "8b799f70cb6ef4134fc999d0e35edfd81a18c906557a46f6f3c166fb5a0b8aab"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/configuration-packaged.json.gz",
+      "bytes": 5144,
+      "sha256": "bc8137a156ec92aec4b3e726ab3c6d94ec6b43ac84e21479407cf90fb78d2585"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-cache_candidate-aura304_existing_same_country_male.json.gz",
+      "bytes": 28596,
+      "sha256": "b69c1ca536e379b870d3422ea24d376e3a4a363294736cbba8302f2c26bc4068"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-cache_candidate-aura304_new_female_rejected.json.gz",
+      "bytes": 24840,
+      "sha256": "ed6e828ba974833180650367927521083f2e0e3e8ae4bba4888413d11dfced82"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-cache_candidate-aura304_new_same_country_male.json.gz",
+      "bytes": 26489,
+      "sha256": "e0ae16e42cbf4086586fa62bf86c374922dc1001856bdce2c4d3b52a6afc38cf"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-cache_candidate-aura304_other_country_male_rejected.json.gz",
+      "bytes": 26955,
+      "sha256": "99462540295d00e33a25c559c4cb4cb839d72f33a97c9d5152d5a51ab56d0bd2"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-cache_candidate-aura311_probability_rejected.json.gz",
+      "bytes": 26251,
+      "sha256": "a619bdfe88f02b017d3cb289462447ddc58cb8987c1dbde1fa18334fb91fa133"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-cache_candidate-aura311_summon_copy_success.json.gz",
+      "bytes": 26673,
+      "sha256": "2d9d368fbade72bcdb00f6f5404d89c58935e305b669cca2da2e3c9439a362a2"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-packaged-aura304_existing_same_country_male.json.gz",
+      "bytes": 28108,
+      "sha256": "cd086e962ac38400ebf020f9b33aebf647271c0853cf51fbf66f6277210b2179"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-packaged-aura304_new_female_rejected.json.gz",
+      "bytes": 24213,
+      "sha256": "95d015c22c3f20208e4cb37d7ca9123fb71e93fe98d73e92a6bb0c5f12737cf9"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-packaged-aura304_new_same_country_male.json.gz",
+      "bytes": 25940,
+      "sha256": "fbbb8a86c108bf089b8331a57047afb89a02e77d6bb92ebb124f251f4753abf4"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-packaged-aura304_other_country_male_rejected.json.gz",
+      "bytes": 26640,
+      "sha256": "06163686e49f3e0fe06659cf9cee6bf88bc89250d43e3dce9f17b1e441e098da"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-packaged-aura311_probability_rejected.json.gz",
+      "bytes": 25830,
+      "sha256": "2597f02964a46f0e45e2a5676e7683e0319065ef6e6e653adaef4b9e72a5898e"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/raw-packaged-aura311_summon_copy_success.json.gz",
+      "bytes": 26237,
+      "sha256": "0d352e24e4cfecf3128a7866563ccbb7eb34ad37697396a25dada46965e457df"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/verdict-cache_candidate.json.gz",
+      "bytes": 1059,
+      "sha256": "e04f09b777f33531059ca9432d0a1d1556aa0e8909a182d2a1eebb255a199dca"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/captures/verdict-packaged.json.gz",
+      "bytes": 1059,
+      "sha256": "e04f09b777f33531059ca9432d0a1d1556aa0e8909a182d2a1eebb255a199dca"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/source/native-extra-aura-0433-v1.draft.json",
+      "bytes": 316864,
+      "sha256": "64b19beb4e1db80d3f756f37cbe6715e1e2f2bab687b6fc0d55b755b34076322"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/source/run_tests.py",
+      "bytes": 2463,
+      "sha256": "fa053de6a5eb2c356dfe07d6b0727922c4b297a9fdee71cae35d29524d329454"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/run002/source/test_extra_aura.py",
+      "bytes": 16560,
+      "sha256": "6b357f737be47ed03e2016f47fafb62fe20f2a0084f648138f6ac41f59caadfe"
+    },
+    {
+      "file": "evidence/native-extra-skill-producer-block-0433-20261031.json",
+      "bytes": 23454,
+      "sha256": "a00e3a2e2ff1ea26ec0c438b5dd65ad18e328f7f535d8efa82f57f0f1a6db3b6"
+    },
+    {
+      "file": "docs/native-extra-skill-block.md",
+      "bytes": 3667,
+      "sha256": "d241d10b15a0025d8975cae1271ba51ab852e4d59316ce1d8915792a3cac0fc3"
+    },
+    {
+      "file": "src/sanguo/native_battle.py",
+      "bytes": 70273,
+      "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+    },
+    {
+      "file": "src/sanguo/native_player.py",
+      "bytes": 17030,
+      "sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0"
+    },
+    {
+      "file": "src/sanguo/native_oracle.py",
+      "bytes": 17738,
+      "sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+    },
+    {
+      "file": "src/sanguo/native_runner.py",
+      "bytes": 8761,
+      "sha256": "37e57fd3dbaf26962b09ab70a888fca818da58e1093625f11bce35a6d8c60df0"
+    },
+    {
+      "file": "outputs/native-capabilities-20261031/tests-run002.txt",
+      "bytes": 3862,
+      "sha256": "6ce8842a0b8e5b338061e34592115b47a3dbb228002cd68738dcb60de204c04f"
+    },
+    {
+      "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+      "bytes": 19777,
+      "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+    },
+    {
+      "file": "evidence/client-resources/taptap-0.43.3/assets/config/CardBaseInfo.xml",
+      "bytes": 480347,
+      "sha256": "6e053aff02325456abddbefd30bf4e9aa51907b4da6e86d42ee828c5b7b14491"
+    },
+    {
+      "file": "evidence/client-resources/taptap-0.43.3/assets/config/CardSkill.xml",
+      "bytes": 1557543,
+      "sha256": "4c5ca0b9d341bee58aedd6920dafa81fc94d67087bab1f9efe7d2940cc1fc060"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+      "bytes": 487862,
+      "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+      "bytes": 1584964,
+      "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/README.v2.draft.md",
+      "bytes": 6416,
+      "sha256": "9b1df8d9e5599aadd90937a5c740a345106051667baca9804133a682385d6851"
+    },
+    {
+      "file": "outputs/extra-skill-producer-followup-20261031/clarify_scope.py",
+      "bytes": 4554,
+      "sha256": "4f10a24424d195dd348b8e8d92f03ef3db2910b1f10ae5294113b32796d8eab2"
+    }
+  ],
+  "metadata_scope_revision": {
+    "kind": "peer_requested_scope_clarification_only",
+    "prior_document": {
+      "file": "outputs/extra-skill-producer-followup-20261031/README.draft.md",
+      "bytes": 6196,
+      "sha256": "7ef1c17eb3014a7a5b1d8c38081d03eec0649f279060a9bdf595c66ef28207d0"
+    },
+    "prior_receipt": {
+      "file": "outputs/extra-skill-producer-followup-20261031/receipt.draft.public.json",
+      "bytes": 78865,
+      "sha256": "1d1451d5314573728b499ee3de460b533d4e7cd69a86237f823819f9a3d6450b"
+    },
+    "reviewer_finding": "Only the primary targets have0 standalone checkAura entries; two natural late Card10 instances have one each.",
+    "native_test_fixture_runs_and_full_trace_modified": false,
+    "new_VM_runs": 0,
+    "source_of_correction": "Existing run002 saved PC events, independently reported by executable_roster; no numeric-ID guess or new live capture.",
+    "late_birth_multiset_claim_narrowed_to_actual_initial_setup_assertion": true
+  }
+}
