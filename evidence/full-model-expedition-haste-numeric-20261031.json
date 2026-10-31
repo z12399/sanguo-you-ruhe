@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "kind": "true_stats_haste_and_damage_heal_regression_integration",
+  "acquired_at_utc": "2026-10-31T12:46:37.073807+00:00",
+  "base_commit": "ca2a7a7e801968462e7f085f2601ac79216c844b",
+  "status": "reviewed_partial_domains_passed",
+  "full_game_model_complete": false,
+  "files": [
+    {
+      "file": "src/sanguo/native_expedition_replay.py",
+      "bytes": 18595,
+      "sha256": "7d41fcc9f6e7b48e27fdb49b69b3f6cadb06cebeafe3b1d48fc99fabcc790a48"
+    },
+    {
+      "file": "tests/test_native_expedition_replay.py",
+      "bytes": 12127,
+      "sha256": "ac4f5ae5dbde5069c2f93e25a7ebf19fd46a2011470c845034d59d5c5846372d"
+    },
+    {
+      "file": "evidence/native-expedition-replay-layout-0433-20261031.json",
+      "bytes": 6024,
+      "sha256": "3699d4185576ba48386951990628c7c23ff5ae0e0a849ab2f63c9e7702da7d5f"
+    },
+    {
+      "file": "evidence/native-expedition-replay-20261031.json",
+      "bytes": 41898,
+      "sha256": "f1533df9675d2554403953f53280bface74e288d9bd622ba68b6103852de73b6"
+    },
+    {
+      "file": "docs/native-expedition-replay.md",
+      "bytes": 5272,
+      "sha256": "0ade6e3cd1b761319e57f99961ad7d1869fa51d2ec609d0bfcc250a9e7916c44"
+    },
+    {
+      "file": "models/native-haste-0433-v1.json",
+      "bytes": 4878,
+      "sha256": "55d02b7210eb33a7cd4685a222de50d3b2a46bad7ccaa1e6f15ad8f8e2bf9597"
+    },
+    {
+      "file": "tests/test_native_haste.py",
+      "bytes": 11753,
+      "sha256": "0a8d69e82630157d83f7132a10b40a6383950e480bc21d238ac40a6b868faa2a"
+    },
+    {
+      "file": "evidence/native-haste-and-possession-0433-20261031.json",
+      "bytes": 302318,
+      "sha256": "dc4cd7e0479294b7ff135ce843bcfc6cff9942ada2f505ee2272383da3e14868"
+    },
+    {
+      "file": "docs/native-haste.md",
+      "bytes": 6488,
+      "sha256": "e49168201fb685d99e37bcb723fc7877bb635e04d8910f9d15f1e4257227efa8"
+    },
+    {
+      "file": "models/native-damage-heal-0433-v1.json",
+      "bytes": 4656,
+      "sha256": "63d02520ffe62ca1b8ef8b830d27f83a08888dcfc0205b94ee89547aff76102f"
+    },
+    {
+      "file": "tests/test_native_damage_heal.py",
+      "bytes": 17941,
+      "sha256": "7a15c2a966ef35152a8de02a7200ed729f661ccc72b04231fd13d068db4b4880"
+    },
+    {
+      "file": "evidence/native-damage-heal-0433-20261031.json",
+      "bytes": 56952,
+      "sha256": "727f7346246e00ead6b8149c94ec3735e3dda933bd441373b2bd19a60cf34f0a"
+    },
+    {
+      "file": "docs/native-damage-heal.md",
+      "bytes": 5957,
+      "sha256": "32318e9f4556a7ddea5316f0630260a08a6e11c0c3c21b7c15c88da5402421c5"
+    }
+  ],
+  "expedition_replay": {
+    "test_methods_passed": 6,
+    "skipped": 0,
+    "original_stats_bool_w3": [
+      1,
+      1
+    ],
+    "complete_artificial_battle_microsteps": [
+      65,
+      68
+    ],
+    "checkpoint_replay_pairs": 2,
+    "complete_runs_including_replays": 4,
+    "constructor_boundary_probes": 6,
+    "birth_start_and_first_draw_reset_observed": true,
+    "raw_float32_to_int_current_stats": true,
+    "maxHP_uses_original_native_false_sibling_not_raw_HP": true,
+    "response_processPlayerCard_reapplied": false,
+    "live_negative_stats_supported": false,
+    "limits": "Explicit client Replay selector4/11 and native80 only; no full original response producer or live mode acceptance."
+  },
+  "haste": {
+    "test_methods_passed": 3,
+    "skipped": 0,
+    "original_API_scenarios": 16,
+    "API_checkpoint_replays": 16,
+    "complete_autonomous_cases": 2,
+    "complete_runs_including_replays": 4,
+    "autonomous_microsteps_each": 126,
+    "skill_id": 2201,
+    "prototype": 62,
+    "ordered_params": [
+      100,
+      3,
+      1
+    ],
+    "tested": [
+      "first extreme tie",
+      "fastest/slowest",
+      "wait zero immediate specialSummon",
+      "empty hand chance consumption",
+      "chance failure",
+      "full5field retains ready hand"
+    ],
+    "wait_or_flags_written_by_host": false,
+    "possession_term_status": "Unknown; not silently mapped to attribute copy, transformation or background text",
+    "source_query_xml_members": 104,
+    "original_proto62_rows": 45,
+    "candidate_proto62_rows": 46,
+    "limits": "Listed parameter/input domains and observed queues only; not all cooldown, reentry, resistance or every same-family skill."
+  },
+  "damage_heal": {
+    "test_methods_passed": 5,
+    "skipped": 0,
+    "distinct_autonomous_profile_cases": 14,
+    "extra_checkpoint_reference_and_replay_runs": 4,
+    "complete_runs_including_replays": 18,
+    "direct_heal_cells": 24,
+    "float32_helper_cells": 12,
+    "artificial_INTMAX_heal_cells": 2,
+    "discriminating_first_event": {
+      "native_attack": 332,
+      "after_fixed105_actual_damage": 227,
+      "drain40pct_request": 90,
+      "after_wound37_heal": 56,
+      "rejected_single_round_candidate": 57
+    },
+    "source_injury_and_wound": "Explicit original native receiveDivineDamage/receiveAffliction interventions before autonomous combat, separate from direct heal probes.",
+    "tested_bypass_scope": "Original334 versus tested206/207 only",
+    "limits": "Nonlethal first-event exact numeric assertions plus full native end; not all damage, overkill, reflect, legality or live contexts."
+  },
+  "independent_reviews": [
+    {
+      "reviewer": "runtime_mechanics",
+      "scope": "Expedition8file refs/13nativebytes and true stats/firstdraw; haste47refs/104XML/21native functions; final doc/review metadata correction."
+    },
+    {
+      "reviewer": "executable_roster",
+      "scope": "Damage46refs/21native functions/52instruction anchors and all14 first-hit HP deltas versus returned events; no VM rerun."
+    }
+  ],
+  "readiness_status_text": {
+    "implementation": {
+      "file": "src/sanguo/cli.py",
+      "bytes": 12089,
+      "sha256": "63b493f09ec41d313bd315946e38105e12d78f013395713916b8538a735470d4"
+    },
+    "existing_tests": {
+      "file": "outputs/readiness-current-status-tests001.log",
+      "bytes": 704,
+      "sha256": "3782741ef555b70f20c3158799fa000a15f0cf493372e5d3438fd6407d5d9914"
+    },
+    "existing_tests_passed": 4,
+    "real_game_ready_flag_changed": false,
+    "reason": "Replace obsolete request for a few base-card screens with current producer/interaction/holdout gaps; no readiness or Verified promotion."
+  },
+  "frozen_sources_unchanged": {
+    "src/sanguo/native_oracle.py": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2",
+    "src/sanguo/native_battle.py": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+    "src/sanguo/native_player.py": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0",
+    "src/sanguo/native_replay.py": "273541f051d2a3d1c3bce2ff83966fa092a7d22bfc66c286bd6c2acdeb1dc75b"
+  },
+  "validation_policy": "Final frozen per-batch runs, not a new aggregate rerun. Original failures and original inputs/source hashes preserved; no code/seed/skill deletion to pass.",
+  "account_or_device_operations_this_batch": false,
+  "formal_data_counts_unchanged": {
+    "sources": 129,
+    "claims": 226,
+    "unknown_rules": 29,
+    "observations": 6
+  },
+  "remaining_work": [
+    "Remaining response/mode producers, extra-skill initialization and raw unrepresented fields.",
+    "Additional condition, numeric, target, death/summon/restore and resistance branches.",
+    "Broader event-level/cross-mode live validation and final independent contract review."
+  ],
+  "active_goal_continues": true,
+  "strategy_recommendations_produced": false
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "id": "native-haste:0433:v1",
+  "domain": "synthetic_native_intervention_and_automatic_battle",
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "profiles": [
+    {"name": "packaged", "manifest": "evidence/client-resources/game-google-0.43.3/manifest.json"},
+    {"name": "cache_candidate", "manifest": "evidence/client-resources/runtime-cache-google-20261031/manifest.json"}
+  ],
+  "level": 1,
+  "stars": 1,
+  "source_card_id": 220,
+  "enemy_deck": [220],
+  "wall_hp": [1000000, 1000000],
+  "max_native_turns": 12,
+  "strategies": [null, null],
+  "primitive_cases": [
+    {"name": "slowest_unequal", "skill_id": 2201, "deck": [4, 2], "draws": 2, "field_count": 1, "tape": [1], "expected_target": 2, "expected_before_waits": [0, 4], "expected_after_wait": 1, "expected_hand_ids": [4, 2], "expected_field_ids": [220]},
+    {"name": "fastest_unequal", "skill_id": 738, "deck": [4, 2], "draws": 2, "field_count": 1, "tape": [1], "expected_target": 4, "expected_before_waits": [0, 4], "expected_after_wait": 0, "expected_hand_ids": [2], "expected_field_ids": [220, 4]},
+    {"name": "slowest_first_tie", "skill_id": 2201, "deck": [2, 58], "draws": 2, "field_count": 1, "tape": [1], "expected_target": 2, "expected_before_waits": [3, 3], "expected_after_wait": 0, "expected_hand_ids": [58], "expected_field_ids": [220, 2]},
+    {"name": "fastest_first_tie", "skill_id": 738, "deck": [2, 58], "draws": 2, "field_count": 1, "tape": [1], "expected_target": 2, "expected_before_waits": [3, 3], "expected_after_wait": 1, "expected_hand_ids": [2, 58], "expected_field_ids": [220]},
+    {"name": "zero_immediate_special_summon", "skill_id": 2201, "deck": [4], "draws": 1, "field_count": 1, "tape": [1], "expected_target": 4, "expected_before_waits": [1], "expected_after_wait": 0, "expected_hand_ids": [], "expected_field_ids": [220, 4]},
+    {"name": "empty_hand", "skill_id": 2201, "deck": [], "draws": 0, "field_count": 1, "tape": [1], "expected_target": null, "expected_before_waits": [], "expected_after_wait": null, "expected_hand_ids": [], "expected_field_ids": [220]},
+    {"name": "chance_failure", "skill_id": 1252, "deck": [2], "draws": 1, "field_count": 1, "tape": [100], "expected_target": null, "expected_before_waits": [4], "expected_after_wait": null, "expected_hand_ids": [2], "expected_field_ids": [220]},
+    {"name": "full_field_keeps_zero_wait_in_hand", "skill_id": 2201, "deck": [4], "draws": 1, "field_count": 5, "tape": [1], "expected_target": 4, "expected_before_waits": [1], "expected_after_wait": 0, "expected_hand_ids": [4], "expected_field_ids": [220, 220, 220, 220, 220]}
+  ],
+  "automatic_case": {
+    "name": "same_ready_batch_then_haste_entry",
+    "deck": [{"id": 220, "inscription": 2201}, {"id": 4, "inscription": 0}, {"id": 58, "inscription": 0}],
+    "tape": [1],
+    "expected_entry_turn": 5,
+    "expected_ready_batch_entry_order": [220, 4],
+    "expected_haste_target": 58,
+    "expected_haste_wait_before": 3,
+    "expected_haste_wait_after": 0,
+    "max_microsteps": 2500
+  },
+  "spec": {
+    "skill_id": 2201,
+    "prototype": 62,
+    "native_class": "ActiveSkillCdReduce",
+    "params": [100, 3, 1],
+    "summon_flag": true,
+    "priority": 0,
+    "target": "p3=0: native first minimum-wait hand Card; p3=1: native first maximum-wait hand Card",
+    "amount": "native signed32 changePrepareTurns(-p2), clamped nonnegative after addw",
+    "zero_wait": "immediately call original specialSummonCard; field-capacity failure leaves the already reduced Card in hand",
+    "timing": "Summon flag queues this original active skill on entry; a zero-wait target may enter during this same skill microstep",
+    "chance": "configured p1=100 still consumes one original tape byte before candidate selection, including empty hand",
+    "tie": "strict comparison keeps first matching hand element, without tie RNG",
+    "no_new_persistent_status": "wait changes in place; no host-created haste status or replacement skill is installed"
+  },
+  "limits": [
+    "Primitive tests explicitly call original drawCardFromDeck then the existing native skill exec; these are API interventions, not automatic battle timing claims.",
+    "No host write changes Card wait, field position, counters, flags, skill parameters or effect code.",
+    "Artificial direct inscription SkillID placement does not imply player legality or ownership.",
+    "Automatic same-batch timing is separately tested from entry through complete native end and checkpoint replay.",
+    "Cooldown p1>100, random p3-other branch, conditional/ConditionStar domains, death/reentry inheritance, all alternate skins and all interactions are not certified by this fixture.",
+    "The user term possession remains Unknown unless a source-grounded literal or alias identity is found; transformation/copy is not substituted."
+  ]
+}

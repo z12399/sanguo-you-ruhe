@@ -4,7 +4,11 @@
 
 ## 已完成的運算基礎
 
-目前主後端為 `native_battle`：在隔離CPU模擬器中執行凍結原始AArch64戰鬥函數。八份必要表逐列回查、輸入六欄與初始狀態回讀、明示亂數帶、完整trace及checkpoint重播已接通。243張圖鑑卡的人工單例均到達原生終局；原生整合與獨立審核證據已保存。
+目前主後端為 `native_battle`：在隔離CPU模擬器中執行凍結原始AArch64戰鬥函數。八份必要表逐列回查、六欄人工輸入及完整Card14／Replay、明示亂數帶、完整trace及checkpoint重播已接通。243張圖鑑卡的人工單例均到達原生終局；327張持有實例與全477模板／2134星域的建立另有完整來源，建立不當完整對戰。
+
+兩場實場條件對照已完成，第二場先固定預測再恢復Auto，回合、城牆、兵法及所列卡值吻合；完整逐事件、跨模式及整體驗收仍未完成。最新[能力／保留對局收據](../evidence/full-model-coverage-holdout-20261031.json)保留原資料、signed32更正與未解入口。
+
+[Def Replay](native-def-replay.md)與[Expedition Replay](native-expedition-replay.md)已有獨立、具來源的false／true路由；後者核到birth、start及首次draw，不重做response前處理。[神速](native-haste.md)及[傷害／吸血／治療](native-damage-heal.md)再補指定時序與數值差分，其它參數域及整體E／F仍待完成。
 
 全表分為Google APK基底及本機更新快取候選，不混用版本。Python IR有獨立的逐SkillID／參數域支援矩陣，不能以handler存在推成整族已還原。正式資料的29項Unknown仍未升為實服Verified。
 
@@ -15,12 +19,12 @@
 1. 接通972個legacy關卡的CardLevelInfo到runtime Card／server producer，重現獨立 `std::rand` 初始化流程。212個RandomCard卡位及271個隨機銘文卡位不可當空卡或擅自固定結果。
 2. 接通20個boss／mode關卡覆寫tuple、雙方HP及附加技能／限制。將敵方獨有卡、特殊技能與數值保存在encounter／slot，不能回寫玩家通用模板。
 3. 對已接通的40個direct-producer關卡保持原生六欄校驗；目前其中20關可在補齊顯式玩家／tape／回合後運行，另20關仍blocked。575預置卡及449勝利條件的解析，不自動使全部關卡可運行。
-4. 建立帳號持有實例、skin、銘文／符文、兵法、額外技能及合法搭配限制；圖鑑列名不是持有或取得證明，人工測試等級不當合法養成。
-5. 核實更新快取的實際載入優先序及對應版本，維持伺服器等價性未知直到有證據。
+4. 以已取得的327張持有實例、完整Card14、skin、銘文／符文及兵法模型繼續閉合各模式合法性；非空初始extra技能保持明確Blocked，圖鑑列名及人工測試等級不當持有或合法養成。
+5. Card／Skill已載入選定欄位全量吻合後，繼續核其它必要表與版本；全部52表搜尋路徑及伺服器等價性仍未知。
 
 **完成標準：** 目標模式可從有來源的場景／帳號資料完整生成初始化；沒有猜測的預設值、被略過的特殊卡或效果。初始化亂數與戰鬥byte帶分開保存、可重播，未知輸入必須阻擋。
 
-**接續進展：** 三條魔王response tuple已可經[原生adapter](native-boss-initialization.md)套用及回查，8個人工對局可重播；真正response尚缺，20筆XML配置不自動升為可執行。玩家約束已建[LoadoutModel](../src/sanguo/loadout_model.py)，養成、星數、造型與裝備門檻均有直接來源，但實際持有及實服接受仍Unknown。下一步不能用測試fixture補成帳號資料。
+**接續進展：** 三條魔王response tuple已可經[原生adapter](native-boss-initialization.md)套用及回查，8個人工對局可重播；兩場真魔王另有具來源的tuple，20筆XML配置仍不自動升為可執行。玩家約束已建[LoadoutModel](../src/sanguo/loadout_model.py)，持有由[327張實例](owned-roster.md)實際觀測；所有模式的實服接受仍待驗。不能用測試fixture補成帳號資料。
 
 972個legacy關卡已通過[原生生成helper](native-encounters.md)的7137個descriptor回查，4類明示實驗bridge對局可重播；client/server最終Card producer仍待接通。隨機候選內未被讀取的rune已納入新wrapper的阻擋，不能因已選出CardID就預設其它欄為0。
 
@@ -40,4 +44,4 @@
 
 依使用者最新指示，半小時heartbeat已刪除，改為本對話的持續執行目標。每次接續先讀最新main、AGENTS、README、rules、sources及full-game-model；若已有代理執行則避免重疊。持續選擇可驗證缺口完成實作與審核，集中提交、推送並回讀GitHub，提交單批成果後繼續工作。完整模型及最終審核完成前不把任務標為結束。
 
-本機採集優先使用圖鑑及只讀config，帳號操作遵守[授權界線](account-research-scope.md)：可用元寶／次數，但不得分解／熔煉卡牌、改動既有銘文或真金購買。此輪無新增帳號消耗，研究模擬器已停止。
+本機採集優先使用圖鑑、只讀config及受限唯讀來源，帳號操作遵守[授權界線](account-research-scope.md)：可用元寶／次數，但不得分解／熔煉卡牌、改動既有銘文或真金購買。最新累計兩次0元寶試打，試打20→18，元寶8075及正式挑戰10不變；研究模擬器保持運行。

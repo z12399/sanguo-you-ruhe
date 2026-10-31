@@ -41,12 +41,12 @@ def readiness(data_dir: Path) -> dict:
         "native_combat_backend": True,
         "native_model_command": "native-run --scenario models/native-core-example-v1.json --output outputs/native-example.json",
         "native_configuration_manifest": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
-        "reason": "完整原生核心已可執行指定輸入；Python IR與關卡轉換仍有明示缺口，實服校準尚未通過。",
+        "reason": "原生核心及完整Card／Replay可執行明示輸入，已有局部實場條件對照；各模式輸入、效果互動及整體實服驗收仍有缺口，正式規則保持Unknown。",
         "executable_model_command": "native-run --scenario models/native-core-example-v1.json --output outputs/native-example.json",
         "rule_count": len(rules), "unresolved_rules": unresolved,
-        "next_evidence": ["指定平台、伺服器、客戶端版本及資料取得日期",
-                          "少量基礎卡的完整屬性與技能畫面",
-                          "同一版本的完整戰鬥設定與逐步事件觀測"],
+        "next_evidence": ["有來源的各模式完整初始Card／BP、selector、亂數帶及未閉合producer",
+                          "未覆蓋效果／數值互動的原生差分與邊界案例",
+                          "更多預先固定條件的逐事件／跨模式保留對局，以及伺服器積分公式"],
     }
 
 

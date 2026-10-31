@@ -14,6 +14,7 @@
 - 敵方1012個encounter保持關卡及卡位身分；575張預置特殊卡已綁定，20關可在顯式補齊玩家等輸入後啟動。972個legacy關卡與20個boss／mode輸入仍有阻擋，不能按同名套玩家卡數值。
 - 獨立程式審核已促成原生依賴、數值、失敗恢復及執行邊界修正；軟體測試和實服校準分開判定。目前不提供最佳配隊、勝率或積分結論。
 - 新增[豪氣／異常互動差分](docs/native-interactions-affliction.md)：兩配置共180個路由格、8次完整原生運行及7項測試通過；直接API介入與真正技能caller分開，未外推所有抗性或E／F整體驗收。
+- [神速入場](docs/native-haste.md)與[物理傷害／吸血／治療](docs/native-damage-heal.md)已有獨立時序及數值回歸；包含等待歸零即入場、滿場與機率分支，以及227→90→56的兩階段取整，沒有改寫原生效果。
 
 舊版15模板／65技能的Python模型與720牌序結果保留為[歷史局部實驗](docs/executable-model.md)。它的城牆判勝不足以代表完整原生規則，排名不能作現在的推薦。
 
@@ -21,7 +22,7 @@
 
 [原生關卡生成helper](docs/native-encounters.md)也已完成972關／7137個descriptor回查及4類明示實驗對局。真正client/server最終Card producer與未被legacy loader讀取的rune仍有缺口，972關不因此自動標為完整可執行。
 
-[全配置能力查詢](docs/native-capabilities.md)再覆蓋477模板的2134個配置星域、4332次factory、365個裝備／造型及31組召喚候選；建立與引用閉包和效果覆蓋分開，2個499 null及213個閉包外ID不補noop。新[Def Replay](docs/native-def-replay.md)保留原生分支與完整Card輸入；非空初始extra技能仍有[明確阻擋](docs/native-extra-skill-block.md)。
+[全配置能力查詢](docs/native-capabilities.md)再覆蓋477模板的2134個配置星域、4332次factory、365個裝備／造型及31組召喚候選；建立與引用閉包和效果覆蓋分開，2個499 null及213個閉包外ID不補noop。新[Def Replay](docs/native-def-replay.md)與[Expedition Replay](docs/native-expedition-replay.md)分別保留false／true原生出生路由及完整Card；後者已核current AT／HP從birth到首次draw保留，maxHP不套raw HP。非空初始extra技能仍有[明確阻擋](docs/native-extra-skill-block.md)。
 
 ## 資料範圍
 

@@ -124,10 +124,22 @@ UI分別顯示基礎832、倍率1.83與總分1524，與原生淨HP差83355分開
 
 獨立審核另修正能力輸出的ABI解碼：原`getArbitrarily`的W0值4294967295其實是signed32的-1，否則會把普通卡誤當萬用條件。v2保留原native來源，只從舊報告派生2500個getter profile，2495個此類sentinel改為-1，反投影W0後與原物件全等。新8項純測試通過、5項native明確跳過，沒有冒稱以新source重跑原矩陣。
 
-[獨立Def Replay](native-def-replay.md)依兩個原始selector欄選擇真正`initPlayersDef`，兩側constructor均false-stats；完整Card64B、BP、SpecialInfo及command保留。6項測試通過，兩場65／59步人工對局及checkpoint重播吻合；普通路由的66個暴露快照對照僅限該fixture。Compete response的HP前處理未套入這條保存後Replay路由，Expedition／Extends仍另待閉合。
+[獨立Def Replay](native-def-replay.md)依兩個原始selector欄選擇真正`initPlayersDef`，兩側constructor均false-stats；完整Card64B、BP、SpecialInfo及command保留。6項測試通過，兩場65／59步人工對局及checkpoint重播吻合；普通路由的66個暴露快照對照僅限該fixture。Compete response的HP前處理未套入這條保存後Replay路由；Expedition另有下節的新Replay入口，Extends及未接的response前處理仍待閉合。
 
 [第二場保留對局](../evidence/live-boss-trial002-validation-20261031.json)在取得初始Card／tape後、恢復Auto之前固定完整預測，且`df51168`於終局前同步GitHub。原模型1074個microstep，預測UI19、城牆0／9960329、6次兵法及可見雙方卡AT／HP全部吻合。這是指定相同牌組／魔王的新亂數帶條件預測，沒有把UI當全部terminal VM；原預測不修改，積分4312／1.83／7892另記為伺服器顯示資料。
 
 新[站位解碼](live-battle-snapshot.md)補上原生`Card.position`，和deque索引分開。死亡可先erase列表，回合末才重編position；phase4城牆歸零提前結束時，畫面保留空位。事後用原第二場輸入重跑，1074步完整原trace逐項相等，新增observer讀到呂布deque index0／position1，符合畫面第2格。此欄是事後觀測補充，不回填成原先已預測的站位。
 
 本次第二場再用一次0元寶試打，試打19→18；累計兩次、元寶8075及正式挑戰10不變。新批的版本、獨立審核及驗收界線見[整合收據](../evidence/full-model-coverage-holdout-20261031.json)。全目標仍在持續，未進入推薦。
+
+### 2026-10-31接續：true-stats、神速及數值鏈
+
+[Expedition Replay](native-expedition-replay.md)接真selector4／11及`initPlayersExpedition`，兩側constructor實際W3=1。raw float32 AT／HP向0截為current值，base及maxHP保留原生對照；birth、start及首次draw的`resetAttribute(false)`前後均回查。兩場65／68步及checkpoint重播、6個constructor邊界探查、來源拒絕域通過，共6項測試。負值只限人工來源；不重套原response的carryover前處理，也不稱整個模式已實服驗收。
+
+[神速](native-haste.md)精確綁Skill2201／Prototype62／params `[100,3,1]`。3項測試覆蓋兩配置共16個原生方法情境與各自checkpoint重播，另4次完整原生運行。最慢／最快與首個平手、空手牌仍耗機率亂數、機率失敗、滿5場時wait0留手牌，均保留來源。完整時序例先放完ready batch的220與4，再於phase2讓58等待3→0、同microstep specialSummon入場。等待由原draw形成，未手改。
+
+「附身」及近字面詞在兩份52表、原生symbols查詢均未綁到明確技能；附命7005／Proto64及傀儡背景文字沒有alias證據，保持Unknown，沒有拿化身／複製替代。62族45／46列與6302版本參數差異也保留，不能因都叫加速就合併。
+
+[傷害／吸血／治療](native-damage-heal.md)的5項測試包含14個自動案例及4次額外checkpoint基準／重播，共18次原生終局，另有直接heal及f32／signed32邊界。原AT332、減105後實扣227，吸血按實際event得到90，再受重傷37%得到56；合併一次取整57的候選被排除。格擋700至0、上限200至80及所測334 bypass都有實扣／返回event／FIFO／heal鏈回查；同步與遞延caller分開。人工API的INTMAX加法wrap另存，不當正常可達技能或全算法結論。
+
+本批原生core、既有配置及帳號均未變更。各組測試分開驗收，未重跑原333或243單例，也未新增配隊建議。版本、失敗沿革與獨立審核見[整合收據](../evidence/full-model-expedition-haste-numeric-20261031.json)。

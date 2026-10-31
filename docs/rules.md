@@ -10,7 +10,7 @@
 
 接續加入[原生關卡生成](native-encounters.md)、[魔王response覆寫](native-boss-initialization.md)及[玩家養成／裝備約束](native-loadout-legality.md)。972關的descriptor已可執行，但最終producer、部分rune及實際response仍有缺口。魔王第三值覆寫currentHP與HPBase，並非maxHP；玩家evolve來源、滿星與兩類裝備門檻分開建模。這些指定版本的原生／配置證據沒有自動驗證實服、持有卡或配隊合法性。
 
-最新[完整Card／Replay](native-replay.md)及[327張持有實例](owned-roster.md)補上帳號實卡來源；[首場試打](live-boss-calibration.md)初期完整解碼state與終局可見數值吻合。這仍是一場局部對照，沒有全分支或保留案例驗收；以下29項正式Unknown狀態不自動升格，伺服端damage→pts也保持未知。
+最新[完整Card／Replay](native-replay.md)及[327張持有實例](owned-roster.md)補上帳號實卡來源；[兩場試打](live-boss-calibration.md)包含首場初期完整解碼state對照，以及第二場先固定預測再恢復Auto的保留條件驗證。所列可見約束吻合，仍未通過全分支、逐事件與跨模式整體驗收；以下29項正式Unknown狀態不自動升格，伺服端damage→pts也保持未知。
 
 | 規則 ID | 待確認問題 | 狀態 |
 | --- | --- | --- |

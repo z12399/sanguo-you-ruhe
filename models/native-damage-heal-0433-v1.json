@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "kind": "synthetic_original_native_damage_heal_regression",
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "scope": "packaged machine code; two distinct frozen configuration profiles; not live or legal-loadout evidence",
+  "profiles": [
+    {
+      "name": "packaged",
+      "manifest": "evidence/client-resources/game-google-0.43.3/manifest.json"
+    },
+    {
+      "name": "cache_candidate",
+      "manifest": "evidence/client-resources/runtime-cache-google-20261031/manifest.json"
+    }
+  ],
+  "card": {
+    "id": 220,
+    "level": 70,
+    "stars": 1,
+    "expected_attack": 332,
+    "expected_hp": 3400,
+    "retained_original_skills": [
+      950,
+      876,
+      953
+    ]
+  },
+  "random_tape": [
+    1
+  ],
+  "max_native_turns": 6,
+  "wall_hp": [
+    1000000,
+    1000000
+  ],
+  "pre_injury": {
+    "method": "BattleCard::receiveDivineDamage(int, BattleCard*)",
+    "va": "0x9dd2b0",
+    "amount": 1000,
+    "source": null
+  },
+  "skill_inputs": {
+    "46": {
+      "id": 46,
+      "prototype": 250,
+      "params": [
+        40,
+        100,
+        0
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[46]"
+      },
+      "condition": "",
+      "summon": ""
+    },
+    "514": {
+      "id": 514,
+      "prototype": 206,
+      "params": [
+        105,
+        100
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[514]"
+      },
+      "condition": "",
+      "summon": ""
+    },
+    "518": {
+      "id": 518,
+      "prototype": 206,
+      "params": [
+        700,
+        100
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[518]"
+      },
+      "condition": "",
+      "summon": ""
+    },
+    "2879": {
+      "id": 2879,
+      "prototype": 207,
+      "params": [
+        200,
+        100
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[2268]"
+      },
+      "condition": "",
+      "summon": ""
+    },
+    "725": {
+      "id": 725,
+      "prototype": 334,
+      "params": [],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[725]"
+      },
+      "condition": "",
+      "summon": ""
+    }
+  },
+  "automatic_cases": [
+    {
+      "name": "bare",
+      "defender_skill": 0,
+      "attacker_ignore": false,
+      "attacker_wound": 0,
+      "expected_first_damage": 332,
+      "expected_first_drain_request": 132,
+      "expected_first_heal_delta": 132
+    },
+    {
+      "name": "fixed105",
+      "defender_skill": 514,
+      "attacker_ignore": false,
+      "attacker_wound": 0,
+      "expected_first_damage": 227,
+      "expected_first_drain_request": 90,
+      "expected_first_heal_delta": 90
+    },
+    {
+      "name": "fixed105_wound37",
+      "defender_skill": 514,
+      "attacker_ignore": false,
+      "attacker_wound": 37,
+      "expected_first_damage": 227,
+      "expected_first_drain_request": 90,
+      "expected_first_heal_delta": 56
+    },
+    {
+      "name": "fixed700_zero",
+      "defender_skill": 518,
+      "attacker_ignore": false,
+      "attacker_wound": 0,
+      "expected_first_damage": 0,
+      "expected_first_drain_request": 0,
+      "expected_first_heal_delta": 0
+    },
+    {
+      "name": "cap200",
+      "defender_skill": 2879,
+      "attacker_ignore": false,
+      "attacker_wound": 0,
+      "expected_first_damage": 200,
+      "expected_first_drain_request": 80,
+      "expected_first_heal_delta": 80
+    },
+    {
+      "name": "ignore_fixed105",
+      "defender_skill": 514,
+      "attacker_ignore": true,
+      "attacker_wound": 0,
+      "expected_first_damage": 332,
+      "expected_first_drain_request": 132,
+      "expected_first_heal_delta": 132
+    },
+    {
+      "name": "ignore_cap200",
+      "defender_skill": 2879,
+      "attacker_ignore": true,
+      "attacker_wound": 0,
+      "expected_first_damage": 332,
+      "expected_first_drain_request": 132,
+      "expected_first_heal_delta": 132
+    }
+  ],
+  "limitations": [
+    "Blessing skill IDs are explicit synthetic inputs, not a player legality claim.",
+    "Original Card220 active fear/fake-death/death-explosion remain; only first normal hit numeric claim is isolated.",
+    "Original methods only; no raw AT/HP or iterator writes; no original effect overrides."
+  ]
+}

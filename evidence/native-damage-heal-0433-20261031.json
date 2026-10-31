@@ -1,0 +1,1643 @@
+{
+  "schema_version": 1,
+  "kind": "original_native_physical_damage_drain_and_heal_numeric_regression",
+  "collected_at": "2026-10-31",
+  "scope": "Offline synthetic original native calls under packaged and cache-candidate profiles; no account or live operations",
+  "library": {
+    "external_locator": "E:\\sanguo-you-ruhe-local\\apk-resources\\native-static-20261031-2m6aobg0\\libMyGame.so",
+    "bytes": 19307264,
+    "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+  },
+  "sources": [
+    {
+      "file": "models/native-damage-heal-0433-v1.json",
+      "bytes": 4656,
+      "sha256": "63d02520ffe62ca1b8ef8b830d27f83a08888dcfc0205b94ee89547aff76102f"
+    },
+    {
+      "file": "tests/test_native_damage_heal.py",
+      "bytes": 17941,
+      "sha256": "7a15c2a966ef35152a8de02a7200ed729f661ccc72b04231fd13d068db4b4880"
+    },
+    {
+      "file": "docs/native-damage-heal.md",
+      "bytes": 5957,
+      "sha256": "32318e9f4556a7ddea5316f0630260a08a6e11c0c3c21b7c15c88da5402421c5"
+    },
+    {
+      "file": "src/sanguo/native_battle.py",
+      "bytes": 70273,
+      "sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9"
+    },
+    {
+      "file": "src/sanguo/native_oracle.py",
+      "bytes": 17738,
+      "sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2"
+    },
+    {
+      "file": "evidence/native-mechanics-complete-0433-20261031.json",
+      "bytes": 423697,
+      "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+    }
+  ],
+  "functions": [
+    {
+      "name": "BattleCard::doAttackCard(BattleCard*)",
+      "va": "0x9dc6f8",
+      "size_bytes": 728,
+      "file_offset": 10340088,
+      "sha256": "101e2e492a5e078e9364cca6cc955f637da9a24a34ccccadc7cbfb3a6ea1437f"
+    },
+    {
+      "name": "BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)",
+      "va": "0x9dcd08",
+      "size_bytes": 352,
+      "file_offset": 10341640,
+      "sha256": "2998ebf8c76d1c93f50430ad14c206e8e77db07d391579cab3fe3f05855283b9"
+    },
+    {
+      "name": "BattleCard::duringReceiveNormalDamage(BattleCard*)",
+      "va": "0x9dd454",
+      "size_bytes": 560,
+      "file_offset": 10343508,
+      "sha256": "eb35bbc78fb98ced292563dc214e7bff164f74e85c144aa6cc9f7659f835836f"
+    },
+    {
+      "name": "BattleCard::receiveNormalDamage(BattleCard*, int)",
+      "va": "0x9dd684",
+      "size_bytes": 304,
+      "file_offset": 10344068,
+      "sha256": "39c1ac3f6999da636a11c56cee1c8c5b474c2a54f6ced401515eca43ef8ecf0e"
+    },
+    {
+      "name": "BattleCard::receiveDamage(int)",
+      "va": "0x9dd05c",
+      "size_bytes": 348,
+      "file_offset": 10342492,
+      "sha256": "5a97e8736b098291c4eb7794d87ae712c507c0b273fa22858980027e15c36229"
+    },
+    {
+      "name": "BattleCard::receiveDivineDamage(int, BattleCard*)",
+      "va": "0x9dd2b0",
+      "size_bytes": 220,
+      "file_offset": 10343088,
+      "sha256": "9a6ddc8e0eac3b938d2b1238e40902eb7cafd07fa3b4cfb638833decda450ac3"
+    },
+    {
+      "name": "BattleLogic::execCardDamageTemp()",
+      "va": "0x9d7830",
+      "size_bytes": 2352,
+      "file_offset": 10319920,
+      "sha256": "86030ac7b34684c00a55be90d19ea7cdfaa25b81b0d9cb51afa5ab0aae65b0c8"
+    },
+    {
+      "name": "BattleCard::onAttackedCard(BattleCard*, int)",
+      "va": "0x9dce68",
+      "size_bytes": 300,
+      "file_offset": 10341992,
+      "sha256": "5a02f6f0ec23969b30f91715fe12de43d25cbd4a87d8c0cdeaa2c33a55bdfcf3"
+    },
+    {
+      "name": "PassiveSkillAttackDrainHP::exec(BattleLogic*)",
+      "va": "0x9fe580",
+      "size_bytes": 1328,
+      "file_offset": 10478976,
+      "sha256": "49fff7e40055807f56c811051258004540bab6e48ee5ee2d1cfb7978dc6dd525"
+    },
+    {
+      "name": "PassiveSkillAttackDrainHP::onTrigger(BattleCard*)",
+      "va": "0x9feab0",
+      "size_bytes": 160,
+      "file_offset": 10480304,
+      "sha256": "04bfb7fe9b6e5f8ba9d9526a57cebc854a1b31ff65e7663934eae1aa73339b49"
+    },
+    {
+      "name": "BattleCard::receiveHeal(int)",
+      "va": "0x9dd3a8",
+      "size_bytes": 104,
+      "file_offset": 10343336,
+      "sha256": "b59ab35b36e9f97efb5c7af7156fe432b299cd1a2a36fa7f681ebc8caa03eb95"
+    },
+    {
+      "name": "BattleCard::calcHealReduce(int)",
+      "va": "0x9dd410",
+      "size_bytes": 68,
+      "file_offset": 10343440,
+      "sha256": "71000603562aeb4413376ce36c0817e9ef26f806d2738bdc4bdf0e22a4a731a0"
+    },
+    {
+      "name": "PassiveSkillReduceNormalDamageFix::onTrigger(BattleCard*)",
+      "va": "0x9fae34",
+      "size_bytes": 252,
+      "file_offset": 10464820,
+      "sha256": "e45ff8e3fd6e7a5063db9c5e92fd66aa8673298d6a832967ff9809212cc6f677"
+    },
+    {
+      "name": "PassiveSkillReduceNormalDamageFix::calcDamage(int)",
+      "va": "0x9faf30",
+      "size_bytes": 32,
+      "file_offset": 10465072,
+      "sha256": "edb2d556f2b6ec75b33d9edbf4447ce513938a49cf814de4a66130a5021bb052"
+    },
+    {
+      "name": "PassiveSkillReduceNormalDamageLimit::onTrigger(BattleCard*)",
+      "va": "0x9fb1f4",
+      "size_bytes": 252,
+      "file_offset": 10465780,
+      "sha256": "ec775299b17186118cdf8ba5a0c3025d1462c7d0feae0cdde62b1427f2d0d07e"
+    },
+    {
+      "name": "PassiveSkillReduceNormalDamageLimit::calcDamage(int)",
+      "va": "0x9fb2f0",
+      "size_bytes": 36,
+      "file_offset": 10466032,
+      "sha256": "9d49c04d8c403eb0d08e6026dccba6f42222bf1648efa3a868c82ad2170411cd"
+    },
+    {
+      "name": "PassiveSkillAttackIgnoreShield::PassiveSkillAttackIgnoreShield(BattleCard*)",
+      "va": "0xa03068",
+      "size_bytes": 128,
+      "file_offset": 10498152,
+      "sha256": "af6b42caa180456386f3f4134ad3eda60b52478c4a889a1f8f8ab8857b4edf6d"
+    },
+    {
+      "name": "BattleCard::receiveAffliction(int, int)",
+      "va": "0x9dec60",
+      "size_bytes": 160,
+      "file_offset": 10349664,
+      "sha256": "f29cbab198cf76f036ba5313596c30c7b967264a7f9e28c3476c17c0f7b3f0c5"
+    },
+    {
+      "name": "BattleCard::getAttack()",
+      "va": "0x9db25c",
+      "size_bytes": 16,
+      "file_offset": 10334812,
+      "sha256": "09417fcde7854204a91cbf017adaf7089f898a57bd664d43a2771777b9f81717"
+    },
+    {
+      "name": "BattleCard::getHP()",
+      "va": "0x9db274",
+      "size_bytes": 8,
+      "file_offset": 10334836,
+      "sha256": "f8624d7969562f5af832d5fa8165f1b9a9c7227f539e1974b5c0f43ad37c509a"
+    },
+    {
+      "name": "BattleCard::getMaxHP()",
+      "va": "0x9db284",
+      "size_bytes": 8,
+      "file_offset": 10334852,
+      "sha256": "2dbd2746adc93b8fb228e003c62604b638835691df1fd2ae4b6b8c913295f847"
+    }
+  ],
+  "instruction_anchors": [
+    {
+      "va": "0x9dc7e8",
+      "instruction_bytes_hex": "ae05f397",
+      "statement": "doAttackCard calls beginReceiveNormalDamage with original attacker/target"
+    },
+    {
+      "va": "0x9dc7f4",
+      "instruction_bytes_hex": "ab000054",
+      "statement": "signed damage result <1 skips immediate onAttackedCard; a queued reducer returns -1"
+    },
+    {
+      "va": "0x9dc804",
+      "instruction_bytes_hex": "b37df297",
+      "statement": "synchronous positive damage calls onAttackedCard; LR 0x9dc808"
+    },
+    {
+      "va": "0x9dd488",
+      "instruction_bytes_hex": "287840b9",
+      "statement": "during reads attacker current AT component+0x78"
+    },
+    {
+      "va": "0x9dd494",
+      "instruction_bytes_hex": "3f050071",
+      "statement": "physical shield branch checks signed target+0xa8 >=1; not exercised by this fixture"
+    },
+    {
+      "va": "0x9dd498",
+      "instruction_bytes_hex": "4801080b",
+      "statement": "physical amount includes source AT modifier+0x80"
+    },
+    {
+      "va": "0x9dd564",
+      "instruction_bytes_hex": "00013fd6",
+      "statement": "active type2 reducer virtual calcDamage call"
+    },
+    {
+      "va": "0x9dd584",
+      "instruction_bytes_hex": "2fa8f297",
+      "statement": "no active reducer executes receiveNormalDamage synchronously; LR0x9dd588"
+    },
+    {
+      "va": "0x9dd648",
+      "instruction_bytes_hex": "1671f297",
+      "statement": "active reducer enqueues CardDamageTemp"
+    },
+    {
+      "va": "0x9dd64c",
+      "instruction_bytes_hex": "00008012",
+      "statement": "deferred damage branch returns -1, suppressing immediate attack callback"
+    },
+    {
+      "va": "0x9d7898",
+      "instruction_bytes_hex": "6abff297",
+      "statement": "deferred normal item calls receiveNormalDamage; LR0x9d789c"
+    },
+    {
+      "va": "0x9d78a0",
+      "instruction_bytes_hex": "f403002a",
+      "statement": "retain returned damage event in W20"
+    },
+    {
+      "va": "0x9d7954",
+      "instruction_bytes_hex": "e203142a",
+      "statement": "move exact returned damage into onAttackedCard W2"
+    },
+    {
+      "va": "0x9d7958",
+      "instruction_bytes_hex": "5e91f297",
+      "statement": "deferred attack callback is unconditional, including returned0; LR0x9d795c"
+    },
+    {
+      "va": "0x9dd0a4",
+      "instruction_bytes_hex": "4102f837",
+      "statement": "negative receiveDamage input goes to zero result without HP deduction"
+    },
+    {
+      "va": "0x9dd0b0",
+      "instruction_bytes_hex": "0901144b",
+      "statement": "receiveDamage performs W32 HP-input subtraction"
+    },
+    {
+      "va": "0x9dd0b8",
+      "instruction_bytes_hex": "098400b9",
+      "statement": "write actual current HP; fixture first-hit cases remain positive"
+    },
+    {
+      "va": "0x9dd10c",
+      "instruction_bytes_hex": "eb040054",
+      "statement": "lethal branch compares priorHP to1; not a general lethal/fake-death assertion in this batch"
+    },
+    {
+      "va": "0x9dcf34",
+      "instruction_bytes_hex": "136b00b9",
+      "statement": "save actual event damage on each trigger-type4 skill"
+    },
+    {
+      "va": "0x9dcf40",
+      "instruction_bytes_hex": "131000b9",
+      "statement": "append event integer to original FIFO node+0x10"
+    },
+    {
+      "va": "0x9fe5c0",
+      "instruction_bytes_hex": "091040b9",
+      "statement": "read oldest damage FIFO integer"
+    },
+    {
+      "va": "0x9fe5c4",
+      "instruction_bytes_hex": "696a00b9",
+      "statement": "write popped event to skill+0x68 before executing heal formula"
+    },
+    {
+      "va": "0x9fe670",
+      "instruction_bytes_hex": "080940b9",
+      "statement": "p3 selects group/self branch; this batch p3=0 self only"
+    },
+    {
+      "va": "0x9fe790",
+      "instruction_bytes_hex": "74fef197",
+      "statement": "self drain skips heal when original isFullHp is true"
+    },
+    {
+      "va": "0x9fe864",
+      "instruction_bytes_hex": "00d8215e",
+      "statement": "convert saved damage integer to f32"
+    },
+    {
+      "va": "0x9fe86c",
+      "instruction_bytes_hex": "2118221e",
+      "statement": "compute p1/100 using f32"
+    },
+    {
+      "va": "0x9fe870",
+      "instruction_bytes_hex": "2008201e",
+      "statement": "multiply f32 ratio by event damage"
+    },
+    {
+      "va": "0x9fe874",
+      "instruction_bytes_hex": "0100381e",
+      "statement": "first FCVTZS W1 gives integer healing request"
+    },
+    {
+      "va": "0x9fe878",
+      "instruction_bytes_hex": "7e53f297",
+      "statement": "original self receiveHeal call; LR0x9fe87c"
+    },
+    {
+      "va": "0x9dd3a8",
+      "instruction_bytes_hex": "2103f837",
+      "statement": "negative healing request returns immediately"
+    },
+    {
+      "va": "0x9dd3b8",
+      "instruction_bytes_hex": "aa020054",
+      "statement": "currentHP>=maxHP returns immediately"
+    },
+    {
+      "va": "0x9dd3bc",
+      "instruction_bytes_hex": "0a9c40f9",
+      "statement": "read Wound6 pointer at target+0x138"
+    },
+    {
+      "va": "0x9dd3cc",
+      "instruction_bytes_hex": "6a010a4b",
+      "statement": "signed W32 compute100-Wound.value"
+    },
+    {
+      "va": "0x9dd3e8",
+      "instruction_bytes_hex": "2100221e",
+      "statement": "convert healing input to f32"
+    },
+    {
+      "va": "0x9dd3ec",
+      "instruction_bytes_hex": "0018221e",
+      "statement": "second stage f32 coefficient divide100"
+    },
+    {
+      "va": "0x9dd3f0",
+      "instruction_bytes_hex": "0008211e",
+      "statement": "multiply wound coefficient by integer first-stage heal request"
+    },
+    {
+      "va": "0x9dd3f4",
+      "instruction_bytes_hex": "0a00381e",
+      "statement": "second FCVTZS W10 truncates toward0 and saturates at ARM64 signed conversion limits"
+    },
+    {
+      "va": "0x9dd3f8",
+      "instruction_bytes_hex": "4a7daa0a",
+      "statement": "negative effective heal clamped0 with BIC"
+    },
+    {
+      "va": "0x9dd3fc",
+      "instruction_bytes_hex": "4901090b",
+      "statement": "W32 ADD currentHP+effective has no saturation guard"
+    },
+    {
+      "va": "0x9dd400",
+      "instruction_bytes_hex": "3f01086b",
+      "statement": "signed compare of W32 sum and maxHP"
+    },
+    {
+      "va": "0x9dd404",
+      "instruction_bytes_hex": "28b1881a",
+      "statement": "signed CSEL min(sum,maxHP), after W32 wrap, not unbounded mathematical min"
+    },
+    {
+      "va": "0x9dd408",
+      "instruction_bytes_hex": "088400b9",
+      "statement": "store chosen currentHP; no death callback here"
+    },
+    {
+      "va": "0x9dd448",
+      "instruction_bytes_hex": "0800381e",
+      "statement": "calcHealReduce same second-stage FCVTZS"
+    },
+    {
+      "va": "0x9faec4",
+      "instruction_bytes_hex": "898a4039",
+      "statement": "206 reads original attacker ignore-reduce byte+0x22"
+    },
+    {
+      "va": "0x9faec8",
+      "instruction_bytes_hex": "69000034",
+      "statement": "ignore nonzero skips206 RNG/condition activation"
+    },
+    {
+      "va": "0x9faf44",
+      "instruction_bytes_hex": "0800084b",
+      "statement": "206 subtracts param1 from incoming amount"
+    },
+    {
+      "va": "0x9faf48",
+      "instruction_bytes_hex": "007da80a",
+      "statement": "206 clamps negative result0"
+    },
+    {
+      "va": "0x9fb284",
+      "instruction_bytes_hex": "898a4039",
+      "statement": "207 reads same ignore-reduce byte+0x22"
+    },
+    {
+      "va": "0x9fb288",
+      "instruction_bytes_hex": "69000034",
+      "statement": "ignore nonzero skips207 RNG/condition activation"
+    },
+    {
+      "va": "0x9fb304",
+      "instruction_bytes_hex": "00b1811a",
+      "statement": "207 signed min(param1,incoming amount)"
+    },
+    {
+      "va": "0xa030dc",
+      "instruction_bytes_hex": "28208052",
+      "statement": "334 constructor creates literal0x0101"
+    },
+    {
+      "va": "0xa030e0",
+      "instruction_bytes_hex": "28100278",
+      "statement": "store0x0101 at original owner+0x21/+0x22"
+    }
+  ],
+  "input_policy": [
+    "Blessing skill IDs are explicit synthetic inputs, not a player legality claim.",
+    "Original Card220 active fear/fake-death/death-explosion remain; only first normal hit numeric claim is isolated.",
+    "Original methods only; no raw AT/HP or iterator writes; no original effect overrides."
+  ],
+  "profiles": [
+    {
+      "profile": {
+        "name": "packaged",
+        "manifest": "evidence/client-resources/game-google-0.43.3/manifest.json"
+      },
+      "manifest": {
+        "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+        "bytes": 19777,
+        "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+      },
+      "configuration_capture": {
+        "file": "outputs/native-damage-heal-20261031/run-002/configuration-packaged.json.gz",
+        "bytes": 5150,
+        "sha256": "14b70be1190b4a9c6da27b08f233ad779e81c7b32ea0f0012f277640cffc4aea"
+      },
+      "autonomous_capture": {
+        "file": "outputs/native-damage-heal-20261031/run-002/automatic-packaged.json.gz",
+        "bytes": 20576,
+        "sha256": "14937b95cf5eed47a8202e1d066d0df13c6f5193fe063f2b1a0b54db1acd0f60"
+      },
+      "autonomous_cases": [
+        {
+          "name": "bare",
+          "microsteps": 60,
+          "first_chain": {
+            "first_attack_event": {
+              "kind": "on_attacked_card",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 5,
+              "source": "down",
+              "target": "up",
+              "event_damage": 332,
+              "caller_va": "0x9dc808"
+            },
+            "first_normal_input": {
+              "kind": "receive_normal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 5,
+              "target": "up",
+              "source": "down",
+              "amount": 332,
+              "caller_va": "0x9dd588"
+            },
+            "first_fifo": {
+              "kind": "drain_fifo_popped",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "source": "down",
+              "skill_id": 46,
+              "event_damage": 332
+            },
+            "first_heal_request": {
+              "kind": "receive_heal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "down",
+              "requested": 132,
+              "hp_before": 1200,
+              "max_hp": 3400,
+              "caller_va": "0x9fe87c"
+            },
+            "first_heal_return": {
+              "kind": "heal_return",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "down",
+              "hp_after": 1332
+            }
+          },
+          "independent_actual_HP_deduction": {
+            "before": 1960,
+            "after": 1628,
+            "deducted": 332,
+            "returned_event_damage": 332
+          }
+        },
+        {
+          "name": "fixed105",
+          "microsteps": 45,
+          "first_chain": {
+            "first_attack_event": {
+              "kind": "on_attacked_card",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "source": "down",
+              "target": "up",
+              "event_damage": 227,
+              "caller_va": "0x9d795c"
+            },
+            "first_normal_input": {
+              "kind": "receive_normal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "up",
+              "source": "down",
+              "amount": 227,
+              "caller_va": "0x9d789c"
+            },
+            "first_fifo": {
+              "kind": "drain_fifo_popped",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "source": "down",
+              "skill_id": 46,
+              "event_damage": 227
+            },
+            "first_heal_request": {
+              "kind": "receive_heal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "target": "down",
+              "requested": 90,
+              "hp_before": 1200,
+              "max_hp": 3400,
+              "caller_va": "0x9fe87c"
+            },
+            "first_heal_return": {
+              "kind": "heal_return",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "target": "down",
+              "hp_after": 1290
+            }
+          },
+          "independent_actual_HP_deduction": {
+            "before": 1960,
+            "after": 1733,
+            "deducted": 227,
+            "returned_event_damage": 227
+          }
+        },
+        {
+          "name": "fixed105_wound37",
+          "microsteps": 45,
+          "first_chain": {
+            "first_attack_event": {
+              "kind": "on_attacked_card",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "source": "down",
+              "target": "up",
+              "event_damage": 227,
+              "caller_va": "0x9d795c"
+            },
+            "first_normal_input": {
+              "kind": "receive_normal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "up",
+              "source": "down",
+              "amount": 227,
+              "caller_va": "0x9d789c"
+            },
+            "first_fifo": {
+              "kind": "drain_fifo_popped",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "source": "down",
+              "skill_id": 46,
+              "event_damage": 227
+            },
+            "first_heal_request": {
+              "kind": "receive_heal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "target": "down",
+              "requested": 90,
+              "hp_before": 1200,
+              "max_hp": 3400,
+              "caller_va": "0x9fe87c"
+            },
+            "first_heal_return": {
+              "kind": "heal_return",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "target": "down",
+              "hp_after": 1256
+            }
+          },
+          "independent_actual_HP_deduction": {
+            "before": 1960,
+            "after": 1733,
+            "deducted": 227,
+            "returned_event_damage": 227
+          }
+        },
+        {
+          "name": "fixed700_zero",
+          "microsteps": 45,
+          "first_chain": {
+            "first_attack_event": {
+              "kind": "on_attacked_card",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "source": "down",
+              "target": "up",
+              "event_damage": 0,
+              "caller_va": "0x9d795c"
+            },
+            "first_normal_input": {
+              "kind": "receive_normal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "up",
+              "source": "down",
+              "amount": 0,
+              "caller_va": "0x9d789c"
+            },
+            "first_fifo": {
+              "kind": "drain_fifo_popped",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "source": "down",
+              "skill_id": 46,
+              "event_damage": 0
+            },
+            "first_heal_request": {
+              "kind": "receive_heal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "target": "down",
+              "requested": 0,
+              "hp_before": 1200,
+              "max_hp": 3400,
+              "caller_va": "0x9fe87c"
+            },
+            "first_heal_return": {
+              "kind": "heal_return",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "target": "down",
+              "hp_after": 1200
+            }
+          },
+          "independent_actual_HP_deduction": {
+            "before": 1960,
+            "after": 1960,
+            "deducted": 0,
+            "returned_event_damage": 0
+          }
+        },
+        {
+          "name": "cap200",
+          "microsteps": 45,
+          "first_chain": {
+            "first_attack_event": {
+              "kind": "on_attacked_card",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "source": "down",
+              "target": "up",
+              "event_damage": 200,
+              "caller_va": "0x9d795c"
+            },
+            "first_normal_input": {
+              "kind": "receive_normal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "up",
+              "source": "down",
+              "amount": 200,
+              "caller_va": "0x9d789c"
+            },
+            "first_fifo": {
+              "kind": "drain_fifo_popped",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "source": "down",
+              "skill_id": 46,
+              "event_damage": 200
+            },
+            "first_heal_request": {
+              "kind": "receive_heal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "target": "down",
+              "requested": 80,
+              "hp_before": 1200,
+              "max_hp": 3400,
+              "caller_va": "0x9fe87c"
+            },
+            "first_heal_return": {
+              "kind": "heal_return",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "target": "down",
+              "hp_after": 1280
+            }
+          },
+          "independent_actual_HP_deduction": {
+            "before": 1960,
+            "after": 1760,
+            "deducted": 200,
+            "returned_event_damage": 200
+          }
+        },
+        {
+          "name": "ignore_fixed105",
+          "microsteps": 62,
+          "first_chain": {
+            "first_attack_event": {
+              "kind": "on_attacked_card",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 5,
+              "source": "down",
+              "target": "up",
+              "event_damage": 332,
+              "caller_va": "0x9dc808"
+            },
+            "first_normal_input": {
+              "kind": "receive_normal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 5,
+              "target": "up",
+              "source": "down",
+              "amount": 332,
+              "caller_va": "0x9dd588"
+            },
+            "first_fifo": {
+              "kind": "drain_fifo_popped",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "source": "down",
+              "skill_id": 46,
+              "event_damage": 332
+            },
+            "first_heal_request": {
+              "kind": "receive_heal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "down",
+              "requested": 132,
+              "hp_before": 1200,
+              "max_hp": 3400,
+              "caller_va": "0x9fe87c"
+            },
+            "first_heal_return": {
+              "kind": "heal_return",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "down",
+              "hp_after": 1332
+            }
+          },
+          "independent_actual_HP_deduction": {
+            "before": 1960,
+            "after": 1628,
+            "deducted": 332,
+            "returned_event_damage": 332
+          }
+        },
+        {
+          "name": "ignore_cap200",
+          "microsteps": 62,
+          "first_chain": {
+            "first_attack_event": {
+              "kind": "on_attacked_card",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 5,
+              "source": "down",
+              "target": "up",
+              "event_damage": 332,
+              "caller_va": "0x9dc808"
+            },
+            "first_normal_input": {
+              "kind": "receive_normal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 5,
+              "target": "up",
+              "source": "down",
+              "amount": 332,
+              "caller_va": "0x9dd588"
+            },
+            "first_fifo": {
+              "kind": "drain_fifo_popped",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "source": "down",
+              "skill_id": 46,
+              "event_damage": 332
+            },
+            "first_heal_request": {
+              "kind": "receive_heal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "down",
+              "requested": 132,
+              "hp_before": 1200,
+              "max_hp": 3400,
+              "caller_va": "0x9fe87c"
+            },
+            "first_heal_return": {
+              "kind": "heal_return",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "down",
+              "hp_after": 1332
+            }
+          },
+          "independent_actual_HP_deduction": {
+            "before": 1960,
+            "after": 1628,
+            "deducted": 332,
+            "returned_event_damage": 332
+          }
+        }
+      ],
+      "checkpoint_capture": {
+        "file": "outputs/native-damage-heal-20261031/run-002/checkpoint-packaged.json.gz",
+        "bytes": 2480,
+        "sha256": "6340f2c94bd19fc2d1e493de1f3ccccc21247c5f8d4db05448913e69a9a0b645"
+      },
+      "direct_heal_capture": {
+        "file": "outputs/native-damage-heal-20261031/run-002/direct-heal-packaged.json.gz",
+        "bytes": 847,
+        "sha256": "89a03fdef6f1b5ca6893863c56921964b6e7d1066a3c6c1faec5978bdf107993"
+      },
+      "direct_heal_cases": 12,
+      "helper_and_signed_capture": {
+        "file": "outputs/native-damage-heal-20261031/run-002/float-signed-packaged.json.gz",
+        "bytes": 421,
+        "sha256": "03849ce83801a7f2477d8825eece78b81bca5a75df85d70c6a8995bb9bbc844f"
+      },
+      "helper_cases": [
+        {
+          "amount": 0,
+          "wound": 0,
+          "calcHealReduce_result": 0
+        },
+        {
+          "amount": 1,
+          "wound": 0,
+          "calcHealReduce_result": 1
+        },
+        {
+          "amount": 16777217,
+          "wound": 0,
+          "calcHealReduce_result": 16777216
+        },
+        {
+          "amount": 2147483647,
+          "wound": 0,
+          "calcHealReduce_result": 2147483647
+        },
+        {
+          "amount": 90,
+          "wound": 37,
+          "calcHealReduce_result": 56
+        },
+        {
+          "amount": 90,
+          "wound": 101,
+          "calcHealReduce_result": 0
+        }
+      ],
+      "synthetic_intmax_direct_heal": {
+        "initial_hp": 2400,
+        "requested": 2147483647,
+        "native_after": {
+          "card_id": 220,
+          "level": 70,
+          "stars": 1,
+          "blessing1": 46,
+          "blessing2": 0,
+          "skin": 0,
+          "attack": 332,
+          "hp": -2147481249,
+          "max_hp": 3400,
+          "state": 2,
+          "skills": [
+            {
+              "skill_id": 876,
+              "prototype": 338,
+              "priority": -500
+            },
+            {
+              "skill_id": 953,
+              "prototype": 337,
+              "priority": -100
+            },
+            {
+              "skill_id": 950,
+              "prototype": 15,
+              "priority": 0
+            },
+            {
+              "skill_id": 46,
+              "prototype": 250,
+              "priority": 0
+            }
+          ]
+        },
+        "scope": "explicit artificial API edge, not a reachable skill claim"
+      }
+    },
+    {
+      "profile": {
+        "name": "cache_candidate",
+        "manifest": "evidence/client-resources/runtime-cache-google-20261031/manifest.json"
+      },
+      "manifest": {
+        "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+        "bytes": 31908,
+        "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+      },
+      "configuration_capture": {
+        "file": "outputs/native-damage-heal-20261031/run-002/configuration-cache_candidate.json.gz",
+        "bytes": 5562,
+        "sha256": "b1f13377be4690c440eda70795ac5e4e766834cd63779f9621909a1c2f1c3e71"
+      },
+      "autonomous_capture": {
+        "file": "outputs/native-damage-heal-20261031/run-002/automatic-cache_candidate.json.gz",
+        "bytes": 20576,
+        "sha256": "f0fcd087f26d5303347cca6240875ceaf0302b5e0985310256e9676ec65239c1"
+      },
+      "autonomous_cases": [
+        {
+          "name": "bare",
+          "microsteps": 60,
+          "first_chain": {
+            "first_attack_event": {
+              "kind": "on_attacked_card",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 5,
+              "source": "down",
+              "target": "up",
+              "event_damage": 332,
+              "caller_va": "0x9dc808"
+            },
+            "first_normal_input": {
+              "kind": "receive_normal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 5,
+              "target": "up",
+              "source": "down",
+              "amount": 332,
+              "caller_va": "0x9dd588"
+            },
+            "first_fifo": {
+              "kind": "drain_fifo_popped",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "source": "down",
+              "skill_id": 46,
+              "event_damage": 332
+            },
+            "first_heal_request": {
+              "kind": "receive_heal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "down",
+              "requested": 132,
+              "hp_before": 1200,
+              "max_hp": 3400,
+              "caller_va": "0x9fe87c"
+            },
+            "first_heal_return": {
+              "kind": "heal_return",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "down",
+              "hp_after": 1332
+            }
+          },
+          "independent_actual_HP_deduction": {
+            "before": 1960,
+            "after": 1628,
+            "deducted": 332,
+            "returned_event_damage": 332
+          }
+        },
+        {
+          "name": "fixed105",
+          "microsteps": 45,
+          "first_chain": {
+            "first_attack_event": {
+              "kind": "on_attacked_card",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "source": "down",
+              "target": "up",
+              "event_damage": 227,
+              "caller_va": "0x9d795c"
+            },
+            "first_normal_input": {
+              "kind": "receive_normal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "up",
+              "source": "down",
+              "amount": 227,
+              "caller_va": "0x9d789c"
+            },
+            "first_fifo": {
+              "kind": "drain_fifo_popped",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "source": "down",
+              "skill_id": 46,
+              "event_damage": 227
+            },
+            "first_heal_request": {
+              "kind": "receive_heal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "target": "down",
+              "requested": 90,
+              "hp_before": 1200,
+              "max_hp": 3400,
+              "caller_va": "0x9fe87c"
+            },
+            "first_heal_return": {
+              "kind": "heal_return",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "target": "down",
+              "hp_after": 1290
+            }
+          },
+          "independent_actual_HP_deduction": {
+            "before": 1960,
+            "after": 1733,
+            "deducted": 227,
+            "returned_event_damage": 227
+          }
+        },
+        {
+          "name": "fixed105_wound37",
+          "microsteps": 45,
+          "first_chain": {
+            "first_attack_event": {
+              "kind": "on_attacked_card",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "source": "down",
+              "target": "up",
+              "event_damage": 227,
+              "caller_va": "0x9d795c"
+            },
+            "first_normal_input": {
+              "kind": "receive_normal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "up",
+              "source": "down",
+              "amount": 227,
+              "caller_va": "0x9d789c"
+            },
+            "first_fifo": {
+              "kind": "drain_fifo_popped",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "source": "down",
+              "skill_id": 46,
+              "event_damage": 227
+            },
+            "first_heal_request": {
+              "kind": "receive_heal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "target": "down",
+              "requested": 90,
+              "hp_before": 1200,
+              "max_hp": 3400,
+              "caller_va": "0x9fe87c"
+            },
+            "first_heal_return": {
+              "kind": "heal_return",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "target": "down",
+              "hp_after": 1256
+            }
+          },
+          "independent_actual_HP_deduction": {
+            "before": 1960,
+            "after": 1733,
+            "deducted": 227,
+            "returned_event_damage": 227
+          }
+        },
+        {
+          "name": "fixed700_zero",
+          "microsteps": 45,
+          "first_chain": {
+            "first_attack_event": {
+              "kind": "on_attacked_card",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "source": "down",
+              "target": "up",
+              "event_damage": 0,
+              "caller_va": "0x9d795c"
+            },
+            "first_normal_input": {
+              "kind": "receive_normal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "up",
+              "source": "down",
+              "amount": 0,
+              "caller_va": "0x9d789c"
+            },
+            "first_fifo": {
+              "kind": "drain_fifo_popped",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "source": "down",
+              "skill_id": 46,
+              "event_damage": 0
+            },
+            "first_heal_request": {
+              "kind": "receive_heal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "target": "down",
+              "requested": 0,
+              "hp_before": 1200,
+              "max_hp": 3400,
+              "caller_va": "0x9fe87c"
+            },
+            "first_heal_return": {
+              "kind": "heal_return",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "target": "down",
+              "hp_after": 1200
+            }
+          },
+          "independent_actual_HP_deduction": {
+            "before": 1960,
+            "after": 1960,
+            "deducted": 0,
+            "returned_event_damage": 0
+          }
+        },
+        {
+          "name": "cap200",
+          "microsteps": 45,
+          "first_chain": {
+            "first_attack_event": {
+              "kind": "on_attacked_card",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "source": "down",
+              "target": "up",
+              "event_damage": 200,
+              "caller_va": "0x9d795c"
+            },
+            "first_normal_input": {
+              "kind": "receive_normal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "up",
+              "source": "down",
+              "amount": 200,
+              "caller_va": "0x9d789c"
+            },
+            "first_fifo": {
+              "kind": "drain_fifo_popped",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "source": "down",
+              "skill_id": 46,
+              "event_damage": 200
+            },
+            "first_heal_request": {
+              "kind": "receive_heal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "target": "down",
+              "requested": 80,
+              "hp_before": 1200,
+              "max_hp": 3400,
+              "caller_va": "0x9fe87c"
+            },
+            "first_heal_return": {
+              "kind": "heal_return",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 7,
+              "target": "down",
+              "hp_after": 1280
+            }
+          },
+          "independent_actual_HP_deduction": {
+            "before": 1960,
+            "after": 1760,
+            "deducted": 200,
+            "returned_event_damage": 200
+          }
+        },
+        {
+          "name": "ignore_fixed105",
+          "microsteps": 62,
+          "first_chain": {
+            "first_attack_event": {
+              "kind": "on_attacked_card",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 5,
+              "source": "down",
+              "target": "up",
+              "event_damage": 332,
+              "caller_va": "0x9dc808"
+            },
+            "first_normal_input": {
+              "kind": "receive_normal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 5,
+              "target": "up",
+              "source": "down",
+              "amount": 332,
+              "caller_va": "0x9dd588"
+            },
+            "first_fifo": {
+              "kind": "drain_fifo_popped",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "source": "down",
+              "skill_id": 46,
+              "event_damage": 332
+            },
+            "first_heal_request": {
+              "kind": "receive_heal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "down",
+              "requested": 132,
+              "hp_before": 1200,
+              "max_hp": 3400,
+              "caller_va": "0x9fe87c"
+            },
+            "first_heal_return": {
+              "kind": "heal_return",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "down",
+              "hp_after": 1332
+            }
+          },
+          "independent_actual_HP_deduction": {
+            "before": 1960,
+            "after": 1628,
+            "deducted": 332,
+            "returned_event_damage": 332
+          }
+        },
+        {
+          "name": "ignore_cap200",
+          "microsteps": 62,
+          "first_chain": {
+            "first_attack_event": {
+              "kind": "on_attacked_card",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 5,
+              "source": "down",
+              "target": "up",
+              "event_damage": 332,
+              "caller_va": "0x9dc808"
+            },
+            "first_normal_input": {
+              "kind": "receive_normal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 5,
+              "target": "up",
+              "source": "down",
+              "amount": 332,
+              "caller_va": "0x9dd588"
+            },
+            "first_fifo": {
+              "kind": "drain_fifo_popped",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "source": "down",
+              "skill_id": 46,
+              "event_damage": 332
+            },
+            "first_heal_request": {
+              "kind": "receive_heal",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "down",
+              "requested": 132,
+              "hp_before": 1200,
+              "max_hp": 3400,
+              "caller_va": "0x9fe87c"
+            },
+            "first_heal_return": {
+              "kind": "heal_return",
+              "stage": "autonomous_battle_after_explicit_api_preparation",
+              "step": 6,
+              "target": "down",
+              "hp_after": 1332
+            }
+          },
+          "independent_actual_HP_deduction": {
+            "before": 1960,
+            "after": 1628,
+            "deducted": 332,
+            "returned_event_damage": 332
+          }
+        }
+      ],
+      "checkpoint_capture": {
+        "file": "outputs/native-damage-heal-20261031/run-002/checkpoint-cache_candidate.json.gz",
+        "bytes": 2481,
+        "sha256": "6dbe681ab80ed84aac3bc60b3549431ed9219e11f00ad78c40a847c6468221db"
+      },
+      "direct_heal_capture": {
+        "file": "outputs/native-damage-heal-20261031/run-002/direct-heal-cache_candidate.json.gz",
+        "bytes": 847,
+        "sha256": "89a03fdef6f1b5ca6893863c56921964b6e7d1066a3c6c1faec5978bdf107993"
+      },
+      "direct_heal_cases": 12,
+      "helper_and_signed_capture": {
+        "file": "outputs/native-damage-heal-20261031/run-002/float-signed-cache_candidate.json.gz",
+        "bytes": 421,
+        "sha256": "03849ce83801a7f2477d8825eece78b81bca5a75df85d70c6a8995bb9bbc844f"
+      },
+      "helper_cases": [
+        {
+          "amount": 0,
+          "wound": 0,
+          "calcHealReduce_result": 0
+        },
+        {
+          "amount": 1,
+          "wound": 0,
+          "calcHealReduce_result": 1
+        },
+        {
+          "amount": 16777217,
+          "wound": 0,
+          "calcHealReduce_result": 16777216
+        },
+        {
+          "amount": 2147483647,
+          "wound": 0,
+          "calcHealReduce_result": 2147483647
+        },
+        {
+          "amount": 90,
+          "wound": 37,
+          "calcHealReduce_result": 56
+        },
+        {
+          "amount": 90,
+          "wound": 101,
+          "calcHealReduce_result": 0
+        }
+      ],
+      "synthetic_intmax_direct_heal": {
+        "initial_hp": 2400,
+        "requested": 2147483647,
+        "native_after": {
+          "card_id": 220,
+          "level": 70,
+          "stars": 1,
+          "blessing1": 46,
+          "blessing2": 0,
+          "skin": 0,
+          "attack": 332,
+          "hp": -2147481249,
+          "max_hp": 3400,
+          "state": 2,
+          "skills": [
+            {
+              "skill_id": 876,
+              "prototype": 338,
+              "priority": -500
+            },
+            {
+              "skill_id": 953,
+              "prototype": 337,
+              "priority": -100
+            },
+            {
+              "skill_id": 950,
+              "prototype": 15,
+              "priority": 0
+            },
+            {
+              "skill_id": 46,
+              "prototype": 250,
+              "priority": 0
+            }
+          ]
+        },
+        "scope": "explicit artificial API edge, not a reachable skill claim"
+      }
+    }
+  ],
+  "summary": {
+    "test_count": 5,
+    "full_autonomous_cases": 14,
+    "full_runs_including_CP_replays": 18,
+    "profiles": 2,
+    "CP_pairs": 2,
+    "direct_heal_cells": 24,
+    "calcHealReduce_cells": 12,
+    "intmax_direct_heal_cells": 2,
+    "scope": "test outcomes only after final log confirms5PASS; individual original numeric cells, not all E/F"
+  },
+  "facts": [
+    {
+      "id": "numeric:event_damage_not_attack",
+      "statement": "Original332 attack, original105 block: actual target HP deduction227, return event227, same FIFO227; self drain requests90. No reducer uses332/132; cap200 uses200/80; original700 block uses0/0."
+    },
+    {
+      "id": "numeric:double_rounding",
+      "statement": "Original250 p1=40 uses f32 and FCVTZS:227→90. Original Wound6 value37 then receiveHeal uses f32 and another FCVTZS:90→56. A combined rational single truncation gives57 and is rejected by this case."
+    },
+    {
+      "id": "numeric:ignore_scope",
+      "statement": "Original334 sets owner+21/+22; tested206/207 onTrigger inactive so no reducer calc and synchronous first hit332, drain132. This is not a claim that all shields/revenge/defences are bypassed."
+    },
+    {
+      "id": "numeric:heal_zero_negative_clamp",
+      "statement": "For initial2400/max3400:INT_MIN/-1/0 heal unchanged;1 heals1;999 heals999;1000/1001/16777217 cap at3400. Wound100/101 suppress90. No claim of all arbitrary arithmetic inputs."
+    },
+    {
+      "id": "numeric:float32_and_signed_boundary",
+      "statement": "Original calcHealReduce(noWound,16777217)=16777216;INT_MAX conversion returnsINT_MAX. Synthetic direct receiveHeal(INT_MAX) at2400 wraps the original ADD W9 to-2147481249; signed CSEL stores it with state2 and max3400. Not a normal skill reachability or safe-input claim."
+    },
+    {
+      "id": "numeric:original_caller_paths",
+      "statement": "Bare/ignore first hit goes during→normal→damage→doAttackCard.onAttacked; active206/207 goes during.calc→deferredCardDamageTemp→normal→damage→execCardDamageTemp.onAttacked, including zero. Both use original FIFO and250 receiveHeal."
+    }
+  ],
+  "failed_history": {
+    "run001": "5tests completed with6subcase failures: tests incorrectly demanded the deferred caller for bare and ignore cases. Numeric inputs unchanged; static doAttackCard proved the synchronous branch, and assertions were corrected. Prior source/fixture/log remain unchanged.",
+    "log": {
+      "file": "outputs/native-damage-heal-20261031/tests-run001.log",
+      "bytes": 7348,
+      "sha256": "d7cfbc551f895b74fc6f2a16706155d2eb680a6662e9bdb0efe0fa8570d017d5"
+    },
+    "test_source": {
+      "file": "outputs/native-damage-heal-20261031/run-001/source/test_native_damage_heal.py",
+      "bytes": 16993,
+      "sha256": "0c6a5b0255727403d7f3a6e3b94f62383ee235cf5b4e749ce284a55307ba3d62"
+    },
+    "fixture": {
+      "file": "outputs/native-damage-heal-20261031/run-001/source/native-damage-heal-0433-v1.json",
+      "bytes": 4656,
+      "sha256": "63d02520ffe62ca1b8ef8b830d27f83a08888dcfc0205b94ee89547aff76102f"
+    },
+    "old_captures": "run001 automatic aggregate status cannot be used as final verdict: subTest failures allowed aggregate construction; finalrun002 has per-case raw before assertion and explicit complete count gate."
+  },
+  "limitations": [
+    "No frozen battle/oracle or native machine-code changes; host observers only read.",
+    "Pre-injury1000 and optional Wound37 use original native APIs before autonomous steps; separated synthetic interventions.",
+    "Original Card220 fear/fake-death/death-explosion skills retained; first-hit claims are nonlethal, later whole-run effects not exhaustively attributed.",
+    "No magic, percentage, group drain p3=1, lethal/fake-death, shield-pool, reflection, all reduction stacking or all chance/condition branches certification.",
+    "Large INT_MAX direct heal is an artificial API regression; it does not establish any legal native skill or server producer emits it.",
+    "Existing snapshot view filters field holes; exact CP replay is same observer plus recorded numeric events, not a serialized fullVM equality claim.",
+    "Two profiles remain distinct; candidate cache match does not imply all server rules or all version compatibility."
+  ],
+  "accepted_test_log": {
+    "file": "outputs/native-damage-heal-20261031/tests-run002.log",
+    "bytes": 923,
+    "sha256": "7e4d49fb005024d3b4655e2451951ed80eae9cfb01736c50597bbb8c237420e5"
+  },
+  "capture_files": [
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/automatic-cache_candidate.json.gz",
+      "bytes": 20576,
+      "sha256": "f0fcd087f26d5303347cca6240875ceaf0302b5e0985310256e9676ec65239c1"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/automatic-packaged.json.gz",
+      "bytes": 20576,
+      "sha256": "14937b95cf5eed47a8202e1d066d0df13c6f5193fe063f2b1a0b54db1acd0f60"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/automatic-raw-cache_candidate-bare.json.gz",
+      "bytes": 3107,
+      "sha256": "d406b8f3571be198f98a42a1dc74d3d7529da6a855ca4ec316e2351f01fcf725"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/automatic-raw-cache_candidate-cap200.json.gz",
+      "bytes": 2738,
+      "sha256": "fe42115508824d4dd2b287330f38f54b83dfb55a5189a99ca2f2f56941f7af47"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/automatic-raw-cache_candidate-fixed105.json.gz",
+      "bytes": 2761,
+      "sha256": "dfae71f34568badd614d0708c495ced8e62c2a868375fb1e4f3b6bd328ea4ac7"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/automatic-raw-cache_candidate-fixed105_wound37.json.gz",
+      "bytes": 2734,
+      "sha256": "6c882e443a45da18de2ac9a0800c47a1dc440151fa1d51a1e7d9043571ef0916"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/automatic-raw-cache_candidate-fixed700_zero.json.gz",
+      "bytes": 2654,
+      "sha256": "0240042690fedaa5febb1b70fd9dd9c6c144829823d6a2b8baa972a58009585f"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/automatic-raw-cache_candidate-ignore_cap200.json.gz",
+      "bytes": 3315,
+      "sha256": "00cc1b2f6eb50379c27e7d8ea3a5da3e162cf1bde1a8421729134ac66cbf7b28"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/automatic-raw-cache_candidate-ignore_fixed105.json.gz",
+      "bytes": 3323,
+      "sha256": "96bfa1af9ae09a4d2b7f88f494c07e7d16356417a8cfef07b5fba694ae485c7a"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/automatic-raw-packaged-bare.json.gz",
+      "bytes": 3107,
+      "sha256": "ac42c898c92d042b2909260c891c767a77f7157e36dd453eb435be7ef695e5e2"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/automatic-raw-packaged-cap200.json.gz",
+      "bytes": 2737,
+      "sha256": "2631acbdcd66757568725794203a90eb9bd07bbe0740383fefe5e0ddd861471b"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/automatic-raw-packaged-fixed105.json.gz",
+      "bytes": 2761,
+      "sha256": "1011da256a5fb78eebaeb65473b36fc3af3e83e1d467dfb3835f3f1e04247500"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/automatic-raw-packaged-fixed105_wound37.json.gz",
+      "bytes": 2735,
+      "sha256": "c0011e2e24b187b77bffc49d0f79f638929615c8033ec4bec6b471bc4a3480d6"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/automatic-raw-packaged-fixed700_zero.json.gz",
+      "bytes": 2654,
+      "sha256": "2cb01a93df13bbf08ac038b38a91ee24b641a07ffc225f11cc997bc3f275bf71"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/automatic-raw-packaged-ignore_cap200.json.gz",
+      "bytes": 3315,
+      "sha256": "8de0a0bd841f6fbf8e3a5150a3b2d2ae38f11f880d28902d7414983dc0eaaee2"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/automatic-raw-packaged-ignore_fixed105.json.gz",
+      "bytes": 3322,
+      "sha256": "7cc2720dbd542ff4392c6b1a608284f6db9b26518f61029ba3ef92448cc75c73"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/checkpoint-cache_candidate.json.gz",
+      "bytes": 2481,
+      "sha256": "6dbe681ab80ed84aac3bc60b3549431ed9219e11f00ad78c40a847c6468221db"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/checkpoint-packaged.json.gz",
+      "bytes": 2480,
+      "sha256": "6340f2c94bd19fc2d1e493de1f3ccccc21247c5f8d4db05448913e69a9a0b645"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/configuration-cache_candidate.json.gz",
+      "bytes": 5562,
+      "sha256": "b1f13377be4690c440eda70795ac5e4e766834cd63779f9621909a1c2f1c3e71"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/configuration-packaged.json.gz",
+      "bytes": 5150,
+      "sha256": "14b70be1190b4a9c6da27b08f233ad779e81c7b32ea0f0012f277640cffc4aea"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/direct-heal-cache_candidate.json.gz",
+      "bytes": 847,
+      "sha256": "89a03fdef6f1b5ca6893863c56921964b6e7d1066a3c6c1faec5978bdf107993"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/direct-heal-packaged.json.gz",
+      "bytes": 847,
+      "sha256": "89a03fdef6f1b5ca6893863c56921964b6e7d1066a3c6c1faec5978bdf107993"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/float-signed-cache_candidate.json.gz",
+      "bytes": 421,
+      "sha256": "03849ce83801a7f2477d8825eece78b81bca5a75df85d70c6a8995bb9bbc844f"
+    },
+    {
+      "file": "outputs/native-damage-heal-20261031/run-002/float-signed-packaged.json.gz",
+      "bytes": 421,
+      "sha256": "03849ce83801a7f2477d8825eece78b81bca5a75df85d70c6a8995bb9bbc844f"
+    }
+  ]
+}

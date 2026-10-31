@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "kind": "client_expedition_replay_initializer_and_true_stats_lifecycle_layout",
+  "collected_at": "2026-10-31",
+  "scope": "Frozen ELF offline evidence; no account/device/live/server conclusion",
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "frozen_parents": {
+    "native_battle_sha256": "454b5858f547a50010e2957d22d28b7914ba7e3064bc9b0642282e834efabca9",
+    "native_oracle_sha256": "81a37f4868f5ffc949174360995015235931934b35030a574e4205649464b9f2",
+    "native_player_sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0",
+    "native_replay_sha256": "273541f051d2a3d1c3bce2ff83966fa092a7d22bfc66c286bd6c2acdeb1dc75b",
+    "native_boss_sha256": "60f045d298fe1332a5ea5f904f0725bbc85ded4622851970eaf7c99734532c6a"
+  },
+  "prior_mode_audit": {
+    "file": "evidence/native-mode-initializers-0433-20261031.json",
+    "sha256": "4bf8e67e587fe5f0db6fd17f9a6e62d8fc82b58f5154d2994f350d80b8824bfa"
+  },
+  "prior_player_evidence": {
+    "file": "evidence/native-player-initialization-0433-20261031.json",
+    "sha256": "019d22e58db921aeb47a79029a3c89d5b986617f9706372880c7277d004f6f17"
+  },
+  "functions": [
+    {
+      "name": "_ZN15CardBattleLayer17battleReplayStartEv",
+      "va": "0x7c94ac",
+      "size_bytes": 3432,
+      "file_offset": 8164524,
+      "sha256": "fb8a0d18677cb8ce145a3622909e96f53260c9b5865136ae9ede5c2604c9f00c"
+    },
+    {
+      "name": "_ZN11BattleLogic21initPlayersExpeditionERKNSt6__ndk16vectorI4CardNS0_9allocatorIS2_EEEES7_",
+      "va": "0x9d6d84",
+      "size_bytes": 180,
+      "file_offset": 10317188,
+      "sha256": "464a236500e31706903e6c2d5f7efa376ff8ee06ca56dab03e1e0d63c4ac8c66"
+    },
+    {
+      "name": "_ZN11BattleLogicC1Ev",
+      "va": "0x9d68dc",
+      "size_bytes": 152,
+      "file_offset": 10315996,
+      "sha256": "84e79e1ddbca658537ad3df1dc2082beb6b21de56d157c407e12bad1ce80a99b"
+    },
+    {
+      "name": "_ZN12BattlePlayerC1ERKNSt6__ndk16vectorI4CardNS0_9allocatorIS2_EEEEP11BattleLogicbiii",
+      "va": "0xa087ac",
+      "size_bytes": 932,
+      "file_offset": 10520492,
+      "sha256": "715d6069ba0007bebed119156121121e554c422352ee574a64b20ad0361585e0"
+    },
+    {
+      "name": "_ZN10BattleCardC2ERK4Cardb",
+      "va": "0x9da80c",
+      "size_bytes": 924,
+      "file_offset": 10332172,
+      "sha256": "e47e6de6f63e1ab24d475d850ae3946e7e04dee5bea2dc155c9181adec00b229"
+    },
+    {
+      "name": "_ZN10BattleCard14resetAttributeEb",
+      "va": "0x9deda4",
+      "size_bytes": 224,
+      "file_offset": 10349988,
+      "sha256": "74e104963fb4085f08cd0fcc4882bf6a33c26c69aca29401c7eb5dc725312983"
+    },
+    {
+      "name": "_ZN12BattlePlayer16drawCardFromDeckEv",
+      "va": "0xa09904",
+      "size_bytes": 384,
+      "file_offset": 10524932,
+      "sha256": "118f4ef51a5e969dc63567666a8c704d87a5f1cb4a41408d22f7f314ce854bb8"
+    },
+    {
+      "name": "_ZN10BattleCard9getAttackEv",
+      "va": "0x9db25c",
+      "size_bytes": 16,
+      "file_offset": 10334812,
+      "sha256": "09417fcde7854204a91cbf017adaf7089f898a57bd664d43a2771777b9f81717"
+    },
+    {
+      "name": "_ZN10BattleCard13getAttackBaseEv",
+      "va": "0x9db26c",
+      "size_bytes": 8,
+      "file_offset": 10334828,
+      "sha256": "cd8b1c00fd09e25518ba9d916b9fbcab824bc12777f48cce63e8a4b2e164e23e"
+    },
+    {
+      "name": "_ZN10BattleCard5getHPEv",
+      "va": "0x9db274",
+      "size_bytes": 8,
+      "file_offset": 10334836,
+      "sha256": "f8624d7969562f5af832d5fa8165f1b9a9c7227f539e1974b5c0f43ad37c509a"
+    },
+    {
+      "name": "_ZN10BattleCard9getHPBaseEv",
+      "va": "0x9db27c",
+      "size_bytes": 8,
+      "file_offset": 10334844,
+      "sha256": "51ad21e2fe8bdc1b8da0dd7eebed4fae933778faba29638c1f4d49978f42bada"
+    },
+    {
+      "name": "_ZN10BattleCard8getMaxHPEv",
+      "va": "0x9db284",
+      "size_bytes": 8,
+      "file_offset": 10334852,
+      "sha256": "2dbd2746adc93b8fb228e003c62604b638835691df1fd2ae4b6b8c913295f847"
+    },
+    {
+      "name": "_ZN11BattleLogic15initPlayerInfosEP16BattlePlayerInfoS1_",
+      "va": "0x9d6f98",
+      "size_bytes": 120,
+      "file_offset": 10317720,
+      "sha256": "dd48f2bec895bddb9525f930a4c50a2ee7e2314d903b0bda30c0d3c8d65c1541"
+    }
+  ],
+  "selector": {
+    "manager_163c": 4,
+    "manager_15f0": 11,
+    "call_va": "0x7c9684",
+    "initializer_va": "0x9d6d84",
+    "player_ctor_W3": [
+      1,
+      1
+    ],
+    "Replay_source": "Already processed complete64B Card vectors; never apply response-only ExpeditionInfo.processPlayerCard a second time"
+  },
+  "true_ctor": {
+    "FCVTZS": [
+      "0x9daa00..08 rawCard+c float -> BattleCard+78",
+      "0x9daa0c..14 rawCard+10 float -> BattleCard+84"
+    ],
+    "unchanged_native_bases": [
+      "+7c ATBase",
+      "+88 HPBase",
+      "+8c maxHP"
+    ],
+    "metadata": [
+      "Card+18 -> BattleCard+68 exp",
+      "Card+30 -> BattleCard+74 evolve"
+    ],
+    "supported_domain": "finite float32 in[-2^31,2^31); negative values synthetic-only until scene input domain established"
+  },
+  "first_draw": {
+    "function": "0xa09904",
+    "reset_call": "0xa099d0",
+    "bool_W1": 0,
+    "return_observation": "0xa099d4 before state1 store",
+    "reset_function": "0x9deda4",
+    "behavior": "false skips restoring+78/+84 from bases, writes maxHP fromHPBase and clears ATmodifier; direct readonly entry/return captures are required, not just ctor-label inference"
+  },
+  "max_native_turns": {
+    "value": 80,
+    "source": "BattleLogic ctor0x9d68f0 readsrodata0xf15300;0x9d6968 stores4int32 at+0x2c; last is+0x38. No setMaxTurn direct call inbattleReplayStart.",
+    "rodata_words": [
+      -1,
+      -1,
+      -1,
+      80
+    ]
+  },
+  "limits": [
+    "Covers initial client Replay consumer only, not original Expedition response/carryover producer.",
+    "NativePlayer false-stats default labels require an explicit subclass true-mode reader; no parent source patched.",
+    "Full14/explicit-zero JSON-unrepresented gates remain; no engine writes to HP/maxHP are added."
+  ]
+}
