@@ -282,3 +282,9 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 ## Story3／4預註冊source與原UI循環（2026-11-01）
 
 [完整sourcearchive](../evidence/native-story34-prestart-source-archive-20261101.json)、[manifest](../evidence/native-story34-prestart-manifest-20261101.json)、[prereg](../evidence/native-story34-prestart-prereg-20261101.json)及[獨立readiness](../evidence/native-story34-prestart-readiness-20261101.json)固定兩新Story3／4、原XML/訓練hypothesis/外生白名單與rawfirst／整CP／firstTrue邊界。root正式拷貝的rule／期待為exact副本，不冒新執行；當頁Story3的報價與staleReplay基線另存。未Start、未VM、未加逐關／群／G，詳細範圍見[採集規範](native-story34-source-plan.md)。
+
+## 203完整規格與九族查詢（2026-11-01）
+
+[203來源圖](../evidence/native-prototype203-portable-source-graph-20261101.json)與[full peer](../evidence/native-prototype203-full-selected-review-20261101.json)接受兩manifest28／27列；[immutable-v9](../models/prototype-readable-acceptance-20261101-v9.json)只改203/counts/update203，其他124族及schema不改。原14ends分11先驗main＋1原失敗同rawposthoc＋2整CP，原C334控制另計。
+
+[Query9 archive](../evidence/native-readable-query9-source-20261101.json)保存完整原C8測試來源、共用facade27／28域錯誤及原零測試失敗、manifest scope／碰撞／dispatch修正、cost舊hash失敗與current fixture、80current／fresh12／13CLI的原始stdout／stderr／verdict。host最末ValueError與未執行runner002分清，獨立saved結果接受不冒原host成功。來源審核、metadata及實際結果審核分軸；[整合](../evidence/full-model-prototype203-query9-integration-20261101.json)列正式byte refs與不升格項。

@@ -53,8 +53,14 @@ UI內部turn11回6，80回40；此計算入口只開放0..180，避免外推sign
 
 獨立loader沒有加入既有`data.py`的status或catalog種類；九條模型存`models/`，不混進`load_dataset`遞迴範圍。主CLI、readiness、simulate gate、正式29Unknown與完整A–H驗收均不變。後續只能對有來源的精確子域新增版本，不能因handler存在、constructor成功或部分配置跑完而提升整族。
 
-## 八族正式來源：334與不可變v8（2026-11-01）
+## 八族歷史時期：334與不可變v8（2026-11-01）
 
-最新預設使用`observed-player-inputs-bindings-20261101-v3.json`，串`native-readable-query-bindings-20261101-v7.json`及不可變接受底帳v8；接受40／55／62／64／206／207／240／334，253原包／256快取、聯集256。新增334兩版各725／757／2826／2929；名稱／空描述不合併其他Skill。6300原包203／快取93在本時期仍回原C7的Unknown／null，不能因同字描述偷提升。
+該時期預設使用`observed-player-inputs-bindings-20261101-v3.json`，串`native-readable-query-bindings-20261101-v7.json`及不可變接受底帳v8；接受40／55／62／64／206／207／240／334，253原包／256快取、聯集256。新增334兩版各725／757／2826／2929；名稱／空描述不合併其他Skill。6300原包203／快取93在本時期仍回原C7的Unknown／null，不能因同字描述偷提升。
 
 實際formal18＋23、兩個沒有ignored／ELF／optional VM來源的fresh各6問、13個真正module CLI通過。原18錯oracle及fresh錯oracle的失敗／完整來源保留，僅修測試期待Unknown物件，原Domain以外舊API／成本provider保持。後繼resume只執行尚未通的fresh／CLI，不重41或native。舊outer-v2在新完整Domain下應fingerprint拒絕，C7歷史baseline用readable-v6與原成本DATAprovider。詳見[整合收據](../evidence/full-model-prototype334-query8-integration-20261101.json)。
+
+## 九族目前來源：203與不可變v9（2026-11-01）
+
+目前預設outer-player-v4串readable-v8與immutable-v9；40／55／62／64／203／206／207／240／334共九族。原包281／快取283、聯集284；203的6300僅原包接受，快取實際屬93，會回Unknown物件且value=null。ledger的selected域按自己的完整manifest ref核對，再按當版row分流；跨版本同ID合法，同版本歸兩接受族仍拒絕，不以union偷補當版。
+
+Domain保留C8完整64565B前綴；facade的manifest域檢查／碰撞／分流修正經獨立source審核。80項正式current測試分18＋18＋21及成本23，兩fresh各6問；13個真正`python -m sanguo.query`完成10答3拒。原runner末尾僅host相對路徑ValueError未寫result，獨立逐raw確認答案完整後以saved彙整採用，沒有偽改原退出或重跑13。CLI未注入syscall audit，不把先前fresh的0forbidden冒成本次CLItelemetry。詳細來源／失敗／審核見[整合](../evidence/full-model-prototype203-query9-integration-20261101.json)。

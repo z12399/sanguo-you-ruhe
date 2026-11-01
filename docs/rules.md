@@ -96,4 +96,6 @@
 
 [Story2逐關來源驗收](native-story2-source-acceptance.md)接受預先發布算法對實收初始投影：12raw項、13卡61槽、5次exec第一個ExtraStarted及整CP。B逐關1／972不代表整群／G／server通過；正式29項Unknown及9原生子條款不升格。原失敗與provisional結果保留，接受狀態在獨立版本化底帳。
 
-[334完整可讀規格](native-prototype334-ignore-defenses.md)釐清ignore旗標與普通傷害各層，C完整族現在8／125；兩版4選定列不推廣至95或所有傷害。正式查詢18＋23、fresh／CLI驗收與原錯oracle失敗分開保存，既有29規則仍Unknown、9原生子條款不升。B逐關1／972及整體0／8保持。
+[334完整可讀規格](native-prototype334-ignore-defenses.md)釐清ignore旗標與普通傷害各層，該C8時期完整族8／125；兩版4選定列不推廣至95或所有傷害。正式查詢18＋23、fresh／CLI驗收與原錯oracle失敗分開保存，既有29規則仍Unknown、9原生子條款不升。B逐關1／972及整體0／8保持。
+
+[203閃避完整規格](native-prototype203-dodge.md)接受28原包／27快取列，C9／125；incoming同步決策、signed RNG與後queue exec分開。原1500護盾期待失敗留存，13CLI末尾host失敗也不重標；語義及保存raw有各自獨立審核。6300分版為203／93，Unknown物件保留，29正式Unknown與9原生子條款不升。B1／972、0／20與A–H0／8保持。

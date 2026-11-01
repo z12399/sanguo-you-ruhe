@@ -1,0 +1,284 @@
+{
+  "kind": "independent_Query9_composition004_manifest_index_and_dispatch_source_delta_review",
+  "reviewed_at_utc": "2026-11-01T02:20:38.677513+00:00",
+  "verdict": "PASS_SOURCE_DELTA_PENDING_ROOT_ACTUAL_FORMAL_ACCEPTANCE",
+  "subject": {
+    "file": "outputs/query-prototype203-extension-20261101/composition004/handoff004.public.json",
+    "bytes": 2099,
+    "sha256": "f1fb18e70a5a4bcb20a353dcaaa3ce292fe567d9c2a1c49fff68802685624bbd"
+  },
+  "facade": {
+    "file": "outputs/query-prototype203-extension-20261101/composition004/candidate_manifest_readable_query004.py",
+    "bytes": 12322,
+    "sha256": "d3b31b08dc94ed420a4f03b73903a2fba917a01ba84ef291ca2115b98bb322a6"
+  },
+  "outer": {
+    "file": "outputs/query-prototype203-extension-20261101/composition004/candidate_observed-bindings-v4-004.json",
+    "bytes": 4140,
+    "sha256": "5580ba4366c126f5d4aa4ebb1bc36c3d86c9ec90aaf06e46d8b2b210043ea445"
+  },
+  "test": {
+    "file": "outputs/query-prototype203-extension-20261101/composition004/test_manifest_readable_query203-21methods004.py",
+    "bytes": 17327,
+    "sha256": "7f266e4f80ea209b07f71f5b7ee10d4c43037f5d3dce312a84a123b09211011d"
+  },
+  "prior_actual_diagnosis": {
+    "file": "outputs/query-prototype203-source-peer-20261101/independent-index-diagnosis003.public.json",
+    "bytes": 10052,
+    "sha256": "539abc322cc2e8c7ba5f6650bcfd6a9201918ecbe680f471f95a00d01a13150b"
+  },
+  "source_checks": {
+    "four_text_edits_inverse_whole83e_exact": true,
+    "only_Combined_init_and_skill_AST_changed_all_other_functions_classes_imports_constants_exact": true,
+    "ledger_primary_full_typed_ref_is_matched_against_domain_manifest_refs_then_27set_and_len": true,
+    "ledger_primary_is_independent_of_current_catalog_and_not_domain_union28": true,
+    "manifest_claims_seeded_from_true_parent_accepted_manifests_and_parent_skills": true,
+    "all_addition_manifest_rows_checked_for_exact_keyset_and_same_manifest_collision_even_if_querying_other_manifest": true,
+    "disjoint_manifest_numeric_overlap_permitted_but_same_manifest_overlap_rejected": true,
+    "domain_Unknown_deferred_until_other_additions_and_base_checked": true,
+    "real_catalog_row_keeps_original_base_Unknown_when_no_current_accepted_owner_cache6300_93": true,
+    "absent_catalog_definition_keeps_earlier_cross_version_hint_without_acceptance": true,
+    "scope_ELF_full_raw_attrs_children_and_full_spec_ref_guards_unchanged": true,
+    "outer_only_facade_implementation_full_ref_changed": true,
+    "all_original18_test_methods_AST_exact_plus_three_registry_tests_no_fakeApp": true,
+    "three_regressions_cover_primaryref_and_27vs28_same_manifest_base_and_addition_collision_and_cross_manifest_base_fallthrough": true,
+    "no_source_policy_ledger_scope_or_selected_ID_changes": true,
+    "old_83e_original18_and_six_actual_failure_sources_preserved": true
+  },
+  "source_semantic_assessment": [
+    "Every accepted manifest has a separate occupied ID set. Constructor iteration detects overlap for each complete domain, not only the current query version. This removes the old false global-union restriction without allowing one manifest to claim the same ID for two accepted families.",
+    "A domain knows the numeric union but its skill() applies the current manifest and ELF. Deferring Unknown allows a later accepted current-domain owner or the true parent to answer. Exact catalog attributes/children remain checked before acceptance. No production source creates an accepted93 family here.",
+    "Actual203 cache6300 is a real catalog row with Prototype93; with no accepted current owner, fallback yields the original Unknown/null. Pack6300 belongs203 and can resolve. The full union remains284, and per-query counts remain281/283.",
+    "Synthetic regressions operate only on deep copies of already initialized parent/domain records to isolate composition invariants. They do not bypass source validation for public App construction and do not claim new native/source acceptance."
+  ],
+  "planned_formal_method_counts": {
+    "C203": 21,
+    "current_C40": 18,
+    "current_C334": 18,
+    "cost": 23,
+    "total": 80
+  },
+  "execution_in_this_review": {
+    "candidate_import": 0,
+    "query": 0,
+    "test_suite": 0,
+    "CLI": 0,
+    "fresh": 0,
+    "VM_ELF_ADB_UI_Git_formal_mutation": 0
+  },
+  "blocking_findings": [],
+  "review_helper_history": "004 helper wrongly expected an independent CombinedReadableIndex import line; author correctly appended it to the existing import alias list. Source005 strips only that added alias for AST equality; all author source unchanged. Original helper/failure retained.",
+  "required_next": "Root exact facade/outer/test copies then a genuinely new actual80-method and CLI/fresh epoch. Original six failed guards are retained; this source-only PASS does not relabel them or claim any passed test.",
+  "verified_refs": [
+    {
+      "file": "models/native-readable-query-bindings-20261101-v8.json",
+      "bytes": 9966,
+      "sha256": "405dbc5d95faed9ef898f4e075281e0d9b100b54ee84cd9ceec5829ecc874197"
+    },
+    {
+      "file": "models/prototype-readable-acceptance-20261101-v9.json",
+      "bytes": 1692649,
+      "sha256": "cebbb8af65ad53d5dfe1a680d7c94491ac4265c8644dd112b83bb193e4683332"
+    },
+    {
+      "file": "models/prototype-readable-acceptance-20261101.json",
+      "bytes": 1692649,
+      "sha256": "cebbb8af65ad53d5dfe1a680d7c94491ac4265c8644dd112b83bb193e4683332"
+    },
+    {
+      "file": "models/prototype203-readable-spec-0433-v1.json",
+      "bytes": 204914,
+      "sha256": "6be9306caa02bbcbc2e1da08c014fa4eb0a06ce96093cfdaa0ea87d23c606265"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/composition004/candidate-plan004.public.json",
+      "bytes": 2398,
+      "sha256": "e16c9f8d852b68e55ad451c75acee8aee01940146f95290160ca4e27a8583def"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/composition004/candidate_manifest_readable_query004.py",
+      "bytes": 12322,
+      "sha256": "d3b31b08dc94ed420a4f03b73903a2fba917a01ba84ef291ca2115b98bb322a6"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/composition004/candidate_observed-bindings-v4-004.json",
+      "bytes": 4140,
+      "sha256": "5580ba4366c126f5d4aa4ebb1bc36c3d86c9ec90aaf06e46d8b2b210043ea445"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/composition004/initial-six-failure-refs004.public.json",
+      "bytes": 5036,
+      "sha256": "195894042020577e31cd79c4551c6f703b484a0e6eaf32719f13f1037b0dedec"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/composition004/manifest004.public.json",
+      "bytes": 2611,
+      "sha256": "75380a9432cd3ae6ff3a383ab28c2f27795523f4639eedd7e481999896adfc78"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/composition004/preparation-QA004.public.json",
+      "bytes": 2704,
+      "sha256": "8b724ee7926c79003c38ecc344a31ce291b7663e37054d2608bea75e3d2b0404"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/composition004/prior-facade83e.py",
+      "bytes": 10706,
+      "sha256": "83e2d453341f27ff9cd5cd814c404cabd47351ae08c6819714ad3166d81987fa"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/composition004/prior-outer-v4-002.json",
+      "bytes": 4140,
+      "sha256": "9660f34455d2c2c3836819b758e1f1199356880e66c2880554c0ba5553015bde"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/composition004/prior-test203-18methods001.py",
+      "bytes": 13956,
+      "sha256": "9021d345e02fbef469d0d7d0415a4ae3cb4a1ee05939c93aee17d8f22e2c0934"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/composition004/source-delta004.public.json",
+      "bytes": 8122,
+      "sha256": "90613dabee7cfdc0649cfb45e578e76e381e4d75cc4c1db2bbba027cffcac43e"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/composition004/test_manifest_readable_query203-21methods004.py",
+      "bytes": 17327,
+      "sha256": "7f266e4f80ea209b07f71f5b7ee10d4c43037f5d3dce312a84a123b09211011d"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/fresh-cache.stage.public.json",
+      "bytes": 1203,
+      "sha256": "0b17e317ac99c7703e7f857eb009b08e82248fcb104ce702569a69841af996b9"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/fresh-cache.stderr.log",
+      "bytes": 1316,
+      "sha256": "0d45af6daa60b261bf3275fd35e02d19a8854a4e5e519b6c35bd21aa39890427"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/fresh-cache.stdout.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/fresh-packaged.stage.public.json",
+      "bytes": 1211,
+      "sha256": "a94cd73c917c7d45254568909391da211ce52b66f62c58084f791a5810c645df"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/fresh-packaged.stderr.log",
+      "bytes": 1316,
+      "sha256": "0d45af6daa60b261bf3275fd35e02d19a8854a4e5e519b6c35bd21aa39890427"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/fresh-packaged.stdout.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/pure-203.stage.public.json",
+      "bytes": 1202,
+      "sha256": "e5e69b8e15f660975c2ab97517a92e0561d8fabc1ac69fe5b5e361bcc7f97b2a"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/pure-203.stderr.log",
+      "bytes": 1791,
+      "sha256": "ca1b99f3c60b4c5c02fba5060c804fe1291850397a9fe0d66e5fbf93ea805316"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/pure-203.stdout.json",
+      "bytes": 302,
+      "sha256": "7cbbad06498c9b20c7012e74f263ca33a5f500bd43b9068a86b337de5a14af03"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/pure-334.stage.public.json",
+      "bytes": 1202,
+      "sha256": "86bdc15118cd047d4177c504e20e8e7c38aadf44c471ab9b340c0ffe8b8ee7de"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/pure-334.stderr.log",
+      "bytes": 1791,
+      "sha256": "d19cfd811ed2dcca29d199cede2bb034aa1bdf31c7f06d9b305be18ea3a6eb25"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/pure-334.stdout.json",
+      "bytes": 317,
+      "sha256": "8ef5303b4f2867f8e227747fa7f5781b637f24f2ab97de7142d4882f94e4290c"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/pure-40.stage.public.json",
+      "bytes": 1198,
+      "sha256": "a4bab39b5ff92d7c740617c43caab15888ad2f64a39969cf4cefe3583ac5a361"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/pure-40.stderr.log",
+      "bytes": 1797,
+      "sha256": "5984600965a4940a6c1ef3030e81417c01b121022b3829baa2a39c4254353972"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/pure-40.stdout.json",
+      "bytes": 316,
+      "sha256": "fdd440549148cefa4158926f139e2497ae4ce1421d8aeade3b649fc2cf333ab0"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/pure-cost.stage.public.json",
+      "bytes": 1192,
+      "sha256": "bff1010d781bb52182186b2fea06686bddfccd5590fa961f10e4509f6f0e65f7"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/pure-cost.stderr.log",
+      "bytes": 1773,
+      "sha256": "d6b156f95363ed44d317cd2472626e94ad04f3fd78e2ced075a5f5bc299e4f3b"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/formal-accept001/pure-cost.stdout.json",
+      "bytes": 317,
+      "sha256": "a3e18bd3b93085d1527699f1aaa73ccce8122dddeb36f08d1761903e4f7b6f44"
+    },
+    {
+      "file": "outputs/query-prototype203-extension-20261101/prepare_composition004.py",
+      "bytes": 15999,
+      "sha256": "7a1fa57798aacd0d906edfac7fe0bfe52b34ec3a33588fa0df9ec2b0de7309ed"
+    },
+    {
+      "file": "src/sanguo/application_query.py",
+      "bytes": 2535,
+      "sha256": "405e63edbdad17135197ba9255817438d4c3bc5dc3b76cd079fcd5719d53b3bd"
+    },
+    {
+      "file": "src/sanguo/manifest_domains.py",
+      "bytes": 80600,
+      "sha256": "170f4494ad331aac206c5278029ee1a73cf848d482e043b6efe8659e5ef3c5b6"
+    },
+    {
+      "file": "src/sanguo/native_evidence.py",
+      "bytes": 10232,
+      "sha256": "dfeda2ecbe2184b591ecfd31ebac99bb0dea490c7475575c5b2b4fc76b90a2dc"
+    },
+    {
+      "file": "src/sanguo/observed_player_inputs.py",
+      "bytes": 22944,
+      "sha256": "9f03fbfbeb515d3b2ad9dc04ea07ece6370f4fa2b7ba7bfb99730c784f36ac78"
+    },
+    {
+      "file": "src/sanguo/query.py",
+      "bytes": 2754,
+      "sha256": "737da7fc498b73c0c8ea128bf51d30876ad2168b4e24bcfd1c453c3d9121cf7a"
+    },
+    {
+      "file": "src/sanguo/query_facade.py",
+      "bytes": 13547,
+      "sha256": "b73758464f609a66918eef0a26ca9919b4c12a5f69b5ea7e36278a491372c54d"
+    },
+    {
+      "file": "src/sanguo/readable_query.py",
+      "bytes": 14574,
+      "sha256": "abea9d8726e94f7d7b9dc37e8dc59d5c3536ee79cd5d9ce669b16dea2d2be984"
+    }
+  ],
+  "reviewer_source": {
+    "file": "outputs/query-prototype203-source-peer-20261101/review_composition005.py",
+    "bytes": 9421,
+    "sha256": "8e366afcc5a45f05a543579eee71efeae7e6c1bd8e942489f6750e03746ab62b"
+  }
+}

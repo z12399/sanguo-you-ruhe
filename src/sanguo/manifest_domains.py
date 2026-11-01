@@ -665,3 +665,168 @@ def c334_domains_from_descriptor(root,descriptor):
 
 
 DOMAIN_HANDLERS={**DOMAIN_HANDLERS,(334,MODE334):c334_domains_from_descriptor}
+
+
+# Typed C203 extends the same registry. The complete C8 prefix remains exact.
+MODE203='raw_selected_C203_integer_dodge_two_profiles_v1'
+CRITERIA203=set(CRITERIA40)
+C203_PROFILE={next(k for k,v in PROFILES.items()if v=='packaged'):'packaged',next(k for k,v in PROFILES.items()if v=='runtime_candidate'):'cache'}
+C203_SELECTED={
+ 'packaged':[51,52,53,54,55,650,651,652,1177,2689,2690,2691,2692,2693,2934,2451,2065,2066,2067,2068,2069,2261,3916,3917,3918,3919,3920,6300],
+ 'cache':[51,52,53,54,55,650,651,652,1177,2689,2690,2691,2692,2693,2934,2451,2065,2066,2067,2068,2069,2261,3916,3917,3918,3919,3920]}
+C203_P1_VALUES=[1,10,15,20,25,30,40,50,60,70,80,90,95,100]
+C203_PENDING_SPEC_REF={'file':'outputs/prototype203-readable-spec-20261101/candidate009/spec009.public.json','bytes':187626,'sha256':'d8da2c47cd62883d043aed215bde699bd192429893254fb9fee3b45bf9cbc6f8'}
+C203_PENDING_HUMAN_REF={'file':'outputs/prototype203-readable-spec-20261101/candidate009/readable009.md','bytes':10559,'sha256':'3e5aedded995c9fb581609e2cacf4056f9f06114a6eaa5a40fdc03c5c251b7fe'}
+
+
+def c203_pending_reference(value):
+ return(isinstance(value,dict)and set(value)=={'file','bytes','sha256'}
+  and type(value.get('file'))is str and bool(value['file'])
+  and type(value.get('bytes'))is int and value['bytes']>0
+  and type(value.get('sha256'))is str and re.fullmatch('[0-9a-f]{64}',value['sha256'])is not None
+  and value==C203_PENDING_SPEC_REF)
+
+
+def c203_pending_lineage(metadata,peer):
+ if not isinstance(metadata,dict)or not isinstance(peer,dict):return False
+ subject=peer.get('subject_spec')
+ return(c203_pending_reference(subject)
+  and c203_pending_reference(metadata.get('prior_pending_spec'))
+  and c203_pending_reference(metadata.get('peer_subject_spec_not_relabelled'))
+  and metadata['prior_pending_spec']==subject and metadata['peer_subject_spec_not_relabelled']==subject)
+
+
+def c203_review_accepted(spec,peer):
+ if not isinstance(spec,dict)or not isinstance(peer,dict):return False
+ rows=peer.get('criteria_assessments');expected=spec.get('criteria')
+ return(peer.get('kind')=='independent_full_selected_Prototype203_readable_specification_review'
+  and peer.get('verdict')=='PASS_COMPLETE_SELECTED_FAMILY_12CRITERIA'
+  and type(peer.get('prototype'))is int and peer['prototype']==203
+  and peer.get('full_spec_accepted_by_this_independent_review')is True
+  and type(peer.get('full_selected_family_numerator_increment_approved'))is int
+  and peer['full_selected_family_numerator_increment_approved']==1
+  and peer.get('native_ELF_sha256')==LIBRARY and c203_pending_reference(peer.get('subject_spec'))
+  and peer.get('blocking_findings')==[]and peer.get('remaining_selected_scope_blockers')==[]
+  and isinstance(rows,dict)and isinstance(expected,dict)and set(rows)==set(expected)==CRITERIA203
+  and all(isinstance(v,dict)and v.get('accepted_for_declared_selected_scope')is True
+          and v.get('status')=='Accepted_full_scope'and type(v.get('reason'))is str and bool(v['reason'])
+          and v.get('remaining')==[]for v in rows.values()))
+
+
+class C203DefinitionDomains:
+ """Original complete203 raw rows:28pack/27cache; no invented params field."""
+ def __init__(self,spec,peer,policy,manifest_refs):
+  require(isinstance(spec,dict)and isinstance(peer,dict)and isinstance(policy,dict),'C203_typed_source_objects_required')
+  require(type(spec.get('prototype'))is int and spec['prototype']==203 and spec.get('schema_version')=='1.0','unsupported_C203_spec_schema')
+  require(spec.get('full_spec_accepted')is True and spec.get('spec_status')=='accepted_full_scope','C203_full_selected_spec_required')
+  criteria=spec.get('criteria')
+  require(isinstance(criteria,dict)and set(criteria)==CRITERIA203 and all(isinstance(v,dict)and v.get('status')=='Accepted_full_scope'and v.get('remaining')==[]for v in criteria.values()),'C203_twelve_accepted_criteria_required')
+  require(c203_review_accepted(spec,peer),'C203_exact_independent_review_schema_required')
+  require(policy==spec,'C203_policy_must_be_this_exact_accepted_spec')
+  scope=spec.get('scope');require(isinstance(scope,dict)and scope.get('native_ELF_sha256')==LIBRARY,'C203_explicit_accepted_scope_ELF_required')
+  require(isinstance(manifest_refs,list)and len(manifest_refs)==2 and all(isinstance(v,dict)and set(v)=={'file','bytes','sha256'}for v in manifest_refs),'C203_two_typed_manifest_refs_required')
+  refs={v['sha256']:deepcopy(v)for v in manifest_refs};require(set(refs)==set(PROFILES),'C203_exact_two_manifest_refs_required')
+  packaged=next(k for k,v in C203_PROFILE.items()if v=='packaged')
+  require(scope.get('manifest')==refs[packaged],'C203_primary_packaged_manifest_ref_mismatch')
+  self.index_ids=ids(scope.get('selected_skill_ids'),'C203_invalid_family_index_IDs')
+  require(self.index_ids==C203_SELECTED['packaged'],'C203_exact28_family_union_index_required')
+  peer_groups=peer.get('profiles');require(isinstance(peer_groups,list)and len(peer_groups)==2,'C203_two_independent_peer_profiles_required')
+  peer_domains={}
+  for group in peer_groups:
+   require(isinstance(group,dict)and set(group)=={'profile','configuration_manifest','selected_count','exact_selected_skill_IDs'},'C203_exact_peer_profile_schema_required')
+   origin=group['configuration_manifest'];require(isinstance(origin,dict),'C203_peer_manifest_ref_required');digest=origin.get('sha256')
+   require(digest in refs and digest not in peer_domains and origin==refs[digest]and group['profile']==C203_PROFILE[digest],'C203_peer_profile_manifest_mismatch')
+   selected=ids(group['exact_selected_skill_IDs'],'C203_peer_selected_IDs_invalid')
+   require(selected==C203_SELECTED[group['profile']]and type(group['selected_count'])is int and group['selected_count']==len(selected),'C203_peer28_27_scope_mismatch')
+   peer_domains[digest]=selected
+  require(set(peer_domains)==set(refs),'C203_peer_manifest_set_mismatch')
+  groups=scope.get('manifests');require(isinstance(groups,list)and len(groups)==2,'C203_two_raw_manifest_groups_required')
+  domains={}
+  for group in groups:
+   require(isinstance(group,dict)and set(group)=={'profile','manifest','selected_skill_ids','selected_count','raw_selected_rows_unchanged'},'C203_exact_original_manifest_group_schema_required')
+   origin=group['manifest'];require(isinstance(origin,dict),'C203_manifest_ref_required');digest=origin.get('sha256')
+   require(digest in refs and digest not in domains and origin==refs[digest]and group['profile']==C203_PROFILE[digest],'C203_spec_profile_manifest_mismatch')
+   selected=ids(group['selected_skill_ids'],'C203_selected_IDs_invalid')
+   require(selected==peer_domains[digest]and type(group['selected_count'])is int and group['selected_count']==len(selected),'C203_per_manifest28_27_mismatch')
+   raw=group['raw_selected_rows_unchanged'];require(isinstance(raw,list)and len(raw)==len(selected),'C203_complete_original_rows_required')
+   rows={};values=set()
+   for source in raw:
+    require(isinstance(source,dict)and set(source)=={'id','attributes','children','source'},'C203_exact_original_row_schema_no_added_params')
+    raw_id=source['id'];require(type(raw_id)is str and re.fullmatch(r'[1-9][0-9]*',raw_id,flags=re.ASCII)is not None,'C203_canonical_source_ID_required')
+    identifier=int(raw_id);require(0<identifier<1<<31 and identifier not in rows,'C203_invalid_or_duplicate_row_ID')
+    attrs=source['attributes'];children=source['children'];origin=source['source']
+    require(isinstance(attrs,dict)and all(type(k)is str and type(v)is str for k,v in attrs.items())and attrs.get('ID')==raw_id and attrs.get('Prototype')=='203','C203_raw_identity_or_Prototype_mismatch')
+    require(all(attrs.get(k)==''for k in('Condition','ConditionStar','Summon')),'C203_selected_empty_condition_domain_required')
+    require(isinstance(children,list)and len(children)==1 and isinstance(children[0],dict)and set(children[0])=={'tag','attributes'}and children[0]['tag']=='param1','C203_exact_ordered_single_param1_required')
+    param=children[0]['attributes'];require(isinstance(param,dict)and set(param)=={'Value'}and type(param['Value'])is str and re.fullmatch(r'[1-9][0-9]*',param['Value'],flags=re.ASCII)is not None,'C203_canonical_integer_param1_required')
+    value=int(param['Value']);require(value in C203_P1_VALUES,'C203_unselected_param1_literal');values.add(value)
+    require(isinstance(origin,dict)and set(origin)=={'member','node_path'}and all(type(v)is str and bool(v)for v in origin.values())and origin['member']=='assets/config/CardSkill.xml','C203_original_XML_source_required')
+    row=deepcopy(source);row['skill_id']=identifier;row['raw_children']=deepcopy(children);row['ordered_param_nodes']=deepcopy(children);rows[identifier]=row
+   require(list(rows)==selected and sorted(values)==C203_P1_VALUES,'C203_original_row_order_or14literal_domain_mismatch')
+   domains[digest]={'manifest':deepcopy(refs[digest]),'profile':group['profile'],'selected_ids':selected,'rows':rows}
+  require(set(domains)==set(refs),'C203_raw_manifest_set_mismatch')
+  require(spec.get('rows')==scope['manifests'][0]['raw_selected_rows_unchanged']and scope['manifests'][0]['profile']=='packaged','C203_original_top_rows_are_packaged28_not_cache27')
+  require(set(self.index_ids)==set().union(*(set(v['selected_ids'])for v in domains.values())),'C203_family_index_not_exact_union')
+  self.spec=deepcopy(spec);self.domains=domains;self.manifest_refs=refs;self.library_sha256=scope['native_ELF_sha256']
+
+ def applicability(self,manifest_sha256,library_sha256):
+  if manifest_sha256 not in self.domains:return unknown('此manifest未在C203兩份精確定義域，不能用聯集或近似版本補列',prototype=203)
+  if library_sha256!=self.library_sha256:return unknown('原生ELF不同，不能沿用C203可讀規格範圍',prototype=203)
+  domain=self.domains[manifest_sha256]
+  return {'status':'definition_scope_validated_not_ledger_acceptance','prototype':203,'manifest':deepcopy(domain['manifest']),'configuration_manifest':deepcopy(domain['manifest']),'native_ELF_sha256':self.library_sha256,'selected_skill_count':len(domain['selected_ids']),'selected_skill_ids':list(domain['selected_ids']),'family_index_union_count':len(self.index_ids),'server_equivalence_verified':False,'effective_runtime_skill_vector_verified':False,'ledger_checked':False}
+
+ def skill(self,identifier,manifest_sha256,library_sha256):
+  require(type(identifier)is int and 0<identifier<1<<31,'positive_integer_SkillID_required')
+  scope=self.applicability(manifest_sha256,library_sha256)
+  if scope.get('status')=='Unknown':return {**scope,'skill_id':identifier}
+  domain=self.domains[manifest_sha256]
+  if identifier not in domain['rows']:return unknown('此SkillID不在本manifest已接受C203 selected索引',skill_id=identifier,prototype=203,applicable_manifest=deepcopy(domain['manifest']),known_in_other_manifest=identifier in self.index_ids)
+  return {'status':'definition_scope_validated_not_ledger_acceptance','skill_id':identifier,'prototype':203,'selected_definition':deepcopy(domain['rows'][identifier]),'scope':scope,'ledger_checked':False}
+
+ def prototype(self,manifest_sha256,library_sha256):
+  scope=self.applicability(manifest_sha256,library_sha256)
+  if scope.get('status')=='Unknown':return scope
+  return {'status':'definition_scope_validated_not_ledger_acceptance','prototype':203,'applicable_scope':scope,'full_specification':deepcopy(self.spec),'full_specification_not_trimmed':True,'ledger_checked':False}
+
+ def validate_catalog(self,catalog):
+  digest=catalog.provenance['manifest_sha256'];scope=self.applicability(digest,catalog.native['source']['lib_sha256'])
+  if scope.get('status')=='Unknown':return scope
+  domain=self.domains[digest]
+  actual={int(i)for i,row in catalog.skills.items()if row['attributes'].get('Prototype')=='203'}
+  require(actual==set(domain['selected_ids']),'C203_catalog_family_ID_domain_mismatch')
+  for identifier,row in domain['rows'].items():
+   current=catalog.skills[str(identifier)]
+   require(current['attributes']==row['attributes']and current['children']==row['raw_children'],'C203_catalog_full_attrs_or_ordered_children_mismatch')
+   require(current.get('id')==row['id']and all(current.get('source',{}).get(k)==v for k,v in row['source'].items()),'C203_catalog_original_ID_or_XML_source_mismatch')
+  return {'status':'definition_scope_validated_not_ledger_acceptance','manifest_sha256':digest,'validated_rows':len(actual),'ledger_checked':False}
+
+
+def c203_domains_from_descriptor(root,descriptor):
+ root=Path(root).resolve()
+ require(isinstance(descriptor,dict)and set(descriptor)=={'schema_version','kind','prototype','selection_mode','source','independent_review','source_policy_evidence','configuration_manifests'},'unsupported_C203_descriptor_fields')
+ require(descriptor['schema_version']=='1.1-readable-per-manifest'and descriptor['kind']=='per_manifest_selected_definition_descriptor'and type(descriptor['prototype'])is int and descriptor['prototype']==203 and descriptor['selection_mode']==MODE203,'unsupported_C203_descriptor')
+ require(descriptor['source_policy_evidence']==descriptor['source'],'C203_policy_ref_must_equal_accepted_spec_ref')
+ spec=strict_json(verified_bytes(root,descriptor['source']));peer=strict_json(verified_bytes(root,descriptor['independent_review']))
+ policy=strict_json(verified_bytes(root,descriptor['source_policy_evidence']))
+ acceptance=spec.get('acceptance');require(isinstance(acceptance,dict)and acceptance.get('full_selected_family_accepted')is True and type(acceptance.get('criteria_count'))is int and acceptance['criteria_count']==12,'C203_accepted_metadata_required')
+ require(type(acceptance.get('full_family_numerator_increment'))is int and acceptance['full_family_numerator_increment']==1,'C203_single_selected_family_increment_required')
+ proof=spec.get('independent_full_selected_scope_peer')
+ require(isinstance(proof,dict)and proof==descriptor['independent_review']and acceptance.get('independent_full_scope_review')==proof,'C203_exact_full_peer_ref_not_bound')
+ metadata=spec.get('accepted_derivation');require(isinstance(metadata,dict)and metadata.get('kind')=='203_only_metadata_acceptance_of_unchanged_pending009_subject','C203_exact_accepted_derivation_required')
+ require(c203_pending_lineage(metadata,peer),'C203_nonmissing_typed_exact_pending009_lineage_required')
+ human=metadata.get('peer_subject_human')
+ require(isinstance(human,dict)and set(human)=={'file','bytes','sha256'}and type(human.get('bytes'))is int and human==C203_PENDING_HUMAN_REF and human==peer.get('subject_human'),'C203_nonmissing_typed_exact_original_human_ref_required')
+ require(metadata.get('independent_peer')==proof,'C203_peer_not_bound_to_original_subjects')
+ require(metadata.get('scope_rows_algorithm_matrix_epochs_unchanged')is True and metadata.get('old_FAIL_and_posthoc_registration_unchanged')is True and type(metadata.get('new_native_runs'))is int and metadata['new_native_runs']==0,'C203_accepted_epoch_scope_changed')
+ refs=spec.get('source_refs');require(isinstance(refs,list)and proof in refs,'C203_full_peer_missing_from_accepted_source_closure')
+ criteria=spec.get('criteria');require(isinstance(criteria,dict)and set(criteria)==CRITERIA203,'C203_exact_criteria_required')
+ for name,row in criteria.items():
+  require(isinstance(row,dict),'C203_typed_accepted_criterion_required');assessment=row.get('independent_assessment')
+  require(isinstance(assessment,dict)and set(assessment)=={'source','criterion','assessment'}and assessment['source']==proof and assessment['criterion']==name,'C203_criterion_independent_assessment_not_bound')
+  require(assessment['assessment']==peer.get('criteria_assessments',{}).get(name),'C203_criterion_assessment_differs_from_full_peer')
+ require(isinstance(descriptor['configuration_manifests'],list),'C203_typed_configuration_manifest_refs_required')
+ for item in descriptor['configuration_manifests']:verified_bytes(root,item)
+ return C203DefinitionDomains(spec,peer,policy,descriptor['configuration_manifests'])
+
+
+DOMAIN_HANDLERS={**DOMAIN_HANDLERS,(203,MODE203):c203_domains_from_descriptor}

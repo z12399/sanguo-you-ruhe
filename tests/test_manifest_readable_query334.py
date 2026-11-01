@@ -1,4 +1,4 @@
-"""Formal-purpose C8 regression. Execute only after root exact-copies sources/code."""
+"""Current C9 rebind of preserved C8 regression; old C8 evidence is not relabelled."""
 from copy import deepcopy
 from contextlib import redirect_stdout
 from hashlib import sha256
@@ -26,11 +26,11 @@ class Query8Tests(unittest.TestCase):
  def setUpClass(cls):
   cls.spec=json.loads((R/'models/prototype334-readable-spec-0433-v1.json').read_bytes())
   cls.peer=json.loads((R/'evidence/native-prototype334-full-selected-review-20261101.json').read_bytes())
-  cls.ledger=json.loads((R/'models/prototype-readable-acceptance-20261101-v8.json').read_bytes())
-  cls.binding=json.loads((R/'models/native-readable-query-bindings-20261101-v7.json').read_bytes())
+  cls.ledger=json.loads((R/'models/prototype-readable-acceptance-20261101-v9.json').read_bytes())
+  cls.binding=json.loads((R/'models/native-readable-query-bindings-20261101-v8.json').read_bytes())
   cls.manifests=[g['manifest']for g in cls.spec['scope']['manifests']]
   cls.catalogs=[GameCatalog(p['file'],repo_root=R)for p in cls.manifests]
-  cls.queries=[ApplicationQuery(c,R,'models/observed-player-inputs-bindings-20261101-v3.json')for c in cls.catalogs]
+  cls.queries=[ApplicationQuery(c,R,'models/observed-player-inputs-bindings-20261101-v4.json')for c in cls.catalogs]
   cls.original=[HistoricalReadableQuery(c,R,'models/native-readable-query-bindings-20261101-v6.json')for c in cls.catalogs]
   cls.original_provider=HistoricalProvider(R,json.loads((R/'models/observed-player-inputs-bindings-20261101-v2.json').read_bytes()))
 
@@ -43,11 +43,11 @@ class Query8Tests(unittest.TestCase):
   return {'schema_version':'1.1-readable-per-manifest','kind':'per_manifest_selected_definition_descriptor',**item}
 
  def test_counts253_256_eight_families_and_nine_original_subclauses(self):
-  for query,expected in zip(self.queries,(253,256)):
+  for query,expected in zip(self.queries,(281,283)):
    answer=query.query('prototype',334)
-   self.assertEqual(answer['source_resolution']['accepted_readable_family_count'],8)
+   self.assertEqual(answer['source_resolution']['accepted_readable_family_count'],9)
    self.assertEqual(answer['source_resolution']['applicable_accepted_readable_SkillID_count'],expected)
-   self.assertEqual(answer['source_resolution']['accepted_readable_SkillID_union_count'],256)
+   self.assertEqual(answer['source_resolution']['accepted_readable_SkillID_union_count'],284)
    self.assertEqual(answer['source_resolution']['native_subclause_count_unchanged'],9)
 
  def test_full_original_spec_and_each_four_IDs_in_both_manifests(self):
@@ -85,11 +85,14 @@ class Query8Tests(unittest.TestCase):
 
  def test_other117_families_shadow900_and_6300_versions_stay_separate(self):
   for catalog,query,rawprototype,prior in zip(self.catalogs,self.queries,('203','93'),self.original):
-   self.assertEqual(len(query.base.readable.families)-len(query.base.readable.accepted),117)
+   self.assertEqual(len(query.base.readable.families)-len(query.base.readable.accepted),116)
    self.assertEqual(catalog.skill(6300)['attributes']['Prototype'],rawprototype)
-   unknown=query.query('skill',6300)['result']['accepted_readable']
-   self.assertEqual(unknown,prior.query('skill',6300)['result']['accepted_readable'])
-   self.assertEqual(unknown['status'],'Unknown');self.assertIsNone(unknown['value'])
+   current=query.query('skill',6300)['result']['accepted_readable']
+   old=prior.query('skill',6300)['result']['accepted_readable']
+   self.assertEqual(old['status'],'Unknown');self.assertIsNone(old['value'])
+   if rawprototype=='203':self.assertEqual(current['prototype'],203)
+   else:
+    self.assertEqual(current,old);self.assertEqual(current['status'],'Unknown');self.assertIsNone(current['value'])
    self.assertEqual(catalog.skill(900)['attributes']['Prototype'],'58')
    self.assertEqual(query.query('prototype',93)['result']['status'],'Unknown')
    self.assertEqual(self.domain().skill(900,catalog.provenance['manifest_sha256'],domains.LIBRARY)['status'],'Unknown')

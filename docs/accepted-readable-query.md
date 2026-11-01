@@ -1,6 +1,8 @@
-# 完整選定規格：七族與精確來源查詢
+# 歷史C7：七族與精確來源查詢
 
-目前 default [readable bindings-v6](../models/native-readable-query-bindings-20261101-v6.json)固定綁[immutable ledger-v7](../models/prototype-readable-acceptance-20261101-v7.json)，最外[玩家輸入bindings-v2](../models/observed-player-inputs-bindings-20261101-v2.json)保留原338成本及限制來源。完整接受族為 **7／125**：40／55／62／64／206／207／240；其他118族保持Unknown，A–H整體仍0／8。
+目前九族來源與使用入口見[統一查詢](evidence-query.md)。本頁保留C7時期的來源／測試；舊outer-v2不適用目前完整Domain指紋。
+
+該C7時期 default [readable bindings-v6](../models/native-readable-query-bindings-20261101-v6.json)固定綁[immutable ledger-v7](../models/prototype-readable-acceptance-20261101-v7.json)，最外[玩家輸入bindings-v2](../models/observed-player-inputs-bindings-20261101-v2.json)保留原338成本及限制來源。完整接受族為 **7／125**：40／55／62／64／206／207／240；其他118族保持Unknown，A–H整體仍0／8。
 
 | 來源適用定義 | 原包manifest | 快取候選manifest |
 | --- | ---: | ---: |

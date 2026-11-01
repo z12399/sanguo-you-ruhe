@@ -1,4 +1,4 @@
-"""Pure C7 regression on actual accepted sources, no native execution."""
+"""Current C9 rebind of preserved C7 regression; prior results retain their original source epoch."""
 from copy import deepcopy
 from contextlib import redirect_stdout
 from hashlib import sha256
@@ -26,10 +26,10 @@ class Query7Tests(unittest.TestCase):
     def setUpClass(cls):
         cls.spec = json.loads((R / "models/prototype40-readable-spec-0433-v1.json").read_bytes())
         cls.peer = json.loads((R / "evidence/native-prototype40-full-selected-review-20261101.json").read_bytes())
-        cls.ledger = json.loads((R / "models/prototype-readable-acceptance-20261101-v7.json").read_bytes())
+        cls.ledger = json.loads((R / "models/prototype-readable-acceptance-20261101-v9.json").read_bytes())
         cls.manifests = [g["manifest"] for g in cls.spec["scope"]["manifests"]]
         cls.catalogs = [GameCatalog(p["file"], repo_root=R) for p in cls.manifests]
-        cls.queries = [ApplicationQuery(c, R, "models/observed-player-inputs-bindings-20261101-v2.json") for c in cls.catalogs]
+        cls.queries = [ApplicationQuery(c, R, "models/observed-player-inputs-bindings-20261101-v4.json") for c in cls.catalogs]
         cls.original = [HistoricalReadableQuery(c, R, "models/native-readable-query-bindings-20261101-v5.json") for c in cls.catalogs]
         cls.original_provider = HistoricalProvider(R, json.loads((R / "models/observed-player-inputs-bindings-20261101-v1.json").read_bytes()))
 
@@ -40,11 +40,11 @@ class Query7Tests(unittest.TestCase):
                                             self.manifests if manifests is None else manifests)
 
     def test_manifest_counts249_252_and_seven_families(self):
-        for query, expected in zip(self.queries, (249, 252)):
+        for query, expected in zip(self.queries, (281, 283)):
             result = query.query("prototype", 40)
-            self.assertEqual(result["source_resolution"]["accepted_readable_family_count"], 7)
+            self.assertEqual(result["source_resolution"]["accepted_readable_family_count"], 9)
             self.assertEqual(result["source_resolution"]["applicable_accepted_readable_SkillID_count"], expected)
-            self.assertEqual(result["source_resolution"]["accepted_readable_SkillID_union_count"], 252)
+            self.assertEqual(result["source_resolution"]["accepted_readable_SkillID_union_count"], 284)
             self.assertEqual(result["source_resolution"]["native_subclause_count_unchanged"], 9)
 
     def test_full_raw_spec_and_71_individual_IDs_in_both_versions(self):
@@ -84,7 +84,7 @@ class Query7Tests(unittest.TestCase):
             self.assertEqual(query.query("skill", 738)["result"]["accepted_readable"]["prototype"], 62)
             self.assertEqual(domain.skill(900, cat.provenance["manifest_sha256"], domains.LIBRARY)["status"], "Unknown")
             self.assertEqual(query.query("prototype", 93)["result"]["status"], "Unknown")
-            self.assertEqual(len(query.base.readable.families) - len(query.base.readable.accepted), 118)
+            self.assertEqual(len(query.base.readable.families) - len(query.base.readable.accepted), 116)
 
     def test_third_manifest_and_ELF_are_not_inherited(self):
         d = self.domain()
