@@ -300,3 +300,9 @@ Story4 baseline的scene_node_budget_exceeded、root漏state host失敗、原resu
 [原snapshot](../evidence/live-daily-boss-cache-and-normal-limits-20261101.json)與[獨立savedpeer](../evidence/native-daily-boss-cache-saved-review-20261101.json)保存cached1000／40及normal12列各40、754nodes／4016reads58066B／closed9.719754秒。reader的9fn／3GOT／6anchors、原14pure與source-build失敗全文以[白名單archive](../evidence/native-daily-boss-cache-sourcearchive-20261101.json)保存；舊readiness與授權明示projection，不冒exactalias或直接看私圖。
 
 當頁未開始／剩10／40限制／灰色trialchallenge由root UI摘要提供；不把倒數當已驗clock，也不把cached1000當active。80屬原callback正常normal路徑條件推導，B/G/C不加；[整合](../evidence/full-model-daily-boss-cache-source-integration-20261101.json)列正式存放與未閉合模式輸入。
+
+## GuildBoss當頁一次唯讀來源（2026-11-01）
+
+[原snapshot](../evidence/live-guild-boss-cache-and-guild-limits-20261101.json)與[獨立savedpeer](../evidence/native-guild-boss-cache-saved-review-20261101.json)保存cached1101／40、guild兩列1100／1101各40、719nodes／3820reads55698B及closed9.099556秒。[sourcearchive](../evidence/native-guild-boss-cache-sourcearchive-20261101.json)以40個exactUTF8來源保真vptr／selector／第二vector、reader／prereg、原16作者與16獨立pure和準備失敗時期；rootauth安全projection明示非原私圖。
+
+UI GuildConfig與原battle normalcallback不混一，沒有從表40推80或active／callback-time／server來源；[提升peer](../evidence/native-guild-boss-cache-promotion-review-20261101.json)只查4asset／40RT／分期及metadata，不冒重審自身舊readiness。B3／972／boss0／20／群0及C9／125與G不升，見[整合](../evidence/full-model-guild-boss-cache-source-integration-20261101.json)。

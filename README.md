@@ -129,3 +129,5 @@ python -m unittest discover -s tests -v
 [Story3／4兩個新接受案例](docs/native-story34-source-acceptance.md)已按事前發布算法完成38raw、原UI初始化／8卡42技能與整CP；逐關底帳v2為3／972，未推廣整群或完整G。兩場實際次數各耗1；體力淨值含被動恢復，實扣保持未知。
 
 [魔王當頁來源](docs/native-daily-boss-cache-source.md)補到cached1000／40與normal12列各40；當頁未開放試打／挑戰，沒有新戰或支出。cache可能是下一期，未升active／callback／server，80只作條件推導；B3／972、boss0／20及完整0／8保持。
+
+[軍團邪神當頁來源](docs/native-guild-boss-cache-source.md)另取得cached1101／40與guild1100／1101各40。它的UI設定來源與戰鬥callback的normal來源分開；沒有由cache推active／callback／server或80，boss主分子仍0／20。

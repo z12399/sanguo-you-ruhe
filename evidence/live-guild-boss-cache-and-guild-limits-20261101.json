@@ -1,0 +1,70 @@
+{
+  "kind": "root_invoked_read_only_GuildBoss_cache_source",
+  "status": "completed",
+  "started_at_utc": "2026-11-01T03:10:52.640205+00:00",
+  "finished_at_utc": "2026-11-01T03:11:01.739761+00:00",
+  "snapshot": {
+    "kind": "read_only_GuildBoss_cached_ID_and_guild_ID_limit_snapshot",
+    "status": "completed",
+    "sources": {
+      "decoder_sha256": "f65143e34c9e03461e0a4ad006155211b8acf9c45cf5ed8bd6160e80817636f1",
+      "layout_sha256": "07267a56bdc5ed92e917af3322a1c6bb169a18ed689fe76aaf3d0aa08453efb0",
+      "shared_reader_sha256": "03d4d20845f6200f3739810f21732f67d8449882e381ef0e0f28fff84858b313"
+    },
+    "scope": "Unique rooted GuildBossLayer cache and guild table ID/limit projection only; no visibility/topmost/active/event/callback/server selection assertion.",
+    "consistency": {
+      "method": "all_observed_data_regions_second_read_and_selected_code_before_after",
+      "atomic": false,
+      "stable": true,
+      "retries": 0
+    },
+    "privacy": {
+      "names_or_UIDs_read": false,
+      "raw_dynamic_addresses_or_private_bytehash_public": false
+    },
+    "scene_nodes": 719,
+    "state": {
+      "cached_UI_BossShowInfo": {
+        "id": 1101,
+        "limitTurn": 40
+      },
+      "guild_manager_ID_limit_rows": [
+        {
+          "id": 1100,
+          "limitTurn": 40
+        },
+        {
+          "id": 1101,
+          "limitTurn": 40
+        }
+      ],
+      "guild_row_count": 2,
+      "cached_source_may_be_now_or_next": true,
+      "cached_entry_time_unknown": true,
+      "active_boss_ID_verified": null,
+      "callback_time_selector_ID_verified": null,
+      "server_selected_ID_verified": null,
+      "whole_XML_profile_or_effective_searchpath_verified": false,
+      "battle_callback_normal_selector_not_bound": true,
+      "strategy_gate_mode_request_and_full_response_bound": false
+    },
+    "reads": {
+      "calls": 3820,
+      "bytes": 55698
+    }
+  },
+  "collector_sha256": "4fdb6ed6c0a518021e91acd1cee89acc724361274e7de96db73fc67f3f454a6f",
+  "transport": {
+    "requests": 3820,
+    "requested_bytes": 55698,
+    "closed": true,
+    "transport": "fixed_local_ADB_server_raw_exec_SGR1",
+    "host_source_sha256": "ab834ea7d27875f9be953e768722816a0bda1e3799b31ff1614ffecc28b45ac6",
+    "remote_helper_verified_before_session": true,
+    "helper_sha256": "af71bcbd11d40d4d765a26524bef197c639657ed8126c46b9075715e23d321b1",
+    "per_request_deadline_seconds": 20.0
+  },
+  "original_UID_or_process_address_or_private_file_hash_public": false,
+  "native_getter_clock_or_UI_action_performed": false,
+  "callback_or_server_selector_verified": null
+}

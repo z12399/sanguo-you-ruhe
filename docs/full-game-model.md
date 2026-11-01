@@ -415,3 +415,9 @@ boss／mode0／20、群推廣0、接受群0／25、server軸0、C7／125、G與A
 [一次唯讀來源](native-daily-boss-cache-source.md)已找到活動離屏的魔王入侵tab，實讀唯一有根DailyBossLayer cached ID1000／limit40與normal12有序ID逐列40。4016次／58066B、754節點、全部data二讀及code前後hash相同，helper關閉；獨立saved審核沒有重capture或直接看私人圖。
 
 當頁活動尚未開始、試打／挑戰灰，未開新戰或支出。cached可能是next，active／callback-time／server selector仍Unknown；80僅原callback正常取所觀察normal列時的條件推導，非liveLogic讀值，也不消除mode／兵法gate／敵方finalCard與tuple需求。本批只補B的必要來源字段，逐關3／972、boss0／20、群0／25、C9／125及G／A–H0／8保持，後續另查軍團頁，見[整合](../evidence/full-model-daily-boss-cache-source-integration-20261101.json)。
+
+### 2026-11-01 軍團邪神當頁快取與guild兩列
+
+[Guild一次唯讀來源](native-guild-boss-cache-source.md)取得cached1101／40及guild第二vector的1100／1101逐40，719節點、3820讀／55698B、雙讀與code前後一致，helper閉合。獨立來源READY、實際saved及提升metadata審核分期；原作者16pure及獨立16pure各留原時期，這批不重跑。
+
+真GuildLayer／GOT／cache偏移另有完整來源，不沿Daily猜；UI走GuildConfig選取／guild表，原戰鬥callback另有normal來源，故不從UI cache推active／callback／server ID或80。只補必要欄位；當頁未開放挑戰／試打，無新戰或支出。B逐關3／972、boss0／20、群0／25、C9／125、G／A–H0／8及query不變，後續真開戰仍須mode／tuple／BP／Card／兵法／RNG等投影，見[整合](../evidence/full-model-guild-boss-cache-source-integration-20261101.json)。

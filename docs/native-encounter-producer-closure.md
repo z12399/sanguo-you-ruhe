@@ -40,3 +40,7 @@
 ## 必要欄位子域：DailyBoss快取與normal限制
 
 [當頁source](native-daily-boss-cache-source.md)提供cached1000／40與normal12列逐40，但cache可能next，沒有active／callback／server接受或整場投影。正常callback支援域80是條件推導，初始化tuple／mode／strategy gate／實收敵Card未由此補齊，所以boss主分子仍0／20；逐關3／972與群0／25保持。
+
+## 必要欄位子域：GuildBoss快取與guild限制
+
+[Guild當頁](native-guild-boss-cache-source.md)已讀cached1101／40及guild兩列各40；UI真正Guild selector與戰鬥normal callback來源另列，尚未取得真response／tuple／mode／兵法gate。讀cache不代表該boss active，也不由40推80或接受模式：B逐關3／972、boss0／20、群0／25保持。
