@@ -1,0 +1,187 @@
+{
+  "kind": "P43_formula_literal_and_typed_scope_candidate",
+  "spec_source": {
+    "file": "outputs/boss-prototype43-complete-source-author-20261102/prototype43-readable-spec-source002.public.json",
+    "bytes": 64512,
+    "sha256": "52c2ac4841c4c2a9879b8508d6cb400ec5d9f56a36c1ccaddd789b5da50c61ea"
+  },
+  "fixture": {
+    "file": "outputs/boss-prototype43-probe-design-peer-20261102/successor008/fixture001.json",
+    "bytes": 302246,
+    "sha256": "aa08e51cac97abae671767bd3a20300728be4ed978dbc955fe69b2319bec23c7"
+  },
+  "formula_contracts": {
+    "flat": {
+      "source_PCs": [
+        "9ea384..9ea390"
+      ],
+      "expression": "q0=FCVTZS_W32(SCVTF_F32(signed32(p1)))",
+      "selected_reduction": "All flat p1 are positive40..500000 <2^24, exactly representable; q0=p1 for all227 literals. Not a removal of later MUL/ADDW limits."
+    },
+    "percent_AT": {
+      "source_PCs": [
+        "9ea354..9ea390"
+      ],
+      "expression": "B=signed32(caster.getAttackBase()); b=SCVTF_F32(B); p=SCVTF_F32(signed32(p1)); r=FDIV_F32(p,F32(100)); v=FMUL_F32(r,b); q0=FCVTZS_W32(v)",
+      "selected_reduction": "All p1 integer12..250 are exact SCVTF inputs. Base conversion, division, multiplication retain their separate guest binary32 rounding; no Python integer or rational replacement."
+    },
+    "percent_HP": {
+      "source_PCs": [
+        "9ea33c..9ea350",
+        "9ea360..9ea390"
+      ],
+      "expression": "B=signed32(caster.getHPBase()); b=SCVTF_F32(B); p=SCVTF_F32(signed32(p1)); r=FDIV_F32(p,F32(100)); v=FMUL_F32(r,b); q0=FCVTZS_W32(v)",
+      "selected_reduction": "Same numeric contract with HPBase, not max/current. All p1 are exact SCVTF inputs; base and every FP step remain explicit."
+    },
+    "optional_star": {
+      "source_PCs": [
+        "9ea394..9ea3a8"
+      ],
+      "expression": "q=W32(q0*signed32(conditionStars)) iff Config.condition_list_size!=0 and skill.byte21!=0; else q=q0",
+      "selected_reduction": "Only3256..3260: p1=300/350/400/500/600, flat HP self, a77. Native direct witnesses1/3/first1/first5 map through3256; other literals substitute p1 after FCVTZS. No generic unlimited star integer or fallback-star acceptance."
+    },
+    "AT_writer": {
+      "source_PCs": [
+        "9de938..9de948"
+      ],
+      "expression": "s=W32(target.storedAT+q); storedAT=(s<0?0:s). AttackBase/temporary not written.",
+      "side_effect_scope": "ADDW/BIC full five-instruction function; no damage/heal dispatcher. Signed wrap and clamp remain in contract even though parent58 mostly exercised nonoverflow."
+    },
+    "HP_writer": {
+      "source_PCs": [
+        "9de94c..9de9b0"
+      ],
+      "expression": "newMax=W32(oldMax+q). If q>=1: current=W32(oldCurrent+q), no sign clamp. Else: if newMax<=0 set max/current0, else clamp current to max only when current>newMax; if q<0 and state2, tail-call receiveDamage(0).",
+      "side_effect_scope": "HPBase is untouched. q=0 is not universally noop; positive q may ADDW-wrap max/current negative. Not receiveHeal and not over-heal accounting."
+    }
+  },
+  "numeric_scope": {
+    "input_words": "p1..p5, base getter, condition star aggregate, MUL and writer ADD are32-bit; mathematical signed value uses sign extension, W32 wrap means modulo2^32 then signed reinterpretation.",
+    "FCVTZS_finite_safe_domain": "For finite v with -2^31<=v<2^31, FCVTZS_W32 truncates toward0. Nonfinite/out-of-range results/FPSR/FPCR policies have not been accepted by this reduction.",
+    "sufficient_bound_not_new_natural_scope": "All selected ratios<=2.5; |B|<=2^24 is a sufficient finite/in-range bound for q0. It does not make every result exact or restrict all game/server base values to this bound.",
+    "flat_exactness": "P1<=500000, so flat SCVTF/FCVTZS is exact independently of ordinary rounding-mode differences; later star MUL/target ADDW remain separate.",
+    "FPCR": "No FPCR change/read or arbitrary server-value acceptance performed. Existing native finite witnesses constrain their own execution epochs only.",
+    "base_temporality": "The caster base is read once before target selection, without asserting no other caller can ever change base.",
+    "quantity": "q request, writer W32 stores, current/max/base/temp and whole-battle metrics retain distinct meanings."
+  },
+  "profile_summary": [
+    {
+      "profile": "packaged",
+      "rows": 277,
+      "flat": 227,
+      "proportional": 50,
+      "exact_subjects": 27,
+      "source_substitutions": 250,
+      "forms": {
+        "p2_0_p3_1_p5_0": 65,
+        "p2_0_p3_0_p5_1": 29,
+        "p2_1_p3_1_p5_0": 28,
+        "p2_1_p3_0_p5_0": 16,
+        "p2_0_p3_0_p5_0": 33,
+        "p2_0_p3_1_p5_1": 75,
+        "p2_1_p3_0_p5_1": 6,
+        "p2_0_p3_0_p5_2": 15,
+        "p2_0_p3_1_p5_2": 10
+      },
+      "conditions": {
+        "<empty>": 214,
+        "a25": 5,
+        "c1": 5,
+        "a28,a121": 3,
+        "d3": 1,
+        "a639": 1,
+        "c3": 1,
+        "b3": 6,
+        "c2": 6,
+        "a31": 5,
+        "a11,a12,a13,a14": 5,
+        "a30": 5,
+        "a77": 5,
+        "c4": 5,
+        "d2": 5,
+        "b5": 5
+      }
+    },
+    {
+      "profile": "runtime",
+      "rows": 277,
+      "flat": 227,
+      "proportional": 50,
+      "exact_subjects": 27,
+      "source_substitutions": 250,
+      "forms": {
+        "p2_0_p3_1_p5_0": 65,
+        "p2_0_p3_0_p5_1": 29,
+        "p2_1_p3_1_p5_0": 28,
+        "p2_1_p3_0_p5_0": 16,
+        "p2_0_p3_0_p5_0": 33,
+        "p2_0_p3_1_p5_1": 75,
+        "p2_1_p3_0_p5_1": 6,
+        "p2_0_p3_0_p5_2": 15,
+        "p2_0_p3_1_p5_2": 10
+      },
+      "conditions": {
+        "<empty>": 214,
+        "a25": 5,
+        "c1": 5,
+        "a28,a121": 3,
+        "d3": 1,
+        "a639": 1,
+        "c3": 1,
+        "b3": 6,
+        "c2": 6,
+        "a31": 5,
+        "a11,a12,a13,a14": 5,
+        "a30": 5,
+        "a77": 5,
+        "c4": 5,
+        "d2": 5,
+        "b5": 5
+      }
+    }
+  ],
+  "literal_maps": [
+    {
+      "file": "outputs/boss-prototype43-clause-reduction-peer-20261102/literal-map-packaged001.public.json",
+      "bytes": 219360,
+      "sha256": "bb21ce21f176fde1525630484e506e97129c4aaad5d72ce143d120bd2f57c6f0"
+    },
+    {
+      "file": "outputs/boss-prototype43-clause-reduction-peer-20261102/literal-map-runtime001.public.json",
+      "bytes": 219378,
+      "sha256": "40a20371c67814f7fbb9255e011e83d734b77461297315b8d14493752bae8c92"
+    }
+  ],
+  "shared_clause_reuse": {
+    "file": "outputs/boss-prototype43-clause-reduction-peer-20261102/shared-clause-reuse001.public.json",
+    "bytes": 14819,
+    "sha256": "4447a7cb431c0680c24c1b5e813eb9902d9246df97e15b40b9fb2af93eb6414a"
+  },
+  "accepted_dynamic_parents": {
+    "runtime": {
+      "file": "outputs/boss-prototype43-actual-independent-20261102/runtime008-actual-review003.public.json",
+      "bytes": 11361,
+      "sha256": "7721fc11e5d60872a525d3d701a5589fc1aeb2cc5012fe4d1b48e191fcce309a"
+    },
+    "packaged": {
+      "file": "outputs/boss-prototype43-actual-independent-20261102/packaged008-actual-review001.public.json",
+      "bytes": 12530,
+      "sha256": "fc9d0a8729d4316bc50139e63418328dd6f4423cd92bf3dcb89a1af95da4771a"
+    }
+  },
+  "full_C43_family_accepted": false,
+  "reader_failures_preserved": [
+    "First read guessed all-definitions001.public.json; actual original is definitions001.public.json. Read-only error, no input altered.",
+    "An rg operand guessed prototype62-readable-spec directory; actual model points to haste-possession-family. Its selector scope was read and not reused as P43 field RNG.",
+    "Exploratory raw XML projection used Type/MaxStar and returned null; actual original keys type/maxstar were subsequently read directly; null was never treated as game value."
+  ],
+  "operations": {
+    "ELF": 0,
+    "VM": 0,
+    "native": 0,
+    "formal": 0,
+    "Git": 0,
+    "C008_changes": 0,
+    "500_501_502_package_changes": 0
+  }
+}

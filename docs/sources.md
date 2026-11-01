@@ -361,3 +361,8 @@ Story4 baseline的scene_node_budget_exceeded、root漏state host失敗、原resu
 [原snapshot](../evidence/live-guild-boss-cache-and-guild-limits-20261101.json)與[獨立savedpeer](../evidence/native-guild-boss-cache-saved-review-20261101.json)保存cached1101／40、guild兩列1100／1101各40、719nodes／3820reads55698B及closed9.099556秒。[sourcearchive](../evidence/native-guild-boss-cache-sourcearchive-20261101.json)以40個exactUTF8來源保真vptr／selector／第二vector、reader／prereg、原16作者與16獨立pure和準備失敗時期；rootauth安全projection明示非原私圖。
 
 UI GuildConfig與原battle normalcallback不混一，沒有從表40推80或active／callback-time／server來源；[提升peer](../evidence/native-guild-boss-cache-promotion-review-20261101.json)只查4asset／40RT／分期及metadata，不冒重審自身舊readiness。B3／972／boss0／20／群0及C9／125與G不升，見[整合](../evidence/full-model-guild-boss-cache-source-integration-20261101.json)。
+
+
+## P43雙版有界原生結果與未接受大值域（2026-11-02）
+
+[人讀機制與接受邊界](native-prototype43-bounded-results.md)連到兩版各277完整定義、九形態、原始10欄可逆資料與150檔原source閉包。008兩版各58 API＋1自然終局main及完整coldCP，009另各12條件API main／整CP；獨立actual及root保存bytes核對分域，原pending／failed時點不回寫。[有界接受層](../models/prototype43-bounded-acceptance-20261102-v1.json)明示完整C43=false，真Card567／Skill1268的2.5B大值轉整數與FPCR仍Unknown。原件、失敗及完整journal共953檔逐entryZIP回讀保留本機；Git只收來源／結果／索引。本批0登入、ADB、Computer Use及新挑戰；依#11不再開C43 native epoch，C11／125、正式0／14、條件14／14及A–H0／8不變。

@@ -1,0 +1,1531 @@
+{
+  "kind": "P43_selected_condition_source_grammar",
+  "schema_version": 1,
+  "date": "2026-11-02",
+  "status": "SOURCED_STATIC_NOT_FULL_FAMILY_NATIVE_ACCEPTANCE",
+  "prototype": 43,
+  "full_spec_accepted": false,
+  "platform": "Google international Android 0.43.3/102; packaged and frozen runtime candidate remain separate",
+  "native_ELF_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "ELF_read_this_batch": false,
+  "source_boundary": {
+    "old_complete_functions": 45,
+    "new_complete_functions": 8,
+    "prior_source_QA_not_rerun": {
+      "complete_rows_and_roster": 2462,
+      "old_45_functions": 251
+    },
+    "new_indexes": [
+      {
+        "file": "outputs/boss-prototype43-complete-source-author-20261102/condition-source-index001.public.json",
+        "bytes": 1930,
+        "sha256": "e62bee8ec3c5b7960957952787f2e6d50f82a334bb1e5ecfdda49a92fb67d5c7"
+      },
+      {
+        "file": "outputs/boss-prototype43-complete-source-author-20261102/condition-source-index002.public.json",
+        "bytes": 2773,
+        "sha256": "39ff8220ff5b64c57d8e2d4faf148ef6a1bf9e0bd897193b2675d0d25983adc0"
+      }
+    ],
+    "existing_static_observations": {
+      "source": {
+        "file": "evidence/native-mechanics-complete-0433-20261031.json",
+        "bytes": 423697,
+        "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+      },
+      "IDs": [
+        "native-complete:condition_parser",
+        "native-complete:condition_membership",
+        "native-complete:condition_wildcard",
+        "native-complete:factory_common_fields"
+      ]
+    }
+  },
+  "profiles": [
+    {
+      "profile": "packaged",
+      "manifest": {
+        "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+        "bytes": 19777,
+        "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+      },
+      "selected_skill_ids": [
+        166,
+        167,
+        168,
+        169,
+        170,
+        362,
+        363,
+        364,
+        365,
+        366,
+        387,
+        388,
+        389,
+        390,
+        391,
+        656,
+        657,
+        658,
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        848,
+        849,
+        850,
+        851,
+        852,
+        1015,
+        1037,
+        1061,
+        1074,
+        1127,
+        1128,
+        1129,
+        1130,
+        1131,
+        1239,
+        1240,
+        1241,
+        1265,
+        1266,
+        1267,
+        1268,
+        1329,
+        1419,
+        1424,
+        1425,
+        1426,
+        1427,
+        1428,
+        1471,
+        1472,
+        1473,
+        1474,
+        1496,
+        1497,
+        1498,
+        1499,
+        1530,
+        1544,
+        1555,
+        1556,
+        1558,
+        1560,
+        1561,
+        1562,
+        1563,
+        1564,
+        1580,
+        1581,
+        1582,
+        1583,
+        1584,
+        1596,
+        1597,
+        1598,
+        1599,
+        1600,
+        1627,
+        1628,
+        1629,
+        1630,
+        1631,
+        1676,
+        1677,
+        1678,
+        1679,
+        1680,
+        1839,
+        1840,
+        1936,
+        1939,
+        2612,
+        2613,
+        2614,
+        2615,
+        2634,
+        2635,
+        2636,
+        2637,
+        2638,
+        2724,
+        2725,
+        2726,
+        2727,
+        2728,
+        2914,
+        2915,
+        2916,
+        2917,
+        2918,
+        2953,
+        2320,
+        2321,
+        2322,
+        2323,
+        2324,
+        2364,
+        2365,
+        2366,
+        2367,
+        2368,
+        2369,
+        2370,
+        2371,
+        2372,
+        2373,
+        2388,
+        2389,
+        2449,
+        2213,
+        2240,
+        2280,
+        2521,
+        2529,
+        3181,
+        3182,
+        3183,
+        3184,
+        3185,
+        3186,
+        3187,
+        3188,
+        3189,
+        3190,
+        3196,
+        3197,
+        3198,
+        3199,
+        3200,
+        3256,
+        3257,
+        3258,
+        3259,
+        3260,
+        3338,
+        3339,
+        3340,
+        3341,
+        3342,
+        3394,
+        3395,
+        3396,
+        3397,
+        3398,
+        3537,
+        3538,
+        3539,
+        3540,
+        3541,
+        3542,
+        3543,
+        3544,
+        3545,
+        3546,
+        3562,
+        3563,
+        3564,
+        3565,
+        3566,
+        3612,
+        3613,
+        3614,
+        3615,
+        3616,
+        3692,
+        3693,
+        3694,
+        3695,
+        3696,
+        3707,
+        3708,
+        3709,
+        3710,
+        3711,
+        3732,
+        3733,
+        3734,
+        3735,
+        3736,
+        3796,
+        3797,
+        3798,
+        3799,
+        3800,
+        3836,
+        3837,
+        3838,
+        3839,
+        3840,
+        3866,
+        3867,
+        3868,
+        3869,
+        3870,
+        3901,
+        3902,
+        3903,
+        3904,
+        3905,
+        3906,
+        3907,
+        3908,
+        3909,
+        3910,
+        3911,
+        3912,
+        3913,
+        3914,
+        3915,
+        3961,
+        3962,
+        3963,
+        3964,
+        3965,
+        3966,
+        3967,
+        3968,
+        3969,
+        3970,
+        4001,
+        4002,
+        4003,
+        4004,
+        4005,
+        4006,
+        4007,
+        4008,
+        4009,
+        4010,
+        4021,
+        4022,
+        4023,
+        4024,
+        4025,
+        4071,
+        4072,
+        4073,
+        4074,
+        4075,
+        4091,
+        4092,
+        4093,
+        4094,
+        4095,
+        4146,
+        4147,
+        4148,
+        4149,
+        4150,
+        7019,
+        7043,
+        8012
+      ],
+      "selected_count": 277,
+      "raw_selected_rows_unchanged": {
+        "file": "outputs/boss-prototype43-source-map-20261101/local-data/rows-packaged.full.json",
+        "bytes": 547853,
+        "sha256": "9a417cedc72e7f2846c8b1d9948e8996e16f79e91ffaafb284fdb7e0c33b408e"
+      },
+      "reversible_complete_rows_gzip": {
+        "file": "outputs/boss-prototype43-source-map-20261101/local-data/rows-packaged.full.json.gz",
+        "bytes": 12428,
+        "sha256": "20bc0e6d7e2d0eaf1062b42752ae9aca46bc50e646b05a3584a4258dac445d11"
+      }
+    },
+    {
+      "profile": "runtime_candidate",
+      "manifest": {
+        "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+        "bytes": 31908,
+        "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+      },
+      "selected_skill_ids": [
+        166,
+        167,
+        168,
+        169,
+        170,
+        362,
+        363,
+        364,
+        365,
+        366,
+        387,
+        388,
+        389,
+        390,
+        391,
+        656,
+        657,
+        658,
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        848,
+        849,
+        850,
+        851,
+        852,
+        1015,
+        1037,
+        1061,
+        1074,
+        1127,
+        1128,
+        1129,
+        1130,
+        1131,
+        1239,
+        1240,
+        1241,
+        1265,
+        1266,
+        1267,
+        1268,
+        1329,
+        1419,
+        1424,
+        1425,
+        1426,
+        1427,
+        1428,
+        1471,
+        1472,
+        1473,
+        1474,
+        1496,
+        1497,
+        1498,
+        1499,
+        1530,
+        1544,
+        1555,
+        1556,
+        1558,
+        1560,
+        1561,
+        1562,
+        1563,
+        1564,
+        1580,
+        1581,
+        1582,
+        1583,
+        1584,
+        1596,
+        1597,
+        1598,
+        1599,
+        1600,
+        1627,
+        1628,
+        1629,
+        1630,
+        1631,
+        1676,
+        1677,
+        1678,
+        1679,
+        1680,
+        1839,
+        1840,
+        1936,
+        1939,
+        2612,
+        2613,
+        2614,
+        2615,
+        2634,
+        2635,
+        2636,
+        2637,
+        2638,
+        2724,
+        2725,
+        2726,
+        2727,
+        2728,
+        2914,
+        2915,
+        2916,
+        2917,
+        2918,
+        2953,
+        2320,
+        2321,
+        2322,
+        2323,
+        2324,
+        2364,
+        2365,
+        2366,
+        2367,
+        2368,
+        2369,
+        2370,
+        2371,
+        2372,
+        2373,
+        2388,
+        2389,
+        2449,
+        2213,
+        2240,
+        2280,
+        2521,
+        2529,
+        3181,
+        3182,
+        3183,
+        3184,
+        3185,
+        3186,
+        3187,
+        3188,
+        3189,
+        3190,
+        3196,
+        3197,
+        3198,
+        3199,
+        3200,
+        3256,
+        3257,
+        3258,
+        3259,
+        3260,
+        3338,
+        3339,
+        3340,
+        3341,
+        3342,
+        3394,
+        3395,
+        3396,
+        3397,
+        3398,
+        3537,
+        3538,
+        3539,
+        3540,
+        3541,
+        3542,
+        3543,
+        3544,
+        3545,
+        3546,
+        3562,
+        3563,
+        3564,
+        3565,
+        3566,
+        3612,
+        3613,
+        3614,
+        3615,
+        3616,
+        3692,
+        3693,
+        3694,
+        3695,
+        3696,
+        3707,
+        3708,
+        3709,
+        3710,
+        3711,
+        3732,
+        3733,
+        3734,
+        3735,
+        3736,
+        3796,
+        3797,
+        3798,
+        3799,
+        3800,
+        3836,
+        3837,
+        3838,
+        3839,
+        3840,
+        3866,
+        3867,
+        3868,
+        3869,
+        3870,
+        3901,
+        3902,
+        3903,
+        3904,
+        3905,
+        3906,
+        3907,
+        3908,
+        3909,
+        3910,
+        3911,
+        3912,
+        3913,
+        3914,
+        3915,
+        3961,
+        3962,
+        3963,
+        3964,
+        3965,
+        3966,
+        3967,
+        3968,
+        3969,
+        3970,
+        4001,
+        4002,
+        4003,
+        4004,
+        4005,
+        4006,
+        4007,
+        4008,
+        4009,
+        4010,
+        4021,
+        4022,
+        4023,
+        4024,
+        4025,
+        4071,
+        4072,
+        4073,
+        4074,
+        4075,
+        4091,
+        4092,
+        4093,
+        4094,
+        4095,
+        4146,
+        4147,
+        4148,
+        4149,
+        4150,
+        7019,
+        7043,
+        8012
+      ],
+      "selected_count": 277,
+      "raw_selected_rows_unchanged": {
+        "file": "outputs/boss-prototype43-source-map-20261101/local-data/rows-runtime_candidate.full.json",
+        "bytes": 547873,
+        "sha256": "68b2516844de7870754b140a88ac344e8eb7a9cc989dcc31874030b6bb1d6b45"
+      },
+      "reversible_complete_rows_gzip": {
+        "file": "outputs/boss-prototype43-source-map-20261101/local-data/rows-runtime_candidate.full.json.gz",
+        "bytes": 12449,
+        "sha256": "55535ac0cfb17393a7f883d3391270764a6e2395090a32eb1681555056bddc51"
+      }
+    }
+  ],
+  "selected_condition_groups": [
+    {
+      "raw": "",
+      "count_each_manifest": 214,
+      "selected_skill_ids": [
+        166,
+        167,
+        168,
+        169,
+        170,
+        656,
+        657,
+        658,
+        693,
+        694,
+        695,
+        696,
+        697,
+        848,
+        849,
+        850,
+        851,
+        852,
+        1015,
+        1074,
+        1127,
+        1128,
+        1129,
+        1130,
+        1131,
+        1239,
+        1240,
+        1241,
+        1265,
+        1266,
+        1267,
+        1268,
+        1419,
+        1424,
+        1425,
+        1426,
+        1427,
+        1428,
+        1471,
+        1472,
+        1473,
+        1474,
+        1496,
+        1497,
+        1498,
+        1499,
+        1530,
+        1544,
+        1558,
+        1560,
+        1561,
+        1562,
+        1563,
+        1564,
+        1580,
+        1581,
+        1582,
+        1583,
+        1584,
+        1627,
+        1628,
+        1629,
+        1630,
+        1631,
+        1839,
+        1840,
+        1936,
+        1939,
+        2612,
+        2613,
+        2614,
+        2615,
+        2634,
+        2635,
+        2636,
+        2637,
+        2638,
+        2724,
+        2725,
+        2726,
+        2727,
+        2728,
+        2914,
+        2915,
+        2916,
+        2917,
+        2918,
+        2953,
+        2320,
+        2321,
+        2322,
+        2323,
+        2324,
+        2364,
+        2365,
+        2366,
+        2367,
+        2368,
+        2369,
+        2370,
+        2371,
+        2372,
+        2373,
+        2388,
+        2389,
+        2449,
+        2213,
+        2240,
+        2280,
+        2521,
+        2529,
+        3181,
+        3182,
+        3183,
+        3184,
+        3185,
+        3196,
+        3197,
+        3198,
+        3199,
+        3200,
+        3338,
+        3339,
+        3340,
+        3341,
+        3342,
+        3394,
+        3395,
+        3396,
+        3397,
+        3398,
+        3537,
+        3538,
+        3539,
+        3540,
+        3541,
+        3542,
+        3543,
+        3544,
+        3545,
+        3546,
+        3562,
+        3563,
+        3564,
+        3565,
+        3566,
+        3612,
+        3613,
+        3614,
+        3615,
+        3616,
+        3692,
+        3693,
+        3694,
+        3695,
+        3696,
+        3707,
+        3708,
+        3709,
+        3710,
+        3711,
+        3732,
+        3733,
+        3734,
+        3735,
+        3736,
+        3796,
+        3797,
+        3798,
+        3799,
+        3800,
+        3836,
+        3837,
+        3838,
+        3839,
+        3840,
+        3866,
+        3867,
+        3868,
+        3869,
+        3870,
+        4001,
+        4002,
+        4003,
+        4004,
+        4005,
+        4006,
+        4007,
+        4008,
+        4009,
+        4010,
+        4021,
+        4022,
+        4023,
+        4024,
+        4025,
+        4071,
+        4072,
+        4073,
+        4074,
+        4075,
+        4091,
+        4092,
+        4093,
+        4094,
+        4095,
+        4146,
+        4147,
+        4148,
+        4149,
+        4150,
+        7019,
+        7043,
+        8012
+      ],
+      "ordered_clauses": [],
+      "same_raw_in_both_profiles": true
+    },
+    {
+      "raw": "a25",
+      "count_each_manifest": 5,
+      "selected_skill_ids": [
+        362,
+        363,
+        364,
+        365,
+        366
+      ],
+      "ordered_clauses": [
+        {
+          "kind": "a",
+          "value": 25
+        }
+      ],
+      "same_raw_in_both_profiles": true
+    },
+    {
+      "raw": "c1",
+      "count_each_manifest": 5,
+      "selected_skill_ids": [
+        387,
+        388,
+        389,
+        390,
+        391
+      ],
+      "ordered_clauses": [
+        {
+          "kind": "c",
+          "value": 1
+        }
+      ],
+      "same_raw_in_both_profiles": true
+    },
+    {
+      "raw": "a28,a121",
+      "count_each_manifest": 3,
+      "selected_skill_ids": [
+        690,
+        691,
+        692
+      ],
+      "ordered_clauses": [
+        {
+          "kind": "a",
+          "value": 28
+        },
+        {
+          "kind": "a",
+          "value": 121
+        }
+      ],
+      "same_raw_in_both_profiles": true
+    },
+    {
+      "raw": "d3",
+      "count_each_manifest": 1,
+      "selected_skill_ids": [
+        1037
+      ],
+      "ordered_clauses": [
+        {
+          "kind": "d",
+          "value": 3
+        }
+      ],
+      "same_raw_in_both_profiles": true
+    },
+    {
+      "raw": "a639",
+      "count_each_manifest": 1,
+      "selected_skill_ids": [
+        1061
+      ],
+      "ordered_clauses": [
+        {
+          "kind": "a",
+          "value": 639
+        }
+      ],
+      "same_raw_in_both_profiles": true
+    },
+    {
+      "raw": "c3",
+      "count_each_manifest": 1,
+      "selected_skill_ids": [
+        1329
+      ],
+      "ordered_clauses": [
+        {
+          "kind": "c",
+          "value": 3
+        }
+      ],
+      "same_raw_in_both_profiles": true
+    },
+    {
+      "raw": "b3",
+      "count_each_manifest": 6,
+      "selected_skill_ids": [
+        1555,
+        3961,
+        3962,
+        3963,
+        3964,
+        3965
+      ],
+      "ordered_clauses": [
+        {
+          "kind": "b",
+          "value": 3
+        }
+      ],
+      "same_raw_in_both_profiles": true
+    },
+    {
+      "raw": "c2",
+      "count_each_manifest": 6,
+      "selected_skill_ids": [
+        1556,
+        3901,
+        3902,
+        3903,
+        3904,
+        3905
+      ],
+      "ordered_clauses": [
+        {
+          "kind": "c",
+          "value": 2
+        }
+      ],
+      "same_raw_in_both_profiles": true
+    },
+    {
+      "raw": "a31",
+      "count_each_manifest": 5,
+      "selected_skill_ids": [
+        1596,
+        1597,
+        1598,
+        1599,
+        1600
+      ],
+      "ordered_clauses": [
+        {
+          "kind": "a",
+          "value": 31
+        }
+      ],
+      "same_raw_in_both_profiles": true
+    },
+    {
+      "raw": "a11,a12,a13,a14",
+      "count_each_manifest": 5,
+      "selected_skill_ids": [
+        1676,
+        1677,
+        1678,
+        1679,
+        1680
+      ],
+      "ordered_clauses": [
+        {
+          "kind": "a",
+          "value": 11
+        },
+        {
+          "kind": "a",
+          "value": 12
+        },
+        {
+          "kind": "a",
+          "value": 13
+        },
+        {
+          "kind": "a",
+          "value": 14
+        }
+      ],
+      "same_raw_in_both_profiles": true
+    },
+    {
+      "raw": "a30",
+      "count_each_manifest": 5,
+      "selected_skill_ids": [
+        3186,
+        3187,
+        3188,
+        3189,
+        3190
+      ],
+      "ordered_clauses": [
+        {
+          "kind": "a",
+          "value": 30
+        }
+      ],
+      "same_raw_in_both_profiles": true
+    },
+    {
+      "raw": "a77",
+      "count_each_manifest": 5,
+      "selected_skill_ids": [
+        3256,
+        3257,
+        3258,
+        3259,
+        3260
+      ],
+      "ordered_clauses": [
+        {
+          "kind": "a",
+          "value": 77
+        }
+      ],
+      "same_raw_in_both_profiles": true
+    },
+    {
+      "raw": "c4",
+      "count_each_manifest": 5,
+      "selected_skill_ids": [
+        3906,
+        3907,
+        3908,
+        3909,
+        3910
+      ],
+      "ordered_clauses": [
+        {
+          "kind": "c",
+          "value": 4
+        }
+      ],
+      "same_raw_in_both_profiles": true
+    },
+    {
+      "raw": "d2",
+      "count_each_manifest": 5,
+      "selected_skill_ids": [
+        3911,
+        3912,
+        3913,
+        3914,
+        3915
+      ],
+      "ordered_clauses": [
+        {
+          "kind": "d",
+          "value": 2
+        }
+      ],
+      "same_raw_in_both_profiles": true
+    },
+    {
+      "raw": "b5",
+      "count_each_manifest": 5,
+      "selected_skill_ids": [
+        3966,
+        3967,
+        3968,
+        3969,
+        3970
+      ],
+      "ordered_clauses": [
+        {
+          "kind": "b",
+          "value": 5
+        }
+      ],
+      "same_raw_in_both_profiles": true
+    }
+  ],
+  "selected_condition_star_rows": [
+    {
+      "skill_id": 3256,
+      "raw_Condition": "a77",
+      "raw_ConditionStar": "1",
+      "raw_Summon": "",
+      "ordered_params": [
+        300,
+        0,
+        1,
+        1,
+        0
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[3127]"
+      }
+    },
+    {
+      "skill_id": 3257,
+      "raw_Condition": "a77",
+      "raw_ConditionStar": "1",
+      "raw_Summon": "",
+      "ordered_params": [
+        350,
+        0,
+        1,
+        1,
+        0
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[3128]"
+      }
+    },
+    {
+      "skill_id": 3258,
+      "raw_Condition": "a77",
+      "raw_ConditionStar": "1",
+      "raw_Summon": "",
+      "ordered_params": [
+        400,
+        0,
+        1,
+        1,
+        0
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[3129]"
+      }
+    },
+    {
+      "skill_id": 3259,
+      "raw_Condition": "a77",
+      "raw_ConditionStar": "1",
+      "raw_Summon": "",
+      "ordered_params": [
+        500,
+        0,
+        1,
+        1,
+        0
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[3130]"
+      }
+    },
+    {
+      "skill_id": 3260,
+      "raw_Condition": "a77",
+      "raw_ConditionStar": "1",
+      "raw_Summon": "",
+      "ordered_params": [
+        600,
+        0,
+        1,
+        1,
+        0
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[3131]"
+      }
+    }
+  ],
+  "selected_domain": {
+    "empty_rows_each": 214,
+    "nonempty_rows_each": 63,
+    "ConditionStar1_rows_each": 5,
+    "condition_kinds_present": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "generic_e_f_not_present_in_selected43": true,
+    "selected_tokens_are_canonical_ASCII_no_whitespace": true
+  },
+  "producer_and_layout": {
+    "source_refs": [
+      {
+        "file": "outputs/boss-prototype43-complete-source-author-20261102/new-condition-source/00a3416c.txt",
+        "bytes": 75830,
+        "sha256": "be9d1ae3058e0d5657918c5d5500f4498092f71f3a5332889459f7f22f097459"
+      },
+      {
+        "file": "outputs/boss-prototype43-source-map-20261101/local-source/0xa3a214.txt",
+        "bytes": 54267,
+        "sha256": "e6576f8aac01b8c1a0a96a9f96be7108d4de941acb2e7045e9e9eea3bb9c7224"
+      }
+    ],
+    "bool_parser": "Summon及ConditionStar原字串首字元T/Y/t/y/1為true，空字串false；不先strip。",
+    "map_node_and_config_are_different": "createSkill x21是map node；x22=x21+0x28才是SkillConfig。node+0x80/+0x81分別是Config+0x58/+0x59。",
+    "config": {
+      "Summon_byte": "0x58",
+      "ConditionStar_byte": "0x59",
+      "params_vector": "0x60",
+      "condition_list_sentinel": "0x78",
+      "condition_list_next": "0x80",
+      "condition_list_count": "0x88"
+    },
+    "skill": {
+      "config_pointer": "0x30",
+      "owner_pointer": "0x38",
+      "copied_params": "0x40",
+      "Summon_flag": "0x15",
+      "ConditionStar_flag": "0x21",
+      "condition_stars_W32": "0x24"
+    },
+    "source_PCs": [
+      "0xa347b8..0xa34898",
+      "0xa34e84",
+      "0xa3a264",
+      "0xa3af20..0xa3af64"
+    ]
+  },
+  "parse": {
+    "source_refs": [
+      {
+        "file": "outputs/boss-prototype43-complete-source-author-20261102/new-condition-source/009cf0c4.txt",
+        "bytes": 9239,
+        "sha256": "a3881a6056a8c1c00e3df0fc217bee2bb0ea972b9f606528b105094be72d04e7"
+      },
+      {
+        "file": "outputs/boss-prototype43-complete-source-author-20261102/new-condition-source/009ce0f0.txt",
+        "bytes": 416,
+        "sha256": "393e24df5c5e563e38c4a7f258baded58bb338afdf591714ee7b370ff10c9d39"
+      },
+      {
+        "file": "outputs/boss-prototype43-complete-source-author-20261102/new-condition-source/009cf3f8.txt",
+        "bytes": 8548,
+        "sha256": "4ffee85b8bc9b2e0b155667ecd28a13d2b653ba2684282321a8be2b80a336a47"
+      }
+    ],
+    "steps": [
+      "null char*立即return。先建整字串並呼一次StringEx::trim，之後逐token不另呼trim。",
+      "非空時取首signed char作種類，erase首byte；餘串依第一個逗號取數字子字串，std::stoi(base10,pos=null)。",
+      "先stoi，後驗(kind - ASCII a) unsigned<=5且signed value>=1；有效才追加32B list node，保持原token順序。",
+      "有逗號則erase數字段及逗號並繼續，無逗號則本輪結束。空Condition不建立node。",
+      "initData只接受type0..5與正value，初始化本條stars為0。stoi例外沿unwind，不宣稱所有錯token均被忽略。"
+    ],
+    "PCs": [
+      "0x9cf108 trim call",
+      "0x9cf1b4 first signed char",
+      "0x9cf270/0x9cf2c0 stoi calls",
+      "0x9cf334..0x9cf344 validation; 0x9cf148..0x9cf174 append"
+    ],
+    "literal_dispatch": {
+      "a": "指定CardID一個",
+      "b": "男性數n",
+      "c": "女性數n",
+      "d": "與施者當前勢力相同數n",
+      "e": "Rare3數n；非selected43",
+      "f": "Rare2數n；非selected43"
+    },
+    "dispatch_source": {
+      "source": {
+        "file": "outputs/boss-prototype43-source-map-20261101/local-source/0x9ce114.txt",
+        "bytes": 5102,
+        "sha256": "78800d1fc9669d662a964fec222c5e0a0160c70b038c70c382c7c9435da9b7af"
+      },
+      "saved_table_observation": {
+        "source": {
+          "file": "evidence/native-mechanics-complete-0433-20261031.json",
+          "bytes": 423697,
+          "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+        },
+        "observation": "native-complete:condition_parser",
+        "table_va": "0xf15028",
+        "table_targets": [
+          "0x9ce160",
+          "0x9ce180",
+          "0x9ce198",
+          "0x9ce1b0",
+          "0x9ce1e0",
+          "0x9ce1e8"
+        ]
+      }
+    },
+    "not_claimed": [
+      "trim字元集合指向rodata0xf1502e；本批未新讀binary，saved asm本身未顯示該字元集合，不把Python strip逐token政策冒原loader。",
+      "任意畸形、溢出stoi、locale、Unicode及非selected token不屬這批完整動態驗收；全部selected43字串皆無這些差異。"
+    ]
+  },
+  "field_membership": {
+    "source_refs": [
+      {
+        "file": "outputs/boss-prototype43-complete-source-author-20261102/new-condition-source/00a0d0bc.txt",
+        "bytes": 3105,
+        "sha256": "1420966733810306b7e92e5293b623feb773f10d7e0794fdfac4d231ceee17de"
+      },
+      {
+        "file": "outputs/boss-prototype43-source-map-20261101/local-source/0x9ce214.txt",
+        "bytes": 8082,
+        "sha256": "a6941ab16c4031e4b16ca999a6579cf83b403d635ff385020b1177152ba930a3"
+      },
+      {
+        "file": "outputs/boss-prototype43-source-map-20261101/local-source/0x9ce424.txt",
+        "bytes": 11629,
+        "sha256": "dacb19fa172d5345091338bde352b36e654518ba5270b7774ac1a683c6cfcdc6"
+      },
+      {
+        "file": "outputs/boss-prototype43-source-map-20261101/local-source/0x9ce6f0.txt",
+        "bytes": 11721,
+        "sha256": "6b9838a8ee3ebcb1c38c9cfc0ddc240759f603637abe2aa0c54320366b7e8142"
+      },
+      {
+        "file": "outputs/boss-prototype43-source-map-20261101/local-source/0x9ce9bc.txt",
+        "bytes": 9082,
+        "sha256": "c496d7bd2bbe79d1f94fee3cf39c29cfaecaa2674560213a19b9e1bcaac29c74"
+      }
+    ],
+    "rule": "每條direct與fallback各呼owner.getAllCardsInField；僅非null且getState()==2，保持原field deque順序，不排除施者。施者若不在field不補入。",
+    "identity": "shared set是BattleCard*實例身分，不是CardID，公開規格不輸出guest pointers。",
+    "a": "匹配BattleCard+0x48的第一個同CardID；插set若尚無，但即使原已在set仍計數並W32加其+0x50星數。",
+    "b_c": "先要求有效CardConfig；依isSameSex(false/true)匹配，取前n名。原Female與候選完整技能vector的Proto501 p1都可提供匹配。",
+    "d": "候選isSameCountry(source+0x64)：候選當前勢力相同，或其原技能vector有Proto500 p1等於所問勢力。取前n名。",
+    "e_f": "候選+0x60 rarity與常數3/2比較；generic既存來源，selected43無此字串，未為其造新43設定。",
+    "direct_reuse": "每條direct從field首項重新掃描；不排除已在共享set者，故同pointer可跨條件重計數與重加星。無全域匹配或回溯。",
+    "bond_sources": [
+      {
+        "file": "outputs/boss-prototype43-complete-source-author-20261102/new-condition-source/009db414.txt",
+        "bytes": 966,
+        "sha256": "b8f92e8accd20a7204a8c4661bcbc7f7c2d7c2742dbd5e3b4bf8f04358f01986"
+      },
+      {
+        "file": "outputs/boss-prototype43-complete-source-author-20261102/new-condition-source/009db470.txt",
+        "bytes": 1046,
+        "sha256": "036042d28bc9f5ddd806593fc1be011edad69c00da6f609a27ec2504de328168"
+      }
+    ]
+  },
+  "fallback": {
+    "source_refs": [
+      {
+        "file": "outputs/boss-prototype43-source-map-20261101/local-source/0x9cee28.txt",
+        "bytes": 11207,
+        "sha256": "e80325b3a96ae0676ec682ac5dbfd9fa93665ed3fe34edb6f6dd0657904bc2c4"
+      },
+      {
+        "file": "outputs/boss-prototype43-complete-source-author-20261102/new-condition-source/009db4dc.txt",
+        "bytes": 603,
+        "sha256": "12e8ce7d809039e0cba4220eae467a6ab7b4d9fdb835d1e300934658bcbc4314"
+      }
+    ],
+    "entry": "direct不足才進；保留direct已加入的共享set與本條stars。getArbitrarily返回候選完整vector中第一個Proto502的p1，無則-1。",
+    "ordered_steps": [
+      "依field順序，getArbitrarily<0跳過；其餘先W32加本候選星。",
+      "p1==1且candidate!=source即回1，無insert；上層將本條stars加入後使整串剩餘條件成功停止。",
+      "否則若candidate已在共享set，立刻回-1失敗，不是skip或找下一個。",
+      "否則insert；a立即回0；其他種類以整個共享set.size>=本條n回0，不按本條missing deficit重算。",
+      "不足則繼續，走完回-1。"
+    ],
+    "PCs": [
+      "0x9ceea0..0x9ceeb4 star before checks",
+      "0x9ceebc..0x9ceec4 universal shortcut",
+      "0x9ceef8..0x9cef00 reused immediate failure",
+      "0x9cefb4..0x9cefcc shared set size"
+    ]
+  },
+  "aggregate_and_counter": {
+    "source_refs": [
+      {
+        "file": "outputs/boss-prototype43-source-map-20261101/local-source/0x9e450c.txt",
+        "bytes": 13342,
+        "sha256": "4b259dad1477e0fb7fc498e5b721adca4ab00c6adf48dc5509329ea7f8bbe519"
+      },
+      {
+        "file": "outputs/boss-prototype43-source-map-20261101/local-source/0x9cf0bc.txt",
+        "bytes": 112,
+        "sha256": "4f9fcfe1b01b699b67a3677f87057f1ff53a9d01b9fd3174501b095cfadc44a5"
+      }
+    ],
+    "steps": [
+      "P43自己先拒絕NULL config/owner及不足5params，再進本helper。config有效時skill+0x24先置0，複製原condition list與各node stars初值，建空共享set。",
+      "依原條件順序呼checkCondition；negative立即失敗且不把失敗條stars加到skill aggregate，先前成功條aggregate仍存在。",
+      "helper回0/1才將該條stars以W32加skill+0x24；0繼續，1讓剩餘條件提前成功。",
+      "全部或提前成功皆把skill+0x10 counter置0；失敗不清counter。空list成功；99999是constructor初值，非施放數或冷卻。",
+      "成功witness set轉顯示list時會移除owner，送condition effect300；這個顯示list與stats效果target list不同。"
+    ],
+    "without_effect": "9e49e0是另一helper；其counter/aggregate/effect政策不能當P43原exec的呼叫結果。",
+    "PCs": [
+      "0x9e4554 aggregate clear",
+      "0x9e45dc failure before sum",
+      "0x9e45e4..0x9e45fc sum and short circuit",
+      "0x9e4800..0x9e4804 success counter0"
+    ]
+  },
+  "P43_ConditionStar_application": {
+    "source_refs": [
+      {
+        "file": "outputs/boss-prototype43-source-map-20261101/local-source/0x9ea2cc.txt",
+        "bytes": 15067,
+        "sha256": "7be3925e37db7257b2444d5cdce6e6551ee5833c8ed09db2c9ba539847dfdfbe"
+      }
+    ],
+    "guard": "Config+0x88原condition list count非0且skill+0x21旗標true。不是map node+0x88 params，不是card+0x21。",
+    "order": "amount先按flat/base比例算F32，FCVTZS W20後，再MUL W20,conditionStarsW32,amountW32。每次exec只計一筆額，再選所有效果target。",
+    "non_star": "helper一樣可累積stars；旗標false時P43不拿它乘額。",
+    "numeric_boundary": "星累計/乘法皆W32；正p1及正base不保證極端W32結果仍正。未用Python無限整數推廣負數/溢位的自然可達性。",
+    "PCs": [
+      "0x9ea38c..0x9ea3a8"
+    ]
+  },
+  "executable_host_adapter_boundary": {
+    "source": {
+      "file": "src/sanguo/native_conditions.py",
+      "bytes": 10752,
+      "sha256": "45c3a120b55baa490e6502fa849f319d3d87417c3c278ace65a83bad9a1daf7b"
+    },
+    "selected_agreement": "canonical selected43 tokens可由現有parse_condition保序解析；evaluate可用完整已解析field snapshot描述普通有限星值的有序greedy行為。",
+    "differences": [
+      "Python逐token strip且strict regex拒絕所有不合格式；原loader整串trim一次、stoi先行且可略過種類/非正值。",
+      "Python星加法是無限整數，native為W32；未知star以None是host表達，非native欄位狀態。",
+      "adapter要求預先給state2場上snapshot與有效CardConfig；不會呼原getAll、factory或原SkillCondition。"
+    ],
+    "host_examples_not_native_or_acceptance": true
+  },
+  "remaining": [
+    "C43實際b/c/複合/wildcard/ConditionStar成功與失敗及true producer端點尚需有限原API差分或可核縮約。",
+    "完整vtable已有另授權metadata靜態來源；runtime原C1 readback、普通/Summon/reentry/reset原API端點與完整機制終局CP仍待驗，未在本稿完成。"
+  ],
+  "operations": {
+    "VM": 0,
+    "ELF": 0,
+    "native": 0,
+    "account": 0,
+    "CU": 0,
+    "formal_writes": 0,
+    "Git": 0,
+    "new_family_increment": 0
+  },
+  "ABI_static_successor": {
+    "source": {
+      "file": "outputs/boss-prototype43-probe-design-peer-20261102/ELF-metadata001.public.json",
+      "bytes": 12129,
+      "sha256": "e4b3fbea027aa126d410333c340e8304ff18967824f66380e5d58794cb87783d"
+    },
+    "source_author_scope": "另一作者獲root新增授權只讀ELF metadata；本作者只讀此JSON，不新讀ELF。",
+    "complete_by_symbol_extent": true,
+    "table_bytes": 40,
+    "address_point_VA": "0x11da8f0",
+    "slots": [
+      {
+        "offset": 0,
+        "target": "0xa075b4",
+        "ABI": "PrototypeSkill D1/D2 aliases"
+      },
+      {
+        "offset": 8,
+        "target": "0xa06f34",
+        "ABI": "ActiveSkillPowerup D0"
+      },
+      {
+        "offset": 16,
+        "target": "0x9ea2cc",
+        "ABI": "ActiveSkillPowerup exec"
+      }
+    ],
+    "remaining": "runtime原C1物件vptr/owner/config/flags/params readback與真dispatch/delete生命週期仍待驗。",
+    "ours_ELF_native_VM": 0,
+    "peer_receipt_ELF_reads": 1,
+    "peer_receipt_native_calls": 0
+  },
+  "predecessor": {
+    "file": "outputs/boss-prototype43-complete-source-author-20261102/condition-grammar-source001.public.json",
+    "bytes": 33147,
+    "sha256": "34589c0ba8edfa583ea8d17ad02dc35daa4ef1196ab8e9dce810e0c8cce9e0df"
+  }
+}

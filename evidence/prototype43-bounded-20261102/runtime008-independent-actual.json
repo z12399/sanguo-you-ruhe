@@ -1,0 +1,385 @@
+{
+  "kind": "independent_runtime008_bounded_dynamic_profile_review_successor003_metadata_consistent",
+  "status": "ACCEPTED_BOUNDED_RUNTIME_PROFILE_NOT_COMPLETE_C43",
+  "review_exposure": "Nonblind；已知原設計及006/007失敗預期。未import作者evaluator/postprocessor。",
+  "owner": {
+    "file": "outputs/boss-prototype43-native-root-20261102/owner-runtime-008-001/process-terminal.json",
+    "bytes": 910,
+    "sha256": "ea364f6f1cdf8451a1903cefd3fee318bbffb6fb1966920ff1440d33256f2e3d"
+  },
+  "source_handoff": {
+    "file": "outputs/boss-prototype43-actual-independent-20261102/008-delta-review-handoff001.public.json",
+    "bytes": 3925,
+    "sha256": "fbb67cd275d031bf1254d5f793b01f23fd984af250f03be440d38edc6a4ca8ee"
+  },
+  "plan": {
+    "file": "outputs/boss-prototype43-probe-design-peer-20261102/successor008/plan-runtime008.public.json",
+    "bytes": 727,
+    "sha256": "4a739b6f776af587629f2f7fb8f73afc2d0f8017d34dc7e2ac3bcd948534e8aa"
+  },
+  "result": {
+    "file": "outputs/boss-prototype43-native-root-20261102/runtime-native008-001/result.public.json",
+    "bytes": 502,
+    "sha256": "df60cabdaab6344872f200b68aa5458f4a32fe85cc05afe78c762d7170ced1bb"
+  },
+  "whole_main": {
+    "file": "outputs/boss-prototype43-native-root-20261102/runtime-native008-001/main.raw.json.gz",
+    "bytes": 724206,
+    "sha256": "6e8c1d9909da733e05b0067450fefe04a061bf3b57439c522c9ea2c477e9fcb7"
+  },
+  "whole_cold_CP": {
+    "file": "outputs/boss-prototype43-native-root-20261102/runtime-native008-001/CP.raw.json.gz",
+    "bytes": 724206,
+    "sha256": "6e8c1d9909da733e05b0067450fefe04a061bf3b57439c522c9ea2c477e9fcb7"
+  },
+  "journal": {
+    "file": "outputs/boss-prototype43-native-root-20261102/runtime-native008-001/journal.public.jsonl",
+    "bytes": 104888165,
+    "sha256": "94c20d9eea7cbe7953fcfb11554a82d7593a84959af5f94ac01292eb11b79d62"
+  },
+  "journal_lines_fully_read": 137824,
+  "journal_stage_counts": {
+    "constructor_before": 1,
+    "constructor_returned": 1,
+    "load_combat_config_before": 1,
+    "original_call_before": 28941,
+    "original_call_API_entering": 28941,
+    "original_call_returned": 28941,
+    "original_call_complete": 28941,
+    "load_combat_config_returned": 1,
+    "section_before": 120,
+    "observer": 19348,
+    "original_factory_before": 674,
+    "original_factory_raw_before_any_gate": 674,
+    "original_factory_allocation_evidence_before_gate": 674,
+    "verdict_after_complete_raw": 120,
+    "pending_original_call": 10,
+    "complete_queue_step": 10,
+    "natural008_source_input_getters_before_initialization": 2,
+    "pending_original_step": 212,
+    "complete_original_step": 212
+  },
+  "host_original_calls_before_complete": 28941,
+  "allocation_witnesses": 674,
+  "full_original_read": {
+    "public_receipt": {
+      "file": "outputs/boss-prototype43-actual-independent-20261102/runtime008-actual-review001.public.json",
+      "bytes": 19215,
+      "sha256": "debc25bb8f8446e9513bf41aac48cb80da190757e9a6ea71bd855ddae7b326d5"
+    },
+    "local_receipt": {
+      "file": "outputs/boss-prototype43-actual-independent-20261102/runtime008-actual-review001.local.json",
+      "bytes": 1301202,
+      "sha256": "bec68725988b08d51723e862e35e26633366986aeebd58fced459805ac2a2193"
+    },
+    "checks": 3687,
+    "passed_unchanged": 3685,
+    "reviewer_false_positives_preserved": 2
+  },
+  "narrow_disposition": {
+    "file": "outputs/boss-prototype43-actual-independent-20261102/runtime008-order-predicate-disposition002.public.json",
+    "bytes": 4714,
+    "sha256": "59f675cf5a77d4d72be1cddf4d20f546e9764dd2b767b43c2538dc686937d376"
+  },
+  "narrow_checks": {
+    "count": 2,
+    "failures": [],
+    "supplemental_original_getter_calls": 6
+  },
+  "unresolved_actual_deviation": null,
+  "natural_summary": {
+    "main": {
+      "snapshots": 107,
+      "49_zone_transitions": [
+        {
+          "snapshot_index": -1,
+          "turn_internal": 0,
+          "phase": 0,
+          "zones": [
+            "deck"
+          ]
+        },
+        {
+          "snapshot_index": 1,
+          "turn_internal": 1,
+          "phase": 0,
+          "zones": [
+            "hand"
+          ]
+        },
+        {
+          "snapshot_index": 48,
+          "turn_internal": 5,
+          "phase": 1,
+          "zones": [
+            "field"
+          ]
+        }
+      ],
+      "P43_casts": [
+        {
+          "sequence": 225,
+          "skill_id": 3256,
+          "original_LR_RVA": "0x9dbf90",
+          "condition_returns": [
+            1
+          ],
+          "API_targets": [
+            "down0"
+          ],
+          "amounts": [
+            300
+          ]
+        },
+        {
+          "sequence": 497,
+          "skill_id": 3256,
+          "original_LR_RVA": "0x9dbf90",
+          "condition_returns": [
+            1
+          ],
+          "API_targets": [
+            "down0"
+          ],
+          "amounts": [
+            300
+          ]
+        },
+        {
+          "sequence": 758,
+          "skill_id": 1631,
+          "original_LR_RVA": "0x9d7500",
+          "condition_returns": [
+            1
+          ],
+          "API_targets": [
+            "down0",
+            "down1",
+            "down2"
+          ],
+          "amounts": [
+            1400,
+            1400,
+            1400
+          ]
+        },
+        {
+          "sequence": 817,
+          "skill_id": 3256,
+          "original_LR_RVA": "0x9dbf90",
+          "condition_returns": [
+            1
+          ],
+          "API_targets": [
+            "down0"
+          ],
+          "amounts": [
+            300
+          ]
+        },
+        {
+          "sequence": 1161,
+          "skill_id": 3256,
+          "original_LR_RVA": "0x9dbf90",
+          "condition_returns": [
+            1
+          ],
+          "API_targets": [
+            "down0"
+          ],
+          "amounts": [
+            300
+          ]
+        }
+      ],
+      "original_wait2_evidence_status": "initial +70/+90 checks are source-guarded successful initialization checks, not separately dumped wait memory; original getter2 and source C1 plus observed trajectory support contraction",
+      "early_return_seen": false,
+      "terminal": {
+        "turn_internal": 8,
+        "phase": 5,
+        "next_phase": 0,
+        "current_side": "down",
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": true,
+        "random_position": 1
+      }
+    },
+    "CP": {
+      "snapshots": 107,
+      "49_zone_transitions": [
+        {
+          "snapshot_index": -1,
+          "turn_internal": 0,
+          "phase": 0,
+          "zones": [
+            "deck"
+          ]
+        },
+        {
+          "snapshot_index": 1,
+          "turn_internal": 1,
+          "phase": 0,
+          "zones": [
+            "hand"
+          ]
+        },
+        {
+          "snapshot_index": 48,
+          "turn_internal": 5,
+          "phase": 1,
+          "zones": [
+            "field"
+          ]
+        }
+      ],
+      "P43_casts": [
+        {
+          "sequence": 225,
+          "skill_id": 3256,
+          "original_LR_RVA": "0x9dbf90",
+          "condition_returns": [
+            1
+          ],
+          "API_targets": [
+            "down0"
+          ],
+          "amounts": [
+            300
+          ]
+        },
+        {
+          "sequence": 497,
+          "skill_id": 3256,
+          "original_LR_RVA": "0x9dbf90",
+          "condition_returns": [
+            1
+          ],
+          "API_targets": [
+            "down0"
+          ],
+          "amounts": [
+            300
+          ]
+        },
+        {
+          "sequence": 758,
+          "skill_id": 1631,
+          "original_LR_RVA": "0x9d7500",
+          "condition_returns": [
+            1
+          ],
+          "API_targets": [
+            "down0",
+            "down1",
+            "down2"
+          ],
+          "amounts": [
+            1400,
+            1400,
+            1400
+          ]
+        },
+        {
+          "sequence": 817,
+          "skill_id": 3256,
+          "original_LR_RVA": "0x9dbf90",
+          "condition_returns": [
+            1
+          ],
+          "API_targets": [
+            "down0"
+          ],
+          "amounts": [
+            300
+          ]
+        },
+        {
+          "sequence": 1161,
+          "skill_id": 3256,
+          "original_LR_RVA": "0x9dbf90",
+          "condition_returns": [
+            1
+          ],
+          "API_targets": [
+            "down0"
+          ],
+          "amounts": [
+            300
+          ]
+        }
+      ],
+      "original_wait2_evidence_status": "initial +70/+90 checks are source-guarded successful initialization checks, not separately dumped wait memory; original getter2 and source C1 plus observed trajectory support contraction",
+      "early_return_seen": false,
+      "terminal": {
+        "turn_internal": 8,
+        "phase": 5,
+        "next_phase": 0,
+        "current_side": "down",
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": true,
+        "random_position": 1
+      }
+    }
+  },
+  "bounded_scope": {
+    "factory_rows_per_pass": 277,
+    "D0_per_pass": 277,
+    "original_finite_API_probes_per_pass": 58,
+    "natural_true_terminal_per_pass": 1,
+    "whole_cold_CP": 1,
+    "whole_CP_semantics_and_gzip_equal": true,
+    "packaged_run": 0,
+    "full_guest_RAM_compared": false
+  },
+  "hardware_budget": {
+    "owner_wall_seconds": 68.04700000002049,
+    "original_plan_limits": {
+      "wall_seconds": 1200,
+      "calls": 100000,
+      "microsteps": 5000,
+      "events": 200000,
+      "per_call_instructions": 100000000
+    },
+    "original_result_used": {
+      "calls": 28941,
+      "steps": 222,
+      "events": 19348
+    }
+  },
+  "dynamic_profile_scope_accepted_by_this_independent_review": true,
+  "acceptance_boundaries": [
+    "每pass原277 C1/D0、58有限原API探針、1自然真終局；main與wholecoldCP完整objects/解壓bytes/gzip均相同。",
+    "D0釋放/Config deep-copy及初始wait2部分是原API成功返回加完整來源guard，不冒獨立全guest記憶體dump。",
+    "自然場49同一原instance由deck→hand→field，1631原queue LR9d7500、3256原ordinary LR9dbf90。",
+    "自然1631一次對三卡各加1400 current/maxHP，3256四次對原owner各加300；均逐API/原store/PC/F32/W32核對。",
+    "此自然場沒有false condition早退；有限58的負條件/失能分支沿該完整原raw已測範圍接受，未測路徑不外推。"
+  ],
+  "full_C43_family_accepted": false,
+  "C_increment": 0,
+  "remaining_unknowns": [
+    "500/501/502及greedy條件完整012缺口",
+    "未執行packaged profile",
+    "初始wait2無獨立raw memory dump",
+    "本自然場未觸發false condition早退",
+    "實服合法性/server/gross/scoring"
+  ],
+  "operations": {
+    "VM": 0,
+    "ELF": 0,
+    "native_calls": 0,
+    "formal_writes": 0,
+    "Git": 0
+  },
+  "metadata_narrow_disposition": {
+    "file": "outputs/boss-prototype43-actual-independent-20261102/runtime008-copy-metadata-disposition003.public.json",
+    "bytes": 2531,
+    "sha256": "294ed774093762cec2a911c84c940bfab458dffec0cd4193dd3159d0b6ad27ab"
+  },
+  "supersedes_metadata_only_preserves_original": {
+    "file": "outputs/boss-prototype43-actual-independent-20261102/runtime008-actual-review002.public.json",
+    "bytes": 10829,
+    "sha256": "93a928402425bd70d087caadafc57dd137d5b6baad73baa0a495e756072165ef"
+  }
+}
