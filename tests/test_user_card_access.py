@@ -12,6 +12,18 @@ class AccessProfileTests(unittest.TestCase):
     def setUpClass(cls):
         cls.profile=api.Profile()
 
+    def test_chengyu166_user_clarification_is_conditional_and_not_owned(self):
+        no=self.profile.query(166,False)
+        yes=self.profile.query(166,True)
+        self.assertEqual(no['user_acquisition_layer']['kind'],'currently_unobtainable')
+        self.assertEqual(yes['user_acquisition_layer']['kind'],'conditional_VIP6')
+        self.assertEqual(yes['identity']['original_user_name'],'程昱')
+        self.assertEqual(yes['identity']['config_name'],'程昱')
+        self.assertEqual(yes['identity']['country_raw'],0)
+        self.assertEqual(yes['identity']['guide_ordinal_1based'],96)
+        self.assertEqual(yes['current_owned']['rows'],[])
+        self.assertIsNone(yes['role_and_legality']['battle_usable'])
+
     def test_vip163_explicit_switch(self):
         self.assertEqual(self.profile.query(163,False)['user_acquisition_layer']['kind'],'currently_unobtainable')
         enabled=self.profile.query(163,True)
@@ -22,9 +34,9 @@ class AccessProfileTests(unittest.TestCase):
 
     def test_question_candidate172_does_not_bind(self):
         self.assertNotIn(172,self.profile.vip)
-        self.assertEqual(set(self.profile.vip),{163,168,173})
+        self.assertEqual(set(self.profile.vip),{163,168,166,173})
         self.assertEqual(self.profile.query(172,True)['user_acquisition_layer']['kind'],'currently_unobtainable')
-        self.assertIsNone(self.profile.model['VIP6']['targets'][2]['card_id'])
+        self.assertEqual(self.profile.model['VIP6']['targets'][2]['card_id'],166)
         self.assertEqual(self.profile.query(65,True)['user_acquisition_layer']['kind'],'rare_1')
 
     def test_guide_interval158_and_non_numeric_members(self):

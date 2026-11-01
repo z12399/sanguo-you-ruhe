@@ -1,0 +1,65 @@
+{
+  "kind": "source_pinned_personal_access_query_binding",
+  "supersedes": {
+    "file": "models/user-card-access-query-binding-20261101-v1.json",
+    "bytes": 2201,
+    "sha256": "cc5e57dd37dc2f27e3d8a17ca30c2875c2907625aba34690db457faeb9ad802b"
+  },
+  "module": {
+    "file": "src/sanguo/user_card_access.py",
+    "bytes": 15201,
+    "sha256": "c31f4abb66a0abaa56a4588b10f45e1f86eb24db2e3e03b27f0be346cc9af967"
+  },
+  "formal_test_suite": {
+    "file": "tests/test_user_card_access.py",
+    "bytes": 9971,
+    "sha256": "5d9537fcc46df44d6271ec7b2905bb98fca9b043f0913e829b6d5813ee934e02"
+  },
+  "personal_constraints": {
+    "file": "models/user-card-access-20261101-v2.json",
+    "bytes": 34148,
+    "sha256": "0ff893be12eb92295638ad927f71b9adb843404046f55963f3a17f76d5df1f0c"
+  },
+  "report": {
+    "file": "evidence/user-card-access-report-20261101-v2.json",
+    "bytes": 3898,
+    "sha256": "2ec9cd89725c3c53df804ae3b191d9c758e9378c7eb4f2c7eed7ea5d53ff6abb"
+  },
+  "source_archive": {
+    "file": "evidence/user-card-access-v2-sourcearchive-20261101.json",
+    "bytes": 137730,
+    "sha256": "9fcedcd0efdf725f49ee8ae37afbcd7d69e805f432967c5263301aa4121ffddd"
+  },
+  "root_actual_QA": {
+    "file": "outputs/user-card-access-v2-root-20261101/QA002.public.json",
+    "bytes": 4154,
+    "sha256": "b6b8aff88fee8bb6521fac584fd8a3b3daf8e2361bedbb125db9f3530160cfae"
+  },
+  "independent_delta_review": {
+    "file": "evidence/user-card-access-v2-independent-review-20261101.json",
+    "bytes": 14347,
+    "sha256": "5141f91d077a10e870f0059cc9dbfd69c29716b51d87ef80a669108d296d8aee"
+  },
+  "module_delta_from_v1": "source model/report refs, exact VIP list and counts only; loader and query logic unchanged",
+  "test_delta_from_v1": "old VIP expected3/null changed to4/166, plus explicit166 scenario/identity/ownership test",
+  "CLI": "python -m sanguo.user_card_access CardID [--vip6]",
+  "Python_API": "sanguo.user_card_access.Profile().query(card_id,vip6=False)",
+  "resolved_VIP_IDs": [
+    163,
+    168,
+    166,
+    173
+  ],
+  "unresolved_VIP": 0,
+  "question_candidate172_is_not_resolved": true,
+  "Song70_pending": true,
+  "no_level_star_or_drop_rate_assumptions": true,
+  "existing155157_not_removed": true,
+  "role_or_server_legal": "Unknown",
+  "old_Query10_bindings_or_native_modified": false,
+  "formal_tests_passed": 19,
+  "formal_fresh_answers": 8,
+  "formal_CLI_cases": 4,
+  "new_native_runs": 0,
+  "new_game_actions": 0
+}

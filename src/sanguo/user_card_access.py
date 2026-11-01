@@ -12,10 +12,8 @@ import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
-MODEL_REF = {'file':'models/user-card-access-20261101-v1.json','bytes':32329,
-    'sha256':'bc06289fe51a6bf9d97f79b6a0ebb156c23d8f7ccfaded19f71597949f4b94de'}
-REPORT_REF = {'file':'evidence/user-card-access-report-20261101.json','bytes':3086,
-    'sha256':'dcc168583eadaa88d9f55122c34e3847ae5fd35d51318da9859558979be66c4f'}
+MODEL_REF = {'file': 'models/user-card-access-20261101-v2.json', 'bytes': 34148, 'sha256': '0ff893be12eb92295638ad927f71b9adb843404046f55963f3a17f76d5df1f0c'}
+REPORT_REF = {'file': 'evidence/user-card-access-report-20261101-v2.json', 'bytes': 3898, 'sha256': '2ec9cd89725c3c53df804ae3b191d9c758e9378c7eb4f2c7eed7ea5d53ff6abb'}
 PRIMARY_REFS = {
  'runtime_manifest':{'file':'evidence/client-resources/runtime-cache-google-20261031/manifest.json','bytes':31908,'sha256':'ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf'},
  'guide':{'file':'evidence/client-resources/runtime-cache-google-20261031/assets/config/CardGuide.xml','bytes':4565,'sha256':'ac5f880154ceae855e14223b45a38ddb8c212941a6ab0e0a94c1bd37504e48d0'},
@@ -114,14 +112,14 @@ def validate_document(model,report,tables):
     for row in interval['cards']:rowcheck(row)
     vip=model.get('VIP6',{});targets=vip.get('targets')
     need(type(targets)is list and len(targets)==4 and vip.get('price_yuanbao')==2888,'specific VIP6 source scope required')
-    need([r.get('card_id')for r in targets]==[163,168,None,173], 'VIP known IDs or unresolved slot changed')
+    need([r.get('card_id')for r in targets]==[163,168,166,173], 'VIP known IDs differ from ChengYu clarification')
     need([(r.get('user_name'),r.get('user_faction'))for r in targets]==[(r['name'],r['faction'])for r in report['original_VIP_names']], 'VIP original names changed')
     for row in targets:
         if row['card_id']is not None:rowcheck(row)
         else:
             need(row.get('identity_mapping')=='Unknown'and row.get('display_name')is None,'unresolved identity cannot be resolved')
             need(all(q.get('status')=='question_candidate_not_bound'for q in row.get('candidate_only',[])), 'question provenance cannot bind inputs')
-    need(vip.get('known_target_count')==3 and vip.get('unresolved_target_count')==1,'VIP counts mismatch')
+    need(vip.get('known_target_count')==4 and vip.get('unresolved_target_count')==0,'VIP counts mismatch')
     need(vip.get('previous_cache_difference_ids')==[65,69,79,154]and vip.get('previous_difference_is_this_new_four')is False,'historical four mixed with new four')
     need(all(vip.get(k)is None for k in ['guaranteed_drop','drop_rates','new_card_level_or_star']),'odds/development must remain unknown')
     default=model.get('default',{})
@@ -132,7 +130,7 @@ def validate_document(model,report,tables):
     need('Unresolved names stay Unknown'in model['priority_rules'][4]and 'Filter combat role'in model['priority_rules'][5], 'unresolved/role rules required')
     need(model.get('counts')=={'guide_entries':243,'named_rare':13,'tier1':7,'tier2':4,'tier3':2,
         'interval':32,'default_remaining_guide_entries_before_role_filter':198,
-        'VIP6_resolved':3,'VIP6_unresolved':1},'declared source counts mismatch')
+        'VIP6_resolved':4,'VIP6_unresolved':0},'declared source counts mismatch')
     return True
 
 
