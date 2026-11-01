@@ -1,0 +1,48 @@
+{
+  "kind": "root_two_bounded_original_rodata_reads_no_execution",
+  "library": {
+    "bytes": 19307264,
+    "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+  },
+  "rows": [
+    {
+      "VA": "0xf16a76",
+      "bytes": 80,
+      "file_offset": 15821430,
+      "hex": "656666656374506172616d005370656369616c43617264005370656369616c466f726365005370656369616c536578004162616e646f6e43617264004162616e646f6e466f72636500424f53535f5350",
+      "sha256": "b9e0c36c0cc1210f0263ca76dcec03d36a2a651487024b54d79ac23db692be85",
+      "null_separated_UTF8": [
+        "effectParam",
+        "SpecialCard",
+        "SpecialForce",
+        "SpecialSex",
+        "AbandonCard",
+        "AbandonForce",
+        "BOSS_SP"
+      ]
+    },
+    {
+      "VA": "0xef3d20",
+      "bytes": 16,
+      "file_offset": 15678752,
+      "hex": "ffffffff0000000000000000ffffffff",
+      "sha256": "17d014410caf8ff36d2c9584a9908ef2a30936e7c5e1e9dcb8d07f5f4a409e99",
+      "little_endian_signed32_words": [
+        -1,
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "source": "finite optional reads named by score-producer-spec003; no function body reread/disassembly needed",
+  "operations": {
+    "ELF_read": true,
+    "VM": 0,
+    "ADB_UI": 0,
+    "game_actions": 0,
+    "credentials_or_private_account_data_read": false
+  },
+  "semantic_field_binding": "raw literal bytes only; field layout must follow saved source instructions, not word position guess",
+  "server_score_formula": null
+}

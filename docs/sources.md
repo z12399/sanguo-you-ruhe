@@ -1,5 +1,7 @@
 # 資料來源索引
 
+2026-11-01已保存[今日邪神API差分](guild-boss1101-api-differentials.md)：10個原API變體＋1control，159步／585事件，7個選定端點吻合、3個Unknown，1037獨立核對。舊training另見五次噬魂各加10000儲存攻擊、11次按當前攻擊一半的反擊，以及緩步wait+5；我方召喚物死亡也可餵王加攻。這些是D／E／F的有界觀測，不是九技完整分支或新實服驗收。[計分來源](guild-boss1101-score-producer.md)另有23完整函式、357獨立來源核對：F32逐次加成helper已讀懂，真正caller與server公式仍Unknown。今日CLI及後端各1／1，焦點0／14、C10／125與A–H0／8不變。
+
 2026-11-01新增[正式今日1101離線指令](guild-boss1101-cli.md)：14正常module＋6小models，原生算法不重寫；兩profile完整raw與既有正式來源逐bytes相等，84來源／350條件實際＋49記錄實際／11可攜測試分域。v1舊import與兩次reviewer誤predicate全保留；CLI1／1獨立於B0／14／C10／125／A–H0／8，gross和server公式仍Unknown。
 
 2026-11-01新增[兩卡持有分支原生驗證](guild-boss1101-conditional-input.md)：120pins、7張完整初始卡、原Auto、main／CP各324exec，獨立590核對。新input不套舊23步停點；UI12牆0但仍有活卡，王體net4498，gross／server分數Unknown。root前授權host錯鍵與review001誤predicate原稿完整保存，未改source補過；條件後端1／1與正式CLI0／1分列。

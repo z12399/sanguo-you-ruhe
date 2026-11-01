@@ -1,5 +1,7 @@
 # 全遊戲模型：目前實作與接續工作
 
+2026-11-01已保存[今日邪神API差分](guild-boss1101-api-differentials.md)：10個原API變體＋1control，159步／585事件，7個選定端點吻合、3個Unknown，1037獨立核對。舊training另見五次噬魂各加10000儲存攻擊、11次按當前攻擊一半的反擊，以及緩步wait+5；我方召喚物死亡也可餵王加攻。這些是D／E／F的有界觀測，不是九技完整分支或新實服驗收。[計分來源](guild-boss1101-score-producer.md)另有23完整函式、357獨立來源核對：F32逐次加成helper已讀懂，真正caller與server公式仍Unknown。今日CLI及後端各1／1，焦點0／14、C10／125與A–H0／8不變。
+
 **正式離線CLI已接受1／1。** [一條指令](guild-boss1101-cli.md)可輸入338持有alias與完整情境，輸出原始main／CP、王傷已知候選曲線、條件估分與假設；條件隊伍／記錄重播兩profile各2終局與原正式raw逐byte相同，11正常測試、84來源與350＋49實際核對通過。範圍仍今日1101／固定tuple／已凍來源，不是全338陣容、14敵方或實服完成；gross／server積分Unknown。
 
 **可換持有輸入分支已完成一套兩卡原生驗證。** [兩卡格式案例](guild-boss1101-conditional-input.md)使用7張初始卡與原Auto、各324exec／完整CP，590項獨立核對；step23為5／2／2，沒有舊停點硬鎖。UI12牆0時109仍HP380，王體battle-net4498；完整gross／server分數仍Unknown。今日條件後端另計1／1，當時正式CLI0／1（後由上方正式入口閉合）、焦點0／14、C10／125、A–H0／8保持。

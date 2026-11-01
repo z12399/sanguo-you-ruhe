@@ -186,3 +186,9 @@ tests/test_guild_boss.py text eol=lf
 evidence/guild-boss1101-cli-runs-20261101/* -text
 models/active-research-priority-20261101-v4.json -text whitespace=cr-at-eol
 evidence/guild-boss1101-cli-runs-20261101/*.csv -text whitespace=cr-at-eol
+
+# Preserve source-only scoring and bounded API differential evidence bytes.
+evidence/guild-boss1101-score-*.json -text whitespace=cr-at-eol
+evidence/guild-boss1101-api-*.json -text whitespace=cr-at-eol
+evidence/guild-boss1101-natural-*.json -text whitespace=cr-at-eol
+evidence/native-guild1101-api-differentials-20261101/* -text
