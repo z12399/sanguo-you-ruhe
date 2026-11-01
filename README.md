@@ -1,5 +1,7 @@
 # 三國又如何：戰鬥與卡牌模型
 
+2026-11-01已修復[多卡CLI與條件估分](docs/guild-boss1101-lineup-and-score.md)，53項正常測試與成本166六卡原生終局通過；全程離線、不需Computer Use。[三個預固定機制方案](docs/guild-boss1101-mainline-comparison.md)都完成UI40及完整coldCP，原王已知候選為370558／385004／379810；前期方案UI30仍領先，同成本替換版UI33起超過，條件原王估分分列，未稱實服分數或最佳陣容。[伺服器觀測缺口](docs/guild-boss1101-live-gaps.md)另列最多1次校準＋可選1次保留驗證的提案，未執行。
+
 2026-11-01已接受[共享HP的schema2離線入口](docs/guild-boss1101-T-parameters.md)1／1：只改明示T與獨立歸因；兩個預先固定假設131274920／131274919，各main＋coldCP共4終局，首次reset精確保留1HP差、各324exec／UI12，王已知候選均4498，末T131270422／131270421。Control142／odd141獨立核對，1417個完整差異逐項有源歸因、0未解。原v1六模型／接受／raw不回寫，新binding保原75個外部來源；0只是明示輸入邊界，未驗自然終局，全部T／338／14關與gross／server公式仍未閉合。
 
 2026-11-01已補[完整死亡派發對照](docs/guild-boss1101-death-dispatch.md)：三組×兩cold共6片段，310步／2372事件、獨立507核過。我方Card62死亡讓王7026攻擊1000→11000；護衛死亡則王active0仍queued／exec且AT保持1000，同時我方呂布25／1721合法加200至5470。同Player指戰鬥同邊，與魏蜀吳群國別分開。原API批D06 Unknown保留，新證據只接受選定條款；完整C10／125、焦點0／14與A–H0／8不變。[免反擊來源候選](docs/guild-boss1101-counter-source.md)另排出三個目前未持有且不可取得的直接卡源，factory／reset／實際抑制仍未驗，不當成持有卡方案。

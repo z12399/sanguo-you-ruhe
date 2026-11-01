@@ -1,0 +1,2772 @@
+{
+  "kind": "Guild1101_three_mechanism_direction_frozen_inputs",
+  "date": "2026-11-01",
+  "source_pins": [
+    {
+      "file": "models/owned-roster-current-frozen-profile-20261101.json",
+      "bytes": 996140,
+      "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+    },
+    {
+      "file": "evidence/live-player-current-cost-and-ui-limits-20261101.json",
+      "bytes": 233057,
+      "sha256": "0d12ff62e30745306ed0c3c8a0b0bc49c7829db9305f2a0e03a76d78ee0eed12"
+    },
+    {
+      "file": "models/guild-boss1101-scenario-v2-control.json",
+      "bytes": 13092,
+      "sha256": "25db3c407f3166b35bdbe89c50133eb113359dc3d3e4ac745628d521f5ed73a9"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+      "bytes": 487862,
+      "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+      "bytes": 1584964,
+      "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9"
+    }
+  ],
+  "cases": [
+    {
+      "id": "growth",
+      "lineup": [
+        "card47",
+        "card260",
+        "card192",
+        "card194",
+        "card190",
+        "card195"
+      ],
+      "size": 6,
+      "cost": 123,
+      "mechanism_prior": "持有孫尚香及諸葛果的群療／生命成長，董白受物理事件增加全隊HP，王越複製較高攻擊；左慈的物理上限與回復是生存候選。所有原技能保留，未宣稱循環閉合或能打滿40回合。",
+      "falsifiable_comparison": "在固定環境下檢查晚期D(t)是否仍增加、何時中斷；召喚／死亡餵王加攻、群療分母與實際入場可能使假說失敗。",
+      "held_instances": [
+        {
+          "alias": "card47",
+          "name": "孙尚香",
+          "Card14": {
+            "id": 24,
+            "level": 70,
+            "exp": 0,
+            "stars": 5,
+            "bless": 287,
+            "inscription": 2114,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 5,
+            "lucky": 398,
+            "attack": 930.0,
+            "hp": 6305.0,
+            "locked": 1,
+            "uid": 47
+          },
+          "cost": 18,
+          "all_birth_skills": [
+            {
+              "skill_id": 894,
+              "prototype": 92,
+              "priority": 0,
+              "raw_name": "蔑视5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击男性卡牌时，攻击力增加{cg color='253237012'}100%{/cg}",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "1"
+                },
+                "param4": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 899,
+              "prototype": 250,
+              "priority": 0,
+              "raw_name": "血月5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时吸取{cg color='253237012'}150%{/cg}伤害值平均给全体己方卡牌恢复生命",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "150"
+                },
+                "param2": {
+                  "Value": "100"
+                },
+                "param3": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 904,
+              "prototype": 58,
+              "priority": 0,
+              "raw_name": "枭姬5",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]孙尚香专属技，每回合自身增加攻击={cg color='253237012'}100{/cg}*己方墓地武将数量",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "1"
+                },
+                "param3": {
+                  "Value": "0"
+                },
+                "param4": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2114,
+              "prototype": 251,
+              "priority": 0,
+              "raw_name": "爆破5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击敌方武将同时对城墙造成{cg color='253237012'}85%{/cg}伤害",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "85"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        },
+        {
+          "alias": "card260",
+          "name": "诸葛果",
+          "Card14": {
+            "id": 155,
+            "level": 80,
+            "exp": 0,
+            "stars": 1,
+            "bless": 134,
+            "inscription": 2054,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 6,
+            "lucky": 219,
+            "attack": 1702.0,
+            "hp": 7520.0,
+            "locked": 1,
+            "uid": 260
+          },
+          "cost": 20,
+          "all_birth_skills": [
+            {
+              "skill_id": 3384,
+              "prototype": 92,
+              "priority": 0,
+              "raw_name": "冷瞰1",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击男性卡牌时，攻击力增加{cg color='253237012'}60%{/cg}",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "60"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "1"
+                },
+                "param4": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3389,
+              "prototype": 250,
+              "priority": 0,
+              "raw_name": "血轮1",
+              "raw_description": "[ {cg color='108233255'}特殊{/cg} ]攻击敌方武将时吸取{cg color='253237012'}70%{/cg}伤害值平均给全体己方卡牌恢复生命，并每回合增加全体己方卡牌{cg color='253237012'}200{/cg}点生命上限",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "70"
+                },
+                "param2": {
+                  "Value": "100"
+                },
+                "param3": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3394,
+              "prototype": 43,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "200"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "1"
+                },
+                "param4": {
+                  "Value": "5"
+                },
+                "param5": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3399,
+              "prototype": 330,
+              "priority": 0,
+              "raw_name": "羽化1",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]诸葛果专属技，{cg color='253237012'}60%{/cg}吸收男性物理和法术攻击，并将该伤害的{cg color='253237012'}20%{/cg}转化为攻击(无视剑心技能），同时抵抗{cg color='253237012'}封印{/cg}技能",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "20"
+                },
+                "param2": {
+                  "Value": "60"
+                },
+                "param3": {
+                  "Value": "0"
+                },
+                "param4": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3404,
+              "prototype": 331,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "20"
+                },
+                "param2": {
+                  "Value": "60"
+                },
+                "param3": {
+                  "Value": "0"
+                },
+                "param4": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3509,
+              "prototype": 241,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "8"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2054,
+              "prototype": 61,
+              "priority": 0,
+              "raw_name": "推拿5",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]恢复3个己方卡牌{cg color='253237012'}750+8%攻击{/cg}点生命",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "750"
+                },
+                "param2": {
+                  "Value": "3"
+                },
+                "param3": {
+                  "Value": "100"
+                },
+                "param4": {
+                  "Value": "0"
+                },
+                "param5": {
+                  "Value": "10000"
+                },
+                "param6": {
+                  "Value": "8"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        },
+        {
+          "alias": "card192",
+          "name": "吕布",
+          "Card14": {
+            "id": 25,
+            "level": 70,
+            "exp": 0,
+            "stars": 1,
+            "bless": 424,
+            "inscription": 2241,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 5,
+            "lucky": 790,
+            "attack": 1950.0,
+            "hp": 8550.0,
+            "locked": 1,
+            "uid": 192
+          },
+          "cost": 20,
+          "all_birth_skills": [
+            {
+              "skill_id": 337,
+              "prototype": 261,
+              "priority": -100,
+              "raw_name": "修罗1",
+              "raw_description": "[ {cg color='108233255'}特殊{/cg} ]吕布专属技，攻击后获得攻击力的{cg color='253237012'}80%{/cg}生命恢复；若己方{cg color='167053247'}吕绮玲{/cg}在场，每回合增加吕绮玲星数x{cg color='253237012'}300{/cg}点生命上限",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "80"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 332,
+              "prototype": 60,
+              "priority": 0,
+              "raw_name": "破军1",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]吕布专属技，对全体敌人造成{cg color='253237012'}20%{/cg}生命真实伤害（1回合冷却）",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "20"
+                },
+                "param2": {
+                  "Value": "5"
+                },
+                "param3": {
+                  "Value": "101"
+                },
+                "param4": {
+                  "Value": "1"
+                },
+                "param5": {
+                  "Value": "1"
+                },
+                "param6": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 1721,
+              "prototype": 341,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "200"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3256,
+              "prototype": 43,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "300"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "1"
+                },
+                "param4": {
+                  "Value": "1"
+                },
+                "param5": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2241,
+              "prototype": 64,
+              "priority": 0,
+              "raw_name": "幻化!",
+              "raw_description": "[ {cg color='073213012'}降临{/cg} ]上场时复制1个{cg color='253237012'}队友{/cg}的当前生命和攻击（选择血量最高的目标，最多不超过自身5倍）",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "2"
+                },
+                "param3": {
+                  "Value": "5"
+                },
+                "param4": {
+                  "Value": "2"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 327,
+              "prototype": 40,
+              "priority": 100,
+              "raw_name": "无双1",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]吕布专属技，攻击敌方武将时{cg color='253237012'}50%{/cg}几率提高{cg color='253237012'}80%{/cg}攻击力，每有1个敌人死亡自身增加{cg color='253237012'}200{/cg}点攻击",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "50"
+                },
+                "param2": {
+                  "Value": "80"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        },
+        {
+          "alias": "card194",
+          "name": "董白",
+          "Card14": {
+            "id": 153,
+            "level": 70,
+            "exp": 0,
+            "stars": 5,
+            "bless": 704,
+            "inscription": 2258,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 5,
+            "lucky": 1,
+            "attack": 1620.0,
+            "hp": 6620.0,
+            "locked": 1,
+            "uid": 194
+          },
+          "cost": 20,
+          "all_birth_skills": [
+            {
+              "skill_id": 3508,
+              "prototype": 92,
+              "priority": 0,
+              "raw_name": "骄矜5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击女性卡牌时，攻击力增加{cg color='253237012'}150%{/cg}，且附带{cg color='253237012'}剑心{/cg}效果",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "150"
+                },
+                "param2": {
+                  "Value": "1"
+                },
+                "param3": {
+                  "Value": "1"
+                },
+                "param4": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3510,
+              "prototype": 95,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "40"
+                },
+                "param2": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3337,
+              "prototype": 347,
+              "priority": 0,
+              "raw_name": "升道5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]受到物理伤害时，增加全体己方卡牌{cg color='253237012'}500{/cg}点生命上限，每有1个敌人死亡自身增加{cg color='253237012'}500{/cg}点攻击",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "3342"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3413,
+              "prototype": 341,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "500"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3347,
+              "prototype": 7,
+              "priority": 0,
+              "raw_name": "黠慧5",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]董白专属技，使攻击最高敌人每回合降低攻击{cg color='253237012'}300{/cg}点攻击，并随机偷取1个敌人{cg color='253237012'}300{/cg}点攻击给自身",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "300"
+                },
+                "param2": {
+                  "Value": "1"
+                },
+                "param3": {
+                  "Value": "3"
+                },
+                "param4": {
+                  "Value": "100"
+                },
+                "param5": {
+                  "Value": "2"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3352,
+              "prototype": 85,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "300"
+                },
+                "param3": {
+                  "Value": "1"
+                },
+                "param4": {
+                  "Value": "0"
+                },
+                "param5": {
+                  "Value": "100000"
+                },
+                "param6": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2258,
+              "prototype": 262,
+              "priority": 0,
+              "raw_name": "明王!",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时{cg color='253237012'}50%{/cg}几率额外攻击2次(与连击，横扫技能冲突）",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "50"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        },
+        {
+          "alias": "card190",
+          "name": "王越",
+          "Card14": {
+            "id": 65,
+            "level": 70,
+            "exp": 0,
+            "stars": 5,
+            "bless": 620,
+            "inscription": 2164,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 5,
+            "lucky": 5,
+            "attack": 1135.0,
+            "hp": 6020.0,
+            "locked": 1,
+            "uid": 190
+          },
+          "cost": 23,
+          "all_birth_skills": [
+            {
+              "skill_id": 2903,
+              "prototype": 347,
+              "priority": 0,
+              "raw_name": "求败5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]受到物理伤害时降低正对敌人{cg color='253237012'}220{/cg}点攻击，提高自身{cg color='253237012'}600{/cg}点生命上限",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "2908"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2913,
+              "prototype": 347,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "2918"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2919,
+              "prototype": 64,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "9999"
+                },
+                "param4": {
+                  "Value": "2"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2920,
+              "prototype": 64,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "9999"
+                },
+                "param4": {
+                  "Value": "3"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 6000,
+              "prototype": 71,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "5"
+                },
+                "param3": {
+                  "Value": "12"
+                },
+                "param4": {
+                  "Value": "2"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2925,
+              "prototype": 250,
+              "priority": 0,
+              "raw_name": "剑圣5",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]王越专属技，每回合复制比自身攻击高的卡牌（不论敌我）并对生命最低敌人造成{cg color='253237012'}60%{/cg}攻击的真伤，另获得{cg color='253237012'}110%{/cg}吸血",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "110"
+                },
+                "param2": {
+                  "Value": "100"
+                },
+                "param3": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2826,
+              "prototype": 334,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {},
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2164,
+              "prototype": 202,
+              "priority": 0,
+              "raw_name": "重生5",
+              "raw_description": "[ {cg color='108233255'}特殊{/cg} ]进入墓地时{cg color='253237012'}60%{/cg}几率重生回到准备区",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "60"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2898,
+              "prototype": 40,
+              "priority": 100,
+              "raw_name": "无剑5",
+              "raw_description": "[ {cg color='108233255'}特殊{/cg} ]每隔1回合，攻击必定暴击造成{cg color='253237012'}210%{/cg}伤害，且攻击忽视敌人所有物理减伤和闪避技能",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "101"
+                },
+                "param2": {
+                  "Value": "110"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        },
+        {
+          "alias": "card195",
+          "name": "左慈",
+          "Card14": {
+            "id": 64,
+            "level": 70,
+            "exp": 0,
+            "stars": 1,
+            "bless": 245,
+            "inscription": 2054,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 5,
+            "lucky": 331,
+            "attack": 1500.0,
+            "hp": 3000.0,
+            "locked": 1,
+            "uid": 195
+          },
+          "cost": 22,
+          "all_birth_skills": [
+            {
+              "skill_id": 2868,
+              "prototype": 100,
+              "priority": 0,
+              "raw_name": "化身",
+              "raw_description": "[ {cg color='073213012'}降临{/cg} ]左慈专属技，{cg color='253237012'}上场和阵亡{/cg}时触发，在己方空位复制对方场上1张卡牌（复制的卡牌攻击生命为1，包括魔王）",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "1"
+                },
+                "param3": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2869,
+              "prototype": 346,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "2886"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2870,
+              "prototype": 71,
+              "priority": 0,
+              "raw_name": "仙指1",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]左慈专属技，对生命最低的敌人造成{cg color='253237012'}100%*攻击{/cg}点真实伤害，且自身拥有{cg color='253237012'}豪气{/cg}和免疫法术伤害效果",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "1"
+                },
+                "param3": {
+                  "Value": "100"
+                },
+                "param4": {
+                  "Value": "2"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2875,
+              "prototype": 207,
+              "priority": 0,
+              "raw_name": "新生1",
+              "raw_description": "[ {cg color='108233255'}特殊{/cg} ]左慈专属技，被物理攻击时只承受{cg color='253237012'}400{/cg}点伤害，且进入墓地时{cg color='253237012'}75%{/cg}几率重生到准备区",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "400"
+                },
+                "param2": {
+                  "Value": "100"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2880,
+              "prototype": 202,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "75"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2054,
+              "prototype": 61,
+              "priority": 0,
+              "raw_name": "推拿5",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]恢复3个己方卡牌{cg color='253237012'}750+8%攻击{/cg}点生命",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "750"
+                },
+                "param2": {
+                  "Value": "3"
+                },
+                "param3": {
+                  "Value": "100"
+                },
+                "param4": {
+                  "Value": "0"
+                },
+                "param5": {
+                  "Value": "10000"
+                },
+                "param6": {
+                  "Value": "8"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3221,
+              "prototype": 240,
+              "priority": 200,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {},
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 6034,
+              "prototype": 233,
+              "priority": 200,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "9999999"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        }
+      ],
+      "input_scenario": {
+        "file": "outputs/guild1101-three-directions-root-20261101/scenario-growth001.public.json",
+        "bytes": 13250,
+        "sha256": "f8d0421e1101bb4e501ca4b9358d432b49806d6ed8905be684cac620b1c029e1"
+      },
+      "native_command": [
+        "python",
+        "-m",
+        "sanguo.guild_boss",
+        "run",
+        "--scenario",
+        "outputs/guild1101-three-directions-root-20261101/scenario-growth001.public.json",
+        "--lineup",
+        "card47",
+        "card260",
+        "card192",
+        "card194",
+        "card190",
+        "card195",
+        "--out",
+        "outputs/guild1101-three-directions-root-20261101/run-growth001"
+      ],
+      "damage_prediction": null,
+      "conditional_points_prediction": null,
+      "native_result_before_run": null
+    },
+    {
+      "id": "survival-output",
+      "lineup": [
+        "card47",
+        "card260",
+        "card192",
+        "card194",
+        "card190",
+        "card214"
+      ],
+      "size": 6,
+      "cost": 123,
+      "mechanism_prior": "與growth前五個實例及順序相同，只將左慈card195(cost22)換為持有龐德card214(cost22)。比較防護／複製召喚位置改為高初始AT與原幻化／固守之後的生存及原王輸出。",
+      "falsifiable_comparison": "即使早期傷害增加，若終局提前而總D較低，也不能稱換位收益為正；這是兩個完整實例的條件性替換，不是單技能因果隔離。",
+      "held_instances": [
+        {
+          "alias": "card47",
+          "name": "孙尚香",
+          "Card14": {
+            "id": 24,
+            "level": 70,
+            "exp": 0,
+            "stars": 5,
+            "bless": 287,
+            "inscription": 2114,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 5,
+            "lucky": 398,
+            "attack": 930.0,
+            "hp": 6305.0,
+            "locked": 1,
+            "uid": 47
+          },
+          "cost": 18,
+          "all_birth_skills": [
+            {
+              "skill_id": 894,
+              "prototype": 92,
+              "priority": 0,
+              "raw_name": "蔑视5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击男性卡牌时，攻击力增加{cg color='253237012'}100%{/cg}",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "1"
+                },
+                "param4": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 899,
+              "prototype": 250,
+              "priority": 0,
+              "raw_name": "血月5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时吸取{cg color='253237012'}150%{/cg}伤害值平均给全体己方卡牌恢复生命",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "150"
+                },
+                "param2": {
+                  "Value": "100"
+                },
+                "param3": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 904,
+              "prototype": 58,
+              "priority": 0,
+              "raw_name": "枭姬5",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]孙尚香专属技，每回合自身增加攻击={cg color='253237012'}100{/cg}*己方墓地武将数量",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "1"
+                },
+                "param3": {
+                  "Value": "0"
+                },
+                "param4": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2114,
+              "prototype": 251,
+              "priority": 0,
+              "raw_name": "爆破5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击敌方武将同时对城墙造成{cg color='253237012'}85%{/cg}伤害",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "85"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        },
+        {
+          "alias": "card260",
+          "name": "诸葛果",
+          "Card14": {
+            "id": 155,
+            "level": 80,
+            "exp": 0,
+            "stars": 1,
+            "bless": 134,
+            "inscription": 2054,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 6,
+            "lucky": 219,
+            "attack": 1702.0,
+            "hp": 7520.0,
+            "locked": 1,
+            "uid": 260
+          },
+          "cost": 20,
+          "all_birth_skills": [
+            {
+              "skill_id": 3384,
+              "prototype": 92,
+              "priority": 0,
+              "raw_name": "冷瞰1",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击男性卡牌时，攻击力增加{cg color='253237012'}60%{/cg}",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "60"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "1"
+                },
+                "param4": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3389,
+              "prototype": 250,
+              "priority": 0,
+              "raw_name": "血轮1",
+              "raw_description": "[ {cg color='108233255'}特殊{/cg} ]攻击敌方武将时吸取{cg color='253237012'}70%{/cg}伤害值平均给全体己方卡牌恢复生命，并每回合增加全体己方卡牌{cg color='253237012'}200{/cg}点生命上限",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "70"
+                },
+                "param2": {
+                  "Value": "100"
+                },
+                "param3": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3394,
+              "prototype": 43,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "200"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "1"
+                },
+                "param4": {
+                  "Value": "5"
+                },
+                "param5": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3399,
+              "prototype": 330,
+              "priority": 0,
+              "raw_name": "羽化1",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]诸葛果专属技，{cg color='253237012'}60%{/cg}吸收男性物理和法术攻击，并将该伤害的{cg color='253237012'}20%{/cg}转化为攻击(无视剑心技能），同时抵抗{cg color='253237012'}封印{/cg}技能",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "20"
+                },
+                "param2": {
+                  "Value": "60"
+                },
+                "param3": {
+                  "Value": "0"
+                },
+                "param4": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3404,
+              "prototype": 331,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "20"
+                },
+                "param2": {
+                  "Value": "60"
+                },
+                "param3": {
+                  "Value": "0"
+                },
+                "param4": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3509,
+              "prototype": 241,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "8"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2054,
+              "prototype": 61,
+              "priority": 0,
+              "raw_name": "推拿5",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]恢复3个己方卡牌{cg color='253237012'}750+8%攻击{/cg}点生命",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "750"
+                },
+                "param2": {
+                  "Value": "3"
+                },
+                "param3": {
+                  "Value": "100"
+                },
+                "param4": {
+                  "Value": "0"
+                },
+                "param5": {
+                  "Value": "10000"
+                },
+                "param6": {
+                  "Value": "8"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        },
+        {
+          "alias": "card192",
+          "name": "吕布",
+          "Card14": {
+            "id": 25,
+            "level": 70,
+            "exp": 0,
+            "stars": 1,
+            "bless": 424,
+            "inscription": 2241,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 5,
+            "lucky": 790,
+            "attack": 1950.0,
+            "hp": 8550.0,
+            "locked": 1,
+            "uid": 192
+          },
+          "cost": 20,
+          "all_birth_skills": [
+            {
+              "skill_id": 337,
+              "prototype": 261,
+              "priority": -100,
+              "raw_name": "修罗1",
+              "raw_description": "[ {cg color='108233255'}特殊{/cg} ]吕布专属技，攻击后获得攻击力的{cg color='253237012'}80%{/cg}生命恢复；若己方{cg color='167053247'}吕绮玲{/cg}在场，每回合增加吕绮玲星数x{cg color='253237012'}300{/cg}点生命上限",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "80"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 332,
+              "prototype": 60,
+              "priority": 0,
+              "raw_name": "破军1",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]吕布专属技，对全体敌人造成{cg color='253237012'}20%{/cg}生命真实伤害（1回合冷却）",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "20"
+                },
+                "param2": {
+                  "Value": "5"
+                },
+                "param3": {
+                  "Value": "101"
+                },
+                "param4": {
+                  "Value": "1"
+                },
+                "param5": {
+                  "Value": "1"
+                },
+                "param6": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 1721,
+              "prototype": 341,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "200"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3256,
+              "prototype": 43,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "300"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "1"
+                },
+                "param4": {
+                  "Value": "1"
+                },
+                "param5": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2241,
+              "prototype": 64,
+              "priority": 0,
+              "raw_name": "幻化!",
+              "raw_description": "[ {cg color='073213012'}降临{/cg} ]上场时复制1个{cg color='253237012'}队友{/cg}的当前生命和攻击（选择血量最高的目标，最多不超过自身5倍）",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "2"
+                },
+                "param3": {
+                  "Value": "5"
+                },
+                "param4": {
+                  "Value": "2"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 327,
+              "prototype": 40,
+              "priority": 100,
+              "raw_name": "无双1",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]吕布专属技，攻击敌方武将时{cg color='253237012'}50%{/cg}几率提高{cg color='253237012'}80%{/cg}攻击力，每有1个敌人死亡自身增加{cg color='253237012'}200{/cg}点攻击",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "50"
+                },
+                "param2": {
+                  "Value": "80"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        },
+        {
+          "alias": "card194",
+          "name": "董白",
+          "Card14": {
+            "id": 153,
+            "level": 70,
+            "exp": 0,
+            "stars": 5,
+            "bless": 704,
+            "inscription": 2258,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 5,
+            "lucky": 1,
+            "attack": 1620.0,
+            "hp": 6620.0,
+            "locked": 1,
+            "uid": 194
+          },
+          "cost": 20,
+          "all_birth_skills": [
+            {
+              "skill_id": 3508,
+              "prototype": 92,
+              "priority": 0,
+              "raw_name": "骄矜5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击女性卡牌时，攻击力增加{cg color='253237012'}150%{/cg}，且附带{cg color='253237012'}剑心{/cg}效果",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "150"
+                },
+                "param2": {
+                  "Value": "1"
+                },
+                "param3": {
+                  "Value": "1"
+                },
+                "param4": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3510,
+              "prototype": 95,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "40"
+                },
+                "param2": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3337,
+              "prototype": 347,
+              "priority": 0,
+              "raw_name": "升道5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]受到物理伤害时，增加全体己方卡牌{cg color='253237012'}500{/cg}点生命上限，每有1个敌人死亡自身增加{cg color='253237012'}500{/cg}点攻击",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "3342"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3413,
+              "prototype": 341,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "500"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3347,
+              "prototype": 7,
+              "priority": 0,
+              "raw_name": "黠慧5",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]董白专属技，使攻击最高敌人每回合降低攻击{cg color='253237012'}300{/cg}点攻击，并随机偷取1个敌人{cg color='253237012'}300{/cg}点攻击给自身",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "300"
+                },
+                "param2": {
+                  "Value": "1"
+                },
+                "param3": {
+                  "Value": "3"
+                },
+                "param4": {
+                  "Value": "100"
+                },
+                "param5": {
+                  "Value": "2"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3352,
+              "prototype": 85,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "300"
+                },
+                "param3": {
+                  "Value": "1"
+                },
+                "param4": {
+                  "Value": "0"
+                },
+                "param5": {
+                  "Value": "100000"
+                },
+                "param6": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2258,
+              "prototype": 262,
+              "priority": 0,
+              "raw_name": "明王!",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时{cg color='253237012'}50%{/cg}几率额外攻击2次(与连击，横扫技能冲突）",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "50"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        },
+        {
+          "alias": "card190",
+          "name": "王越",
+          "Card14": {
+            "id": 65,
+            "level": 70,
+            "exp": 0,
+            "stars": 5,
+            "bless": 620,
+            "inscription": 2164,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 5,
+            "lucky": 5,
+            "attack": 1135.0,
+            "hp": 6020.0,
+            "locked": 1,
+            "uid": 190
+          },
+          "cost": 23,
+          "all_birth_skills": [
+            {
+              "skill_id": 2903,
+              "prototype": 347,
+              "priority": 0,
+              "raw_name": "求败5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]受到物理伤害时降低正对敌人{cg color='253237012'}220{/cg}点攻击，提高自身{cg color='253237012'}600{/cg}点生命上限",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "2908"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2913,
+              "prototype": 347,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "2918"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2919,
+              "prototype": 64,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "9999"
+                },
+                "param4": {
+                  "Value": "2"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2920,
+              "prototype": 64,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "9999"
+                },
+                "param4": {
+                  "Value": "3"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 6000,
+              "prototype": 71,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "5"
+                },
+                "param3": {
+                  "Value": "12"
+                },
+                "param4": {
+                  "Value": "2"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2925,
+              "prototype": 250,
+              "priority": 0,
+              "raw_name": "剑圣5",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]王越专属技，每回合复制比自身攻击高的卡牌（不论敌我）并对生命最低敌人造成{cg color='253237012'}60%{/cg}攻击的真伤，另获得{cg color='253237012'}110%{/cg}吸血",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "110"
+                },
+                "param2": {
+                  "Value": "100"
+                },
+                "param3": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2826,
+              "prototype": 334,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {},
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2164,
+              "prototype": 202,
+              "priority": 0,
+              "raw_name": "重生5",
+              "raw_description": "[ {cg color='108233255'}特殊{/cg} ]进入墓地时{cg color='253237012'}60%{/cg}几率重生回到准备区",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "60"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2898,
+              "prototype": 40,
+              "priority": 100,
+              "raw_name": "无剑5",
+              "raw_description": "[ {cg color='108233255'}特殊{/cg} ]每隔1回合，攻击必定暴击造成{cg color='253237012'}210%{/cg}伤害，且攻击忽视敌人所有物理减伤和闪避技能",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "101"
+                },
+                "param2": {
+                  "Value": "110"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        },
+        {
+          "alias": "card214",
+          "name": "庞德",
+          "Card14": {
+            "id": 157,
+            "level": 80,
+            "exp": 0,
+            "stars": 1,
+            "bless": 12,
+            "inscription": 2241,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 6,
+            "lucky": 16,
+            "attack": 3265.0,
+            "hp": 10585.0,
+            "locked": 1,
+            "uid": 214
+          },
+          "cost": 22,
+          "all_birth_skills": [
+            {
+              "skill_id": 3446,
+              "prototype": 261,
+              "priority": -100,
+              "raw_name": "猛进1",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击后获得生命恢复，效果为攻击力的{cg color='253237012'}60%{/cg}（无论攻击是否命中）",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "60"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3296,
+              "prototype": 301,
+              "priority": 0,
+              "raw_name": "固守1",
+              "raw_description": "[ {cg color='108233255'}光环{/cg} ]增加场上己方卡牌{cg color='253237012'}1000{/cg}点生命上限",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "1000"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2241,
+              "prototype": 64,
+              "priority": 0,
+              "raw_name": "幻化!",
+              "raw_description": "[ {cg color='073213012'}降临{/cg} ]上场时复制1个{cg color='253237012'}队友{/cg}的当前生命和攻击（选择血量最高的目标，最多不超过自身5倍）",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "2"
+                },
+                "param3": {
+                  "Value": "5"
+                },
+                "param4": {
+                  "Value": "2"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3451,
+              "prototype": 57,
+              "priority": 100,
+              "raw_name": "决死1",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]庞德专属技，攻击敌方武将时自身每损失{cg color='253237012'}1%{/cg}生命，则当前攻击提高{cg color='253237012'}10{/cg}点",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "10"
+                },
+                "param2": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        }
+      ],
+      "input_scenario": {
+        "file": "outputs/guild1101-three-directions-root-20261101/scenario-survival-output001.public.json",
+        "bytes": 13259,
+        "sha256": "8f4f402349b39874e64c970664bcf30862f562d72762c7d0aff5fad492526ca5"
+      },
+      "native_command": [
+        "python",
+        "-m",
+        "sanguo.guild_boss",
+        "run",
+        "--scenario",
+        "outputs/guild1101-three-directions-root-20261101/scenario-survival-output001.public.json",
+        "--lineup",
+        "card47",
+        "card260",
+        "card192",
+        "card194",
+        "card190",
+        "card214",
+        "--out",
+        "outputs/guild1101-three-directions-root-20261101/run-survival-output001"
+      ],
+      "damage_prediction": null,
+      "conditional_points_prediction": null,
+      "native_result_before_run": null
+    },
+    {
+      "id": "early-burst",
+      "lineup": [
+        "card214",
+        "card192",
+        "card146",
+        "card58",
+        "card172",
+        "card151"
+      ],
+      "size": 6,
+      "cost": 124,
+      "mechanism_prior": "以持有高初始AT、原幻化／吞噬及多次攻擊、鞠義降臨傷害形成前期集中輸出候選；不改銘文。吞噬消耗隊友會餵王加攻，可能反而失敗，成本與對位按原native。",
+      "falsifiable_comparison": "固定比較UI5/10/20/30/40與各自終局D(t)，檢查是否前期領先而被成長方案追過；未先假定有勝出方向。",
+      "held_instances": [
+        {
+          "alias": "card214",
+          "name": "庞德",
+          "Card14": {
+            "id": 157,
+            "level": 80,
+            "exp": 0,
+            "stars": 1,
+            "bless": 12,
+            "inscription": 2241,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 6,
+            "lucky": 16,
+            "attack": 3265.0,
+            "hp": 10585.0,
+            "locked": 1,
+            "uid": 214
+          },
+          "cost": 22,
+          "all_birth_skills": [
+            {
+              "skill_id": 3446,
+              "prototype": 261,
+              "priority": -100,
+              "raw_name": "猛进1",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击后获得生命恢复，效果为攻击力的{cg color='253237012'}60%{/cg}（无论攻击是否命中）",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "60"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3296,
+              "prototype": 301,
+              "priority": 0,
+              "raw_name": "固守1",
+              "raw_description": "[ {cg color='108233255'}光环{/cg} ]增加场上己方卡牌{cg color='253237012'}1000{/cg}点生命上限",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "1000"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2241,
+              "prototype": 64,
+              "priority": 0,
+              "raw_name": "幻化!",
+              "raw_description": "[ {cg color='073213012'}降临{/cg} ]上场时复制1个{cg color='253237012'}队友{/cg}的当前生命和攻击（选择血量最高的目标，最多不超过自身5倍）",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "2"
+                },
+                "param3": {
+                  "Value": "5"
+                },
+                "param4": {
+                  "Value": "2"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3451,
+              "prototype": 57,
+              "priority": 100,
+              "raw_name": "决死1",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]庞德专属技，攻击敌方武将时自身每损失{cg color='253237012'}1%{/cg}生命，则当前攻击提高{cg color='253237012'}10{/cg}点",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "10"
+                },
+                "param2": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        },
+        {
+          "alias": "card192",
+          "name": "吕布",
+          "Card14": {
+            "id": 25,
+            "level": 70,
+            "exp": 0,
+            "stars": 1,
+            "bless": 424,
+            "inscription": 2241,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 5,
+            "lucky": 790,
+            "attack": 1950.0,
+            "hp": 8550.0,
+            "locked": 1,
+            "uid": 192
+          },
+          "cost": 20,
+          "all_birth_skills": [
+            {
+              "skill_id": 337,
+              "prototype": 261,
+              "priority": -100,
+              "raw_name": "修罗1",
+              "raw_description": "[ {cg color='108233255'}特殊{/cg} ]吕布专属技，攻击后获得攻击力的{cg color='253237012'}80%{/cg}生命恢复；若己方{cg color='167053247'}吕绮玲{/cg}在场，每回合增加吕绮玲星数x{cg color='253237012'}300{/cg}点生命上限",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "80"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 332,
+              "prototype": 60,
+              "priority": 0,
+              "raw_name": "破军1",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]吕布专属技，对全体敌人造成{cg color='253237012'}20%{/cg}生命真实伤害（1回合冷却）",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "20"
+                },
+                "param2": {
+                  "Value": "5"
+                },
+                "param3": {
+                  "Value": "101"
+                },
+                "param4": {
+                  "Value": "1"
+                },
+                "param5": {
+                  "Value": "1"
+                },
+                "param6": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 1721,
+              "prototype": 341,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "200"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3256,
+              "prototype": 43,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "300"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "1"
+                },
+                "param4": {
+                  "Value": "1"
+                },
+                "param5": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2241,
+              "prototype": 64,
+              "priority": 0,
+              "raw_name": "幻化!",
+              "raw_description": "[ {cg color='073213012'}降临{/cg} ]上场时复制1个{cg color='253237012'}队友{/cg}的当前生命和攻击（选择血量最高的目标，最多不超过自身5倍）",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "2"
+                },
+                "param3": {
+                  "Value": "5"
+                },
+                "param4": {
+                  "Value": "2"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 327,
+              "prototype": 40,
+              "priority": 100,
+              "raw_name": "无双1",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]吕布专属技，攻击敌方武将时{cg color='253237012'}50%{/cg}几率提高{cg color='253237012'}80%{/cg}攻击力，每有1个敌人死亡自身增加{cg color='253237012'}200{/cg}点攻击",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "50"
+                },
+                "param2": {
+                  "Value": "80"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        },
+        {
+          "alias": "card146",
+          "name": "童渊",
+          "Card14": {
+            "id": 62,
+            "level": 80,
+            "exp": 0,
+            "stars": 5,
+            "bless": 84,
+            "inscription": 2246,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 6,
+            "lucky": 122,
+            "attack": 1189.0,
+            "hp": 7775.0,
+            "locked": 1,
+            "uid": 146
+          },
+          "cost": 23,
+          "all_birth_skills": [
+            {
+              "skill_id": 2831,
+              "prototype": 260,
+              "priority": 0,
+              "raw_name": "百鸟5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]受到物理伤害自身恢复{cg color='253237012'}10%{/cg}生命，并随机偷取1个敌人{cg color='253237012'}18%{/cg}攻击给自身，且附带{cg color='253237012'}豪气{/cg}效果",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2825,
+              "prototype": 252,
+              "priority": 0,
+              "raw_name": "朝凤5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时增加{cg color='253237012'}200{/cg}点攻击，且忽视敌人所有物理减伤和闪避技能",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "200"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2836,
+              "prototype": 347,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "2841"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2815,
+              "prototype": 347,
+              "priority": 0,
+              "raw_name": "枪圣5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]童渊专属技，攻击敌方武将时{cg color='253237012'}100%{/cg}几率额外攻击1次，且{cg color='253237012'}40%{/cg}几率造成暴击",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "2820"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2826,
+              "prototype": 334,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {},
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2246,
+              "prototype": 96,
+              "priority": 0,
+              "raw_name": "贪狼!",
+              "raw_description": "[ {cg color='073213012'}降临{/cg} ]上场时随机吞噬1个队友，将其{cg color='253237012'}125%{/cg}攻击和生命转化给自身（吞噬后属性不超过初始值5倍）",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "125"
+                },
+                "param3": {
+                  "Value": "2"
+                },
+                "param4": {
+                  "Value": "5"
+                },
+                "param5": {
+                  "Value": "0"
+                },
+                "param6": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2893,
+              "prototype": 40,
+              "priority": 100,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "40"
+                },
+                "param2": {
+                  "Value": "100"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3221,
+              "prototype": 240,
+              "priority": 200,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {},
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        },
+        {
+          "alias": "card58",
+          "name": "张郃",
+          "Card14": {
+            "id": 4,
+            "level": 70,
+            "exp": 0,
+            "stars": 5,
+            "bless": 673,
+            "inscription": 2201,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 5,
+            "lucky": 949,
+            "attack": 1493.0,
+            "hp": 5800.0,
+            "locked": 1,
+            "uid": 58
+          },
+          "cost": 19,
+          "all_birth_skills": [
+            {
+              "skill_id": 55,
+              "prototype": 203,
+              "priority": -100,
+              "raw_name": "闪避5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]自身有{cg color='253237012'}50%{/cg}几率躲避物理攻击",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "50"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 50,
+              "prototype": 250,
+              "priority": 0,
+              "raw_name": "吸血5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时吸取{cg color='253237012'}85%{/cg}伤害值恢复生命",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "85"
+                },
+                "param2": {
+                  "Value": "100"
+                },
+                "param3": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 60,
+              "prototype": 260,
+              "priority": 0,
+              "raw_name": "绝汲5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]张郃专属技，攻击敌方武将{cg color='253237012'}100%{/cg}几率额外攻击1次，并附带{cg color='253237012'}镇魂{/cg}效果，让其无法重生或被复活",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 976,
+              "prototype": 336,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {},
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2201,
+              "prototype": 62,
+              "priority": 0,
+              "raw_name": "神速",
+              "raw_description": "[ {cg color='073213012'}降临{/cg} ]使己方准备区最慢上场的卡牌加速{cg color='253237012'}3回合{/cg}",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "3"
+                },
+                "param3": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        },
+        {
+          "alias": "card172",
+          "name": "张绣",
+          "Card14": {
+            "id": 41,
+            "level": 60,
+            "exp": 0,
+            "stars": 5,
+            "bless": 10,
+            "inscription": 2140,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 4,
+            "lucky": 14,
+            "attack": 1066.0,
+            "hp": 6205.0,
+            "locked": 1,
+            "uid": 172
+          },
+          "cost": 19,
+          "all_birth_skills": [
+            {
+              "skill_id": 55,
+              "prototype": 203,
+              "priority": -100,
+              "raw_name": "闪避5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]自身有{cg color='253237012'}50%{/cg}几率躲避物理攻击",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "50"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 175,
+              "prototype": 260,
+              "priority": 0,
+              "raw_name": "连击5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时{cg color='253237012'}45%{/cg}几率额外攻击1次",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "45"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 1350,
+              "prototype": 42,
+              "priority": 0,
+              "raw_name": "仇雠5",
+              "raw_description": "[ {cg color='108233255'}被动{/cg} ]张绣专属技，攻击{cg color='253237012'}魏国{/cg}敌人时攻击提高{cg color='253237012'}120%{/cg}，并减免{cg color='253237012'}40%{/cg}来自{cg color='253237012'}魏国{/cg}敌人的物理伤害",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "120"
+                },
+                "param2": {
+                  "Value": "0"
+                },
+                "param3": {
+                  "Value": "1"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2140,
+              "prototype": 80,
+              "priority": 0,
+              "raw_name": "护盾1",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]对2个己方卡牌释放能吸收{cg color='253237012'}300{/cg}伤害的护盾（不吸收真实和持续伤害，持续1回合）",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "300"
+                },
+                "param3": {
+                  "Value": "2"
+                },
+                "param4": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 1740,
+              "prototype": 200,
+              "priority": 100,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "60"
+                },
+                "param2": {
+                  "Value": "100"
+                },
+                "param3": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        },
+        {
+          "alias": "card151",
+          "name": "鞠义",
+          "Card14": {
+            "id": 76,
+            "level": 70,
+            "exp": 0,
+            "stars": 5,
+            "bless": 17,
+            "inscription": 2054,
+            "rune": 0,
+            "skin": 0,
+            "evolve": 5,
+            "lucky": 21,
+            "attack": 1050.0,
+            "hp": 5050.0,
+            "locked": 1,
+            "uid": 151
+          },
+          "cost": 21,
+          "all_birth_skills": [
+            {
+              "skill_id": 3165,
+              "prototype": 60,
+              "priority": 0,
+              "raw_name": "先登5",
+              "raw_description": "[ {cg color='073213012'}降临{/cg} ]上场时对全体敌人造成{cg color='253237012'}25%最大生命{/cg}的法术伤害，并偷取敌人{cg color='253237012'}18%{/cg}攻击给自身",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "25"
+                },
+                "param2": {
+                  "Value": "5"
+                },
+                "param3": {
+                  "Value": "100"
+                },
+                "param4": {
+                  "Value": "1"
+                },
+                "param5": {
+                  "Value": "0"
+                },
+                "param6": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3170,
+              "prototype": 85,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "100"
+                },
+                "param2": {
+                  "Value": "18"
+                },
+                "param3": {
+                  "Value": "5"
+                },
+                "param4": {
+                  "Value": "1"
+                },
+                "param5": {
+                  "Value": "100000"
+                },
+                "param6": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3175,
+              "prototype": 60,
+              "priority": 0,
+              "raw_name": "暗箭5",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]随机对敌人射出2箭，分别造成{cg color='253237012'}550+45%*攻击{/cg}点法术伤害和{cg color='253237012'}550+45%*攻击{/cg}点真实伤害",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "550"
+                },
+                "param2": {
+                  "Value": "1"
+                },
+                "param3": {
+                  "Value": "100"
+                },
+                "param4": {
+                  "Value": "0"
+                },
+                "param5": {
+                  "Value": "0"
+                },
+                "param6": {
+                  "Value": "45"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3180,
+              "prototype": 60,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "550"
+                },
+                "param2": {
+                  "Value": "1"
+                },
+                "param3": {
+                  "Value": "100"
+                },
+                "param4": {
+                  "Value": "0"
+                },
+                "param5": {
+                  "Value": "1"
+                },
+                "param6": {
+                  "Value": "45"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3185,
+              "prototype": 43,
+              "priority": 0,
+              "raw_name": "骄恣5",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]鞠义专属技，自身每回合增加攻击={cg color='253237012'}20%基础攻击{/cg}（己方{cg color='108233255'}袁绍{/cg}在场时额外触发1次）",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "20"
+                },
+                "param2": {
+                  "Value": "1"
+                },
+                "param3": {
+                  "Value": "0"
+                },
+                "param4": {
+                  "Value": "1"
+                },
+                "param5": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 3190,
+              "prototype": 43,
+              "priority": 0,
+              "raw_name": "",
+              "raw_description": "",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "20"
+                },
+                "param2": {
+                  "Value": "1"
+                },
+                "param3": {
+                  "Value": "0"
+                },
+                "param4": {
+                  "Value": "1"
+                },
+                "param5": {
+                  "Value": "0"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            },
+            {
+              "skill_id": 2054,
+              "prototype": 61,
+              "priority": 0,
+              "raw_name": "推拿5",
+              "raw_description": "[ {cg color='073213012'}主动{/cg} ]恢复3个己方卡牌{cg color='253237012'}750+8%攻击{/cg}点生命",
+              "raw_parameters": {
+                "param1": {
+                  "Value": "750"
+                },
+                "param2": {
+                  "Value": "3"
+                },
+                "param3": {
+                  "Value": "100"
+                },
+                "param4": {
+                  "Value": "0"
+                },
+                "param5": {
+                  "Value": "10000"
+                },
+                "param6": {
+                  "Value": "8"
+                }
+              },
+              "semantic_status": "source_card_description_and_existing_birth_not_new_complete_human_spec"
+            }
+          ],
+          "server_ownership_equipment_legality": null
+        }
+      ],
+      "input_scenario": {
+        "file": "outputs/guild1101-three-directions-root-20261101/scenario-early-burst001.public.json",
+        "bytes": 13255,
+        "sha256": "98543da9601ec444a89d288caf088f9f24b196f89d290cfe24b526d825d5ab26"
+      },
+      "native_command": [
+        "python",
+        "-m",
+        "sanguo.guild_boss",
+        "run",
+        "--scenario",
+        "outputs/guild1101-three-directions-root-20261101/scenario-early-burst001.public.json",
+        "--lineup",
+        "card214",
+        "card192",
+        "card146",
+        "card58",
+        "card172",
+        "card151",
+        "--out",
+        "outputs/guild1101-three-directions-root-20261101/run-early-burst001"
+      ],
+      "damage_prediction": null,
+      "conditional_points_prediction": null,
+      "native_result_before_run": null
+    }
+  ],
+  "selection": "Three declared mechanism cases, no automated permutation or seed search.",
+  "environment": "Same explicit schema2 T=131274920, original256 tape/position0, Card14/BP/clock/Auto/maxTurn from control; RNG draw counts can diverge legitimately.",
+  "comparison": "Original-primary known settled candidates and positive-return lower bounds per UI; certified gross/server formula remain Unknown. Sparse saved last-state HP is not a round-end damage certificate.",
+  "normal_cli_lineup_fix_and_scoring_integration_required_before_run": true,
+  "execution_source_binding": "Freeze exact final binding/plan again at each CLI execution; no native or live action done by this planning script.",
+  "score2116_calibration_allowed_for_these_new_cases": false,
+  "full_338_searched": false,
+  "no_live_game_actions": true,
+  "VM": 0,
+  "ELF_reads": 0
+}

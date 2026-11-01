@@ -1,5 +1,7 @@
 # 軍團邪神1101離線指令
 
+2026-11-01已修正`--lineup`換三張以上卡的全零向量長度問題，並新增可比較的條件估分區間。原來源、非零欄位拒絕及完整Card14／裝備均保留；[多卡與估分說明](guild-boss1101-lineup-and-score.md)分開列輸入驗證、原生終局與未校準假說。這條流程直接讀本機資料並執行離線原程式，不需要Computer Use或登入遊戲。
+
 後續[schema2入口](guild-boss1101-T-parameters.md)已另接受兩個明示T的參數傳遞與原生重播，允許在保留位置／third與其他輸入的情況下獨立歸因共享HP。本頁下方v1固定tuple與原始兩profile證據保持其歷史範圍；schema1及recorded行為仍保留。
 
 正式入口已完成兩種profile的原生移植回歸：條件隊伍各324exec、記錄重播各778exec，兩者main／CP與各自已保存完整raw逐byte相同。來源84、實際350＋49及正常套件11項測試通過。輸入持有快照匿名alias與完整情境，沿原生GuildAPI到終局並做一次冷配置重播；今日範圍固定1101張遼586及四張587，尚無338種陣容全場或實服驗收。
@@ -10,7 +12,7 @@ python -m sanguo.guild_boss check --scenario models/guild-boss1101-scenario-exam
 python -m sanguo.guild_boss run --scenario models/guild-boss1101-scenario-example-v1.json --lineup card1 card2 --library E:/sanguo-you-ruhe-local/apk-resources/native-static-20261031-2m6aobg0/libMyGame.so --out outputs/guild-runs/run001
 ```
 
-`card1 card2`是格式範例，不是策略建議。`--lineup`以空格分開；不填時採用情境JSON明寫的lineup。程式由338持有來源取完整Card14與裝備，逐實例接回成本；拒絕未知alias、同實例重複、未支援欄位、來源覆寫及未代表的非零欄位。額外取得或培養卡牌不在此指令內。
+`card1 card2`是格式範例，不是策略建議。`--lineup`以空格分開，可換三張或更多；仍受情境明寫的成本／人數限制。不填時採用情境JSON明寫的lineup。先驗原down向量是與原陣容等長的嚴格整數全零宣告，再驗所選持有來源也為整數零，才按新陣容長度派生並保存有效scenario與歸因；不抹掉非零、bool、浮點或缺失欄。程式由338持有來源取完整Card14與裝備，逐實例接回成本；拒絕未知alias、同實例重複、未支援欄位及來源覆寫。額外取得或培養卡牌不在此指令內。範例size6是明示假設；八個已解鎖的保存牌組槽，不證明一場最多八人。
 
 `check`驗證來源與組裝，不開ELF、不匯入原生引擎、不產生授權或戰果。`run`需明示`--library`，或先設定`SANGUO_NATIVE_LIBRARY`；整個19307264B原庫必須符合凍結SHA256。原生依賴使用專案`native`選配：unicorn2.1.4及pyelftools0.32；沒有舊ignored依賴路徑注入。
 
@@ -28,8 +30,9 @@ python -m sanguo.guild_boss run --scenario models/guild-boss1101-scenario-exampl
 - `native/`：完整原生raw、四原觀測器、新事件／曲線、main與CP、journal及結果。
 - `curve.json`／`curve.csv`：原王每UI回合的已知settled候選小計、已知正回傳下界、最後保存HP；缺失部分保持未知。這些是觀測候選，沒有把最後snapshot稱成已驗round-end。
 - `summary.json`／`assumptions.json`：逐實例／角色已知量、interval net、各來源路徑、條件分數估計與明示假設。
+- `conditional-score.json`：按原王、所有敵卡、含敵牆分開的有限估分假說族；保留每項basis、取整、加成時點、有效國別計數與數字範圍。
 
-Certified gross及server積分公式保持null。Signed HP net、原request、native return、保命校正與settled候選各分欄；gross未閉合時相關估分為null。原王以初始guest物件識別，複製的同CardID不合併。既有共享HP差144051與個人2116分不作新陣容成功oracle。蜀／群3%計分producer另行研究，此指令沒有從舊分數反推公式。
+Certified gross、server公式及舊gross假說輸出保持null。新區間另假設「這份已知小計作計分基底」，分列settled候選與正回傳下界，對整場／逐BASE call取整、3%加成前後與F32／十進位係數作有限投影；不是實服上下界或信賴區間，未知餘量也沒有被補零。Signed HP net、原request、native return、保命校正與settled候選各分欄。原王以初始guest物件識別，複製的同CardID不合併。2116只對完整原recorded輸入及原metrics fingerprint完全吻合時列診斷殘差，新陣容不沿用舊分數；沒有反推倍率。
 
 固定來源由正常module與小型模型檔提供，附原正式sourcearchive與原始hash映射；舊ignored的worker、請求和index不參與執行讀取。候選位置測試使用明示import overlay，正式提升後上方`python -m`命令使用正常相對匯入。原始來源／失敗完整保留，正式兩profile煙測及原始輸出由下方保存索引記錄。
 

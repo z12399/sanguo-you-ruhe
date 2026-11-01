@@ -8,7 +8,7 @@ from . import io
 from .context import ROOT,OWNED,locate,new_output
 from .scenario import need,canonical,compose,recorded_baseline,exact,integer,scoring
 
-BINDING='models/guild-boss1101-cli-binding-v2.json'
+BINDING='models/guild-boss1101-cli-binding-v3.json'
 RECORDED_KEYS={'schema_version','kind','source_ref','scoring','budgets'}
 
 
@@ -28,15 +28,48 @@ def validate_budget(b):
     integer(b['checkpoint_replays'],'checkpoint_replays',1,1)
 
 
+def apply_owned_lineup_override(scenario,lineup,roster,roster_ref):
+    """Resize only an already explicit zero constraint, never unknown inputs."""
+    need(type(lineup)is list and 1<=len(lineup)<=338,'explicit_nonempty_alias_lineup')
+    old=scenario.get('lineup');excluded=scenario.get('excluded_fields')
+    exact(excluded,{'side_0x60','card_u16_0x3a','dialog_id','random_position'},'excluded')
+    exact(excluded['card_u16_0x3a'],{'down','up'},'card3a')
+    declared=excluded['card_u16_0x3a']['down']
+    need(type(old)is list and 1<=len(old)<=338 and type(declared)is list and
+         len(declared)==len(old) and all(type(v)is int and v==0 for v in declared),
+         'explicit_all_zero3a_vector:down')
+    inventory={row['instance']:row for row in roster['cards']}
+    for alias in lineup:
+        need(type(alias)is str and alias in inventory,'owned_instance_lineup_required')
+        source=inventory[alias].get('current_unnamed_u16_at_0x3a')
+        need(type(source)is dict and type(source.get('value'))is int and source['value']==0,
+             'nonzero_owned3a_not_representable:'+alias)
+    attribution=scenario.get('attribution')
+    need(type(attribution)is dict,'exact_keys_required:attribution_groups')
+    row=attribution.get('constraints')
+    exact(row,{'kind','note','source_refs'},'attribution.constraints')
+    need(row['kind']in {'scenario_assumption','source_derived','user_provided'} and
+         type(row['note'])is str and row['note'].strip(),'attribution_kind_note:constraints')
+    need(type(row['source_refs'])is list,'attribution_source_refs:constraints')
+    need(row['kind']!='source_derived' or row['source_refs'],'derived_claim_needs_source_pin:constraints')
+    derivation={'kind':'CLI_lineup_override_explicit_all_zero_constraint',
+        'field':'excluded_fields.card_u16_0x3a.down','declared_original_length':len(old),
+        'derived_length':len(lineup),'selected_owned_aliases':list(lineup),
+        'basis':'Original strict integer-zero declaration plus selected frozen owned integer-zero source values; not a live/server zero inference.'}
+    scenario['lineup']=list(lineup)
+    excluded['card_u16_0x3a']['down']=[0 for _ in lineup]
+    row['note']+='\nCLI --lineup normalization: '+json.dumps(derivation,ensure_ascii=False,sort_keys=True)
+    if roster_ref not in row['source_refs']:row['source_refs'].append(deepcopy(roster_ref))
+
+
 def prepare(scenario_name,lineup=None):
     binding=check_sources()
     scenario=io.read(scenario_name)
     if scenario.get('kind')=='conditional_guild_offline_scenario':
         scenario=deepcopy(scenario)
-        if lineup is not None:
-            need(type(lineup)is list and len(lineup)>0,'explicit_nonempty_alias_lineup')
-            scenario['lineup']=list(lineup)
         roster,index,costs,refs=io.load_sources()
+        if lineup is not None:
+            apply_owned_lineup_override(scenario,lineup,roster,refs['roster'])
         request=compose(scenario,roster,index,costs,refs)
         for row in scenario['attribution'].values():
             for pin in row['source_refs']:

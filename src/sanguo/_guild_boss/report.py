@@ -4,6 +4,7 @@ import gzip
 import io as stringio
 import json
 from .runtime import save_new,ref
+from .scoring import eligibility,project as project_conditional_scores
 
 
 def shared_hp_metadata(request):
@@ -47,6 +48,8 @@ def publish(out,request):
     metrics=json.loads((out/'native/metrics.public.json').read_bytes())
     with gzip.open(out/'native/main.raw.json.gz','rb')as f:main=json.load(f)
     curve=project_curve(metrics,main['readonly_observer'])
+    score_projection=project_conditional_scores(metrics,request['scoring_assumption'],eligibility(request,main),request=request)
+    save_new(out/'conditional-score.json',score_projection)
     save_new(out/'curve.json',{'kind':'original_primary_known_candidate_curve_not_certified_gross','rows':curve,
         'limits':['Known candidate subtotal is not certified gross; incomplete contributions remain Unknown.',
             'HP is the last saved snapshot in that UI round, not independently verified round-end state.',
@@ -58,6 +61,8 @@ def publish(out,request):
         'constraints':request.get('constraints'),'server_legality':None,'server_score_formula':None,
         'bonus_eligibility_count_aggregation_rounding':None,
         'recorded_profile_is_posthoc_training':request['kind']=='recorded_Guild1101_calibration_request_draft'}
+    assumptions['conditional_score_projection_assumptions']=score_projection['assumptions']
+    assumptions['eligible_starting_card_count_assumption']=score_projection['eligibility']
     shared=shared_hp_metadata(request)
     if shared is not None:assumptions['shared_current_hp']=shared
     save_new(out/'assumptions.json',assumptions)
@@ -71,6 +76,8 @@ def publish(out,request):
         'interval_nets_not_damage':metrics['interval_nets_not_damage'],
         'conditional_score_hypotheses':metrics['conditional_score_hypotheses'],
         'server_score_formula':None,'338_all_lineups_tested':False,'no_new_live_game_actions':True}
+    summary['conditional_score_projection']=score_projection
+    summary['conditional_score_file']=ref(out/'conditional-score.json')
     if shared is not None:summary['shared_current_hp']=shared
     save_new(out/'summary.json',summary)
     return summary

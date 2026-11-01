@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 今日1101多卡與三方向比較（2026-11-01）
+
+國際Google0.43.3／102、凍結原庫31ee、原338持有Card14／裝備與既存Guild1101條件來源；本批不重新登入或採實戰。新[CLI binding-v3](../models/guild-boss1101-cli-binding-v3.json)保留原78個external，active22／external82；[多卡與估分](guild-boss1101-lineup-and-score.md)有53項正常測試、1117來源核及成本166原生536獨立核對。完整[三方向預固定輸入](../models/guild-boss1101-mainline-preregistration-20261101-v1.json)、[結果與曲線](guild-boss1101-mainline-comparison.md)及[四場位元組保存索引](../evidence/guild-boss1101-mainline-preservation-20261101.json)分列；4main＋4CP、64原alias、完整journal在四個可逆bundle，不刪截。估分是已知小計的有限假說投影，100傷1分／蜀群3%仍按Reported UI與client source口徑，不升server已確認。舊recorded實際六張起手卡，2116只對完整原輸入及metrics fingerprint診斷，不套新陣容。
+
 2026-11-01已接受[共享HP的schema2離線入口](guild-boss1101-T-parameters.md)1／1：只改明示T與獨立歸因；兩個預先固定假設131274920／131274919，各main＋coldCP共4終局，首次reset精確保留1HP差、各324exec／UI12，王已知候選均4498，末T131270422／131270421。Control142／odd141獨立核對，1417個完整差異逐項有源歸因、0未解。原v1六模型／接受／raw不回寫，新binding保原75個外部來源；0只是明示輸入邊界，未驗自然終局，全部T／338／14關與gross／server公式仍未閉合。
 
 2026-11-01已補[完整死亡派發對照](guild-boss1101-death-dispatch.md)：三組×兩cold共6片段，310步／2372事件、獨立507核過。我方Card62死亡讓王7026攻擊1000→11000；護衛死亡則王active0仍queued／exec且AT保持1000，同時我方呂布25／1721合法加200至5470。同Player指戰鬥同邊，與魏蜀吳群國別分開。原API批D06 Unknown保留，新證據只接受選定條款；完整C10／125、焦點0／14與A–H0／8不變。[免反擊來源候選](guild-boss1101-counter-source.md)另排出三個目前未持有且不可取得的直接卡源，factory／reset／實際抑制仍未驗，不當成持有卡方案。
