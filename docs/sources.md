@@ -1,5 +1,7 @@
 # 資料來源索引
 
+2026-11-01新增[軍團邪神唯一訓練實測](guild-boss-live-training-result.md)：2116個人分與共享HP淨差144051分列，九份安全源完整可逆封裝，244與14361既存審核收據及兩次review helper失敗保留。原outcome臺北13:02:50與「13:13」轉述標籤並存；不是新server response、gross或積分公式驗證。同期[ADB新頁面](../evidence/guild-boss1101-adb-readonly-observation-20261101.json)補40回合及蜀／群每張3%文字，0新挑戰，原識別媒體與hash留本機。
+
 本批[95完整規格／Query10／焦點整合](../evidence/full-model-prototype95-query10-focus-integration-20261101.json)接受C10／125與303／305精確SkillID；原10main＋2CP沿用，98正式回歸、16 fresh及13 CLI為新實際整合驗證。14來源盤點與338出生技能索引可攜保存，焦點輸入接受仍0／14。軍團邪神每100傷害1分只有[client/UI來源](../evidence/live-guild-boss-score-rule-client-reported-20261101.json)，server積分校準未完成；正式data／Verified計數不升格。
 
 2026-11-01最新使用者範圍：魔王與UI軍團邪神為主線；一般Story／legacy及地牢新工作暫緩。來源分類為12 SpecialBoss＋2 GuildBoss，另6 GuildInstance分開，焦點輸入接受0／14；分類不等於實戰校準。V6活動包**2888元寶為使用者提供的確認**，先前4888已更正。見[有效範圍](../models/active-boss-research-scope-20261101-v1.json)及[取得研究範圍v2](../models/acquisition-research-scope-20261101-v2.json)，歷史來源與量化快照保持各自時期。

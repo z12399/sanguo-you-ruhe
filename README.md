@@ -4,11 +4,11 @@
 
 ## 目前進度
 
-**今日優先改為軍團邪神1101張遼。** 依使用者15:35指示，先提升13:13實測並對齊原生重播，完成586／587九技機制與差分，再交可輸入338持有陣容的離線指令、王傷曲線、積分條件估計與假設表；不以活動開放或全部Verified作前置，不登入或頂號。其他輪替留後。四卡[同輸入重播已收尾](docs/hp-engine-startup4-replay.md)，HP線暫停、不再新epoch。見[新排序](models/active-research-priority-20261101-v2.json)。
+**今日優先為軍團邪神1101張遼。** [唯一實測與既存原生對照](docs/guild-boss-live-training-result.md)已納入正式證據：個人+2116分、共享HP淨減144051分域保存，公式仍Unknown。接著完成586／587九技機制與差分，再交338持有陣容的離線指令、王傷曲線與明示假設。使用者已重新授權登入，改以原生配置／離線程式及ADB唯讀採集；[新頁面](evidence/guild-boss1101-adb-readonly-observation-20261101.json)確認40回合及蜀／群每張3%積分文字，沒有新增挑戰。其他輪替留後，HP線暫停、不再新epoch。見[有效排序v3](models/active-research-priority-20261101-v3.json)與[HP收尾](docs/hp-engine-startup4-replay.md)。
 
 已整理使用者指定的[V6四卡機制與限制](docs/vip6-four-card-mechanisms.md)：朱然的物攻自療光環、郝昭的自身HP與承牆、程昱的臨時攻擊乘算／受法增HP，以及張溫的有時限降攻。全部星槽與helper按原配置綁定，取得卡魂與整卡分開；這批是來源規格，尚未建立四卡的邊際王傷或升VIP收益。
 
-**最新分析目標：王本體累積傷害最大化。** 依使用者本次修正，改以[機制鏈、資源循環與逐回合傷害曲線](docs/boss-mechanism-engines.md)探索長戰成長、生存／輸出的邊界及短戰爆發；停止以盲目擴大排列作主線。[首次HP轉攻回補試驗](docs/hp-engine-first-natural-test.md)已完成兩條件＋完整CP：數值32／32相符，供血者UI6先離場、吸血群療UI7才來，循環未閉合；接續找啟動前提。使用者現正自行遊戲，本階段只跑既有輸入的離線模擬，不登入、重連或消耗挑戰次數。機器約束見[搜尋契約](models/boss-mechanism-search-contract-20261101-v1.json)。
+**最新分析目標：王本體累積傷害最大化。** 依使用者本次修正，改以[機制鏈、資源循環與逐回合傷害曲線](docs/boss-mechanism-engines.md)探索長戰成長、生存／輸出的邊界及短戰爆發；停止以盲目擴大排列作主線。[首次HP轉攻回補試驗](docs/hp-engine-first-natural-test.md)已完成兩條件＋完整CP：數值32／32相符，供血者UI6先離場、吸血群療UI7才來，循環未閉合；接續找啟動前提。早先使用者自行遊戲期間曾限制登入；後續已重新授權登入，現行採集與挑戰邊界以上方v3為準，舊離線戰鬥證據保持原時點。機器約束見[搜尋契約](models/boss-mechanism-search-contract-20261101-v1.json)。
 
 張飛四卡的[首個主場觀測](docs/hp-engine-startup4-first-main.md)已保存：UI5兩次複製生命與祭舞局部重入成立，但供血者UI6死、沒有實療回流。原王低階實扣15,717、HP成長1400、淨差14,317分列；它是1main／0CP的失敗批次，host oracle把onTrigger當exec。後繼另修正尾呼叫reset漏驗，保留原輸入並先固定[同輸入重播預測](models/hp-engine-startup4-native-predictions-20261101-v2.json)，不把這場當40回合穩態或最優配隊。
 
