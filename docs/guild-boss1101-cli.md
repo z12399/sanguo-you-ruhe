@@ -1,5 +1,7 @@
 # 軍團邪神1101離線指令
 
+後續[schema2入口](guild-boss1101-T-parameters.md)已另接受兩個明示T的參數傳遞與原生重播，允許在保留位置／third與其他輸入的情況下獨立歸因共享HP。本頁下方v1固定tuple與原始兩profile證據保持其歷史範圍；schema1及recorded行為仍保留。
+
 正式入口已完成兩種profile的原生移植回歸：條件隊伍各324exec、記錄重播各778exec，兩者main／CP與各自已保存完整raw逐byte相同。來源84、實際350＋49及正常套件11項測試通過。輸入持有快照匿名alias與完整情境，沿原生GuildAPI到終局並做一次冷配置重播；今日範圍固定1101張遼586及四張587，尚無338種陣容全場或實服驗收。
 
 ```powershell

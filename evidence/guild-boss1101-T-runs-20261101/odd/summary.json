@@ -1,0 +1,178 @@
+{
+  "status": "native_terminal_and_CP_complete",
+  "result": {
+    "file": "outputs/guild1101-tuple-parameter-root-20261101/run-odd001/native/result.public.json",
+    "bytes": 874,
+    "sha256": "b1023e46e76e906210f2154499a1c5ca096f64e913e62c10eb0e71237c109db6"
+  },
+  "metrics": {
+    "file": "outputs/guild1101-tuple-parameter-root-20261101/run-odd001/native/metrics.public.json",
+    "bytes": 269143,
+    "sha256": "1fdf7be1d1daebf907360f79dc68d5db7685e3ceb1fdb3d7581cd58d37f65e10"
+  },
+  "curve": {
+    "file": "outputs/guild1101-tuple-parameter-root-20261101/run-odd001/curve.json",
+    "bytes": 5926,
+    "sha256": "bb22290e6a6740b207cb809eed3ec7bb45ad44420ad950e3238bf647bef5c90b"
+  },
+  "curve_csv": {
+    "file": "outputs/guild1101-tuple-parameter-root-20261101/run-odd001/curve.csv",
+    "bytes": 866,
+    "sha256": "87a3f865f0c6ff69e68bae4b146254c60b35246852abfeaa54316a0a44c0e3ec"
+  },
+  "assumptions": {
+    "file": "outputs/guild1101-tuple-parameter-root-20261101/run-odd001/assumptions.json",
+    "bytes": 8732,
+    "sha256": "d7be638b0cd6dec54a5ed20756dd86f627c67b271e43e6c3352e347e735e1ec1"
+  },
+  "whole_CP_observed_semantics_equal": true,
+  "certified_primary_gross": null,
+  "certified_all_enemy_gross": null,
+  "primary_known_quantities": {
+    "instances": [
+      "guest-card-0003"
+    ],
+    "incomplete_return_instances": [],
+    "incomplete_candidate_instances": [],
+    "base_calls": 9,
+    "nonnegative_requests": 4498,
+    "positive_native_returns": 4498,
+    "known_positive_native_return_lower_bound": 4498,
+    "settled_available_candidate_sum": 4498,
+    "known_settled_candidate_subtotal": 4498,
+    "gross_available_HP_damage": null,
+    "gross_raw_signed_damage": null
+  },
+  "interval_nets_not_damage": [
+    {
+      "instance": "guest-card-0003",
+      "role": "primary",
+      "initial_HP_signed": 500000000,
+      "terminal_last_observed_HP_signed": 131270421,
+      "raw_interval_net_HP_decrease_not_damage": 368729579,
+      "bounded_interval_net_HP_loss_not_damage": 368729579
+    },
+    {
+      "instance": "guest-card-0004",
+      "role": "add",
+      "initial_HP_signed": 300000,
+      "terminal_last_observed_HP_signed": 295366,
+      "raw_interval_net_HP_decrease_not_damage": 4634,
+      "bounded_interval_net_HP_loss_not_damage": 4634
+    },
+    {
+      "instance": "guest-card-0005",
+      "role": "add",
+      "initial_HP_signed": 300000,
+      "terminal_last_observed_HP_signed": 297315,
+      "raw_interval_net_HP_decrease_not_damage": 2685,
+      "bounded_interval_net_HP_loss_not_damage": 2685
+    },
+    {
+      "instance": "guest-card-0006",
+      "role": "add",
+      "initial_HP_signed": 300000,
+      "terminal_last_observed_HP_signed": 297148,
+      "raw_interval_net_HP_decrease_not_damage": 2852,
+      "bounded_interval_net_HP_loss_not_damage": 2852
+    },
+    {
+      "instance": "guest-card-0007",
+      "role": "add",
+      "initial_HP_signed": 300000,
+      "terminal_last_observed_HP_signed": 298674,
+      "raw_interval_net_HP_decrease_not_damage": 1326,
+      "bounded_interval_net_HP_loss_not_damage": 1326
+    }
+  ],
+  "conditional_score_hypotheses": [
+    {
+      "hypothesis": {
+        "label": "primary-gross-floor",
+        "damage_per_point": 100,
+        "rounding": "floor_total",
+        "targets": "primary",
+        "amount_basis": "gross_hp_debits",
+        "bonus_multiplier": 1
+      },
+      "amount": null,
+      "conditional_points": null,
+      "Unknown_reason": "certified_gross_not_yet_closed; do not substitute signed net or raw subtract stores",
+      "observed_points_for_comparison_only": null,
+      "calibration_residual_estimate_minus_observed": null,
+      "comparison_is_not_success_oracle": true,
+      "server_verified": false
+    },
+    {
+      "hypothesis": {
+        "label": "all-cards-gross-floor",
+        "damage_per_point": 100,
+        "rounding": "floor_total",
+        "targets": "all_enemy_cards",
+        "amount_basis": "gross_hp_debits",
+        "bonus_multiplier": 1
+      },
+      "amount": null,
+      "conditional_points": null,
+      "Unknown_reason": "certified_gross_not_yet_closed; do not substitute signed net or raw subtract stores",
+      "observed_points_for_comparison_only": null,
+      "calibration_residual_estimate_minus_observed": null,
+      "comparison_is_not_success_oracle": true,
+      "server_verified": false
+    },
+    {
+      "hypothesis": {
+        "label": "all-including-wall-gross-floor",
+        "damage_per_point": 100,
+        "rounding": "floor_total",
+        "targets": "all_enemy_including_wall",
+        "amount_basis": "gross_hp_debits",
+        "bonus_multiplier": 1
+      },
+      "amount": null,
+      "conditional_points": null,
+      "Unknown_reason": "certified_gross_not_yet_closed; do not substitute signed net or raw subtract stores",
+      "observed_points_for_comparison_only": null,
+      "calibration_residual_estimate_minus_observed": null,
+      "comparison_is_not_success_oracle": true,
+      "server_verified": false
+    },
+    {
+      "hypothesis": {
+        "label": "all-request-floor-each-call",
+        "damage_per_point": 100,
+        "rounding": "floor_each_call",
+        "targets": "all_enemy_including_wall",
+        "amount_basis": "nonnegative_requests",
+        "bonus_multiplier": 1
+      },
+      "amount": 18935,
+      "conditional_points": 164,
+      "Unknown_reason": null,
+      "observed_points_for_comparison_only": null,
+      "calibration_residual_estimate_minus_observed": null,
+      "comparison_is_not_success_oracle": true,
+      "server_verified": false
+    }
+  ],
+  "server_score_formula": null,
+  "338_all_lineups_tested": false,
+  "no_new_live_game_actions": true,
+  "shared_current_hp": {
+    "requested_T_signed32": 131274919,
+    "fixed_birth_HP_third": 500000000,
+    "literal_HP_profile_range_inclusive": [
+      0,
+      500000000
+    ],
+    "attribution": {
+      "kind": "scenario_assumption",
+      "note": "Explicit source-guided counterfactual T=131274919; reviewer-proposed test input, not user-reported or newly observed server HP. Zero, if explicitly supplied later, has unverified natural terminal behavior.",
+      "source_refs": []
+    },
+    "zero_natural_terminal_behavior": "Unknown",
+    "server_legality": null,
+    "server_score_formula": null,
+    "setup_clamp_is_damage": false
+  }
+}

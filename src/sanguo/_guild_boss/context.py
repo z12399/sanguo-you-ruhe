@@ -27,6 +27,9 @@ src/sanguo/_guild_boss/legacy_worker.py
 src/sanguo/_guild_boss/legacy_contracts.py
 src/sanguo/_guild_boss/legacy_safety.py
 models/guild-boss1101-cli-binding-v1.json
+models/guild-boss1101-cli-binding-v2.json
+models/guild-boss1101-scenario-v2-control.json
+models/guild-boss1101-scenario-v2-odd-T.json
 models/guild-boss1101-enemy-index-20261101.json
 models/guild-boss1101-recorded-inputs-20261101.json
 models/guild-boss1101-scenario-example-v1.json

@@ -76,7 +76,8 @@ def compose(scenario, roster, enemy_index, costs, source_refs):
                      'max_native_turns','random_tape','replay_time','weekday_year_day',
                      'excluded_fields','specialinfo','turnofstrategy','control','constraints',
                      'scoring','budgets','attribution'}, 'scenario')
-    need(type(scenario['schema_version']) is int and scenario['schema_version']==1, 'schema_version1')
+    version=scenario['schema_version']
+    need(type(version) is int and version in (1,2), 'conditional_schema_version1or2')
     need(scenario['kind']=='conditional_guild_offline_scenario', 'conditional_scenario_kind')
     need(type(scenario['scenario_id']) is str and re.fullmatch('[a-z0-9][a-z0-9-]{0,79}',scenario['scenario_id']) is not None, 'bounded_scenario_id')
     need(scenario['resource']=='GuildBossLevelInfo', 'GuildBoss_not_GuildInstance_namespace')
@@ -108,7 +109,13 @@ def compose(scenario, roster, enemy_index, costs, source_refs):
     for k,v in fields.items():integer(v,'response.'+k)
     need(0<=fields['0x14']<len(enemy),'primary_position_selects_enemy_slot')
     need(fields['0x280']>0,'positive_boss_initial_HP_tuple')
-    need(fields=={'0x14':0,'0x27c':131274920,'0x280':500000000},'today1101_explicit_fixed_source_scenario_tuple')
+    if version==1:
+        need(fields=={'0x14':0,'0x27c':131274920,'0x280':500000000},'today1101_explicit_fixed_source_scenario_tuple')
+    else:
+        need(fields['0x14']==0 and fields['0x280']==500000000,'schema2_fixed_today1101_position_and_third')
+        # This literal-current-HP bound follows resetAttribute: min(T,third).
+        # It is not a server HP cap, and zero is never a missing-value default.
+        integer(fields['0x27c'],'shared_current_hp',0,fields['0x280'])
     need(scenario['up_bp']['hp']==500000000,'today1101_explicit_enemy_wall500M')
     integer(scenario['expected_primary_card_id'],'expected_primary_card_id',1)
     need(enemy[fields['0x14']]['id']==scenario['expected_primary_card_id'],'expected_primary_identity_matches_selected_slot')
@@ -144,7 +151,12 @@ def compose(scenario, roster, enemy_index, costs, source_refs):
     integer(scenario['budgets']['microsteps'],'microsteps',1,1000000)
     integer(scenario['budgets']['events'],'events',1,1000000)
     integer(scenario['budgets']['checkpoint_replays'],'checkpoint_replays',0,1)
-    exact(scenario['attribution'],ATTRIBUTION_GROUPS,'attribution_groups')
+    groups=ATTRIBUTION_GROUPS if version==1 else ATTRIBUTION_GROUPS|{'shared_current_hp'}
+    exact(scenario['attribution'],groups,'attribution_groups')
+    if version==2:
+        exact(scenario['attribution']['shared_current_hp'],{'kind','note','source_refs'},'shared_current_hp_attribution')
+        need(scenario['attribution']['shared_current_hp']['kind'] in {'user_provided','scenario_assumption'},
+             'shared_current_hp_requires_user_or_explicit_assumption_not_authenticated_old_response')
     for group,row in scenario['attribution'].items():
         exact(row,{'kind','note','source_refs'},'attribution.'+group)
         need(row['kind'] in KINDS and type(row['note']) is str and row['note'].strip(),'attribution_kind_note:' + group)
@@ -159,7 +171,7 @@ def compose(scenario, roster, enemy_index, costs, source_refs):
     }
     input_source={'kind':'synthetic','identifiers_anonymized':True,
                   'description':'Explicit conditional GuildBoss scenario; actual owned Card14 preserved; tuple/BP/enemy/RNG/clock are attributed scenario inputs, not authenticated server state.'}
-    return {'kind':'conditional_Guild_native_request_draft','schema_version':1,
+    return {'kind':'conditional_Guild_native_request_draft','schema_version':version,
         'scenario_id':scenario['scenario_id'],'scenario_sha256':sha256(canonical(scenario)).hexdigest(),
         'resource':'GuildBossLevelInfo','config_id':scenario['config_id'],
         'mode_context':{'value':8,'direct_BattleLogic_argument':False,'basis':'fixed today1101 scenario label and saved Guild context, not an opaque request selector'},

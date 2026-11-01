@@ -6,6 +6,18 @@ import json
 from .runtime import save_new,ref
 
 
+def shared_hp_metadata(request):
+    """Explicit parameter metadata only; no native or damage calculation."""
+    if request.get('kind')!='conditional_Guild_native_request_draft' or request.get('schema_version')!=2:
+        return None
+    fields=request['boss_initialization']['response_fields']
+    return {'requested_T_signed32':fields['0x27c'],'fixed_birth_HP_third':fields['0x280'],
+        'literal_HP_profile_range_inclusive':[0,fields['0x280']],
+        'attribution':request['attribution']['shared_current_hp'],
+        'zero_natural_terminal_behavior':'Unknown','server_legality':None,
+        'server_score_formula':None,'setup_clamp_is_damage':False}
+
+
 def project_curve(metrics,state):
     primary=[name for name,row in state['registry'].items()if row['role']=='primary']
     if len(primary)!=1:raise ValueError('one_original_primary_instance_required')
@@ -46,6 +58,8 @@ def publish(out,request):
         'constraints':request.get('constraints'),'server_legality':None,'server_score_formula':None,
         'bonus_eligibility_count_aggregation_rounding':None,
         'recorded_profile_is_posthoc_training':request['kind']=='recorded_Guild1101_calibration_request_draft'}
+    shared=shared_hp_metadata(request)
+    if shared is not None:assumptions['shared_current_hp']=shared
     save_new(out/'assumptions.json',assumptions)
     summary={'status':'native_terminal_and_CP_complete','result':ref(out/'native/result.public.json'),
         'metrics':ref(out/'native/metrics.public.json'),'curve':ref(out/'curve.json'),
@@ -57,5 +71,6 @@ def publish(out,request):
         'interval_nets_not_damage':metrics['interval_nets_not_damage'],
         'conditional_score_hypotheses':metrics['conditional_score_hypotheses'],
         'server_score_formula':None,'338_all_lineups_tested':False,'no_new_live_game_actions':True}
+    if shared is not None:summary['shared_current_hp']=shared
     save_new(out/'summary.json',summary)
     return summary

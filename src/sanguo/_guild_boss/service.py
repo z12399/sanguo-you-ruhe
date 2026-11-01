@@ -8,7 +8,7 @@ from . import io
 from .context import ROOT,OWNED,locate,new_output
 from .scenario import need,canonical,compose,recorded_baseline,exact,integer,scoring
 
-BINDING='models/guild-boss1101-cli-binding-v1.json'
+BINDING='models/guild-boss1101-cli-binding-v2.json'
 RECORDED_KEYS={'schema_version','kind','source_ref','scoring','budgets'}
 
 
@@ -63,10 +63,13 @@ def library_path(given):
 
 def check(scenario,lineup=None):
     _,request,budget,_=prepare(scenario,lineup)
-    return {'status':'checked_sources_and_composition_only','profile':request['kind'],
+    answer={'status':'checked_sources_and_composition_only','profile':request['kind'],
         'owned_aliases':request['owned_instance_order'],'cost':request.get('cost'),
         'budget':budget,'maximum_native_ends':2,'VM':0,'ELF_reads':0,
         'native_terminal':None,'CP_equal':None,'gross_damage':None,'server_score':None}
+    if request.get('schema_version')==2:
+        answer['shared_current_hp']=request['boss_initialization']['response_fields']['0x27c']
+    return answer
 
 
 def execute(scenario_name,out_name,*,lineup=None,library=None):
