@@ -1,0 +1,1492 @@
+{
+  "schema_version": "1.0",
+  "kind": "owned_HP_to_AT_to_group_heal_feedback_source_spec",
+  "created_at_utc": "2026-11-01T05:49:45.242913+00:00",
+  "status": "STATIC_SOURCE_FEEDBACK_CANDIDATE_NOT_YET_NATIVE_CYCLE",
+  "objective": {
+    "primary": "maximize cumulative damage resolved against original main boss instance",
+    "not_substitutes": [
+      "minion damage",
+      "wall damage",
+      "survival alone",
+      "aggregate damage request sum",
+      "server score"
+    ],
+    "routes": [
+      "long fight growth to bound",
+      "survival/output component tradeoff",
+      "early burst before bound"
+    ],
+    "curve_required": "D_main_actual(t) alongside requested/return/netHP/heal/reset and first-loop/startup times",
+    "best_team": null
+  },
+  "scope": {
+    "native_release": "0.43.3/102",
+    "runtime_label": "0.43.3.18 candidate",
+    "runtime_manifest": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    "owned_model": {
+      "file": "models/owned-roster-current-frozen-profile-20261101.json",
+      "bytes": 996140,
+      "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+    },
+    "new_VM": 0,
+    "ADB": 0,
+    "UI": 0,
+    "private": 0,
+    "Git": 0,
+    "formal_writes": 0,
+    "new_family_acceptance": 0,
+    "new_Query_numerator": 0,
+    "live_loop_verified": false,
+    "native_loop_verified": false,
+    "server_legality": null
+  },
+  "source_archives": [
+    {
+      "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+      "bytes": 227839,
+      "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+    },
+    {
+      "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source003.public.json",
+      "bytes": 10492,
+      "sha256": "74be74f9839ccad15f2ee2e09ec2b5eeffae61b78943240316654e210ddb6165"
+    },
+    {
+      "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source004.public.json",
+      "bytes": 15635,
+      "sha256": "e54bfde63b21b7f0e255f9ac164debee77c48bb18db25a714793e53cd7ab5145"
+    },
+    {
+      "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source005.public.json",
+      "bytes": 4655,
+      "sha256": "adfa01d2cf4478d665a1ab7588dd39e0fc4f2bae0720e57c99bde7e2bdd36247"
+    },
+    {
+      "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source006.public.json",
+      "bytes": 2251,
+      "sha256": "3e44acd41d6894d40aba283451b2c221b5a507734b4146afed11999303276ed5"
+    },
+    {
+      "file": "outputs/mechanism-engine-hp-source-20261101/bindings-source007.public.json",
+      "bytes": 78896,
+      "sha256": "c6a45b334e1eb08e70b72c48c031d6d11be653fb94f0b7c6e4740acb4cbe96f8"
+    }
+  ],
+  "root_independent_drain_analysis": {
+    "file": "outputs/mechanism-engine-hp-source-20261101/root-drain-analysis001.public.json",
+    "bytes": 5939,
+    "sha256": "21f2fc5b351f9bc4993335a708460debdccb09f52398a5087a81847867d3b02f"
+  },
+  "owned_inputs": {
+    "source": {
+      "file": "outputs/mechanism-engine-hp-source-20261101/bindings-source007.public.json",
+      "bytes": 78896,
+      "sha256": "c6a45b334e1eb08e70b72c48c031d6d11be653fb94f0b7c6e4740acb4cbe96f8"
+    },
+    "json_pointer": "/owned_selected_full14"
+  },
+  "complete_other_birth_skills_retained": true,
+  "selected_skills": [
+    {
+      "skill_id": 411,
+      "original_name": "祭舞4",
+      "original_description": "[ {cg color='073213012'}主动{/cg} ]献祭自身20%当前生命，为另外2个队友增加攻击={cg color='253237012'}20%{/cg}*献祭值（单次增加上限值1000）",
+      "original_text_status": "Reported_config_not_effect_validation",
+      "prototype": 93,
+      "ordered_params": [
+        20,
+        20,
+        1,
+        0,
+        2,
+        1000,
+        0
+      ],
+      "raw_XML": {
+        "source": {
+          "file": "outputs/mechanism-engine-hp-source-20261101/bindings-source007.public.json",
+          "bytes": 78896,
+          "sha256": "c6a45b334e1eb08e70b72c48c031d6d11be653fb94f0b7c6e4740acb4cbe96f8"
+        },
+        "json_pointer": "/full_selected_birth_skill_rows/0"
+      },
+      "clauses": [
+        {
+          "id": "411.input-and-route",
+          "status": "exact_selected_static_source",
+          "statement": "[20,20,1,0,2,1000,0]；C1 magic ActiveSkillSacrifice、普通非Summon。phase0依skill iterator執行；stun(type5)可跳過整個active階段，stealth或NoMagic(type4)/NoMagic2(type15)可略過此magic技能。NoPassive(type8)不直接等同該magic主動被封鎖，但會影響344/吸血等被動。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/30",
+              "va": "0x9f4c60",
+              "size_bytes": 80,
+              "body_sha256": "bfc2ba9c50458f4191018e0275952586fc8c06bf2bd83eeac0f1ded014530a93"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source003.public.json",
+                "bytes": 10492,
+                "sha256": "74be74f9839ccad15f2ee2e09ec2b5eeffae61b78943240316654e210ddb6165"
+              },
+              "json_pointer": "/functions/2",
+              "va": "0x9dbbf4",
+              "size_bytes": 664,
+              "body_sha256": "f806230a2986336a8b156a058b2800536e865428b7cb35da230dbcab8203a14b"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/9",
+              "va": "0x9dbe8c",
+              "size_bytes": 320,
+              "body_sha256": "85dad5948e093eb32ccac90d9ee99fa9ef641a54efedebdb01483d3967a274bf"
+            }
+          ]
+        },
+        {
+          "id": "411.target",
+          "status": "exact_selected_static_source",
+          "statement": "p7=0、p4=0時先chooseCardsInField(2,owner)，只收同Player非null/state2、排除owner，隨選至多2，再按position排序。即使候選少於2亦走chooseCards、每個入選卡消耗1 signed RNG byte。兩卡同場只有吸血手一友→只給它；三卡同場有兩友→兩者都給。多於兩other時不保證特定吸血手入選。沒有目標就不付出本次自傷。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/31",
+              "va": "0x9f4cb0",
+              "size_bytes": 1660,
+              "body_sha256": "af4c97ad55f5f6a119ab0949dcceb4eb24f9854d5c2f84a612dfceef96bb1dbf"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/43",
+              "va": "0xa0ce3c",
+              "size_bytes": 640,
+              "body_sha256": "0a84969a5a31a12265c0495407c1718f211b13c3fc361bb8115c728f9c362d89"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/42",
+              "va": "0xa0ccac",
+              "size_bytes": 400,
+              "body_sha256": "0af94ffb78f5f219496db8e1b98702e7d0b4747962f44adb62df285d9a68eae0"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/45",
+              "va": "0xa52158",
+              "size_bytes": 64,
+              "body_sha256": "19b7246212f1e58fd8fa3afd40ba8952f8c4ee39d6e1d96390c44eb9a835a79b"
+            }
+          ]
+        },
+        {
+          "id": "411.budget",
+          "status": "exact_selected_static_source",
+          "statement": "先對空Condition成功後取owner.getHP()的當前HP H；C=FCVTZS(f32(f32(20)/100)*f32(H))；再A=min_i32(1000,FCVTZS(f32(f32(20)/100)*f32(C)))。兩次向零截斷；C是請求量，A在真正自傷前已算完。不是按BaseHP/maxHP或實際自傷結算值算。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/31",
+              "va": "0x9f4cb0",
+              "size_bytes": 1660,
+              "body_sha256": "af4c97ad55f5f6a119ab0949dcceb4eb24f9854d5c2f84a612dfceef96bb1dbf"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/5",
+              "va": "0x9db274",
+              "size_bytes": 8,
+              "body_sha256": "f8624d7969562f5af832d5fa8165f1b9a9c7227f539e1974b5c0f43ad37c509a"
+            }
+          ]
+        },
+        {
+          "id": "411.payment-and-grant",
+          "status": "exact_selected_static_source",
+          "statement": "owner.receiveDivineDamage(C,nullptr)回傳完全未參與後續A，接著對每個非null既選目標attackChange(A)。目標迴圈不重檢target state/NoPassive或checkCanBeMagic。divine走type20與receiveDamage，可能改變實扣；不能把C=A的資源守恆保證或免疫時一定付血當已證。百分比正常正HP下不代表有顯式保1HP guard。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/31",
+              "va": "0x9f4cb0",
+              "size_bytes": 1660,
+              "body_sha256": "af4c97ad55f5f6a119ab0949dcceb4eb24f9854d5c2f84a612dfceef96bb1dbf"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source003.public.json",
+                "bytes": 10492,
+                "sha256": "74be74f9839ccad15f2ee2e09ec2b5eeffae61b78943240316654e210ddb6165"
+              },
+              "json_pointer": "/functions/3",
+              "va": "0x9dd2b0",
+              "size_bytes": 220,
+              "body_sha256": "9a6ddc8e0eac3b938d2b1238e40902eb7cafd07fa3b4cfb638833decda450ac3"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/11",
+              "va": "0x9dd05c",
+              "size_bytes": 348,
+              "body_sha256": "5a97e8736b098291c4eb7794d87ae712c507c0b273fa22858980027e15c36229"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/15",
+              "va": "0x9de938",
+              "size_bytes": 20,
+              "body_sha256": "f6c8515c60423ebd9c13bfbc95b60f35ba3c6454ccb3d762292f14d31f4581da"
+            }
+          ]
+        },
+        {
+          "id": "411.AT-lifetime",
+          "status": "exact_selected_static_source",
+          "statement": "attackChange寫儲存AT(+0x78)，做i32加法後負值夾0；getAttack另加oneTurnAT(+0x80)。該增量非逐回合自動清除，但resetAttribute(true)從ATBase重設，false保留儲存AT，不能叫永久AT。新增一個合法觸發不自動立刻再觸發祭舞；下一次仍需active phase或344重進。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/15",
+              "va": "0x9de938",
+              "size_bytes": 20,
+              "body_sha256": "f6c8515c60423ebd9c13bfbc95b60f35ba3c6454ccb3d762292f14d31f4581da"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/3",
+              "va": "0x9db25c",
+              "size_bytes": 16,
+              "body_sha256": "09417fcde7854204a91cbf017adaf7089f898a57bd664d43a2771777b9f81717"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/18",
+              "va": "0x9deda4",
+              "size_bytes": 224,
+              "body_sha256": "74e104963fb4085f08cd0fcc4882bf6a33c26c69aca29401c7eb5dc725312983"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source003.public.json",
+                "bytes": 10492,
+                "sha256": "74be74f9839ccad15f2ee2e09ec2b5eeffae61b78943240316654e210ddb6165"
+              },
+              "json_pointer": "/functions/2",
+              "va": "0x9dbbf4",
+              "size_bytes": 664,
+              "body_sha256": "f806230a2986336a8b156a058b2800536e865428b7cb35da230dbcab8203a14b"
+            }
+          ]
+        }
+      ],
+      "actual_live_effect_endpoint": null
+    },
+    {
+      "skill_id": 899,
+      "original_name": "血月5",
+      "original_description": "[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时吸取{cg color='253237012'}150%{/cg}伤害值平均给全体己方卡牌恢复生命",
+      "original_text_status": "Reported_config_not_effect_validation",
+      "prototype": 250,
+      "ordered_params": [
+        150,
+        100,
+        1
+      ],
+      "raw_XML": {
+        "source": {
+          "file": "outputs/mechanism-engine-hp-source-20261101/bindings-source007.public.json",
+          "bytes": 78896,
+          "sha256": "c6a45b334e1eb08e70b72c48c031d6d11be653fb94f0b7c6e4740acb4cbe96f8"
+        },
+        "json_pointer": "/full_selected_birth_skill_rows/4"
+      },
+      "clauses": [
+        {
+          "id": "899.trigger",
+          "status": "exact_selected_static_source",
+          "statement": "[150,100,1]；C1 PassiveSkillAttackDrainHP,type4。onAttackedCard先檢攻擊者NoPassive，正值即跳過type4及attack aura；未阻擋才傳此次物理caller回傳的D、同步onTrigger並入skill整數FIFO。onTrigger清targets、記target，對非null target及Condition決定active。不要以AT面板或對王總傷害代替D。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/34",
+              "va": "0x9fe504",
+              "size_bytes": 124,
+              "body_sha256": "2d328d500951d6be17d847ee15129efc3d5b1d1d4ac895b7d57ba6df36c93965"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/10",
+              "va": "0x9dce68",
+              "size_bytes": 300,
+              "body_sha256": "5a02f6f0ec23969b30f91715fe12de43d25cbd4a87d8c0cdeaa2c33a55bdfcf3"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/36",
+              "va": "0x9feab0",
+              "size_bytes": 160,
+              "body_sha256": "04bfb7fe9b6e5f8ba9d9526a57cebc854a1b31ff65e7663934eae1aa73339b49"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/2",
+              "va": "0x9d8aec",
+              "size_bytes": 152,
+              "body_sha256": "603f2d5657f4cb118b6c5c504024d5fd1c8d19f0617842e22ec44f3f1513b63a"
+            }
+          ]
+        },
+        {
+          "id": "899.queue-gates",
+          "status": "exact_selected_static_source",
+          "statement": "queued exec先彈出最早D並保存+0x68，再要求active/config/owner且owner state2、至少3params、Condition；其後仍抽getRandomValue(100,1)與p2=100比較。這不是不耗RNG或已證100%實服機率；owner在排程前離場可能失去回復。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/35",
+              "va": "0x9fe580",
+              "size_bytes": 1328,
+              "body_sha256": "49fff7e40055807f56c811051258004540bab6e48ee5ee2d1cfb7978dc6dd525"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/2",
+              "va": "0x9d8aec",
+              "size_bytes": 152,
+              "body_sha256": "603f2d5657f4cb118b6c5c504024d5fd1c8d19f0617842e22ec44f3f1513b63a"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/0",
+              "va": "0x9d76a8",
+              "size_bytes": 392,
+              "body_sha256": "7b3fb361ce86eee06a8f0d6176d00bfd11d67dbe50df5434eadc254d7f52b1e5"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/45",
+              "va": "0xa52158",
+              "size_bytes": 64,
+              "body_sha256": "19b7246212f1e58fd8fa3afd40ba8952f8c4ee39d6e1d96390c44eb9a835a79b"
+            }
+          ]
+        },
+        {
+          "id": "899.group-pool",
+          "status": "exact_selected_static_source",
+          "statement": "p3=1在exec當下取getAllCardsInField()：同Player非null且state2，包含owner與滿HP友卡。n為此時清單size，非入隊時數目。n>0時計q=FCVTZS(f32(f32(f32(150)/100)*f32(D))/f32(n))，每張非null目標各receiveHeal(q)。先除再一次向零截斷；不是每人150%D，餘數不補。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/35",
+              "va": "0x9fe580",
+              "size_bytes": 1328,
+              "body_sha256": "49fff7e40055807f56c811051258004540bab6e48ee5ee2d1cfb7978dc6dd525"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source003.public.json",
+                "bytes": 10492,
+                "sha256": "74be74f9839ccad15f2ee2e09ec2b5eeffae61b78943240316654e210ddb6165"
+              },
+              "json_pointer": "/functions/1",
+              "va": "0xa0d0bc",
+              "size_bytes": 300,
+              "body_sha256": "2f6f83ca47bd4436c7673ed37631ee2e35443185eaab9cce63a37d291d2af8f2"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/12",
+              "va": "0x9dd3a8",
+              "size_bytes": 104,
+              "body_sha256": "b59ab35b36e9f97efb5c7af7156fe432b299cd1a2a36fa7f681ebc8caa03eb95"
+            }
+          ]
+        },
+        {
+          "id": "899.actual-heal",
+          "status": "exact_selected_static_source",
+          "statement": "receiveHeal先拒絕負請求與currentHP>=maxHP；正途依每個recipient自己的Wound6做f32((100-W)/100)*q，FCVTZS/負值夾0，i32加至HP後signed min到max。測actual必比target HP前後；該函式未回傳治療量，不能把W0當實療。極端i32溢出不是安全飽和算術。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/12",
+              "va": "0x9dd3a8",
+              "size_bytes": 104,
+              "body_sha256": "b59ab35b36e9f97efb5c7af7156fe432b299cd1a2a36fa7f681ebc8caa03eb95"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/13",
+              "va": "0x9dd410",
+              "size_bytes": 68,
+              "body_sha256": "71000603562aeb4413376ce36c0817e9ef26f806d2738bdc4bdf0e22a4a731a0"
+            }
+          ]
+        }
+      ],
+      "actual_live_effect_endpoint": null
+    },
+    {
+      "skill_id": 3389,
+      "original_name": "血轮1",
+      "original_description": "[ {cg color='108233255'}特殊{/cg} ]攻击敌方武将时吸取{cg color='253237012'}70%{/cg}伤害值平均给全体己方卡牌恢复生命，并每回合增加全体己方卡牌{cg color='253237012'}200{/cg}点生命上限",
+      "original_text_status": "Reported_config_not_effect_validation",
+      "prototype": 250,
+      "ordered_params": [
+        70,
+        100,
+        1
+      ],
+      "raw_XML": {
+        "source": {
+          "file": "outputs/mechanism-engine-hp-source-20261101/bindings-source007.public.json",
+          "bytes": 78896,
+          "sha256": "c6a45b334e1eb08e70b72c48c031d6d11be653fb94f0b7c6e4740acb4cbe96f8"
+        },
+        "json_pointer": "/full_selected_birth_skill_rows/11"
+      },
+      "clauses": [
+        {
+          "id": "3389.exact-pool",
+          "status": "exact_selected_static_source",
+          "statement": "[70,100,1]與899走相同精確C250 group分支，只把150替換70；須保留本實例自己的FIFO、target、RNG、owner-state與當下n。其原描述的+200HP不是此函式暗加；當前Card155出生向量另有3394/C43。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/35",
+              "va": "0x9fe580",
+              "size_bytes": 1328,
+              "body_sha256": "49fff7e40055807f56c811051258004540bab6e48ee5ee2d1cfb7978dc6dd525"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/36",
+              "va": "0x9feab0",
+              "size_bytes": 160,
+              "body_sha256": "04bfb7fe9b6e5f8ba9d9526a57cebc854a1b31ff65e7663934eae1aa73339b49"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/10",
+              "va": "0x9dce68",
+              "size_bytes": 300,
+              "body_sha256": "5a02f6f0ec23969b30f91715fe12de43d25cbd4a87d8c0cdeaa2c33a55bdfcf3"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source003.public.json",
+                "bytes": 10492,
+                "sha256": "74be74f9839ccad15f2ee2e09ec2b5eeffae61b78943240316654e210ddb6165"
+              },
+              "json_pointer": "/functions/1",
+              "va": "0xa0d0bc",
+              "size_bytes": 300,
+              "body_sha256": "2f6f83ca47bd4436c7673ed37631ee2e35443185eaab9cce63a37d291d2af8f2"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/12",
+              "va": "0x9dd3a8",
+              "size_bytes": 104,
+              "body_sha256": "b59ab35b36e9f97efb5c7af7156fe432b299cd1a2a36fa7f681ebc8caa03eb95"
+            }
+          ]
+        }
+      ],
+      "actual_live_effect_endpoint": null
+    },
+    {
+      "skill_id": 3394,
+      "original_name": "",
+      "original_description": "",
+      "original_text_status": "Reported_config_not_effect_validation",
+      "prototype": 43,
+      "ordered_params": [
+        200,
+        0,
+        1,
+        5,
+        1
+      ],
+      "raw_XML": {
+        "source": {
+          "file": "outputs/mechanism-engine-hp-source-20261101/bindings-source007.public.json",
+          "bytes": 78896,
+          "sha256": "c6a45b334e1eb08e70b72c48c031d6d11be653fb94f0b7c6e4740acb4cbe96f8"
+        },
+        "json_pointer": "/full_selected_birth_skill_rows/12"
+      },
+      "clauses": [
+        {
+          "id": "3394.binding",
+          "status": "exact_selected_static_source",
+          "statement": "原Name與Description均空，NE=血輪；原params[200,0,1,5,1]、Prototype43。Card155 Skills_1直接列3394，正式card260出生也含此SkillID；不補顯示名稱、不把它改成3389附帶exec。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/20",
+              "va": "0x9ea27c",
+              "size_bytes": 80,
+              "body_sha256": "d47e599d68585308eca9562485b6261e2403ac29efbb0011033d5ed0c884f680"
+            }
+          ]
+        },
+        {
+          "id": "3394.route-and-target",
+          "status": "exact_selected_static_source",
+          "statement": "普通magic active，同411受phase/stun/stealth/NoMagic gates。C43先Condition，再因p2=0取固定p1=200（非按HPBase百分比），p3=1選HPmax分支，p5=1走chooseCardsInField(p4=5,nullptr)。三卡均state2時清單包含三者；一般大於5場卡時不保證全部或owner入選。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/21",
+              "va": "0x9ea2cc",
+              "size_bytes": 1364,
+              "body_sha256": "2a018dd8065463face84072e22ff936397a187cdec39324d3b17783da3bb7425"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source003.public.json",
+                "bytes": 10492,
+                "sha256": "74be74f9839ccad15f2ee2e09ec2b5eeffae61b78943240316654e210ddb6165"
+              },
+              "json_pointer": "/functions/2",
+              "va": "0x9dbbf4",
+              "size_bytes": 664,
+              "body_sha256": "f806230a2986336a8b156a058b2800536e865428b7cb35da230dbcab8203a14b"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/9",
+              "va": "0x9dbe8c",
+              "size_bytes": 320,
+              "body_sha256": "85dad5948e093eb32ccac90d9ee99fa9ef641a54efedebdb01483d3967a274bf"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/43",
+              "va": "0xa0ce3c",
+              "size_bytes": 640,
+              "body_sha256": "0a84969a5a31a12265c0495407c1718f211b13c3fc361bb8115c728f9c362d89"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source003.public.json",
+                "bytes": 10492,
+                "sha256": "74be74f9839ccad15f2ee2e09ec2b5eeffae61b78943240316654e210ddb6165"
+              },
+              "json_pointer": "/functions/1",
+              "va": "0xa0d0bc",
+              "size_bytes": 300,
+              "body_sha256": "2f6f83ca47bd4436c7673ed37631ee2e35443185eaab9cce63a37d291d2af8f2"
+            }
+          ]
+        },
+        {
+          "id": "3394.two-fields",
+          "status": "exact_selected_static_source",
+          "statement": "每張目標hpMaxChange(200)先maxHP(+0x8c)+200，再因D>=1直接currentHP(+0x84)+200，均i32ADD。沒有經receiveHeal、重傷gate或HP缺口判斷；滿血者也增兩欄。HPBase(+0x88)沒有改。這是獨立currentHP供應邊，不可全部列成吸血實療。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source003.public.json",
+                "bytes": 10492,
+                "sha256": "74be74f9839ccad15f2ee2e09ec2b5eeffae61b78943240316654e210ddb6165"
+              },
+              "json_pointer": "/functions/0",
+              "va": "0x9de94c",
+              "size_bytes": 104,
+              "body_sha256": "eda526940004730653da3b1a13586edf0a02677aed82011fa6d9430c90d7923c"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/21",
+              "va": "0x9ea2cc",
+              "size_bytes": 1364,
+              "body_sha256": "2a018dd8065463face84072e22ff936397a187cdec39324d3b17783da3bb7425"
+            }
+          ]
+        },
+        {
+          "id": "3394.reset",
+          "status": "exact_selected_static_source",
+          "statement": "此max/current增量無本地回合到期計時，但resetAttribute將maxHP回HPBase；true也重設currentHP。不能宣跨復活/返還永久保留或無上限安全增長。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/18",
+              "va": "0x9deda4",
+              "size_bytes": 224,
+              "body_sha256": "74e104963fb4085f08cd0fcc4882bf6a33c26c69aca29401c7eb5dc725312983"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source003.public.json",
+                "bytes": 10492,
+                "sha256": "74be74f9839ccad15f2ee2e09ec2b5eeffae61b78943240316654e210ddb6165"
+              },
+              "json_pointer": "/functions/0",
+              "va": "0x9de94c",
+              "size_bytes": 104,
+              "body_sha256": "eda526940004730653da3b1a13586edf0a02677aed82011fa6d9430c90d7923c"
+            }
+          ]
+        }
+      ],
+      "actual_live_effect_endpoint": null
+    },
+    {
+      "skill_id": 2221,
+      "original_name": "多重5",
+      "original_description": "[ {cg color='108233255'}被动{/cg} ]{cg color='253237012'}27%{/cg}几率再次激活自身所有主动技能（每个主动按原有概率释放）",
+      "original_text_status": "Reported_config_not_effect_validation",
+      "prototype": 344,
+      "ordered_params": [
+        27
+      ],
+      "raw_XML": {
+        "source": {
+          "file": "outputs/mechanism-engine-hp-source-20261101/bindings-source007.public.json",
+          "bytes": 78896,
+          "sha256": "c6a45b334e1eb08e70b72c48c031d6d11be653fb94f0b7c6e4740acb4cbe96f8"
+        },
+        "json_pointer": "/full_selected_birth_skill_rows/9"
+      },
+      "clauses": [
+        {
+          "id": "2221.trigger",
+          "status": "exact_selected_static_source",
+          "statement": "精確[27]，C344 PassiveSkillDoubleSkill C1 type19/latch+a8=0。execBattlePhase在active iterator完成後進phase1，再在owner非NoPassive下選type19交common trigger。onTrigger只清targets/記source，不是此處抽27。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source005.public.json",
+                "bytes": 4655,
+                "sha256": "adfa01d2cf4478d665a1ab7588dd39e0fc4f2bae0720e57c99bde7e2bdd36247"
+              },
+              "json_pointer": "/functions/0",
+              "va": "0xa04d74",
+              "size_bytes": 128,
+              "body_sha256": "48bae2f09a71c06fcd20e7fd7e7f0ccd0a5722c6ce8941f6c677a1ccbc1f8d8b"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source005.public.json",
+                "bytes": 4655,
+                "sha256": "adfa01d2cf4478d665a1ab7588dd39e0fc4f2bae0720e57c99bde7e2bdd36247"
+              },
+              "json_pointer": "/functions/2",
+              "va": "0xa04f0c",
+              "size_bytes": 112,
+              "body_sha256": "31d3bb7dd08c228775db169a3a39059f40585592d86a1fd586f67136450c61a3"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source003.public.json",
+                "bytes": 10492,
+                "sha256": "74be74f9839ccad15f2ee2e09ec2b5eeffae61b78943240316654e210ddb6165"
+              },
+              "json_pointer": "/functions/2",
+              "va": "0x9dbbf4",
+              "size_bytes": 664,
+              "body_sha256": "f806230a2986336a8b156a058b2800536e865428b7cb35da230dbcab8203a14b"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/2",
+              "va": "0x9d8aec",
+              "size_bytes": 152,
+              "body_sha256": "603f2d5657f4cb118b6c5c504024d5fd1c8d19f0617842e22ec44f3f1513b63a"
+            }
+          ]
+        },
+        {
+          "id": "2221.latch",
+          "status": "exact_selected_static_source",
+          "statement": "exec先executed=true；無param就退。latch=1時只清0退，不抽RNG/不重開。latch=0且p1=27時抽signed tape byte，以r<=27判成功；成功latch=1，尾呼resetSkillPhase。不能只依27標籤宣稱均勻概率或每回合恆重放。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source005.public.json",
+                "bytes": 4655,
+                "sha256": "adfa01d2cf4478d665a1ab7588dd39e0fc4f2bae0720e57c99bde7e2bdd36247"
+              },
+              "json_pointer": "/functions/1",
+              "va": "0xa04df4",
+              "size_bytes": 280,
+              "body_sha256": "846308781eca83814056ad0e27067be2cc0e87bcc1cb73e5c9b95ddc05c4b100"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/45",
+              "va": "0xa52158",
+              "size_bytes": 64,
+              "body_sha256": "19b7246212f1e58fd8fa3afd40ba8952f8c4ee39d6e1d96390c44eb9a835a79b"
+            }
+          ]
+        },
+        {
+          "id": "2221.reentry",
+          "status": "exact_selected_static_source",
+          "statement": "resetSkillPhase()將卡phase(+0x9c)=0、特殊pass旗標+b1=1、全技能counter(+0x10)=19999；不是把HP/AT或所有技能物件全部初始化。active迭代重進時magic分支可再走，而nonmagic active受+b1檢查。這提供411的頻率放大候選與防連續自我重啟latch，不把其它reset、多344或完整生命週期擴成全族規格。",
+          "function_refs": [
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source006.public.json",
+                "bytes": 2251,
+                "sha256": "3e44acd41d6894d40aba283451b2c221b5a507734b4146afed11999303276ed5"
+              },
+              "json_pointer": "/functions/0",
+              "va": "0x9dbb28",
+              "size_bytes": 128,
+              "body_sha256": "10f30064a393282e472f72ad79f62c8825ce75c2974748859e461d3924d39f9b"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+                "bytes": 227839,
+                "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+              },
+              "json_pointer": "/functions/9",
+              "va": "0x9dbe8c",
+              "size_bytes": 320,
+              "body_sha256": "85dad5948e093eb32ccac90d9ee99fa9ef641a54efedebdb01483d3967a274bf"
+            },
+            {
+              "source": {
+                "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source005.public.json",
+                "bytes": 4655,
+                "sha256": "adfa01d2cf4478d665a1ab7588dd39e0fc4f2bae0720e57c99bde7e2bdd36247"
+              },
+              "json_pointer": "/functions/1",
+              "va": "0xa04df4",
+              "size_bytes": 280,
+              "body_sha256": "846308781eca83814056ad0e27067be2cc0e87bcc1cb73e5c9b95ddc05c4b100"
+            }
+          ]
+        }
+      ],
+      "actual_live_effect_endpoint": null
+    }
+  ],
+  "typed_edges": [
+    {
+      "id": "e1.H-to-budget",
+      "from_resource": "card69.currentHP_before_411",
+      "to_resource": "411.self_divine_damage_request",
+      "skill_ids": [
+        411
+      ],
+      "trigger": "ordinary magic active or344 reentry",
+      "conditions": [
+        "owner config/params valid",
+        "targets selected before payment",
+        "Condition passes",
+        "phase gates pass"
+      ],
+      "numeric_recipe": "C=tz32(f32(f32(20)/100)*f32(H))",
+      "evidence": [
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/31",
+          "va": "0x9f4cb0",
+          "size_bytes": 1660,
+          "body_sha256": "af4c97ad55f5f6a119ab0949dcceb4eb24f9854d5c2f84a612dfceef96bb1dbf"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/5",
+          "va": "0x9db274",
+          "size_bytes": 8,
+          "body_sha256": "f8624d7969562f5af832d5fa8165f1b9a9c7227f539e1974b5c0f43ad37c509a"
+        }
+      ],
+      "status": "selected_static_path_known_not_cycle_validated",
+      "native_cycle_verified": false
+    },
+    {
+      "id": "e2.budget-to-AT",
+      "from_resource": "411.self_divine_damage_request",
+      "to_resource": "selected_other_cards.storedAT_delta",
+      "skill_ids": [
+        411
+      ],
+      "trigger": "same411exec",
+      "conditions": [
+        "p7=0/p4=0 selects up to2other state2",
+        "divine return is ignored"
+      ],
+      "numeric_recipe": "A=min_i32(1000,tz32(f32(f32(20)/100)*f32(C))); attackChange(A) each",
+      "evidence": [
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/31",
+          "va": "0x9f4cb0",
+          "size_bytes": 1660,
+          "body_sha256": "af4c97ad55f5f6a119ab0949dcceb4eb24f9854d5c2f84a612dfceef96bb1dbf"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/43",
+          "va": "0xa0ce3c",
+          "size_bytes": 640,
+          "body_sha256": "0a84969a5a31a12265c0495407c1718f211b13c3fc361bb8115c728f9c362d89"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/42",
+          "va": "0xa0ccac",
+          "size_bytes": 400,
+          "body_sha256": "0af94ffb78f5f219496db8e1b98702e7d0b4747962f44adb62df285d9a68eae0"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/15",
+          "va": "0x9de938",
+          "size_bytes": 20,
+          "body_sha256": "f6c8515c60423ebd9c13bfbc95b60f35ba3c6454ccb3d762292f14d31f4581da"
+        }
+      ],
+      "status": "selected_static_path_known_not_cycle_validated",
+      "native_cycle_verified": false
+    },
+    {
+      "id": "e3.payment",
+      "from_resource": "411.self_divine_damage_request",
+      "to_resource": "card69.currentHP_damage_path_change",
+      "skill_ids": [
+        411
+      ],
+      "trigger": "same411exec before AT grants",
+      "conditions": [
+        "type20 reducer path",
+        "receiveDamage/stealth/immortality/death path"
+      ],
+      "numeric_recipe": "request C; actual return and HPdelta separately observed, not assumed equal",
+      "evidence": [
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source003.public.json",
+            "bytes": 10492,
+            "sha256": "74be74f9839ccad15f2ee2e09ec2b5eeffae61b78943240316654e210ddb6165"
+          },
+          "json_pointer": "/functions/3",
+          "va": "0x9dd2b0",
+          "size_bytes": 220,
+          "body_sha256": "9a6ddc8e0eac3b938d2b1238e40902eb7cafd07fa3b4cfb638833decda450ac3"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/11",
+          "va": "0x9dd05c",
+          "size_bytes": 348,
+          "body_sha256": "5a97e8736b098291c4eb7794d87ae712c507c0b273fa22858980027e15c36229"
+        }
+      ],
+      "status": "selected_static_path_known_not_cycle_validated",
+      "native_cycle_verified": false
+    },
+    {
+      "id": "e4.AT-to-attack",
+      "from_resource": "attacker.getAttack_and_other_fullskill_modifiers",
+      "to_resource": "physical_caller.damage_return_D",
+      "skill_ids": [
+        899,
+        3389
+      ],
+      "trigger": "doAttackCard target selected",
+      "conditions": [
+        "attack reaches a card, not empty-wall branch",
+        "enemy defense/cap/dodge/shield/fullskills can change relation"
+      ],
+      "numeric_recipe": "No single D=AT transfer formula accepted here; preserve actual caller return/FIFO",
+      "evidence": [
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source004.public.json",
+            "bytes": 15635,
+            "sha256": "e54bfde63b21b7f0e255f9ac164debee77c48bb18db25a714793e53cd7ab5145"
+          },
+          "json_pointer": "/functions/3",
+          "va": "0x9dc6f8",
+          "size_bytes": 728,
+          "body_sha256": "101e2e492a5e078e9364cca6cc955f637da9a24a34ccccadc7cbfb3a6ea1437f"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source004.public.json",
+            "bytes": 15635,
+            "sha256": "e54bfde63b21b7f0e255f9ac164debee77c48bb18db25a714793e53cd7ab5145"
+          },
+          "json_pointer": "/functions/2",
+          "va": "0x9dcd08",
+          "size_bytes": 352,
+          "body_sha256": "2998ebf8c76d1c93f50430ad14c206e8e77db07d391579cab3fe3f05855283b9"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source004.public.json",
+            "bytes": 15635,
+            "sha256": "e54bfde63b21b7f0e255f9ac164debee77c48bb18db25a714793e53cd7ab5145"
+          },
+          "json_pointer": "/functions/0",
+          "va": "0x9dd454",
+          "size_bytes": 560,
+          "body_sha256": "eb35bbc78fb98ced292563dc214e7bff164f74e85c144aa6cc9f7659f835836f"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/10",
+          "va": "0x9dce68",
+          "size_bytes": 300,
+          "body_sha256": "5a02f6f0ec23969b30f91715fe12de43d25cbd4a87d8c0cdeaa2c33a55bdfcf3"
+        }
+      ],
+      "status": "native_path_known_complete_numeric_transfer_Unknown",
+      "native_cycle_verified": false
+    },
+    {
+      "id": "e5.D-to-group-request",
+      "from_resource": "attacker.physical_damage_return_FIFO_D",
+      "to_resource": "each_state2_friendly.heal_request",
+      "skill_ids": [
+        899,
+        3389
+      ],
+      "trigger": "type4 onAttacked → queued exec",
+      "conditions": [
+        "attacker NoPassive absent on trigger",
+        "owner stillstate2 at exec",
+        "Condition and RNG gate pass",
+        "n>0 at exec"
+      ],
+      "numeric_recipe": "q=tz32(f32(f32(f32(p1)/100)*f32(D))/f32(n)); p1=150or70",
+      "evidence": [
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/10",
+          "va": "0x9dce68",
+          "size_bytes": 300,
+          "body_sha256": "5a02f6f0ec23969b30f91715fe12de43d25cbd4a87d8c0cdeaa2c33a55bdfcf3"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/36",
+          "va": "0x9feab0",
+          "size_bytes": 160,
+          "body_sha256": "04bfb7fe9b6e5f8ba9d9526a57cebc854a1b31ff65e7663934eae1aa73339b49"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/35",
+          "va": "0x9fe580",
+          "size_bytes": 1328,
+          "body_sha256": "49fff7e40055807f56c811051258004540bab6e48ee5ee2d1cfb7978dc6dd525"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source003.public.json",
+            "bytes": 10492,
+            "sha256": "74be74f9839ccad15f2ee2e09ec2b5eeffae61b78943240316654e210ddb6165"
+          },
+          "json_pointer": "/functions/1",
+          "va": "0xa0d0bc",
+          "size_bytes": 300,
+          "body_sha256": "2f6f83ca47bd4436c7673ed37631ee2e35443185eaab9cce63a37d291d2af8f2"
+        }
+      ],
+      "status": "selected_static_path_known_not_cycle_validated",
+      "native_cycle_verified": false
+    },
+    {
+      "id": "e6.heal-to-H",
+      "from_resource": "recipient.heal_request",
+      "to_resource": "recipient.currentHP_actual_delta",
+      "skill_ids": [
+        899,
+        3389
+      ],
+      "trigger": "receiveHeal",
+      "conditions": [
+        "recipient not full",
+        "Wound6 reduction per recipient",
+        "i32/f32 semantics, remaining capacity"
+      ],
+      "numeric_recipe": "Measure before/after currentHP; negative request no-op; do not read W0 as heal amount",
+      "evidence": [
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/12",
+          "va": "0x9dd3a8",
+          "size_bytes": 104,
+          "body_sha256": "b59ab35b36e9f97efb5c7af7156fe432b299cd1a2a36fa7f681ebc8caa03eb95"
+        }
+      ],
+      "status": "selected_static_path_known_not_cycle_validated",
+      "native_cycle_verified": false
+    },
+    {
+      "id": "e7.growth",
+      "from_resource": "3394.fixed200_per_target",
+      "to_resource": "each_chosen_card.maxHP_and_currentHP_delta",
+      "skill_ids": [
+        3394
+      ],
+      "trigger": "ordinary magic active",
+      "conditions": [
+        "Condition/phase gates",
+        "choose up to5friendly state2"
+      ],
+      "numeric_recipe": "hpMaxChange(200) adds200to both fields directly, not HPBase and not receiveHeal",
+      "evidence": [
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/21",
+          "va": "0x9ea2cc",
+          "size_bytes": 1364,
+          "body_sha256": "2a018dd8065463face84072e22ff936397a187cdec39324d3b17783da3bb7425"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source003.public.json",
+            "bytes": 10492,
+            "sha256": "74be74f9839ccad15f2ee2e09ec2b5eeffae61b78943240316654e210ddb6165"
+          },
+          "json_pointer": "/functions/0",
+          "va": "0x9de94c",
+          "size_bytes": 104,
+          "body_sha256": "eda526940004730653da3b1a13586edf0a02677aed82011fa6d9430c90d7923c"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/43",
+          "va": "0xa0ce3c",
+          "size_bytes": 640,
+          "body_sha256": "0a84969a5a31a12265c0495407c1718f211b13c3fc361bb8115c728f9c362d89"
+        }
+      ],
+      "status": "selected_static_path_known_not_cycle_validated",
+      "native_cycle_verified": false
+    },
+    {
+      "id": "e8.recycle",
+      "from_resource": "card69.recovered_or_grown_currentHP",
+      "to_resource": "next_411_budget_capacity",
+      "skill_ids": [
+        411,
+        899,
+        3389,
+        3394
+      ],
+      "trigger": "future valid411exec",
+      "conditions": [
+        "card69 survives",
+        "future active pass occurs",
+        "targets/gates still valid",
+        "no global immediate heal→411 callback assumed"
+      ],
+      "numeric_recipe": "Next H is re-read; actual closed-loop gain and payback time null",
+      "evidence": [
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/31",
+          "va": "0x9f4cb0",
+          "size_bytes": 1660,
+          "body_sha256": "af4c97ad55f5f6a119ab0949dcceb4eb24f9854d5c2f84a612dfceef96bb1dbf"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source003.public.json",
+            "bytes": 10492,
+            "sha256": "74be74f9839ccad15f2ee2e09ec2b5eeffae61b78943240316654e210ddb6165"
+          },
+          "json_pointer": "/functions/2",
+          "va": "0x9dbbf4",
+          "size_bytes": 664,
+          "body_sha256": "f806230a2986336a8b156a058b2800536e865428b7cb35da230dbcab8203a14b"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/9",
+          "va": "0x9dbe8c",
+          "size_bytes": 320,
+          "body_sha256": "85dad5948e093eb32ccac90d9ee99fa9ef641a54efedebdb01483d3967a274bf"
+        }
+      ],
+      "status": "selected_static_path_known_not_cycle_validated",
+      "native_cycle_verified": false
+    },
+    {
+      "id": "e9.frequency",
+      "from_resource": "finished_magic_active_pass",
+      "to_resource": "additional_magic_active_pass",
+      "skill_ids": [
+        2221
+      ],
+      "trigger": "type19 queued exec",
+      "conditions": [
+        "NoPassive route passes",
+        "latch0",
+        "signed RNG<=27"
+      ],
+      "numeric_recipe": "setlatch1; phase0/b1=true; skillcounter19999. Next latched exec clears and exits",
+      "evidence": [
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source003.public.json",
+            "bytes": 10492,
+            "sha256": "74be74f9839ccad15f2ee2e09ec2b5eeffae61b78943240316654e210ddb6165"
+          },
+          "json_pointer": "/functions/2",
+          "va": "0x9dbbf4",
+          "size_bytes": 664,
+          "body_sha256": "f806230a2986336a8b156a058b2800536e865428b7cb35da230dbcab8203a14b"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source005.public.json",
+            "bytes": 4655,
+            "sha256": "adfa01d2cf4478d665a1ab7588dd39e0fc4f2bae0720e57c99bde7e2bdd36247"
+          },
+          "json_pointer": "/functions/1",
+          "va": "0xa04df4",
+          "size_bytes": 280,
+          "body_sha256": "846308781eca83814056ad0e27067be2cc0e87bcc1cb73e5c9b95ddc05c4b100"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/consumer-source006.public.json",
+            "bytes": 2251,
+            "sha256": "3e44acd41d6894d40aba283451b2c221b5a507734b4146afed11999303276ed5"
+          },
+          "json_pointer": "/functions/0",
+          "va": "0x9dbb28",
+          "size_bytes": 128,
+          "body_sha256": "10f30064a393282e472f72ad79f62c8825ce75c2974748859e461d3924d39f9b"
+        },
+        {
+          "source": {
+            "file": "outputs/mechanism-engine-hp-source-20261101/source001.public.json",
+            "bytes": 227839,
+            "sha256": "d6bf32dbdd2d461b6acd15ae3511616575e3ef3e706734c56d8fea723aa47ab3"
+          },
+          "json_pointer": "/functions/9",
+          "va": "0x9dbe8c",
+          "size_bytes": 320,
+          "body_sha256": "85dad5948e093eb32ccac90d9ee99fa9ef641a54efedebdb01483d3967a274bf"
+        }
+      ],
+      "status": "selected_static_path_known_not_cycle_validated",
+      "native_cycle_verified": false
+    }
+  ],
+  "candidate_compositions": [
+    {
+      "id": "two",
+      "ordered_instances": [
+        "card69",
+        "card47"
+      ],
+      "source_template_names": [
+        "夏侯涓111",
+        "孫尚香24"
+      ],
+      "target_prediction_when_both_state2": "411 only other=card47, selected1; RNG1byte; 899 n=2 when both remain field at its exec",
+      "structural_disadvantage": "No selected3394 fixed HP source; must refill through actual D/group heal or other fullskills.",
+      "native_result": null
+    },
+    {
+      "id": "three",
+      "ordered_instances": [
+        "card69",
+        "card47",
+        "card260"
+      ],
+      "source_template_names": [
+        "夏侯涓111",
+        "孫尚香24",
+        "諸葛果155"
+      ],
+      "target_prediction_when_all_state2": "411 twoother=card47/card260, RNG2bytes; 899/3389 group n=3; 3394 covers all3 in this state",
+      "structural_tradeoff": "Two group-drain attackers and +200max/current edge, but n3 dilutes each pool; extra draw/field time and other fullskills remain.",
+      "native_result": null
+    }
+  ],
+  "thresholds_not_fitted": {
+    "payback_definition": "Between successive valid411 budgets, source HP inflows minus actual self damage and other actual damage must remain sufficient for another meaningful budget. Track growth-current separately from receiveHeal.",
+    "two_pool_no_wound_no_overflow_illustration": "If n remains2: q899=tz32(f32(1.5D899)/2). This is a local source arithmetic illustration, not guaranteed boss damage or sustainability.",
+    "three_pool_illustration": "If n remains3: q899=tz32(f32(1.5D899)/3), q3389=tz32(f32(0.7D3389)/3); add actual3394currentHP gains separately.",
+    "required_D_for_sustainability": null,
+    "first_loop_UI_time": null,
+    "payback_UI_time": null,
+    "growth_curve": null,
+    "max_main_boss_damage": null
+  },
+  "confounds_and_gaps": [
+    {
+      "item": "2054/C61_other_healing",
+      "status": "Unknown",
+      "value": null,
+      "reason": "Card260 fullbirth includes推拿5; source rawrow retained but its exact branch not reconstructed here. Attribute heals by caller before claiming blood-drain cycle."
+    },
+    {
+      "item": "3399/C330_and3404/C331_absorption_to_AT",
+      "status": "Unknown",
+      "value": null,
+      "reason": "Card260 damage absorption/AT conversion must not be relabeled祭舞增攻; fullskills retained, numeric branch not reconstructed here."
+    },
+    {
+      "item": "415/C64_419/C68_894/C92_904/C58_2114/C251",
+      "status": "Unknown",
+      "value": null,
+      "reason": "Other original skills and equipment remain in natural cases. Their effects may change target, attack, wall/minion damage or timing; no selective deletion."
+    },
+    {
+      "item": "full_original_response_identity_and_current_legal_use",
+      "status": "Unknown",
+      "value": null,
+      "reason": "Published anonymous Card14 source binding is not live opaque UID/response association or server legality."
+    },
+    {
+      "item": "actual_cycle_start_sustain_and_boss_curve",
+      "status": "Unknown",
+      "value": null,
+      "reason": "Requires preregistered native events and wholeCP; zero loops/early death retain input rather than retune."
+    },
+    {
+      "item": "global_optimum_or_infinite_loop",
+      "status": "Unknown",
+      "value": null,
+      "reason": "Only two mechanistic conditions proposed, finite max80; not lineup enumeration or universal optimality."
+    }
+  ],
+  "reset_boundary": {
+    "source": {
+      "file": "docs/native-revive-copy.md",
+      "bytes": 6873,
+      "sha256": "e7222a9d67bdc2dce852246b3276cac73e27b6307259eaff8383cb02c9ff7b51"
+    },
+    "statement": "Existing selected revive/return tests restore AT/currentHP/maxHP to Base through resetAttribute(true); do not assume accumulated HP/AT survive death/return."
+  },
+  "arithmetic": "f32 follows separate native single-precision instructions; FCVTZS towardzero; i32 addition retains original wrap/comparison behavior. No arbitrary normalization or safe saturation substitution."
+}

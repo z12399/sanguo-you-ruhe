@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "kind": "user_directed_mechanism_search_and_damage_objective",
+  "date": "2026-11-01",
+  "source_classification": "使用者提供；驗證方式由研究者明示制定",
+  "source_scope": {
+    "file": "models/active-boss-research-scope-20261101-v1.json",
+    "bytes": 4013,
+    "sha256": "e111b33b29004847b486b77371a24ff1fe893c9fba9b0fff8fc2ab07b1acbbfe"
+  },
+  "objective": {
+    "primary": "maximize_cumulative_damage_applied_to_designated_main_boss_before_battle_end",
+    "survival_is_instrumental": true,
+    "main_boss_adds_and_walls_separate": true,
+    "required_curves": [
+      "UI_round",
+      "main_boss_requested_damage",
+      "main_boss_original_damage_return",
+      "main_boss_applied_HP_loss",
+      "main_boss_healing_and_resets",
+      "main_boss_net_HP_delta",
+      "surviving_engine_roles",
+      "current_HP_maxHP_AT_and_temporary_AT"
+    ],
+    "unavailable_attribution_or_semantics": "Unknown; never substitute sum of requests or shared server HP delta",
+    "server_points": "separate Unknown until calibrated"
+  },
+  "regimes": [
+    {
+      "id": "long_growth",
+      "purpose": "以存活上限為條件建立持續增傷循環",
+      "metrics": [
+        "D(t)",
+        "first_cycle_time",
+        "net_resources_per_cycle",
+        "persistent_gain",
+        "survival_turn"
+      ]
+    },
+    {
+      "id": "survival_output_boundary",
+      "purpose": "移除非必要保命組件，換入能放大傷害的機制",
+      "metrics": [
+        "change_in_damage_curve",
+        "lost_turns",
+        "gained_damage",
+        "engine_break_condition"
+      ]
+    },
+    {
+      "id": "early_burst",
+      "purpose": "接受較早結束，集中有限資源造成王傷害",
+      "metrics": [
+        "startup_time",
+        "D_at_end",
+        "growth_team_crossover_turn"
+      ]
+    }
+  ],
+  "round_limit": {
+    "user_reference_UI_rounds": 40,
+    "execution": "each bound mode actual limit; no global forced40"
+  },
+  "search": {
+    "primary_units": [
+      "typed_resource_conversion",
+      "conditioned_hyperedge",
+      "feedback_cycle",
+      "multiplicative_damage_chain",
+      "activation_enabler",
+      "countermeasure"
+    ],
+    "not_primary": "blind lineup/order permutations",
+    "graph_cycle_is_only_candidate": true,
+    "per_cycle_ledger": [
+      "instance_and_generation",
+      "zone",
+      "trigger_and_queue_order",
+      "recipient_identity",
+      "HP_spent",
+      "HP_healed",
+      "maxHP_added",
+      "stored_AT_added",
+      "temporary_AT_added",
+      "resets",
+      "waiting_time",
+      "field_slots",
+      "RNG_consumption",
+      "counter_or_once_limits",
+      "damage_applied_to_boss"
+    ],
+    "states": [
+      "text_candidate",
+      "selected_source_confirmed",
+      "native_branch_confirmed",
+      "cycle_observed",
+      "cycle_sustained_in_declared_finite_horizon",
+      "player_legal",
+      "live_equivalent"
+    ],
+    "statuses_not_interchangeable": true,
+    "classifications": [
+      "not_closed",
+      "resource_repaid_without_growth",
+      "persistent_growth",
+      "capped_growth",
+      "finite_burst",
+      "unsupported_or_unknown"
+    ]
+  },
+  "experiment_policy": {
+    "fix_hypothesis_before_run": true,
+    "smallest_explanatory_controls": true,
+    "preserve_actual_owned14_and_all_skills": true,
+    "do_not_modify_effects_HP_or_unknown_inputs_to_force_success": true,
+    "record_all_failures_no_seed_order_retune": true,
+    "shared_initial_tape_is_not_eventwise_RNG_alignment": true,
+    "complete_checkpoint_replay_as_needed": true,
+    "finite_cycles_not_infinite_perpetual_motion": true
+  },
+  "live_policy": {
+    "current_mode": "offline_only_while_user_uses_game",
+    "login": false,
+    "reconnect": false,
+    "UI": false,
+    "ADB": false,
+    "new_challenge_attempts": false,
+    "data": "existing frozen sources and local original-native VM only",
+    "unknowns": "retain explicit Unknown"
+  },
+  "acquisition_policy": {
+    "source": "new user tier report; separate from game Rare attribute, drop rates and existing ownership",
+    "current_owned_instances": "use at observed profile without assuming extra copies or upgrades",
+    "future_scenarios": [
+      "ordinary",
+      "rare_tier1_shorter_acquisition",
+      "rare_tier2_difficult",
+      "rare_tier3_very_difficult",
+      "currently_unobtainable",
+      "conditional_VIP6_four_cards"
+    ],
+    "VIP6_price_yuanbao": 2888,
+    "VIP6_price_classification": "使用者提供",
+    "VIP6_upgrade_or_real_money_purchase_authorized": false,
+    "VIP6_value": "marginal main_boss_damage and mechanism gap closure compared with attainable alternatives; not previous cached-set-difference four-card rating"
+  },
+  "unchanged_acceptance": {
+    "prototype_readable": [
+      10,
+      125
+    ],
+    "focused_input": [
+      0,
+      14
+    ],
+    "whole_A_H": [
+      0,
+      8
+    ],
+    "damage_score_formula": "Unknown"
+  },
+  "source_evidence": [
+    {
+      "file": "models/owned-roster-current-frozen-profile-20261101.json",
+      "bytes": 996140,
+      "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+    },
+    {
+      "file": "evidence/native-damage-heal-0433-20261031.json",
+      "bytes": 56952,
+      "sha256": "727f7346246e00ead6b8149c94ec3735e3dda933bd441373b2bd19a60cf34f0a"
+    },
+    {
+      "file": "evidence/native-revive-copy-0433-20261031.json",
+      "bytes": 122344,
+      "sha256": "44d9a851020efd897c7e70a68959ee7105f1ebfe099bd48f0bcf6cfa27509dec"
+    }
+  ]
+}
