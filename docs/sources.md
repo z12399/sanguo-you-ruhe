@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-11-02：新11場原生接受與14／14條件查詢
+
+[逐王結果](boss-target-native-results.md)、[根採納](../models/boss-target-native-cohort-acceptance-20261102-v1.json)、[獨審](../evidence/boss-target-native-20261102/independent-cohort-review.json)、[本機完整保存](../evidence/boss-target-native-20261102/local-preservation.json)聯結11main／11完整coldCP與原值曲線。原21案逐欄保留，追加11已審基準；target-v2／ledger-v3／boss-v8只更新當前查詢與接受epoch，原執行v7和失敗更正不改。條件14／14、正式0／14、C11／125、A–H0／8；server gross／積分仍Unknown。下方prepared是前階段來源紀錄。全程0登入／ADB／Computer Use／實戰／資源變更。
+
 ## 2026-11-02：14目標索引與11個prepared情境
 
 [查詢說明](boss-target-query.md)、[target index](../models/boss-target-query-index-20261102-v1.json)、[target binding](../models/boss-target-query-binding-20261102-v1.json)、[台帳v2](../models/boss-focus-conditional-ledger-20261102-v2.json)與[boss-v7](../models/boss-rotation-cli-binding-v7.json)聯結正式原件。11個新增情境逐組保留Card14／BP／tuple／RNG等假設，真正常check通過；原王index1、圖示與CardID、動態召喚及計分列表分域。舊三個完整request與五類原查詢答案全等，既有C11與0／14正式、3／14條件狀態不變。索引列10歷史案例及11未執行案例，沒有新增native、登入、Computer Use或實戰，也不把source-only標成已知王傷。

@@ -10,7 +10,7 @@ import re
 
 from .native_evidence import NativeEvidenceError, local_path, pointer, strict_json, verified_bytes
 
-BINDING = "models/boss-target-query-binding-20261102-v1.json"
+BINDING = "models/boss-target-query-binding-20261102-v2.json"
 IMPLEMENTATIONS = {"src/sanguo/target_query.py", "src/sanguo/query.py",
                    "src/sanguo/native_evidence.py", "src/sanguo/data.py", "src/sanguo/game_catalog.py"}
 LEGACY_IMPLEMENTATIONS = {f"src/sanguo/{name}.py" for name in ["manifest_domains", "manifest_readable_query",
@@ -43,6 +43,228 @@ def identifier(value):
         value = int(value)
     require(type(value) is int and 0 < value < 1 << 31, "positive_signed32_target_required")
     return value
+
+PREVIOUS_INDEX = {'file': 'models/boss-target-query-index-20261102-v1.json', 'bytes': 72949, 'sha256': 'ad58140605b26c51886aaa2011c16456956229cf30e36cb52bd10ef413d5afcb'}
+PREVIOUS_LEDGER = {'file': 'models/boss-focus-conditional-ledger-20261102-v2.json', 'bytes': 289258, 'sha256': '97cecf3770229a1bcb93a4cdf5bc618d9931bb8631d49cf4d64d182841b00ada'}
+EXECUTED_V7 = {'file': 'models/boss-rotation-cli-binding-v7.json', 'bytes': 37484, 'sha256': 'fd6c6666425c2c8afe2ac2f6ef1adfae4cab2053080debabd795612a860109b1'}
+
+"""Source fragment inserted into target_query.py; never imported on its own."""
+
+import json
+
+NATIVE_TARGETS = {f"SpecialBossLevelInfo:{i}" for i in (1000,1001,1002,1003,1004,1005,1010,1011,1012,1013,1014)}
+BASELINE_CONDITIONAL = {"GuildBossLevelInfo:1100","GuildBossLevelInfo:1101","SpecialBossLevelInfo:1015"}
+ACCEPTANCE_AXES = ["owned_process_terminal_exit0","frozen_request_sources_exact","true_main_and_CP_terminal",
+    "whole_cold_config_restore","all_eight_semantics_equal","original_decoder_stream_complete",
+    "Card14_BP_RNG_clock_commands_readbacks","unique_original_primary_vector_identity",
+    "combined_budget_and_no_unsupported_failure","derived_reports_refs_and_projection_equal","review_complete"]
+
+
+def accepted_native_rows(cohort):
+    require(type(cohort)is dict and type(cohort.get("schema_version"))is int and cohort["schema_version"]==1 and cohort.get("kind")=="saved_native_cohort_typed_acceptance_v1","native_cohort_kind")
+    require(cohort.get("required_acceptance_axes")==ACCEPTANCE_AXES,"native_acceptance_axes_contract")
+    rows=cohort.get("targets")
+    require(type(rows)is list and len(rows)==11 and all(type(r)is dict for r in rows),"native_cohort_exact11_rows")
+    require({r.get("target_key")for r in rows}==NATIVE_TARGETS,"native_cohort_exact11_identities")
+    accepted=[]
+    for i,row in enumerate(rows):
+        require(row.get("classification")in {"accepted_conditional","pending_review","rejected"},"native_classification_required")
+        axes=row.get("acceptance_axes")
+        require(type(axes)is dict and set(axes)==set(ACCEPTANCE_AXES)and all(type(v)is bool for v in axes.values()),"native_axes_exact_typed_bools")
+        if row["classification"]!="accepted_conditional":continue
+        require(all(axes.values()),"native_acceptance_requires_all_axes")
+        require(row.get("execution_binding")==EXECUTED_V7,"native_execution_epoch_must_be_exact_v7")
+        owner=row["owner_terminal"]
+        require(type(owner.get("returncode"))is int and owner["returncode"]==0 and owner.get("exit_identity_verified")is True,"native_owned_terminal_required")
+        frozen=row["frozen_inputs"]
+        require(frozen.get("canonical_body_exact")is True and frozen.get("runtime_encoded_exact")is True and frozen.get("metadata_only_rebase")==["scenario_file"],"native_frozen_body_and_locator_required")
+        ends=row["native_ends"]
+        require(type(ends.get("main"))is int and ends["main"]==1 and type(ends.get("CP"))is int and ends["CP"]==1 and ends.get("original_terminal_each")is True,"native_main_whole_CP_ends_required")
+        cp=row["whole_CP"]
+        require(all(cp.get(k)is True for k in ("compressed_all_bytes_equal","decompressed_all_bytes_equal","all8_typed_equal"))and cp.get("all_guest_end_memory_bytes_compared")is False,"native_whole_semantics_not_all_guest_memory")
+        streams=row["streams"]
+        require(type(streams.get("whole_CP_first_difference_before_decision_count"))is int and streams["whole_CP_first_difference_before_decision_count"]==1
+                and streams.get("whole_CP_first_difference_before_decision")is None and streams.get("generic_failure_null_is_CP_verdict")is False
+                and streams.get("four_original_streams_preserved")is True,"native_journal_and_stream_verdict_required")
+        primary=row["primary"]
+        require(primary.get("pointer_binding_verified_not_exported")is True and primary.get("adds_and_spawns_excluded_from_primary")is True,"native_original_primary_identity_required")
+        require(row["budget"].get("no_unsupported_failure_reported")is True,"native_no_unsupported_failure_required")
+        derived=row["derived"]
+        require(all(derived.get(k)is True for k in ("metrics_exact","curve_JSON_and_CSV_exact","conditional_score_exact","full_assumptions_exact","full_curve_envelope_exact","full_summary_exact")),"native_derived_artifacts_exact_required")
+        scope=row["scope"]
+        require(scope.get("certified_gross")is None and scope.get("server_score")is None and scope.get("formal_input_accepted")is False and scope.get("whole_game_verified")is False,"native_no_formal_gross_server_promotion")
+        base=row["BASE"]
+        require(base.get("observation")in {"empty","nonempty"}and type(base.get("count"))is int and base["count"]>=0,"native_BASE_domain_required")
+        if base["observation"]=="empty":
+            require(base["count"]==0 and base.get("known_settled_candidate")is None,"native_empty_BASE_must_be_Unknown_not_zero")
+        else:
+            require(base["count"]>0 and type(base.get("known_settled_candidate"))is int and base["known_settled_candidate"]>=0,"native_nonempty_BASE_known_quantity_required")
+        accepted.append((i,row))
+    keys={r["target_key"]for _,r in accepted}
+    require(type(cohort.get("accepted_target_keys"))is list and len(cohort["accepted_target_keys"])==len(keys)and set(cohort["accepted_target_keys"])==keys,"native_cohort_accepted_list_mismatch")
+    return accepted
+
+
+def native_result_contract(row,result,prepared):
+    key=row["target_key"];cid=int(key.split(":")[1]);p=result["provenance"]
+    originals=p["original_artifacts"]
+    require(type(originals)is dict and set(originals)=={"summary","curve","conditional_score","assumptions"},"native_original_artifact_ref_set")
+    docs={"summary":{k:v for k,v in result.items()if k not in {"curve_data","conditional_score_data","assumptions_data","provenance"}},
+          "curve":result["curve_data"],"conditional_score":result["conditional_score_data"],"assumptions":result["assumptions_data"]}
+    for field,value in docs.items():
+        source=originals[field]
+        require(type(source)is dict and set(source)=={"file","bytes","sha256"}and type(source["file"])is str
+                and type(source["bytes"])is int and source["bytes"]>0 and type(source["sha256"])is str
+                and re.fullmatch('[0-9a-f]{64}',source["sha256"])is not None,"native_original_artifact_exact_ref")
+        # These original files were written with runtime.encoded. Reconstruct the
+        # full original bytes without following their ignored-output locators.
+        raw=(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode('utf-8')
+        require(len(raw)==source["bytes"]and sha256(raw).hexdigest()==source["sha256"],"native_embedded_source_fingerprint_mismatch:"+field)
+    require(originals["summary"]==row["derived"]["summary"],"native_summary_source_not_peer_bound")
+    require(originals["curve"]==result["curve"]and originals["conditional_score"]==result["conditional_score_file"]and originals["assumptions"]==result["assumptions"],"native_embedded_source_ref_not_original_summary_bound")
+    require(result.get("server_score_formula")is None,"native_server_formula_must_remain_Unknown")
+    require(result.get("resource")=="SpecialBossLevelInfo"and type(result.get("config_id"))is int and result["config_id"]==cid and p.get("target_key")==key,"native_result_target_mismatch")
+    require(result.get("status")=="native_terminal_and_CP_complete"and result.get("whole_CP_observed_semantics_equal")is True,"native_result_report_not_complete")
+    require(p.get("execution_epoch")==EXECUTED_V7 and p.get("input_scenario")==prepared["slots"]["scenario"]["selection"]["source"]
+            and p.get("input_scenario")==row["frozen_inputs"]["original_scenario"],"native_result_scenario_epoch_mismatch")
+    require(p["original_artifacts"]["summary"]==row["derived"]["summary"],"native_result_peer_summary_join_mismatch")
+    require(p.get("effective_scenario")==row["frozen_inputs"]["effective_scenario"]and p.get("actual_full_request")==row["frozen_inputs"]["actual_request"],"native_result_peer_request_join_mismatch")
+    require(p.get("request_equal_frozen_prepare_except_effective_locator")is True and p.get("input_effective_canonical_equal")is True,"native_result_body_rebase_mismatch")
+    order=p.get("frozen_lineup")
+    require(type(order)is list and len(order)==6 and len(set(order))==6 and all(type(v)is str and re.fullmatch(r"card[1-9][0-9]*",v)for v in order)
+            and type(p.get("frozen_cost"))is int and p["frozen_cost"]==123,"native_result_full_six_cost_required")
+    require(p.get("input_expected_primary_CardID")==row["primary"]["CardID"]and p.get("input_primary_original_up_vector_index")==row["primary"]["original_initial_vector_index"],"native_result_primary_binding_mismatch")
+    require(type(result["curve_data"].get("rows"))is list and result["curve_data"]["rows"],"native_result_complete_curve_required")
+    base=row["BASE"];quantity=result.get("primary_known_quantities")
+    require(result["conditional_score_data"].get("primary_comparison_interval")==row.get("conditional_points_hypothesis_interval"),"native_result_peer_score_projection_mismatch")
+    if base["observation"]=="empty":
+        require(quantity is None,"native_empty_primary_summary_must_remain_null")
+    else:
+        require(type(quantity)is dict and type(quantity.get("base_calls"))is int and quantity["base_calls"]==base["count"]
+                and type(quantity.get("known_settled_candidate_subtotal"))is int and quantity["known_settled_candidate_subtotal"]==base["known_settled_candidate"],"native_known_primary_not_exact_source")
+    require(result.get("certified_primary_gross")is None and result.get("certified_all_enemy_gross")is None,"native_result_no_gross_upgrade")
+
+
+def native_case(row,result_ref,cohort_ref,index,prepared,runtime_sha):
+    def selected(source,path):return {"selection":{"source":deepcopy(source),"pointer":path}}
+    def empty(reason):return {"status":"Unknown","value":None,"reason":reason}
+    slots=deepcopy(prepared["slots"])
+    slots.update(cost=selected(result_ref,"/provenance/frozen_cost"),D_t=selected(result_ref,"/curve_data/rows"),
+                 assumptions=selected(result_ref,"/assumptions_data"),acceptance=selected(cohort_ref,f"/targets/{index}/classification"),
+                 mechanism=selected(result_ref,"/provenance"),execution_epoch=selected(EXECUTED_V7,""))
+    is_empty=row["BASE"]["observation"]=="empty"
+    if is_empty:
+        slots["known_primary"]=empty("Independent review observed no original-primary BASE transactions; no source quantity/pointer or server-zero is fabricated.")
+        slots["conditional_points"]=empty("No observed original-primary BASE quantity; no numeric score projection is promoted from an empty domain.")
+    else:
+        slots["known_primary"]=selected(result_ref,"/primary_known_quantities/known_settled_candidate_subtotal")
+        slots["conditional_points"]=selected(result_ref,"/conditional_score_data/primary_comparison_interval")
+    return {"case_id":f"special{row['target_key'].split(':')[1]}-held-six-v7-reviewed","target_key":row["target_key"],"kind":"baseline",
+            "execution_status":"reviewed_main_full_CP","comparison_scope":"complete_six_card_comparison","manifest_sha256":runtime_sha,
+            "scenario_role":"frozen_scenario_or_recorded_training_reference","slots":slots,
+            "known_primary_quantity_semantics":"Unknown"if is_empty else"known_primary_settled_candidate_not_certified_gross"}
+
+
+def root_acceptance_contract(adoption,peer_ref,accepted,results):
+    require(type(adoption)is dict and type(adoption.get("schema_version"))is int and adoption["schema_version"]==1 and adoption.get("kind")=="root_adopted_conditional_native_cohort","native_root_adoption_kind")
+    require(adoption.get("peer_review")==peer_ref and adoption.get("execution_binding")==EXECUTED_V7,"native_root_peer_execution_pair")
+    keys={row["target_key"]for _,row in accepted}
+    declared=adoption.get("accepted_target_keys")
+    require(type(declared)is list and len(declared)==len(keys)and set(declared)==keys,"native_root_peer_accepted_set_mismatch")
+    rows=adoption.get("targets")
+    require(type(rows)is list and len(rows)==len(keys)and all(type(row)is dict for row in rows)and {row.get("target_key")for row in rows}==keys,"native_root_exact_accepted_rows")
+    rootrows={row["target_key"]:row for row in rows}
+    for i,peer in accepted:
+        row=rootrows[peer["target_key"]]
+        public,result=results[peer["target_key"]]
+        require(row.get("classification")=="accepted_conditional"and row.get("root_checks_all_passed")is True,"native_root_acceptance_required")
+        require(row.get("public_result")==public and row.get("peer_selection")=={"source":peer_ref,"pointer":f"/targets/{i}"},"native_root_public_result_peer_selection_mismatch")
+        require(row.get("source_scenario")==peer["frozen_inputs"]["original_scenario"]and row.get("actual_request")==peer["frozen_inputs"]["actual_request"]and row.get("effective_scenario")==peer["frozen_inputs"]["effective_scenario"],"native_root_peer_input_join_mismatch")
+        require(row.get("original_primary")==peer["primary"]and row.get("primary_BASE_observation")==peer["BASE"]["observation"],"native_root_peer_primary_join_mismatch")
+        require(row.get("known_primary_quantities")==result.get("primary_known_quantities")and row.get("conditional_points_hypothesis_interval")==peer.get("conditional_points_hypothesis_interval"),"native_root_peer_quantity_join_mismatch")
+        require(row.get("formal_server_input_accepted")is False and row.get("certified_gross")is None and row.get("server_score_formula")is None,"native_root_no_formal_server_gross_upgrade")
+        review=row.get("root_recheck")
+        require(type(review)is dict and set(review)=={"file","bytes","sha256"}and type(review["file"])is str and review["file"].startswith("outputs/")
+                and type(review["bytes"])is int and review["bytes"]>0 and type(review["sha256"])is str and re.fullmatch('[0-9a-f]{64}',review["sha256"])is not None,"native_root_recheck_exact_metadata_required")
+    counts=adoption.get("counts")
+    require(type(counts)is dict and counts.get("baseline_conditional_target_keys")==sorted(BASELINE_CONDITIONAL)
+            and all(type(counts.get(k))is int for k in ("new_conditional_targets","conditional_union","formal","total"))
+            and counts["new_conditional_targets"]==len(keys)and counts["conditional_union"]==3+len(keys)and counts["formal"]==0 and counts["total"]==14,"native_root_counts_mismatch")
+
+
+def successor_projection(previous_index,previous_ledger,cohort,cohort_ref,results,root_ref,root_adoption):
+    """Pure materialization; IO verification belongs to the provider/generator caller."""
+    accepted=accepted_native_rows(cohort)
+    accepted_keys={r["target_key"]for _,r in accepted}
+    require({r["target_key"]for r in previous_ledger["targets"]if r["conditional_CLI_reproducible"]}==BASELINE_CONDITIONAL,"native_predecessor_baseline3_changed")
+    require(set(results)==accepted_keys,"native_results_must_match_accepted_targets_exactly")
+    require(len(previous_index["cases"])==21,"native_predecessor21_cases_required")
+    ledger=deepcopy(previous_ledger)
+    ledger["counts"]["conditional_CLI_reproducible"]=3+len(accepted_keys)
+    historical_fields=("status","next_targets_pending_not_counted","prepared_update","root_acceptance_scope")
+    ledger["inherited_v2_scope_not_current"]={field:deepcopy(previous_ledger[field])for field in historical_fields}
+    ledger["status"]=f"conditional{3+len(accepted_keys)}_selected_inputs_accepted_formal0_pending_new{11-len(accepted_keys)}"
+    ledger["next_targets_pending_not_counted"]=[key for key in previous_ledger["next_targets_pending_not_counted"]if key not in accepted_keys]
+    ledger["prepared_update"]={"parent_ledger":deepcopy(PREVIOUS_LEDGER),"profile":"runtime_candidate","prepared_targets_total":11,
+        "accepted_native_targets":len(accepted_keys),"prepared_pending_acceptance":11-len(accepted_keys),"conditional_count_change":len(accepted_keys),
+        "formal_count_change":0,"new_native_runs_by_codegen":0,"executed_binding":deepcopy(EXECUTED_V7),
+        "reviewed_cohort":deepcopy(cohort_ref),"root_adoption":deepcopy(root_ref),
+        "meaning":"Current selected-input main/wholeCP acceptance only. Original prepared statements are preserved in inherited_v2_scope_not_current and per-field historical_before_native_acceptance; server input/legal/score verification remains separate."}
+    ledger["root_acceptance_scope"]={"formal":0,"conditional":3+len(accepted_keys),"total":14,"new_accepted_targets":len(accepted_keys),
+        "pending_new_prepared_targets":11-len(accepted_keys),"C":"11/125","A_H":"0/8","server_score":None,"certified_gross":None,
+        "formal_server_input_accepted":False,"scope":"Only the jointly peer/root reviewed frozen v7 input cases; raw profiles and all formal/server booleans remain unchanged."}
+    cases=[]
+    runtime_sha=previous_ledger["source_pins"]["runtime_candidate_manifest"]["sha256"]
+    for i,row in accepted:
+        prepared=[c for c in previous_index["cases"]if c["target_key"]==row["target_key"]and c["kind"]=="prepared"]
+        require(len(prepared)==1,"native_original_prepared_case_required")
+        ref,result=results[row["target_key"]]
+        native_result_contract(row,result,prepared[0])
+        cases.append(native_case(row,ref,cohort_ref,i,prepared[0],runtime_sha))
+        target=next(r for r in ledger["targets"]if r["target_key"]==row["target_key"])
+        require(target["formal_focused_input_accepted"]is False and target["conditional_CLI_reproducible"]is False,"native_only_prepared_target_promotion")
+        target.update(conditional_CLI_reproducible=True,conditional_status="one_frozen_v7_normal_main_whole_CP_independently_accepted",
+                      remaining_conditional_blockers=[],last_native_result={"source":deepcopy(ref),"pointer":""},
+                      reviewed_native_cohort={"source":deepcopy(cohort_ref),"pointer":f"/targets/{i}"})
+        root_index=next(j for j,r in enumerate(root_adoption["targets"])if r["target_key"]==row["target_key"])
+        peer_selection={"source":deepcopy(cohort_ref),"pointer":f"/targets/{i}"}
+        root_selection={"source":deepcopy(root_ref),"pointer":f"/targets/{root_index}"}
+        for field in ("enemy_Card14","enemy_BP_strategy","tuple","limit","route","RNG_clock_control_own_input","special_cards_summons"):
+            value=target["input_fields"][field]
+            before=deepcopy(value)
+            value["historical_before_native_acceptance"]=before
+            value.update(state="selected_runtime_candidate_input_native_main_wholeCP_accepted",missing=[],
+                         native_acceptance_selections=[deepcopy(peer_selection),deepcopy(root_selection)])
+            value.pop("shared_pending_group",None)
+    ledger["native_cohort_successor"]={"predecessor_ledger":deepcopy(PREVIOUS_LEDGER),"predecessor_index":deepcopy(PREVIOUS_INDEX),
+        "reviewed_cohort":deepcopy(cohort_ref),"root_adoption":deepcopy(root_ref),"execution_binding":deepcopy(EXECUTED_V7),"accepted_target_keys":[r["target_key"]for _,r in accepted],
+        "pending_or_rejected_target_keys":[r["target_key"]for r in cohort["targets"]if r["classification"]!="accepted_conditional"],
+        "inherited_v2_root_fields_are_historical":True,"raw_profiles_and_formal_booleans_preserved":True,
+        "formal_input_accepted":False,"server_gross_score_or_legality_promoted":False}
+    return ledger,cases,accepted
+
+
+def _native_successor(self,index):
+    value=index["successor"]
+    require(type(value)is dict and set(value)=={"predecessor_index","predecessor_ledger","execution_binding","reviewed_cohort","root_adoption","results"},"native_successor_shape")
+    require(value["predecessor_index"]==PREVIOUS_INDEX and value["predecessor_ledger"]==PREVIOUS_LEDGER and value["execution_binding"]==EXECUTED_V7,"native_successor_exact_predecessors")
+    previous_index=self._json(value["predecessor_index"]);previous_ledger=self._json(value["predecessor_ledger"])
+    cohort=self._json(value["reviewed_cohort"])
+    self._bytes(value["execution_binding"])
+    require(type(value["results"])is list and all(type(r)is dict and set(r)=={"target_key","source"}for r in value["results"]),"native_successor_result_refs")
+    results={}
+    for row in value["results"]:
+        require(row["target_key"]not in results,"native_duplicate_result_target")
+        results[row["target_key"]]=(row["source"],self._json(row["source"]))
+    adoption=self._json(value["root_adoption"])
+    root_acceptance_contract(adoption,value["reviewed_cohort"],accepted_native_rows(cohort),results)
+    ledger,cases,accepted=successor_projection(previous_index,previous_ledger,cohort,value["reviewed_cohort"],results,value["root_adoption"],adoption)
+    require(self.ledger==ledger,"native_ledger_drift_outside_accepted_projection")
+    require(index["cases"]==previous_index["cases"]+cases,"native_case_prefix_or_materialization_changed")
+    require(index["profiles"]==previous_index["profiles"]and index["library"]==previous_index["library"]and index["current_decisions"]==previous_index["current_decisions"],"native_legacy_profile_library_decision_drift")
+    self.native_rows={row["target_key"]:(i,row)for i,row in accepted}
+    self.native_empty_case_ids={case["case_id"]for case in cases if case["known_primary_quantity_semantics"]=="Unknown"}
+    return 3+len(accepted)
 
 
 class TargetQuery:
@@ -82,9 +304,10 @@ class TargetQuery:
             self._bytes(pin)
         self.index = self._json(binding["index"])
         index = self.index
-        require(isinstance(index, dict) and set(index) == {"schema_version", "kind", "ledger", "profiles", "cases", "current_decisions", "limits", "counts", "current_entrypoint", "library"}
-                and index["schema_version"] == 1 and index["kind"] == "boss_target_query_index", "unsupported_target_index")
+        require(isinstance(index, dict) and set(index) == {"schema_version", "kind", "ledger", "profiles", "cases", "current_decisions", "limits", "counts", "current_entrypoint", "library", "successor"}
+                and index["schema_version"] == 2 and index["kind"] == "boss_target_query_index", "unsupported_target_index")
         self.ledger = self._json(index["ledger"])
+        conditional_count = _native_successor(self,index)
         self.library = self._slot(index["library"])
         require(isinstance(self.library["value"], str) and re.fullmatch('[0-9a-f]{64}', self.library["value"]) is not None,
                 "target_frozen_library_scope_required")
@@ -98,7 +321,7 @@ class TargetQuery:
         counts = {"formal": sum(r["formal_focused_input_accepted"] for r in rows),
                   "conditional": sum(r["conditional_CLI_reproducible"] for r in rows), "total": len(rows)}
         require(isinstance(index["counts"], dict) and all(type(v) is int for v in index["counts"].values())
-                and counts == index["counts"] == {"formal": 0, "conditional": 3, "total": 14}, "target_count_epoch_mismatch")
+                and counts == index["counts"] == {"formal": 0, "conditional": conditional_count, "total": 14}, "target_count_epoch_mismatch")
         require(self.ledger["counts"]["formal_focused_inputs_closed"] == counts["formal"]
                 and self.ledger["counts"]["conditional_CLI_reproducible"] == counts["conditional"], "target_ledger_counts_mismatch")
         self.profiles = {}
@@ -153,11 +376,15 @@ class TargetQuery:
                 require(case["known_primary_quantity_semantics"] == "Unknown", "unexecuted_case_quantity_semantics_unknown")
             else:
                 require(values["D_t"]["value"] is not None and values["acceptance"]["value"] is not None, "reviewed_case_curve_acceptance_required")
-                require(case["known_primary_quantity_semantics"] == "known_primary_settled_candidate_not_certified_gross"
-                        and isinstance(case["slots"]["known_primary"].get("selection"), dict)
-                        and re.fullmatch(r"/primary_known_quantities/known_settled_candidate_subtotal|/comparison/cases/[0-9]+/known_primary_settled_candidate",
-                                         case["slots"]["known_primary"]["selection"]["pointer"]) is not None,
-                        "target_known_primary_source_semantics_mismatch")
+                if case["case_id"] in self.native_empty_case_ids:
+                    require(case["known_primary_quantity_semantics"] == "Unknown" and values["known_primary"]["value"] is None
+                            and values["conditional_points"]["value"] is None,"native_empty_case_quantity_not_Unknown")
+                else:
+                    require(case["known_primary_quantity_semantics"] == "known_primary_settled_candidate_not_certified_gross"
+                            and isinstance(case["slots"]["known_primary"].get("selection"), dict)
+                            and re.fullmatch(r"/primary_known_quantities/known_settled_candidate_subtotal|/comparison/cases/[0-9]+/known_primary_settled_candidate",
+                                             case["slots"]["known_primary"]["selection"]["pointer"]) is not None,
+                            "target_known_primary_source_semantics_mismatch")
                 covered.add(case["target_key"])
             self.cases.append((deepcopy(case), values))
             ids.add(case["case_id"])
@@ -256,6 +483,11 @@ class TargetQuery:
                 continue
             item = {k: deepcopy(v) for k, v in case.items() if k != "slots"}
             item.update(deepcopy(slots))
+            if case["case_id"] not in {c["case_id"]for c in self._json(PREVIOUS_INDEX)["cases"]}:
+                native_index,native_row=self.native_rows[case["target_key"]]
+                item["accepted_measurement_scope"]={"BASE":deepcopy(native_row["BASE"]),
+                    "selection":{"source":deepcopy(self.index["successor"]["reviewed_cohort"]),"pointer":f"/targets/{native_index}"},
+                    "D_t_policy":"Source curve rows retained exactly. Empty observed BASE does not establish numeric original-primary damage or server zero."}
             item["applicable_to_selected_manifest"] = case["manifest_sha256"] == manifest_ref["sha256"]
             item["server_score"] = {"status": "Unknown", "value": None, "reason": "server_formula_not_calibrated"}
             cases.append(item)

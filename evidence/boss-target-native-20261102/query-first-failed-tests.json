@@ -1,0 +1,37 @@
+{
+  "kind": "native_query_successor_real_pure_source_tests",
+  "test_count": 14,
+  "successful": false,
+  "failures": [],
+  "errors": [
+    [
+      "test_actual_all32_cases_all14_targets_and_old21_exact (__main__.SuccessorTests.test_actual_all32_cases_all14_targets_and_old21_exact)",
+      "Traceback (most recent call last):\n  File \"E:\\sanguo-you-ruhe\\outputs\\boss-target-native-query-author-20261102\\test_successor001.py\", line 128, in test_actual_all32_cases_all14_targets_and_old21_exact\n    answer=q.query(row['config_id'],manifest=q.profiles['runtime_candidate']['file'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\sanguo-you-ruhe\\outputs\\boss-target-native-query-author-20261102\\final004\\src\\sanguo\\target_query.py\", line 471, in query\n    result = {\"identity\": {\"target_key\": row[\"target_key\"], \"resource\": row[\"resource\"], \"config_id\": config_id,\n                                                                        ~~~^^^^^^^^^^^^\nKeyError: 'resource'\n"
+    ],
+    [
+      "test_empty_BASE_host_fixture_is_Unknown_without_fake_pointer (__main__.SuccessorTests.test_empty_BASE_host_fixture_is_Unknown_without_fake_pointer)",
+      "Traceback (most recent call last):\n  File \"E:\\sanguo-you-ruhe\\outputs\\boss-target-native-query-author-20261102\\test_successor001.py\", line 184, in test_empty_BASE_host_fixture_is_Unknown_without_fake_pointer\n    case=next(c for c in q.query(1000,manifest=q.profiles['runtime_candidate']['file'])['result']['cases']if c['execution_status']=='reviewed_main_full_CP')\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\sanguo-you-ruhe\\outputs\\boss-target-native-query-author-20261102\\final004\\src\\sanguo\\target_query.py\", line 471, in query\n    result = {\"identity\": {\"target_key\": row[\"target_key\"], \"resource\": row[\"resource\"], \"config_id\": config_id,\n                                                                        ~~~^^^^^^^^^^^^\nKeyError: 'resource'\n"
+    ]
+  ],
+  "skipped": [],
+  "log": "test_SourceRef_remains_exact_three_keys (__main__.SuccessorTests.test_SourceRef_remains_exact_three_keys) ... ok\ntest_actual_all32_cases_all14_targets_and_old21_exact (__main__.SuccessorTests.test_actual_all32_cases_all14_targets_and_old21_exact) ... ERROR\ntest_assumptions_and_formula_tamper_rejected (__main__.SuccessorTests.test_assumptions_and_formula_tamper_rejected) ... ok\ntest_count_cannot_exceed_verified_union (__main__.SuccessorTests.test_count_cannot_exceed_verified_union) ... ok\ntest_embedded_plus_provenance_ref_paired_tamper_rejected (__main__.SuccessorTests.test_embedded_plus_provenance_ref_paired_tamper_rejected) ... ok\ntest_empty_BASE_cannot_add_zero_or_fake_pointer (__main__.SuccessorTests.test_empty_BASE_cannot_add_zero_or_fake_pointer) ... ok\ntest_empty_BASE_host_fixture_is_Unknown_without_fake_pointer (__main__.SuccessorTests.test_empty_BASE_host_fixture_is_Unknown_without_fake_pointer) ... ERROR\ntest_exit0_alone_and_integer_true_axis_rejected (__main__.SuccessorTests.test_exit0_alone_and_integer_true_axis_rejected) ... ok\ntest_index_tamper_without_repin_rejected (__main__.SuccessorTests.test_index_tamper_without_repin_rejected) ... ok\ntest_native_execution_cannot_be_relabelled_v8 (__main__.SuccessorTests.test_native_execution_cannot_be_relabelled_v8) ... ok\ntest_old_case_prefix_cannot_drift (__main__.SuccessorTests.test_old_case_prefix_cannot_drift) ... ok\ntest_raw_profile_or_formal_boolean_cannot_drift (__main__.SuccessorTests.test_raw_profile_or_formal_boolean_cannot_drift) ... ok\ntest_result_curve_tamper_rejected_without_ignored_IO (__main__.SuccessorTests.test_result_curve_tamper_rejected_without_ignored_IO) ... ok\ntest_root_peer_set_mismatch_rejected (__main__.SuccessorTests.test_root_peer_set_mismatch_rejected) ... ok\n\n======================================================================\nERROR: test_actual_all32_cases_all14_targets_and_old21_exact (__main__.SuccessorTests.test_actual_all32_cases_all14_targets_and_old21_exact)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"E:\\sanguo-you-ruhe\\outputs\\boss-target-native-query-author-20261102\\test_successor001.py\", line 128, in test_actual_all32_cases_all14_targets_and_old21_exact\n    answer=q.query(row['config_id'],manifest=q.profiles['runtime_candidate']['file'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\sanguo-you-ruhe\\outputs\\boss-target-native-query-author-20261102\\final004\\src\\sanguo\\target_query.py\", line 471, in query\n    result = {\"identity\": {\"target_key\": row[\"target_key\"], \"resource\": row[\"resource\"], \"config_id\": config_id,\n                                                                        ~~~^^^^^^^^^^^^\nKeyError: 'resource'\n\n======================================================================\nERROR: test_empty_BASE_host_fixture_is_Unknown_without_fake_pointer (__main__.SuccessorTests.test_empty_BASE_host_fixture_is_Unknown_without_fake_pointer)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"E:\\sanguo-you-ruhe\\outputs\\boss-target-native-query-author-20261102\\test_successor001.py\", line 184, in test_empty_BASE_host_fixture_is_Unknown_without_fake_pointer\n    case=next(c for c in q.query(1000,manifest=q.profiles['runtime_candidate']['file'])['result']['cases']if c['execution_status']=='reviewed_main_full_CP')\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\sanguo-you-ruhe\\outputs\\boss-target-native-query-author-20261102\\final004\\src\\sanguo\\target_query.py\", line 471, in query\n    result = {\"identity\": {\"target_key\": row[\"target_key\"], \"resource\": row[\"resource\"], \"config_id\": config_id,\n                                                                        ~~~^^^^^^^^^^^^\nKeyError: 'resource'\n\n----------------------------------------------------------------------\nRan 14 tests in 21.581s\n\nFAILED (errors=2)\n",
+  "source": {
+    "file": "outputs/boss-target-native-query-author-20261102/test_successor001.py",
+    "bytes": 15712,
+    "sha256": "c6751bf5b278d5599e8a308322775258445e3e016f11dff5bf286c454107a133"
+  },
+  "provider": {
+    "file": "outputs/boss-target-native-query-author-20261102/final004/src/sanguo/target_query.py",
+    "bytes": 40384,
+    "sha256": "1d2d221f4557e80b5202110b510bc5be29da999c44f69ba06de3ffa783590af9"
+  },
+  "native_constructor_attempts": 0,
+  "denied_events": [],
+  "canonical_model_writes": 0,
+  "gates_mocked": false,
+  "ignored_output_fixture_reads": 0,
+  "fixture_read_count": 1119,
+  "temporary_trees_cleaned": true,
+  "synthetic_empty_fixture_only": "All11 real accepted cases are nonempty. The empty fixture is a temporary host typing test, not an observed native result or count publication.",
+  "new_VM_ELF_native_formal_Git": 0
+}

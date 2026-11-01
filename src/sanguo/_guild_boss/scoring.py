@@ -271,11 +271,15 @@ def project(metrics,hypotheses,context,*,request=None):
             'F32 coefficient follows the saved client helper; applying it to this subtotal/rounding stage is still a declared hypothesis, not a validated caller.',
             'No residual is shown against2116 unless both exact recorded inputs and original recorded metrics match; no multiplier is inferred from that score.']}
     if is_rotation:
+        source_refs=request.get('source_refs')
+        enemy_index=source_refs.get('enemy_index')if type(source_refs)is dict else None
+        target_configuration=enemy_index.get('file')if type(enemy_index)is dict else None
+        if type(target_configuration)is not str or not target_configuration.strip():target_configuration=None
         answer.update(kind='BossRotation_conditional_score_projection_envelope',
             hypothesis_namespace='BossRotation',rotation_score_policy=ROTATION_POLICY,
             reported_rule_sources=None,
             hypothesis_sources={'unbonused_100_hypothesis':'Explicit BossRotation input hypothesis; rule and server formula Unknown.',
-                'target_configuration':'models/boss-rotation-enemy-inputs-20261101-v1.json'},
+                'target_configuration':target_configuration, 'target_configuration_status':'declared_request_source'if target_configuration is not None else'Unknown', 'target_configuration_Unknown_reason':None if target_configuration is not None else'Exact request.source_refs.enemy_index.file was not declared; no implicit legacy configuration source is assumed.'},
             assumptions=[
                 'BossRotation finite ranges project only the explicit hypothesis family; they are not server bounds or confidence intervals.',
                 'Known candidates, positive returns and requests remain distinct bases; unknown remainders are not factual zero.',

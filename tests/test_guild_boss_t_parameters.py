@@ -183,13 +183,14 @@ class GuildBossTParameterTests(unittest.TestCase):
         for field,value in [('wall_seconds',601),('microsteps',20001),('events',200001),('checkpoint_replays',0)]:
             with self.subTest(field=field),self.assertRaises(ValueError):self.mutated(lambda s:s['budgets'].update({field:value}))
         b=service.check_sources()
-        legacy=io.read('models/boss-rotation-cli-binding-v6.json')
+        legacy=io.read('models/boss-rotation-cli-binding-v7.json')
         active={pin['file']for pin in b['files']}
         self.assertEqual(len(active),len(b['files']))
         self.assertTrue({pin['file']for pin in legacy['files']}<=active)
         self.assertIn('src/sanguo/_guild_boss/targets.py',active)
-        self.assertEqual(b['parent_binding'],io.ref('models/boss-rotation-cli-binding-v6.json'))
-        self.assertEqual(service.BINDING,'models/boss-rotation-cli-binding-v7.json')
+        self.assertEqual(b['parent_binding'],io.ref('models/boss-rotation-cli-binding-v7.json'))
+        self.assertEqual(legacy['parent_binding'],io.ref('models/boss-rotation-cli-binding-v6.json'))
+        self.assertEqual(service.BINDING,'models/boss-rotation-cli-binding-v8.json')
     def test_JSON_duplicates_nonfinite_and_schema_bool_rejected(self):
         for b in [b'{"T":1,"T":2}',b'{"T":NaN}']:
             with self.assertRaises(ValueError):io.strict(b)

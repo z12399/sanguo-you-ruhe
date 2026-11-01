@@ -104,3 +104,6 @@ def new_output(name):
     if not p.is_relative_to(root)or p==root:raise ValueError('output_must_be_new_repository_outputs_child')
     if p.exists():raise ValueError('output_directory_already_exists')
     return p
+
+# Successor query/native cohort exact canonical sources.
+OWNED.update(['evidence/boss-target-native-20261102/independent-cohort-review.json', 'evidence/boss-target-native-20261102/special1000-result.json', 'evidence/boss-target-native-20261102/special1001-result.json', 'evidence/boss-target-native-20261102/special1002-result.json', 'evidence/boss-target-native-20261102/special1003-result.json', 'evidence/boss-target-native-20261102/special1004-result.json', 'evidence/boss-target-native-20261102/special1005-result.json', 'evidence/boss-target-native-20261102/special1010-result.json', 'evidence/boss-target-native-20261102/special1011-result.json', 'evidence/boss-target-native-20261102/special1012-result.json', 'evidence/boss-target-native-20261102/special1013-result.json', 'evidence/boss-target-native-20261102/special1014-result.json', 'models/boss-focus-conditional-ledger-20261102-v3.json', 'models/boss-rotation-cli-binding-v8.json', 'models/boss-target-native-cohort-acceptance-20261102-v1.json', 'models/boss-target-query-binding-20261102-v2.json', 'models/boss-target-query-index-20261102-v2.json'])

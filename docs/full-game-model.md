@@ -7,7 +7,7 @@
 | 門檻 | 整體已過／總數 | 已完成的可核對子域 | 還差什麼才能通過 |
 | --- | ---: | --- | --- |
 | A：來源與目錄 | 0／1 | 兩份52表已索引；快取477張Card、4333原始Skill列／4332唯一ID；已載Card／Skill選定欄位全量吻合 | 完整引用閉包、非戰鬥／占位分類、跨表及伺服器來源範圍仍須總驗收；原始目錄數不是語義完成數 |
-| B/H條件後端／正常CLI | **條件可模擬3／14** | 1101既存正常入口；[1100／1015](boss-rotation-offline.md)各1main＋完整coldCP、D(t)／有限估分／假設與獨立審核；[新增11個情境／target入口](boss-target-query.md)已正常check，僅prepared、不加分 | 新11尚無原生main＋完整coldCP接受；338任意組合與實服合法性未驗，不取代下列正式0／14 |
+| B/H條件後端／正常CLI | **條件可模擬14／14** | 原1100／1101／1015與[新11場](boss-target-native-results.md)皆正常CLI main＋完整coldCP、D(t)／條件估分／假設及獨審；[查詢](boss-target-query.md)保原21案例並追加11個已接受基準 | 每target僅一個凍結情境；338任意組合、完整技能分支與實服合法性未驗，不取代下列正式0／14 |
 | D/H今日原王HP量測 | **1個情境／2個來源版本** | [逐API與全部HP寫入](guild-boss1101-primary-hp-measurement.md)的186筆＝385004，main／coldCP與原語義全bytes相同；setup、host通知、commit及終局身分已核 | 限原王正生命／單調扣血範圍；回血、修正、重入、未知writer及其他情境須另驗。不是server gross或整體D／H通過 |
 | B焦點：魔王／軍團邪神輸入 | **0／14** | 一般魔王來源0／12、UI軍團邪神0／2；兩配置來源分類及唯讀快取已保存 | 最終敵Card／覆寫／實際回合／特殊卡／召喚需按事前規則對真來源接受；群推廣另0／14，與歷史20分母分開 |
 | G焦點：傷害→積分 | **Unknown／未定分母** | 既有魔王對照及[軍團邪神唯一訓練實測](guild-boss-live-training-result.md)：個人+2116／共享淨減144051，與3%文字分列 | 必須實測原傷害、UI／server積分與結算，不能以傷害直接代積分 |
@@ -21,26 +21,26 @@
 
 ### 14焦點目標的條件可模擬狀態
 
-**條件可模擬3／14；正式輸入閉合0／14**。每個目標只計一個已固定情境，必須正常CLI完整main＋coldCP、曲線／估分／假設與獨立審核通過；XML、草稿、constructor或舊benchmark不加分。[現行機器台帳v2](../models/boss-focus-conditional-ledger-20261102-v2.json)逐欄保留兩版XML、SpecialSex／Card／Force、來源與待驗收分組；[v1歷史原件](../models/boss-focus-conditional-ledger-20261101-v1.json)保留先前缺口。各版本同ID未必同敵人。
+**條件可模擬14／14；正式輸入閉合0／14**。每個目標只計一個已固定情境，必須正常CLI完整main＋coldCP、曲線／估分／假設與獨立審核通過；XML、草稿、constructor或舊benchmark不加分。[現行機器台帳v3](../models/boss-focus-conditional-ledger-20261102-v3.json)逐欄保留兩版XML、SpecialSex／Card／Force、來源與待驗收分組；[v1歷史原件](../models/boss-focus-conditional-ledger-20261101-v1.json)保留先前缺口。各版本同ID未必同敵人。
 
 | 資源／ID | 原包名稱／快取名稱 | 條件可模擬 | 尚缺的條件輸入／驗收 |
 | --- | --- | ---: | --- |
 | GuildBossLevelInfo／1100 | 董白 | 1 | 指定情境已通；實服覆寫與server積分仍待校準 |
 | GuildBossLevelInfo／1101 | 张辽 | 1 | 指定情境已通；實服覆寫與server積分仍待校準 |
-| SpecialBossLevelInfo／1000 | 魔\*诸葛果  | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
-| SpecialBossLevelInfo／1001 | 魔\*王平／魔\*许褚 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
-| SpecialBossLevelInfo／1002 | 魔\*花曼 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
-| SpecialBossLevelInfo／1003 | 魔\*辛宪英／魔\*陆逊 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
-| SpecialBossLevelInfo／1004 | 魔\*法正／魔\*孙坚 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
-| SpecialBossLevelInfo／1005 | 魔\*曹植 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
-| SpecialBossLevelInfo／1010 | 魔\*诸葛果 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
-| SpecialBossLevelInfo／1011 | 魔\*王平／魔\*许褚 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
-| SpecialBossLevelInfo／1012 | 魔\*花曼 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
-| SpecialBossLevelInfo／1013 | 魔\*辛宪英／魔\*陆逊 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
-| SpecialBossLevelInfo／1014 | 魔\*法正／魔\*孙坚 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1000 | 魔\*诸葛果  | 1 | 指定快取六卡main／完整coldCP及獨審已過；實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1001 | 魔\*王平／魔\*许褚 | 1 | 指定快取六卡main／完整coldCP及獨審已過；實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1002 | 魔\*花曼 | 1 | 指定快取六卡main／完整coldCP及獨審已過；實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1003 | 魔\*辛宪英／魔\*陆逊 | 1 | 指定快取六卡main／完整coldCP及獨審已過；實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1004 | 魔\*法正／魔\*孙坚 | 1 | 指定快取六卡main／完整coldCP及獨審已過；實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1005 | 魔\*曹植 | 1 | 指定快取六卡main／完整coldCP及獨審已過；實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1010 | 魔\*诸葛果 | 1 | 指定快取六卡main／完整coldCP及獨審已過；實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1011 | 魔\*王平／魔\*许褚 | 1 | 指定快取六卡main／完整coldCP及獨審已過；實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1012 | 魔\*花曼 | 1 | 指定快取六卡main／完整coldCP及獨審已過；實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1013 | 魔\*辛宪英／魔\*陆逊 | 1 | 指定快取六卡main／完整coldCP及獨審已過；實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1014 | 魔\*法正／魔\*孙坚 | 1 | 指定快取六卡main／完整coldCP及獨審已過；實服覆寫與積分未校準 |
 | SpecialBossLevelInfo／1015 | 魔\*曹植 | 1 | 指定情境已通；實服覆寫與server積分仍待校準 |
 
-另6個GuildInstance保持獨立，不進14分母。兩新例80上限是情境輸入，不保證UI40；1015是mode7試打標籤，正式mode6未混用。新Begin依#9停在既有設計，沒有實作或新實戰。
+另6個GuildInstance保持獨立，不進14分母。80上限是情境輸入，不保證UI40；1015是mode7試打標籤，正式mode6未混用。新Begin依#9停在既有設計，沒有實作或新實戰。
 
 B採用[可觀測黑箱終點](native-encounter-blackbox.md)：固定來源／規則對實收最終combat投影逐欄驗證，保留外生RNG／UID等來源；不要求取得server原始碼，也不把回餵response的自洽當來源預測。逐關與群推廣各自計數，原server軸及[20項接收端對照](native-encounter-producer-closure.md)另留。原歷史分母是runtime候選972＋20，現行主分母改為焦點14；原包939＋20及33缺列分開，FirstBattle／19個Vip不加入。25來源語法群仍須數值、缺省及覆寫分支審核後才能經驗性推廣；既有Boss／Story／Rog資料只作training，不回標未見驗收。
 
@@ -55,7 +55,7 @@ B採用[可觀測黑箱終點](native-encounter-blackbox.md)：固定來源／�
 
 ## 目前排序與機制線止損
 
-依最新審查#10，SpecialBoss 1000–1005、1010–1014的11個明示假設情境已通過正常CLI輸入檢查，[target入口](boss-target-query.md)已接入14目標、10個歷史案例與11個未執行情境。下一步以週六相關目標優先，完成指定情境的原生main與完整coldCP及獨審，再更新3／14分子。新[台帳v2](../models/boss-focus-conditional-ledger-20261102-v2.json)將已準備來源與尚待原生驗收分開，正式0／14、C11／125與A–H0／8不升格。一般關卡與地牢新工作維持暫緩。
+依最新審查#10，SpecialBoss 1000–1005、1010–1014的11個情境各完成1main＋完整coldCP、根純重算與獨審；[逐王結果](boss-target-native-results.md)及[target入口](boss-target-query.md)接回32個案例，其中原21案逐欄保留、新11案皆執行v7。現行[台帳v3](../models/boss-focus-conditional-ledger-20261102-v3.json)條件14／14，正式0／14、C11／125與A–H0／8不變。下一條由覆蓋表選機制鏈，固定完整隊對照與成功條件；一般關卡與地牢新工作維持暫緩。
 
 韓當／孫權線依指示停止追加救線試驗，已測範圍結案為負結果。已測兩卡7520、賈詡三卡9341，第二次偷攻未出現；法正完整六卡的46893另有原情境，不把兩、三卡結果當成完整隊比較。最新要求的成功條件是「第二次偷攻成立，且完整六卡王已知傷害高於46893」，目前未達；六卡改造未測，不補造勝負，也不回稱先前已事前登記此新條件。見[原三卡結果](guild-boss1100-jiaxu-support.md)與[比例扣血反制邊界](guild-boss1100-percent-cost-countermeasures.md)。下一條機制由[持有／敵方覆蓋表](boss-focus-prototype-coverage.md)選擇，先固定完整隊對照與成功條件。
 
@@ -71,3 +71,5 @@ B採用[可觀測黑箱終點](native-encounter-blackbox.md)：固定來源／�
 - [截至2026-11-02的原文件全文與逐批紀錄](changelog/full-game-model-through-20261102.md)、[README歷史全文](changelog/README-through-20261102.md)。歷史數字保留各自日期，不覆蓋此表現況。
 
 新Begin仍停在設計；實戰需先固定預測並經使用者同意。禁止分解／熔煉卡牌、改動／熔煉既有銘文與真金購買；憑證、原始識別媒體及帳號識別不入Git。完整raw、失敗與版本保留本機，每批Git內容不超過2MiB、單evidence不超過256KiB。
+
+準備階段3d7106的README／儀表／target說明／資料分層全文保留於[前階段現況快照](changelog/boss-target-v7-state-20261102.md)。

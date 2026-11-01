@@ -6,7 +6,7 @@
 
 2026-11-01已完成[韓當／孫權攻擊資源鏈的固定啟動實驗](guild-boss1100-attack-feedback.md)：成本43、194exec／UI9、王已知7520，main＋完整coldCP整份gzip相同。真正2971偷150成立，但反彈後韓當僅剩264HP，後續1250魔法分派使其離場，沒有王複攻或再偷攻；最外Strategy1只保來源支持歸因。卡內position與field容器index分開，未hook中間值不補猜。作者與審者曾混用分析目錄，已保原並撤回錯稱的獨審1336；隔離後fresh直接獨審1716項通過、非盲審且明示曝光，沒有重跑戰鬥。[機讀案例](../models/guild-boss1100-attack-feedback-mechanism-case-20261101-v1.json)保留D1／C1／D2與每個斷點。條件3／14、正式0／14、C11／125與A–H0／8不變，分數72–75僅無加成100假說，server未知。全程無登入／ADB／Computer Use／實戰／既有裝備或真金改動。
 
-目前正常入口使用[boss-v7](../models/boss-rotation-cli-binding-v7.json)，保留本頁兩個輪替情境／原生效果，另接[11個prepared情境與14目標查詢](boss-target-query.md)；v5是本頁原執行時期、v6為先前C11查詢整合。新情境只通過輸入檢查，沒有新增原生驗收。另有[法正六卡機制對照](guild-boss1100-fazheng-mechanism-chain.md)：成本121、380exec／UI13、王體已知46893，main與完整coldCP相同。C11／125、條件可模擬3／14、正式0／14；不改本頁歷史34347／8082兩份基準。
+目前正常入口使用[boss-v8](../models/boss-rotation-cli-binding-v8.json)，保留本頁兩個輪替情境／原生效果，另接[14目標查詢](boss-target-query.md)與[11個新增原生基準](boss-target-native-results.md)；v5是本頁原執行時期、v6為先前C11整合、v7為新11場實際執行epoch。現行條件14／14，以下3／14及其他數字保留各批歷史時點。另有[法正六卡機制對照](guild-boss1100-fazheng-mechanism-chain.md)：成本121、380exec／UI13、王體已知46893，main與完整coldCP相同。C11／125、條件可模擬3／14、正式0／14；不改本頁歷史34347／8082兩份基準。
 
 這條流程直接讀本機完整Card14、配置與明示情境，在AArch64 CPU模擬器內執行凍結客戶端原戰鬥函式。**不需要Computer Use、啟動Android模擬器、登入遊戲或使用挑戰次數。** 換卡、機制對照與逐回合曲線都走這個入口。最新實服覆寫、活動與分數校準另需連線取證，不是離線計算的前置。
 

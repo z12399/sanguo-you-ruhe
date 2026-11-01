@@ -97,19 +97,28 @@ class TargetQueryTests(unittest.TestCase):
     def test_fourteen_targets_keep_formal_and_conditional_domains_separate(self):
         answers = [self.ask(row["config_id"]) for row in self.query.ledger["targets"]]
         self.assertEqual(len({a["identity"]["target_key"] for a in answers}), 14)
-        self.assertEqual(sum(a["coverage"]["conditional_reproducible_any_profile"] for a in answers), 3)
+        self.assertEqual(sum(a["coverage"]["conditional_reproducible_any_profile"] for a in answers), 14)
         self.assertFalse(any(a["coverage"]["formal_input_accepted"] for a in answers))
+        previous = read(ROOT / self.query.index["successor"]["predecessor_index"]["file"])
+        self.assertEqual(previous["counts"], {"formal": 0, "conditional": 3, "total": 14})
+        self.assertEqual(self.query.index["cases"][:21], previous["cases"])
+        self.assertEqual(len(self.query.index["cases"]), 32)
+        historical_prepared = []
         for answer in answers:
-            self.assertEqual(answer["coverage"]["global_any_declared_profile"], {"formal": 0, "conditional": 3, "total": 14})
+            self.assertEqual(answer["coverage"]["global_any_declared_profile"], {"formal": 0, "conditional": 14, "total": 14})
             self.assertTrue(answer["input_gaps"])
-            if not answer["coverage"]["conditional_reproducible_any_profile"]:
-                self.assertIn(answer["scenario_state"], {"prepared_not_executed", "ledger_pending_not_executed"})
-                for case in answer["cases"]:
-                    self.assertEqual(case["execution_status"], "prepared_not_executed")
+            self.assertEqual(answer["scenario_state"], "reviewed_case_indexed")
+            for case in answer["cases"]:
+                if case["execution_status"] == "prepared_not_executed":
+                    historical_prepared.append(case["case_id"])
                     self.assertIsNotNone(case["scenario"]["value"])
                     self.assertEqual(case["known_primary_quantity_semantics"], "Unknown")
                     for field in ["D_t", "known_primary", "conditional_points", "server_score"]:
                         self.assertIsNone(case[field]["value"])
+                elif case["execution_status"] == "reviewed_main_full_CP":
+                    self.assertIsNotNone(case["D_t"]["value"])
+                    self.assertIsNotNone(case["acceptance"]["value"])
+        self.assertEqual(len(historical_prepared), 11)
 
     def test_reviewed_case_quantities_scopes_and_current_stoploss(self):
         answer = self.ask(1100)
@@ -150,14 +159,14 @@ class TargetQueryTests(unittest.TestCase):
             a, b = index["profiles"]
             a["manifest"], b["manifest"] = b["manifest"], a["manifest"]
         with self.fixture(edit) as root:
-            with self.assertRaisesRegex(NativeEvidenceError, "target_profile_ledger_manifest_pair_mismatch"):
+            with self.assertRaisesRegex(NativeEvidenceError, "native_legacy_profile_library_decision_drift"):
                 TargetQuery(root)
 
     def test_rebound_partial_probe_cannot_be_relabelled_full_six(self):
         def edit(root, index):
             next(c for c in index["cases"] if c["case_id"] == "guild1100-attack-pair")["comparison_scope"] = "complete_six_card_comparison"
         with self.fixture(edit) as root:
-            with self.assertRaisesRegex(NativeEvidenceError, "target_full_six_unique_lineup_required"):
+            with self.assertRaisesRegex(NativeEvidenceError, "native_case_prefix_or_materialization_changed"):
                 TargetQuery(root)
 
     def test_rebound_scope_requires_unique_lineup_and_consistent_kind(self):
@@ -167,7 +176,7 @@ class TargetQueryTests(unittest.TestCase):
             index["cases"][0]["slots"]["lineup"] = {"selection": {"source": reference(root, path), "pointer": "/lineup"}}
         def wrong_scope(root, index):
             next(c for c in index["cases"] if c["kind"] == "source_analysis")["comparison_scope"] = "complete_six_card_comparison"
-        for edit, reason in [(duplicate, "target_full_six_unique_lineup_required"), (wrong_scope, "target_scope_kind_execution_mismatch")]:
+        for edit, reason in [(duplicate, "native_case_prefix_or_materialization_changed"), (wrong_scope, "native_case_prefix_or_materialization_changed")]:
             with self.subTest(reason=reason), self.fixture(edit) as root:
                 with self.assertRaisesRegex(NativeEvidenceError, reason):
                     TargetQuery(root)
@@ -175,9 +184,9 @@ class TargetQueryTests(unittest.TestCase):
     def test_real_hash_pointer_and_exact_reference_guards(self):
         edits = [
             (lambda r, x: x["limits"].append("changed without binding"), False, "source_fingerprint_mismatch"),
-            (lambda r, x: x["cases"][0]["slots"]["D_t"]["selection"].update(pointer="/missing"), True, "missing_evidence_pointer"),
-            (lambda r, x: x["cases"][0]["slots"]["D_t"]["selection"]["source"].update(pointer="/rows"), True, "exact_target_SourceRef_required"),
-            (lambda r, x: x["cases"][0]["slots"]["D_t"]["selection"]["source"].update(file="outputs/forbidden.json"), True, "portable_formal_target_source_required"),
+            (lambda r, x: x["cases"][0]["slots"]["D_t"]["selection"].update(pointer="/missing"), True, "native_case_prefix_or_materialization_changed"),
+            (lambda r, x: x["cases"][0]["slots"]["D_t"]["selection"]["source"].update(pointer="/rows"), True, "native_case_prefix_or_materialization_changed"),
+            (lambda r, x: x["cases"][0]["slots"]["D_t"]["selection"]["source"].update(file="outputs/forbidden.json"), True, "native_case_prefix_or_materialization_changed"),
         ]
         for edit, rebind, reason in edits:
             with self.subTest(reason=reason), self.fixture(edit, rebind) as root:
@@ -190,7 +199,7 @@ class TargetQueryTests(unittest.TestCase):
             case["slots"]["known_primary"] = {"status": "Unknown", "value": 0, "reason": "not measured"}
         def wrong_semantics(root, index):
             index["cases"][0]["known_primary_quantity_semantics"] = "actual_available_HP_damage"
-        for edit, reason in [(zero, "explicit_target_unknown_required"), (wrong_semantics, "target_known_primary_source_semantics_mismatch")]:
+        for edit, reason in [(zero, "native_case_prefix_or_materialization_changed"), (wrong_semantics, "native_case_prefix_or_materialization_changed")]:
             with self.subTest(reason=reason), self.fixture(edit) as root:
                 with self.assertRaisesRegex(NativeEvidenceError, reason):
                     TargetQuery(root)

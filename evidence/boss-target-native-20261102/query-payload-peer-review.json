@@ -1,0 +1,163 @@
+{
+  "kind": "independent_native_public_payload_reconstruction_narrow_review",
+  "fragment": {
+    "file": "outputs/boss-target-native-query-author-20261102/successor_logic004.py",
+    "bytes": 21143,
+    "sha256": "e16895de8800721de38793e74bed0690d612cfdf1129b23b2ee4b79cad483642"
+  },
+  "provider": {
+    "file": "outputs/boss-target-native-query-author-20261102/final005/src/sanguo/target_query.py",
+    "bytes": 42955,
+    "sha256": "070dc485228d3175d50ee8749e397a5a106543e0a397ef4a0b28130cff0bcfb9"
+  },
+  "source_peer_cohort": {
+    "file": "outputs/boss-target-native-actual-peer-20261102/cohort-typed004.public.json",
+    "bytes": 58958,
+    "sha256": "66af54fc909e92beb1eb6dfd83791bc345c266334d01ec066f807b7194d273ed"
+  },
+  "source_package_manifest": {
+    "file": "outputs/boss-target-native-packager-author-20261102/packages003/manifest.public.json",
+    "bytes": 35161,
+    "sha256": "7dde09088e9c9c6b381e022dfab6135824558bce7af5b7e230faee9b53d38c87"
+  },
+  "source_predecessor_index": {
+    "file": "models/boss-target-query-index-20261102-v1.json",
+    "bytes": 72949,
+    "sha256": "ad58140605b26c51886aaa2011c16456956229cf30e36cb52bd10ef413d5afcb"
+  },
+  "checks_count": 20,
+  "failures": 0,
+  "checks": [
+    {
+      "name": "pure_fragment_exactly_embedded_in_reviewed_provider",
+      "expected": "True",
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "SpecialBossLevelInfo:1000:full_original_payload_baseline",
+      "expected": "pass",
+      "actual": "pass",
+      "ok": true
+    },
+    {
+      "name": "SpecialBossLevelInfo:1001:full_original_payload_baseline",
+      "expected": "pass",
+      "actual": "pass",
+      "ok": true
+    },
+    {
+      "name": "SpecialBossLevelInfo:1002:full_original_payload_baseline",
+      "expected": "pass",
+      "actual": "pass",
+      "ok": true
+    },
+    {
+      "name": "SpecialBossLevelInfo:1003:full_original_payload_baseline",
+      "expected": "pass",
+      "actual": "pass",
+      "ok": true
+    },
+    {
+      "name": "SpecialBossLevelInfo:1004:full_original_payload_baseline",
+      "expected": "pass",
+      "actual": "pass",
+      "ok": true
+    },
+    {
+      "name": "SpecialBossLevelInfo:1005:full_original_payload_baseline",
+      "expected": "pass",
+      "actual": "pass",
+      "ok": true
+    },
+    {
+      "name": "SpecialBossLevelInfo:1010:full_original_payload_baseline",
+      "expected": "pass",
+      "actual": "pass",
+      "ok": true
+    },
+    {
+      "name": "SpecialBossLevelInfo:1011:full_original_payload_baseline",
+      "expected": "pass",
+      "actual": "pass",
+      "ok": true
+    },
+    {
+      "name": "SpecialBossLevelInfo:1012:full_original_payload_baseline",
+      "expected": "pass",
+      "actual": "pass",
+      "ok": true
+    },
+    {
+      "name": "SpecialBossLevelInfo:1013:full_original_payload_baseline",
+      "expected": "pass",
+      "actual": "pass",
+      "ok": true
+    },
+    {
+      "name": "SpecialBossLevelInfo:1014:full_original_payload_baseline",
+      "expected": "pass",
+      "actual": "pass",
+      "ok": true
+    },
+    {
+      "name": "original_counterexample_curve_cumulative",
+      "expected": "reject",
+      "actual": "ValueError:native_embedded_source_fingerprint_mismatch:curve",
+      "ok": true
+    },
+    {
+      "name": "original_counterexample_assumptions_server_legality",
+      "expected": "reject",
+      "actual": "ValueError:native_embedded_source_fingerprint_mismatch:assumptions",
+      "ok": true
+    },
+    {
+      "name": "original_counterexample_summary_server_formula",
+      "expected": "reject",
+      "actual": "ValueError:native_embedded_source_fingerprint_mismatch:summary",
+      "ok": true
+    },
+    {
+      "name": "paired_embedded_curve_and_new_ref",
+      "expected": "reject",
+      "actual": "ValueError:native_embedded_source_ref_not_original_summary_bound",
+      "ok": true
+    },
+    {
+      "name": "paired_embedded_assumptions_and_new_ref",
+      "expected": "reject",
+      "actual": "ValueError:native_embedded_source_ref_not_original_summary_bound",
+      "ok": true
+    },
+    {
+      "name": "paired_embedded_score_and_new_ref_same_interval",
+      "expected": "reject",
+      "actual": "ValueError:native_embedded_source_ref_not_original_summary_bound",
+      "ok": true
+    },
+    {
+      "name": "summary_field_drop",
+      "expected": "reject",
+      "actual": "ValueError:native_embedded_source_fingerprint_mismatch:summary",
+      "ok": true
+    },
+    {
+      "name": "summary_key_order_changed",
+      "expected": "reject",
+      "actual": "ValueError:native_embedded_source_fingerprint_mismatch:summary",
+      "ok": true
+    }
+  ],
+  "baseline_scope": "All eleven original full summary/curve/score/assumptions payloads, pure contract only.",
+  "mutation_scope": "Three original findings, paired embedded-plus-new-provenance-ref changes, key ordering and summary field omission.",
+  "not_run": [
+    "full provider",
+    "normal CLI",
+    "host suite",
+    "native main/CP",
+    "package227 rerun"
+  ],
+  "formal_author_files_mutated": 0,
+  "VM_ELF_native_live_formal_Git": 0
+}

@@ -1,0 +1,59 @@
+{
+  "kind": "narrow_scoring_metadata_only_source_epoch_test",
+  "cases": [
+    {
+      "state": "v1",
+      "all_other_projection_values_exact": true,
+      "expected_target_configuration": "models/boss-rotation-enemy-inputs-20261101-v1.json",
+      "new_metadata": {
+        "unbonused_100_hypothesis": "Explicit BossRotation input hypothesis; rule and server formula Unknown.",
+        "target_configuration": "models/boss-rotation-enemy-inputs-20261101-v1.json",
+        "target_configuration_status": "declared_request_source",
+        "target_configuration_Unknown_reason": null
+      }
+    },
+    {
+      "state": "v2",
+      "all_other_projection_values_exact": true,
+      "expected_target_configuration": "models/boss-rotation-enemy-inputs-20261102-v2.json",
+      "new_metadata": {
+        "unbonused_100_hypothesis": "Explicit BossRotation input hypothesis; rule and server formula Unknown.",
+        "target_configuration": "models/boss-rotation-enemy-inputs-20261102-v2.json",
+        "target_configuration_status": "declared_request_source",
+        "target_configuration_Unknown_reason": null
+      }
+    },
+    {
+      "state": "missing",
+      "all_other_projection_values_exact": true,
+      "expected_target_configuration": null,
+      "new_metadata": {
+        "unbonused_100_hypothesis": "Explicit BossRotation input hypothesis; rule and server formula Unknown.",
+        "target_configuration": null,
+        "target_configuration_status": "Unknown",
+        "target_configuration_Unknown_reason": "Exact request.source_refs.enemy_index.file was not declared; no implicit legacy configuration source is assumed."
+      }
+    }
+  ],
+  "passed": 3,
+  "failed": 0,
+  "old_source": {
+    "file": "outputs/boss-target-native-query-author-20261102/baseline-sources/scoring-v7.py",
+    "bytes": 21505,
+    "sha256": "4dc1a081660b8b077b987c1a2b9e5885e4cffaa837f69260f95b279a972913c9"
+  },
+  "new_source": {
+    "file": "outputs/boss-target-native-query-author-20261102/final006/src/sanguo/_guild_boss/scoring.py",
+    "bytes": 22113,
+    "sha256": "28939ea641bd2746ee65416ef96286d6de1afa191a84e09623a74e689bcd7ac3"
+  },
+  "test_source": {
+    "file": "outputs/boss-target-native-query-author-20261102/test_scoring_metadata001.py",
+    "bytes": 3078,
+    "sha256": "de2543ac1b009aadb55623b8c91c3daa7924bfd12d6207967ca3b012dc1ad323"
+  },
+  "real_io_compose_v1_and_v2": true,
+  "old_saved_scores_or_public_cases_changed": false,
+  "other15_successor_IO_tests_not_rerun": true,
+  "new_VM_ELF_native_formal_Git": 0
+}

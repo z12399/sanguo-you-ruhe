@@ -16,7 +16,7 @@ python -m sanguo.query target 1100
 | 欄位 | 意義 |
 | --- | --- |
 | `identity` | resource、config_id、原名與所選來源版本。 |
-| `coverage` | 全域正式0／14、條件3／14與本目標狀態；多隊案例不重複計目標。 |
+| `coverage` | 全域正式0／14、條件14／14與本目標狀態；多隊案例不重複計目標。 |
 | `input_gaps` | 帶來源選取位置的具體缺口；正式輸入、條件運算與積分校準分軸。 |
 | `cases` | 情境、原持有卡順序、成本、D(t)、假設、條件估分及原執行epoch。完整六卡、兩／三卡片段、來源分析及未執行輸入分開。 |
 | `current_entrypoint` | 現行CLI綁定檔路徑與宣告該路徑的service原碼；案例保留自己原先的執行版本。 |
@@ -26,7 +26,7 @@ python -m sanguo.query target 1100
 
 ## 11個新增情境
 
-SpecialBoss 1000–1005、1010–1014已按同一產生流程建立明示假設情境，並通過正常CLI輸入檢查。它們在查詢中為`prepared_not_executed`，D(t)、已知王量與估分為`null`並附原因。**條件可模擬計數仍3／14**，原生main＋完整coldCP及獨審完成後才另行更新。
+SpecialBoss 1000–1005、1010–1014已各完成正常CLI main＋完整coldCP與獨立審核，[逐王基準](boss-target-native-results.md)列出傷害曲線、條件估分與範圍。**條件可模擬14／14**。原21案（含11個prepared時點）逐欄保留，再追加11個`reviewed_main_full_CP`案例；原未執行案仍為null，不能用新結果回寫歷史。
 
 ```powershell
 python -m sanguo.guild_boss check --scenario models/boss-rotation-special1005-scenario-20261102-v2.json
@@ -38,8 +38,8 @@ Card14未觀測欄位、BP／策略gate、XML baseHP選作合成response值、�
 
 ## 來源層與重現
 
-[target binding](../models/boss-target-query-binding-20261102-v1.json)精確綁定provider、索引及原ApplicationQuery契約；[target index](../models/boss-target-query-index-20261102-v1.json)聯結正式原檔，[台帳v2](../models/boss-focus-conditional-ledger-20261102-v2.json)保留舊版與14列原來源，只更新11個已準備欄位及待驗收分組。舊C10台帳文字明標歷史，現況C11的來源另列。正式data catalog仍有18＋11項Unknown規則，沒有因索引建好而升格。
+[target binding](../models/boss-target-query-binding-20261102-v2.json)精確綁定provider、索引及原ApplicationQuery契約；[target index](../models/boss-target-query-index-20261102-v2.json)聯結正式原檔，[台帳v3](../models/boss-focus-conditional-ledger-20261102-v3.json)保留14列原來源與前版，只對根與獨審共同接受的新11案更新條件狀態。舊C10台帳文字明標歷史，現況C11的來源另列。正式data catalog仍有18＋11項Unknown規則，沒有因索引建好而升格。
 
-正常戰鬥入口使用[boss-v7](../models/boss-rotation-cli-binding-v7.json)，保留舊140個來源路徑與舊1100／1015兩個來源epoch。v5／v6及既有案例原件保留，舊三個完整請求與五類原查詢答案已逐值對照。新綁定若有任一來源雜湊改變會拒絕，不跳過守門；原始大型結果、失敗版本及本機保存索引各留其原時點。
+正常戰鬥入口使用[boss-v8](../models/boss-rotation-cli-binding-v8.json)，保留舊140個來源路徑與舊1100／1015兩個來源epoch。v5／v6及既有案例原件保留，舊三個完整請求與五類原查詢答案已逐值對照。新綁定若有任一來源雜湊改變會拒絕，不跳過守門；原始大型結果、失敗版本及本機保存索引各留其原時點。
 
-本批只完成來源、程式與輸入檢查，沒有新增native對局或實戰。執行方式見[離線CLI](boss-rotation-offline.md)，實服限定缺口見[校準邊界](guild-boss1101-live-gaps.md)。
+本批新增11main＋11coldCP；沒有新增實戰。公開保存包的pending_review保留包裝時點，當前接受由精確根採納與peer共同綁定。若某情境沒有原王BASE交易，查詢保留Unknown/null而不補0；本批11場皆有BASE，empty分支另有純軟體拒絕測試，尚非自然實測。執行方式見[離線CLI](boss-rotation-offline.md)，實服限定缺口見[校準邊界](guild-boss1101-live-gaps.md)。
