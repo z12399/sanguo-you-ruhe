@@ -294,3 +294,9 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 [兩關說明](native-story34-source-acceptance.md)與[接受v2](../models/encounter-blackbox-acceptance-20261101-v2.json)保存原Story2、Story3／4各實際source／overlay／38raw／8card42skills／firstTrue1及整CP；Story3／4真正獨立actualpeer與另一提升portablepeer分工。31算法subject／期待在5c59e13全文回讀後未改，才各單Start，不是事後調值。
 
 Story4 baseline的scene_node_budget_exceeded、root漏state host失敗、原resultfalse／0與peer status誤標更正全保；sourcearchives的完整原文與51exactaliases可核。兩場當頁3AP／10次，後窗各9次／XP+282；AP淨+1／−2含恢復而實扣null，私人媒體／hash不出口。B3／972、boss0／20、群0／25與server/G/完整B分軸；C9／125／Query9、正式29Unknown及A–H0／8不變，見[整合](../evidence/full-model-story34-source-acceptance-integration-20261101.json)。
+
+## DailyBoss當頁一次唯讀來源（2026-11-01）
+
+[原snapshot](../evidence/live-daily-boss-cache-and-normal-limits-20261101.json)與[獨立savedpeer](../evidence/native-daily-boss-cache-saved-review-20261101.json)保存cached1000／40及normal12列各40、754nodes／4016reads58066B／closed9.719754秒。reader的9fn／3GOT／6anchors、原14pure與source-build失敗全文以[白名單archive](../evidence/native-daily-boss-cache-sourcearchive-20261101.json)保存；舊readiness與授權明示projection，不冒exactalias或直接看私圖。
+
+當頁未開始／剩10／40限制／灰色trialchallenge由root UI摘要提供；不把倒數當已驗clock，也不把cached1000當active。80屬原callback正常normal路徑條件推導，B/G/C不加；[整合](../evidence/full-model-daily-boss-cache-source-integration-20261101.json)列正式存放與未閉合模式輸入。

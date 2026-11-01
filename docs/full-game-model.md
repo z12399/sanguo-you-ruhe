@@ -409,3 +409,9 @@ boss／mode0／20、群推廣0、接受群0／25、server軸0、C7／125、G與A
 新[接受底帳v2](../models/encounter-blackbox-acceptance-20261101-v2.json)為3／972、boss0／20；原v1及Story3-only未發布候選保時期。Story4 preStart Battle observer超節點預算仍保失敗，只有原frozen binder要求的Replay/context pair完整；root漏state的host錯誤在任何save/ADB/Start前，修key後唯一Start，沒有調source預算或重baseline。兩關報價3AP、次數10→9、各XP+282；AP淨+1／−2含恢復，實扣null。原false/0、peer誤label與純metadata更正保留，不把root看圖紀錄當審者直接看媒體。
 
 此批0新VM／戰鬥／UI／query；採用原已保存1main1CP各一關。C9／125及281／283／聯284、server0／972與0／20、client6／20、群0／25、G與A–H0／8、9子條款／29Unknown不變；472同shape群的Victory／兵法／裝備等分支仍不足以整群推廣。下一步轉boss／mode來源覆寫與有限95機制，見[整合收據](../evidence/full-model-story34-source-acceptance-integration-20261101.json)。
+
+### 2026-11-01 魔王當頁快取與normal回合限制
+
+[一次唯讀來源](native-daily-boss-cache-source.md)已找到活動離屏的魔王入侵tab，實讀唯一有根DailyBossLayer cached ID1000／limit40與normal12有序ID逐列40。4016次／58066B、754節點、全部data二讀及code前後hash相同，helper關閉；獨立saved審核沒有重capture或直接看私人圖。
+
+當頁活動尚未開始、試打／挑戰灰，未開新戰或支出。cached可能是next，active／callback-time／server selector仍Unknown；80僅原callback正常取所觀察normal列時的條件推導，非liveLogic讀值，也不消除mode／兵法gate／敵方finalCard與tuple需求。本批只補B的必要來源字段，逐關3／972、boss0／20、群0／25、C9／125及G／A–H0／8保持，後續另查軍團頁，見[整合](../evidence/full-model-daily-boss-cache-source-integration-20261101.json)。

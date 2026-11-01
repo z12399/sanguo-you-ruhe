@@ -127,3 +127,5 @@ python -m unittest discover -s tests -v
 [203物理閃避完整規格](docs/native-prototype203-dodge.md)及九族查詢已整合：C9／125、281／283與聯集284分版。已修共用registry的跨版本ID域判別，6300原包203／快取93分開；80項current回歸、兩fresh及13CLI保存結果通過獨立審核，原host彙整錯誤與失敗時期保留。這批不增加B或完整0／8。
 
 [Story3／4兩個新接受案例](docs/native-story34-source-acceptance.md)已按事前發布算法完成38raw、原UI初始化／8卡42技能與整CP；逐關底帳v2為3／972，未推廣整群或完整G。兩場實際次數各耗1；體力淨值含被動恢復，實扣保持未知。
+
+[魔王當頁來源](docs/native-daily-boss-cache-source.md)補到cached1000／40與normal12列各40；當頁未開放試打／挑戰，沒有新戰或支出。cache可能是下一期，未升active／callback／server，80只作條件推導；B3／972、boss0／20及完整0／8保持。

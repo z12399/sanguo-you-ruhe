@@ -36,3 +36,7 @@
 ## 最新逐關軸：Story2／3／4
 
 [底帳v2](../models/encounter-blackbox-acceptance-20261101-v2.json)保存三個指定runtime selector的來源／初始投影接受。新3／4各38raw、8卡42技能、原firstTrue1exec與整CP經真正actualpeer接受；算法5c59e13全文回讀早於單Start。只閉合所列初始投影，群規則、server內部軸、完整B／G與20個boss/mode不升，來源限制見[說明](native-story34-source-acceptance.md)。
+
+## 必要欄位子域：DailyBoss快取與normal限制
+
+[當頁source](native-daily-boss-cache-source.md)提供cached1000／40與normal12列逐40，但cache可能next，沒有active／callback／server接受或整場投影。正常callback支援域80是條件推導，初始化tuple／mode／strategy gate／實收敵Card未由此補齊，所以boss主分子仍0／20；逐關3／972與群0／25保持。
