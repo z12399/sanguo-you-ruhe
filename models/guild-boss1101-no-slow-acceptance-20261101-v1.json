@@ -1,0 +1,693 @@
+{
+  "kind": "Guild1101_NoSlow_first_query_and_whole_held_replacement_acceptance",
+  "status": "accepted_selected_endpoint_under_frozen_config_and_frame_coverage",
+  "source_spec": {
+    "file": "models/guild-boss1101-no-slow-source-20261101-v1.json",
+    "bytes": 28491,
+    "sha256": "1f6c89f00c3faac3f9063fc9c82d3e6fe4a6ea661b220355aa8552fc86051869"
+  },
+  "input_scenario": {
+    "file": "models/guild-boss1101-no-slow-scenario-v1.json",
+    "bytes": 13517,
+    "sha256": "e8b62d1c83062cce40fadbc9c5edf2a66ea0426c8ab9439ce3066fbe3aa4dfc4"
+  },
+  "preregistration": {
+    "file": "models/guild-boss1101-no-slow-preregistration-20261101-v1.json",
+    "bytes": 15150,
+    "sha256": "e9dc5927337f91eb6873ba01d7bf5e9a20dc23b1f996c5a81485bfa83239e2b7"
+  },
+  "source_independent_review": {
+    "file": "outputs/guild1101-no-slow-source-independent-20261101/handoff001.public.json",
+    "bytes": 1574,
+    "sha256": "f7baae45d41b14b522467e62983a5280180d344efb43659b6d0cdfb0e2e8c938"
+  },
+  "actual_independent_review": {
+    "file": "outputs/guild1101-no-slow-actual-independent-20261101/handoff001.public.json",
+    "bytes": 2407,
+    "sha256": "6be0af1ca5014f649fa77007109ffe58ec855dc7025f12d9f4bf6184b178a207"
+  },
+  "root_first_query_review": {
+    "file": "outputs/guild1101-no-slow-root-20261101/root-query-verification001.public.json",
+    "bytes": 1151,
+    "sha256": "90c0eb4e642d73cb6830345806a5960f2652b2948b1b859332f6cfb0358a8001"
+  },
+  "preservation": {
+    "file": "evidence/guild-boss1101-mechanism-followup-preservation-20261101.json",
+    "bytes": 1781,
+    "sha256": "96f5e0f8bc7d16f4729fb69efd9497c85b6476e768a8ffc83137cfc72cd7aa6f"
+  },
+  "selected_query": {
+    "kind": "first_original_slot4_NoSlow_query_analysis",
+    "selection": "first chronological7028/P63 query on original down[4] in hand, then assess all qualifications; never selected by NoPassive/bool/active/wait/damage",
+    "target_instance": "guest-card-0005",
+    "target_pointer": "0x20d04020",
+    "excluded": [],
+    "status": "matched_selected_query_under_frozen_config_and_frame_coverage",
+    "unknown_reasons": [],
+    "failures": [],
+    "observed": {
+      "query_entry": {
+        "id": 448,
+        "kind": "api_entry",
+        "step": 163,
+        "turn_internal": 14,
+        "UI_round": 7,
+        "phase_label": "native_execTurn",
+        "api": "checkCanBeMagic",
+        "target_before": {
+          "instance": "guest-card-0005",
+          "card_id": 107,
+          "owner_player": "0x20d004c0",
+          "owner_side": "down",
+          "position": -1,
+          "state": 1,
+          "hp": 6570,
+          "max_hp": 6570,
+          "hp_base": 6570,
+          "attack_stored": 1403,
+          "attack_one_turn": 0,
+          "attack_total": 1403,
+          "attack_base": 1403,
+          "remaining_wait": 2,
+          "base_wait": 4,
+          "NoPassive_value": null,
+          "is_conjure_source_pointer": "0x0",
+          "allocation_freed": false
+        },
+        "request_signed32": null,
+        "raw_arguments": {
+          "X1": "0x0",
+          "X2": "0xffffffff",
+          "X3": "0x3f",
+          "W1": 0,
+          "W2": -1,
+          "W3": 63,
+          "W4": 0
+        },
+        "caller_lr": "0x109eef68",
+        "caller_resolution": {
+          "method": "ActiveSkillCdIncrease::exec(BattleLogic*)",
+          "prototype": 63,
+          "skill_id": 7028,
+          "reason": "exact method range; SkillID only matching guest entry"
+        },
+        "parent_skill_stack": [
+          {
+            "instance": "0x20d04ec0",
+            "skill_id": 7028,
+            "prototype": 63,
+            "counter": 1,
+            "owner": {
+              "instance": "guest-card-0007",
+              "card_id": 586,
+              "owner_player": "0x20d048f0",
+              "owner_side": "up",
+              "position": 1,
+              "state": 2,
+              "hp": 131269549,
+              "max_hp": 500000000,
+              "hp_base": 500000000,
+              "attack_stored": 1000,
+              "attack_one_turn": 900,
+              "attack_total": 1900,
+              "attack_base": 1000,
+              "remaining_wait": 0,
+              "base_wait": 5,
+              "NoPassive_value": null,
+              "is_conjure_source_pointer": "0x0",
+              "allocation_freed": false
+            },
+            "active_byte_raw": 80,
+            "executed_byte_raw": 79
+          }
+        ],
+        "parent_API_stack": [],
+        "source_argument_X2_raw": null
+      },
+      "query_return": {
+        "id": 451,
+        "kind": "api_return",
+        "step": 163,
+        "turn_internal": 14,
+        "UI_round": 7,
+        "phase_label": "native_execTurn",
+        "entry_id": 448,
+        "api": "checkCanBeMagic",
+        "target_after": {
+          "instance": "guest-card-0005",
+          "card_id": 107,
+          "owner_player": "0x20d004c0",
+          "owner_side": "down",
+          "position": -1,
+          "state": 1,
+          "hp": 6570,
+          "max_hp": 6570,
+          "hp_base": 6570,
+          "attack_stored": 1403,
+          "attack_one_turn": 0,
+          "attack_total": 1403,
+          "attack_base": 1403,
+          "remaining_wait": 2,
+          "base_wait": 4,
+          "NoPassive_value": null,
+          "is_conjure_source_pointer": "0x0",
+          "allocation_freed": false
+        },
+        "HP_delta": 0,
+        "native_return_signed32": null,
+        "native_return_bool": false,
+        "W0_signed32_raw": 0,
+        "X0_raw": "0x0",
+        "caller_resolution": {
+          "method": "ActiveSkillCdIncrease::exec(BattleLogic*)",
+          "prototype": 63,
+          "skill_id": 7028,
+          "reason": "exact method range; SkillID only matching guest entry"
+        },
+        "caller_lr": "0x109eef68"
+      },
+      "P63_frame_query_entry_ids": [
+        448
+      ],
+      "same_API_230_240_entry_ids": [
+        449
+      ],
+      "handler_entry": {
+        "id": 449,
+        "kind": "skill_entry",
+        "step": 163,
+        "turn_internal": 14,
+        "UI_round": 7,
+        "phase_label": "native_execTurn",
+        "method": "PassiveSkillAntiMagic::onTrigger(BattleCard*)",
+        "skill": {
+          "instance": "0x20d04360",
+          "skill_id": 3378,
+          "prototype": 230,
+          "counter": 99999,
+          "owner": {
+            "instance": "guest-card-0005",
+            "card_id": 107,
+            "owner_player": "0x20d004c0",
+            "owner_side": "down",
+            "position": -1,
+            "state": 1,
+            "hp": 6570,
+            "max_hp": 6570,
+            "hp_base": 6570,
+            "attack_stored": 1403,
+            "attack_one_turn": 0,
+            "attack_total": 1403,
+            "attack_base": 1403,
+            "remaining_wait": 2,
+            "base_wait": 4,
+            "NoPassive_value": null,
+            "is_conjure_source_pointer": "0x0",
+            "allocation_freed": false
+          },
+          "active_byte_raw": 0,
+          "executed_byte_raw": 0
+        },
+        "caller_lr": "0x109d8b1c",
+        "argument_X1_raw": "0x0",
+        "parent_skill_stack": [
+          {
+            "instance": "0x20d04ec0",
+            "skill_id": 7028,
+            "prototype": 63,
+            "counter": 1,
+            "owner": {
+              "instance": "guest-card-0007",
+              "card_id": 586,
+              "owner_player": "0x20d048f0",
+              "owner_side": "up",
+              "position": 1,
+              "state": 2,
+              "hp": 131269549,
+              "max_hp": 500000000,
+              "hp_base": 500000000,
+              "attack_stored": 1000,
+              "attack_one_turn": 900,
+              "attack_total": 1900,
+              "attack_base": 1000,
+              "remaining_wait": 0,
+              "base_wait": 5,
+              "NoPassive_value": null,
+              "is_conjure_source_pointer": "0x0",
+              "allocation_freed": false
+            },
+            "active_byte_raw": 80,
+            "executed_byte_raw": 79
+          }
+        ]
+      },
+      "handler_return": {
+        "id": 450,
+        "kind": "skill_return",
+        "step": 163,
+        "turn_internal": 14,
+        "UI_round": 7,
+        "phase_label": "native_execTurn",
+        "entry_id": 449,
+        "skill_before": {
+          "instance": "0x20d04360",
+          "skill_id": 3378,
+          "prototype": 230,
+          "counter": 99999,
+          "owner": {
+            "instance": "guest-card-0005",
+            "card_id": 107,
+            "owner_player": "0x20d004c0",
+            "owner_side": "down",
+            "position": -1,
+            "state": 1,
+            "hp": 6570,
+            "max_hp": 6570,
+            "hp_base": 6570,
+            "attack_stored": 1403,
+            "attack_one_turn": 0,
+            "attack_total": 1403,
+            "attack_base": 1403,
+            "remaining_wait": 2,
+            "base_wait": 4,
+            "NoPassive_value": null,
+            "is_conjure_source_pointer": "0x0",
+            "allocation_freed": false
+          },
+          "active_byte_raw": 0,
+          "executed_byte_raw": 0
+        },
+        "skill_after": {
+          "instance": "0x20d04360",
+          "skill_id": 3378,
+          "prototype": 230,
+          "counter": 0,
+          "owner": {
+            "instance": "guest-card-0005",
+            "card_id": 107,
+            "owner_player": "0x20d004c0",
+            "owner_side": "down",
+            "position": -1,
+            "state": 1,
+            "hp": 6570,
+            "max_hp": 6570,
+            "hp_base": 6570,
+            "attack_stored": 1403,
+            "attack_one_turn": 0,
+            "attack_total": 1403,
+            "attack_base": 1403,
+            "remaining_wait": 2,
+            "base_wait": 4,
+            "NoPassive_value": null,
+            "is_conjure_source_pointer": "0x0",
+            "allocation_freed": false
+          },
+          "active_byte_raw": 1,
+          "executed_byte_raw": 0
+        }
+      },
+      "stealth_shortcircuit_excluded_by_actual_handler": true,
+      "current_vector_evidence": {
+        "complete": true,
+        "snapshots": [
+          {
+            "step": 162,
+            "snapshot_alias": "card-0002",
+            "ordered_skills": [
+              {
+                "ordinal": 0,
+                "skill_id": 3374,
+                "prototype": 95,
+                "priority": 0
+              },
+              {
+                "ordinal": 1,
+                "skill_id": 3378,
+                "prototype": 230,
+                "priority": 0
+              },
+              {
+                "ordinal": 2,
+                "skill_id": 62,
+                "prototype": 205,
+                "priority": 100
+              }
+            ],
+            "eligible_230_240": [
+              [
+                3378,
+                230
+              ]
+            ]
+          },
+          {
+            "step": 163,
+            "snapshot_alias": "card-0002",
+            "ordered_skills": [
+              {
+                "ordinal": 0,
+                "skill_id": 3374,
+                "prototype": 95,
+                "priority": 0
+              },
+              {
+                "ordinal": 1,
+                "skill_id": 3378,
+                "prototype": 230,
+                "priority": 0
+              },
+              {
+                "ordinal": 2,
+                "skill_id": 62,
+                "prototype": 205,
+                "priority": 100
+              }
+            ],
+            "eligible_230_240": [
+              [
+                3378,
+                230
+              ]
+            ]
+          }
+        ],
+        "reason": null,
+        "coverage": "adjacent source-bound metadata plus actual same-API handler sequence; not direct vector/parameter stores"
+      }
+    },
+    "source_conditions": [
+      "Frozen exact3378/P230 config[11,63], emptyCondition, source-mapped type11.",
+      "Complete original observer API and173method entry/return coverage; no hidden truncation.",
+      "Adjacent metadata and same-API handler sequence support selected current vector; parameters are source-bound, not directly dumped at query."
+    ],
+    "no_wait_store_claim": "No changePrepareTurns hook. Falsegate source excludes this P63 +5 call; no claim that all wait writes or isolated card benefit were directly observed.",
+    "secondary_whole_case_observations": {
+      "first_saved_target_field_presence": {
+        "step": 232,
+        "UI_round": 9,
+        "places": [
+          {
+            "side": "down",
+            "zone": "field",
+            "slot": 4
+          }
+        ],
+        "card": {
+          "instance": "guest-card-0005",
+          "card_id": 107,
+          "owner_player": "0x20d004c0",
+          "owner_side": "down",
+          "position": 4,
+          "state": 2,
+          "hp": 7570,
+          "max_hp": 7570,
+          "hp_base": 6570,
+          "attack_stored": 1403,
+          "attack_one_turn": 0,
+          "attack_total": 1403,
+          "attack_base": 1403,
+          "remaining_wait": 0,
+          "base_wait": 4,
+          "NoPassive_value": null,
+          "is_conjure_source_pointer": "0x0",
+          "allocation_freed": false
+        },
+        "down_field_occurrences": 5
+      },
+      "scope": "source-supported whole-card/scheduling case; no single-skill marginal benefit or direct ordinary-summon/wait-store hook claim"
+    },
+    "selected_entry_id": 448,
+    "selected_step": 163,
+    "selector_obligation": {
+      "status": "pre_step_snapshot_consistent_with_source_selector",
+      "pre_step": 162,
+      "ordered_nonnull_hand_occurrences": [
+        {
+          "slot": 0,
+          "instance": "guest-card-0004",
+          "wait": 5
+        },
+        {
+          "slot": 1,
+          "instance": "guest-card-0005",
+          "wait": 2
+        }
+      ],
+      "source_predicted_pre_step_choice": {
+        "slot": 1,
+        "instance": "guest-card-0005",
+        "wait": 2
+      },
+      "coverage": "signed minimum starts99999 and strictless preserves first deque tie; source conditional, not direct selector/wait writer instrumentation",
+      "reason": null
+    },
+    "source_conditional_inference": "Observed synchronous3378 active1→false; exact falsegate branch excludes this P63 changePrepareTurns(+5) and nofallback query observed.",
+    "inputs": [
+      {
+        "file": "outputs/guild1101-no-slow-root-20261101/run001/native/result.public.json",
+        "bytes": 853,
+        "sha256": "2769ceafaa80a69fd89513643ef458bb681636e33a68fd2833c38df4a8a670ec"
+      },
+      {
+        "file": "outputs/guild1101-no-slow-root-20261101/run001/native/main.raw.json.gz",
+        "bytes": 1214976,
+        "sha256": "d4839cac49de18daa58c79b192353f7f33719cec2dfdf5e91e01548340d9b346"
+      },
+      {
+        "file": "outputs/guild1101-no-slow-root-20261101/run001/native/CP.raw.json.gz",
+        "bytes": 1214976,
+        "sha256": "d4839cac49de18daa58c79b192353f7f33719cec2dfdf5e91e01548340d9b346"
+      },
+      {
+        "file": "outputs/guild1101-no-slow-root-20261101/run001/native/raw-progress.public.jsonl",
+        "bytes": 219248120,
+        "sha256": "2aedbab7a3ded64af6993c542c62874cea8e2f5ac0d46b70bac8ec8ab905d841"
+      }
+    ]
+  },
+  "whole_case_observations": {
+    "kind": "NoSlow_actual_independent_safe_projection",
+    "date": "2026-11-01",
+    "status": "PASS_bounded_source_conditional_endpoint_and_whole_case",
+    "checks_passed": 1591,
+    "checks_total": 1591,
+    "scope": {
+      "new_VM": 0,
+      "ELF": 0,
+      "live": 0,
+      "authorization_reads_or_writes": 0,
+      "Git": 0,
+      "formal_writes": 0
+    },
+    "local_endpoint": {
+      "status": "matched_selected_query_under_frozen_config_and_frame_coverage",
+      "selection": "first chronological7028/P63 query on original down[4] in hand, then assess all qualifications; never selected by NoPassive/bool/active/wait/damage",
+      "selected_entry_id": 448,
+      "step": 163,
+      "UI": 7,
+      "handler_entry_return": [
+        449,
+        450
+      ],
+      "query_entry_return": [
+        448,
+        451
+      ],
+      "active_before_after": [
+        0,
+        1
+      ],
+      "query_bool": false,
+      "NoPassive": null,
+      "same_P63_frame_query_ids": [
+        448
+      ],
+      "current_vector_evidence": "original-pointer-bound snapshots162/163 plus actual3378 synchronoushandler; config/Condition source-bound, not API-time all-parameter dump",
+      "source_inference": "Observed synchronous3378 active1→false; exact falsegate branch excludes this P63 changePrepareTurns(+5) and nofallback query observed.",
+      "selector": {
+        "status": "pre_step_snapshot_consistent_with_source_selector",
+        "pre_step": 162,
+        "ordered_nonnull_hand_occurrences": [
+          {
+            "slot": 0,
+            "instance": "guest-card-0004",
+            "wait": 5
+          },
+          {
+            "slot": 1,
+            "instance": "guest-card-0005",
+            "wait": 2
+          }
+        ],
+        "source_predicted_pre_step_choice": {
+          "slot": 1,
+          "instance": "guest-card-0005",
+          "wait": 2
+        },
+        "coverage": "signed minimum starts99999 and strictless preserves first deque tie; source conditional, not direct selector/wait writer instrumentation",
+        "reason": null
+      },
+      "local_Unknown": [],
+      "local_failed": []
+    },
+    "deployment": {
+      "first_saved_field_step": 232,
+      "first_saved_field_UI": 9,
+      "first_field_slot": 4,
+      "first_down_field_count": 5,
+      "final107": {
+        "instance": "guest-card-0005",
+        "card_id": 107,
+        "owner_player": "0x20d004c0",
+        "owner_side": "down",
+        "position": 4,
+        "state": 2,
+        "hp": 12670,
+        "max_hp": 13970,
+        "hp_base": 6570,
+        "attack_stored": 1403,
+        "attack_one_turn": 0,
+        "attack_total": 1403,
+        "attack_base": 1403,
+        "remaining_wait": 0,
+        "base_wait": 4,
+        "NoPassive_value": null,
+        "is_conjure_source_pointer": "0x0",
+        "allocation_freed": false
+      },
+      "final153": {
+        "instance": "guest-card-0004",
+        "card_id": 153,
+        "owner_player": "0x20d004c0",
+        "owner_side": "down",
+        "position": -1,
+        "state": 1,
+        "hp": 6620,
+        "max_hp": 6620,
+        "hp_base": 6620,
+        "attack_stored": 1620,
+        "attack_one_turn": 0,
+        "attack_total": 1620,
+        "attack_base": 1620,
+        "remaining_wait": 132,
+        "base_wait": 3,
+        "NoPassive_value": null,
+        "is_conjure_source_pointer": "0x0",
+        "allocation_freed": false
+      },
+      "final_original_friendly_states": {
+        "1": 1,
+        "2": 5,
+        "3": 0
+      }
+    },
+    "whole_case": {
+      "new_native_exec": 2204,
+      "terminal_UI": 40,
+      "whole_CP_bytes_equal": true,
+      "baseline_known_primary": 385004,
+      "new_known_primary": 350204,
+      "new_minus_baseline": -34800,
+      "primary_true_caller_differences": [
+        {
+          "key": [
+            221,
+            7023,
+            "PassiveSkillCoverLink::onTrigger(BattleCard*)"
+          ],
+          "baseline": 51980,
+          "actual": 62812,
+          "actual_minus_baseline": 10832
+        },
+        {
+          "key": [
+            342,
+            7013,
+            "PassiveSkillWallCover::exec(BattleLogic*)"
+          ],
+          "baseline": 5698,
+          "actual": 5698,
+          "actual_minus_baseline": 0
+        },
+        {
+          "key": [
+            60,
+            332,
+            "ActiveSkillMultiDamageEx::exec(BattleLogic*)"
+          ],
+          "baseline": 23800,
+          "actual": 23800,
+          "actual_minus_baseline": 0
+        },
+        {
+          "key": [
+            null,
+            null,
+            null
+          ],
+          "baseline": 303526,
+          "actual": 257894,
+          "actual_minus_baseline": -45632
+        }
+      ],
+      "C221_difference_by_true_normal_attacker_CardID": {
+        "24": 0,
+        "25": 1872,
+        "107": 8960,
+        "157": 0
+      },
+      "155_actual_stored_AT_growth": {
+        "baseline": 7360,
+        "new": 5840
+      },
+      "155_final_stored_AT": {
+        "baseline": 9062,
+        "new": 7542
+      },
+      "final_RNG_position": {
+        "baseline": 218,
+        "new": 122
+      },
+      "new_death_entry_count": 0,
+      "baseline_death_entry_count": 0,
+      "initial_common_environment_and_tape_equal": true,
+      "isolated_NoSlow_damage_benefit": null,
+      "certified_gross": null,
+      "server_score_formula": null
+    },
+    "remaining_Unknown": [
+      "No new VM/ELF/live/auth/Git/formal work; original runs and frozen analyser unchanged.",
+      "Local query qualifications use source-bound config and actual handler/API endpoints; not a runtime memory dump of all params.",
+      "No direct wait-store/selector hook: source falsegate excludes this P63 +5; no claim of all wait writers observed.",
+      "NoPassive/NoMagic/P231 roles are separate; this negative query does not dispatch231.",
+      "Full-card, extra fifth attacker, target/field size, native scheduling and RNG consumption can all differ. No isolated NoSlow damage or heal-denominator causal estimate.",
+      "Positive BASE known subtotals are not certified gross; conditional projection is not live-server score.",
+      "The chosen event and two complete ends do not accept all230/P63 branches or allRNG."
+    ]
+  },
+  "native_main_ends": 1,
+  "native_cold_CP_ends": 1,
+  "entire_saved_main_CP_gzip_equal": true,
+  "full_guest_memory_bytes_compared": false,
+  "source_independent_checks": 85,
+  "actual_source_pair_checks": 1591,
+  "minimum_wait_tie_branch_runtime_tested": false,
+  "all_possible_wait_writers_directly_hooked": false,
+  "all_C230_or_C63_family_or_server_legal": false,
+  "certified_gross": null,
+  "server_formula": null,
+  "C_complete": [
+    10,
+    125
+  ],
+  "focus_input_closure": [
+    0,
+    14
+  ],
+  "A_H_complete": [
+    0,
+    8
+  ],
+  "new_live_game_actions": 0,
+  "new_true_purchase_or_equipment_change": 0
+}

@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 今日1101：實際觸發、手牌抗性與吸收（2026-11-01）
+
+[本批保存索引](../evidence/guild-boss1101-mechanism-followup-preservation-20261101.json)保留原三路caller ledger、26完整抗緩步源、26完整155吸收源與雙方窄審、F(Begin)39份來源及失敗／更正稿。新NoSlow單替換是1main＋1coldCP，137.09秒、各2204exec／UI40；16個原alias共231030244B完整保真，含219248120B journal，壓為7995996B單bundle，沒有複製舊三場大raw。來源與效果的範圍分別見[原三隊](guild-boss1101-mainline-mechanisms.md)、[P230實測](guild-boss1101-no-slow.md)、[3399／3404](guild-boss1101-card155-absorb.md)及[新Begin接口盤點](guild-boss1101-live-begin-readiness.md)。原王只按初始pointer追蹤，友軍587複製物與四個敵護衛不合併；來源條件下端點不冒全族／server驗收。0新登入／Computer Use／實戰／裝備修改／真金購買。
+
 ## 今日1101多卡與三方向比較（2026-11-01）
 
 國際Google0.43.3／102、凍結原庫31ee、原338持有Card14／裝備與既存Guild1101條件來源；本批不重新登入或採實戰。新[CLI binding-v3](../models/guild-boss1101-cli-binding-v3.json)保留原78個external，active22／external82；[多卡與估分](guild-boss1101-lineup-and-score.md)有53項正常測試、1117來源核及成本166原生536獨立核對。完整[三方向預固定輸入](../models/guild-boss1101-mainline-preregistration-20261101-v1.json)、[結果與曲線](guild-boss1101-mainline-comparison.md)及[四場位元組保存索引](../evidence/guild-boss1101-mainline-preservation-20261101.json)分列；4main＋4CP、64原alias、完整journal在四個可逆bundle，不刪截。估分是已知小計的有限假說投影，100傷1分／蜀群3%仍按Reported UI與client source口徑，不升server已確認。舊recorded實際六張起手卡，2116只對完整原輸入及metrics fingerprint診斷，不套新陣容。

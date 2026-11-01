@@ -1,5 +1,7 @@
 # 全遊戲模型：目前實作與接續工作
 
+本批推進D／E的具體調度與H的機制歸因：[三隊5830項原raw核對與97項窄審](guild-boss1101-mainline-mechanisms.md)將未上場組件與真正觸發分開；[155的330／331選定規格](guild-boss1101-card155-absorb.md)有12條源規則、兩種真caller及176項獨立窄查，沒有升完整族。[NoSlow新整隊](guild-boss1101-no-slow.md)只有slot4王越190→夏侯霸206，手牌抵抗端點吻合、補第五場位但已知王傷少34800；source85／actual1591及root原始首query核回，main＋coldCP各2204exec/UI40完整保存相同。核心原碼與舊raw未改；C10／125、焦點0／14及A–H0／8不升。下一個輸入閉合工作已定位[新Begin三個介面缺口](guild-boss1101-live-begin-readiness.md)，尚未實作／實戰；完整HP寫入與host-write覆蓋也仍待獨立profile驗證，不能把目前小計改叫certified gross。
+
 最新批次直接推進H的條件配隊比較與今日1101可用入口：[多卡／估分修正](guild-boss1101-lineup-and-score.md)通過正常53項測試、獨立來源1117核及成本166六卡main＋CP；[三方向機制案例](guild-boss1101-mainline-comparison.md)各達UI40，原王已知候選370558／385004／379810，同成本替換版UI33超過前期方案。這是固定輸入、固定tape下的條件曲線，不是H整體、最佳配隊、完整gross或實服積分驗收。完整A–H0／8、C10／125、焦點輸入0／14不升；972依使用者指示暫緩。新工作不再另開不影響這條比較的小差分。真正server缺口與所需最多2次試驗見[一頁提案](guild-boss1101-live-gaps.md)，本批0新增實戰與Computer Use。
 
 2026-11-01已接受[共享HP的schema2離線入口](guild-boss1101-T-parameters.md)1／1：只改明示T與獨立歸因；兩個預先固定假設131274920／131274919，各main＋coldCP共4終局，首次reset精確保留1HP差、各324exec／UI12，王已知候選均4498，末T131270422／131270421。Control142／odd141獨立核對，1417個完整差異逐項有源歸因、0未解。原v1六模型／接受／raw不回寫，新binding保原75個外部來源；0只是明示輸入邊界，未驗自然終局，全部T／338／14關與gross／server公式仍未閉合。

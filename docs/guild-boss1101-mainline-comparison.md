@@ -44,6 +44,8 @@ python -m sanguo.guild_boss run --scenario models/guild-boss1101-mainline-surviv
 
 三隊共用明示T=131274920、位置0／third500M、既存敵卡／BP／時間／Auto及native上限80；觀測終局是UI40。size6是情境假設，成本166來自凍結來源，不從八個牌組保存槽推人數。唯一共同host預算改為600秒，不改遊戲數值。server最終Card／BP／tuple／RNG仍未閉合；見[真正需要伺服器觀測的缺口](guild-boss1101-live-gaps.md)。
 
+後補[原事件與caller歸因](guild-boss1101-mainline-mechanisms.md)已確認選入假說的實際界線：董白／王越在兩長戰版、鞠義在前期版均未見上場；實際成長由諸葛果3394及3399／3404等已觸發鏈提供。左慈造的是我方587，current HP／AT1但base／max HP300000；不是王越複製魔王。三場未有王7026增攻端點，不能把其他批次的死亡規則冒作本場已觸發。接著只把王越190換為原夏侯霸206的[抗緩步對照](guild-boss1101-no-slow.md)，確實填第五場位，但原王已知小計降至350204；這個負結果保留，沒有回頭挑牌或seed。
+
 三個指令完整main＋coldCP分別耗142.66／129.31／138.06秒，各main為2236／2010／2464 exec；這些時間含初始化、觀測及CP，不是純戰鬥效能，也尚未量測平行吞吐。足以先選少數機制假說比較，不據此估算大規模窮舉效能。
 
 完整資料見[比較模型](../models/guild-boss1101-mainline-comparison-20261101-v1.json)、[曲線CSV](../evidence/guild-boss1101-mainline-20261101/curves.csv)及[四場保存索引](../evidence/guild-boss1101-mainline-preservation-20261101.json)。四場含成本166的輸入邊界，共4main＋4CP；64個原始alias、741,495,721B含完整journal以四個可逆bundle保存，main／CP僅在完整bytes相同時去重。A–H完整0／8、C10／125、焦點輸入0／14及server分數Unknown保持。

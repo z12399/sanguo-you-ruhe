@@ -1,0 +1,273 @@
+{
+  "kind": "Card155_exact_selected_absorb_quantitative_source_spec",
+  "date": "2026-11-01",
+  "status": "SOURCE_AND_EXISTING_TRACE_CONCORDANT_NOT_COMPLETE_PROTOTYPE_ACCEPTANCE",
+  "platform": "internationalGoogle0.43.3/code102 frozen library31ee and2026-10-31runtimecache",
+  "source": {
+    "file": "outputs/guild1101-card155-absorb-source-candidate-20261101/source001.public.json",
+    "bytes": 161978,
+    "sha256": "fdc2454fd492e34888557cfff383744dd5dbab0774a06b2080fed16985084336"
+  },
+  "latest_trace": {
+    "file": "outputs/guild1101-card155-absorb-source-candidate-20261101/trace-witnesses002.public.json",
+    "bytes": 166142,
+    "sha256": "3e094db4ef2130ac93dd7c1ff7c509659c650670f0e09a45b1d0f198859d285d"
+  },
+  "original_trace_preserved": {
+    "file": "outputs/guild1101-card155-absorb-source-candidate-20261101/trace-witnesses001.public.json",
+    "bytes": 160344,
+    "sha256": "6ae2023e9529e3ee2a5520916bd88236ff5e6fd218278d499b06d4c2365cbb60"
+  },
+  "metadata_correction": {
+    "file": "outputs/guild1101-card155-absorb-source-candidate-20261101/metadata-correction002.public.json",
+    "bytes": 806,
+    "sha256": "a28246b31b56c669f092978f80147c6918b67a87993e935a4c7146609d24ef17"
+  },
+  "Card_rune_layout_source": {
+    "file": "src/sanguo/native_player.py",
+    "bytes": 17030,
+    "sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0"
+  },
+  "rules": [
+    {
+      "id": "configuration_scope",
+      "rule": "Only exact original ownedCard155/3399P330 and3404P331 params[20,60,0,0]. Original extra3509P241[8] retained but its affliction application family is not accepted here.",
+      "source_VA": [
+        "0xa024b4",
+        "0xa02904"
+      ]
+    },
+    {
+      "id": "sex_source",
+      "rule": "Filter checks attacker/source cached BattleCard+B2. Card constructor calls Card::isFemale: rune+28 pointing to SkillConfigP504 uses firstparam nonzero; otherwise CardConfig Female predicate. ExactRune504 IDs6800=0/6801=1 are source records only, no equipment intervention.",
+      "source_VA": [
+        "0x9d3574",
+        "0x9db4d4",
+        "0x9da80c"
+      ],
+      "missing": "No direct B2 or source60 read hook in these traces; actual successful male-filter result follows source path, raw XML Female empty remains empty."
+    },
+    {
+      "id": "normal_incoming",
+      "rule": "beginReceiveNormalDamage copies i32(attackerstoredAT+temporaryAT) into skill+68 before any duringReceiveNormalDamage reduction/HPclamp. NoPassive8positive skips type1. Active absorption makes normal gate return-1 and prevents its damage path, not60% reduction.",
+      "source_VA": [
+        "0x9dcd08",
+        "0x9dc6f8"
+      ],
+      "missing": "Normal gate and slot68 not directly hooked; selected1000/1900 source-derived, not relabeled as raw."
+    },
+    {
+      "id": "magic_incoming",
+      "rule": "Nonnegative checkCanBeMagic writes explicit incomingW2 into+68 and triggers type11 exceptP240. First active handler shortcircuits false; beginReceiveMagicDamage returns-1 before actual damage. Exact945/P4 passes real1000 damage and skips follow-up stun when rejected.",
+      "source_VA": [
+        "0x9dd810",
+        "0x9dd7b4",
+        "0x9e5a84"
+      ]
+    },
+    {
+      "id": "threshold_and_rng",
+      "rule": "With exact4params, value<1 clearsactive without RNG. Positive value consumes exactly one next signed tape byte through original getRandomValue(100,1), succeeds threshold only if roll<=60 including60. Sex rejection is after this draw; no separate host RNG or assumed uniformserverdistribution.",
+      "source_VA": [
+        "0xa027cc",
+        "0xa02c74",
+        "0x9d8ae4",
+        "0xa52158"
+      ]
+    },
+    {
+      "id": "NULL_difference",
+      "rule": "P330 successfulthreshold with NULL source retainsactive1 by skipping sexfilter; P331 NULL clearsactive0. A NULL is not a valid normal begin API source because it dereferences attacker before handler. No native NULLcase is claimed.",
+      "source_VA": [
+        "0xa027cc",
+        "0xa02c74"
+      ]
+    },
+    {
+      "id": "exact_male_filter",
+      "rule": "Exactparam4=0 rejects female source after successfulroll. P331 exec repeats source sexfilter; P330 exec doesnot. This is not a test of arbitrary P4 or missingparams domains.",
+      "source_VA": [
+        "0xa027cc",
+        "0xa02c74",
+        "0xa02980",
+        "0xa0252c"
+      ]
+    },
+    {
+      "id": "synchronous_then_queue",
+      "rule": "triggerPassiveSkill calls onTrigger synchronously then enqueues original skill pointer for type1/11. Query readsactive beforequeuedexec;60source/68value/88active are shared objectfields, not one immutable event record. Later queries may overwrite before exec.",
+      "source_VA": [
+        "0x9d8aec",
+        "0x9d76a8"
+      ]
+    },
+    {
+      "id": "AT_quantity",
+      "rule": "Exactparam3=0 means attackChange rather thanreceiveHeal. At queuedexec read current+68, compute SCVTFp1→F32divide100→FMULF32incoming→FCVTZSW32. Selectedsmallpositive domain matches trunc0(F32(F32(F32(20)/F32(100))*F32(value68))):1000→200,1900→380. Basis is incoming slot, not actual HPstore/absorbed percent/net loss.",
+      "source_VA": [
+        "0xa0252c",
+        "0xa02980"
+      ],
+      "out_of_scope": "Exceptional float/overflow domain and arbitrary params not newly accepted."
+    },
+    {
+      "id": "AT_storage_and_lifetime",
+      "rule": "attackChange adds W32 storedAT and request then BIC negative result to0; baseAT and temporary unchanged. Executed89=1 eveninactive. The twoexecs do not install duration/expiry or clearactive; other stat restoration/reinitialization may change storedAT. PrototypeSkill.reset only sets counter99999.",
+      "source_VA": [
+        "0x9de938",
+        "0xa0252c",
+        "0xa02980",
+        "0x9e44bc"
+      ]
+    },
+    {
+      "id": "NoPassive_NoMagic",
+      "rule": "Positive targetNoPassive8 bypasses receive resistance at normal/magic entry; this is distinct from3509/P241 upstream immunity against applying that affliction. TargetNoMagic4/15 is not checked in these receive/handler paths; caster ordinarymagic phase checks it. Directtrigger/queuedexec is not proof of traversing normalphase.",
+      "source_VA": [
+        "0x9dcd08",
+        "0x9dd810",
+        "0x9dbe8c",
+        "0x9db384"
+      ],
+      "native_coverage": "ObservedownerNoPassive=None only; no newpositiveaffliction branch tested."
+    },
+    {
+      "id": "post_handlers",
+      "rule": "Normal rejection by P330 doesnot set miss/stealth outbool. doAttackCard skips positiveonAttackedCard but may still dispatch attacker type5 posthandlers with return-1 context. Normal target gate keeps rejection once active; positive magic query instead immediately shortcircuits. Do not carry negativeNoSlow sequentialoverride into these branches.",
+      "source_VA": [
+        "0x9dc6f8",
+        "0x9dcd08",
+        "0x9dd810"
+      ]
+    }
+  ],
+  "trigger_counts": {
+    "growth": {
+      "3399": {
+        "total": 35,
+        "active_counts": {
+          "0": 9,
+          "1": 26
+        },
+        "source": {
+          "file": "outputs/guild1101-three-directions-root-20261101/run-growth001/native/main.raw.json.gz",
+          "bytes": 1369024,
+          "sha256": "b1ea5fe7b1e4cadb2ee12e99ed8e2bc756cde5821150572c3c6d399b8539ecc4"
+        }
+      },
+      "3404": {
+        "total": 2,
+        "active_counts": {
+          "1": 2
+        },
+        "source": {
+          "file": "outputs/guild1101-three-directions-root-20261101/run-growth001/native/main.raw.json.gz",
+          "bytes": 1369024,
+          "sha256": "b1ea5fe7b1e4cadb2ee12e99ed8e2bc756cde5821150572c3c6d399b8539ecc4"
+        }
+      }
+    },
+    "survival-output": {
+      "3399": {
+        "total": 35,
+        "active_counts": {
+          "0": 11,
+          "1": 24
+        },
+        "source": {
+          "file": "outputs/guild1101-three-directions-root-20261101/run-survival-output001/native/main.raw.json.gz",
+          "bytes": 1106311,
+          "sha256": "7c75eecb9d45ce5724586c669f1c13af6e230c578b86ccf40d827fabe3ad1773"
+        }
+      },
+      "3404": {
+        "total": 2,
+        "active_counts": {
+          "1": 2
+        },
+        "source": {
+          "file": "outputs/guild1101-three-directions-root-20261101/run-survival-output001/native/main.raw.json.gz",
+          "bytes": 1106311,
+          "sha256": "7c75eecb9d45ce5724586c669f1c13af6e230c578b86ccf40d827fabe3ad1773"
+        }
+      }
+    }
+  },
+  "summary": {
+    "growth": {
+      "AT_gain": 7220,
+      "terminal_AT": 8922,
+      "status": "SOURCE_CONCORDANT_WITH_SELECTED_TRUE_INSTANCE_WITNESSES",
+      "request_distribution": [
+        {
+          "skill_id": 3399,
+          "request": 200,
+          "calls": 17,
+          "subtotal": 3400
+        },
+        {
+          "skill_id": 3399,
+          "request": 380,
+          "calls": 9,
+          "subtotal": 3420
+        },
+        {
+          "skill_id": 3404,
+          "request": 200,
+          "calls": 2,
+          "subtotal": 400
+        }
+      ]
+    },
+    "survival-output": {
+      "AT_gain": 7360,
+      "terminal_AT": 9062,
+      "status": "SOURCE_CONCORDANT_WITH_SELECTED_TRUE_INSTANCE_WITNESSES",
+      "request_distribution": [
+        {
+          "skill_id": 3399,
+          "request": 200,
+          "calls": 12,
+          "subtotal": 2400
+        },
+        {
+          "skill_id": 3399,
+          "request": 380,
+          "calls": 12,
+          "subtotal": 4560
+        },
+        {
+          "skill_id": 3404,
+          "request": 200,
+          "calls": 2,
+          "subtotal": 400
+        }
+      ]
+    },
+    "early-burst": {
+      "AT_gain": null,
+      "terminal_AT": null,
+      "status": "NOT_APPLICABLE_NO_CARD155_IN_FIXED_LINEUP",
+      "request_distribution": null
+    }
+  },
+  "source_and_existing_trace_check_count": 298,
+  "additional_existing_trigger_count_checks": 4,
+  "explicit_coverage_limits": [
+    "Four full true-instance witnesses:330/331 in each long-run case. Early hasno155 and cannot have corresponding witnesses.",
+    "Active88 is directly observed. Source60/value68 are source-linked, not directly read; latest002 corrects001 lumpedboolean without changing raw/numbers.",
+    "Raw331W2 andallowedfalse are directAPI observations; raw330slot68/normalgate return remain unhooked source-derived fields.",
+    "No direct RNGcallhook; sourceandstep unique constraints are distinguished from native return values.",
+    "No new action/VM/ELF/native test, no fullC330/C331 acceptance, no newfull338 or14scenario acceptance.",
+    "7220/7360 are actual ATgrowth ledgers, not isolated causal attribution of14446damage difference.",
+    "Gross/server formula/currentserverlegality/optimality remainUnknown."
+  ],
+  "operations": {
+    "VM": 0,
+    "ELF": 0,
+    "auth": 0,
+    "account_or_UI": 0,
+    "Git": 0,
+    "formal_writes": 0
+  }
+}
