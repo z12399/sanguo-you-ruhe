@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "kind": "user_defined_acquisition_research_scope_amendment",
+  "at_utc": "2026-11-01T01:47:18.190950+00:00",
+  "source_classification": "使用者提供＋原cached來源分列；不是新活動或抽取結果",
+  "user_source": {
+    "date": "2026-11-01",
+    "channel": "direct current-chat async answers",
+    "statements": [
+      "寶庫是幻境寶庫",
+      "一般450元寶抽卡作對照；勢力包500元寶十連；V6活動包2888",
+      "卡魂品質也要整理",
+      "10／30金券太貴，本次不考慮",
+      "2888活動此刻可能沒有"
+    ],
+    "raw_note": {
+      "file": "evidence/saturday-user-acquisition-scope-clarification-20261101.json",
+      "bytes": 1214,
+      "sha256": "590486aad3a91e2c0e9f4714b915b142017b8c193593548e27b29ce7d2b50c94"
+    },
+    "opening_4888_and_VE": "語音歧義保留；採後段明確2888及既有configuredVIP6，不新增4888商品或改VIP門檻",
+    "original_local_note_ref": {
+      "file": "outputs/B-story-pilot-root-20261101/user-acquisition-clarification057.public.json",
+      "bytes": 1214,
+      "sha256": "590486aad3a91e2c0e9f4714b915b142017b8c193593548e27b29ce7d2b50c94"
+    }
+  },
+  "canonical_requested_free_source_categories": [
+    "phantom_vault",
+    "faction_card_pack"
+  ],
+  "aliases": {
+    "寶庫": "幻境寶庫",
+    "treasure_vault": "phantom_vault"
+  },
+  "free_label_scope": "使用者指定來源分類，非資源零成本、VIP門檻從零免費達成或指定卡必得的證明",
+  "budget_comparison": {
+    "normal450": "baseline comparator only; not an automatic expansion of requestedfreeCardIDunion",
+    "faction500": "two cached offers5/6, each VIP1, tenCard draw",
+    "VIP6_2888": "cached timedoffer2, no observeddisplayrow in prior snapshot, no purchase",
+    "excluded_gold_ticket_offer_indices": [
+      3,
+      4
+    ],
+    "exclude_gold_ticket_spending": true
+  },
+  "frozen_acquisition_snapshot": {
+    "file": "models/saturday-boss-acquisition-20261101-v8.json",
+    "bytes": 1119127,
+    "sha256": "6206354d931dea355858db9fce212add6c3144de8cf4f145ea8f5706594cf3fc"
+  },
+  "typed_soul_and_wholecard_comparison": {
+    "file": "evidence/saturday-card-soul-relative-source-20261101.json",
+    "bytes": 170753,
+    "sha256": "dc893163d2bcb68c5c00844f96df1bc83cd9fee0f82d6dfec11af5d6369f8fe4"
+  },
+  "historical_gold_ticket_source_evidence_retained": true,
+  "current_query_snapshot": "Formal Query8 still uses immutable acquisition-v8 at its original source epoch; this new policy layer is separately explicit and not yet attached to query payload. No oldresponse is relabelled.",
+  "unknowns": [
+    "current/new activity date and live availability",
+    "server draw probabilities and guarantees",
+    "soul synthesis/star requirements and player deficits",
+    "per-target actual acquisition quantity and outcomes",
+    "free resource income and expected target cost",
+    "remaining soul target-card comparable utility"
+  ],
+  "game_native_query_or_purchase_actions": 0,
+  "complete_model_or_strategy_gate_increment": 0
+}

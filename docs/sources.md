@@ -274,3 +274,7 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 [334完整規格](native-prototype334-ignore-defenses.md)的c58e獨立全族接受、999f metadata派生與兩版4列／46原fn／12ends時期均保留；正式[immutable-v8](../models/prototype-readable-acceptance-20261101-v8.json)只改334/counts/update，其他124族及schema逐值不變。sourcegraph/archive包含原caller及失敗訂正，原生大trace／CP／ELF仍本機。
 
 [Query8來源archive](../evidence/native-readable-query8-source-20261101.json)保存原None-lineage blocker、typed nonmissing修正、兩個錯測試期待與兩個真formal失敗時期；18＋23已通後不重跑，原41來源精確重用，再完成fresh／CLI。來源語義及正式API未用空值或缺key遮掉Unknown。C8／125、253／256，B1／972、群0與G／A–H不增；完整[整合](../evidence/full-model-prototype334-query8-integration-20261101.json)另核正式bytebindings。
+
+## 使用者取得範圍及卡魂目標（2026-11-01）
+
+使用者直接確認「寶庫＝幻境寶庫」，要求比較一般450／勢力500／V6活動2888並排除金券支出；[研究範圍層](../models/acquisition-research-scope-20261101-v1.json)標明使用者提供與原cached證據。普通／兩勢力同40魂、V6另14且零交集，134個有序row與268份分版模板沿v8 exact；整卡相對普通差25／21、相對勢力四卡／反向29另列於[來源](../evidence/saturday-card-soul-relative-source-20261101.json)。沒有由raw float推概率、由魂數推整卡／滿星或由VIP池推真金獨占；本批0新遊戲／native／query。

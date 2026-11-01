@@ -1,0 +1,76 @@
+{
+  "kind": "independent_cached_VIP6_vs_normal_faction_CardPiece_relative_source_review",
+  "status": "PASS_EXACT_MEMBERSHIP_METADATA_AND_SCOPE_ONLY",
+  "reviewed_at_utc": "2026-11-01T01:34:41.108201+00:00",
+  "subject": {
+    "file": "outputs/saturday-boss-scope-clarification-20261101/card-soul-relative-source002.public.json",
+    "bytes": 169841,
+    "sha256": "e7a59be237d07a2f4887596eafb021cdb2ca50007adc2e015a7418d01483f9ee"
+  },
+  "checked_source_refs": [
+    {
+      "file": "models/saturday-boss-acquisition-20261101-v8.json",
+      "bytes": 1119127,
+      "sha256": "6206354d931dea355858db9fce212add6c3144de8cf4f145ea8f5706594cf3fc"
+    },
+    {
+      "file": "outputs/saturday-boss-vip6-20261101/shop-reader/diagnostic-v2/capture001/snapshot.public.json",
+      "bytes": 185546,
+      "sha256": "419e42b29c5c0e5625c8694db4ff808c8d3d85e90a468870c48b616f796afe8a"
+    }
+  ],
+  "checks": {
+    "four_exact_offer_projections_1_2_5_6": true,
+    "all134_ordered_soul_rows_exact_v8_join": true,
+    "all268_profile_metadata_objects_exact_v8_card_catalog_versions": true,
+    "every_quantity_unknown_null": true,
+    "offer_titles_prices_VIP_currency_description_sourceRefs_exact": true,
+    "normal_offer1_and_faction5_6_soul_sets_equal40": true,
+    "VIP6_soul_set14_intersection0": true,
+    "four_wholeCard_relative_only_IDs_separate_from14CardPiece_IDs": true,
+    "old_four_conditional_rating_only_boolean_available_not_recomputed": true,
+    "float_values_not_converted_to_server_probabilities": true,
+    "all_explicit_soul_utility_gaps_retained": true,
+    "source_and_subject_unchanged_after_review": true
+  },
+  "sets": {
+    "normal_offer1_and_faction5_6_count": 40,
+    "VIP6_offer2_soul_count": 14,
+    "intersection_count": 0,
+    "VIP6_relative_soul_only_IDs": [
+      35,
+      64,
+      65,
+      69,
+      70,
+      75,
+      79,
+      154,
+      156,
+      157,
+      163,
+      166,
+      168,
+      173
+    ],
+    "wholeCard_relative_only_IDs": [
+      65,
+      69,
+      79,
+      154
+    ]
+  },
+  "limits": [
+    "Only exact cached offers1/2/5/6 and the pinnedv8 catalog projection are reviewed; source not asserted to be present stock or a new draw.",
+    "Relative absence from these comparison sets is not globalVIP6 exclusivity, paid exclusivity, free obtainability, or guaranteed reward.",
+    "CardPiece membership is not wholeCard acquisition, perdraw quantity, probability, synthesis need, combat strength, or cost efficiency.",
+    "The four prior conditional Saturday ratings are marked available only; this review neither changes nor reruns them."
+  ],
+  "reviewer_tool_history": "An initial inline metadata-print helper had a missing space in elseNone and raised SyntaxError before any file mutation; corrected read-only print succeeded. No author change resulted.",
+  "new_VM_query_CLI_ADB_UI_formal_Git_private_or_native_mechanism_operations": 0,
+  "reviewer_source": {
+    "file": "outputs/saturday-card-soul-runtime-peer-20261101/review002.py",
+    "bytes": 6689,
+    "sha256": "2f6851d0da108bab78d09ef1196e6eaff36e67864e9e13fd9f77bad54ef3ebe2"
+  }
+}

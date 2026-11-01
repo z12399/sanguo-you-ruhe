@@ -385,3 +385,7 @@ boss／mode0／20、群推廣0、接受群0／25、server軸0、C7／125、G與A
 正式schema與其他124族保持，immutable-v8及mutable逐bytes相同，總253／256、聯集256、其他117仍未提升。統一Domain只追加334，舊C7完整50961B前綴、App／facade／成本provider不變；readable-v7／outer-player-v3綁正式來源。真正formal18＋23回歸已通，原新測試錯把Unknown當缺key的兩失敗保留後修正；fresh舊同錯期待也保留，後繼只重用已通41，再完成兩fresh／各6問與13CLI（10答3拒），0VM／ignored讀取。原outer-v2須拒新Domain完整hash，歷史C7比較依readable-v6及原成本DATAprovider。
 
 本批C完整族+1，原生矩陣不重跑；B仍逐關1／972、boss0／20、群0／25，G、A–H0／8、9原生子條款及29正式Unknown不升。見[整合收據](../evidence/full-model-prototype334-query8-integration-20261101.json)。
+
+### 2026-11-01 使用者取得範圍與卡魂：B／H來源定義收斂，整體0／8不變
+
+使用者直接確認寶庫即幻境寶庫，取消另尋獨立入口；[卡包與卡魂](saturday-card-souls.md)將指定免費來源（幻境＋勢力）、一般450對照、勢力500十連及V6活動2888分列，金券排除本次支出但歷史非獨占證不刪。一般／勢力同40魂，V6另14魂且無交集；整卡相對普通差25／21、相對勢力差四／反向29另列。卡魂不是整卡／滿星，未填server概率、合成需求或10個未比較目標強度；原四卡條件評級、量化v8與目前Query8來源不改。新研究範圍層尚未綁查詢，沒有新遊戲／native／query／購買。C8／125、B逐關1／972／boss0／20／群0及G、A–H0／8均不增加。

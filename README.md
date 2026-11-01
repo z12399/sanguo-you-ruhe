@@ -119,3 +119,5 @@ python -m unittest discover -s tests -v
 [首個逐關來源驗收：桃園結義](docs/native-story2-source-acceptance.md)已由獨立審核接受，B黑箱逐關1／972、boss／mode0／20。預先發布規則及原UI入場循環對上12項raw、13卡61技能與整份CP；群推廣與完整G尚未通過。機器[接受底帳](models/encounter-blackbox-acceptance-20261101-v1.json)保留外生輸入範圍及舊失敗，不把一關成功推成全遊戲完成。
 
 [忽略防禦334完整規格](docs/native-prototype334-ignore-defenses.md)與正式八族查詢已整合：C8／125、原包253／快取256個選定SkillID。真盾仍先吸收，不把無劍當全面真傷。41正式回歸、兩fresh及13CLI通過；測試曾錯期待缺Unknown欄的失敗保留，修測試而未改原API。整體建模仍0／8，B逐關1／972，未進全局最優配隊。
+
+[卡包與卡魂比較範圍](docs/saturday-card-souls.md)已依使用者補充合併「寶庫＝幻境寶庫」；一般450與勢力500共用40魂目標，V6活動2888為另一組14種。指定免費來源、金券排除、整卡四張差集與卡魂效用缺口分開，原四卡條件評級及v8量化來源不改。
