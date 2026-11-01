@@ -1,5 +1,7 @@
 # 全遊戲模型：目前實作與接續工作
 
+**可換持有輸入分支已完成一套兩卡原生驗證。** [兩卡格式案例](guild-boss1101-conditional-input.md)使用7張初始卡與原Auto、各324exec／完整CP，590項獨立核對；step23為5／2／2，沒有舊停點硬鎖。UI12牆0時109仍HP380，王體battle-net4498；完整gross／server分數仍Unknown。今日條件後端另計1／1，正式CLI0／1、焦點0／14、C10／125、A–H0／8保持。
+
 **今日1101離線基準已完成main1＋wholeCP1。** [完整結果](guild-boss1101-native-baseline.md)各778exec、首次step23投影相等、終局UI16、王體battle-net144051，422項獨立raw／來源核對通過。新observer每場3297、內建每場911，Gate兩場合8416；曲線與護衛221分攤53498等來源分列，gross／server積分仍Unknown。[九技人讀規格](guild-boss1101-mechanisms.md)55條＋共用排程14條、183完整源及119函式已有1519獨立來源核對。這批推進D／E／F／G訓練觀測與H度量子域；可換陣容CLI0／1、焦點0／14、C10／125及A–H0／8不升格。
 
 **今日軍團邪神1101張遼先做。** 四卡tailcall同輸入重播已收尾，HP循環線暫停、不再新epoch。[唯一實測與既存原生對照](guild-boss-live-training-result.md)已提升：個人+2116分、共享HP淨減144051，244／14361既存核對完整保存；共享淨差不當gross、server積分仍Unknown。接著九技人讀規格／差分及338持有離線CLI。**可換輸入CLI接受仍0／1**，單例重建不冒成CLI。新ADB[頁面補證](../evidence/guild-boss1101-adb-readonly-observation-20261101.json)記錄40回合與蜀／群每張3%積分文字；使用者已重新授權登入，改走ADB及原生離線資料，不新增挑戰。正式焦點0／14、C10／125、A–H0／8保持。見[有效排序v3](../models/active-research-priority-20261101-v3.json)。
@@ -28,6 +30,7 @@
 | 門檻 | 整體已過／總數 | 已完成的可核對子域 | 還差什麼才能通過 |
 | --- | ---: | --- | --- |
 | A：來源與目錄 | 0／1 | 兩份52表已索引；快取477張Card、4333原始Skill列／4332唯一ID；已載Card／Skill選定欄位全量吻合 | 完整引用閉包、非戰鬥／占位分類、跨表及伺服器來源範圍仍須總驗收；原始目錄數不是語義完成數 |
+| B/H今日條件後端／正式CLI | **1／1後端；0／1 CLI** | [原基準與兩卡持有輸入](guild-boss1101-conditional-input.md)分別完整原生重播；明示敵Card14／BP／tuple／RNG／control與假設 | 只接受今日1101兩個有界輸入，未完成正式一指令入口、全338任意組合或實服合法性；不取代下列0／14 |
 | B焦點：魔王／軍團邪神輸入 | **0／14** | 一般魔王來源0／12、UI軍團邪神0／2；兩配置來源分類及唯讀快取已保存 | 最終敵Card／覆寫／實際回合／特殊卡／召喚需按事前規則對真來源接受；群推廣另0／14，與歷史20分母分開 |
 | G焦點：傷害→積分 | **Unknown／未定分母** | 既有魔王對照及[軍團邪神唯一訓練實測](guild-boss-live-training-result.md)：個人+2116／共享淨減144051，與3%文字分列 | 必須實測原傷害、UI／server積分與結算，不能以傷害直接代積分 |
 | B：玩家與敵方實例 | 0／1 | [當次338卡](player-current-input-model.md)共同12欄固定profile出生來源綁定（327同輸入沿用＋11新增／CP），原327缺基礎AT／HP欄位不補；338成本原API＋338整份CP全等；同窗Common48B／cost166、8槽、繼續升階UI閾7及111正ID銘文記錄分域；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通；Story0訓練7卡39技能／CP全等；Story1 raw25項事前預測全等，原一步初始化失敗；依原UI入場循環的2次exec／10卡48技能／CP僅作事後校準；Story2原UI循環5exec／13卡61技能／CP已接受；Story3／4各1exec／8卡42技能／整CP已各獨立接受 | **歷史黑箱逐關3／972依使用者指示暫緩；原20來源0／20留存，其中焦點14另列上方。群規則推廣原0／972、0／20及接受群0／25保留歷史，不再安排legacy新工**。原server內部軸0／972、0／20與給定response的client context6／20分列；完整模式覆寫、持有／裝備／布陣合法性未閉合 |

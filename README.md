@@ -4,7 +4,7 @@
 
 ## 目前進度
 
-**今日優先為軍團邪神1101張遼。** [唯一實測與既存原生對照](docs/guild-boss-live-training-result.md)已納入正式證據：個人+2116分、共享HP淨減144051分域保存，公式仍Unknown。已保存[九技人讀規格](docs/guild-boss1101-mechanisms.md)與[新基準／同輸入原生重播](docs/guild-boss1101-native-baseline.md)：各778步、step23可比停點全等、終局UI16與王體net144051；曲線及53498護衛分攤來源已分列。接著跑九技差分與任意338持有分支，正式可換陣容CLI仍0／1。使用者已重新授權登入，改以原生配置／離線程式及ADB唯讀採集；[新頁面](evidence/guild-boss1101-adb-readonly-observation-20261101.json)確認40回合及蜀／群每張3%積分文字，沒有新增挑戰。其他輪替留後，HP線暫停、不再新epoch。見[有效排序v3](models/active-research-priority-20261101-v3.json)與[HP收尾](docs/hp-engine-startup4-replay.md)。
+**今日優先為軍團邪神1101張遼。** [唯一實測與既存原生對照](docs/guild-boss-live-training-result.md)已納入正式證據：個人+2116分、共享HP淨減144051分域保存，公式仍Unknown。已保存[九技人讀規格](docs/guild-boss1101-mechanisms.md)與[新基準／同輸入原生重播](docs/guild-boss1101-native-baseline.md)：各778步、step23可比停點全等、終局UI16與王體net144051；曲線及53498護衛分攤來源已分列。[兩卡持有輸入分支](docs/guild-boss1101-conditional-input.md)已main＋CP各324步、獨立590核過，依原Auto自然終局，未套舊停點；今日條件後端另計1／1，正式可換陣容CLI仍0／1，九技API差分接續。使用者已重新授權登入，改以原生配置／離線程式及ADB唯讀採集；[新頁面](evidence/guild-boss1101-adb-readonly-observation-20261101.json)確認40回合及蜀／群每張3%積分文字，沒有新增挑戰。其他輪替留後，HP線暫停、不再新epoch。見[有效排序v3](models/active-research-priority-20261101-v3.json)與[HP收尾](docs/hp-engine-startup4-replay.md)。
 
 已整理使用者指定的[V6四卡機制與限制](docs/vip6-four-card-mechanisms.md)：朱然的物攻自療光環、郝昭的自身HP與承牆、程昱的臨時攻擊乘算／受法增HP，以及張溫的有時限降攻。全部星槽與helper按原配置綁定，取得卡魂與整卡分開；這批是來源規格，尚未建立四卡的邊際王傷或升VIP收益。
 
