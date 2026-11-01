@@ -1,0 +1,1671 @@
+{
+  "kind": "owned_P43_HP_support_prerequisite_source_appendix",
+  "status": "SOURCE_ONLY_NOT_RECOMMENDATION_NOT_EXECUTED",
+  "question": "Which actual heldP43 can target originalHan with current+maxHP before postdrain reflect and next magic1250/copy window?",
+  "source_refs": [
+    {
+      "file": "outputs/boss-prototype43-source-map-20261101/handoff002.public.json",
+      "bytes": 8031,
+      "sha256": "8d17d5146f86f5c94a92bb1c415304cb3699aa586c51ea57d7f73130d94d47a2"
+    },
+    {
+      "file": "outputs/boss-prototype43-source-map-20261101/mechanism-map002.public.json",
+      "bytes": 24152,
+      "sha256": "f0d36166a99382403a159144bbac35fa1d54550c599e256d8712501da941619f"
+    },
+    {
+      "file": "outputs/boss-prototype43-source-map-20261101/owned-focus001.public.json",
+      "bytes": 76838,
+      "sha256": "192538430374056bd1285d1801cd9e572b7884edf4040f5e297afbefbaf125b1"
+    },
+    {
+      "file": "models/owned-roster-current-frozen-profile-20261101.json",
+      "bytes": 996140,
+      "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+    }
+  ],
+  "counts": {
+    "eligible_instances": 11,
+    "eligible_CardIDs": 7,
+    "eligible_SkillIDs": 9,
+    "selected_highest_target_owned_instances": 0,
+    "selected_percent_HP_to_other_owned_instances": 0
+  },
+  "eligible_source_occurrences": [
+    {
+      "instance": "card4",
+      "CardID": 15,
+      "name_raw": "黄忠",
+      "level": 60,
+      "stars": 5,
+      "original_gear_unchanged": {
+        "bless": 407,
+        "inscription": 2184,
+        "rune": 0,
+        "skin": 0
+      },
+      "complete_original_birth_ordered_skills_unchanged": [
+        {
+          "skill_id": 201,
+          "prototype": 60,
+          "priority": 0
+        },
+        {
+          "skill_id": 206,
+          "prototype": 61,
+          "priority": 0
+        },
+        {
+          "skill_id": 211,
+          "prototype": 60,
+          "priority": 0
+        },
+        {
+          "skill_id": 1680,
+          "prototype": 43,
+          "priority": 0
+        },
+        {
+          "skill_id": 2184,
+          "prototype": 14,
+          "priority": 0
+        }
+      ],
+      "CardBaseInfo_Pre_raw": "1",
+      "native_original_birth_wait": null,
+      "birth_wait_limit": "The reused338 original_normal_false_birth receipt has no wait/getPre field. XML Pre is source metadata, not substituted as a native birth readback or current remaining_wait.",
+      "card_source": {
+        "member": "assets/config/CardBaseInfo.xml",
+        "node_path": "/CardRoot[1]/Card[15]"
+      },
+      "roster_pointer": "/cards/3",
+      "skills": [
+        {
+          "ordered_birth_index": 3,
+          "SkillID": 1680,
+          "complete_original_enriched_row": {
+            "id": "1680",
+            "attributes": {
+              "ID": "1680",
+              "Name": "",
+              "Description": "",
+              "Summon": "1",
+              "Condition": "a11,a12,a13,a14",
+              "ConditionStar": "",
+              "Effect": "",
+              "EffectA": "",
+              "NE": "五虎",
+              "Prototype": "43"
+            },
+            "children": [
+              {
+                "tag": "param1",
+                "attributes": {
+                  "Value": "2500"
+                }
+              },
+              {
+                "tag": "param2",
+                "attributes": {
+                  "Value": "0"
+                }
+              },
+              {
+                "tag": "param3",
+                "attributes": {
+                  "Value": "1"
+                }
+              },
+              {
+                "tag": "param4",
+                "attributes": {
+                  "Value": "5"
+                }
+              },
+              {
+                "tag": "param5",
+                "attributes": {
+                  "Value": "1"
+                }
+              }
+            ],
+            "source": {
+              "member": "assets/config/CardSkill.xml",
+              "node_path": "/SkillRoot[1]/Skill[1680]"
+            },
+            "prototype": "43",
+            "params": {
+              "param1": "2500",
+              "param2": "0",
+              "param3": "1",
+              "param4": "5",
+              "param5": "1"
+            },
+            "native_binding": {
+              "status": "native_constructor_identified",
+              "scope": "packaged_not_live",
+              "class": "ActiveSkillPowerup",
+              "family": "active_class",
+              "priority": 0,
+              "constructor_address": "0x9ea27c",
+              "constructor_sha256": "d47e599d68585308eca9562485b6261e2403ac29efbb0011033d5ed0c884f680",
+              "source_id": "evidence:native-mechanics-google-0433-20261031"
+            },
+            "hidden_text_fields": true,
+            "execution": {
+              "status": "uncompiled",
+              "effect": null,
+              "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+            },
+            "priority": 0
+          },
+          "target_kind": "samePlayer field count",
+          "can_select_Han_condition": "originalHan must be state2 in samePlayer field at actual target choice; NULL exclude argument does not exclude Han. Need caster source gates and Condition; if more eligible field occurrences than requested count, actual tape selection may miss Han.",
+          "requested_target_count": 5,
+          "amount": {
+            "basis": "flat",
+            "configured_magnitude": 2500,
+            "per_target_source_formula": "FCVTZS_W32(SCVTF_F32(param1)); then positive hpMaxChange current+max"
+          },
+          "Summon_raw": "1",
+          "Condition_raw": "a11,a12,a13,a14",
+          "ConditionStar_raw": "",
+          "frequency": "source Summon=1 queue on entry, not ordinary every-turn"
+        }
+      ],
+      "ownership_or_equipment_server_legal": null
+    },
+    {
+      "instance": "card73",
+      "CardID": 47,
+      "name_raw": "祝融",
+      "level": 60,
+      "stars": 5,
+      "original_gear_unchanged": {
+        "bless": 304,
+        "inscription": 2154,
+        "rune": 0,
+        "skin": 0
+      },
+      "complete_original_birth_ordered_skills_unchanged": [
+        {
+          "skill_id": 1595,
+          "prototype": 68,
+          "priority": 0
+        },
+        {
+          "skill_id": 1600,
+          "prototype": 43,
+          "priority": 0
+        },
+        {
+          "skill_id": 1605,
+          "prototype": 98,
+          "priority": 0
+        },
+        {
+          "skill_id": 1610,
+          "prototype": 346,
+          "priority": 0
+        },
+        {
+          "skill_id": 2154,
+          "prototype": 54,
+          "priority": 0
+        }
+      ],
+      "CardBaseInfo_Pre_raw": "3",
+      "native_original_birth_wait": null,
+      "birth_wait_limit": "The reused338 original_normal_false_birth receipt has no wait/getPre field. XML Pre is source metadata, not substituted as a native birth readback or current remaining_wait.",
+      "card_source": {
+        "member": "assets/config/CardBaseInfo.xml",
+        "node_path": "/CardRoot[1]/Card[47]"
+      },
+      "roster_pointer": "/cards/72",
+      "skills": [
+        {
+          "ordered_birth_index": 1,
+          "SkillID": 1600,
+          "complete_original_enriched_row": {
+            "id": "1600",
+            "attributes": {
+              "ID": "1600",
+              "Name": "刺玫5",
+              "Description": "[ {cg color='167053247'}将缘-主动{/cg} ]己方{cg color='108233255'}孟获{/cg}在场时触发，每回合增加全体己方卡牌{cg color='253237012'}500{/cg}点生命上限",
+              "Summon": "",
+              "Condition": "a31",
+              "ConditionStar": "",
+              "Effect": "",
+              "EffectA": "",
+              "NE": "刺玫",
+              "Prototype": "43"
+            },
+            "children": [
+              {
+                "tag": "param1",
+                "attributes": {
+                  "Value": "500"
+                }
+              },
+              {
+                "tag": "param2",
+                "attributes": {
+                  "Value": "0"
+                }
+              },
+              {
+                "tag": "param3",
+                "attributes": {
+                  "Value": "1"
+                }
+              },
+              {
+                "tag": "param4",
+                "attributes": {
+                  "Value": "5"
+                }
+              },
+              {
+                "tag": "param5",
+                "attributes": {
+                  "Value": "1"
+                }
+              }
+            ],
+            "source": {
+              "member": "assets/config/CardSkill.xml",
+              "node_path": "/SkillRoot[1]/Skill[1600]"
+            },
+            "prototype": "43",
+            "params": {
+              "param1": "500",
+              "param2": "0",
+              "param3": "1",
+              "param4": "5",
+              "param5": "1"
+            },
+            "native_binding": {
+              "status": "native_constructor_identified",
+              "scope": "packaged_not_live",
+              "class": "ActiveSkillPowerup",
+              "family": "active_class",
+              "priority": 0,
+              "constructor_address": "0x9ea27c",
+              "constructor_sha256": "d47e599d68585308eca9562485b6261e2403ac29efbb0011033d5ed0c884f680",
+              "source_id": "evidence:native-mechanics-google-0433-20261031"
+            },
+            "hidden_text_fields": false,
+            "execution": {
+              "status": "uncompiled",
+              "effect": null,
+              "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+            },
+            "priority": 0
+          },
+          "target_kind": "samePlayer field count",
+          "can_select_Han_condition": "originalHan must be state2 in samePlayer field at actual target choice; NULL exclude argument does not exclude Han. Need caster source gates and Condition; if more eligible field occurrences than requested count, actual tape selection may miss Han.",
+          "requested_target_count": 5,
+          "amount": {
+            "basis": "flat",
+            "configured_magnitude": 500,
+            "per_target_source_formula": "FCVTZS_W32(SCVTF_F32(param1)); then positive hpMaxChange current+max"
+          },
+          "Summon_raw": "",
+          "Condition_raw": "a31",
+          "ConditionStar_raw": "",
+          "frequency": "ordinary P43 active slot on qualified own skillphase; not guaranteed to reach the critical window"
+        }
+      ],
+      "ownership_or_equipment_server_legal": null
+    },
+    {
+      "instance": "card80",
+      "CardID": 137,
+      "name_raw": "王双",
+      "level": 1,
+      "stars": 4,
+      "original_gear_unchanged": {
+        "bless": 9,
+        "inscription": 2130,
+        "rune": 0,
+        "skin": 0
+      },
+      "complete_original_birth_ordered_skills_unchanged": [
+        {
+          "skill_id": 2130,
+          "prototype": 337,
+          "priority": -100
+        },
+        {
+          "skill_id": 1470,
+          "prototype": 9,
+          "priority": 0
+        },
+        {
+          "skill_id": 1474,
+          "prototype": 43,
+          "priority": 0
+        },
+        {
+          "skill_id": 1478,
+          "prototype": 346,
+          "priority": 0
+        }
+      ],
+      "CardBaseInfo_Pre_raw": "3",
+      "native_original_birth_wait": null,
+      "birth_wait_limit": "The reused338 original_normal_false_birth receipt has no wait/getPre field. XML Pre is source metadata, not substituted as a native birth readback or current remaining_wait.",
+      "card_source": {
+        "member": "assets/config/CardBaseInfo.xml",
+        "node_path": "/CardRoot[1]/Card[181]"
+      },
+      "roster_pointer": "/cards/79",
+      "skills": [
+        {
+          "ordered_birth_index": 2,
+          "SkillID": 1474,
+          "complete_original_enriched_row": {
+            "id": "1474",
+            "attributes": {
+              "ID": "1474",
+              "Name": "双魂4",
+              "Description": "[ {cg color='073213012'}主动{/cg} ]每回合使2个友方增加{cg color='253237012'}250{/cg}点生命上限",
+              "Summon": "",
+              "Condition": "",
+              "ConditionStar": "",
+              "Effect": "",
+              "EffectA": "",
+              "NE": "双魂",
+              "Prototype": "43"
+            },
+            "children": [
+              {
+                "tag": "param1",
+                "attributes": {
+                  "Value": "250"
+                }
+              },
+              {
+                "tag": "param2",
+                "attributes": {
+                  "Value": "0"
+                }
+              },
+              {
+                "tag": "param3",
+                "attributes": {
+                  "Value": "1"
+                }
+              },
+              {
+                "tag": "param4",
+                "attributes": {
+                  "Value": "2"
+                }
+              },
+              {
+                "tag": "param5",
+                "attributes": {
+                  "Value": "1"
+                }
+              }
+            ],
+            "source": {
+              "member": "assets/config/CardSkill.xml",
+              "node_path": "/SkillRoot[1]/Skill[1474]"
+            },
+            "prototype": "43",
+            "params": {
+              "param1": "250",
+              "param2": "0",
+              "param3": "1",
+              "param4": "2",
+              "param5": "1"
+            },
+            "native_binding": {
+              "status": "native_constructor_identified",
+              "scope": "packaged_not_live",
+              "class": "ActiveSkillPowerup",
+              "family": "active_class",
+              "priority": 0,
+              "constructor_address": "0x9ea27c",
+              "constructor_sha256": "d47e599d68585308eca9562485b6261e2403ac29efbb0011033d5ed0c884f680",
+              "source_id": "evidence:native-mechanics-google-0433-20261031"
+            },
+            "hidden_text_fields": false,
+            "execution": {
+              "status": "uncompiled",
+              "effect": null,
+              "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+            },
+            "priority": 0
+          },
+          "target_kind": "samePlayer field count",
+          "can_select_Han_condition": "originalHan must be state2 in samePlayer field at actual target choice; NULL exclude argument does not exclude Han. Need caster source gates and Condition; if more eligible field occurrences than requested count, actual tape selection may miss Han.",
+          "requested_target_count": 2,
+          "amount": {
+            "basis": "flat",
+            "configured_magnitude": 250,
+            "per_target_source_formula": "FCVTZS_W32(SCVTF_F32(param1)); then positive hpMaxChange current+max"
+          },
+          "Summon_raw": "",
+          "Condition_raw": "",
+          "ConditionStar_raw": "",
+          "frequency": "ordinary P43 active slot on qualified own skillphase; not guaranteed to reach the critical window"
+        }
+      ],
+      "ownership_or_equipment_server_legal": null
+    },
+    {
+      "instance": "card104",
+      "CardID": 49,
+      "name_raw": "贾诩",
+      "level": 60,
+      "stars": 5,
+      "original_gear_unchanged": {
+        "bless": 116,
+        "inscription": 2053,
+        "rune": 0,
+        "skin": 0
+      },
+      "complete_original_birth_ordered_skills_unchanged": [
+        {
+          "skill_id": 1621,
+          "prototype": 302,
+          "priority": 0
+        },
+        {
+          "skill_id": 1626,
+          "prototype": 10,
+          "priority": 0
+        },
+        {
+          "skill_id": 1631,
+          "prototype": 43,
+          "priority": 0
+        },
+        {
+          "skill_id": 2053,
+          "prototype": 61,
+          "priority": 0
+        }
+      ],
+      "CardBaseInfo_Pre_raw": "2",
+      "native_original_birth_wait": null,
+      "birth_wait_limit": "The reused338 original_normal_false_birth receipt has no wait/getPre field. XML Pre is source metadata, not substituted as a native birth readback or current remaining_wait.",
+      "card_source": {
+        "member": "assets/config/CardBaseInfo.xml",
+        "node_path": "/CardRoot[1]/Card[49]"
+      },
+      "roster_pointer": "/cards/103",
+      "skills": [
+        {
+          "ordered_birth_index": 2,
+          "SkillID": 1631,
+          "complete_original_enriched_row": {
+            "id": "1631",
+            "attributes": {
+              "ID": "1631",
+              "Name": "帷幕5",
+              "Description": "[ {cg color='073213012'}降临{/cg} ]贾诩专属技，上场时增加全体己方卡牌{cg color='253237012'}1400{/cg}点生命上限",
+              "Summon": "1",
+              "Condition": "",
+              "ConditionStar": "",
+              "Effect": "",
+              "EffectA": "",
+              "NE": "帷幕",
+              "Prototype": "43"
+            },
+            "children": [
+              {
+                "tag": "param1",
+                "attributes": {
+                  "Value": "1400"
+                }
+              },
+              {
+                "tag": "param2",
+                "attributes": {
+                  "Value": "0"
+                }
+              },
+              {
+                "tag": "param3",
+                "attributes": {
+                  "Value": "1"
+                }
+              },
+              {
+                "tag": "param4",
+                "attributes": {
+                  "Value": "5"
+                }
+              },
+              {
+                "tag": "param5",
+                "attributes": {
+                  "Value": "1"
+                }
+              }
+            ],
+            "source": {
+              "member": "assets/config/CardSkill.xml",
+              "node_path": "/SkillRoot[1]/Skill[1631]"
+            },
+            "prototype": "43",
+            "params": {
+              "param1": "1400",
+              "param2": "0",
+              "param3": "1",
+              "param4": "5",
+              "param5": "1"
+            },
+            "native_binding": {
+              "status": "native_constructor_identified",
+              "scope": "packaged_not_live",
+              "class": "ActiveSkillPowerup",
+              "family": "active_class",
+              "priority": 0,
+              "constructor_address": "0x9ea27c",
+              "constructor_sha256": "d47e599d68585308eca9562485b6261e2403ac29efbb0011033d5ed0c884f680",
+              "source_id": "evidence:native-mechanics-google-0433-20261031"
+            },
+            "hidden_text_fields": false,
+            "execution": {
+              "status": "uncompiled",
+              "effect": null,
+              "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+            },
+            "priority": 0
+          },
+          "target_kind": "samePlayer field count",
+          "can_select_Han_condition": "originalHan must be state2 in samePlayer field at actual target choice; NULL exclude argument does not exclude Han. Need caster source gates and Condition; if more eligible field occurrences than requested count, actual tape selection may miss Han.",
+          "requested_target_count": 5,
+          "amount": {
+            "basis": "flat",
+            "configured_magnitude": 1400,
+            "per_target_source_formula": "FCVTZS_W32(SCVTF_F32(param1)); then positive hpMaxChange current+max"
+          },
+          "Summon_raw": "1",
+          "Condition_raw": "",
+          "ConditionStar_raw": "",
+          "frequency": "source Summon=1 queue on entry, not ordinary every-turn"
+        }
+      ],
+      "ownership_or_equipment_server_legal": null
+    },
+    {
+      "instance": "card152",
+      "CardID": 45,
+      "name_raw": "鲁肃",
+      "level": 70,
+      "stars": 5,
+      "original_gear_unchanged": {
+        "bless": 120,
+        "inscription": 2263,
+        "rune": 0,
+        "skin": 0
+      },
+      "complete_original_birth_ordered_skills_unchanged": [
+        {
+          "skill_id": 1428,
+          "prototype": 43,
+          "priority": 0
+        },
+        {
+          "skill_id": 1433,
+          "prototype": 7,
+          "priority": 0
+        },
+        {
+          "skill_id": 1438,
+          "prototype": 98,
+          "priority": 0
+        },
+        {
+          "skill_id": 2263,
+          "prototype": 500,
+          "priority": 0
+        }
+      ],
+      "CardBaseInfo_Pre_raw": "1",
+      "native_original_birth_wait": null,
+      "birth_wait_limit": "The reused338 original_normal_false_birth receipt has no wait/getPre field. XML Pre is source metadata, not substituted as a native birth readback or current remaining_wait.",
+      "card_source": {
+        "member": "assets/config/CardBaseInfo.xml",
+        "node_path": "/CardRoot[1]/Card[45]"
+      },
+      "roster_pointer": "/cards/151",
+      "skills": [
+        {
+          "ordered_birth_index": 0,
+          "SkillID": 1428,
+          "complete_original_enriched_row": {
+            "id": "1428",
+            "attributes": {
+              "ID": "1428",
+              "Name": "好施5",
+              "Description": "[ {cg color='073213012'}主动{/cg} ]每回合增加全体己方卡牌{cg color='253237012'}400{/cg}点生命上限",
+              "Summon": "",
+              "Condition": "",
+              "ConditionStar": "",
+              "Effect": "",
+              "EffectA": "",
+              "NE": "好施",
+              "Prototype": "43"
+            },
+            "children": [
+              {
+                "tag": "param1",
+                "attributes": {
+                  "Value": "400"
+                }
+              },
+              {
+                "tag": "param2",
+                "attributes": {
+                  "Value": "0"
+                }
+              },
+              {
+                "tag": "param3",
+                "attributes": {
+                  "Value": "1"
+                }
+              },
+              {
+                "tag": "param4",
+                "attributes": {
+                  "Value": "5"
+                }
+              },
+              {
+                "tag": "param5",
+                "attributes": {
+                  "Value": "1"
+                }
+              }
+            ],
+            "source": {
+              "member": "assets/config/CardSkill.xml",
+              "node_path": "/SkillRoot[1]/Skill[1428]"
+            },
+            "prototype": "43",
+            "params": {
+              "param1": "400",
+              "param2": "0",
+              "param3": "1",
+              "param4": "5",
+              "param5": "1"
+            },
+            "native_binding": {
+              "status": "native_constructor_identified",
+              "scope": "packaged_not_live",
+              "class": "ActiveSkillPowerup",
+              "family": "active_class",
+              "priority": 0,
+              "constructor_address": "0x9ea27c",
+              "constructor_sha256": "d47e599d68585308eca9562485b6261e2403ac29efbb0011033d5ed0c884f680",
+              "source_id": "evidence:native-mechanics-google-0433-20261031"
+            },
+            "hidden_text_fields": false,
+            "execution": {
+              "status": "uncompiled",
+              "effect": null,
+              "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+            },
+            "priority": 0
+          },
+          "target_kind": "samePlayer field count",
+          "can_select_Han_condition": "originalHan must be state2 in samePlayer field at actual target choice; NULL exclude argument does not exclude Han. Need caster source gates and Condition; if more eligible field occurrences than requested count, actual tape selection may miss Han.",
+          "requested_target_count": 5,
+          "amount": {
+            "basis": "flat",
+            "configured_magnitude": 400,
+            "per_target_source_formula": "FCVTZS_W32(SCVTF_F32(param1)); then positive hpMaxChange current+max"
+          },
+          "Summon_raw": "",
+          "Condition_raw": "",
+          "ConditionStar_raw": "",
+          "frequency": "ordinary P43 active slot on qualified own skillphase; not guaranteed to reach the critical window"
+        }
+      ],
+      "ownership_or_equipment_server_legal": null
+    },
+    {
+      "instance": "card183",
+      "CardID": 49,
+      "name_raw": "贾诩",
+      "level": 1,
+      "stars": 5,
+      "original_gear_unchanged": {
+        "bless": 90,
+        "inscription": 2187,
+        "rune": 0,
+        "skin": 0
+      },
+      "complete_original_birth_ordered_skills_unchanged": [
+        {
+          "skill_id": 1621,
+          "prototype": 302,
+          "priority": 0
+        },
+        {
+          "skill_id": 1626,
+          "prototype": 10,
+          "priority": 0
+        },
+        {
+          "skill_id": 1631,
+          "prototype": 43,
+          "priority": 0
+        },
+        {
+          "skill_id": 2187,
+          "prototype": 77,
+          "priority": 0
+        }
+      ],
+      "CardBaseInfo_Pre_raw": "2",
+      "native_original_birth_wait": null,
+      "birth_wait_limit": "The reused338 original_normal_false_birth receipt has no wait/getPre field. XML Pre is source metadata, not substituted as a native birth readback or current remaining_wait.",
+      "card_source": {
+        "member": "assets/config/CardBaseInfo.xml",
+        "node_path": "/CardRoot[1]/Card[49]"
+      },
+      "roster_pointer": "/cards/182",
+      "skills": [
+        {
+          "ordered_birth_index": 2,
+          "SkillID": 1631,
+          "complete_original_enriched_row": {
+            "id": "1631",
+            "attributes": {
+              "ID": "1631",
+              "Name": "帷幕5",
+              "Description": "[ {cg color='073213012'}降临{/cg} ]贾诩专属技，上场时增加全体己方卡牌{cg color='253237012'}1400{/cg}点生命上限",
+              "Summon": "1",
+              "Condition": "",
+              "ConditionStar": "",
+              "Effect": "",
+              "EffectA": "",
+              "NE": "帷幕",
+              "Prototype": "43"
+            },
+            "children": [
+              {
+                "tag": "param1",
+                "attributes": {
+                  "Value": "1400"
+                }
+              },
+              {
+                "tag": "param2",
+                "attributes": {
+                  "Value": "0"
+                }
+              },
+              {
+                "tag": "param3",
+                "attributes": {
+                  "Value": "1"
+                }
+              },
+              {
+                "tag": "param4",
+                "attributes": {
+                  "Value": "5"
+                }
+              },
+              {
+                "tag": "param5",
+                "attributes": {
+                  "Value": "1"
+                }
+              }
+            ],
+            "source": {
+              "member": "assets/config/CardSkill.xml",
+              "node_path": "/SkillRoot[1]/Skill[1631]"
+            },
+            "prototype": "43",
+            "params": {
+              "param1": "1400",
+              "param2": "0",
+              "param3": "1",
+              "param4": "5",
+              "param5": "1"
+            },
+            "native_binding": {
+              "status": "native_constructor_identified",
+              "scope": "packaged_not_live",
+              "class": "ActiveSkillPowerup",
+              "family": "active_class",
+              "priority": 0,
+              "constructor_address": "0x9ea27c",
+              "constructor_sha256": "d47e599d68585308eca9562485b6261e2403ac29efbb0011033d5ed0c884f680",
+              "source_id": "evidence:native-mechanics-google-0433-20261031"
+            },
+            "hidden_text_fields": false,
+            "execution": {
+              "status": "uncompiled",
+              "effect": null,
+              "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+            },
+            "priority": 0
+          },
+          "target_kind": "samePlayer field count",
+          "can_select_Han_condition": "originalHan must be state2 in samePlayer field at actual target choice; NULL exclude argument does not exclude Han. Need caster source gates and Condition; if more eligible field occurrences than requested count, actual tape selection may miss Han.",
+          "requested_target_count": 5,
+          "amount": {
+            "basis": "flat",
+            "configured_magnitude": 1400,
+            "per_target_source_formula": "FCVTZS_W32(SCVTF_F32(param1)); then positive hpMaxChange current+max"
+          },
+          "Summon_raw": "1",
+          "Condition_raw": "",
+          "ConditionStar_raw": "",
+          "frequency": "source Summon=1 queue on entry, not ordinary every-turn"
+        }
+      ],
+      "ownership_or_equipment_server_legal": null
+    },
+    {
+      "instance": "card207",
+      "CardID": 69,
+      "name_raw": "于吉",
+      "level": 1,
+      "stars": 1,
+      "original_gear_unchanged": {
+        "bless": 91,
+        "inscription": 2164,
+        "rune": 0,
+        "skin": 0
+      },
+      "complete_original_birth_ordered_skills_unchanged": [
+        {
+          "skill_id": 2364,
+          "prototype": 43,
+          "priority": 0
+        },
+        {
+          "skill_id": 2369,
+          "prototype": 43,
+          "priority": 0
+        },
+        {
+          "skill_id": 2374,
+          "prototype": 99,
+          "priority": 0
+        },
+        {
+          "skill_id": 2379,
+          "prototype": 311,
+          "priority": 0
+        },
+        {
+          "skill_id": 2384,
+          "prototype": 346,
+          "priority": 0
+        },
+        {
+          "skill_id": 2386,
+          "prototype": 346,
+          "priority": 0
+        },
+        {
+          "skill_id": 2164,
+          "prototype": 202,
+          "priority": 0
+        }
+      ],
+      "CardBaseInfo_Pre_raw": "2",
+      "native_original_birth_wait": null,
+      "birth_wait_limit": "The reused338 original_normal_false_birth receipt has no wait/getPre field. XML Pre is source metadata, not substituted as a native birth readback or current remaining_wait.",
+      "card_source": {
+        "member": "assets/config/CardBaseInfo.xml",
+        "node_path": "/CardRoot[1]/Card[69]"
+      },
+      "roster_pointer": "/cards/206",
+      "skills": [
+        {
+          "ordered_birth_index": 0,
+          "SkillID": 2364,
+          "complete_original_enriched_row": {
+            "id": "2364",
+            "attributes": {
+              "ID": "2364",
+              "Name": "长生1",
+              "Description": "[ {cg color='073213012'}主动{/cg} ]于吉专属技，为一个友方增加{cg color='253237012'}600{/cg}点生命上限，同时自身获得50%效果",
+              "Summon": "",
+              "Condition": "",
+              "ConditionStar": "",
+              "Effect": "",
+              "EffectA": "",
+              "NE": "长生",
+              "Prototype": "43"
+            },
+            "children": [
+              {
+                "tag": "param1",
+                "attributes": {
+                  "Value": "600"
+                }
+              },
+              {
+                "tag": "param2",
+                "attributes": {
+                  "Value": "0"
+                }
+              },
+              {
+                "tag": "param3",
+                "attributes": {
+                  "Value": "1"
+                }
+              },
+              {
+                "tag": "param4",
+                "attributes": {
+                  "Value": "1"
+                }
+              },
+              {
+                "tag": "param5",
+                "attributes": {
+                  "Value": "1"
+                }
+              }
+            ],
+            "source": {
+              "member": "assets/config/CardSkill.xml",
+              "node_path": "/SkillRoot[1]/Skill[2431]"
+            },
+            "prototype": "43",
+            "params": {
+              "param1": "600",
+              "param2": "0",
+              "param3": "1",
+              "param4": "1",
+              "param5": "1"
+            },
+            "native_binding": {
+              "status": "native_constructor_identified",
+              "scope": "packaged_not_live",
+              "class": "ActiveSkillPowerup",
+              "family": "active_class",
+              "priority": 0,
+              "constructor_address": "0x9ea27c",
+              "constructor_sha256": "d47e599d68585308eca9562485b6261e2403ac29efbb0011033d5ed0c884f680",
+              "source_id": "evidence:native-mechanics-google-0433-20261031"
+            },
+            "hidden_text_fields": false,
+            "execution": {
+              "status": "uncompiled",
+              "effect": null,
+              "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+            },
+            "priority": 0
+          },
+          "target_kind": "samePlayer field count",
+          "can_select_Han_condition": "originalHan must be state2 in samePlayer field at actual target choice; NULL exclude argument does not exclude Han. Need caster source gates and Condition; if more eligible field occurrences than requested count, actual tape selection may miss Han.",
+          "requested_target_count": 1,
+          "amount": {
+            "basis": "flat",
+            "configured_magnitude": 600,
+            "per_target_source_formula": "FCVTZS_W32(SCVTF_F32(param1)); then positive hpMaxChange current+max"
+          },
+          "Summon_raw": "",
+          "Condition_raw": "",
+          "ConditionStar_raw": "",
+          "frequency": "ordinary P43 active slot on qualified own skillphase; not guaranteed to reach the critical window"
+        }
+      ],
+      "ownership_or_equipment_server_legal": null
+    },
+    {
+      "instance": "card227",
+      "CardID": 69,
+      "name_raw": "于吉",
+      "level": 70,
+      "stars": 5,
+      "original_gear_unchanged": {
+        "bless": 172,
+        "inscription": 2093,
+        "rune": 0,
+        "skin": 0
+      },
+      "complete_original_birth_ordered_skills_unchanged": [
+        {
+          "skill_id": 2368,
+          "prototype": 43,
+          "priority": 0
+        },
+        {
+          "skill_id": 2373,
+          "prototype": 43,
+          "priority": 0
+        },
+        {
+          "skill_id": 2378,
+          "prototype": 99,
+          "priority": 0
+        },
+        {
+          "skill_id": 2383,
+          "prototype": 311,
+          "priority": 0
+        },
+        {
+          "skill_id": 2384,
+          "prototype": 346,
+          "priority": 0
+        },
+        {
+          "skill_id": 2386,
+          "prototype": 346,
+          "priority": 0
+        },
+        {
+          "skill_id": 2093,
+          "prototype": 252,
+          "priority": 0
+        }
+      ],
+      "CardBaseInfo_Pre_raw": "2",
+      "native_original_birth_wait": null,
+      "birth_wait_limit": "The reused338 original_normal_false_birth receipt has no wait/getPre field. XML Pre is source metadata, not substituted as a native birth readback or current remaining_wait.",
+      "card_source": {
+        "member": "assets/config/CardBaseInfo.xml",
+        "node_path": "/CardRoot[1]/Card[69]"
+      },
+      "roster_pointer": "/cards/226",
+      "skills": [
+        {
+          "ordered_birth_index": 0,
+          "SkillID": 2368,
+          "complete_original_enriched_row": {
+            "id": "2368",
+            "attributes": {
+              "ID": "2368",
+              "Name": "长生5",
+              "Description": "[ {cg color='073213012'}主动{/cg} ]于吉专属技，为两个友方增加{cg color='253237012'}1400{/cg}点生命上限，同时自身获得50%效果",
+              "Summon": "",
+              "Condition": "",
+              "ConditionStar": "",
+              "Effect": "",
+              "EffectA": "",
+              "NE": "长生",
+              "Prototype": "43"
+            },
+            "children": [
+              {
+                "tag": "param1",
+                "attributes": {
+                  "Value": "1400"
+                }
+              },
+              {
+                "tag": "param2",
+                "attributes": {
+                  "Value": "0"
+                }
+              },
+              {
+                "tag": "param3",
+                "attributes": {
+                  "Value": "1"
+                }
+              },
+              {
+                "tag": "param4",
+                "attributes": {
+                  "Value": "2"
+                }
+              },
+              {
+                "tag": "param5",
+                "attributes": {
+                  "Value": "1"
+                }
+              }
+            ],
+            "source": {
+              "member": "assets/config/CardSkill.xml",
+              "node_path": "/SkillRoot[1]/Skill[2435]"
+            },
+            "prototype": "43",
+            "params": {
+              "param1": "1400",
+              "param2": "0",
+              "param3": "1",
+              "param4": "2",
+              "param5": "1"
+            },
+            "native_binding": {
+              "status": "native_constructor_identified",
+              "scope": "packaged_not_live",
+              "class": "ActiveSkillPowerup",
+              "family": "active_class",
+              "priority": 0,
+              "constructor_address": "0x9ea27c",
+              "constructor_sha256": "d47e599d68585308eca9562485b6261e2403ac29efbb0011033d5ed0c884f680",
+              "source_id": "evidence:native-mechanics-google-0433-20261031"
+            },
+            "hidden_text_fields": false,
+            "execution": {
+              "status": "uncompiled",
+              "effect": null,
+              "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+            },
+            "priority": 0
+          },
+          "target_kind": "samePlayer field count",
+          "can_select_Han_condition": "originalHan must be state2 in samePlayer field at actual target choice; NULL exclude argument does not exclude Han. Need caster source gates and Condition; if more eligible field occurrences than requested count, actual tape selection may miss Han.",
+          "requested_target_count": 2,
+          "amount": {
+            "basis": "flat",
+            "configured_magnitude": 1400,
+            "per_target_source_formula": "FCVTZS_W32(SCVTF_F32(param1)); then positive hpMaxChange current+max"
+          },
+          "Summon_raw": "",
+          "Condition_raw": "",
+          "ConditionStar_raw": "",
+          "frequency": "ordinary P43 active slot on qualified own skillphase; not guaranteed to reach the critical window"
+        }
+      ],
+      "ownership_or_equipment_server_legal": null
+    },
+    {
+      "instance": "card256",
+      "CardID": 69,
+      "name_raw": "于吉",
+      "level": 1,
+      "stars": 2,
+      "original_gear_unchanged": {
+        "bless": 0,
+        "inscription": 0,
+        "rune": 0,
+        "skin": 0
+      },
+      "complete_original_birth_ordered_skills_unchanged": [
+        {
+          "skill_id": 2365,
+          "prototype": 43,
+          "priority": 0
+        },
+        {
+          "skill_id": 2370,
+          "prototype": 43,
+          "priority": 0
+        },
+        {
+          "skill_id": 2375,
+          "prototype": 99,
+          "priority": 0
+        },
+        {
+          "skill_id": 2380,
+          "prototype": 311,
+          "priority": 0
+        },
+        {
+          "skill_id": 2384,
+          "prototype": 346,
+          "priority": 0
+        },
+        {
+          "skill_id": 2386,
+          "prototype": 346,
+          "priority": 0
+        }
+      ],
+      "CardBaseInfo_Pre_raw": "2",
+      "native_original_birth_wait": null,
+      "birth_wait_limit": "The reused338 original_normal_false_birth receipt has no wait/getPre field. XML Pre is source metadata, not substituted as a native birth readback or current remaining_wait.",
+      "card_source": {
+        "member": "assets/config/CardBaseInfo.xml",
+        "node_path": "/CardRoot[1]/Card[69]"
+      },
+      "roster_pointer": "/cards/255",
+      "skills": [
+        {
+          "ordered_birth_index": 0,
+          "SkillID": 2365,
+          "complete_original_enriched_row": {
+            "id": "2365",
+            "attributes": {
+              "ID": "2365",
+              "Name": "长生2",
+              "Description": "[ {cg color='073213012'}主动{/cg} ]于吉专属技，为一个友方增加{cg color='253237012'}800{/cg}点生命上限，同时自身获得50%效果",
+              "Summon": "",
+              "Condition": "",
+              "ConditionStar": "",
+              "Effect": "",
+              "EffectA": "",
+              "NE": "长生",
+              "Prototype": "43"
+            },
+            "children": [
+              {
+                "tag": "param1",
+                "attributes": {
+                  "Value": "800"
+                }
+              },
+              {
+                "tag": "param2",
+                "attributes": {
+                  "Value": "0"
+                }
+              },
+              {
+                "tag": "param3",
+                "attributes": {
+                  "Value": "1"
+                }
+              },
+              {
+                "tag": "param4",
+                "attributes": {
+                  "Value": "1"
+                }
+              },
+              {
+                "tag": "param5",
+                "attributes": {
+                  "Value": "1"
+                }
+              }
+            ],
+            "source": {
+              "member": "assets/config/CardSkill.xml",
+              "node_path": "/SkillRoot[1]/Skill[2432]"
+            },
+            "prototype": "43",
+            "params": {
+              "param1": "800",
+              "param2": "0",
+              "param3": "1",
+              "param4": "1",
+              "param5": "1"
+            },
+            "native_binding": {
+              "status": "native_constructor_identified",
+              "scope": "packaged_not_live",
+              "class": "ActiveSkillPowerup",
+              "family": "active_class",
+              "priority": 0,
+              "constructor_address": "0x9ea27c",
+              "constructor_sha256": "d47e599d68585308eca9562485b6261e2403ac29efbb0011033d5ed0c884f680",
+              "source_id": "evidence:native-mechanics-google-0433-20261031"
+            },
+            "hidden_text_fields": false,
+            "execution": {
+              "status": "uncompiled",
+              "effect": null,
+              "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+            },
+            "priority": 0
+          },
+          "target_kind": "samePlayer field count",
+          "can_select_Han_condition": "originalHan must be state2 in samePlayer field at actual target choice; NULL exclude argument does not exclude Han. Need caster source gates and Condition; if more eligible field occurrences than requested count, actual tape selection may miss Han.",
+          "requested_target_count": 1,
+          "amount": {
+            "basis": "flat",
+            "configured_magnitude": 800,
+            "per_target_source_formula": "FCVTZS_W32(SCVTF_F32(param1)); then positive hpMaxChange current+max"
+          },
+          "Summon_raw": "",
+          "Condition_raw": "",
+          "ConditionStar_raw": "",
+          "frequency": "ordinary P43 active slot on qualified own skillphase; not guaranteed to reach the critical window"
+        }
+      ],
+      "ownership_or_equipment_server_legal": null
+    },
+    {
+      "instance": "card260",
+      "CardID": 155,
+      "name_raw": "诸葛果",
+      "level": 80,
+      "stars": 1,
+      "original_gear_unchanged": {
+        "bless": 134,
+        "inscription": 2054,
+        "rune": 0,
+        "skin": 0
+      },
+      "complete_original_birth_ordered_skills_unchanged": [
+        {
+          "skill_id": 3384,
+          "prototype": 92,
+          "priority": 0
+        },
+        {
+          "skill_id": 3389,
+          "prototype": 250,
+          "priority": 0
+        },
+        {
+          "skill_id": 3394,
+          "prototype": 43,
+          "priority": 0
+        },
+        {
+          "skill_id": 3399,
+          "prototype": 330,
+          "priority": 0
+        },
+        {
+          "skill_id": 3404,
+          "prototype": 331,
+          "priority": 0
+        },
+        {
+          "skill_id": 3509,
+          "prototype": 241,
+          "priority": 0
+        },
+        {
+          "skill_id": 2054,
+          "prototype": 61,
+          "priority": 0
+        }
+      ],
+      "CardBaseInfo_Pre_raw": "3",
+      "native_original_birth_wait": null,
+      "birth_wait_limit": "The reused338 original_normal_false_birth receipt has no wait/getPre field. XML Pre is source metadata, not substituted as a native birth readback or current remaining_wait.",
+      "card_source": {
+        "member": "assets/config/CardBaseInfo.xml",
+        "node_path": "/CardRoot[1]/Card[111]"
+      },
+      "roster_pointer": "/cards/259",
+      "skills": [
+        {
+          "ordered_birth_index": 2,
+          "SkillID": 3394,
+          "complete_original_enriched_row": {
+            "id": "3394",
+            "attributes": {
+              "ID": "3394",
+              "Name": "",
+              "Description": "",
+              "Summon": "",
+              "Condition": "",
+              "ConditionStar": "",
+              "Effect": "",
+              "EffectA": "",
+              "NE": "血轮",
+              "Prototype": "43"
+            },
+            "children": [
+              {
+                "tag": "param1",
+                "attributes": {
+                  "Value": "200"
+                }
+              },
+              {
+                "tag": "param2",
+                "attributes": {
+                  "Value": "0"
+                }
+              },
+              {
+                "tag": "param3",
+                "attributes": {
+                  "Value": "1"
+                }
+              },
+              {
+                "tag": "param4",
+                "attributes": {
+                  "Value": "5"
+                }
+              },
+              {
+                "tag": "param5",
+                "attributes": {
+                  "Value": "1"
+                }
+              }
+            ],
+            "source": {
+              "member": "assets/config/CardSkill.xml",
+              "node_path": "/SkillRoot[1]/Skill[3265]"
+            },
+            "prototype": "43",
+            "params": {
+              "param1": "200",
+              "param2": "0",
+              "param3": "1",
+              "param4": "5",
+              "param5": "1"
+            },
+            "native_binding": {
+              "status": "native_constructor_identified",
+              "scope": "packaged_not_live",
+              "class": "ActiveSkillPowerup",
+              "family": "active_class",
+              "priority": 0,
+              "constructor_address": "0x9ea27c",
+              "constructor_sha256": "d47e599d68585308eca9562485b6261e2403ac29efbb0011033d5ed0c884f680",
+              "source_id": "evidence:native-mechanics-google-0433-20261031"
+            },
+            "hidden_text_fields": true,
+            "execution": {
+              "status": "uncompiled",
+              "effect": null,
+              "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+            },
+            "priority": 0
+          },
+          "target_kind": "samePlayer field count",
+          "can_select_Han_condition": "originalHan must be state2 in samePlayer field at actual target choice; NULL exclude argument does not exclude Han. Need caster source gates and Condition; if more eligible field occurrences than requested count, actual tape selection may miss Han.",
+          "requested_target_count": 5,
+          "amount": {
+            "basis": "flat",
+            "configured_magnitude": 200,
+            "per_target_source_formula": "FCVTZS_W32(SCVTF_F32(param1)); then positive hpMaxChange current+max"
+          },
+          "Summon_raw": "",
+          "Condition_raw": "",
+          "ConditionStar_raw": "",
+          "frequency": "ordinary P43 active slot on qualified own skillphase; not guaranteed to reach the critical window"
+        }
+      ],
+      "ownership_or_equipment_server_legal": null
+    },
+    {
+      "instance": "card262",
+      "CardID": 45,
+      "name_raw": "鲁肃",
+      "level": 60,
+      "stars": 5,
+      "original_gear_unchanged": {
+        "bless": 418,
+        "inscription": 2221,
+        "rune": 0,
+        "skin": 0
+      },
+      "complete_original_birth_ordered_skills_unchanged": [
+        {
+          "skill_id": 1428,
+          "prototype": 43,
+          "priority": 0
+        },
+        {
+          "skill_id": 1433,
+          "prototype": 7,
+          "priority": 0
+        },
+        {
+          "skill_id": 1438,
+          "prototype": 98,
+          "priority": 0
+        },
+        {
+          "skill_id": 2221,
+          "prototype": 344,
+          "priority": 0
+        }
+      ],
+      "CardBaseInfo_Pre_raw": "1",
+      "native_original_birth_wait": null,
+      "birth_wait_limit": "The reused338 original_normal_false_birth receipt has no wait/getPre field. XML Pre is source metadata, not substituted as a native birth readback or current remaining_wait.",
+      "card_source": {
+        "member": "assets/config/CardBaseInfo.xml",
+        "node_path": "/CardRoot[1]/Card[45]"
+      },
+      "roster_pointer": "/cards/261",
+      "skills": [
+        {
+          "ordered_birth_index": 0,
+          "SkillID": 1428,
+          "complete_original_enriched_row": {
+            "id": "1428",
+            "attributes": {
+              "ID": "1428",
+              "Name": "好施5",
+              "Description": "[ {cg color='073213012'}主动{/cg} ]每回合增加全体己方卡牌{cg color='253237012'}400{/cg}点生命上限",
+              "Summon": "",
+              "Condition": "",
+              "ConditionStar": "",
+              "Effect": "",
+              "EffectA": "",
+              "NE": "好施",
+              "Prototype": "43"
+            },
+            "children": [
+              {
+                "tag": "param1",
+                "attributes": {
+                  "Value": "400"
+                }
+              },
+              {
+                "tag": "param2",
+                "attributes": {
+                  "Value": "0"
+                }
+              },
+              {
+                "tag": "param3",
+                "attributes": {
+                  "Value": "1"
+                }
+              },
+              {
+                "tag": "param4",
+                "attributes": {
+                  "Value": "5"
+                }
+              },
+              {
+                "tag": "param5",
+                "attributes": {
+                  "Value": "1"
+                }
+              }
+            ],
+            "source": {
+              "member": "assets/config/CardSkill.xml",
+              "node_path": "/SkillRoot[1]/Skill[1428]"
+            },
+            "prototype": "43",
+            "params": {
+              "param1": "400",
+              "param2": "0",
+              "param3": "1",
+              "param4": "5",
+              "param5": "1"
+            },
+            "native_binding": {
+              "status": "native_constructor_identified",
+              "scope": "packaged_not_live",
+              "class": "ActiveSkillPowerup",
+              "family": "active_class",
+              "priority": 0,
+              "constructor_address": "0x9ea27c",
+              "constructor_sha256": "d47e599d68585308eca9562485b6261e2403ac29efbb0011033d5ed0c884f680",
+              "source_id": "evidence:native-mechanics-google-0433-20261031"
+            },
+            "hidden_text_fields": false,
+            "execution": {
+              "status": "uncompiled",
+              "effect": null,
+              "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+            },
+            "priority": 0
+          },
+          "target_kind": "samePlayer field count",
+          "can_select_Han_condition": "originalHan must be state2 in samePlayer field at actual target choice; NULL exclude argument does not exclude Han. Need caster source gates and Condition; if more eligible field occurrences than requested count, actual tape selection may miss Han.",
+          "requested_target_count": 5,
+          "amount": {
+            "basis": "flat",
+            "configured_magnitude": 400,
+            "per_target_source_formula": "FCVTZS_W32(SCVTF_F32(param1)); then positive hpMaxChange current+max"
+          },
+          "Summon_raw": "",
+          "Condition_raw": "",
+          "ConditionStar_raw": "",
+          "frequency": "ordinary P43 active slot on qualified own skillphase; not guaranteed to reach the critical window"
+        }
+      ],
+      "ownership_or_equipment_server_legal": null
+    }
+  ],
+  "excluded_self_only_HP_SkillIDs": [
+    170,
+    391,
+    848,
+    849,
+    850,
+    851,
+    852,
+    1239,
+    1241,
+    1268,
+    1562,
+    1564,
+    2240,
+    2320,
+    2324,
+    2369,
+    2370,
+    2373,
+    3256
+  ],
+  "selection_not_battle_ranking": "Source-role exemplars: unconditional count5 repeated (1428/3394), entry one-shot (1631), count2 (1474/2368), count1 (2364/2365), conditioned group (1600/1680). No damage ranking or chosen lineup.",
+  "minimal_source_caveats": [
+    "Every eligible retained P43 here has flat p2=0; no current held highestAT or percentHP-to-other source was found in this exact42ID pool.",
+    "Field count5 can include Han only while he is state2; count1/2 with more eligible field cards is not guaranteed. Adding support changes capacity/entry and tape consumption.",
+    "Condition a31 and compound a11,a12,a13,a14 are retained raw; shared original predicate must qualify. Compound grammar is not replaced by guessed OR/AND.",
+    "Ordinary caster magic gates and Summon queue routes differ. Pre alone does not fix first cast/UI; full original gear and all other skills can affect values and timing.",
+    "Original5857025 requests50% target maxHP: growing maxHP can also increase later incoming. hpMaxChange is not receiveHeal, and resetAttribute(false) can reset maxHP to base.",
+    "No new Card14 constructed, gear changed, native engine/helper run, account action or HP-transfer epoch. All rawUnknowns preserved."
+  ],
+  "critical_window_conditional_arithmetic": {
+    "observed_Han_after_reflect": 264,
+    "next_observed_magic_request": 1250,
+    "if_same_all_other_writers_incoming_targets_timing_and_qualifications_and_HP_change_lands_before_hit": {
+      "extra_current_HP_strictly_above_zero_min_integer": 987,
+      "derivation": "264 + g -1250 >0 => g>=987"
+    },
+    "not_a_natural_battle_prediction": "This counterfactual single-gap inequality does not say any supportamount>=987 will saveHan. Extra card/auras changeAT, reflection, maxHP-half-hit, positions, queues, tape and death timing.",
+    "halfmax_cost": "If a later original7025 still hitsHan under its original source rules, added maxHP also raises its 50% request. No net survival or40round guarantee."
+  },
+  "native_original_birth_wait_policy": "Unknown for these reused source rows; raw XML Pre retained separately. Do not backsolve from current remaining_wait.",
+  "operations": {
+    "native": 0,
+    "tests": 0,
+    "VM": 0,
+    "ELF": 0,
+    "account": 0,
+    "CU": 0,
+    "formal_writes": 0,
+    "Git": 0
+  },
+  "certified_server_score_and_legal_loadout": null
+}

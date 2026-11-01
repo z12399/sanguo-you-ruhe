@@ -1,0 +1,96 @@
+{
+  "kind": "root_single_original_JiaXu_support_whole_card_preregistration",
+  "at_utc": "2026-11-01T15:58:26.663987+00:00",
+  "base_commit": "ff4533a77330388559688d05e6d56cd801a5ff8a",
+  "author_handoff": {
+    "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/handoff002.public.json",
+    "bytes": 4838,
+    "sha256": "c5a1acbe635e9dc59bc5fe5fd5a4d5904deea9dc30ce7017b9b765c19b3ab576"
+  },
+  "scenario": {
+    "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/triplet-scenario001.json",
+    "bytes": 10932,
+    "sha256": "1d6e77e689fbd97a5f07af7630b3f1f70c06597af052d9442f8594ebd3fa51a6"
+  },
+  "prediction": {
+    "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/prediction002.public.json",
+    "bytes": 24410,
+    "sha256": "c86893a3f7a3bac939bc6fa4227d99ea854a4eea97792ef9af31f72965b834b8"
+  },
+  "author_manifest": {
+    "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/manifest002.public.json",
+    "bytes": 11897,
+    "sha256": "add0687cf9cb5243a55e1bd5241bff5ac19615120e1278a4d3609c9275839a63"
+  },
+  "exact_pure_request": {
+    "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/composed-request001.public.json",
+    "bytes": 35484,
+    "sha256": "61b2a8b237b41f64474a44c4afa96a51ae9c6fd9470631546d28b6ac45fbf8b8"
+  },
+  "observer_coverage": {
+    "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/observer-coverage001.public.json",
+    "bytes": 2498,
+    "sha256": "61b49e2c1a535727566be6e9ad8e7939d4ad129a1e802dca71a1a171bcae7002"
+  },
+  "source_prerequisites_review": {
+    "file": "outputs/boss-prototype43-and-HP-prerequisites-independent-20261101/handoff002.public.json",
+    "bytes": 2073,
+    "sha256": "d0ac565eca6014fffb789bc31a8d24ee943ed84dd8a9d8eb4abf069522428a68"
+  },
+  "binding": {
+    "file": "models/boss-rotation-cli-binding-v6.json",
+    "bytes": 26352,
+    "sha256": "a8f9da0e8bcf7072f0a09669e3903320982e6fe5d33e7ae4bb45b424422fcfd2"
+  },
+  "source_pin_counts": [
+    35,
+    105
+  ],
+  "root_read_all_S0_through_S12_and_counterfactual": true,
+  "root_exact_fresh_compose_match": true,
+  "final_narrow_prerun_peer": "pending; exact peer reviewed artifact required before execution",
+  "cost": 64,
+  "original_birth_skills": 17,
+  "fixed_order": [
+    "card76",
+    "card54",
+    "card104"
+  ],
+  "main": 1,
+  "whole_cold_CP": 1,
+  "maximum_native_ends": 2,
+  "budgets": {
+    "wall_seconds": 600,
+    "microsteps": 20000,
+    "events": 200000,
+    "checkpoint_replays": 1
+  },
+  "no_new_observer_or_effect_code": true,
+  "source_understanding": "P43 field+1400 is current/max simultaneously, not heal or HPBase; with one unchanged50%max hit the conditional net is700, not1400. P61 target/roll differs and per-recipient amount uses current caster stored+temp AT. Actual recipients/entry/turn/HP/damage not predicted.",
+  "measurement": "Exact original1631/2053 frames, HP/max/base endpoints/stores, before/after7025, Han reflection vs later magic, sameHanD1 -> true-opposite kingC1 -> sameHanD2. All whole-card side effects retained. Missing a17/findOpposite/slot68/allATwrites are uniquely source-reconstructed or Unknown; no magnitude-only matching.",
+  "native_request_locator_policy": "Author compose_file already pins original scenario_file; root service.prepare lacks that metadata. Root validates exact original locator and canonical entire remaining request. NormalCLI copies exact scenario to result/scenario.json and recomposes with that saved locator; require exact saved bytes/hash and entire remaining body identical. No other difference allowed.",
+  "allowed_nonruntime_uncommitted_documents": [
+    "docs/native-prototype43-powerup-source.md"
+  ],
+  "allowed_document_scope": "Only this new source manual may be concurrently authored. Runtime140pins, original configuration and frozen scenario/pred remain exact. No other worktree changes allowed.",
+  "unmeasured": {
+    "survival": null,
+    "first_entry": null,
+    "D1_C1_D2": null,
+    "D_t": null,
+    "server_points": null,
+    "player_legal": null
+  },
+  "failure_or_negative_policy": "One input only; retain raw/journal/partial/failure and stop on execution/CP failure; no rescue writes, reorder, reseed, gear/HP/counter/position change or retry for no-trigger/early death.",
+  "actions_started_here": {
+    "native": 0,
+    "VM": 0,
+    "ELF": 0,
+    "login": 0,
+    "ADB": 0,
+    "CU": 0,
+    "live": 0,
+    "gear_changes": 0,
+    "real_money": 0
+  }
+}

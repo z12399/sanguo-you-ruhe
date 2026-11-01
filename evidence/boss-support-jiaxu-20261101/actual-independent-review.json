@@ -1,0 +1,253 @@
+{
+  "kind": "fresh_direct_JiaXu_triplet_actual_independent_judgment",
+  "status": "PASS_BOUNDED_ACTUAL_D1_AND_C1_D2_ABSENT",
+  "core": {
+    "file": "outputs/guild1100-support-jiaxu-actual-peer-20261101/core-review001.public.json",
+    "bytes": 15285,
+    "sha256": "c6deea66e46411313a2400e0a04b91829f6f51c33fc8a95a42e9ee15ec518ff6"
+  },
+  "chain": {
+    "file": "outputs/guild1100-support-jiaxu-actual-peer-20261101/chain-review001.public.json",
+    "bytes": 17110,
+    "sha256": "2bfaa40c6485eb5a787929b4f439e52cab3058590d6fc19e01ef50f7d6159407"
+  },
+  "HP": {
+    "file": "outputs/guild1100-support-jiaxu-actual-peer-20261101/p61-trace/hp-review001.public.json",
+    "bytes": 28428,
+    "sha256": "4354880658de7bf82443897cd67ee0c311d693832333ee1450dc18ac8b9369aa"
+  },
+  "checks_by_batch": {
+    "input_CP_journal_metrics": 1990,
+    "lifecycle_feedback_sideeffects": 1094,
+    "HP_target_frame_store_trace": 235
+  },
+  "failures": [],
+  "independence": "Parent directly read full originalraw and froze own core/chain before authoractual worker/conclusion. A later author message with its same totals arrived only after these results. Child saw parent provisional Hanchain and discloses nonblind exposure; it independently recomputed HPcalls/stores and did not read authoractualprocessing. Source/prereg naturally known.",
+  "summary": "原1631＋2053使Han跨過舊magic窗，源唯一重建的一次sameHan C1成立；下一原7025在D2前殺死Han。是有限D1＋C1，不是完整循環或穩態。",
+  "whole_saved_CP": {
+    "main_ends": 1,
+    "CP_ends": 1,
+    "exec_each": 261,
+    "full_views_each": 262,
+    "events_each": 589,
+    "journal_lines": 1581,
+    "gzip_all_bytes_equal": true,
+    "all_eight_semantics_equal": true,
+    "all_original_decoder_streams_equal": true,
+    "all_guest_memory_compared": false
+  },
+  "inputs": "cost64/card76-card54-card104；原3Card14/gear/17出生技能與140pins核。frozencompose已有source scenario_file、actual改保存scenario_file，兩ref各exact，除locator外canonical全逐值同。",
+  "P43_1631": {
+    "exec_entry": 95,
+    "UI": 5,
+    "step": 68,
+    "recipient_APIs": [
+      96,
+      99,
+      102
+    ],
+    "each_current_and_max_gain": 1400,
+    "total_current_gain": 4200,
+    "HPBase_unchanged": true,
+    "not_receiveHeal": true
+  },
+  "P61_2053": {
+    "execs": 6,
+    "receiveHeal_APIs": 5,
+    "requested_total": 3180,
+    "actual_HP_gain": 3158,
+    "unconverted_to_HP": 22,
+    "pure_overheal": null,
+    "wound_reduction": null,
+    "Han_API": 298,
+    "Han_HPstore": 299,
+    "Han_heal": 636,
+    "HanHP": [
+      964,
+      1600
+    ],
+    "raw_W0_is_not_heal_amount": true
+  },
+  "Han_actual_chain": [
+    {
+      "event": "first7025",
+      "BASE": 177,
+      "maxHP": 7950,
+      "request": 3975,
+      "HP": [
+        7950,
+        3975
+      ]
+    },
+    {
+      "event": "bossnormal",
+      "BASE": 185,
+      "request": 1500,
+      "HP": [
+        3975,
+        2475
+      ]
+    },
+    {
+      "event": "reflect2499",
+      "BASE": 232,
+      "request": 1511,
+      "HP": [
+        2475,
+        964
+      ]
+    },
+    {
+      "event": "heal2053",
+      "API": 298,
+      "request": 636,
+      "HP": [
+        964,
+        1600
+      ]
+    },
+    {
+      "event": "latermagic",
+      "BASE": 319,
+      "request": 1250,
+      "HP": [
+        1600,
+        350
+      ]
+    },
+    {
+      "event": "trueHan_copy_C1",
+      "skill_entry": 332,
+      "API": 333,
+      "boss_stored_AT": [
+        1350,
+        1511
+      ],
+      "Han_still_alive_HP": 350
+    },
+    {
+      "event": "next7025_firstbreak",
+      "BASE": 338,
+      "request": 3975,
+      "available_HP_return": 350,
+      "HP": [
+        350,
+        -3625
+      ],
+      "dieCard": 340,
+      "grave": 349
+    }
+  ],
+  "D1": {
+    "entry": 209,
+    "AT_APIs": [
+      212,
+      214
+    ],
+    "amount": 150,
+    "source_a17_contract_only": true
+  },
+  "C1": {
+    "skill_entry": 332,
+    "ATto_API": 333,
+    "UI": 7,
+    "step": 166,
+    "original_source_Han": "guest-card-0001",
+    "boss_storedAT": [
+      1350,
+      1511
+    ],
+    "boss_temporaryAT": 0,
+    "source_reconstruction": "FindOpposite return unhooked. Unique originalHan state2 position0 remains stable before/aftercall, otheroriginals positions1/2. Exact P64 method frame/API with actual higherHanAT corroborates selected source; not amount match alone."
+  },
+  "D2": null,
+  "primary": {
+    "BASE_calls": 14,
+    "known_available_HP_candidate": 9341,
+    "positive_returns": 9341,
+    "HP_increases": [],
+    "interval_net_not_definition_of_damage": 9341,
+    "D_t": [
+      {
+        "UI": 0,
+        "increment": 0,
+        "cumulative": 0
+      },
+      {
+        "UI": 1,
+        "increment": 0,
+        "cumulative": 0
+      },
+      {
+        "UI": 2,
+        "increment": 0,
+        "cumulative": 0
+      },
+      {
+        "UI": 3,
+        "increment": 0,
+        "cumulative": 0
+      },
+      {
+        "UI": 4,
+        "increment": 0,
+        "cumulative": 0
+      },
+      {
+        "UI": 5,
+        "increment": 0,
+        "cumulative": 0
+      },
+      {
+        "UI": 6,
+        "increment": 0,
+        "cumulative": 0
+      },
+      {
+        "UI": 7,
+        "increment": 5732,
+        "cumulative": 5732
+      },
+      {
+        "UI": 8,
+        "increment": 2503,
+        "cumulative": 8235
+      },
+      {
+        "UI": 9,
+        "increment": 553,
+        "cumulative": 8788
+      },
+      {
+        "UI": 10,
+        "increment": 553,
+        "cumulative": 9341
+      }
+    ],
+    "unbonused100_hypothesis": [
+      85,
+      93
+    ],
+    "certified_gross": null,
+    "server_score": null
+  },
+  "enemy_wall_interval_net_separate": 8058,
+  "observability": "C1 findOpposite/a17/slot68/selector與所有中間AT/positionwriter未直接tap，僅原handler源契約與stable actor/位置/真APIframe唯一重建。每view card-N重新join自身metadata/fullcard與stable guest，不跨view套初始alias。maxHP非直接storetap、wound+138未tap；外Strategy1仍source-supported而非直接真frame。",
+  "wholecard_sideeffects": "P10六exec及真query/queue/damage全raw保留；1616/P332四個真frame/type6 API另列，birthmetadata非動態全集。下游wallDamage精確LR可源定位execCardDamageTemp，但不能據此排他綁定P10或mode2 producer；其排他歸因Unknown。",
+  "scope": "只本唯一固定場；C11/125、條件3/14、正式0/14、A-H0/8不升，不是單技能收益/最佳隊或另一場建議。",
+  "new_VM_ELF_native_account_CU_formal_Git": 0,
+  "successor": {
+    "parent": {
+      "file": "outputs/guild1100-support-jiaxu-actual-peer-20261101/review001.public.json",
+      "bytes": 6521,
+      "sha256": "1c9c4cc9a2ee59a0f1afbdb09b5990f63ff26c454e99faabc37edd192e541e7c"
+    },
+    "post_result_mutual_check": {
+      "file": "outputs/guild1100-support-jiaxu-actual-peer-20261101/post-mutual-check001.public.json",
+      "bytes": 3682,
+      "sha256": "9cd7d70004b0677f8b3def02905200fd8afc18c748b07cc7945fabccb7802e1b"
+    },
+    "change": "追加完成自驗後作者一致性與P10下游方法/7025內部分支的來源精確界限，不改三批檢核或端點數值。"
+  },
+  "percent_internal_branch_precision": "7025 originalpercentAPI W1=50 and maxHP7950 yields BASErequest3975, source-compatible with halfmax. The normal observer does not directly tap card+0x1c override, so no claim of directly observing internal arithmetic branch. MaxHP cost endpoints and fatal debit remain measured."
+}

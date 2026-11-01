@@ -1,0 +1,446 @@
+{
+  "kind": "Guild1100_Han_Sun_JiaXu_single_support_prerun_prediction",
+  "status": "SOURCE_ONLY_FROZEN_NOT_EXECUTED_NOT_AUTHORIZATION",
+  "created_at_utc": "2026-11-01T15:53:29.706148+00:00",
+  "base_commit": "ff4533a77330388559688d05e6d56cd801a5ff8a",
+  "purpose": "來源支持的最小第三卡支援測試：能否跨過原Han存活窗口，形成sameHanD1→真對位王C1→sameHanD2；不盲排、不保證救活或王傷增加。",
+  "scenario": {
+    "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/triplet-scenario001.json",
+    "bytes": 10932,
+    "sha256": "1d6e77e689fbd97a5f07af7630b3f1f70c06597af052d9442f8594ebd3fa51a6"
+  },
+  "owned_input": {
+    "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/owned-triplet001.public.json",
+    "bytes": 12172,
+    "sha256": "bb91428cdd41a41950511e68a1478cdd5d3e2079b8f4a974eae51b0342d5dcaf"
+  },
+  "selected_source_definitions": {
+    "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/selected-source-definitions001.public.json",
+    "bytes": 56926,
+    "sha256": "0631547284bc074680c352b9872e7529e31c09e0ebe40b588a5830026c3fa8f9"
+  },
+  "fixed_order": [
+    "card76",
+    "card54",
+    "card104"
+  ],
+  "cost": 64,
+  "complete_birth_skill_count": 17,
+  "baseline_scenario": {
+    "file": "outputs/guild1100-attack-feedback-root-20261101/pair-native001/scenario.json",
+    "bytes": 10768,
+    "sha256": "e90e2745e111e6833b1d1cd1f269120c9722108fb493101a5aee21d8098b3a12"
+  },
+  "baseline_prediction": {
+    "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/prediction002.public.json",
+    "bytes": 19176,
+    "sha256": "e9eec992d0db24daec441020480f3f8ef5649ffc7f834365526c729eebaa1bb7"
+  },
+  "baseline_result": {
+    "file": "models/guild-boss1100-attack-feedback-mechanism-case-20261101-v1.json",
+    "bytes": 8747,
+    "sha256": "2cd422e0afd5eca0d6b155ad70d6eb74640a89ba911af929a7e9a7c17a61d362"
+  },
+  "exact_changed_paths": [
+    "/attribution/constraints/note",
+    "/constraints/max_lineup_size",
+    "/excluded_fields/card_u16_0x3a/down",
+    "/lineup",
+    "/scenario_id"
+  ],
+  "source_semantics_not_native_observation": true,
+  "identities": {
+    "Han": "original down input ordinal0,Card66/anonymousuid76; pointer+lifecycle",
+    "Sun": "original down input ordinal1,Card17/anonymousuid54",
+    "JiaXu": "original down input ordinal2,Card49/anonymousuid104",
+    "boss": "original up input ordinal0,Card585 primary; same original pointer/lifecycle"
+  },
+  "branches": [
+    {
+      "id": "S0-fixed-input",
+      "prediction": "唯一新情境為[card76,card54,card104]原全卡cost64；除了scenario_id、三卡陣容、down0x3a第三個來源0、size3與constraints說明，敵585全部七技、雙BP、response tuple、tape、八short時鐘、Auto空commands、native80與原budget均逐值相同。size3/order是情境假設，input ordinal不是field position。",
+      "expected_checks": [
+        "source whitelist accepts unchanged approved attribution refs",
+        "all three complete Card14 and birth vectors match frozen owned records",
+        "Pure validators may import native_* Python class definitions; no VM/native constructor or ELF open is permitted."
+      ],
+      "sources": [
+        {
+          "file": "outputs/guild1100-attack-feedback-root-20261101/pair-native001/scenario.json",
+          "bytes": 10768,
+          "sha256": "e90e2745e111e6833b1d1cd1f269120c9722108fb493101a5aee21d8098b3a12"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/owned-triplet001.public.json",
+          "bytes": 12172,
+          "sha256": "bb91428cdd41a41950511e68a1478cdd5d3e2079b8f4a974eae51b0342d5dcaf"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/selected-source-definitions001.public.json",
+          "bytes": 56926,
+          "sha256": "0631547284bc074680c352b9872e7529e31c09e0ebe40b588a5830026c3fa8f9"
+        }
+      ]
+    },
+    {
+      "id": "S1-entry-and-summon",
+      "prediction": "先依原生命週期綁三個original down Card與original585，讀實際draw/wait/basewait、每次state/卡內position與field容器index。Card49 Pre2是XMLmetadata，不能推出當次UI入場。1631 Summon1透過原onGotoField的ActiveSkill+15分支queue；不將普通phase排程與Summon視為同一事件。若賈詡在韓當之前入場，或入場時韓當未在state2，不能把後來在場當成曾獲1631。",
+      "false_or_unknown": "沒有觀測到1631有效HP寫入，就依trace保留未觸發/未選/上游skip/不足觀測，不強行補場。",
+      "sources": [
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/9ddfa4.txt",
+          "bytes": 3639,
+          "sha256": "2df97b329e01ca770e20e3b611704944abf0efe1d485654562af0619d1a71c29"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/9d8bd8.txt",
+          "bytes": 1043,
+          "sha256": "41875009b61df253ccbd8592bbf3ba691c9addce060e21d27f0da5c9eb7e9a58"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/9d83a4.txt",
+          "bytes": 1379,
+          "sha256": "973ecf1faf933626dccb837f8f6110d24dd59dfb8a9fdb5602abd925ee6b7eef"
+        }
+      ]
+    },
+    {
+      "id": "S2-P43-selected-HP",
+      "prediction": "1631[1400,0,1,5,1]先原checkSkillCondition，flat F32→FCVTZS1400，不以recipient/casterHP做比例。p3=1走HP；p5=1呼同ownerPlayer chooseCardsInField(5,NULL)，僅state2，NULL不排施者，非最高AT/最高HP選取。原NULL且容器數<=5快路回getAllCardsInField；其餘走原generic選取。對每個真recipient呼hpMaxChange(+1400)；正值ADDW同時改maxHP+8c及currentHP+84，不是receiveHeal，不套wound治療乘數。",
+      "measurement": "保同original1631 exec/caller、每筆hpMaxChange API target/request/before-after/HPstore與同時maxHP；不只看面板淨差。原source端點能證明selected語義，本場自然recipients/時間仍Unknown。",
+      "sources": [
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/9ea2cc.txt",
+          "bytes": 15067,
+          "sha256": "7be3925e37db7257b2444d5cdce6e6551ee5833c8ed09db2c9ba539847dfdfbe"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/a0ce3c.txt",
+          "bytes": 7638,
+          "sha256": "b3fed2412342e9da538077b4472997e453f1caf0cd110c37214b483fc68530d5"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/a0d0bc.txt",
+          "bytes": 3105,
+          "sha256": "1420966733810306b7e92e5293b623feb773f10d7e0794fdfac4d231ceee17de"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/9de94c.txt",
+          "bytes": 1156,
+          "sha256": "2bade61bb36f5b5bc68c58cd8f1c9d4e5ca351f4856d2cef1ed649b403c665c3"
+        }
+      ]
+    },
+    {
+      "id": "S3-P61-gates-selection",
+      "prediction": "原銘文2053/P61是ActiveSkillMultiHealEx9ee2ec，六參[600,3,100,0,10000,8]。p3=100仍先呼getRandomValue(100,1)，不因100跳過RNG；甚至全滿HP、後來無eligible前已消耗此gate。然後chooseCardsHpNotFull(3,NULL)：同ownerPlayer state2且currentHP<maxHP、可含自己；無highest/lowestHP排序、NULL不排caster。此selector沒有P43 count全選快路，經generic chooseCards依候選抽取而消耗RNG（正count直到全取/數足），回選依卡內position排序。名單非空後才checkSkillCondition；原Condition與ConditionStar空仍不冒稱每個自然caller必走到這裡。",
+      "measurement": "逐原2053 exec、owner/noMagic上游可達、counter、API和實際目標；同tape不宣稱同randomPosition或與兩卡場同RNG消耗，沒有直接selector返回hook時只能由唯一源閉合還原名單，否則Unknown。",
+      "sources": [
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/9ee2ec.txt",
+          "bytes": 11161,
+          "sha256": "587de579629514aec31dfabcfb244b77c5c847f8e222ed71634ac52ba1e7f47b"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/a0dfc0.txt",
+          "bytes": 7501,
+          "sha256": "67bc08aa47e5a7e6ba55e873368589dd9c289e1e83e5af70e6abf4b76577caea"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/a0ccac.txt",
+          "bytes": 5095,
+          "sha256": "662f43e9baa6751d7cb0d1bafe5ea7833ecded15989f8d2b1c38f1550f9daf1b"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/9e450c.txt",
+          "bytes": 13342,
+          "sha256": "4b259dad1477e0fb7fc498e5b721adca4ab00c6adf48dc5509329ea7f8bbe519"
+        }
+      ]
+    },
+    {
+      "id": "S4-P61-request-versus-actual",
+      "prediction": "2053 p4=0，每個真recipient重新讀原caster賈詡getAttack=ADDW(storedAT,oneTurnAT)，q=FCVTZS32(FADD32(FMUL32(FDIV32(SCVTF32(8),F32(100)),SCVTF32(casterAT)),SCVTF32(600)))，呼receiveHeal(q)。不是getAttackBase或recipientAT；p5=10000只在另percentHP分支，不能拿來cap當前flat+AT分支。receiveHeal負q或current>=max不寫；其餘依recipientwound的F32百分比/非負clamp，ADDW後min(current,max)。請求、實際HP增量、溢出、是否正好在窗口均分列。",
+      "false_or_unknown": "未選Han、Han未field/死亡、cast太早溢出、cast太晚、被上游略過或wound降低都不能稱救活；未hookwound原值且有多種解時，實療端點可保留但專屬歸因Unknown。",
+      "sources": [
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/9ee2ec.txt",
+          "bytes": 11161,
+          "sha256": "587de579629514aec31dfabcfb244b77c5c847f8e222ed71634ac52ba1e7f47b"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/9db25c.txt",
+          "bytes": 168,
+          "sha256": "4d2db5e34387e28f46b118ccd39945d1accef4f21d967f73d5250c82282df3b9"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/9dd3a8.txt",
+          "bytes": 1110,
+          "sha256": "0007e3c28bb3e7ff37a4be66d9695c270d61dcd771419dbf4fd0c970d8357a02"
+        }
+      ]
+    },
+    {
+      "id": "S5-sameHan-D1",
+      "prediction": "從完整trace首次originalHan2971正轉移開始，須同originalboss來源與負magicquery(NULL,-1,85,false)true、source條件counter>1和a17同Player孫權Card17state2。target(this boss)+a4是target本身，修正舊預測sourcecard+a4用語。成功condition可仍只attackChange(0)；真正q>0才D1。沿用原P85F32/上限100000算式並保stored與temporary分開，記每個writer，不把新增1626或其他攻擊/光環當2971。",
+      "missing": "a17實際返回未直接hook；只能唯一source重建，否則該clauseUnknown，不用amount巧合替代。",
+      "sources": [
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/prediction002.public.json",
+          "bytes": 19176,
+          "sha256": "e9eec992d0db24daec441020480f3f8ef5649ffc7f834365526c729eebaa1bb7"
+        }
+      ]
+    },
+    {
+      "id": "S6-reflect-and-magic-window",
+      "prediction": "對D1之後韓當每筆普通命中王，鏈接同normal frame→原2499/P205 onTrigger/exec→同Han divine/BASE及HPstores。+68來源是actual normal incoming，既未直接hookslot68也沒有all-slotwriters，不以ATpanel替代；只在唯一源重建時給selected反彈歸因。並另記王normal、7025依當次recipient maxHP半值、aura/2046、2053heal、1631max/current寫入，以及其後magic dispatch；神聖反彈與後續magic致死不能混作一筆。",
+      "comparison": "舊場反彈1511後264仍活，後1250 magic才死僅作已發生參考；新場不預填1511/1250或HP，最外Strategy1若未真frame仍限來源相容歸因。",
+      "sources": [
+        {
+          "file": "models/guild-boss1100-attack-feedback-mechanism-case-20261101-v1.json",
+          "bytes": 8747,
+          "sha256": "2cd422e0afd5eca0d6b155ad70d6eb74640a89ba911af929a7e9a7c17a61d362"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/prediction002.public.json",
+          "bytes": 19176,
+          "sha256": "e9eec992d0db24daec441020480f3f8ef5649ffc7f834365526c729eebaa1bb7"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/9e797c.txt",
+          "bytes": 11985,
+          "sha256": "95e4d4e63dcd35721191427cf5c88bc889e32d082dfba64551d270af27f429d9"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/9de94c.txt",
+          "bytes": 1156,
+          "sha256": "2bade61bb36f5b5bc68c58cd8f1c9d4e5ca351f4856d2cef1ed649b403c665c3"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/9dd3a8.txt",
+          "bytes": 1110,
+          "sha256": "0007e3c28bb3e7ff37a4be66d9695c270d61dcd771419dbf4fd0c970d8357a02"
+        }
+      ]
+    },
+    {
+      "id": "S7-true-opposite-C1",
+      "prediction": "在D1後找第一個原boss7024的有效正copy，必須實際findOppositeCard是同originalHan state2且其getAttack>bossgetAttack。Cardordinal0、field容器index0或HP較高都不證真對位。原[100,0,99999,0]還消耗100%RNG；只按實際重讀Htotal與ATBase cap，attackChangeTo寫stored，不先扣bossoneTurn，因此copy後total不必等HanAT。",
+      "false": "若Sun/JiaXu是對位來源，只記別的copy，不稱Hanfeedback；沒有copy/早死/條件閉合則第一斷點照存。",
+      "missing": "findOpposite與中間allATwrites未直接hook；沒有唯一源重建則exclusive HanC1Unknown。",
+      "sources": [
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/prediction002.public.json",
+          "bytes": 19176,
+          "sha256": "e9eec992d0db24daec441020480f3f8ef5649ffc7f834365526c729eebaa1bb7"
+        }
+      ]
+    },
+    {
+      "id": "S8-sameHan-D2-and-first-break",
+      "prediction": "C1後找下一個同originalHan2971正q且Sun仍field的D2，保全部中間ATwriters、HPwriters、deaths、skillgates。D1→真C1→sameHanD2才是一條有限正資源回饋見證，不外推無限/40UI/最佳王傷。先報第一個必要鏈節失敗/Unknown：入場HP支援未到、a17未滿、D1無正值、反彈/7025/magic窗口死亡、Han非真對位、H<=B或D2未到。",
+      "negative_policy": "若只D1、只有別cardcopy、完全未偷或自然早終，都是有效負結果；不改輸入救場。",
+      "sources": [
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/prediction002.public.json",
+          "bytes": 19176,
+          "sha256": "e9eec992d0db24daec441020480f3f8ef5649ffc7f834365526c729eebaa1bb7"
+        },
+        {
+          "file": "models/guild-boss1100-attack-feedback-mechanism-case-20261101-v1.json",
+          "bytes": 8747,
+          "sha256": "2cd422e0afd5eca0d6b155ad70d6eb74640a89ba911af929a7e9a7c17a61d362"
+        }
+      ]
+    },
+    {
+      "id": "S9-whole-added-card",
+      "prediction": "賈詡1621/P302[1616,1,100,1,0]及其1616/P332[100,100]重傷子技、1626/P10[100,1,2,65,0]、普通攻擊全保留。P302生命週期/攻擊光環与子技觸發分列，P10實際target、負magicgate與其damage/queuedevent分列，不能把整卡對照說成1631或2053單技能收益。P10有配對recipient時源可呼receiveDivineDamage(NULL)；無neighbor走原queuedmode2，本作者未閉合其terminalconsumer，不能預記王本體傷害。",
+      "measurement": "敵牆/敵其他卡與原王HPDebit分域；新增卡改target、position、RNG消耗與敵兵法時機均可能，所有writer完整記錄。",
+      "sources": [
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/a01754.txt",
+          "bytes": 1349,
+          "sha256": "d89823bdefe1e4430883a4e1729b9a4d277cef722fc3ca579bcb0830ce0436f4"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/a017d4.txt",
+          "bytes": 800,
+          "sha256": "b9bc17a2bf088aff9cd34f99123790dfebc2eb1e275e9a8f783bacfa8632c37b"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/a01810.txt",
+          "bytes": 1422,
+          "sha256": "3170876e1d42de8d520397aa5d1f5bf28936b9d0c87e496c6f744a24bd0b3310"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/a01898.txt",
+          "bytes": 1529,
+          "sha256": "a5610fda82108a31e0ff29250ad8d7aae7212661008d3f2eab0acab7cc05e81c"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/a02e28.txt",
+          "bytes": 4947,
+          "sha256": "3133a15037dabc636f4963307830d628fb531229bbbbceecf46625fe2ee3c2a8"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/a02fec.txt",
+          "bytes": 1340,
+          "sha256": "1df4c52032a23319f6aa20d6da6e6ee24d2245767723c615e10fdc3ba578d160"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/9e6ef0.txt",
+          "bytes": 22205,
+          "sha256": "50db1e58e91215ef39c308fff5c5ebe71bb4b7dfbad328ae535b83a067469e0c"
+        },
+        {
+          "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/selected-source-definitions001.public.json",
+          "bytes": 56926,
+          "sha256": "0631547284bc074680c352b9872e7529e31c09e0ebe40b588a5830026c3fa8f9"
+        }
+      ]
+    },
+    {
+      "id": "S10-normal-observer-limits",
+      "prediction": "用既有normalCLI173skill/API原配對、原identities、counter/active/ownerstate、HP/maxHP/ATstored/temp/base、HPstore與perstep views。直接原P43 hpMaxChange及P61 receiveHeal caller/target/HPwrite可辨；原a17/findOpposite/slot68/allATwrites和selectors不加新hook、不借amount相等聲稱直接觀測，只可唯一源重建，否則Unknown。 receiveHeal與hpMaxChange的native_return_signed32原本是null；rawW0不是實療/HP增量return。按同target entry-return HPdelta與原HPstores、排除interleavedwriter；不唯一就Unknown。maxHP只由API before/after/fullviews支持，未新增maxHP-write tap。",
+      "sources": [
+        {
+          "file": "src/sanguo/_guild_boss/observer.py",
+          "bytes": 19787,
+          "sha256": "6ff005f9f9cf3d11a7570589e729bcd174966772d24fd25c1ce72c031ae091e3"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/observer-coverage002.public.json",
+          "bytes": 3728,
+          "sha256": "8e61a131fb0db943bcc0a42097b1bed87bd201d240dc43758edb979cf95d76f1"
+        }
+      ]
+    },
+    {
+      "id": "S11-root-only-execution-and-CP",
+      "prediction": "本交付只normalcheck+prepare，VM0/ELF0。若root在獨審後另授權，只允這唯一完整凍結輸入1main+1wholecoldCP（最多2ends）、原budgets；完整terminal8semantic/readbacks/events/views/curve/gzipbytes比對。任何input/exec/CP failure保原raw/journal/partial後停，不retry/reseed/reorder/改gear/HP/position/counter。未觸發不是改輸入理由。",
+      "execution_authorized_by_this_file": false,
+      "sources": [
+        {
+          "file": "models/boss-rotation-cli-binding-v6.json",
+          "bytes": 26352,
+          "sha256": "a8f9da0e8bcf7072f0a09669e3903320982e6fe5d33e7ae4bb45b424422fcfd2"
+        }
+      ]
+    },
+    {
+      "id": "S12-outcome-and-score",
+      "prediction": "輸出該場原王D(t)已知小計、HP正成長與net分域；不預填傷害/UI/HP/score。cost64三卡場不是cost43兩卡場的單技能收益或最佳隊。只沿用無加成100傷1分假說，servergross/score/bonus與合法性Unknown；條件3/14、正式0/14、完整C11/125與A-H0/8均不因sourcecheck升格。",
+      "sources": [
+        {
+          "file": "models/guild-boss1100-attack-feedback-mechanism-case-20261101-v1.json",
+          "bytes": 8747,
+          "sha256": "2cd422e0afd5eca0d6b155ad70d6eb74640a89ba911af929a7e9a7c17a61d362"
+        }
+      ]
+    }
+  ],
+  "counterfactual_arithmetic_only": {
+    "kind": "conditional_hand_calculation_not_natural_forecast",
+    "premises": [
+      "同一Han確在1631 recipient且在原7025之前獲+1400 current/max",
+      "其餘原兩卡場事件、攻擊、HP/時間與targets完全不變",
+      "無新增中間writer或其他damage/heal差異"
+    ],
+    "extra_max_HP": 1400,
+    "extra_same_half_maxHP_request": 700,
+    "counterfactual_extra_remaining_HP": 700,
+    "old_observed_reflect_after_HP": 264,
+    "counterfactual_reflect_after_HP": 964,
+    "old_later_magic_request": 1250,
+    "counterfactual_still_not_alive": true,
+    "additional_actual_current_HP_gain_needed_to_leave_positive_HP": 287,
+    "interpretation": "這是為何不能把+1400當淨1400的辨識性反例；不是預言本三卡場HP964、傷害1250或會取得>=287實療。需逐原7025/HPreceive/後magic窗口量測。",
+    "sources": [
+      {
+        "file": "models/guild-boss1100-attack-feedback-mechanism-case-20261101-v1.json",
+        "bytes": 8747,
+        "sha256": "2cd422e0afd5eca0d6b155ad70d6eb74640a89ba911af929a7e9a7c17a61d362"
+      },
+      {
+        "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/9de94c.txt",
+        "bytes": 1156,
+        "sha256": "2bade61bb36f5b5bc68c58cd8f1c9d4e5ca351f4856d2cef1ed649b403c665c3"
+      },
+      {
+        "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/source/9e797c.txt",
+        "bytes": 11985,
+        "sha256": "95e4d4e63dcd35721191427cf5c88bc889e32d082dfba64551d270af27f429d9"
+      }
+    ]
+  },
+  "unmeasured": {
+    "first_Han_UI": null,
+    "first_Sun_UI": null,
+    "first_JiaXu_UI": null,
+    "1631_actual_recipients": null,
+    "2053_actual_targets": null,
+    "2053_actual_heal_to_Han": null,
+    "first_D1_UI": null,
+    "first_true_Han_C1_UI": null,
+    "D2_UI": null,
+    "Han_HP_after_reflect": null,
+    "Han_HP_after_magic": null,
+    "feedback_cycles": null,
+    "D_t": null,
+    "primary_damage": null,
+    "terminal_UI": null,
+    "terminal_HP": null,
+    "certified_gross": null,
+    "server_points": null,
+    "conditional_points": null,
+    "server_legality": null
+  },
+  "predeclared_outcomes": [
+    "qualified finite sameHanD1→C1→D2",
+    "D1 only; support misses or late/overflow",
+    "D1 then Han dies beforeC1 orD2",
+    "Sun/JiaXu copy only; notHanfeedback",
+    "a17/counter/opposite/H>B gate unavailable",
+    "no positive drain under frozen natural tape",
+    "first necessary clause insufficiently observed:Unknown"
+  ],
+  "execution_budget_if_later_root_authorized": {
+    "main": 1,
+    "whole_cold_CP": 1,
+    "maximum_native_ends": 2,
+    "budgets": {
+      "wall_seconds": 600,
+      "microsteps": 20000,
+      "events": 200000,
+      "checkpoint_replays": 1
+    },
+    "separate_root_authorization_required": true
+  },
+  "operations": {
+    "native": 0,
+    "VM": 0,
+    "ELF_reads": 0,
+    "network": 0,
+    "live_game": 0,
+    "ADB": 0,
+    "CU": 0,
+    "account_changes": 0,
+    "formal_writes": 0,
+    "Git_writes": 0,
+    "family_increment": 0
+  },
+  "peer_exposure_disclosed": "Received source-bound peer messages, but directly rebuilt Card14/cost/XML/handler/selector/HP/observer claims from original sources. This is author preparation, never independent review; no peer postreview imported or reused.",
+  "supersedes_prediction_source_precision": {
+    "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/prediction001.public.json",
+    "bytes": 23351,
+    "sha256": "56df687a31c0c576c52dfa189b4953008a47acbff0d87366ec04f8248b7afd16"
+  },
+  "source_precision_correction": "S0 corrects class-import vs VM-execution; S10 clarifies receiveHeal/hpMaxChange void/rawW0 versus actual HP stores. No scenario, mechanism formula, budget or forecast changed.",
+  "preserved_author_guard_failure": {
+    "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/helper-failure002.public.json",
+    "bytes": 1975,
+    "sha256": "eff82089781705a426a65e0c5d48a628107a78038d4a0fa7b382d7f5e62e8866"
+  }
+}

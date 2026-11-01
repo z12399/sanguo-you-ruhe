@@ -1,0 +1,585 @@
+{
+  "kind": "source_bound_native_resource_feedback_mechanism_case",
+  "schema_version": 1,
+  "date_actual_Asia_Taipei": "2026-11-02",
+  "created_at_utc": "2026-11-01T16:18:22.934772+00:00",
+  "status": "D1_and_source_unique_C1_observed_D2_absent_next7025_survival_break",
+  "scope": {
+    "platform": "Google international Android0.43.3/102",
+    "manifest": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    "resource": "GuildBossLevelInfo",
+    "config_id": 1100,
+    "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "current_server_equivalence": null
+  },
+  "scenario": {
+    "file": "models/guild-boss1100-jiaxu-support-scenario-20261102-v1.json",
+    "bytes": 10932,
+    "sha256": "1d6e77e689fbd97a5f07af7630b3f1f70c06597af052d9442f8594ebd3fa51a6"
+  },
+  "original_source_prediction": {
+    "file": "models/guild-boss1100-jiaxu-support-prediction-20261101-v1.json",
+    "bytes": 24410,
+    "sha256": "c86893a3f7a3bac939bc6fa4227d99ea854a4eea97792ef9af31f72965b834b8"
+  },
+  "source_prerequisites": {
+    "P43": {
+      "file": "models/prototype43-powerup-source-20261101-v1.json",
+      "bytes": 24152,
+      "sha256": "f0d36166a99382403a159144bbac35fa1d54550c599e256d8712501da941619f"
+    },
+    "held_HP_filter": {
+      "file": "models/boss-owned-HP-support-source-20261101-v1.json",
+      "bytes": 56168,
+      "sha256": "9ca710f654ec4fa1f34024f1b305b14c55ca1193811585a695f5e591887443bc"
+    },
+    "source_only_review": {
+      "file": "evidence/boss-support-jiaxu-20261101/source-map-review.json",
+      "bytes": 5158,
+      "sha256": "36c701644df660543ab36869ed77944e3f3a4036f6185072bc08616b1d34565a"
+    }
+  },
+  "ordered_original_actors": [
+    {
+      "role": "Han",
+      "alias": "card76",
+      "CardID": 66,
+      "inscription": 2046
+    },
+    {
+      "role": "Sun",
+      "alias": "card54",
+      "CardID": 17,
+      "inscription": 2200
+    },
+    {
+      "role": "JiaXu",
+      "alias": "card104",
+      "CardID": 49,
+      "inscription": 2053
+    }
+  ],
+  "original_birth_skill_vectors": {
+    "card76": [
+      2964,
+      2969,
+      2970,
+      2971,
+      2972,
+      2977,
+      2982,
+      2046
+    ],
+    "card54": [
+      5,
+      231,
+      236,
+      1665,
+      2200
+    ],
+    "card104": [
+      1621,
+      1626,
+      1631,
+      2053
+    ]
+  },
+  "actor_identity_policy": "Original pointer/lifecycle and stable readonly guest instance per pass. Full-view card-000N labels are local to each view and must be rejoined to that view metadata/Card64; neither initial names nor addresses reused acrosscoldCP are persistent identity.",
+  "cost": 64,
+  "native_main_full_CP": [
+    1,
+    1
+  ],
+  "exec_per_pass": 261,
+  "terminal_UI": 10,
+  "whole_saved_CP": {
+    "main_ends": 1,
+    "CP_ends": 1,
+    "exec_each": 261,
+    "full_views_each": 262,
+    "events_each": 589,
+    "journal_lines": 1581,
+    "gzip_all_bytes_equal": true,
+    "all_eight_semantics_equal": true,
+    "all_original_decoder_streams_equal": true,
+    "all_guest_memory_compared": false
+  },
+  "HP_support": {
+    "P43_1631": {
+      "exec_entry": 95,
+      "UI": 5,
+      "step": 68,
+      "recipient_APIs": [
+        96,
+        99,
+        102
+      ],
+      "each_current_and_max_gain": 1400,
+      "total_current_gain": 4200,
+      "HPBase_unchanged": true,
+      "not_receiveHeal": true
+    },
+    "P61_2053": {
+      "execs": 6,
+      "receiveHeal_APIs": 5,
+      "requested_total": 3180,
+      "actual_HP_gain": 3158,
+      "unconverted_to_HP": 22,
+      "pure_overheal": null,
+      "wound_reduction": null,
+      "Han_API": 298,
+      "Han_HPstore": 299,
+      "Han_heal": 636,
+      "HanHP": [
+        964,
+        1600
+      ],
+      "raw_W0_is_not_heal_amount": true
+    },
+    "HPBase_readback_window": 4850,
+    "maxHP_after1631_during_two_percent_hits": 7950,
+    "maxHP_is_API_and_fullview_observed_not_all_write_tapped": true
+  },
+  "mechanism_edges": [
+    {
+      "id": "D1",
+      "skill": 2971,
+      "Prototype": 85,
+      "kind": "positive_enemy_AT_to_sameHan_stored_AT_transfer",
+      "observed": true,
+      "evidence": {
+        "entry": 209,
+        "AT_APIs": [
+          212,
+          214
+        ],
+        "amount": 150,
+        "source_a17_contract_only": true
+      },
+      "enemy_AT": [
+        1500,
+        1350
+      ],
+      "Han_AT": [
+        1361,
+        1511
+      ],
+      "both_oneTurn_AT": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C1",
+      "skill": 7024,
+      "Prototype": 64,
+      "kind": "positive_originalKing_stored_AT_copy_from_true_opposite_sameHan",
+      "observed": "source_unique_reconstruction_with_actual_originalSkill_and_API",
+      "evidence": {
+        "skill_entry": 332,
+        "ATto_API": 333,
+        "UI": 7,
+        "step": 166,
+        "original_source_Han": "guest-card-0001",
+        "boss_storedAT": [
+          1350,
+          1511
+        ],
+        "boss_temporaryAT": 0,
+        "source_reconstruction": "FindOpposite return unhooked. Unique originalHan state2 position0 remains stable before/aftercall, otheroriginals positions1/2. Exact P64 method frame/API with actual higherHanAT corroborates selected source; not amount match alone."
+      },
+      "Han_state": 2,
+      "Han_position": 0,
+      "Sun_position": 1,
+      "JiaXu_position": 2,
+      "king_position": 0,
+      "Han_AT": 1511,
+      "Han_HP_at_copy": 350,
+      "king_stored_AT": [
+        1350,
+        1511
+      ],
+      "positive_king_stored_delta": 161,
+      "findOpposite_direct_hook": false
+    },
+    {
+      "id": "D2",
+      "skill": 2971,
+      "Prototype": 85,
+      "kind": "subsequent_sameHan_positive_drain_after_C1",
+      "observed": false,
+      "reason": "Next original7025 kills originalHan before a subsequent2971."
+    }
+  ],
+  "Han_endpoint_chain": [
+    {
+      "event": "first7025",
+      "BASE": 177,
+      "maxHP": 7950,
+      "request": 3975,
+      "HP": [
+        7950,
+        3975
+      ]
+    },
+    {
+      "event": "normal_dispatch_BASE",
+      "BASE": 185,
+      "request": 1500,
+      "HP": [
+        3975,
+        2475
+      ],
+      "source_peer_original_event_label": "bossnormal",
+      "outer_caller_precision": "Normalized from peer shorthand; observed1500 BASE/normal-dispatch endpoint does not add an unmeasured true outer caller frame."
+    },
+    {
+      "event": "reflect2499",
+      "BASE": 232,
+      "request": 1511,
+      "HP": [
+        2475,
+        964
+      ]
+    },
+    {
+      "event": "heal2053",
+      "API": 298,
+      "request": 636,
+      "HP": [
+        964,
+        1600
+      ]
+    },
+    {
+      "event": "latermagic",
+      "BASE": 319,
+      "request": 1250,
+      "HP": [
+        1600,
+        350
+      ]
+    },
+    {
+      "event": "trueHan_copy_C1",
+      "skill_entry": 332,
+      "API": 333,
+      "boss_stored_AT": [
+        1350,
+        1511
+      ],
+      "Han_still_alive_HP": 350
+    },
+    {
+      "event": "next7025_firstbreak",
+      "BASE": 338,
+      "request": 3975,
+      "available_HP_return": 350,
+      "HP": [
+        350,
+        -3625
+      ],
+      "dieCard": 340,
+      "grave": 349
+    }
+  ],
+  "Han_all_postinit_HPstores": [
+    {
+      "source": "initial_normal_Card14",
+      "step": 0,
+      "before": null,
+      "after": 4850
+    },
+    {
+      "source": "original2046_hpMaxChange",
+      "UI": 3,
+      "step": 25,
+      "API": 35,
+      "HPstore": 36,
+      "delta": 300,
+      "before": 4850,
+      "after": 5150
+    },
+    {
+      "source": "originalSun5_hpMaxChange",
+      "UI": 5,
+      "step": 65,
+      "API": 80,
+      "HPstore": 81,
+      "delta": 1400,
+      "before": 5150,
+      "after": 6550
+    },
+    {
+      "source": "originalJiaXu1631_hpMaxChange",
+      "UI": 5,
+      "step": 68,
+      "API": 96,
+      "HPstore": 97,
+      "delta": 1400,
+      "before": 6550,
+      "after": 7950
+    },
+    {
+      "source": "original7025_percent",
+      "UI": 6,
+      "step": 123,
+      "percent_API": 176,
+      "BASE": 177,
+      "HPstore": 178,
+      "request": 3975,
+      "available_return": 3975,
+      "delta": -3975,
+      "before": 7950,
+      "after": 3975
+    },
+    {
+      "source": "normal_dispatch_BASE",
+      "UI": 6,
+      "step": 126,
+      "BASE": 185,
+      "HPstore": 186,
+      "request": 1500,
+      "available_return": 1500,
+      "delta": -1500,
+      "before": 3975,
+      "after": 2475
+    },
+    {
+      "source": "original2499_reflect",
+      "UI": 7,
+      "step": 142,
+      "BASE": 232,
+      "HPstore": 233,
+      "request": 1511,
+      "available_return": 1511,
+      "delta": -1511,
+      "before": 2475,
+      "after": 964
+    },
+    {
+      "source": "originalJiaXu2053_receiveHeal",
+      "UI": 7,
+      "step": 156,
+      "API": 298,
+      "HPstore": 299,
+      "request": 636,
+      "actual_HP_gain": 636,
+      "void_native_return": null,
+      "delta": 636,
+      "before": 964,
+      "after": 1600
+    },
+    {
+      "source": "later_magic_dispatch",
+      "UI": 7,
+      "step": 165,
+      "BASE": 319,
+      "HPstore": 320,
+      "request": 1250,
+      "available_return": 1250,
+      "delta": -1250,
+      "before": 1600,
+      "after": 350
+    },
+    {
+      "source": "next_original7025_percent",
+      "UI": 7,
+      "step": 167,
+      "percent_API": 337,
+      "BASE": 338,
+      "HPstore": 339,
+      "request": 3975,
+      "available_return": 350,
+      "delta": -3975,
+      "before": 350,
+      "after": -3625,
+      "dieCard": 340,
+      "grave": 349
+    }
+  ],
+  "finite_HP_resource_account": {
+    "initial_after_Birth_before_buffs": 4850,
+    "positive_current_HP_writes": 3736,
+    "signed_negative_HP_store_magnitudes": 12211,
+    "final_stored_HP": -3625,
+    "positive_available_HP_returns": 8586,
+    "after_all_three_setup_increases_HP": 7950,
+    "actual_heal_after_first_reflection": 636,
+    "available_supply7950plus636": 8586,
+    "not_certified_server_gross_or_global_damage_definition": true,
+    "two_observed_halfmax_requests": [
+      3975,
+      3975
+    ],
+    "two_request_sum": 7950,
+    "scope": "Exact observed7950maxHP window. Two3975 requests consume a full7950 amount; not a universal statement across resets, immunity, rounding, other timing or changedmaxHP. Last3975 request returns only available350, not3975."
+  },
+  "whole_card_sideeffects_and_limits": {
+    "retained": [
+      1621,
+      1616,
+      1626,
+      "originalnormalattacks",
+      "all17birthandgears"
+    ],
+    "source_detail": "P10六exec及真query/queue/damage全raw保留；1616/P332四個真frame/type6 API另列，birthmetadata非動態全集。下游wallDamage精確LR可源定位execCardDamageTemp，但不能據此排他綁定P10或mode2 producer；其排他歸因Unknown。",
+    "P10_exclusive_queued_producer": null,
+    "all_AT_position_slot68_wound_percent1c_intermediate_writes_measured": false,
+    "void_heal_or_hpMax_native_W0_used_as_actual_gain": false,
+    "unconverted_HP22_pure_overheal": null,
+    "unconverted_HP22_wound": null,
+    "outerStrategy1_true_LR_SP_frame": false
+  },
+  "primary_damage": {
+    "BASE_calls": 14,
+    "known_available_HP_candidate": 9341,
+    "positive_returns": 9341,
+    "HP_increases": [],
+    "interval_net_not_definition_of_damage": 9341,
+    "D_t": [
+      {
+        "UI": 0,
+        "increment": 0,
+        "cumulative": 0
+      },
+      {
+        "UI": 1,
+        "increment": 0,
+        "cumulative": 0
+      },
+      {
+        "UI": 2,
+        "increment": 0,
+        "cumulative": 0
+      },
+      {
+        "UI": 3,
+        "increment": 0,
+        "cumulative": 0
+      },
+      {
+        "UI": 4,
+        "increment": 0,
+        "cumulative": 0
+      },
+      {
+        "UI": 5,
+        "increment": 0,
+        "cumulative": 0
+      },
+      {
+        "UI": 6,
+        "increment": 0,
+        "cumulative": 0
+      },
+      {
+        "UI": 7,
+        "increment": 5732,
+        "cumulative": 5732
+      },
+      {
+        "UI": 8,
+        "increment": 2503,
+        "cumulative": 8235
+      },
+      {
+        "UI": 9,
+        "increment": 553,
+        "cumulative": 8788
+      },
+      {
+        "UI": 10,
+        "increment": 553,
+        "cumulative": 9341
+      }
+    ],
+    "unbonused100_hypothesis": [
+      85,
+      93
+    ],
+    "certified_gross": null,
+    "server_score": null
+  },
+  "fixed_whole_card_comparison": {
+    "baseline": {
+      "file": "models/guild-boss1100-attack-feedback-mechanism-case-20261101-v1.json",
+      "bytes": 8747,
+      "sha256": "2cd422e0afd5eca0d6b155ad70d6eb74640a89ba911af929a7e9a7c17a61d362"
+    },
+    "costs": [
+      43,
+      64
+    ],
+    "known_original_king_candidates": [
+      7520,
+      9341
+    ],
+    "known_candidate_difference": 1821,
+    "terminal_UI": [
+      9,
+      10
+    ],
+    "interpretation": "Whole original added-card/context difference including HP,control,derivedwound,ordinaryattacks,positions andRNG; not P43/P61 isolated marginal gain or ranking."
+  },
+  "audit": {
+    "author": {
+      "file": "evidence/boss-support-jiaxu-20261101/actual-author-analysis.json",
+      "bytes": 5223,
+      "sha256": "2b45f06997f66e224e36cecbe0e21ad47369ffb694adca48201ad86ecd7571f3"
+    },
+    "author_handoff": {
+      "file": "evidence/boss-support-jiaxu-20261101/actual-author-handoff.json",
+      "bytes": 3592,
+      "sha256": "defcd1be33d28a386ac457f0f94ddc0f56cce2d44157982d92913424bb6c015f"
+    },
+    "fresh_independent": {
+      "file": "evidence/boss-support-jiaxu-20261101/actual-independent-review.json",
+      "bytes": 7495,
+      "sha256": "7cbf2f6482e85fe02987a9cfd307c33ecbd411b9fc9a7cf91539054fec0dd21d"
+    },
+    "fresh_peer_handoff": {
+      "file": "evidence/boss-support-jiaxu-20261101/actual-independent-handoff.json",
+      "bytes": 3250,
+      "sha256": "c67aff7d41e5323cad36d3ebadc99468ad8551bad1e7da9995b9d5b0a6924039"
+    },
+    "independence": "Parent directly read full originalraw and froze own core/chain before authoractual worker/conclusion. A later author message with its same totals arrived only after these results. Child saw parent provisional Hanchain and discloses nonblind exposure; it independently recomputed HPcalls/stores and did not read authoractualprocessing. Source/prereg naturally known.",
+    "checks_by_batch": {
+      "input_CP_journal_metrics": 1990,
+      "lifecycle_feedback_sideeffects": 1094,
+      "HP_target_frame_store_trace": 235
+    },
+    "counts_not_deduplicated_or_summed_as_probability": true
+  },
+  "preservation": {
+    "file": "evidence/boss-support-jiaxu-preservation-20261102.json",
+    "bytes": 25118,
+    "sha256": "1bbe180a520d6c5b3ac7d18307e1bba151c8ad3f8b31db62d892a80ed0e41bfb"
+  },
+  "not_accepted": [
+    "finite repeatedD1-C1-D2loop",
+    "UI40steady survival or eternal engine",
+    "completeP43/P61/P12/fullBoss/server acceptance",
+    "bestlineup or actual server score"
+  ],
+  "current_gate_counts": {
+    "C": "11/125",
+    "formal_focus_inputs": "0/14",
+    "conditional_focus_targets": "3/14",
+    "A_H": "0/8",
+    "server_score_formula": null
+  },
+  "next_model_question": "Identify a source-supported way to change the next7025 cost or life supply without disabling the observed7024 regeneration edge; do not blindly append another healer.",
+  "actions": {
+    "new_live_game_login_ADB_CU": 0,
+    "new_card_or_inscription_changes": 0,
+    "real_money": 0,
+    "native_retries": 0,
+    "native_effect_or_observer_changes": 0
+  },
+  "derivation_scope_precision": "Peer event shorthand bossnormal normalized to normal_dispatch_BASE; original peer exact alias unchanged, numeric endpoint/amount/HP untouched."
+}

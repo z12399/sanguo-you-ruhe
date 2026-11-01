@@ -1,0 +1,185 @@
+{
+  "kind": "independent_narrow_card104_P61_P10_saved_source_boundary",
+  "status": "PASS_SOURCE_ONLY",
+  "checks": {
+    "2053_exact_parameters": true,
+    "2053_original_empty_condition": true,
+    "2053_RNG_gate_before_target_selection": true,
+    "2053_NULL_exclusion_before_HpNotFull": true,
+    "2053_actual_getAttack_not_base": true,
+    "2053_per_recipient_getAttack_inside_loop": true,
+    "2053_FADD_then_FCVTZS": true,
+    "HpNotFull_state2_HP_less_max": true,
+    "HpNotFull_always_chooseCards_no_getAll_fastpath": true,
+    "1626_exact_parameters": true,
+    "P10_neighbor_and_fallback_queues_retained": true
+  },
+  "source": {
+    "file": "outputs/encounter-native-20261031/library.disassembly.txt",
+    "bytes": 112753150,
+    "sha256": "99eb29c59ac8a70b4ed25d4831f71424bd734311397b0be367794dc2e2f35ccd"
+  },
+  "functions": [
+    {
+      "VA": "0x9ee29c",
+      "source_start_line": 939053,
+      "source_end_line_inclusive": 939074,
+      "full_function": true,
+      "saved": {
+        "file": "outputs/boss-prototype43-and-HP-prerequisites-independent-20261101/p43-source/source-9ee29c001.txt",
+        "bytes": 880,
+        "sha256": "7f3c3e47924f4346312335c2066781e4a76b4aa81da8ae7b49546754342efd01"
+      }
+    },
+    {
+      "VA": "0x9ee2ec",
+      "source_start_line": 939075,
+      "source_end_line_inclusive": 939319,
+      "full_function": true,
+      "saved": {
+        "file": "outputs/boss-prototype43-and-HP-prerequisites-independent-20261101/p43-source/source-9ee2ec001.txt",
+        "bytes": 11161,
+        "sha256": "587de579629514aec31dfabcfb244b77c5c847f8e222ed71634ac52ba1e7f47b"
+      }
+    },
+    {
+      "VA": "0xa0dfc0",
+      "source_start_line": 972564,
+      "source_end_line_inclusive": 972724,
+      "full_function": true,
+      "saved": {
+        "file": "outputs/boss-prototype43-and-HP-prerequisites-independent-20261101/p43-source/source-a0dfc0001.txt",
+        "bytes": 7501,
+        "sha256": "67bc08aa47e5a7e6ba55e873368589dd9c289e1e83e5af70e6abf4b76577caea"
+      }
+    },
+    {
+      "VA": "0x9e6ef0",
+      "source_start_line": 931548,
+      "source_end_line_inclusive": 932034,
+      "full_function": true,
+      "saved": {
+        "file": "outputs/boss-prototype43-and-HP-prerequisites-independent-20261101/p43-source/source-9e6ef0001.txt",
+        "bytes": 22205,
+        "sha256": "50db1e58e91215ef39c308fff5c5ebe71bb4b7dfbad328ae535b83a067469e0c"
+      }
+    }
+  ],
+  "own_source": {
+    "file": "outputs/boss-prototype43-and-HP-prerequisites-independent-20261101/p43-source/collect_heal_boundary001.py",
+    "bytes": 7536,
+    "sha256": "025fa61a65f90b6aa5261f75e36a3a8952b47d2785ad9d0599ed46fcfebae5c9"
+  },
+  "configuration": {
+    "runtime_manifest": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    "2053": {
+      "attributes": {
+        "ID": "2053",
+        "Name": "推拿4",
+        "Description": "[ {cg color='073213012'}主动{/cg} ]恢复3个己方卡牌{cg color='253237012'}600+8%攻击{/cg}点生命",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "推拿",
+        "Prototype": "61"
+      },
+      "params": {
+        "param1": "600",
+        "param2": "3",
+        "param3": "100",
+        "param4": "0",
+        "param5": "10000",
+        "param6": "8"
+      },
+      "prototype": "61",
+      "priority": 0
+    },
+    "1626": {
+      "attributes": {
+        "ID": "1626",
+        "Name": "乱武5",
+        "Description": "[ {cg color='073213012'}主动{/cg} ]使2个敌人伤害其队友或城墙，造成{cg color='253237012'}65%敌人攻击{/cg}真实伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "乱武",
+        "Prototype": "10"
+      },
+      "params": {
+        "param1": "100",
+        "param2": "1",
+        "param3": "2",
+        "param4": "65",
+        "param5": "0"
+      },
+      "prototype": "10",
+      "priority": 0
+    }
+  },
+  "2053": {
+    "class": "ActiveSkillMultiHealEx",
+    "constructor": "0x9ee29c",
+    "exec": "0x9ee2ec",
+    "original_params": [
+      600,
+      3,
+      100,
+      0,
+      10000,
+      8
+    ],
+    "gates": "Six parameters/config/owner are required. p3=100 follows original getRandomValue(100,1) and <=100 test at9ee360..380 before target search. A no-eligible/no-heal result can therefore still consume gate RNG. Then chooseCardsHpNotFull and nonempty-list check precede common checkSkillCondition.",
+    "targets": "9ee424..434 calls same-player chooseCardsHpNotFull(3,NULL). Helpera0dfc0 accepts nonNULL state2 cards with signed currentHP<maxHP and excludes only its pointer argument; NULL does not exclude caster. Candidate target list can include JiaXu itself. Hand/deck/grave do not qualify.",
+    "selection_RNG": "Unlike P43 chooseCardsInField, this helper has no fieldcount<=count getAll fast path. It always calls chooseCards at a0e118. Existing complete chooseCards source a0ccac draws original tape for every selected candidate, even when every eligible candidate will eventually be selected. Thus all-target set equality does not imply unchanged RNG position or ordering.",
+    "amount_selected_p4zero": "For each nonNULL recipient,9ee568..5a0 reloads flat600 then caster getAttack (stored+oneTurn) at9ee570, converts operands to F32, computes F32(F32(8)/F32(100))*F32(caster_totalAT), FADD flatF32, and only then FCVTZS W1; receiveHeal is called at9ee5a0. This is neither targetAT nor casterATBase. The getAttack read is inside the recipient loop, not one value locked once per entire heal exec.",
+    "not_promised": {
+      "natural_exec_UI": null,
+      "natural_Han_eligible": null,
+      "natural_caster_AT": null,
+      "natural_heal_request": null,
+      "actual_healed_HP": null,
+      "Han_survives_next1250": null
+    },
+    "measurement": "If later authorized fixed full-lineup run occurs, bind exact original2053 skill/owner frame, record each receiveHeal request/return and own HP stores plus full target membership/time. Preserve overheal, rejected healing, target death and RNG progress; do not use amount equality alone."
+  },
+  "P10_1626_narrow_side_effect": {
+    "source": "0x9e6ef0",
+    "original_params": [
+      100,
+      1,
+      2,
+      65,
+      0
+    ],
+    "observed_source_order": "Enemy chooseOppositeOrRandomCards(p3,p2,owner) list is built before common condition; p5=0 calls chooseOneNeighborCard for each chosen enemy. Separate p1=100 original RNG gate remains. Targets are filtered through checkCanBeMagic(NULL,-1,Prototype10,false).",
+    "neighbor_nonNULL": "9e73a8..3d8 reads chosen enemy getAttack and sends FCVTZS(F32(65/100)*F32(chosen_enemy_totalAT)) as receiveDivineDamage(NULL) to the selected neighbor.",
+    "neighbor_NULL": "9e7420..7464 reads chosen enemy current totalAT and creates queued CardDamageTemp mode2 with the selected card in both pointer fields. No natural target, queued receiver endpoint, live neighbor result, or effect amount is claimed by this narrow supplement; consumer jump table/data and actual frame need the later analysis.",
+    "implication": "JiaXu is a whole-card addition with retained P10 and aura1621 effects. Treat changed enemy damage routes, wound effects, selection, draw/entry order and RNG as confounders rather than pure HP-only treatment."
+  },
+  "reused_complete_chooseCards": {
+    "file": "outputs/boss-prototype43-source-map-20261101/local-source/0xa0ccac.txt",
+    "bytes": 5095,
+    "sha256": "662f43e9baa6751d7cb0d1bafe5ea7833ecded15989f8d2b1c38f1550f9daf1b"
+  },
+  "boundaries": [
+    "P43/1631 is a distinct Summon one-shot flat1400 current+maxHP route; never label it2053 healing.",
+    "No natural healing number, schedule, survival promise, fullP61/P10 acceptance or C12. Original Pre is not measured birthwait.",
+    "No native/VM/ELF/account/CU/formal/Git; only new small files in the assigned subfolder."
+  ],
+  "operations": {
+    "native": 0,
+    "VM": 0,
+    "ELF": 0,
+    "formal": 0,
+    "Git": 0,
+    "CU": 0
+  }
+}

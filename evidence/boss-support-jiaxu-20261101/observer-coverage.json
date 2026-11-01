@@ -1,0 +1,50 @@
+{
+  "kind": "existing_normal_observer_JiaXu_support_proof_obligations",
+  "status": "SOURCE_ONLY_NO_HOOK_CHANGES",
+  "scenario": {
+    "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/triplet-scenario001.json",
+    "bytes": 10932,
+    "sha256": "1d6e77e689fbd97a5f07af7630b3f1f70c06597af052d9442f8594ebd3fa51a6"
+  },
+  "prediction": {
+    "file": "outputs/guild1100-support-jiaxu-prerun-author-20261101/prediction002.public.json",
+    "bytes": 24410,
+    "sha256": "c86893a3f7a3bac939bc6fa4227d99ea854a4eea97792ef9af31f72965b834b8"
+  },
+  "observer": {
+    "file": "src/sanguo/_guild_boss/observer.py",
+    "bytes": 19787,
+    "sha256": "6ff005f9f9cf3d11a7570589e729bcd174966772d24fd25c1ce72c031ae091e3"
+  },
+  "direct_observable": [
+    "original identities/pointers/lifecycles; input ordinal separate from field position",
+    "173skill exec/onTrigger and LR/SP pairedAPI caller resolution",
+    "1631/P43 hpMaxChange target/request/before-after currentHP/maxHP and watched currentHPstores",
+    "2053/P61 receiveHeal target/request/before-after currentHP/maxHP and watched currentHPstores",
+    "2971 negativecheckCanBeMagic and attackChange endpoints",
+    "2499 normal/divine/BASEframes+HPstores; latermagic separate",
+    "complete perstep zones/views/position/HP/maxHP/ATstored/temp/base/curve+wholeCP"
+  ],
+  "void_API_rule": "receiveHeal/hpMaxChange native_return_signed32=null. rawW0/X0 not healing return. Actual same-target HPdelta must be source-linked to HPstores and checked for interleaved writers; if nonuniqueUnknown. maxHP before/after/fullviews only, no maxHP-write tap.",
+  "not_directly_hooked": [
+    "a17 return/exactfieldcollection",
+    "findOppositeCard return/allpositionwrites",
+    "P205 slot+68/allslotwriters",
+    "allATstored/tempintermediatewrites",
+    "selector returns/eachgetAttack return/RNGstream/woundraw"
+  ],
+  "claim_policy": "Only unique closed source reconstruction can support unhooked clause; amount equality or absent zone_change insufficient. OtherwiseUnknown. No new hook/profile/guest writes.",
+  "predeclared_outcomes": [
+    "qualified finite sameHanD1→C1→D2",
+    "D1 only; support misses or late/overflow",
+    "D1 then Han dies beforeC1 orD2",
+    "Sun/JiaXu copy only; notHanfeedback",
+    "a17/counter/opposite/H>B gate unavailable",
+    "no positive drain under frozen natural tape",
+    "first necessary clause insufficiently observed:Unknown"
+  ],
+  "new_hook_count": 0,
+  "VM": 0,
+  "ELF_reads": 0,
+  "native": 0
+}

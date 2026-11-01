@@ -1,5 +1,7 @@
 # 三國又如何：戰鬥與卡牌模型
 
+2026-11-02已完成[賈詡支援的三卡固定對照](docs/guild-boss1100-jiaxu-support.md)：原韓當／孫權加入持有賈詡，成本64、261exec／UI10、王本體已知扣血9341，main與完整coldCP整份gzip相同。入場增加1400生命上限與當前生命、首次實療636，讓韓當通過原1250致死窗口，首次實現王儲存攻擊1350→1511的複製；下一筆半上限3975仍使韓當離場，沒有第二次偷攻。九筆生命寫入已逐筆閉合，這是整卡／裝備／時序條件對照，尚非穩定循環或單技能收益。[P43人讀來源表](docs/native-prototype43-powerup-source.md)覆蓋277列／9種參數形態、持有61實例；仍有未測分支，完整族接受維持C11／125。條件可模擬3／14、正式0／14及A–H0／8不變；85–93分僅無加成100傷1分假說，server積分未知。全程離線，沒有登入、ADB、Computer Use或新實戰。
+
 2026-11-01已完成[韓當／孫權攻擊資源鏈的固定啟動實驗](docs/guild-boss1100-attack-feedback.md)：成本43、194exec／UI9、王已知7520，main＋完整coldCP整份gzip相同。真正2971偷150成立，但反彈後韓當僅剩264HP，後續1250魔法分派使其離場，沒有王複攻或再偷攻；最外Strategy1只保來源支持歸因。卡內position與field容器index分開，未hook中間值不補猜。作者與審者曾混用分析目錄，已保原並撤回錯稱的獨審1336；隔離後fresh直接獨審1716項通過、非盲審且明示曝光，沒有重跑戰鬥。[機讀案例](models/guild-boss1100-attack-feedback-mechanism-case-20261101-v1.json)保留D1／C1／D2與每個斷點。條件3／14、正式0／14、C11／125與A–H0／8不變，分數72–75僅無加成100假說，server未知。全程無登入／ADB／Computer Use／實戰／既有裝備或真金改動。
 
 2026-11-01機制批：已接受[懼魔P235的完整選定規格](docs/native-prototype235-magic-vulnerability.md)，兩版4／5個精確定義、12項完整語義獨審；**C11／125**，原包307／快取310、跨版聯集311個可查SkillID。共用查詢改為readable-v10／immutable-v11 delta／玩家輸入v6，正常魔王CLI來源為boss-v6；舊C10／v5等結果保留各自歷史時期。另以[六卡王越換法正](docs/guild-boss1100-fazheng-mechanism-chain.md)檢查魔傷增幅→自發群療：王體已知34347→46893、成本123→121，各main＋完整coldCP一致；UI7首次群補全溢出，孫尚香此前已被反死，沒有形成永動。屬整卡／裝備／時序的條件對照，不是單技能收益或最佳隊。**條件可模擬3／14、正式輸入0／14、A–H0／8**不變，server gross／積分仍Unknown；無登入、ADB、Computer Use、新實戰或帳號改動。
@@ -18,7 +20,7 @@
 
 2026-11-01已保存[今日邪神API差分](docs/guild-boss1101-api-differentials.md)：10個原API變體＋1control，159步／585事件，7個選定端點吻合、3個Unknown，1037獨立核對。舊training另見五次噬魂各加10000儲存攻擊、11次按當前攻擊一半的反擊，以及緩步wait+5；我方召喚物死亡也可餵王加攻。這些是D／E／F的有界觀測，不是九技完整分支或新實服驗收。[計分來源](docs/guild-boss1101-score-producer.md)另有23完整函式、357獨立來源核對：F32逐次加成helper已讀懂，真正caller與server公式仍Unknown。今日CLI及後端各1／1，焦點0／14、C10／125與A–H0／8不變。
 
-以可追溯資料、可重播運算和獨立審核建立模型。使用者2026-11-01將主線收斂為魔王與軍團邪神，量測足夠即可進行持有卡條件配隊。私人儲存庫：[z12399/sanguo-you-ruhe](https://github.com/z12399/sanguo-you-ruhe)，主分支 `main`。更新：2026-11-01（Asia/Taipei）。
+以可追溯資料、可重播運算和獨立審核建立模型。使用者2026-11-01將主線收斂為魔王與軍團邪神，量測足夠即可進行持有卡條件配隊。私人儲存庫：[z12399/sanguo-you-ruhe](https://github.com/z12399/sanguo-you-ruhe)，主分支 `main`。更新：2026-11-02（Asia/Taipei）。
 
 ## 目前進度
 

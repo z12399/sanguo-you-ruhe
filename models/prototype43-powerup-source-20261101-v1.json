@@ -1,0 +1,795 @@
+{
+  "kind": "P43_bounded_source_map_not_full_readable_acceptance",
+  "status": "SOURCE_ONLY_NO_NEW_NATIVE_TESTS_OR_LEDGER_INCREMENT",
+  "date": "2026-11-01",
+  "platform": "Google international Android0.43.3/102; runtime cache candidate separately pinned",
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "class_and_factory": {
+    "Prototype": 43,
+    "class": "ActiveSkillPowerup",
+    "factory_case": "0xa3a48c",
+    "factory_object_bytes": 88,
+    "constructor": "0x9ea27c",
+    "dedicated_exec": "0x9ea2cc",
+    "dedicated_deleting_destructor": "0xa06f34",
+    "priority": 0,
+    "initial_counter": 99999,
+    "is_magic": true,
+    "class_specific_methods_in_saved_complete_inventory": [
+      "exec(BattleLogic*)"
+    ],
+    "not_P44_or_330_331": "ActiveSkillPowerupByHP and absorb classes are different prototypes; names do not merge their formulas."
+  },
+  "scope": {
+    "profiles": [
+      {
+        "profile": "packaged",
+        "manifest": {
+          "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+          "bytes": 19777,
+          "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+        },
+        "count": 277,
+        "complete_enriched_rows_local_only": {
+          "file": "outputs/boss-prototype43-source-map-20261101/local-data/rows-packaged.full.json",
+          "bytes": 547853,
+          "sha256": "9a417cedc72e7f2846c8b1d9948e8996e16f79e91ffaafb284fdb7e0c33b408e"
+        },
+        "reversible_complete_rows_gzip": {
+          "file": "outputs/boss-prototype43-source-map-20261101/local-data/rows-packaged.full.json.gz",
+          "bytes": 12428,
+          "sha256": "20bc0e6d7e2d0eaf1062b42752ae9aca46bc50e646b05a3584a4258dac445d11"
+        }
+      },
+      {
+        "profile": "runtime_candidate",
+        "manifest": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+          "bytes": 31908,
+          "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+        },
+        "count": 277,
+        "complete_enriched_rows_local_only": {
+          "file": "outputs/boss-prototype43-source-map-20261101/local-data/rows-runtime_candidate.full.json",
+          "bytes": 547873,
+          "sha256": "68b2516844de7870754b140a88ac344e8eb7a9cc989dcc31874030b6bb1d6b45"
+        },
+        "reversible_complete_rows_gzip": {
+          "file": "outputs/boss-prototype43-source-map-20261101/local-data/rows-runtime_candidate.full.json.gz",
+          "bytes": 12449,
+          "sha256": "55535ac0cfb17393a7f883d3391270764a6e2395090a32eb1681555056bddc51"
+        }
+      }
+    ],
+    "same_selected_IDs_and_original_attrs_children_in_both": true,
+    "native_binding_and_hidden_uncompiled_fields_preserved": true,
+    "owned": {
+      "instances": 61,
+      "CardIDs": 31,
+      "SkillIDs": 42,
+      "birth_slots": 75
+    },
+    "focus_source_target_counts": {
+      "packaged": 4,
+      "runtime_candidate": 3
+    },
+    "source_inventory_not_live_enemy_or_account_legality": true
+  },
+  "parameter_policy": {
+    "raw": "All5 original XML Value strings retained. Native vector is signed W32 ints; no inferred float config types.",
+    "param1": {
+      "role": "magnitude or percentage",
+      "selected_positive_min": 12,
+      "selected_positive_max": 500000
+    },
+    "param2": {
+      "0": "flat amount; SCVTF F32 then FCVTZS W20",
+      "1": "read caster getHPBase if param3==1, else caster getAttackBase; F32(param1)/100 then F32 multiply, FCVTZS W20"
+    },
+    "param3": {
+      "1": "HP current/max via hpMaxChange",
+      "0": "storedAT via attackChange"
+    },
+    "param4": {
+      "selected": [
+        1,
+        2,
+        5
+      ],
+      "role": "target count only for param5==1; ignored by self/highest selector"
+    },
+    "param5": {
+      "0": "self",
+      "1": "same-side field selection",
+      "2": "highest attack same-side field; source else branch, selected literal2"
+    },
+    "unreachable_in_this_selected_domain": [
+      "param2 other nonzero",
+      "param3 other-than0/1",
+      "param5 other-than0/1/2",
+      "negative/zero param1",
+      "fewer-than5 params"
+    ],
+    "numeric_limits": "Original FCVTZS W20 signed32 destination, then optional W32 condition-star multiply and W32 target API. No unlimited Python int(float), no new overflow/FP exception observations."
+  },
+  "forms": [
+    {
+      "param2": "0",
+      "param3": "0",
+      "param5": "0",
+      "count": 33,
+      "SkillIDs": [
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        1015,
+        1037,
+        1061,
+        1127,
+        1128,
+        1129,
+        1130,
+        1131,
+        1555,
+        1556,
+        1580,
+        1581,
+        1582,
+        1583,
+        1584,
+        3537,
+        3538,
+        3539,
+        3540,
+        3541,
+        3796,
+        3797,
+        3798,
+        3799,
+        3800
+      ],
+      "owned_distinct_SkillIDs": 4,
+      "owned_SkillIDs": [
+        692,
+        693,
+        695,
+        696
+      ],
+      "interpretation": {
+        "amount": "flat param1",
+        "write": "attackChange storedAT",
+        "targets": "caster"
+      }
+    },
+    {
+      "param2": "0",
+      "param3": "0",
+      "param5": "1",
+      "count": 29,
+      "SkillIDs": [
+        362,
+        363,
+        364,
+        365,
+        366,
+        1530,
+        1558,
+        1839,
+        1936,
+        2612,
+        2613,
+        2614,
+        2615,
+        2634,
+        2635,
+        2636,
+        2637,
+        2638,
+        2388,
+        3911,
+        3912,
+        3913,
+        3914,
+        3915,
+        4071,
+        4072,
+        4073,
+        4074,
+        4075
+      ],
+      "owned_distinct_SkillIDs": 2,
+      "owned_SkillIDs": [
+        366,
+        2638
+      ],
+      "interpretation": {
+        "amount": "flat param1",
+        "write": "attackChange storedAT",
+        "targets": "samePlayer field chooseCardsInField(param4,NULL)"
+      }
+    },
+    {
+      "param2": "0",
+      "param3": "0",
+      "param5": "2",
+      "count": 15,
+      "SkillIDs": [
+        3692,
+        3693,
+        3694,
+        3695,
+        3696,
+        3707,
+        3708,
+        3709,
+        3710,
+        3711,
+        4001,
+        4002,
+        4003,
+        4004,
+        4005
+      ],
+      "owned_distinct_SkillIDs": 0,
+      "owned_SkillIDs": [],
+      "interpretation": {
+        "amount": "flat param1",
+        "write": "attackChange storedAT",
+        "targets": "samePlayer highest getAttack, first field order tie"
+      }
+    },
+    {
+      "param2": "0",
+      "param3": "1",
+      "param5": "0",
+      "count": 65,
+      "SkillIDs": [
+        166,
+        167,
+        168,
+        169,
+        170,
+        848,
+        849,
+        850,
+        851,
+        852,
+        1074,
+        1419,
+        1560,
+        1561,
+        1562,
+        1563,
+        1564,
+        2914,
+        2915,
+        2916,
+        2917,
+        2918,
+        2953,
+        2320,
+        2321,
+        2322,
+        2323,
+        2324,
+        2369,
+        2370,
+        2371,
+        2372,
+        2373,
+        2240,
+        2529,
+        3256,
+        3257,
+        3258,
+        3259,
+        3260,
+        3542,
+        3543,
+        3544,
+        3545,
+        3546,
+        3732,
+        3733,
+        3734,
+        3735,
+        3736,
+        3961,
+        3962,
+        3963,
+        3964,
+        3965,
+        3966,
+        3967,
+        3968,
+        3969,
+        3970,
+        4021,
+        4022,
+        4023,
+        4024,
+        4025
+      ],
+      "owned_distinct_SkillIDs": 15,
+      "owned_SkillIDs": [
+        170,
+        848,
+        849,
+        850,
+        851,
+        852,
+        1562,
+        1564,
+        2240,
+        2320,
+        2324,
+        2369,
+        2370,
+        2373,
+        3256
+      ],
+      "interpretation": {
+        "amount": "flat param1",
+        "write": "hpMaxChange to current+maxHP",
+        "targets": "caster"
+      }
+    },
+    {
+      "param2": "0",
+      "param3": "1",
+      "param5": "1",
+      "count": 75,
+      "SkillIDs": [
+        1424,
+        1425,
+        1426,
+        1427,
+        1428,
+        1471,
+        1472,
+        1473,
+        1474,
+        1496,
+        1497,
+        1498,
+        1499,
+        1544,
+        1596,
+        1597,
+        1598,
+        1599,
+        1600,
+        1627,
+        1628,
+        1629,
+        1630,
+        1631,
+        1676,
+        1677,
+        1678,
+        1679,
+        1680,
+        1840,
+        1939,
+        2364,
+        2365,
+        2366,
+        2367,
+        2368,
+        2389,
+        2449,
+        2521,
+        3338,
+        3339,
+        3340,
+        3341,
+        3342,
+        3394,
+        3395,
+        3396,
+        3397,
+        3398,
+        3612,
+        3613,
+        3614,
+        3615,
+        3616,
+        3866,
+        3867,
+        3868,
+        3869,
+        3870,
+        3901,
+        3902,
+        3903,
+        3904,
+        3905,
+        3906,
+        3907,
+        3908,
+        3909,
+        3910,
+        4091,
+        4092,
+        4093,
+        4094,
+        4095,
+        8012
+      ],
+      "owned_distinct_SkillIDs": 9,
+      "owned_SkillIDs": [
+        1428,
+        1474,
+        1600,
+        1631,
+        1680,
+        2364,
+        2365,
+        2368,
+        3394
+      ],
+      "interpretation": {
+        "amount": "flat param1",
+        "write": "hpMaxChange to current+maxHP",
+        "targets": "samePlayer field chooseCardsInField(param4,NULL)"
+      }
+    },
+    {
+      "param2": "0",
+      "param3": "1",
+      "param5": "2",
+      "count": 10,
+      "SkillIDs": [
+        4006,
+        4007,
+        4008,
+        4009,
+        4010,
+        4146,
+        4147,
+        4148,
+        4149,
+        4150
+      ],
+      "owned_distinct_SkillIDs": 0,
+      "owned_SkillIDs": [],
+      "interpretation": {
+        "amount": "flat param1",
+        "write": "hpMaxChange to current+maxHP",
+        "targets": "samePlayer highest getAttack, first field order tie"
+      }
+    },
+    {
+      "param2": "1",
+      "param3": "0",
+      "param5": "0",
+      "count": 16,
+      "SkillIDs": [
+        656,
+        657,
+        658,
+        1329,
+        2213,
+        3181,
+        3182,
+        3183,
+        3184,
+        3185,
+        3186,
+        3187,
+        3188,
+        3189,
+        3190,
+        7043
+      ],
+      "owned_distinct_SkillIDs": 7,
+      "owned_SkillIDs": [
+        656,
+        658,
+        2213,
+        3181,
+        3185,
+        3186,
+        3190
+      ],
+      "interpretation": {
+        "amount": "F32(param1/100 * caster immutable base)",
+        "write": "attackChange storedAT",
+        "targets": "caster"
+      }
+    },
+    {
+      "param2": "1",
+      "param3": "0",
+      "param5": "1",
+      "count": 6,
+      "SkillIDs": [
+        2724,
+        2725,
+        2726,
+        2727,
+        2728,
+        7019
+      ],
+      "owned_distinct_SkillIDs": 1,
+      "owned_SkillIDs": [
+        2728
+      ],
+      "interpretation": {
+        "amount": "F32(param1/100 * caster immutable base)",
+        "write": "attackChange storedAT",
+        "targets": "samePlayer field chooseCardsInField(param4,NULL)"
+      }
+    },
+    {
+      "param2": "1",
+      "param3": "1",
+      "param5": "0",
+      "count": 28,
+      "SkillIDs": [
+        387,
+        388,
+        389,
+        390,
+        391,
+        1239,
+        1240,
+        1241,
+        1265,
+        1266,
+        1267,
+        1268,
+        2280,
+        3196,
+        3197,
+        3198,
+        3199,
+        3200,
+        3562,
+        3563,
+        3564,
+        3565,
+        3566,
+        3836,
+        3837,
+        3838,
+        3839,
+        3840
+      ],
+      "owned_distinct_SkillIDs": 4,
+      "owned_SkillIDs": [
+        391,
+        1239,
+        1241,
+        1268
+      ],
+      "interpretation": {
+        "amount": "F32(param1/100 * caster immutable base)",
+        "write": "hpMaxChange to current+maxHP",
+        "targets": "caster"
+      }
+    }
+  ],
+  "exec_order": [
+    {
+      "stage": 1,
+      "PC": "0x9ea2f0..0x9ea320",
+      "rule": "Require config/owner nonNULL, params length>=5, then full checkSkillCondition true. Success common helper resets counter0; exec has no independent done/counter cooldown guard."
+    },
+    {
+      "stage": 2,
+      "PC": "0x9ea338..0x9ea390",
+      "rule": "Compute amount ONCE from caster base, never per recipient's base or currentAT/maxHP."
+    },
+    {
+      "stage": 3,
+      "PC": "0x9ea394..0x9ea3a8",
+      "rule": "If config+0x88 nonzero and skill conditionStar flag+0x21 nonzero, multiply amount W32 by skill+0x24 accumulated shared condition stars."
+    },
+    {
+      "stage": 4,
+      "PC": "0x9ea3ac..0x9ea634",
+      "rule": "Select self / field count / highest, then target API, collecting nonNULL target list for display."
+    },
+    {
+      "stage": 5,
+      "PC": "0x9ea638..0x9ea818",
+      "rule": "Emit name/display effect and release local list; no delayed P43 buff object, no life payment or heal API call."
+    }
+  ],
+  "write_expiry_reentry": {
+    "AT": "attackChange reads+78, W32 adds, negative signed result clamped0, writes+78; base+7c and one-turn+80 unchanged.",
+    "positive_HP": "hpMaxChange W32 adds max+8c; positive request W32 adds current+84 without changing HPBase+88. This is not receiveHeal.",
+    "temporary_AT": "P43 does not call addAttackBonusOneTurn. Separate phase2 attackBonusOneTurnClear clears+80, not P43 stored+78.",
+    "normal_reentry": "No P43 duration/expiry/reset override. Ordinary active slot may execute next own skillphase when gates/conditions qualify. No claim about all death/copy producers.",
+    "reset_false": "resetAttribute(false) writes maxHP=HPBase, clears tempAT; does not restore storedAT or currentHP in the initial branch. Therefore HP growth is not promised through reset; do not silently clamp currentHP from source's omitted write.",
+    "reset_true": "resetAttribute(true) additionally sets storedAT=ATBase and currentHP=HPBase, then maxHP=HPBase; shared resets/removers/boss clamp still follow.",
+    "no_self_cost_in_selected43": "Selected positive P43 has no HP damage/payment instruction. PowerupByHP/P44 is separate; no HP-to-AT loop is introduced by this source map."
+  },
+  "common_gates_and_order": {
+    "normal": "execBattlePhaseSkill scans actual vector cursor; activePrototype<200, skips Summon+15, applies a4 gate and magic affliction gates before virtual exec. P43 magic1 does not take nonmagic NoPassive branch. Whole skillphase can also be denied by upstream card state/affliction; not all legal states proven.",
+    "Summon": {
+      "counts_each_manifest": {
+        "ordinary_empty": 247,
+        "Summon_literal1": 30
+      },
+      "owned_selected_SkillIDs": [
+        1268,
+        1631,
+        1680
+      ],
+      "path": "onGotoField0x9ddfa4 queues active Summon flag skills through triggerSummonSkill0x9d8bd8; execSummonSkillInList0x9d83a4 virtualexec then removes list node, not P43 object. Do not call all P43 every-turn skills.",
+      "source_not_dynamic": "Selected Summon native lifecycle/denial equivalence not newly tested."
+    },
+    "field_rng": "p5=1 calls chooseCardsInField(p4,NULL). If stored field count<=p4 fastpath getAllCardsInField; else collect nonNULL state2 candidates, chooseCards uses original RNG per draw without replacement and inserts selected positions in ordered list. Negative tape/index and all noncanonical fields not newly accepted.",
+    "highest": "chooseOneCardAttackHighest checks state2, compares signed getAttack (stored+oneTurn), strict greater replaces; ties preserve first eligible field item; no RNG in this helper.",
+    "Condition": {
+      "raw_values": {
+        "": 214,
+        "a25": 5,
+        "c1": 5,
+        "a28,a121": 3,
+        "d3": 1,
+        "a639": 1,
+        "c3": 1,
+        "b3": 6,
+        "c2": 6,
+        "a31": 5,
+        "a11,a12,a13,a14": 5,
+        "a30": 5,
+        "a77": 5,
+        "c4": 5,
+        "d2": 5,
+        "b5": 5
+      },
+      "nonempty_rows": 63,
+      "ConditionStar_literal1_IDs": [
+        3256,
+        3257,
+        3258,
+        3259,
+        3260
+      ],
+      "full_callee_sources_saved": "PrototypeSkill.checkSkillCondition + SkillCondition dispatch/specific/male/female/sameCountry/arbitrarily/getStars indexed. Compound parser/token alternatives and all native success/fail field arrangements are not a completed human spec.",
+      "partial_selected_obligation": "a77/ConditionStar1 branch must preserve exact match-instance/star sum and factor; not inferred from the word 将缘."
+    }
+  },
+  "useful_shapes_now": {
+    "resource_growth": "Self/field storedAT flat or caster-base percentages can supply attack to copy/drain combinations; with unchanged base this alone is additive per qualified execution, not current-value compounding.",
+    "survival": "Flat/self-base HP growth directly increases current/max. Held3394 gives+200 per selected field occurrence; it may help stay alive for absorb, but does not call absorb or convert paidHP intoAT.",
+    "highest_not_current338": "25 selected highest-target definitions are absent from42 P43 held birthSkillIDs.20 have direct CardBase sources167戏志才/178张宁/183曹婴; IDs3707..3711 have no direct CardBase birth reference, other producer role not inferred. No current-owned recommendation.",
+    "most_direct_focus": "Runtime directNPC target1002/1012 Card47/1600 HP group; target1014 Card598 original XML equipment2213 baseAT self. No1100/1101/1015 directNPC P43 in saved fixed target projection."
+  },
+  "3394_and_absorb": {
+    "3394": {
+      "params": [
+        200,
+        0,
+        1,
+        5,
+        1
+      ],
+      "effect": "samePlayer field positiveHP growth; no heal/no damage cost; observed existing growth/survival views show source hpMaxChange+200 and unchanged baseHP"
+    },
+    "330_331": "Held155 skills3399/3404 use [20,60,0,0], receive incoming-slot positive damage query; successful gate absorbs whole hit then queued attackChange20%incoming. Increasing maxHP alone does not enter them, and +200HP is not a heal proc.",
+    "limited_combination_inference": "Extra survival may allow further positive damage-query opportunities, but success roll, source sex, whole-turn ordering, dead-hand startup and reflected damage can break it. No new HP-to-AT epoch or perpetual-survival claim.",
+    "reuse_sources": [
+      {
+        "file": "models/guild-boss1101-card155-absorb-20261101-v1.json",
+        "bytes": 10849,
+        "sha256": "a7d8fdbc0a1ccdba5e03317f01acfb9cbb38ad0be22e3b11fa26542ab0d5c4b1"
+      },
+      {
+        "file": "docs/guild-boss1101-mainline-mechanisms.md",
+        "bytes": 5078,
+        "sha256": "855cf6cc295c313899a24efdc2d62d8b2881b1ec0f33436b0c29b992b8d2b22e"
+      },
+      {
+        "file": "docs/guild-boss1101-card155-absorb.md",
+        "bytes": 6527,
+        "sha256": "8d88728aff1c3a8fe59df327f2b14ce80cd1121201824fb1007d30947a3aea24"
+      }
+    ]
+  },
+  "remaining_before_full43_acceptance": [
+    "Complete shared Condition grammar/ordered compound result and ConditionStar star-factor human specification, including exact parser/native dataflow; sources indexed but not turned into arbitrary assumptions.",
+    "Cross-manifest full277 factory/parameter-domain reduction and original API observations for amount/base/F32, target counts/highest tie, Summon vs ordinary, denial and reset; existing3394 does not cover seven held shapes or full family.",
+    "Full inherited vtable/ABI closure and all exceptional vector/object lifecycle gates, same-owner order/reset/death-copy scope; no generic stale-pointer safety claim.",
+    "Independent12criteria judgment and bounded main/wholeCP regressions needed before family numerator. Current11/125 unchanged."
+  ],
+  "most_useful_next_native_design_not_authorization": {
+    "priority": "AT branch before any new HP transfer trial",
+    "original_selected_ids": [
+      2213,
+      2728
+    ],
+    "question": "Does original20%self /50%two-field P43 use caster base rather than current or recipient bases; which stored/temp slot changes and does it persist through ordinary turn cleanup?",
+    "minimal_contrast": "Use exact original owned Card11 inscription2213 and Card60 skill2728 with all original skills/gear retained, different-base allies. Read all base/current/temp fields; one originalexec; apply a separately labeled original attackChange source perturbation (not guest patch), exec again; compare same delta from same base. For2728 select2 among3 state2 allies with pre-fixed tape, tie/card position exact. Do not rerun flatHP3394 merely to reproduce prior+200.",
+    "expectation_source": "Per recipient delta=FCVTZS_W32(F32(F32(param1)/100)*F32(casterBaseAT)); storedAT alone changes. Full input/expected finite numerics must be preregistered after exact held inputs selected; no plan/auth/worker/run created here.",
+    "invalid_shortcut": "Do not replace full card, delete other skills, handwrite flags, alter base fields or fit RNG after observing results.",
+    "does_not_close": "Highest selection not currently held, ConditionStar, Summon and complete family need later scope decision. This design does not block current HanDang/SunQuan/Guild1100 copy chain."
+  },
+  "source_indexes": [
+    {
+      "file": "outputs/boss-prototype43-source-map-20261101/source-index001.public.json",
+      "bytes": 42035,
+      "sha256": "30b2266539da073835e7d3c08cc2d35b8521355cdc6904249e5dbaa3d853c170"
+    },
+    {
+      "file": "outputs/boss-prototype43-source-map-20261101/source-index002.public.json",
+      "bytes": 2071,
+      "sha256": "498d89df005655474ff00ddc8efffedd21dc7d6c0e68f76b1993787ca04f7a8c"
+    },
+    {
+      "file": "outputs/boss-prototype43-source-map-20261101/source-index003.public.json",
+      "bytes": 3802,
+      "sha256": "92a6c5ff81c8bee6d1670a4cd8e72ea7add836a6ec6fe1669cf932bc9a1a3f36"
+    },
+    {
+      "file": "outputs/boss-prototype43-source-map-20261101/source-index004.public.json",
+      "bytes": 3674,
+      "sha256": "764382d55727735fc59c4dee94bbd118db60fbdf64ca3292d583d5e594673918"
+    }
+  ],
+  "evidence_inventory": [
+    {
+      "file": "outputs/boss-prototype43-source-map-20261101/definitions001.public.json",
+      "bytes": 148697,
+      "sha256": "f4142a33d91ca475fbe8fd786e1524751d3ef39b7d7dbbf22d3a09d84f7d2b38"
+    },
+    {
+      "file": "outputs/boss-prototype43-source-map-20261101/owned-focus001.public.json",
+      "bytes": 76838,
+      "sha256": "192538430374056bd1285d1801cd9e572b7884edf4040f5e297afbefbaf125b1"
+    },
+    {
+      "file": "evidence/native-mechanics-complete-0433-20261031.json",
+      "bytes": 423697,
+      "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+    },
+    {
+      "file": "models/boss-focus-prototype-coverage-20261101-v1.json",
+      "bytes": 229246,
+      "sha256": "f3640c297a01290a34c29fa62e92832138abb5e74d9801fe7c57141844f05007"
+    },
+    {
+      "file": "models/boss-focus-prototype-coverage-20261101-v2.json",
+      "bytes": 2279,
+      "sha256": "c9c28c3b7d7a34961c1178c505db5fd3ef1b17ba826e392a8f9afdc30e77f261"
+    }
+  ],
+  "operations": {
+    "new_native": 0,
+    "tests_run": 0,
+    "VM": 0,
+    "ELF": 0,
+    "account": 0,
+    "formal_writes": 0,
+    "Git": 0,
+    "family_increment": 0
+  },
+  "unknown": {
+    "server_legal_inputs": null,
+    "server_gross_and_score": null,
+    "full43_family_acceptance": false,
+    "new_native_results": null
+  },
+  "source_precision_successor": {
+    "prior": {
+      "file": "outputs/boss-prototype43-source-map-20261101/mechanism-map001.public.json",
+      "bytes": 23502,
+      "sha256": "106d4bd4055f764e34d1a4d0b30b44a4d4e175f97ecae8a24f801e197f99cd7f"
+    },
+    "changes": [
+      "Narrow25 highest-target definitions:20 directly referenced by3Cards, five3707..3711 no direct CardBase birth source",
+      "Human corrects enemyCard593 name from mistaken贾诩 to exact魔*法正"
+    ],
+    "core_algorithm_parameter_rows_or_coverage_unchanged": true,
+    "not_native_or_test": true
+  }
+}
