@@ -1,0 +1,54 @@
+{
+  "kind": "append_only_HP_source_birth_count_errata",
+  "created_at_utc": "2026-11-01T06:08:01.783586+00:00",
+  "original_metadata": {
+    "file": "outputs/mechanism-engine-hp-source-20261101/source-delivery011.public.json",
+    "bytes": 19674,
+    "sha256": "fa486569dfc3b7079f1e88b909ddfe75db39407038011f1dad6e5fe22eb32005"
+  },
+  "original_json_pointer": "/source_scope_counts/complete_birth_raw_skills",
+  "original_value": 16,
+  "corrected_three_owner_birth_slot_count": 15,
+  "by_owner": [
+    {
+      "instance": "card47",
+      "slots": 4
+    },
+    {
+      "instance": "card69",
+      "slots": 4
+    },
+    {
+      "instance": "card260",
+      "slots": 7
+    }
+  ],
+  "distinct_birth_SkillIDs": 15,
+  "frozen_config_rows_still_correct": 16,
+  "extra_raw_row_is_optional_candidate": {
+    "skill_id": 1428,
+    "card_id": 45,
+    "name": "魯肅好施5"
+  },
+  "cause": "Metadata mislabeled all16 frozen raw config rows as three-owner birth skills; 15actual birth slots plus optional1428. No skill vector was missing or added.",
+  "bindings_source": {
+    "file": "outputs/mechanism-engine-hp-source-20261101/bindings-source007.public.json",
+    "bytes": 78896,
+    "sha256": "c6a45b334e1eb08e70b72c48c031d6d11be653fb94f0b7c6e4740acb4cbe96f8"
+  },
+  "root_prerun_oracle": {
+    "file": "models/hp-engine-native-predictions-20261101-v1.json",
+    "bytes": 5538,
+    "sha256": "84e991f885a0994cba65944e1498e30d20cf55b29666c8ab3bb6d6137b32e1d0"
+  },
+  "original_sources_spec_archive_modified": false,
+  "raw_vectors_unchanged": true,
+  "operations": {
+    "VM": 0,
+    "ELF": 0,
+    "ADB": 0,
+    "UI": 0,
+    "private": 0,
+    "Git": 0
+  }
+}
