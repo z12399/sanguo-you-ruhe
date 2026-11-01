@@ -1,5 +1,7 @@
 # 週六魔王整理：十連候選差集四卡與條件比較
 
+**使用者2026-11-01最新取得名單：** 本頁四卡是歷史快取差集65／69／79／154。新指定V6新增卡為朱然163／郝昭168／第三魏卡待確認／張溫173，見[個人取得約束](user-card-access.md)；本頁評級不回答這次四卡的V6升級收益。原來源與結果保留。
+
 以2026-10-31實戰的魔*曹植為例，已能固定真實初始卡、魔王tuple與亂數帶，運算不同卡牌替換後的結果。兩場原始離線回歸與一組checkpoint均通；另完成44個等養成替換條件，分兩批保留。這份整理把取得途徑、戰鬥數值及算力分開，沒有把未知補成排名。
 
 完整[條件模型](../models/saturday-boss-conditional-20261101.json)、[幻境當期來源v8](saturday-phantom-vault.md)、[勢力／VIP來源v6](saturday-boss-acquisition.md)、[四卡機制與配置](saturday-four-cards.md)及[搜尋算力](native-boss-performance.md)可分別查詢。條件模型保留建立時的來源截點；最新取得模型為[v8](../models/saturday-boss-acquisition-20261101-v8.json)，勢力／VIP原值不改。真正幻境寶庫的當期typed來源已補，使用者已確認寶庫就是幻境寶庫，完整未來池仍Unknown，本報告不是完整遊戲或完整取得池驗收。

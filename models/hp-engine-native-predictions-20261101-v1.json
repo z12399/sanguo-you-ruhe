@@ -1,0 +1,121 @@
+{
+  "kind": "root_pre_run_event_predictions_HP_to_AT_to_heal",
+  "status": "FIXED_BEFORE_EXECUTION",
+  "source_plan": {
+    "file": "outputs/mechanism-engine-hp-source-20261101/native-proposal/plan002.public.json",
+    "bytes": 33519,
+    "sha256": "38a35435663b8989f105869ade60e4019aa2f3e98689da34952cf8b4dffe6e52"
+  },
+  "formal_plan": {
+    "file": "models/hp-engine-native-plan-20261101-v1.json",
+    "bytes": 33519,
+    "sha256": "38a35435663b8989f105869ade60e4019aa2f3e98689da34952cf8b4dffe6e52"
+  },
+  "formal_inputs": {
+    "file": "models/hp-engine-native-inputs-20261101-v1.json",
+    "bytes": 71458,
+    "sha256": "a1a7983be8352a0165c641d39a885b03e3f868f0ab563cf0cce8da6752c8155f"
+  },
+  "source_spec": {
+    "file": "models/hp-engine-selected-source-spec-20261101-v1.json",
+    "bytes": 64352,
+    "sha256": "c68dd8bc6b81d95c67944b88f056f4a66f672dfe0158d28218f3678bdbb5290c"
+  },
+  "independent_readiness": {
+    "file": "outputs/hp-engine-native-independent-readiness-20261101/readiness001.public.json",
+    "bytes": 86048,
+    "sha256": "f13ff82d40527aa5fe768f0de49cafc421931d607da45d2e91ac57c8fc4e3350"
+  },
+  "source_complement": {
+    "file": "evidence/hp-engine-native-prerun-sourcearchive-20261101.json",
+    "bytes": 377434,
+    "sha256": "6c74c062eb413d69f1c6972d48b21586f00f2dd122361ce89fd1616c74d55ece"
+  },
+  "case_order": [
+    "two-owned-tape0",
+    "three-owned-tape0"
+  ],
+  "full_skills": {
+    "two_card_slots": 8,
+    "three_card_slots": 15,
+    "three_card_by_owner": [
+      4,
+      4,
+      7
+    ],
+    "old_source_delivery_16_count": "metadata mistake; full vectors already correct and preserved, do not invent16th skill"
+  },
+  "objective": "main original boss cumulative damage; minion and wall damage separate",
+  "budget_scope": {
+    "shared_cold_config_and_restore": "root outer600s",
+    "case_after_config_restore": "180s including that case CP and serialization",
+    "maximum_ends": 3,
+    "VM_workers": 1,
+    "retries": 0,
+    "new_game_actions": 0
+  },
+  "event_oracles": [
+    {
+      "id": "411_budget",
+      "condition": "observed original Skill411 budget event",
+      "prediction": "C=FCVTZS(f32(f32(20)/100)*f32(H_before)); A=min_i32(1000,FCVTZS(f32(f32(20)/100)*f32(C)))",
+      "expected_check": "original self divine request==C; each original selected attackChange request==A; record separate actual HP and AT deltas",
+      "not_assumed": "actual HP cost equals C; arbitrary receiver count or once per UI round"
+    },
+    {
+      "id": "250_group",
+      "condition": "899/3389 actually executed with original FIFO/group event",
+      "prediction": "q=FCVTZS(f32(f32(f32(p1)/100)*f32(D_FIFO))/f32(n)); p1 is150 or70; divide before truncation",
+      "expected_check": "original callsite/receiveHeal requests==q per captured member; do not redistribute full-HP members share",
+      "not_assumed": "actual healedHP==q; return W0 is not actual heal; per-heal Wound absent from observer remains Unknown"
+    },
+    {
+      "id": "3394_growth",
+      "condition": "positive200 hpMaxChange directly attributed to3394",
+      "prediction": "original W32 maxHP+=200 and currentHP+=200 without receiveHeal; Base unchanged",
+      "expected_check": "paired observed deltas agree within declared nonoverflow original state; record resets separately"
+    },
+    {
+      "id": "2221_frequency",
+      "condition": "observed original2221 exec/resetSkillPhase",
+      "prediction": "can repeat active pass; latch prevents immediately restarting itself indefinitely",
+      "expected_check": "record same-owner reset and repeated411 timing; do not infer uniform distribution or classify every repeat as success"
+    }
+  ],
+  "cycle_oracle": {
+    "identity": "same XiahouJuan/card69 original instance and observed recipient skill owner, no CardID-only joins",
+    "observed_chain": [
+      "411 delivers positive storedAT to actual drain owner",
+      "that owner physical callback D produces original250 FIFO",
+      "group heal causes positive actual card69 HP recovery",
+      "same card69 lives to a later legal411"
+    ],
+    "resource_repayment": "Between adjacent legal411 budgets compare same-owner H_before, self actual cost, other damage, heals, positive maxHP/currentHP and all resets; classify structural chain separately from net repayment",
+    "invalid_claims": [
+      "graph cycle alone",
+      "exec entry alone",
+      "stored AT growth alone",
+      "longer life alone",
+      "larger end netHP damage alone",
+      "three-card gain attributed wholly to one skill"
+    ],
+    "no_activation_or_early_death": "valid preserved result; loop unobserved, never retune seed/order/HP/gear",
+    "infinite_engine": false,
+    "stable_cycle": null
+  },
+  "damage_accounting": {
+    "track_original_up0_instance592": true,
+    "base_and_divine_layers": "nested; never add both",
+    "requests_returns_HP_loss_and_net": "separate until paired low-level effects and other HP writers reconciled",
+    "UI_curve": "use actual turn/2 map and actual terminal; early death retained",
+    "unresolved_caller": "Unknown, not outer-stack guess",
+    "server_score": null
+  },
+  "expected_total_damage": null,
+  "expected_survival_round": null,
+  "expected_first_loop": null,
+  "expected_best_lineup": null,
+  "failure_policy": "On source/domain/runtime/oracle mismatch preserve raw/failure and stop that declared execution; no expectation or input changes",
+  "privacy": "only frozen anonymized sources; no game login/reconnect/attempt or media",
+  "publication_before_run_required": true
+}

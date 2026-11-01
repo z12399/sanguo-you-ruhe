@@ -2,6 +2,8 @@
 
 最新目標是**王本體總傷害最大化**。依使用者修正，改以[機制鏈與資源循環](boss-mechanism-engines.md)探索長戰成長、生存／輸出邊界及短戰爆發，先驗因果與回本時間，再比較傷害曲線。單槽替換與牌序留作特定機制的控制；本階段使用者自行登入遊戲，研究端只做離線模擬，不登入、重連或使用挑戰次數。
 
+持有／未來取得受[個人取得分級](user-card-access.md)約束。V6本次指定朱然163、郝昭168、第三魏卡待確認、張溫173，與歷史快取差集65／69／79／154分開；新四卡收益尚未評估，不沿舊四卡評級。
+
 依使用者2026-11-01 11:55指示，主線為魔王（含週六）與UI「軍團邪神」。來源各分12個SpecialBoss＋2個GuildBoss；另6個GuildInstance是不同入口，即使同為1100／1101也不混算。完整[來源分類](../models/boss-focus-cohorts-20261101-v1.json)、[技能優先索引](../models/boss-owned-priority-families-20261101-v1.json)與[canonical fullref對照](../models/boss-focus-canonical-source-aliases-20261101-v1.json)可查，原來源／builder與獨立審核另保於sourcearchive。
 
 焦點輸入接受0／14、群規則推廣0／14。這個分子要求事前固定規則與真實最終敵Card／技能、覆寫、實際callback回合上限、特殊卡及召喚逐項核對。XML引用圖、當頁快取與給定response的接收端都不能增加分子。UI軍團邪神讀guild表，但戰鬥callback的normal selector需另驗；顯示40回合不自動當actual80。
