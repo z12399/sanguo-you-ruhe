@@ -53,3 +53,7 @@
 ## 後繼：Story訓練來源與期待正式固定
 
 [Story0規則](native-story-pilot-rule.md)已接實收初始來源，原初始化恰一步及整份CP的已解state／7卡39技能全等；仍屬training in-sample。Story1／2兩manifest的[完整期待](../models/story-pilot-heldout-expectations-20261101-v1.json)原bytes保留；新Start必須在GitHub推送及回讀確認之後。這批尚未採新保留response，不計逐關、群推廣、server或G分子。光環後有效值未知、舊UI曝光及真正消費區分詳見規則文件。
+
+## 後繼時期：Story2事前算法逐關接受（2026-11-01）
+
+前段尚未Start／完整分子0是該時期狀態；最新[桃園結義接受](native-story2-source-acceptance.md)已完成發布、單Start、採集及獨立完整審核，黑箱逐關現為1／972、0／20；接受群0／25及群推廣0。Story1原一步失敗／事後校準不改，原result provisional false／0由新接受底帳另立判定。模型條件性初始投影與完整G／server來源分開；C7／125、A–H0／8、9原生子條款及29正式Unknown不變。

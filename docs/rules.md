@@ -93,3 +93,5 @@
 [Story訓練規則](native-story-pilot-rule.md)新增來源預測與外生欄位的可反駁切分，訓練0已對原初始化恰一步及CP的已解state／7卡39技能。NPC缺省0與AI→gate仍是學得假說，未冒server規則或正式Verified；Story1／2凍結期待尚待新response驗收，29項Unknown不變。
 
 [原UI入場循環](native-story-ui-initialization.md)證明有Extra時init＋1step不是通用起始邊界：Story1 raw25項預測全同而原一步仍失敗；原caller到Extra旗標firstTrue的v3兩步只作事後校準。這推進B/D指定子域，沒有把29正式Unknown或G／完整B升格。
+
+[Story2逐關來源驗收](native-story2-source-acceptance.md)接受預先發布算法對實收初始投影：12raw項、13卡61槽、5次exec第一個ExtraStarted及整CP。B逐關1／972不代表整群／G／server通過；正式29項Unknown及9原生子條款不升格。原失敗與provisional結果保留，接受狀態在獨立版本化底帳。

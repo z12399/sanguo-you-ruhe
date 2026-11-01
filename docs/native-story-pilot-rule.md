@@ -29,3 +29,7 @@ Root回圖另報10/10→9/10、AP110→108、XP209117→209339。這些是root�
 ## 後繼實收與原一步算法失敗（2026-11-01）
 
 Story1已正常單次開戰，25項原raw預測全等；但舊init＋1step未達實機初始邊界，原failure不改。依真正普通UIcaller，v3改為原getterfirstTrue循環，第2次exec的10卡48技能與全state／wholeCP相等；只作Story1事後校準。Story2尚未Start，其新v3出版proof必須先於Start。完整來源、兩個時期的native結果與未知見[UI初始化](native-story-ui-initialization.md)；不是改f3da／310645數字或為phase0 null填base。
+
+## 後繼時期：Story2事前算法逐關接受（2026-11-01）
+
+前段尚未Start／完整分子0是該時期狀態；最新[桃園結義接受](native-story2-source-acceptance.md)已完成發布、單Start、採集及獨立完整審核，黑箱逐關現為1／972、0／20；接受群0／25及群推廣0。Story1原一步失敗／事後校準不改，原result provisional false／0由新接受底帳另立判定。模型條件性初始投影與完整G／server來源分開；C7／125、A–H0／8、9原生子條款及29正式Unknown不變。

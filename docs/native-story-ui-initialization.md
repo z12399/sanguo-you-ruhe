@@ -29,3 +29,7 @@ Story2只有在本v3程式／預註冊／獨立peer正式推送、GitHub完整by
 Story1剩餘次數10→9，報價仍3AP；UI體力108→108與XP209339→209681分別是淨值和觀測，不等於AP0或獎勵公式。前UI計時0可能是舊cache，長對話窗也允許恢復，實際扣費Unknown。初始採集之後才在UI3按Auto結束現有戰鬥，見[回圖窗口](../evidence/story1-ui-initialization-20261101/return-cost-window.json)；沒有完整terminal／explicit勝利面板驗收，不升G。未分解卡牌、未改既有銘文、未真金購買。
 
 公開archive的原local locator與pending文字維持來源時期；外部ELF、大trace／checkpoint、私有journal和識別媒體仍留本機，不能冒稱新clone自帶。另見[整合收據](../evidence/full-model-Story1-UI-initialization-integration-20261101.json)。
+
+## 後繼時期：Story2事前算法逐關接受（2026-11-01）
+
+前段尚未Start／完整分子0是該時期狀態；最新[桃園結義接受](native-story2-source-acceptance.md)已完成發布、單Start、採集及獨立完整審核，黑箱逐關現為1／972、0／20；接受群0／25及群推廣0。Story1原一步失敗／事後校準不改，原result provisional false／0由新接受底帳另立判定。模型條件性初始投影與完整G／server來源分開；C7／125、A–H0／8、9原生子條款及29正式Unknown不變。

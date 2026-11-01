@@ -264,3 +264,7 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 [Story1實收](native-story-ui-initialization.md)的25項raw預測全等，由[sourcepeer](../evidence/story1-ui-initialization-20261101/independent-source-review.json)獨立核；原固定一步的兩modelview同為(0,0,0)，由[failurepeer](../evidence/story1-ui-initialization-20261101/independent-fixed-step-failure-review.json)核未進CP。原私人journal留本機，只發布有歸屬的public state／metadata衍生，不出口private hash／pointer。
 
 原onWebBattleStart→processStartExtraCard的[完整source／v3規範](../evidence/native-story-original-UI-loop-source-20261101.json)與[readiness](../evidence/native-story-original-UI-loop-readiness-20261101.json)分域；原getter第2次firstTrue即停的兩整run、925B body與10卡48槽全等actual，由[posthoc結果peer](../evidence/story1-ui-initialization-20261101/independent-posthoc-result-review.json)另核。原失敗／期待不改，不把source預測成功與事後初始化校準相加成完整保留驗收；Story2新Start前另須發布此v3與GitHub全文回讀。正式129／226／29Unknown／6觀測不變。
+
+## Story2規則事前發布與逐關接受（2026-11-01）
+
+[Story2完整證據](native-story2-source-acceptance.md)將2b2da0c原規則／literal期待、32d6403原UI算法全文回讀及其後單Start分開；[獨立peer](../evidence/story2-source-acceptance-20261101/independent-source-result-review.json)核65refs、全部source／state／13卡61槽／965B body／整CP與條件來源。新增[接受底帳](../models/encounter-blackbox-acceptance-20261101-v1.json)，僅此runtime逐關1／972，原件false／0不改。來源及exact aliases保存於[archive](../evidence/native-story2-source-acceptance-archive-20261101.json)；terminal後窗聯合fence未建立及AP淨值混恢復均保Unknown，沒有完整G結論。

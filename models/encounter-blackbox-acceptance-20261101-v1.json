@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "kind": "versioned_observable_encounter_source_acceptance_ledger",
+  "adopted_at_utc": "2026-11-01T01:12:43.611249+00:00",
+  "contract": {
+    "file": "models/encounter-blackbox-contract-20261101-v1.json",
+    "bytes": 14789,
+    "sha256": "f9f8d3868548ac47d8a1146e02d5a6acada714271c91b4cf1d391337cf5e10df"
+  },
+  "counts": {
+    "complete_direct_source_legacy": [
+      1,
+      972
+    ],
+    "complete_direct_source_boss": [
+      0,
+      20
+    ],
+    "cohort_legacy": [
+      0,
+      972
+    ],
+    "cohort_boss": [
+      0,
+      20
+    ],
+    "accepted_cohort_rules": [
+      0,
+      25
+    ],
+    "original_server_legacy": [
+      0,
+      972
+    ],
+    "original_server_boss": [
+      0,
+      20
+    ],
+    "given_response_client": [
+      6,
+      20
+    ]
+  },
+  "frozen_contract_original_zero_counts_are_historical_not_mutated": true,
+  "cases": [
+    {
+      "encounter_id": "encounter:LevelInfo:/Levels[1]/Story[3]/Difficulty[1]/Battle[1]",
+      "cohort": "LevelInfo/00010",
+      "selector": {
+        "route": 0,
+        "StoryID": 2,
+        "DifficultyOrdinal": 0,
+        "opaque_u16": 2
+      },
+      "status": "independently_accepted_prospective_conditional_initial_projection",
+      "platform": "Google international 0.43.3",
+      "profile": "runtime_cache_20261031",
+      "rule": {
+        "file": "src/sanguo/story_pilot_rule.py",
+        "bytes": 11014,
+        "sha256": "f3da6a6f077d99c9742693e198be6199b543490f56ef22b56de37ab35f9bb95a"
+      },
+      "literal_expectations": {
+        "file": "models/story-pilot-heldout-expectations-20261101-v1.json",
+        "bytes": 222927,
+        "sha256": "310645f57106624b4a36ba82d4a138ad43fb4709df6e108f9e23cf479328d185"
+      },
+      "algorithm_archive": {
+        "file": "evidence/native-story-original-UI-loop-source-20261101.json",
+        "bytes": 187149,
+        "sha256": "5e1ad6f1d3c16a7005322b3ded3d86a4ab1f8d67c81d85e4ffef4be3daa5c046"
+      },
+      "result": {
+        "file": "evidence/story2-source-acceptance-20261101/native-prospective-result.json",
+        "bytes": 369812,
+        "sha256": "24d69b62eb0433b9fd756360509d41afc1a7f5806f937a04d113e8f5ce2acaf4"
+      },
+      "independent_review": {
+        "file": "evidence/story2-source-acceptance-20261101/independent-source-result-review.json",
+        "bytes": 30870,
+        "sha256": "56f553febb46af2400cc0d8faef6bc09891a40ed7c06246f4b63bc09e3318b9b"
+      },
+      "source_archive": {
+        "file": "evidence/native-story2-source-acceptance-archive-20261101.json",
+        "bytes": 24268,
+        "sha256": "94c0e28760bcb7023eebc144b7bed9ca6d8fd3300552ceeed6b1e7da9fa2a1c1"
+      },
+      "raw_comparison_items": 12,
+      "initialized_cards": 13,
+      "ordered_skill_slots": 61,
+      "main_initializations": 1,
+      "whole_config_CP": 1,
+      "original_execTurn_each": 5,
+      "predicted": "XML source NPC count/order/Card mechanism/BP/strategy/Special/limit; conditional original birth and complete initialized state and ordered skill metadata",
+      "exogenous": "Actual player input, anonymous UID relationships/zeros, source RNG tape and initial position, BP opaque values, Card3a, time and original strategy-command schedule; not predictions of server RNG/identity/calendar",
+      "limitations": [
+        "Bounded root action association and stable fences; not authenticated packet/atomicity/ABA",
+        "Original expectation phase0 null stays null; effective-state algorithm frozen before Start and conditioned on sourced exogenous values",
+        "Prior detail/leveling exposure disclosed; producer-heldout only, not full-G unseen battle",
+        "No complete VM/skillinternal/isSameCountry/Dialog UI or full event/fight verification",
+        "No group generalization; Story1 initialization consumed as calibration and original failure remains failed"
+      ],
+      "G_passed": false,
+      "full_B_gate_passed": false
+    }
+  ],
+  "original_server_axis_unavailable_without_server_source": true,
+  "full_B_gate_passed": false,
+  "no_C_G_or_whole_gate_increment": true
+}

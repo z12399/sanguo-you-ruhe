@@ -1,0 +1,362 @@
+{
+  "kind": "Story2_frozen_original_algorithm_source_and_actual_binding_archive",
+  "created_at_utc": "2026-11-01T01:12:43.593238+00:00",
+  "preStart_algorithm_archive": {
+    "file": "evidence/native-story-original-UI-loop-source-20261101.json",
+    "bytes": 187149,
+    "sha256": "5e1ad6f1d3c16a7005322b3ded3d86a4ab1f8d67c81d85e4ffef4be3daa5c046"
+  },
+  "source_epochs": [
+    {
+      "original": {
+        "file": "outputs/story-initial-skill-overlay-20261101/root_heldout2_capture046.py",
+        "bytes": 3885,
+        "sha256": "d789c3d481f8b19cf8f270b43d63a942557d7bafff79b55d65cb65e157c152b9"
+      },
+      "UTF8_text": "\"\"\"Root-only invocation of the independently reviewed O_RDONLY overlay.\"\"\"\nfrom pathlib import Path\nfrom hashlib import sha256\nfrom datetime import datetime,timezone\nimport json,sys\nR=Path(__file__).resolve().parents[2];H=Path(__file__).parent\ndef now():return datetime.now(timezone.utc).isoformat()\ndef ref(p):\n p=Path(p);b=p.read_bytes();return dict(file=p.relative_to(R).as_posix(),bytes=len(b),sha256=sha256(b).hexdigest())\ndef write(p,v):\n raw=(json.dumps(v,ensure_ascii=False,indent=2,allow_nan=False)+'\\n').encode('utf8')\n with Path(p).open('xb')as f:\n  if f.write(raw)!=len(raw):raise OSError('root_receipt_short_write')\npins={'reader002.py':'93f37f6ff31773a7b9f1d08385bbe180f07c4fbfe4789fb7004454df870973b5',\n 'layout001.public.json':'6c783b54e19f00e5a09135bd1096ef3fad96f0a8a4c7cbdd219e76759dcfc4a9',\n 'manifest002.public.json':'657d867861f1e7c291008d83152fc6a0c993e3542fc5f626e96b6b2f09b9e14b'}\nfor n,h in pins.items():assert sha256((H/n).read_bytes()).hexdigest()==h\npeer=R/'outputs/story-initial-skill-overlay-peer-20261101/independent-readiness002.public.json'\nassert sha256(peer.read_bytes()).hexdigest()=='1e786ed8ec2a7588927c62a27be613920de04bebe8622db40a5cf17de746e08a'\nassert sha256((R/'src/sanguo/read_only_memory.py').read_bytes()).hexdigest()=='ab834ea7d27875f9be953e768722816a0bda1e3799b31ff1614ffecc28b45ac6'\nout=H/'heldout2-capture001';out.mkdir(exist_ok=False)\nwrite(out/'root-authorization.public.json',dict(kind='root_same_story2_initial_overlay_read_authorization',\n at_utc=now(),pins=[ref(H/n)for n in pins],independent_peer=ref(peer),\n scope='Single scene-rooted no-UI O_RDONLY supplement to original paused Story2. Whole base.state must compare exactly with prior source; no new Start and no old pointer substitution.',\n deadline_seconds=180,transport_per_request_seconds=20,automatic_retries=0,\n comparison_source=ref(R/'outputs/story-battle-input-source-20261101/heldout2_after_response001/battle.public.json')))\nimage=json.loads((R/'outputs/continuous-model-20261031/runtime-native-image-001.json').read_bytes())\nbase,pid=image['base'],image['process'];assert type(base)is int and type(pid)is int\nwrite(out/'context.private.json',dict(publishable=False,library_base=base,process=pid))\nsys.path.insert(0,str(H));sys.path.insert(0,str(R/'src'))\nfrom reader002 import LiveInitialSkillOverlay\nfrom sanguo.read_only_memory import AdbReadOnlyMemory\ntransport=None;started=now();failure=None;value=None\ntry:\n with AdbReadOnlyMemory(r'C:\\Users\\DefaultUser\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe',pid,deadline_seconds=20)as transport:\n  value=LiveInitialSkillOverlay(transport,base).capture_to(out/'snapshot.private.json',out/'snapshot.public.json',acceptance_seconds=180)\nexcept Exception as error:\n failure=type(error).__name__\nsummary=dict(kind='root_same_story2_initial_overlay_capture_attempt',started_at_utc=started,finished_at_utc=now(),\n status=value['status']if value else'root_capture_error',failure_type=failure,\n public=ref(out/'snapshot.public.json')if(out/'snapshot.public.json').exists()else None,\n transport=transport.statistics if transport else None,UI_or_new_Start=0,\n root_source=ref(Path(__file__)),base_state_equality_to_prior=None)\nif value and value.get('status')=='completed':\n prior=json.loads((R/'outputs/story-battle-input-source-20261101/heldout2_after_response001/battle.public.json').read_bytes())\n summary['base_state_equality_to_prior']=value['base_snapshot']['state']==prior['state']\n summary['observed_cards']=len(value['overlay']['cards'])\n summary['ordered_skill_slots']=sum(c['skill_vector_slot_count']for c in value['overlay']['cards'].values())\n summary['same_event_limit']='Exact fulldecodedbase.state equality plus unchanged root UI action interval. Separate windows; no atomic/ABA/server authentication claim.'\nwrite(out/'capture-receipt.public.json',summary)\nprint(json.dumps(summary,ensure_ascii=False))\n"
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-pilot-root-20261101/heldout2-baseline-association044.public.json",
+        "bytes": 717,
+        "sha256": "5d99810183385a7df879cc948687b23e8ce350aa04e22262107e88da8e0f4e04"
+      },
+      "UTF8_text": "{\n  \"kind\": \"root_fixed_heldout2_preStart_baseline\",\n  \"at_utc\": \"2026-11-01T01:06:16.201692+00:00\",\n  \"capture\": {\n    \"file\": \"outputs/story-battle-input-source-20261101/heldout2_baseline001/capture.public.json\",\n    \"bytes\": 3425,\n    \"sha256\": \"0d74c135d8736399fe5e7c226c40d1612f7ba7de2bb01039a80546e2e83ff19f\"\n  },\n  \"mechanical_sections_equal_old_Story1\": {\n    \"players\": true,\n    \"random\": true,\n    \"special_info\": true,\n    \"external_inputs\": true\n  },\n  \"only_state_changes\": [\n    \"strategy_command_turns\",\n    \"time\"\n  ],\n  \"Story2_Starts\": 0,\n  \"scope\": \"Context2 before Start is not new combat; all non-command/time sections retain old Story1. Requires new enemy material and single action/fences.\"\n}\n"
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-pilot-root-20261101/heldout2-v3-publication-proof045.public.json",
+        "bytes": 611,
+        "sha256": "1c343186b40ffed7e4ea0b1323ecd01bbe8ded0067bd5b07ef0625466b0b64b5"
+      },
+      "UTF8_text": "{\n  \"kind\": \"root_v3_algorithm_publication_before_Story2_Start_attestation\",\n  \"algorithm_manifest\": {\n    \"file\": \"outputs/B-story-heldout-native-v3-extra-start-20261101/manifest003.public.json\",\n    \"bytes\": 5751,\n    \"sha256\": \"8569fa9bf6832a28978598fd63e7ea3cc337f9e9b6fbd54c203dc4ae838f4817\"\n  },\n  \"published_commit\": \"32d64034193a722fb6cc51c87b6cd55ac7558f58\",\n  \"GitHub_full_bytes_readback_verified\": true,\n  \"publication_verified_at_utc\": \"2026-11-01T01:05:43.909430+00:00\",\n  \"normal_Start_at_utc\": \"2026-11-01T01:06:16.209706+00:00\",\n  \"scope\": \"bounded root evidence, not independent networkauth\"\n}\n"
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-pilot-root-20261101/heldout2-root-association047.public.json",
+        "bytes": 1860,
+        "sha256": "1546ab7ca01f29393ed8246221d39744de7fcf25d2b76af995bb84f94a2645ed"
+      },
+      "UTF8_text": "{\n  \"kind\": \"root_heldout_single_action_source_association_v1\",\n  \"selector\": {\n    \"route\": 0,\n    \"StoryID\": 2,\n    \"DifficultyOrdinal\": 0,\n    \"opaque_u16\": 2\n  },\n  \"normal_Start_taps\": 1,\n  \"baseline_precedes_Start_attested\": true,\n  \"capture_after_response_attested\": true,\n  \"no_new_Start_or_Auto_between_projections\": true,\n  \"raw_packet_authenticated\": false,\n  \"actual_paid_cost\": null,\n  \"v3_publication_proof_ref\": {\n    \"file\": \"outputs/B-story-pilot-root-20261101/heldout2-v3-publication-proof045.public.json\",\n    \"bytes\": 611,\n    \"sha256\": \"1c343186b40ffed7e4ea0b1323ecd01bbe8ded0067bd5b07ef0625466b0b64b5\"\n  },\n  \"at_utc\": \"2026-11-01T01:07:24.751734+00:00\",\n  \"root_Start_action\": {\n    \"file\": \"outputs/B-story-pilot-root-20261101/inspection001/action028.public.json\",\n    \"bytes\": 770,\n    \"sha256\": \"1fe1e8e68f8cf541754f7bbf468d805b34491085547ceb5c7b96dfc513a54798\"\n  },\n  \"preStart_quote\": {\n    \"file\": \"outputs/B-story-pilot-root-20261101/heldout2-cost-offer035.public.json\",\n    \"bytes\": 552,\n    \"sha256\": \"2041f14f3c0321659ef60181568a09cf44b2256d360832fe869eb81712bb7fd1\"\n  },\n  \"actual_source_capture\": {\n    \"file\": \"outputs/story-battle-input-source-20261101/heldout2_after_response001/capture.public.json\",\n    \"bytes\": 3443,\n    \"sha256\": \"d1fdebd9b2a1bf5accf1a9bc2de3a1f6ed6a3ad2a3f62ebc7ecf2b0b0609c7f9\"\n  },\n  \"overlay_capture_receipt\": {\n    \"file\": \"outputs/story-initial-skill-overlay-20261101/heldout2-capture001/capture-receipt.public.json\",\n    \"bytes\": 1367,\n    \"sha256\": \"b92e77909d99d368d4a201a43d0d4e57f52ea953bd0b3d5dd8136c1dc8e29310\"\n  },\n  \"scope\": \"Single normal Story2 Start after exact v3 manifest archive full GitHub readback. Initial dialog not advanced; base.state exactly unchanged across capture and overlay. Root UI association and stable fences, no packet/atomic/ABA/full terminal authentication.\"\n}\n"
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-pilot-root-20261101/heldout2-v3-native-authorization048.public.json",
+        "bytes": 1836,
+        "sha256": "0e9411f689dc8aa5bdf151cda63a0abb15fce3db812c8582a36fb23f97b2d26e"
+      },
+      "UTF8_text": "{\n  \"kind\": \"root_finite_Story2_v3_prospective_original_initialization_authorization\",\n  \"at_utc\": \"2026-11-01T01:07:24.751734+00:00\",\n  \"manifest\": {\n    \"file\": \"outputs/B-story-heldout-native-v3-extra-start-20261101/manifest003.public.json\",\n    \"bytes\": 5751,\n    \"sha256\": \"8569fa9bf6832a28978598fd63e7ea3cc337f9e9b6fbd54c203dc4ae838f4817\"\n  },\n  \"prereg\": {\n    \"file\": \"outputs/B-story-heldout-native-v3-extra-start-20261101/prereg003.public.json\",\n    \"bytes\": 5550,\n    \"sha256\": \"1b5666ce7126e7d284669aacbd16ffd3b18bb2ff7f4950891c75a03d6536bcd9\"\n  },\n  \"worker\": {\n    \"file\": \"outputs/B-story-heldout-native-v3-extra-start-20261101/worker001.py\",\n    \"bytes\": 13358,\n    \"sha256\": \"f62931f58ede5941683f5e2babd890dd2907aeb1f4570d420709b637ca1745e1\"\n  },\n  \"root_association\": {\n    \"file\": \"outputs/B-story-pilot-root-20261101/heldout2-root-association047.public.json\",\n    \"bytes\": 1860,\n    \"sha256\": \"1546ab7ca01f29393ed8246221d39744de7fcf25d2b76af995bb84f94a2645ed\"\n  },\n  \"independent_readiness\": {\n    \"file\": \"outputs/B-story-heldout-readiness-peer-20261101/independent-v3-readiness004.public.json\",\n    \"bytes\": 19927,\n    \"sha256\": \"0ba4b0c27827ed5dc50536fb6b3cb2fea1ecb8f248035d0debb5dd3f23b97c3c\"\n  },\n  \"role\": \"prospective_after_v3_publish\",\n  \"max_main_initializations\": 1,\n  \"max_wholeconfigCP\": 1,\n  \"max_original_execTurn_calls_perpass\": 128,\n  \"stop_condition\": \"first original isExtraCardStarted true; never numerical/phase matching search\",\n  \"main_acceptance_deadline_including_coldconfig_CP_serialization_seconds\": 180,\n  \"new_game_Start_or_Auto_or_UI\": 0,\n  \"no_rule_input_tape_or_target_change\": true,\n  \"actual_source_vs_prediction_failure_policy\": \"preserve Unknown/error and no automatic retry\",\n  \"B_G_count_decision\": \"independent full field peer after complete run; no unconditional increment\"\n}\n"
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-pilot-root-20261101/pushed-readback043.public.json",
+        "bytes": 679,
+        "sha256": "7f57500aa387777ec9554e5efa6c4b032c8891eceed39d68b140c72d2a161cad"
+      },
+      "UTF8_text": "{\n  \"kind\": \"B_Story1_original_UI_loop_GitHub_full_bytes_readback\",\n  \"at_utc\": \"2026-11-01T01:05:43.909430+00:00\",\n  \"commit\": \"32d64034193a722fb6cc51c87b6cd55ac7558f58\",\n  \"remote_head\": \"32d64034193a722fb6cc51c87b6cd55ac7558f58\",\n  \"changed_blobs_byte_equal\": 30,\n  \"GitHub_full_bytes_readback_verified\": true,\n  \"archive\": {\n    \"file\": \"evidence/native-story-original-UI-loop-source-20261101.json\",\n    \"bytes\": 187149,\n    \"sha256\": \"5e1ad6f1d3c16a7005322b3ded3d86a4ab1f8d67c81d85e4ffef4be3daa5c046\"\n  },\n  \"connector_export_note\": \"apply_patch terminal extra LF removed after exact content-plus-one-LF check\",\n  \"Story2_Starts\": 0,\n  \"complete_B_counts_unchanged\": true\n}\n"
+    }
+  ],
+  "exact_aliases": [
+    {
+      "original": {
+        "file": "outputs/story-battle-input-source-20261101/heldout2_after_response001/capture.public.json",
+        "bytes": 3443,
+        "sha256": "d1fdebd9b2a1bf5accf1a9bc2de3a1f6ed6a3ad2a3f62ebc7ecf2b0b0609c7f9"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/capture.json",
+        "bytes": 3443,
+        "sha256": "d1fdebd9b2a1bf5accf1a9bc2de3a1f6ed6a3ad2a3f62ebc7ecf2b0b0609c7f9"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/story-battle-input-source-20261101/heldout2_after_response001/replay.public.json",
+        "bytes": 15560,
+        "sha256": "d111090d023f568a26e7463cc5f58d2343788de21b5f579f7f985bf3c3801913"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/replay.json",
+        "bytes": 15560,
+        "sha256": "d111090d023f568a26e7463cc5f58d2343788de21b5f579f7f985bf3c3801913"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/story-battle-input-source-20261101/heldout2_after_response001/context.public.json",
+        "bytes": 832,
+        "sha256": "dad18b05634a9101ebe5fe4a230fe84c0dd5e62f02d64ed182955ab10751686b"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/context.json",
+        "bytes": 832,
+        "sha256": "dad18b05634a9101ebe5fe4a230fe84c0dd5e62f02d64ed182955ab10751686b"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/story-battle-input-source-20261101/heldout2_after_response001/replay_context_fence.public.json",
+        "bytes": 329,
+        "sha256": "93402fbd80453dec70b159c98ce4d9e858d94761f0386be6a3900914bc2af929"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/replay_context_fence.json",
+        "bytes": 329,
+        "sha256": "93402fbd80453dec70b159c98ce4d9e858d94761f0386be6a3900914bc2af929"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/story-battle-input-source-20261101/heldout2_after_response001/battle.public.json",
+        "bytes": 11040,
+        "sha256": "7e22f1a9bc4f936a434935d5afcf590f1700cf2c555b5fb4c89b77dcc6d3d87a"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/battle.json",
+        "bytes": 11040,
+        "sha256": "7e22f1a9bc4f936a434935d5afcf590f1700cf2c555b5fb4c89b77dcc6d3d87a"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/story-battle-input-source-20261101/heldout2_after_response001/all_components_fence.public.json",
+        "bytes": 366,
+        "sha256": "f0255a7b34c223dea195bdb8373b5a19b5cc616ffa9441642dc5619b889ac717"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/all_components_fence.json",
+        "bytes": 366,
+        "sha256": "f0255a7b34c223dea195bdb8373b5a19b5cc616ffa9441642dc5619b889ac717"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/story-initial-skill-overlay-20261101/heldout2-capture001/snapshot.public.json",
+        "bytes": 29448,
+        "sha256": "1554c736acbf98bc1824d23bacaad94d5033324d57bd8f108965d09aa00c638a"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/overlay-snapshot.json",
+        "bytes": 29448,
+        "sha256": "1554c736acbf98bc1824d23bacaad94d5033324d57bd8f108965d09aa00c638a"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/story-initial-skill-overlay-20261101/heldout2-capture001/capture-receipt.public.json",
+        "bytes": 1367,
+        "sha256": "b92e77909d99d368d4a201a43d0d4e57f52ea953bd0b3d5dd8136c1dc8e29310"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/overlay-capture-receipt.json",
+        "bytes": 1367,
+        "sha256": "b92e77909d99d368d4a201a43d0d4e57f52ea953bd0b3d5dd8136c1dc8e29310"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-heldout-native-v3-extra-start-20261101/native-story2-run001/result.public.json",
+        "bytes": 369812,
+        "sha256": "24d69b62eb0433b9fd756360509d41afc1a7f5806f937a04d113e8f5ce2acaf4"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/native-prospective-result.json",
+        "bytes": 369812,
+        "sha256": "24d69b62eb0433b9fd756360509d41afc1a7f5806f937a04d113e8f5ce2acaf4"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-heldout-result-peer-20261101/independent-story2-source-result006.public.json",
+        "bytes": 30870,
+        "sha256": "56f553febb46af2400cc0d8faef6bc09891a40ed7c06246f4b63bc09e3318b9b"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/independent-source-result-review.json",
+        "bytes": 30870,
+        "sha256": "56f553febb46af2400cc0d8faef6bc09891a40ed7c06246f4b63bc09e3318b9b"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-pilot-root-20261101/inspection001/action028.public.json",
+        "bytes": 770,
+        "sha256": "1fe1e8e68f8cf541754f7bbf468d805b34491085547ceb5c7b96dfc513a54798"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/single-Start-action.json",
+        "bytes": 770,
+        "sha256": "1fe1e8e68f8cf541754f7bbf468d805b34491085547ceb5c7b96dfc513a54798"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-pilot-root-20261101/heldout2-root-association047.public.json",
+        "bytes": 1860,
+        "sha256": "1546ab7ca01f29393ed8246221d39744de7fcf25d2b76af995bb84f94a2645ed"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/root-source-association.json",
+        "bytes": 1860,
+        "sha256": "1546ab7ca01f29393ed8246221d39744de7fcf25d2b76af995bb84f94a2645ed"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-pilot-root-20261101/heldout2-v3-native-authorization048.public.json",
+        "bytes": 1836,
+        "sha256": "0e9411f689dc8aa5bdf151cda63a0abb15fce3db812c8582a36fb23f97b2d26e"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/root-native-authorization.json",
+        "bytes": 1836,
+        "sha256": "0e9411f689dc8aa5bdf151cda63a0abb15fce3db812c8582a36fb23f97b2d26e"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-pilot-root-20261101/heldout2-v3-publication-proof045.public.json",
+        "bytes": 611,
+        "sha256": "1c343186b40ffed7e4ea0b1323ecd01bbe8ded0067bd5b07ef0625466b0b64b5"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/preStart-publication-proof.json",
+        "bytes": 611,
+        "sha256": "1c343186b40ffed7e4ea0b1323ecd01bbe8ded0067bd5b07ef0625466b0b64b5"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-pilot-root-20261101/pushed-readback043.public.json",
+        "bytes": 679,
+        "sha256": "7f57500aa387777ec9554e5efa6c4b032c8891eceed39d68b140c72d2a161cad"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/preStart-GitHub-readback.json",
+        "bytes": 679,
+        "sha256": "7f57500aa387777ec9554e5efa6c4b032c8891eceed39d68b140c72d2a161cad"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-pilot-root-20261101/heldout2-baseline-association044.public.json",
+        "bytes": 717,
+        "sha256": "5d99810183385a7df879cc948687b23e8ce350aa04e22262107e88da8e0f4e04"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/old-baseline-association.json",
+        "bytes": 717,
+        "sha256": "5d99810183385a7df879cc948687b23e8ce350aa04e22262107e88da8e0f4e04"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-pilot-root-20261101/heldout2-cost-offer035.public.json",
+        "bytes": 552,
+        "sha256": "2041f14f3c0321659ef60181568a09cf44b2256d360832fe869eb81712bb7fd1"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/preStart-cost-offer.json",
+        "bytes": 552,
+        "sha256": "2041f14f3c0321659ef60181568a09cf44b2256d360832fe869eb81712bb7fd1"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-heldout-native-v3-extra-start-20261101/actual-story2-source001/actual-source-manifest.public.json",
+        "bytes": 2568,
+        "sha256": "9264c2271d12472b1c6541f718a0627f64cf0f7abc4fe1f5bc746c260b7e63e6"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/actual-source-manifest.json",
+        "bytes": 2568,
+        "sha256": "9264c2271d12472b1c6541f718a0627f64cf0f7abc4fe1f5bc746c260b7e63e6"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-heldout-native-v3-extra-start-20261101/actual-story2-source001/bound-root-association.public.json",
+        "bytes": 4211,
+        "sha256": "563df2241774cc9b0d0690b0b005ccb0f1f38c4c98c035a4b65a20dcd7591b69"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/bound-source-association.json",
+        "bytes": 4211,
+        "sha256": "563df2241774cc9b0d0690b0b005ccb0f1f38c4c98c035a4b65a20dcd7591b69"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-pilot-root-20261101/heldout2-victory-UI-observation049.public.json",
+        "bytes": 725,
+        "sha256": "20f4da2108e198c553f2054d31a7a8cd92ecf3604ef5e426574c78e5ca92d299"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/post-initial-UI-outcome.json",
+        "bytes": 725,
+        "sha256": "20f4da2108e198c553f2054d31a7a8cd92ecf3604ef5e426574c78e5ca92d299"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/B-story-pilot-root-20261101/heldout2-return-cost051.public.json",
+        "bytes": 1346,
+        "sha256": "c51688434fd0c6fce0ca4a8e743ef3b165aca03c91b23928cf4e82db75a78f42"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/return-cost-window.json",
+        "bytes": 1346,
+        "sha256": "c51688434fd0c6fce0ca4a8e743ef3b165aca03c91b23928cf4e82db75a78f42"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/story-battle-input-source-20261101/heldout2_baseline001/capture.public.json",
+        "bytes": 3425,
+        "sha256": "0d74c135d8736399fe5e7c226c40d1612f7ba7de2bb01039a80546e2e83ff19f"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/baseline-capture.json",
+        "bytes": 3425,
+        "sha256": "0d74c135d8736399fe5e7c226c40d1612f7ba7de2bb01039a80546e2e83ff19f"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/story-battle-input-source-20261101/heldout2_baseline001/replay.public.json",
+        "bytes": 15549,
+        "sha256": "f95e99220b9798138a996d80e3378fcb7190d77fc81b29d44e61d51137956afd"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/baseline-replay.json",
+        "bytes": 15549,
+        "sha256": "f95e99220b9798138a996d80e3378fcb7190d77fc81b29d44e61d51137956afd"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/story-battle-input-source-20261101/heldout2_baseline001/context.public.json",
+        "bytes": 832,
+        "sha256": "32e2c2c2feb176b6d6a14f24b1e09fe2be6685e818128dc9b6af72c443724ffb"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/baseline-context.json",
+        "bytes": 832,
+        "sha256": "32e2c2c2feb176b6d6a14f24b1e09fe2be6685e818128dc9b6af72c443724ffb"
+      }
+    },
+    {
+      "original": {
+        "file": "outputs/story-battle-input-source-20261101/heldout2_baseline001/replay_context_fence.public.json",
+        "bytes": 329,
+        "sha256": "0280f38c97e73646a9bc5bbc45d5af286f042c8410a15ac8b3121fe3004f4a06"
+      },
+      "formal": {
+        "file": "evidence/story2-source-acceptance-20261101/baseline-replay_context_fence.json",
+        "bytes": 329,
+        "sha256": "0280f38c97e73646a9bc5bbc45d5af286f042c8410a15ac8b3121fe3004f4a06"
+      }
+    }
+  ],
+  "scope": "Independent accepted initial combat projection only; originals retain provisional sourceprediction_case_or_cohort_accepted=false. Adoption decision is in separate versioned ledger, never edited rawresult."
+}
