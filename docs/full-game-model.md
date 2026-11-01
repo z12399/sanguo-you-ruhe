@@ -361,3 +361,7 @@ UI056顯示「陣容保存成功」、無兵法及119/124。原v1在`deck001`因
 Story0實收來源經原生ordinary false路徑，main與完整config CP各init＋恰1step；唯一tuple(1,0,1)的全部已解state、7卡39有序技能與raw currentcountry全等，與完整技能內部狀態／isSameCountry不同。002缺identifiers_anonymized歸屬flag在writer前拒絕，003只更正metadata，原失敗及readiness保留。root完成單次訓練後回圖UI剩9／10、報價3AP，淨體力110→108含被動恢復不能推實扣2；未錄完整terminal或explicit勝利面板，不增加G。
 
 正式source／觀測／原結果／獨立peer與程式epochs可查，真正formal-only fresh完成12項純回歸，沒有重跑native。訓練屬in-sample，B逐關0／972、0／20，群推廣0／972、0／20，接受群0／25、原server軸與client6／20不變。C7／125、A–H0／8與9原生子條款／29正式Unknown不升。下一步才採固定保留1／2並逐欄驗收；群推廣仍須覆蓋來源、數值、缺省及覆寫分支。
+
+### 2026-11-01保留關算法補充：固定B驗收流程，尚未新增對局
+
+[來源epochs及獨立readiness](../evidence/native-story-heldout-prestart-algorithm-20261101.json)在Story1／2新Start之前固定：NPC/BP/兵法/Special均取f3da／310645，actual只白名單外生；raw比較後才原init＋1step和整CP。原Story2 phase0 null不改，條件算法不是literal事前全數值預測。真preStart baseline已見context1與舊Replay0同存，新增enemy-material freshness守門；晚期／torn／缺視圖不填值或搜尋phase。B／cohort／G／server未加，C7／125與A–H0／8保持。

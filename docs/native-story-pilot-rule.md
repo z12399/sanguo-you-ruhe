@@ -19,3 +19,9 @@ Story0另完成root授權原生初始化差分：原bareReplay writer/parser、�
 原wire不保存position、原初始化reset0；本案真實position0才適用，不是resume。Card+3a／BP60／Dialog／八short保留，live64尾端+3c..3f不重建；Dialog UI未由離線模型執行。Story2額外卡光環後phase0仍null，進場前候選不能當有效狀態。原Story1、2有先前UI／升級曝光，不算full G未見域。必須在新heldout Start前發布本rule與完整期待；本文件不授權Start／消費。
 
 Root回圖另報10/10→9/10、AP110→108、XP209117→209339。這些是root提供的UI回報，沒有另做像素或server驗證；AP窗含被動恢復，淨-2不能當扣2，報價3AP與實際debit分開，實扣仍Unknown。未見explicit victory panel或完整terminal錄影，不能補G或勝負驗收。[匿名實收projection archive](../evidence/story-pilot-20261101/observed-initial-inputs.json)只收原公共decoder視圖，不含rawUID、identified媒體、privatefilehash或process地址。
+
+## 保留開戰前的條件初始化算法補充
+
+另以[事前凍結程式與規範](../evidence/native-story-heldout-prestart-algorithm-20261101.json)保存嚴格Story1／2 composer、raw比較器、來源白名單、原init＋1step及整份CP算法；[獨立readiness](../evidence/native-story-heldout-prestart-readiness-20261101.json)先於新Start。原f3da規則／310645 literal期待及Story2有效phase0 null全不動；取得實際玩家／tape等外生後才執行條件算法，不冒事前全部數值預報。
+
+採集前基線已證詳情頁能把context改為1，但Replay敵方combat仍是舊0；因此改time、commands、RNG、UID或整hash都不能當新response，必須另有敵方combat變更及root同場動作關聯。raw不符即保失敗、0native；晚期、torn或缺overlay保raw分域，初始化Unknown，不搜尋便利phase。Replay初始position只接受0／原reset0；Battle當前position可由原init耗到N再全值比，不餵回位置或假設當前0。每實源1main＋1configCP、各恰1step，兩關最多4init，0fullfight；本補充沒有實際Start或增加B／G。
