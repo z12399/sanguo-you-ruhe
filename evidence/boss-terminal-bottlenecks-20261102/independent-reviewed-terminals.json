@@ -1,0 +1,1298 @@
+{
+  "kind": "fourteen_baseline_terminal_bottleneck_independent_review",
+  "source_inventory": {
+    "file": "outputs/boss-terminal-bottlenecks-root-20261102/inventory001.public.json",
+    "bytes": 99635,
+    "sha256": "35a10a0a08d952d263621e8b6e29f1fb9f9d39672d713241d90c941531d77289"
+  },
+  "source_reader_read_only_not_run": {
+    "file": "outputs/boss-terminal-bottlenecks-root-20261102/read-baselines001.py",
+    "bytes": 6738,
+    "sha256": "28937579a95f41db2d8ea9dd6ca2f1861af0622484539814b2a72bed34e9c250"
+  },
+  "rows": [
+    {
+      "target_key": "GuildBossLevelInfo:1100",
+      "case_id": "guild1100-rotation-six",
+      "terminal_UI_round": 12,
+      "native_turn": 24,
+      "native_max": 80,
+      "category": "all_cards_empty",
+      "down_wall_HP": 43800,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": false
+      },
+      "down_zones": {
+        "deck": 0,
+        "hand": 0,
+        "field": 0,
+        "grave": 6
+      },
+      "surviving_field_readbacks": [],
+      "known_primary_candidate": 34347,
+      "primary_base_calls": 30,
+      "unknown_primary_candidate_calls": 0,
+      "all_UI_round_increments": {
+        "7": 3292,
+        "8": 4726,
+        "9": 7769,
+        "10": 6399,
+        "11": 5646,
+        "12": 6515
+      },
+      "top3": [
+        {
+          "UI_round": 9,
+          "candidate": 7769
+        },
+        {
+          "UI_round": 12,
+          "candidate": 6515
+        },
+        {
+          "UI_round": 10,
+          "candidate": 6399
+        }
+      ],
+      "top3_subtotal": 20683,
+      "top3_is_total": false,
+      "original_primary_CardID": 585,
+      "same_CardID_nonprimary_registry_count": 0,
+      "positive_nonpositive_crossings": 6,
+      "crossings_followed_by_positive_HP": 1,
+      "confirmed_enemy_crossing_SkillIDs": [
+        2499,
+        7025
+      ],
+      "unknown_or_non_enemy_crossings": 3,
+      "wall_crossings": [],
+      "raw": {
+        "file": "outputs/boss-rotation-root-20261101/guild1100-native001/native/main.raw.json.gz",
+        "bytes": 164599,
+        "sha256": "afb5cc0ef526b69d8c2728473e404d38dbcd04fbbb17c577e0d2be34e39bdd47"
+      },
+      "metrics": {
+        "file": "outputs/boss-rotation-root-20261101/guild1100-native001/native/metrics.public.json",
+        "bytes": 328437,
+        "sha256": "41c1bf7b50fe91043a615ccebb7dd71903bd59254ee8fe3c1b7a385ba1d375d2"
+      },
+      "summary": {
+        "file": "evidence/boss-rotation-20261101/guild1100-summary.json",
+        "bytes": 18680,
+        "sha256": "c7e9a39e9d73be379ea5d41cd67f1acc0498bbff41deccf63c02fab08b17fd75"
+      },
+      "server_gross_and_score": "Unknown",
+      "scope": "Observed terminal and HP crossings only; no cause inferred from outer/nearest skill context; original prior CP status not freshly reaudited."
+    },
+    {
+      "target_key": "GuildBossLevelInfo:1101",
+      "case_id": "guild1101-recorded-baseline",
+      "terminal_UI_round": 16,
+      "native_turn": 32,
+      "native_max": 80,
+      "category": "wall_nonpositive",
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "down_zones": {
+        "deck": 0,
+        "hand": 3,
+        "field": 1,
+        "grave": 2
+      },
+      "surviving_field_readbacks": [
+        {
+          "CardID": 62,
+          "HP": 22256,
+          "state": 2
+        }
+      ],
+      "known_primary_candidate": 144051,
+      "primary_base_calls": 67,
+      "unknown_primary_candidate_calls": 0,
+      "all_UI_round_increments": {
+        "7": 19489,
+        "8": 15927,
+        "9": 16888,
+        "10": 11644,
+        "11": 14620,
+        "12": 16180,
+        "13": 12100,
+        "14": 17022,
+        "15": 11162,
+        "16": 9019
+      },
+      "top3": [
+        {
+          "UI_round": 7,
+          "candidate": 19489
+        },
+        {
+          "UI_round": 14,
+          "candidate": 17022
+        },
+        {
+          "UI_round": 9,
+          "candidate": 16888
+        }
+      ],
+      "top3_subtotal": 53399,
+      "top3_is_total": false,
+      "original_primary_CardID": 586,
+      "same_CardID_nonprimary_registry_count": 0,
+      "positive_nonpositive_crossings": 4,
+      "crossings_followed_by_positive_HP": 2,
+      "confirmed_enemy_crossing_SkillIDs": [
+        7029
+      ],
+      "unknown_or_non_enemy_crossings": 3,
+      "wall_crossings": [
+        {
+          "store_event_id": 3294,
+          "UI_round": 16,
+          "HP_before": 42500,
+          "HP_after_subtract": -9400,
+          "route_from_exact_callsite": "BattleCard.doAttackPlayer direct wall route; attacker not snapshotted by wall API",
+          "causal_SkillID": null
+        }
+      ],
+      "raw": {
+        "file": "outputs/guild1101-formal-cli-root-20261101/run-recorded001/native/main.raw.json.gz",
+        "bytes": 454102,
+        "sha256": "77183848e15416ebf312ed9196027cc1afde4cab0f54909d6f78173459638766"
+      },
+      "metrics": {
+        "file": "outputs/guild1101-formal-cli-root-20261101/run-recorded001/native/metrics.public.json",
+        "bytes": 1781971,
+        "sha256": "5d0d298b5b20ae833cd68eee374e176db4c8b698ccfe66341390f9b44ac7171d"
+      },
+      "summary": {
+        "file": "evidence/guild-boss1101-cli-runs-20261101/recorded-summary.json",
+        "bytes": 5700,
+        "sha256": "02dcf794cc1163975ac9ea2e0d5c1662c89476104e96562d40ae9aeb371da7e1"
+      },
+      "server_gross_and_score": "Unknown",
+      "scope": "Observed terminal and HP crossings only; no cause inferred from outer/nearest skill context; original prior CP status not freshly reaudited."
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1015",
+      "case_id": "special1015-rotation-six",
+      "terminal_UI_round": 13,
+      "native_turn": 26,
+      "native_max": 80,
+      "category": "wall_nonpositive",
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "down_zones": {
+        "deck": 0,
+        "hand": 1,
+        "field": 0,
+        "grave": 5
+      },
+      "surviving_field_readbacks": [],
+      "known_primary_candidate": 8082,
+      "primary_base_calls": 4,
+      "unknown_primary_candidate_calls": 0,
+      "all_UI_round_increments": {
+        "7": 1000,
+        "8": 1000,
+        "9": 1000,
+        "12": 5082
+      },
+      "top3": [
+        {
+          "UI_round": 12,
+          "candidate": 5082
+        },
+        {
+          "UI_round": 7,
+          "candidate": 1000
+        },
+        {
+          "UI_round": 8,
+          "candidate": 1000
+        }
+      ],
+      "top3_subtotal": 7082,
+      "top3_is_total": false,
+      "original_primary_CardID": 592,
+      "same_CardID_nonprimary_registry_count": 0,
+      "positive_nonpositive_crossings": 7,
+      "crossings_followed_by_positive_HP": 2,
+      "confirmed_enemy_crossing_SkillIDs": [
+        7031
+      ],
+      "unknown_or_non_enemy_crossings": 6,
+      "wall_crossings": [
+        {
+          "store_event_id": 1383,
+          "UI_round": 13,
+          "HP_before": 266,
+          "HP_after_subtract": -817,
+          "route_from_exact_callsite": "BattleCard.doAttackPlayer direct wall route; attacker not snapshotted by wall API",
+          "causal_SkillID": null
+        }
+      ],
+      "raw": {
+        "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/native/main.raw.json.gz",
+        "bytes": 231446,
+        "sha256": "a72b07c5e6b93e413437bb33c689f347de5b53e3b80cd55d61cda4255d1d045f"
+      },
+      "metrics": {
+        "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/native/metrics.public.json",
+        "bytes": 421803,
+        "sha256": "345357fe5b9290b25d4ed2110411219d28ec6ad0e6206de47775faced6c84eaf"
+      },
+      "summary": {
+        "file": "evidence/boss-rotation-20261101/saturday1015-summary.json",
+        "bytes": 16439,
+        "sha256": "f17179da6d2bdc02beb33bbe8ad73009b1b8c0c4e91b5ab4b5f814d58e436a1e"
+      },
+      "server_gross_and_score": "Unknown",
+      "scope": "Observed terminal and HP crossings only; no cause inferred from outer/nearest skill context; original prior CP status not freshly reaudited."
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1000",
+      "case_id": "special1000-held-six-v7-reviewed",
+      "terminal_UI_round": 40,
+      "native_turn": 80,
+      "native_max": 80,
+      "category": "timeout",
+      "down_wall_HP": 39000,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": true,
+        "player_died": false
+      },
+      "down_zones": {
+        "deck": 0,
+        "hand": 0,
+        "field": 1,
+        "grave": 5
+      },
+      "surviving_field_readbacks": [
+        {
+          "CardID": 65,
+          "HP": 8458,
+          "state": 2
+        }
+      ],
+      "known_primary_candidate": 149711,
+      "primary_base_calls": 161,
+      "unknown_primary_candidate_calls": 0,
+      "all_UI_round_increments": {
+        "8": 5301,
+        "9": 4084,
+        "10": 5638,
+        "11": 4392,
+        "12": 5945,
+        "13": 4699,
+        "14": 6099,
+        "15": 4852,
+        "16": 6406,
+        "17": 5006,
+        "18": 6406,
+        "19": 5160,
+        "20": 6560,
+        "21": 5313,
+        "22": 6867,
+        "23": 5620,
+        "24": 7020,
+        "25": 5620,
+        "26": 7020,
+        "27": 5620,
+        "28": 7174,
+        "29": 5928,
+        "30": 7481,
+        "31": 6081,
+        "33": 1135,
+        "35": 1135,
+        "36": 2383,
+        "38": 2383,
+        "40": 2383
+      },
+      "top3": [
+        {
+          "UI_round": 30,
+          "candidate": 7481
+        },
+        {
+          "UI_round": 28,
+          "candidate": 7174
+        },
+        {
+          "UI_round": 24,
+          "candidate": 7020
+        }
+      ],
+      "top3_subtotal": 21675,
+      "top3_is_total": false,
+      "original_primary_CardID": 582,
+      "same_CardID_nonprimary_registry_count": 0,
+      "positive_nonpositive_crossings": 5,
+      "crossings_followed_by_positive_HP": 0,
+      "confirmed_enemy_crossing_SkillIDs": [
+        8001
+      ],
+      "unknown_or_non_enemy_crossings": 0,
+      "wall_crossings": [],
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1000-native001/native/main.raw.json.gz",
+        "bytes": 838780,
+        "sha256": "6098c6b5b44301bb76dd3feeecfd1f56ce1d6cabec38d6ce82329579889d2ee3"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1000-native001/native/metrics.public.json",
+        "bytes": 1801014,
+        "sha256": "f6d2f16ce74b57f30d76fe4afd87d7f2b47074dc6081598fb3a9a6a8bfca0301"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1000-result.json",
+        "bytes": 63723,
+        "sha256": "da76b70edf95947f273f9201ab93f7ea58f7f47e17fcba25dac2650cc79ca964"
+      },
+      "server_gross_and_score": "Unknown",
+      "scope": "Observed terminal and HP crossings only; no cause inferred from outer/nearest skill context; original prior CP status not freshly reaudited."
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1001",
+      "case_id": "special1001-held-six-v7-reviewed",
+      "terminal_UI_round": 14,
+      "native_turn": 28,
+      "native_max": 80,
+      "category": "wall_nonpositive",
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "down_zones": {
+        "deck": 0,
+        "hand": 1,
+        "field": 5,
+        "grave": 0
+      },
+      "surviving_field_readbacks": [
+        {
+          "CardID": 24,
+          "HP": 3355,
+          "state": 2
+        },
+        {
+          "CardID": 155,
+          "HP": 10520,
+          "state": 2
+        },
+        {
+          "CardID": 25,
+          "HP": 11350,
+          "state": 2
+        },
+        {
+          "CardID": 153,
+          "HP": 9220,
+          "state": 2
+        },
+        {
+          "CardID": 157,
+          "HP": 13185,
+          "state": 2
+        }
+      ],
+      "known_primary_candidate": 5600,
+      "primary_base_calls": 39,
+      "unknown_primary_candidate_calls": 0,
+      "all_UI_round_increments": {
+        "8": 1400,
+        "9": 0,
+        "10": 1400,
+        "11": 0,
+        "12": 1400,
+        "13": 0,
+        "14": 1400
+      },
+      "top3": [
+        {
+          "UI_round": 8,
+          "candidate": 1400
+        },
+        {
+          "UI_round": 10,
+          "candidate": 1400
+        },
+        {
+          "UI_round": 12,
+          "candidate": 1400
+        }
+      ],
+      "top3_subtotal": 4200,
+      "top3_is_total": false,
+      "original_primary_CardID": 596,
+      "same_CardID_nonprimary_registry_count": 0,
+      "positive_nonpositive_crossings": 0,
+      "crossings_followed_by_positive_HP": 0,
+      "confirmed_enemy_crossing_SkillIDs": [],
+      "unknown_or_non_enemy_crossings": 0,
+      "wall_crossings": [
+        {
+          "store_event_id": 1518,
+          "UI_round": 14,
+          "HP_before": 4720,
+          "HP_after_subtract": -280,
+          "route_from_exact_callsite": "execCardDamageTemp kind3 wall route; producer/queued source identity Unknown",
+          "causal_SkillID": null
+        }
+      ],
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1001-native001/native/main.raw.json.gz",
+        "bytes": 210255,
+        "sha256": "0bc045ce49537587454b39978e8c8c6a101b8da9a2d58b70db1eb1e92ac9899b"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1001-native001/native/metrics.public.json",
+        "bytes": 365491,
+        "sha256": "6584ae17917999c8121bc84e24c8100b5f9e04f61dab2e0e7647a9d8e7136504"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1001-result.json",
+        "bytes": 44728,
+        "sha256": "c0a3877ea9d345b569a3458a82d4b10a2c0b02e0ba28c5e8dd650b0cdc1fe46e"
+      },
+      "server_gross_and_score": "Unknown",
+      "scope": "Observed terminal and HP crossings only; no cause inferred from outer/nearest skill context; original prior CP status not freshly reaudited."
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1002",
+      "case_id": "special1002-held-six-v7-reviewed",
+      "terminal_UI_round": 19,
+      "native_turn": 38,
+      "native_max": 80,
+      "category": "wall_nonpositive",
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "down_zones": {
+        "deck": 0,
+        "hand": 0,
+        "field": 1,
+        "grave": 5
+      },
+      "surviving_field_readbacks": [
+        {
+          "CardID": 65,
+          "HP": 3200,
+          "state": 2
+        }
+      ],
+      "known_primary_candidate": 24305,
+      "primary_base_calls": 12,
+      "unknown_primary_candidate_calls": 0,
+      "all_UI_round_increments": {
+        "7": 1400,
+        "9": 4505,
+        "10": 1646,
+        "11": 1400,
+        "12": 2166,
+        "13": 1400,
+        "15": 1400,
+        "17": 1400,
+        "19": 8988
+      },
+      "top3": [
+        {
+          "UI_round": 19,
+          "candidate": 8988
+        },
+        {
+          "UI_round": 9,
+          "candidate": 4505
+        },
+        {
+          "UI_round": 12,
+          "candidate": 2166
+        }
+      ],
+      "top3_subtotal": 15659,
+      "top3_is_total": false,
+      "original_primary_CardID": 595,
+      "same_CardID_nonprimary_registry_count": 0,
+      "positive_nonpositive_crossings": 7,
+      "crossings_followed_by_positive_HP": 2,
+      "confirmed_enemy_crossing_SkillIDs": [
+        1595,
+        2079
+      ],
+      "unknown_or_non_enemy_crossings": 2,
+      "wall_crossings": [
+        {
+          "store_event_id": 3596,
+          "UI_round": 19,
+          "HP_before": 92,
+          "HP_after_subtract": -988,
+          "route_from_exact_callsite": "BattleCard.doAttackPlayer direct wall route; attacker not snapshotted by wall API",
+          "causal_SkillID": null
+        }
+      ],
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1002-native001/native/main.raw.json.gz",
+        "bytes": 603673,
+        "sha256": "14b5592ecc2bce41759f5769dfcd0b7946f720b6f985ce25ef0f033a6dba0888"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1002-native001/native/metrics.public.json",
+        "bytes": 973575,
+        "sha256": "0dd11d3a4e3abdc9314d07239d3a280fa4ee003e60e74eb51451e34a5d86e69c"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1002-result.json",
+        "bytes": 47806,
+        "sha256": "f6e1f7ef4b965fbd2deca58ee898cd7c1d17b1c4a6413b7c6537b9ee00f5e1e8"
+      },
+      "server_gross_and_score": "Unknown",
+      "scope": "Observed terminal and HP crossings only; no cause inferred from outer/nearest skill context; original prior CP status not freshly reaudited."
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1003",
+      "case_id": "special1003-held-six-v7-reviewed",
+      "terminal_UI_round": 10,
+      "native_turn": 20,
+      "native_max": 80,
+      "category": "wall_nonpositive",
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "down_zones": {
+        "deck": 0,
+        "hand": 1,
+        "field": 0,
+        "grave": 5
+      },
+      "surviving_field_readbacks": [],
+      "known_primary_candidate": 7731,
+      "primary_base_calls": 8,
+      "unknown_primary_candidate_calls": 0,
+      "all_UI_round_increments": {
+        "8": 5088,
+        "9": 2643
+      },
+      "top3": [
+        {
+          "UI_round": 8,
+          "candidate": 5088
+        },
+        {
+          "UI_round": 9,
+          "candidate": 2643
+        }
+      ],
+      "top3_subtotal": 7731,
+      "top3_is_total": true,
+      "original_primary_CardID": 597,
+      "same_CardID_nonprimary_registry_count": 4,
+      "positive_nonpositive_crossings": 6,
+      "crossings_followed_by_positive_HP": 1,
+      "confirmed_enemy_crossing_SkillIDs": [
+        7059
+      ],
+      "unknown_or_non_enemy_crossings": 4,
+      "wall_crossings": [
+        {
+          "store_event_id": 1542,
+          "UI_round": 10,
+          "HP_before": 1010,
+          "HP_after_subtract": -4740,
+          "route_from_exact_callsite": "execCardDamageTemp kind2 null-target fallback wall route; producer/queued source identity Unknown",
+          "causal_SkillID": null
+        }
+      ],
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1003-native001/native/main.raw.json.gz",
+        "bytes": 238919,
+        "sha256": "f237c9b2ba2d707a2d1fedea1f2d3c5b41e43daa18416ea219aa97244757915e"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1003-native001/native/metrics.public.json",
+        "bytes": 545452,
+        "sha256": "5ad7878fbbb3c72744afa114eb82c38e128834d32589faabcfa3fb840a0d7f97"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1003-result.json",
+        "bytes": 43043,
+        "sha256": "630bb880db88ea94fe5c68f224a60f8f61e815abf872ad1e710dc9b1e52007ff"
+      },
+      "server_gross_and_score": "Unknown",
+      "scope": "Observed terminal and HP crossings only; no cause inferred from outer/nearest skill context; original prior CP status not freshly reaudited."
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1004",
+      "case_id": "special1004-held-six-v7-reviewed",
+      "terminal_UI_round": 11,
+      "native_turn": 22,
+      "native_max": 80,
+      "category": "wall_nonpositive",
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "down_zones": {
+        "deck": 0,
+        "hand": 1,
+        "field": 0,
+        "grave": 5
+      },
+      "surviving_field_readbacks": [],
+      "known_primary_candidate": 45127,
+      "primary_base_calls": 25,
+      "unknown_primary_candidate_calls": 0,
+      "all_UI_round_increments": {
+        "7": 20142,
+        "9": 2406,
+        "10": 179,
+        "11": 22400
+      },
+      "top3": [
+        {
+          "UI_round": 11,
+          "candidate": 22400
+        },
+        {
+          "UI_round": 7,
+          "candidate": 20142
+        },
+        {
+          "UI_round": 9,
+          "candidate": 2406
+        }
+      ],
+      "top3_subtotal": 44948,
+      "top3_is_total": false,
+      "original_primary_CardID": 598,
+      "same_CardID_nonprimary_registry_count": 0,
+      "positive_nonpositive_crossings": 6,
+      "crossings_followed_by_positive_HP": 1,
+      "confirmed_enemy_crossing_SkillIDs": [
+        7070,
+        7073
+      ],
+      "unknown_or_non_enemy_crossings": 1,
+      "wall_crossings": [
+        {
+          "store_event_id": 2314,
+          "UI_round": 11,
+          "HP_before": 45000,
+          "HP_after_subtract": -15000,
+          "route_from_exact_callsite": "BattleCard.doAttackPlayer direct wall route; attacker not snapshotted by wall API",
+          "causal_SkillID": null
+        }
+      ],
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1004-native001/native/main.raw.json.gz",
+        "bytes": 322062,
+        "sha256": "76e8a5cfef80012e01d4b02fa6fa10c3b6a84b4b7cf3a76cf3c45352868e960a"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1004-native001/native/metrics.public.json",
+        "bytes": 580942,
+        "sha256": "0063ffd2818bb8e692028300878a1de5f13a38316be6bb2f16bdab21d251a10e"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1004-result.json",
+        "bytes": 44574,
+        "sha256": "777d9c795c4086c1df7d42304d0dc824f9466f88c1ea266c039d0ccab5b730f7"
+      },
+      "server_gross_and_score": "Unknown",
+      "scope": "Observed terminal and HP crossings only; no cause inferred from outer/nearest skill context; original prior CP status not freshly reaudited."
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1005",
+      "case_id": "special1005-held-six-v7-reviewed",
+      "terminal_UI_round": 14,
+      "native_turn": 28,
+      "native_max": 80,
+      "category": "wall_nonpositive",
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "down_zones": {
+        "deck": 0,
+        "hand": 0,
+        "field": 1,
+        "grave": 5
+      },
+      "surviving_field_readbacks": [
+        {
+          "CardID": 65,
+          "HP": 9420,
+          "state": 2
+        }
+      ],
+      "known_primary_candidate": 8653,
+      "primary_base_calls": 5,
+      "unknown_primary_candidate_calls": 0,
+      "all_UI_round_increments": {
+        "7": 1000,
+        "8": 4388,
+        "9": 3265,
+        "10": 0
+      },
+      "top3": [
+        {
+          "UI_round": 8,
+          "candidate": 4388
+        },
+        {
+          "UI_round": 9,
+          "candidate": 3265
+        },
+        {
+          "UI_round": 7,
+          "candidate": 1000
+        }
+      ],
+      "top3_subtotal": 8653,
+      "top3_is_total": true,
+      "original_primary_CardID": 592,
+      "same_CardID_nonprimary_registry_count": 0,
+      "positive_nonpositive_crossings": 5,
+      "crossings_followed_by_positive_HP": 0,
+      "confirmed_enemy_crossing_SkillIDs": [
+        7032
+      ],
+      "unknown_or_non_enemy_crossings": 3,
+      "wall_crossings": [
+        {
+          "store_event_id": 1764,
+          "UI_round": 14,
+          "HP_before": 628,
+          "HP_after_subtract": -702,
+          "route_from_exact_callsite": "BattleCard.doAttackPlayer direct wall route; attacker not snapshotted by wall API",
+          "causal_SkillID": null
+        }
+      ],
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1005-native002/native/main.raw.json.gz",
+        "bytes": 272702,
+        "sha256": "1db6c010abb2b1598bb22108f111febdfc465b04a54c6251b2ccb00ce1439af9"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1005-native002/native/metrics.public.json",
+        "bytes": 596628,
+        "sha256": "f69bc6e077dc7398b7d6f55fb15a91895d17802e4a96e470459a08954329a907"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1005-result.json",
+        "bytes": 44335,
+        "sha256": "e2e6bafd04be826ee94774129fc87aa9b2a4019441d620fa4c48cc3b311f4ddb"
+      },
+      "server_gross_and_score": "Unknown",
+      "scope": "Observed terminal and HP crossings only; no cause inferred from outer/nearest skill context; original prior CP status not freshly reaudited."
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1010",
+      "case_id": "special1010-held-six-v7-reviewed",
+      "terminal_UI_round": 40,
+      "native_turn": 80,
+      "native_max": 80,
+      "category": "timeout",
+      "down_wall_HP": 33000,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": true,
+        "player_died": false
+      },
+      "down_zones": {
+        "deck": 0,
+        "hand": 0,
+        "field": 1,
+        "grave": 5
+      },
+      "surviving_field_readbacks": [
+        {
+          "CardID": 65,
+          "HP": 5776,
+          "state": 2
+        }
+      ],
+      "known_primary_candidate": 125180,
+      "primary_base_calls": 159,
+      "unknown_primary_candidate_calls": 0,
+      "all_UI_round_increments": {
+        "8": 5301,
+        "9": 4097,
+        "10": 5604,
+        "11": 3580,
+        "12": 5057,
+        "13": 3657,
+        "14": 5133,
+        "15": 3810,
+        "16": 5287,
+        "17": 3964,
+        "18": 6065,
+        "19": 4041,
+        "20": 6141,
+        "21": 4741,
+        "22": 5594,
+        "23": 4895,
+        "24": 6372,
+        "25": 4348,
+        "26": 5825,
+        "27": 4501,
+        "28": 6525,
+        "29": 4578,
+        "30": 6679,
+        "31": 4732,
+        "33": 1135,
+        "34": 2383,
+        "39": 1135
+      },
+      "top3": [
+        {
+          "UI_round": 30,
+          "candidate": 6679
+        },
+        {
+          "UI_round": 28,
+          "candidate": 6525
+        },
+        {
+          "UI_round": 24,
+          "candidate": 6372
+        }
+      ],
+      "top3_subtotal": 19576,
+      "top3_is_total": false,
+      "original_primary_CardID": 583,
+      "same_CardID_nonprimary_registry_count": 0,
+      "positive_nonpositive_crossings": 5,
+      "crossings_followed_by_positive_HP": 0,
+      "confirmed_enemy_crossing_SkillIDs": [
+        8001
+      ],
+      "unknown_or_non_enemy_crossings": 0,
+      "wall_crossings": [],
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1010-native001/native/main.raw.json.gz",
+        "bytes": 960671,
+        "sha256": "8033f5f792eb14377b50126ad1bdc6239027d431477bd694013ce720cc3c50bf"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1010-native001/native/metrics.public.json",
+        "bytes": 2512973,
+        "sha256": "f757d5c5dae52fe701bd5baded58961e3dcaf178ad78b2b8f2530774f4c81522"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1010-result.json",
+        "bytes": 63862,
+        "sha256": "b86976c65be122ee4bc106dfc7e3f93f87acea76bee198430705238586d44a4b"
+      },
+      "server_gross_and_score": "Unknown",
+      "scope": "Observed terminal and HP crossings only; no cause inferred from outer/nearest skill context; original prior CP status not freshly reaudited."
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1011",
+      "case_id": "special1011-held-six-v7-reviewed",
+      "terminal_UI_round": 15,
+      "native_turn": 30,
+      "native_max": 80,
+      "category": "wall_nonpositive",
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "down_zones": {
+        "deck": 0,
+        "hand": 0,
+        "field": 4,
+        "grave": 2
+      },
+      "surviving_field_readbacks": [
+        {
+          "CardID": 25,
+          "HP": 3350,
+          "state": 2
+        },
+        {
+          "CardID": 153,
+          "HP": 8620,
+          "state": 2
+        },
+        {
+          "CardID": 157,
+          "HP": 12585,
+          "state": 2
+        },
+        {
+          "CardID": 65,
+          "HP": 7420,
+          "state": 2
+        }
+      ],
+      "known_primary_candidate": 14200,
+      "primary_base_calls": 36,
+      "unknown_primary_candidate_calls": 0,
+      "all_UI_round_increments": {
+        "8": 0,
+        "9": 1400,
+        "10": 0,
+        "11": 2500,
+        "12": 3900,
+        "13": 2500,
+        "14": 0,
+        "15": 3900
+      },
+      "top3": [
+        {
+          "UI_round": 12,
+          "candidate": 3900
+        },
+        {
+          "UI_round": 15,
+          "candidate": 3900
+        },
+        {
+          "UI_round": 11,
+          "candidate": 2500
+        }
+      ],
+      "top3_subtotal": 10300,
+      "top3_is_total": false,
+      "original_primary_CardID": 596,
+      "same_CardID_nonprimary_registry_count": 0,
+      "positive_nonpositive_crossings": 2,
+      "crossings_followed_by_positive_HP": 0,
+      "confirmed_enemy_crossing_SkillIDs": [],
+      "unknown_or_non_enemy_crossings": 2,
+      "wall_crossings": [
+        {
+          "store_event_id": 1895,
+          "UI_round": 15,
+          "HP_before": 5000,
+          "HP_after_subtract": 0,
+          "route_from_exact_callsite": "execCardDamageTemp kind3 wall route; producer/queued source identity Unknown",
+          "causal_SkillID": null
+        }
+      ],
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1011-native001/native/main.raw.json.gz",
+        "bytes": 269494,
+        "sha256": "9ac7fb73f7a338fa4c50c611ce0d4f2100b79da056e5229ae7d35c29d63adac9"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1011-native001/native/metrics.public.json",
+        "bytes": 395446,
+        "sha256": "a8f5b3dc9e171d2d8ca7753e96c2a9164145453afaf0624d0bedf4e4f3e30660"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1011-result.json",
+        "bytes": 45461,
+        "sha256": "ef0eb0a80ee692a7810d83d514517c9dcf1c76a5f5eba8612da438d10009526e"
+      },
+      "server_gross_and_score": "Unknown",
+      "scope": "Observed terminal and HP crossings only; no cause inferred from outer/nearest skill context; original prior CP status not freshly reaudited."
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1012",
+      "case_id": "special1012-held-six-v7-reviewed",
+      "terminal_UI_round": 14,
+      "native_turn": 28,
+      "native_max": 80,
+      "category": "wall_nonpositive",
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "down_zones": {
+        "deck": 0,
+        "hand": 0,
+        "field": 1,
+        "grave": 5
+      },
+      "surviving_field_readbacks": [
+        {
+          "CardID": 65,
+          "HP": 2751,
+          "state": 2
+        }
+      ],
+      "known_primary_candidate": 13341,
+      "primary_base_calls": 7,
+      "unknown_primary_candidate_calls": 0,
+      "all_UI_round_increments": {
+        "7": 1400,
+        "9": 4505,
+        "10": 0,
+        "11": 632,
+        "14": 6804
+      },
+      "top3": [
+        {
+          "UI_round": 14,
+          "candidate": 6804
+        },
+        {
+          "UI_round": 9,
+          "candidate": 4505
+        },
+        {
+          "UI_round": 7,
+          "candidate": 1400
+        }
+      ],
+      "top3_subtotal": 12709,
+      "top3_is_total": false,
+      "original_primary_CardID": 595,
+      "same_CardID_nonprimary_registry_count": 0,
+      "positive_nonpositive_crossings": 6,
+      "crossings_followed_by_positive_HP": 1,
+      "confirmed_enemy_crossing_SkillIDs": [
+        1595,
+        2079
+      ],
+      "unknown_or_non_enemy_crossings": 2,
+      "wall_crossings": [
+        {
+          "store_event_id": 2297,
+          "UI_round": 14,
+          "HP_before": 1049,
+          "HP_after_subtract": -843,
+          "route_from_exact_callsite": "BattleCard.doAttackPlayer direct wall route; attacker not snapshotted by wall API",
+          "causal_SkillID": null
+        }
+      ],
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1012-native001/native/main.raw.json.gz",
+        "bytes": 382322,
+        "sha256": "669864e873fac29f06493f7233039b22098bef19d0ea2a3c5919ba92a46101e7"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1012-native001/native/metrics.public.json",
+        "bytes": 640550,
+        "sha256": "94d67779ba473a7839aa2627f3a7e022ca6fad90aff2417b33d40808d11934c4"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1012-result.json",
+        "bytes": 45409,
+        "sha256": "3e946bd05c64ac42a4dd77f2524784682640eb1b0df939ec333b3bd398d0bbe7"
+      },
+      "server_gross_and_score": "Unknown",
+      "scope": "Observed terminal and HP crossings only; no cause inferred from outer/nearest skill context; original prior CP status not freshly reaudited."
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1013",
+      "case_id": "special1013-held-six-v7-reviewed",
+      "terminal_UI_round": 9,
+      "native_turn": 18,
+      "native_max": 80,
+      "category": "wall_nonpositive",
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "down_zones": {
+        "deck": 0,
+        "hand": 1,
+        "field": 0,
+        "grave": 5
+      },
+      "surviving_field_readbacks": [],
+      "known_primary_candidate": 1854,
+      "primary_base_calls": 2,
+      "unknown_primary_candidate_calls": 0,
+      "all_UI_round_increments": {
+        "8": 1854
+      },
+      "top3": [
+        {
+          "UI_round": 8,
+          "candidate": 1854
+        }
+      ],
+      "top3_subtotal": 1854,
+      "top3_is_total": true,
+      "original_primary_CardID": 597,
+      "same_CardID_nonprimary_registry_count": 3,
+      "positive_nonpositive_crossings": 6,
+      "crossings_followed_by_positive_HP": 1,
+      "confirmed_enemy_crossing_SkillIDs": [
+        7058
+      ],
+      "unknown_or_non_enemy_crossings": 4,
+      "wall_crossings": [
+        {
+          "store_event_id": 1055,
+          "UI_round": 9,
+          "HP_before": 8130,
+          "HP_after_subtract": -3370,
+          "route_from_exact_callsite": "BattleCard.doAttackPlayer direct wall route; attacker not snapshotted by wall API",
+          "causal_SkillID": null
+        }
+      ],
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1013-native001/native/main.raw.json.gz",
+        "bytes": 176353,
+        "sha256": "4a467b9cdbad07289678bff0d36e7aaa28949a2636d14468172158c0e79f7a32"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1013-native001/native/metrics.public.json",
+        "bytes": 274268,
+        "sha256": "6549b1449b47ba95e8cd6ba3fc989f3fa81e7a706ed7a854f2fa1f576b7cde4a"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1013-result.json",
+        "bytes": 42046,
+        "sha256": "3a38807f74e99379ff11d6187ecdbf23f843d778fe70ca836df801700517f3bd"
+      },
+      "server_gross_and_score": "Unknown",
+      "scope": "Observed terminal and HP crossings only; no cause inferred from outer/nearest skill context; original prior CP status not freshly reaudited."
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1014",
+      "case_id": "special1014-held-six-v7-reviewed",
+      "terminal_UI_round": 10,
+      "native_turn": 20,
+      "native_max": 80,
+      "category": "wall_nonpositive",
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "down_zones": {
+        "deck": 0,
+        "hand": 1,
+        "field": 0,
+        "grave": 5
+      },
+      "surviving_field_readbacks": [],
+      "known_primary_candidate": 44808,
+      "primary_base_calls": 24,
+      "unknown_primary_candidate_calls": 0,
+      "all_UI_round_increments": {
+        "7": 18902,
+        "8": 300,
+        "9": 1897,
+        "10": 23709
+      },
+      "top3": [
+        {
+          "UI_round": 10,
+          "candidate": 23709
+        },
+        {
+          "UI_round": 7,
+          "candidate": 18902
+        },
+        {
+          "UI_round": 9,
+          "candidate": 1897
+        }
+      ],
+      "top3_subtotal": 44508,
+      "top3_is_total": false,
+      "original_primary_CardID": 598,
+      "same_CardID_nonprimary_registry_count": 0,
+      "positive_nonpositive_crossings": 6,
+      "crossings_followed_by_positive_HP": 1,
+      "confirmed_enemy_crossing_SkillIDs": [
+        7070,
+        7073
+      ],
+      "unknown_or_non_enemy_crossings": 1,
+      "wall_crossings": [
+        {
+          "store_event_id": 1868,
+          "UI_round": 10,
+          "HP_before": 45000,
+          "HP_after_subtract": -16200,
+          "route_from_exact_callsite": "BattleCard.doAttackPlayer direct wall route; attacker not snapshotted by wall API",
+          "causal_SkillID": null
+        }
+      ],
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1014-native001/native/main.raw.json.gz",
+        "bytes": 260051,
+        "sha256": "c3625d1386ca8ad51f57551642ac81ae741390a2bd32790683450b9a54913956"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1014-native001/native/metrics.public.json",
+        "bytes": 500812,
+        "sha256": "04874003f13f6fc5cd420b7806f2da77bd8c492f2892ca30e30bdb3e8ba59155"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1014-result.json",
+        "bytes": 44094,
+        "sha256": "9a0fdfc19d24507132c05ae402141b5d925ceaa7f14988281759d7df88063cb1"
+      },
+      "server_gross_and_score": "Unknown",
+      "scope": "Observed terminal and HP crossings only; no cause inferred from outer/nearest skill context; original prior CP status not freshly reaudited."
+    }
+  ],
+  "terminal_categories": {
+    "all_cards_empty": 1,
+    "wall_nonpositive": 11,
+    "timeout": 2
+  },
+  "crossings": {
+    "file": "outputs/boss-terminal-bottlenecks-independent-20261102/HP-crossings001.public.json",
+    "bytes": 47872,
+    "sha256": "7a260515abc8d5d89617b3ef8b27020e3d8e4936aa38dea245ebf589b9a41a41"
+  },
+  "root_review_scope": "All14 complete main raw gzip JSON bodies, summary/metrics/result exact refs, raw candidates recomputed. No fresh CP/raw actual acceptance rerun. No root program imported or executed.",
+  "important_precision": "All-round increments sum to known candidate. Top3 is a subset subtotal and generally does not equal total; no top3-as-total statement accepted.",
+  "new_ELF_VM_native_formal_Git": 0,
+  "C_formal_conditional_AH_unchanged": true,
+  "predecessor": {
+    "file": "outputs/boss-terminal-bottlenecks-independent-20261102/review001.public.json",
+    "bytes": 39938,
+    "sha256": "24e427d77457ba8316d06b21ced5b67ed1df9c01cda14cb8f63b4614ad763998"
+  },
+  "source_contract": {
+    "file": "outputs/boss-terminal-bottlenecks-independent-20261102/source-contract001.public.json",
+    "bytes": 6150,
+    "sha256": "8e95de6370c360ee3321f77db26d7ca19f4281e7bba8a172e6137347b4fab7e5"
+  },
+  "reviewer_schema_erratum": "Initial28 false assertions treated readonly_observer.originals pointer arrays as instance aliases. Original_bind event stores alias arrays. Delta002 validates both representations and primary_pointer exactly; root results/numbers and all other581 checks unchanged.",
+  "review_status": "accepted_for_declared_terminal_inventory_only_not_new_native_family_or_server_acceptance"
+}

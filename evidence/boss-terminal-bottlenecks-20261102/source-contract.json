@@ -1,0 +1,161 @@
+{
+  "kind": "terminal_predicate_and_ABI_source_scope",
+  "saved_ASM": {
+    "file": "outputs/encounter-native-20261031/library.disassembly.txt",
+    "bytes": 112753150,
+    "sha256": "99eb29c59ac8a70b4ed25d4831f71424bd734311397b0be367794dc2e2f35ccd"
+  },
+  "saved_complete_functions": [
+    {
+      "VA": "0x9d70a4",
+      "name": "BattleLogic::isBattleEnd()",
+      "source": {
+        "file": "outputs/boss-terminal-bottlenecks-independent-20261102/saved-source/009d70a4.txt",
+        "bytes": 105,
+        "sha256": "0b3e6d483e1b979773107e8ff5c4ef91f55396d54bac04b5fe57daee39bbd3c8"
+      },
+      "complete_function_saved": true
+    },
+    {
+      "VA": "0x9d70ac",
+      "name": "BattleLogic::isPlayerDownWin()",
+      "source": {
+        "file": "outputs/boss-terminal-bottlenecks-independent-20261102/saved-source/009d70ac.txt",
+        "bytes": 109,
+        "sha256": "112180251a05d10c7c1411eb74a7f989329ffa350f18e5040c02d30b73f43258"
+      },
+      "complete_function_saved": true
+    },
+    {
+      "VA": "0x9d70bc",
+      "name": "BattleLogic::isTimeOver()",
+      "source": {
+        "file": "outputs/boss-terminal-bottlenecks-independent-20261102/saved-source/009d70bc.txt",
+        "bytes": 104,
+        "sha256": "a71faf17ec8545a6934940b448e3dc020e243a6d30d29d60cdf88f3562993857"
+      },
+      "complete_function_saved": true
+    },
+    {
+      "VA": "0x9d70c4",
+      "name": "BattleLogic::isPlayerDied()",
+      "source": {
+        "file": "outputs/boss-terminal-bottlenecks-independent-20261102/saved-source/009d70c4.txt",
+        "bytes": 106,
+        "sha256": "a5bcc8d0425c1ff3031fe48da2c5a9c1b954072aa45bd4d06406920af58babe2"
+      },
+      "complete_function_saved": true
+    },
+    {
+      "VA": "0x9d8644",
+      "name": "BattleLogic::execEndPhase()",
+      "source": {
+        "file": "outputs/boss-terminal-bottlenecks-independent-20261102/saved-source/009d8644.txt",
+        "bytes": 5094,
+        "sha256": "8f1ff2b56c4ce68545f3a332f982e9002f13f5bbbc62895b6b709a039ed5b242"
+      },
+      "complete_function_saved": true
+    },
+    {
+      "VA": "0x9d8cf0",
+      "name": "BattleLogic::playerDie(BattlePlayer*)",
+      "source": {
+        "file": "outputs/boss-terminal-bottlenecks-independent-20261102/saved-source/009d8cf0.txt",
+        "bytes": 2954,
+        "sha256": "5a65608b266ac340cd4621f5bcb6f898baf70641fd048c818ae4bad09ff89f54"
+      },
+      "complete_function_saved": true
+    },
+    {
+      "VA": "0x9dc50c",
+      "name": "BattleCard::doAttackPlayer(BattlePlayer*)",
+      "source": {
+        "file": "outputs/boss-terminal-bottlenecks-independent-20261102/saved-source/009dc50c.txt",
+        "bytes": 5186,
+        "sha256": "814794b42def044a5275be151704ce48f993b604242e70dd1344a722a2525bb3"
+      },
+      "complete_function_saved": true
+    },
+    {
+      "VA": "0xa0b6ec",
+      "name": "BattlePlayer::playerReceiveDamage(int)",
+      "source": {
+        "file": "outputs/boss-terminal-bottlenecks-independent-20261102/saved-source/00a0b6ec.txt",
+        "bytes": 1687,
+        "sha256": "6f08c1778f20c62222338f767476b5d7814e2ed6fffa631f1a9220fd290ae759"
+      },
+      "complete_function_saved": true
+    },
+    {
+      "VA": "0xa10538",
+      "name": "BattlePlayer::isCardsEmpty()",
+      "source": {
+        "file": "outputs/boss-terminal-bottlenecks-independent-20261102/saved-source/00a10538.txt",
+        "bytes": 469,
+        "sha256": "2f9a37995ca6065802262faf476eda746640583558fb69805307dbba1e81ebce"
+      },
+      "complete_function_saved": true
+    }
+  ],
+  "reused_exact_body_scope": [
+    {
+      "source": {
+        "file": "outputs/boss-prototype250-complete-source-author-20261102/saved-source002/0x9dd684.txt",
+        "bytes": 3486,
+        "sha256": "5f5cab87120a134e0f9bf470efc29090c23d95f2ec40cad547dc82ef5e3af16f"
+      },
+      "scope": "full body previously read, X0 victim/X1 attacker/W2 damage ABI"
+    },
+    {
+      "source": {
+        "file": "outputs/boss-prototype250-complete-source-author-20261102/saved-source003/0x9dd05c.txt",
+        "bytes": 3916,
+        "sha256": "9303f1950f547fcfb28406a9b62214688ff565a321d1cbaeec1572e7f063dc2f"
+      },
+      "scope": "HP store crossing may be corrected to1 or dieCard dispatch; not final death alone"
+    },
+    {
+      "source": {
+        "file": "outputs/boss-prototype250-complete-source-author-20261102/saved-source002/0x9d7830.txt",
+        "bytes": 24648,
+        "sha256": "3a0e1143911ce78dcd14155199c2e390eccb4b865a6e95166547e316a410baa1"
+      },
+      "scope": "same full body previously read, kind2/3 wall callsites 9d7ca8/9d7bbc, queued producer not inferred"
+    },
+    {
+      "source": {
+        "file": "outputs/boss-prototype97-constants-root-20261102/ELF-constants001.public.json",
+        "bytes": 3167,
+        "sha256": "d70a68e3bca012270d49d01642c148c0fb5fcb8fccc0864b9f781a7e269cbb09"
+      },
+      "scope": "prior root f15316 exact jump-table bytes only reused, no new ELF read"
+    }
+  ],
+  "observer": {
+    "file": "src/sanguo/_guild_boss/observer.py",
+    "bytes": 19787,
+    "sha256": "6ff005f9f9cf3d11a7570589e729bcd174966772d24fd25c1ce72c031ae091e3"
+  },
+  "metrics_formula": {
+    "file": "src/sanguo/_guild_boss/metrics.py",
+    "bytes": 11737,
+    "sha256": "db7af26a9c28cf7c436965ff186717d7bad2e10754e79ce5fc6780f2a5434508"
+  },
+  "decoder": {
+    "file": "src/sanguo/live_battle_snapshot.py",
+    "bytes": 19345,
+    "sha256": "03d4d20845f6200f3739810f21732f67d8449882e381ef0e0f28fff84858b313"
+  },
+  "BASE_constant_code_read_not_imported": {
+    "file": "src/sanguo/native_oracle.py",
+    "bytes": 19621,
+    "sha256": "eb8d947b556bde0d8f94e9097c563bb30df5380b489807547612b03871f5d664"
+  },
+  "method_range_inventory": {
+    "file": "evidence/native-mechanics-complete-0433-20261031.json",
+    "bytes": 423697,
+    "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+  },
+  "predicate_precision": "execEndPhase >=max -> time_over; deck/field/hand-empty -> battle_end; wall getHP<=0 -> battle_end. playerDie sets player_died. Predicates can coexist in general; these14 have one observed category each. No last-hit cause from flags.",
+  "new_ELF_VM_native": 0
+}

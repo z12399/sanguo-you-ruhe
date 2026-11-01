@@ -366,3 +366,8 @@ UI GuildConfig與原battle normalcallback不混一，沒有從表40推80或activ
 ## P43雙版有界原生結果與未接受大值域（2026-11-02）
 
 [人讀機制與接受邊界](native-prototype43-bounded-results.md)連到兩版各277完整定義、九形態、原始10欄可逆資料與150檔原source閉包。008兩版各58 API＋1自然終局main及完整coldCP，009另各12條件API main／整CP；獨立actual及root保存bytes核對分域，原pending／failed時點不回寫。[有界接受層](../models/prototype43-bounded-acceptance-20261102-v1.json)明示完整C43=false，真Card567／Skill1268的2.5B大值轉整數與FPCR仍Unknown。原件、失敗及完整journal共953檔逐entryZIP回讀保留本機；Git只收來源／結果／索引。本批0登入、ADB、Computer Use及新挑戰；依#11不再開C43 native epoch，C11／125、正式0／14、條件14／14及A–H0／8不變。
+
+
+## 14個既有魔王基準的終局瓶頸（2026-11-02）
+
+[人讀總表](boss-baseline-bottlenecks.md)採現行target-index-v3的14個baseline，完整讀原main raw共5,385,429B並對exact summary／metrics／result；根盤點與獨審數值、終態無差。11牆0、1全空、2timeout，71筆HP跨零中12筆後有正HP；最高三回合不代全部回合總額、queued最後牆傷SkillID保持Unknown。[有界接受層](../models/boss-baseline-terminal-acceptance-20261102-v1.json)只接受這14份既有基準的診斷，1101明確為recorded144051，沒有換成另385004情境。原581／28審者pointer-schema失敗及窄28／0更正全保，沒有重跑native／CP或修改原raw。[14目標實戰缺口頁](boss-target-live-gaps.md)只列來源、校準與保留驗證的資料下限，不是新Begin實作或挑戰授權；C11、正式0／14、條件14／14及A–H0／8不變。

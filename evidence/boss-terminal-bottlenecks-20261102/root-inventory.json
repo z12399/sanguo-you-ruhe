@@ -1,0 +1,3064 @@
+{
+  "kind": "fourteen_existing_baseline_terminal_and_primary_candidate_readonly_inventory",
+  "index": {
+    "file": "models/boss-target-query-index-20261102-v3.json",
+    "bytes": 129976,
+    "sha256": "cbdb958811e6430cd94cbd6c779592959f5e7728570ee33d18a813cdb6dd71e9"
+  },
+  "rows": [
+    {
+      "target": "GuildBossLevelInfo:1100",
+      "case_id": "guild1100-rotation-six",
+      "raw": {
+        "file": "outputs/boss-rotation-root-20261101/guild1100-native001/native/main.raw.json.gz",
+        "bytes": 164599,
+        "sha256": "afb5cc0ef526b69d8c2728473e404d38dbcd04fbbb17c577e0d2be34e39bdd47"
+      },
+      "result": {
+        "file": "outputs/boss-rotation-root-20261101/guild1100-native001/native/result.public.json",
+        "bytes": 868,
+        "sha256": "d43cd003b2094602041d8f1188864ff0f015828fd8f5fe9899c3dc3d82f2474f"
+      },
+      "metrics": {
+        "file": "outputs/boss-rotation-root-20261101/guild1100-native001/native/metrics.public.json",
+        "bytes": 328437,
+        "sha256": "41c1bf7b50fe91043a615ccebb7dd71903bd59254ee8fe3c1b7a385ba1d375d2"
+      },
+      "summary": {
+        "file": "evidence/boss-rotation-20261101/guild1100-summary.json",
+        "bytes": 18680,
+        "sha256": "c7e9a39e9d73be379ea5d41cd67f1acc0498bbff41deccf63c02fab08b17fd75"
+      },
+      "terminal_UI_round": 12,
+      "native_turn": 24,
+      "native_max": 80,
+      "down_wall_HP": 43800,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": false
+      },
+      "terminal_predicates_observed": [
+        "down_deck_hand_field_all_empty"
+      ],
+      "down_zone_counts": {
+        "deck": 0,
+        "hand": 0,
+        "field": 0,
+        "grave": 6
+      },
+      "original_friendly_count": 6,
+      "positive_to_nonpositive_HP_stores": [
+        {
+          "store_event_id": 395,
+          "step": 154,
+          "UI_round": 7,
+          "friendly_CardID": 24,
+          "hp_before": 538,
+          "hp_after": -3414,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 394,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillDivineDamage::exec(BattleLogic*)",
+            "prototype": 12,
+            "skill_id": 7025,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7025,
+              "Prototype": 12,
+              "owner_CardID": 585,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 628,
+          "step": 211,
+          "UI_round": 8,
+          "friendly_CardID": 155,
+          "hp_before": 2832,
+          "hp_after": -572,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 627,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 585,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 809,
+          "step": 271,
+          "UI_round": 10,
+          "friendly_CardID": 25,
+          "hp_before": 2423,
+          "hp_after": -1087,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 808,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "PassiveSkillRevengeReflect::exec(BattleLogic*)",
+            "prototype": 205,
+            "skill_id": 2499,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 2499,
+              "Prototype": 205,
+              "owner_CardID": 585,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 946,
+          "step": 306,
+          "UI_round": 10,
+          "friendly_CardID": 153,
+          "hp_before": 1748,
+          "hp_after": -3892,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 945,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 585,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1051,
+          "step": 346,
+          "UI_round": 12,
+          "friendly_CardID": 157,
+          "hp_before": 382,
+          "hp_after": -3852,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1050,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "PassiveSkillRevengeReflect::exec(BattleLogic*)",
+            "prototype": 205,
+            "skill_id": 2499,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 2499,
+              "Prototype": 205,
+              "owner_CardID": 585,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1117,
+          "step": 366,
+          "UI_round": 12,
+          "friendly_CardID": 65,
+          "hp_before": 3110,
+          "hp_after": -155,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1116,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 585,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        }
+      ],
+      "wall_positive_to_nonpositive_stores": [],
+      "known_primary_candidate": 34347,
+      "increments": {
+        "7": 3292,
+        "8": 4726,
+        "9": 7769,
+        "10": 6399,
+        "11": 5646,
+        "12": 6515
+      },
+      "top3_UI_rounds": [
+        {
+          "UI_round": 9,
+          "candidate": 7769,
+          "share_of_known": 0.22619151599848603
+        },
+        {
+          "UI_round": 12,
+          "candidate": 6515,
+          "share_of_known": 0.1896817771566658
+        },
+        {
+          "UI_round": 10,
+          "candidate": 6399,
+          "share_of_known": 0.18630448074067604
+        }
+      ],
+      "attribution_limits": "HP crossing is not proof of final death (338/revive may intervene); skill stack is context only. Unresolved queued wall source remains null, no nearest-event attribution."
+    },
+    {
+      "target": "GuildBossLevelInfo:1101",
+      "case_id": "guild1101-recorded-baseline",
+      "raw": {
+        "file": "outputs/guild1101-formal-cli-root-20261101/run-recorded001/native/main.raw.json.gz",
+        "bytes": 454102,
+        "sha256": "77183848e15416ebf312ed9196027cc1afde4cab0f54909d6f78173459638766"
+      },
+      "result": {
+        "file": "outputs/guild1101-formal-cli-root-20261101/run-recorded001/native/result.public.json",
+        "bytes": 1063,
+        "sha256": "718fad01d7c763c7e866d540b67d78ec870bfbde5381c3f9a591709a8e34ccc8"
+      },
+      "metrics": {
+        "file": "outputs/guild1101-formal-cli-root-20261101/run-recorded001/native/metrics.public.json",
+        "bytes": 1781971,
+        "sha256": "5d0d298b5b20ae833cd68eee374e176db4c8b698ccfe66341390f9b44ac7171d"
+      },
+      "summary": {
+        "file": "evidence/guild-boss1101-cli-runs-20261101/recorded-summary.json",
+        "bytes": 5700,
+        "sha256": "02dcf794cc1163975ac9ea2e0d5c1662c89476104e96562d40ae9aeb371da7e1"
+      },
+      "terminal_UI_round": 16,
+      "native_turn": 32,
+      "native_max": 80,
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "terminal_predicates_observed": [
+        "down_wall_nonpositive"
+      ],
+      "down_zone_counts": {
+        "deck": 0,
+        "hand": 3,
+        "field": 1,
+        "grave": 2
+      },
+      "original_friendly_count": 6,
+      "positive_to_nonpositive_HP_stores": [
+        {
+          "store_event_id": 76,
+          "step": 36,
+          "UI_round": 4,
+          "friendly_CardID": 157,
+          "hp_before": 11585,
+          "hp_after": 0,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 75,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillEat::exec(BattleLogic*)",
+            "prototype": 96,
+            "skill_id": 2246,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 2246,
+              "Prototype": 96,
+              "owner_CardID": 62,
+              "owner_side": "down"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 2236,
+          "step": 542,
+          "UI_round": 12,
+          "friendly_CardID": 61,
+          "hp_before": 390,
+          "hp_after": -10,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 2235,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 587,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 2814,
+          "step": 662,
+          "UI_round": 14,
+          "friendly_CardID": 25,
+          "hp_before": 10160,
+          "hp_after": -840,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 2813,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 586,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 3198,
+          "step": 752,
+          "UI_round": 16,
+          "friendly_CardID": 64,
+          "hp_before": 12600,
+          "hp_after": -2900,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 3197,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "PassiveSkillRevengeCounter::exec(BattleLogic*)",
+            "prototype": 204,
+            "skill_id": 7029,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7029,
+              "Prototype": 204,
+              "owner_CardID": 586,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        }
+      ],
+      "wall_positive_to_nonpositive_stores": [
+        {
+          "store_event_id": 3294,
+          "UI_round": 16,
+          "writer_pc": "0xa0b754",
+          "API": "wallDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "caller_lr": "0x109dc5d4",
+          "causal_skill_if_unresolved": null
+        }
+      ],
+      "known_primary_candidate": 144051,
+      "increments": {
+        "7": 19489,
+        "8": 15927,
+        "9": 16888,
+        "10": 11644,
+        "11": 14620,
+        "12": 16180,
+        "13": 12100,
+        "14": 17022,
+        "15": 11162,
+        "16": 9019
+      },
+      "top3_UI_rounds": [
+        {
+          "UI_round": 7,
+          "candidate": 19489,
+          "share_of_known": 0.13529236173299733
+        },
+        {
+          "UI_round": 14,
+          "candidate": 17022,
+          "share_of_known": 0.11816648270404231
+        },
+        {
+          "UI_round": 9,
+          "candidate": 16888,
+          "share_of_known": 0.11723625660356402
+        }
+      ],
+      "attribution_limits": "HP crossing is not proof of final death (338/revive may intervene); skill stack is context only. Unresolved queued wall source remains null, no nearest-event attribution."
+    },
+    {
+      "target": "SpecialBossLevelInfo:1015",
+      "case_id": "special1015-rotation-six",
+      "raw": {
+        "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/native/main.raw.json.gz",
+        "bytes": 231446,
+        "sha256": "a72b07c5e6b93e413437bb33c689f347de5b53e3b80cd55d61cda4255d1d045f"
+      },
+      "result": {
+        "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/native/result.public.json",
+        "bytes": 874,
+        "sha256": "998dc25c53877b634f7ae552236248867dced128084b8d18a8643bca1de6af82"
+      },
+      "metrics": {
+        "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/native/metrics.public.json",
+        "bytes": 421803,
+        "sha256": "345357fe5b9290b25d4ed2110411219d28ec6ad0e6206de47775faced6c84eaf"
+      },
+      "summary": {
+        "file": "evidence/boss-rotation-20261101/saturday1015-summary.json",
+        "bytes": 16439,
+        "sha256": "f17179da6d2bdc02beb33bbe8ad73009b1b8c0c4e91b5ab4b5f814d58e436a1e"
+      },
+      "terminal_UI_round": 13,
+      "native_turn": 26,
+      "native_max": 80,
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "terminal_predicates_observed": [
+        "down_wall_nonpositive"
+      ],
+      "down_zone_counts": {
+        "deck": 0,
+        "hand": 1,
+        "field": 0,
+        "grave": 5
+      },
+      "original_friendly_count": 6,
+      "positive_to_nonpositive_HP_stores": [
+        {
+          "store_event_id": 246,
+          "step": 105,
+          "UI_round": 6,
+          "friendly_CardID": 24,
+          "hp_before": 903,
+          "hp_after": -647,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 245,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 592,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 492,
+          "step": 164,
+          "UI_round": 7,
+          "friendly_CardID": 25,
+          "hp_before": 3450,
+          "hp_after": -156,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 491,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillAlienate::exec(BattleLogic*)",
+            "prototype": 10,
+            "skill_id": 7031,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7031,
+              "Prototype": 10,
+              "owner_CardID": 592,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 592,
+          "step": 181,
+          "UI_round": 7,
+          "friendly_CardID": 153,
+          "hp_before": 1817,
+          "hp_after": -1066,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 591,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 1,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 650,
+          "step": 190,
+          "UI_round": 7,
+          "friendly_CardID": 155,
+          "hp_before": 818,
+          "hp_after": -5182,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 649,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 952,
+              "Prototype": 15,
+              "owner_CardID": 220,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 951,
+          "step": 274,
+          "UI_round": 9,
+          "friendly_CardID": 157,
+          "hp_before": 1221,
+          "hp_after": -29,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 950,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 592,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1005,
+          "step": 283,
+          "UI_round": 9,
+          "friendly_CardID": 65,
+          "hp_before": 1292,
+          "hp_after": -709,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1004,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 2,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1326,
+          "step": 431,
+          "UI_round": 13,
+          "friendly_CardID": 65,
+          "hp_before": 909,
+          "hp_after": -121,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1325,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 592,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        }
+      ],
+      "wall_positive_to_nonpositive_stores": [
+        {
+          "store_event_id": 1383,
+          "UI_round": 13,
+          "writer_pc": "0xa0b754",
+          "API": "wallDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "caller_lr": "0x109dc5d4",
+          "causal_skill_if_unresolved": null
+        }
+      ],
+      "known_primary_candidate": 8082,
+      "increments": {
+        "7": 1000,
+        "8": 1000,
+        "9": 1000,
+        "12": 5082
+      },
+      "top3_UI_rounds": [
+        {
+          "UI_round": 12,
+          "candidate": 5082,
+          "share_of_known": 0.6288047512991833
+        },
+        {
+          "UI_round": 7,
+          "candidate": 1000,
+          "share_of_known": 0.12373174956693887
+        },
+        {
+          "UI_round": 8,
+          "candidate": 1000,
+          "share_of_known": 0.12373174956693887
+        }
+      ],
+      "attribution_limits": "HP crossing is not proof of final death (338/revive may intervene); skill stack is context only. Unresolved queued wall source remains null, no nearest-event attribution."
+    },
+    {
+      "target": "SpecialBossLevelInfo:1000",
+      "case_id": "special1000-held-six-v7-reviewed",
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1000-native001/native/main.raw.json.gz",
+        "bytes": 838780,
+        "sha256": "6098c6b5b44301bb76dd3feeecfd1f56ce1d6cabec38d6ce82329579889d2ee3"
+      },
+      "result": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1000-native001/native/result.public.json",
+        "bytes": 903,
+        "sha256": "41a75a09dfe09f2460a3455e9a260b115cda25c1f7dc6bbfa8d0b4ec1c1c7ccc"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1000-native001/native/metrics.public.json",
+        "bytes": 1801014,
+        "sha256": "f6d2f16ce74b57f30d76fe4afd87d7f2b47074dc6081598fb3a9a6a8bfca0301"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1000-result.json",
+        "bytes": 63723,
+        "sha256": "da76b70edf95947f273f9201ab93f7ea58f7f47e17fcba25dac2650cc79ca964"
+      },
+      "terminal_UI_round": 40,
+      "native_turn": 80,
+      "native_max": 80,
+      "down_wall_HP": 39000,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": true,
+        "player_died": false
+      },
+      "terminal_predicates_observed": [
+        "time_over_flag"
+      ],
+      "down_zone_counts": {
+        "deck": 0,
+        "hand": 0,
+        "field": 1,
+        "grave": 5
+      },
+      "original_friendly_count": 6,
+      "positive_to_nonpositive_HP_stores": [
+        {
+          "store_event_id": 5813,
+          "step": 1592,
+          "UI_round": 31,
+          "friendly_CardID": 24,
+          "hp_before": 11873,
+          "hp_after": -188126,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 5812,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillMultiDamageEx::exec(BattleLogic*)",
+            "prototype": 60,
+            "skill_id": 8001,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 8001,
+              "Prototype": 60,
+              "owner_CardID": 582,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 5820,
+          "step": 1592,
+          "UI_round": 31,
+          "friendly_CardID": 155,
+          "hp_before": 13088,
+          "hp_after": -186911,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 5819,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillMultiDamageEx::exec(BattleLogic*)",
+            "prototype": 60,
+            "skill_id": 8001,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 8001,
+              "Prototype": 60,
+              "owner_CardID": 582,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 5827,
+          "step": 1592,
+          "UI_round": 31,
+          "friendly_CardID": 25,
+          "hp_before": 13918,
+          "hp_after": -186081,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 5826,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillMultiDamageEx::exec(BattleLogic*)",
+            "prototype": 60,
+            "skill_id": 8001,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 8001,
+              "Prototype": 60,
+              "owner_CardID": 582,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 5834,
+          "step": 1592,
+          "UI_round": 31,
+          "friendly_CardID": 153,
+          "hp_before": 11788,
+          "hp_after": -188211,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 5833,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillMultiDamageEx::exec(BattleLogic*)",
+            "prototype": 60,
+            "skill_id": 8001,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 8001,
+              "Prototype": 60,
+              "owner_CardID": 582,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 5841,
+          "step": 1592,
+          "UI_round": 31,
+          "friendly_CardID": 157,
+          "hp_before": 15753,
+          "hp_after": -184246,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 5840,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillMultiDamageEx::exec(BattleLogic*)",
+            "prototype": 60,
+            "skill_id": 8001,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 8001,
+              "Prototype": 60,
+              "owner_CardID": 582,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        }
+      ],
+      "wall_positive_to_nonpositive_stores": [],
+      "known_primary_candidate": 149711,
+      "increments": {
+        "8": 5301,
+        "9": 4084,
+        "10": 5638,
+        "11": 4392,
+        "12": 5945,
+        "13": 4699,
+        "14": 6099,
+        "15": 4852,
+        "16": 6406,
+        "17": 5006,
+        "18": 6406,
+        "19": 5160,
+        "20": 6560,
+        "21": 5313,
+        "22": 6867,
+        "23": 5620,
+        "24": 7020,
+        "25": 5620,
+        "26": 7020,
+        "27": 5620,
+        "28": 7174,
+        "29": 5928,
+        "30": 7481,
+        "31": 6081,
+        "33": 1135,
+        "35": 1135,
+        "36": 2383,
+        "38": 2383,
+        "40": 2383
+      },
+      "top3_UI_rounds": [
+        {
+          "UI_round": 30,
+          "candidate": 7481,
+          "share_of_known": 0.04996960811162841
+        },
+        {
+          "UI_round": 28,
+          "candidate": 7174,
+          "share_of_known": 0.04791899058853391
+        },
+        {
+          "UI_round": 24,
+          "candidate": 7020,
+          "share_of_known": 0.04689034205903374
+        }
+      ],
+      "attribution_limits": "HP crossing is not proof of final death (338/revive may intervene); skill stack is context only. Unresolved queued wall source remains null, no nearest-event attribution."
+    },
+    {
+      "target": "SpecialBossLevelInfo:1001",
+      "case_id": "special1001-held-six-v7-reviewed",
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1001-native001/native/main.raw.json.gz",
+        "bytes": 210255,
+        "sha256": "0bc045ce49537587454b39978e8c8c6a101b8da9a2d58b70db1eb1e92ac9899b"
+      },
+      "result": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1001-native001/native/result.public.json",
+        "bytes": 900,
+        "sha256": "7e54347024fccedb24dc2bd655a15c17f601a238a33d7b9106a90a0c34323bdf"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1001-native001/native/metrics.public.json",
+        "bytes": 365491,
+        "sha256": "6584ae17917999c8121bc84e24c8100b5f9e04f61dab2e0e7647a9d8e7136504"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1001-result.json",
+        "bytes": 44728,
+        "sha256": "c0a3877ea9d345b569a3458a82d4b10a2c0b02e0ba28c5e8dd650b0cdc1fe46e"
+      },
+      "terminal_UI_round": 14,
+      "native_turn": 28,
+      "native_max": 80,
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "terminal_predicates_observed": [
+        "down_wall_nonpositive"
+      ],
+      "down_zone_counts": {
+        "deck": 0,
+        "hand": 1,
+        "field": 5,
+        "grave": 0
+      },
+      "original_friendly_count": 6,
+      "positive_to_nonpositive_HP_stores": [],
+      "wall_positive_to_nonpositive_stores": [
+        {
+          "store_event_id": 1518,
+          "UI_round": 14,
+          "writer_pc": "0xa0b754",
+          "API": "wallDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "caller_lr": "0x109d7bc0",
+          "causal_skill_if_unresolved": null
+        }
+      ],
+      "known_primary_candidate": 5600,
+      "increments": {
+        "8": 1400,
+        "9": 0,
+        "10": 1400,
+        "11": 0,
+        "12": 1400,
+        "13": 0,
+        "14": 1400
+      },
+      "top3_UI_rounds": [
+        {
+          "UI_round": 8,
+          "candidate": 1400,
+          "share_of_known": 0.25
+        },
+        {
+          "UI_round": 10,
+          "candidate": 1400,
+          "share_of_known": 0.25
+        },
+        {
+          "UI_round": 12,
+          "candidate": 1400,
+          "share_of_known": 0.25
+        }
+      ],
+      "attribution_limits": "HP crossing is not proof of final death (338/revive may intervene); skill stack is context only. Unresolved queued wall source remains null, no nearest-event attribution."
+    },
+    {
+      "target": "SpecialBossLevelInfo:1002",
+      "case_id": "special1002-held-six-v7-reviewed",
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1002-native001/native/main.raw.json.gz",
+        "bytes": 603673,
+        "sha256": "14b5592ecc2bce41759f5769dfcd0b7946f720b6f985ce25ef0f033a6dba0888"
+      },
+      "result": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1002-native001/native/result.public.json",
+        "bytes": 901,
+        "sha256": "f1ab7f968407dfcdf2e94b1f2bbb536eed5539b0d76dd241f87f369c97ee00a6"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1002-native001/native/metrics.public.json",
+        "bytes": 973575,
+        "sha256": "0dd11d3a4e3abdc9314d07239d3a280fa4ee003e60e74eb51451e34a5d86e69c"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1002-result.json",
+        "bytes": 47806,
+        "sha256": "f6e1f7ef4b965fbd2deca58ee898cd7c1d17b1c4a6413b7c6537b9ee00f5e1e8"
+      },
+      "terminal_UI_round": 19,
+      "native_turn": 38,
+      "native_max": 80,
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "terminal_predicates_observed": [
+        "down_wall_nonpositive"
+      ],
+      "down_zone_counts": {
+        "deck": 0,
+        "hand": 0,
+        "field": 1,
+        "grave": 5
+      },
+      "original_friendly_count": 6,
+      "positive_to_nonpositive_HP_stores": [
+        {
+          "store_event_id": 896,
+          "step": 255,
+          "UI_round": 8,
+          "friendly_CardID": 153,
+          "hp_before": 571,
+          "hp_after": -738,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 895,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "PassiveSkillRevengeReflect::exec(BattleLogic*)",
+            "prototype": 205,
+            "skill_id": 2079,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 2079,
+              "Prototype": 205,
+              "owner_CardID": 50,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1745,
+          "step": 445,
+          "UI_round": 10,
+          "friendly_CardID": 24,
+          "hp_before": 881,
+          "hp_after": -138,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1744,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillChainLighting::exec(BattleLogic*)",
+            "prototype": 68,
+            "skill_id": 1595,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 1595,
+              "Prototype": 68,
+              "owner_CardID": 47,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 2045,
+          "step": 497,
+          "UI_round": 11,
+          "friendly_CardID": 65,
+          "hp_before": 3762,
+          "hp_after": -1494,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 2044,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "PassiveSkillRevengeReflect::exec(BattleLogic*)",
+            "prototype": 205,
+            "skill_id": 2079,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 2079,
+              "Prototype": 205,
+              "owner_CardID": 40,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 2475,
+          "step": 625,
+          "UI_round": 13,
+          "friendly_CardID": 155,
+          "hp_before": 1152,
+          "hp_after": -1218,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 2474,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 595,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 3170,
+          "step": 808,
+          "UI_round": 16,
+          "friendly_CardID": 65,
+          "hp_before": 2711,
+          "hp_after": -930,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 3169,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "PassiveSkillRevengeReflect::exec(BattleLogic*)",
+            "prototype": 205,
+            "skill_id": 2079,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 2079,
+              "Prototype": 205,
+              "owner_CardID": 706,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 3233,
+          "step": 831,
+          "UI_round": 16,
+          "friendly_CardID": 157,
+          "hp_before": 3979,
+          "hp_after": -221,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 3232,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 31,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 3407,
+          "step": 889,
+          "UI_round": 17,
+          "friendly_CardID": 25,
+          "hp_before": 281,
+          "hp_after": -738,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 3406,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillChainLighting::exec(BattleLogic*)",
+            "prototype": 68,
+            "skill_id": 1595,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 1595,
+              "Prototype": 68,
+              "owner_CardID": 47,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        }
+      ],
+      "wall_positive_to_nonpositive_stores": [
+        {
+          "store_event_id": 3596,
+          "UI_round": 19,
+          "writer_pc": "0xa0b754",
+          "API": "wallDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "caller_lr": "0x109dc5d4",
+          "causal_skill_if_unresolved": null
+        }
+      ],
+      "known_primary_candidate": 24305,
+      "increments": {
+        "7": 1400,
+        "9": 4505,
+        "10": 1646,
+        "11": 1400,
+        "12": 2166,
+        "13": 1400,
+        "15": 1400,
+        "17": 1400,
+        "19": 8988
+      },
+      "top3_UI_rounds": [
+        {
+          "UI_round": 19,
+          "candidate": 8988,
+          "share_of_known": 0.3698004525817733
+        },
+        {
+          "UI_round": 9,
+          "candidate": 4505,
+          "share_of_known": 0.18535280806418433
+        },
+        {
+          "UI_round": 12,
+          "candidate": 2166,
+          "share_of_known": 0.08911746554206953
+        }
+      ],
+      "attribution_limits": "HP crossing is not proof of final death (338/revive may intervene); skill stack is context only. Unresolved queued wall source remains null, no nearest-event attribution."
+    },
+    {
+      "target": "SpecialBossLevelInfo:1003",
+      "case_id": "special1003-held-six-v7-reviewed",
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1003-native001/native/main.raw.json.gz",
+        "bytes": 238919,
+        "sha256": "f237c9b2ba2d707a2d1fedea1f2d3c5b41e43daa18416ea219aa97244757915e"
+      },
+      "result": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1003-native001/native/result.public.json",
+        "bytes": 900,
+        "sha256": "7e819206b10c646ecd98429e2dab36f1216b085554998073e0ca1ed357304674"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1003-native001/native/metrics.public.json",
+        "bytes": 545452,
+        "sha256": "5ad7878fbbb3c72744afa114eb82c38e128834d32589faabcfa3fb840a0d7f97"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1003-result.json",
+        "bytes": 43043,
+        "sha256": "630bb880db88ea94fe5c68f224a60f8f61e815abf872ad1e710dc9b1e52007ff"
+      },
+      "terminal_UI_round": 10,
+      "native_turn": 20,
+      "native_max": 80,
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "terminal_predicates_observed": [
+        "down_wall_nonpositive"
+      ],
+      "down_zone_counts": {
+        "deck": 0,
+        "hand": 1,
+        "field": 0,
+        "grave": 5
+      },
+      "original_friendly_count": 6,
+      "positive_to_nonpositive_HP_stores": [
+        {
+          "store_event_id": 306,
+          "step": 132,
+          "UI_round": 6,
+          "friendly_CardID": 24,
+          "hp_before": 493,
+          "hp_after": -1927,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 305,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 68,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 574,
+          "step": 201,
+          "UI_round": 7,
+          "friendly_CardID": 153,
+          "hp_before": 83,
+          "hp_after": -667,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 573,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillAssistAttack::exec(BattleLogic*)",
+            "prototype": 97,
+            "skill_id": 7059,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7059,
+              "Prototype": 97,
+              "owner_CardID": 597,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1281,
+          "step": 353,
+          "UI_round": 9,
+          "friendly_CardID": 155,
+          "hp_before": 1916,
+          "hp_after": -1584,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1280,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 597,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1350,
+          "step": 370,
+          "UI_round": 9,
+          "friendly_CardID": 25,
+          "hp_before": 4580,
+          "hp_after": -920,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1349,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 597,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1402,
+          "step": 380,
+          "UI_round": 9,
+          "friendly_CardID": 65,
+          "hp_before": 3154,
+          "hp_after": -486,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1401,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillAssistAttack::exec(BattleLogic*)",
+            "prototype": 97,
+            "skill_id": 7059,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7059,
+              "Prototype": 97,
+              "owner_CardID": 597,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1453,
+          "step": 392,
+          "UI_round": 9,
+          "friendly_CardID": 157,
+          "hp_before": 1767,
+          "hp_after": -7733,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1452,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 597,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        }
+      ],
+      "wall_positive_to_nonpositive_stores": [
+        {
+          "store_event_id": 1542,
+          "UI_round": 10,
+          "writer_pc": "0xa0b754",
+          "API": "wallDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "caller_lr": "0x109d7cac",
+          "causal_skill_if_unresolved": null
+        }
+      ],
+      "known_primary_candidate": 7731,
+      "increments": {
+        "8": 5088,
+        "9": 2643
+      },
+      "top3_UI_rounds": [
+        {
+          "UI_round": 8,
+          "candidate": 5088,
+          "share_of_known": 0.6581296080714009
+        },
+        {
+          "UI_round": 9,
+          "candidate": 2643,
+          "share_of_known": 0.34187039192859914
+        }
+      ],
+      "attribution_limits": "HP crossing is not proof of final death (338/revive may intervene); skill stack is context only. Unresolved queued wall source remains null, no nearest-event attribution."
+    },
+    {
+      "target": "SpecialBossLevelInfo:1004",
+      "case_id": "special1004-held-six-v7-reviewed",
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1004-native001/native/main.raw.json.gz",
+        "bytes": 322062,
+        "sha256": "76e8a5cfef80012e01d4b02fa6fa10c3b6a84b4b7cf3a76cf3c45352868e960a"
+      },
+      "result": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1004-native001/native/result.public.json",
+        "bytes": 901,
+        "sha256": "400f8372e1c2e75ff54c058fe55ba4fcac2e201b401e08d242732d87b814835a"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1004-native001/native/metrics.public.json",
+        "bytes": 580942,
+        "sha256": "0063ffd2818bb8e692028300878a1de5f13a38316be6bb2f16bdab21d251a10e"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1004-result.json",
+        "bytes": 44574,
+        "sha256": "777d9c795c4086c1df7d42304d0dc824f9466f88c1ea266c039d0ccab5b730f7"
+      },
+      "terminal_UI_round": 11,
+      "native_turn": 22,
+      "native_max": 80,
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "terminal_predicates_observed": [
+        "down_wall_nonpositive"
+      ],
+      "down_zone_counts": {
+        "deck": 0,
+        "hand": 1,
+        "field": 0,
+        "grave": 5
+      },
+      "original_friendly_count": 6,
+      "positive_to_nonpositive_HP_stores": [
+        {
+          "store_event_id": 2025,
+          "step": 465,
+          "UI_round": 10,
+          "friendly_CardID": 153,
+          "hp_before": 868,
+          "hp_after": -1082,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 2024,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 691,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 2211,
+          "step": 508,
+          "UI_round": 11,
+          "friendly_CardID": 65,
+          "hp_before": 7220,
+          "hp_after": -3280,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 2210,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "PassiveSkillRevengeReflect::exec(BattleLogic*)",
+            "prototype": 205,
+            "skill_id": 7073,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7073,
+              "Prototype": 205,
+              "owner_CardID": 598,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 2246,
+          "step": 521,
+          "UI_round": 11,
+          "friendly_CardID": 24,
+          "hp_before": 10261,
+          "hp_after": -9739,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 2245,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillDivineDamage::exec(BattleLogic*)",
+            "prototype": 12,
+            "skill_id": 7070,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7070,
+              "Prototype": 12,
+              "owner_CardID": 598,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 2253,
+          "step": 521,
+          "UI_round": 11,
+          "friendly_CardID": 155,
+          "hp_before": 9905,
+          "hp_after": -10095,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 2252,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillDivineDamage::exec(BattleLogic*)",
+            "prototype": 12,
+            "skill_id": 7070,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7070,
+              "Prototype": 12,
+              "owner_CardID": 598,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 2260,
+          "step": 521,
+          "UI_round": 11,
+          "friendly_CardID": 25,
+          "hp_before": 8750,
+          "hp_after": -11250,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 2259,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillDivineDamage::exec(BattleLogic*)",
+            "prototype": 12,
+            "skill_id": 7070,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7070,
+              "Prototype": 12,
+              "owner_CardID": 598,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 2267,
+          "step": 521,
+          "UI_round": 11,
+          "friendly_CardID": 157,
+          "hp_before": 10613,
+          "hp_after": -9387,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 2266,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillDivineDamage::exec(BattleLogic*)",
+            "prototype": 12,
+            "skill_id": 7070,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7070,
+              "Prototype": 12,
+              "owner_CardID": 598,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        }
+      ],
+      "wall_positive_to_nonpositive_stores": [
+        {
+          "store_event_id": 2314,
+          "UI_round": 11,
+          "writer_pc": "0xa0b754",
+          "API": "wallDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "caller_lr": "0x109dc5d4",
+          "causal_skill_if_unresolved": null
+        }
+      ],
+      "known_primary_candidate": 45127,
+      "increments": {
+        "7": 20142,
+        "9": 2406,
+        "10": 179,
+        "11": 22400
+      },
+      "top3_UI_rounds": [
+        {
+          "UI_round": 11,
+          "candidate": 22400,
+          "share_of_known": 0.49637689188290823
+        },
+        {
+          "UI_round": 7,
+          "candidate": 20142,
+          "share_of_known": 0.44634032840649723
+        },
+        {
+          "UI_round": 9,
+          "candidate": 2406,
+          "share_of_known": 0.05331619651206595
+        }
+      ],
+      "attribution_limits": "HP crossing is not proof of final death (338/revive may intervene); skill stack is context only. Unresolved queued wall source remains null, no nearest-event attribution."
+    },
+    {
+      "target": "SpecialBossLevelInfo:1005",
+      "case_id": "special1005-held-six-v7-reviewed",
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1005-native002/native/main.raw.json.gz",
+        "bytes": 272702,
+        "sha256": "1db6c010abb2b1598bb22108f111febdfc465b04a54c6251b2ccb00ce1439af9"
+      },
+      "result": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1005-native002/native/result.public.json",
+        "bytes": 901,
+        "sha256": "00242574e7c4e702df0f148ec70d19ad1cec021bc9b287c0239f9bd2d5bcfcdc"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1005-native002/native/metrics.public.json",
+        "bytes": 596628,
+        "sha256": "f69bc6e077dc7398b7d6f55fb15a91895d17802e4a96e470459a08954329a907"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1005-result.json",
+        "bytes": 44335,
+        "sha256": "e2e6bafd04be826ee94774129fc87aa9b2a4019441d620fa4c48cc3b311f4ddb"
+      },
+      "terminal_UI_round": 14,
+      "native_turn": 28,
+      "native_max": 80,
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "terminal_predicates_observed": [
+        "down_wall_nonpositive"
+      ],
+      "down_zone_counts": {
+        "deck": 0,
+        "hand": 0,
+        "field": 1,
+        "grave": 5
+      },
+      "original_friendly_count": 6,
+      "positive_to_nonpositive_HP_stores": [
+        {
+          "store_event_id": 362,
+          "step": 128,
+          "UI_round": 6,
+          "friendly_CardID": 24,
+          "hp_before": 102,
+          "hp_after": -98,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 361,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 907,
+              "Prototype": 4,
+              "owner_CardID": 216,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 632,
+          "step": 185,
+          "UI_round": 7,
+          "friendly_CardID": 155,
+          "hp_before": 1101,
+          "hp_after": -2399,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 631,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillChainLighting::exec(BattleLogic*)",
+            "prototype": 68,
+            "skill_id": 7032,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7032,
+              "Prototype": 68,
+              "owner_CardID": 592,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 875,
+          "step": 242,
+          "UI_round": 8,
+          "friendly_CardID": 25,
+          "hp_before": 1643,
+          "hp_after": -940,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 874,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 1,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 922,
+          "step": 251,
+          "UI_round": 8,
+          "friendly_CardID": 153,
+          "hp_before": 698,
+          "hp_after": -852,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 921,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 592,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1095,
+          "step": 297,
+          "UI_round": 9,
+          "friendly_CardID": 157,
+          "hp_before": 629,
+          "hp_after": -1371,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1094,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillChainLighting::exec(BattleLogic*)",
+            "prototype": 68,
+            "skill_id": 7032,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7032,
+              "Prototype": 68,
+              "owner_CardID": 592,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        }
+      ],
+      "wall_positive_to_nonpositive_stores": [
+        {
+          "store_event_id": 1764,
+          "UI_round": 14,
+          "writer_pc": "0xa0b754",
+          "API": "wallDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "caller_lr": "0x109dc5d4",
+          "causal_skill_if_unresolved": null
+        }
+      ],
+      "known_primary_candidate": 8653,
+      "increments": {
+        "7": 1000,
+        "8": 4388,
+        "9": 3265,
+        "10": 0
+      },
+      "top3_UI_rounds": [
+        {
+          "UI_round": 8,
+          "candidate": 4388,
+          "share_of_known": 0.5071073616086906
+        },
+        {
+          "UI_round": 9,
+          "candidate": 3265,
+          "share_of_known": 0.3773257829654455
+        },
+        {
+          "UI_round": 7,
+          "candidate": 1000,
+          "share_of_known": 0.11556685542586387
+        }
+      ],
+      "attribution_limits": "HP crossing is not proof of final death (338/revive may intervene); skill stack is context only. Unresolved queued wall source remains null, no nearest-event attribution."
+    },
+    {
+      "target": "SpecialBossLevelInfo:1010",
+      "case_id": "special1010-held-six-v7-reviewed",
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1010-native001/native/main.raw.json.gz",
+        "bytes": 960671,
+        "sha256": "8033f5f792eb14377b50126ad1bdc6239027d431477bd694013ce720cc3c50bf"
+      },
+      "result": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1010-native001/native/result.public.json",
+        "bytes": 903,
+        "sha256": "8d011af5d0f557564b43f6a9a32b340969a7bb3c9385b92f9fbc3df04026e04d"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1010-native001/native/metrics.public.json",
+        "bytes": 2512973,
+        "sha256": "f757d5c5dae52fe701bd5baded58961e3dcaf178ad78b2b8f2530774f4c81522"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1010-result.json",
+        "bytes": 63862,
+        "sha256": "b86976c65be122ee4bc106dfc7e3f93f87acea76bee198430705238586d44a4b"
+      },
+      "terminal_UI_round": 40,
+      "native_turn": 80,
+      "native_max": 80,
+      "down_wall_HP": 33000,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": true,
+        "player_died": false
+      },
+      "terminal_predicates_observed": [
+        "time_over_flag"
+      ],
+      "down_zone_counts": {
+        "deck": 0,
+        "hand": 0,
+        "field": 1,
+        "grave": 5
+      },
+      "original_friendly_count": 6,
+      "positive_to_nonpositive_HP_stores": [
+        {
+          "store_event_id": 6608,
+          "step": 1683,
+          "UI_round": 31,
+          "friendly_CardID": 24,
+          "hp_before": 11455,
+          "hp_after": -188544,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 6607,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillMultiDamageEx::exec(BattleLogic*)",
+            "prototype": 60,
+            "skill_id": 8001,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 8001,
+              "Prototype": 60,
+              "owner_CardID": 583,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 6615,
+          "step": 1683,
+          "UI_round": 31,
+          "friendly_CardID": 155,
+          "hp_before": 12670,
+          "hp_after": -187329,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 6614,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillMultiDamageEx::exec(BattleLogic*)",
+            "prototype": 60,
+            "skill_id": 8001,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 8001,
+              "Prototype": 60,
+              "owner_CardID": 583,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 6622,
+          "step": 1683,
+          "UI_round": 31,
+          "friendly_CardID": 25,
+          "hp_before": 13110,
+          "hp_after": -186889,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 6621,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillMultiDamageEx::exec(BattleLogic*)",
+            "prototype": 60,
+            "skill_id": 8001,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 8001,
+              "Prototype": 60,
+              "owner_CardID": 583,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 6629,
+          "step": 1683,
+          "UI_round": 31,
+          "friendly_CardID": 153,
+          "hp_before": 11370,
+          "hp_after": -188629,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 6628,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillMultiDamageEx::exec(BattleLogic*)",
+            "prototype": 60,
+            "skill_id": 8001,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 8001,
+              "Prototype": 60,
+              "owner_CardID": 583,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 6636,
+          "step": 1683,
+          "UI_round": 31,
+          "friendly_CardID": 157,
+          "hp_before": 15335,
+          "hp_after": -184664,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 6635,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillMultiDamageEx::exec(BattleLogic*)",
+            "prototype": 60,
+            "skill_id": 8001,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 8001,
+              "Prototype": 60,
+              "owner_CardID": 583,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        }
+      ],
+      "wall_positive_to_nonpositive_stores": [],
+      "known_primary_candidate": 125180,
+      "increments": {
+        "8": 5301,
+        "9": 4097,
+        "10": 5604,
+        "11": 3580,
+        "12": 5057,
+        "13": 3657,
+        "14": 5133,
+        "15": 3810,
+        "16": 5287,
+        "17": 3964,
+        "18": 6065,
+        "19": 4041,
+        "20": 6141,
+        "21": 4741,
+        "22": 5594,
+        "23": 4895,
+        "24": 6372,
+        "25": 4348,
+        "26": 5825,
+        "27": 4501,
+        "28": 6525,
+        "29": 4578,
+        "30": 6679,
+        "31": 4732,
+        "33": 1135,
+        "34": 2383,
+        "39": 1135
+      },
+      "top3_UI_rounds": [
+        {
+          "UI_round": 30,
+          "candidate": 6679,
+          "share_of_known": 0.05335516855727752
+        },
+        {
+          "UI_round": 28,
+          "candidate": 6525,
+          "share_of_known": 0.052124940086275766
+        },
+        {
+          "UI_round": 24,
+          "candidate": 6372,
+          "share_of_known": 0.05090270011183895
+        }
+      ],
+      "attribution_limits": "HP crossing is not proof of final death (338/revive may intervene); skill stack is context only. Unresolved queued wall source remains null, no nearest-event attribution."
+    },
+    {
+      "target": "SpecialBossLevelInfo:1011",
+      "case_id": "special1011-held-six-v7-reviewed",
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1011-native001/native/main.raw.json.gz",
+        "bytes": 269494,
+        "sha256": "9ac7fb73f7a338fa4c50c611ce0d4f2100b79da056e5229ae7d35c29d63adac9"
+      },
+      "result": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1011-native001/native/result.public.json",
+        "bytes": 901,
+        "sha256": "08b726f2da699ae9efebc5f90063390ccd172dee9371321b2622bf36a91d81a9"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1011-native001/native/metrics.public.json",
+        "bytes": 395446,
+        "sha256": "a8f5b3dc9e171d2d8ca7753e96c2a9164145453afaf0624d0bedf4e4f3e30660"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1011-result.json",
+        "bytes": 45461,
+        "sha256": "ef0eb0a80ee692a7810d83d514517c9dcf1c76a5f5eba8612da438d10009526e"
+      },
+      "terminal_UI_round": 15,
+      "native_turn": 30,
+      "native_max": 80,
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "terminal_predicates_observed": [
+        "down_wall_nonpositive"
+      ],
+      "down_zone_counts": {
+        "deck": 0,
+        "hand": 0,
+        "field": 4,
+        "grave": 2
+      },
+      "original_friendly_count": 6,
+      "positive_to_nonpositive_HP_stores": [
+        {
+          "store_event_id": 896,
+          "step": 312,
+          "UI_round": 10,
+          "friendly_CardID": 24,
+          "hp_before": 970,
+          "hp_after": -1530,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 895,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 616,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1658,
+          "step": 530,
+          "UI_round": 14,
+          "friendly_CardID": 155,
+          "hp_before": 664,
+          "hp_after": -1836,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1657,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 616,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        }
+      ],
+      "wall_positive_to_nonpositive_stores": [
+        {
+          "store_event_id": 1895,
+          "UI_round": 15,
+          "writer_pc": "0xa0b754",
+          "API": "wallDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "caller_lr": "0x109d7bc0",
+          "causal_skill_if_unresolved": null
+        }
+      ],
+      "known_primary_candidate": 14200,
+      "increments": {
+        "8": 0,
+        "9": 1400,
+        "10": 0,
+        "11": 2500,
+        "12": 3900,
+        "13": 2500,
+        "14": 0,
+        "15": 3900
+      },
+      "top3_UI_rounds": [
+        {
+          "UI_round": 12,
+          "candidate": 3900,
+          "share_of_known": 0.2746478873239437
+        },
+        {
+          "UI_round": 15,
+          "candidate": 3900,
+          "share_of_known": 0.2746478873239437
+        },
+        {
+          "UI_round": 11,
+          "candidate": 2500,
+          "share_of_known": 0.176056338028169
+        }
+      ],
+      "attribution_limits": "HP crossing is not proof of final death (338/revive may intervene); skill stack is context only. Unresolved queued wall source remains null, no nearest-event attribution."
+    },
+    {
+      "target": "SpecialBossLevelInfo:1012",
+      "case_id": "special1012-held-six-v7-reviewed",
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1012-native001/native/main.raw.json.gz",
+        "bytes": 382322,
+        "sha256": "669864e873fac29f06493f7233039b22098bef19d0ea2a3c5919ba92a46101e7"
+      },
+      "result": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1012-native001/native/result.public.json",
+        "bytes": 901,
+        "sha256": "8d2054aecf815c0430eaef6b65acb8bc4776fb4cbf37ee525d7e7c3affe97fad"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1012-native001/native/metrics.public.json",
+        "bytes": 640550,
+        "sha256": "94d67779ba473a7839aa2627f3a7e022ca6fad90aff2417b33d40808d11934c4"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1012-result.json",
+        "bytes": 45409,
+        "sha256": "3e946bd05c64ac42a4dd77f2524784682640eb1b0df939ec333b3bd398d0bbe7"
+      },
+      "terminal_UI_round": 14,
+      "native_turn": 28,
+      "native_max": 80,
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "terminal_predicates_observed": [
+        "down_wall_nonpositive"
+      ],
+      "down_zone_counts": {
+        "deck": 0,
+        "hand": 0,
+        "field": 1,
+        "grave": 5
+      },
+      "original_friendly_count": 6,
+      "positive_to_nonpositive_HP_stores": [
+        {
+          "store_event_id": 887,
+          "step": 254,
+          "UI_round": 8,
+          "friendly_CardID": 153,
+          "hp_before": 8,
+          "hp_after": -1301,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 886,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "PassiveSkillRevengeReflect::exec(BattleLogic*)",
+            "prototype": 205,
+            "skill_id": 2079,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 2079,
+              "Prototype": 205,
+              "owner_CardID": 50,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1732,
+          "step": 442,
+          "UI_round": 10,
+          "friendly_CardID": 24,
+          "hp_before": 619,
+          "hp_after": -490,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1731,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillChainLighting::exec(BattleLogic*)",
+            "prototype": 68,
+            "skill_id": 1595,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 1595,
+              "Prototype": 68,
+              "owner_CardID": 47,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1744,
+          "step": 442,
+          "UI_round": 10,
+          "friendly_CardID": 25,
+          "hp_before": 452,
+          "hp_after": -657,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1743,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillChainLighting::exec(BattleLogic*)",
+            "prototype": 68,
+            "skill_id": 1595,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 1595,
+              "Prototype": 68,
+              "owner_CardID": 47,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1791,
+          "step": 451,
+          "UI_round": 10,
+          "friendly_CardID": 157,
+          "hp_before": 815,
+          "hp_after": -1077,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1790,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 40,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1939,
+          "step": 494,
+          "UI_round": 11,
+          "friendly_CardID": 155,
+          "hp_before": 1947,
+          "hp_after": -603,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1938,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 595,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 2005,
+          "step": 508,
+          "UI_round": 11,
+          "friendly_CardID": 65,
+          "hp_before": 827,
+          "hp_after": -282,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 2004,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillChainLighting::exec(BattleLogic*)",
+            "prototype": 68,
+            "skill_id": 1595,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 1595,
+              "Prototype": 68,
+              "owner_CardID": 47,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        }
+      ],
+      "wall_positive_to_nonpositive_stores": [
+        {
+          "store_event_id": 2297,
+          "UI_round": 14,
+          "writer_pc": "0xa0b754",
+          "API": "wallDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "caller_lr": "0x109dc5d4",
+          "causal_skill_if_unresolved": null
+        }
+      ],
+      "known_primary_candidate": 13341,
+      "increments": {
+        "7": 1400,
+        "9": 4505,
+        "10": 0,
+        "11": 632,
+        "14": 6804
+      },
+      "top3_UI_rounds": [
+        {
+          "UI_round": 14,
+          "candidate": 6804,
+          "share_of_known": 0.5100067461209804
+        },
+        {
+          "UI_round": 9,
+          "candidate": 4505,
+          "share_of_known": 0.3376808335207256
+        },
+        {
+          "UI_round": 7,
+          "candidate": 1400,
+          "share_of_known": 0.10493965969567498
+        }
+      ],
+      "attribution_limits": "HP crossing is not proof of final death (338/revive may intervene); skill stack is context only. Unresolved queued wall source remains null, no nearest-event attribution."
+    },
+    {
+      "target": "SpecialBossLevelInfo:1013",
+      "case_id": "special1013-held-six-v7-reviewed",
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1013-native001/native/main.raw.json.gz",
+        "bytes": 176353,
+        "sha256": "4a467b9cdbad07289678bff0d36e7aaa28949a2636d14468172158c0e79f7a32"
+      },
+      "result": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1013-native001/native/result.public.json",
+        "bytes": 900,
+        "sha256": "dd6ad4a7245a29714c9c8b88fafb82c253dbf57c93042d724af299de4ff49957"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1013-native001/native/metrics.public.json",
+        "bytes": 274268,
+        "sha256": "6549b1449b47ba95e8cd6ba3fc989f3fa81e7a706ed7a854f2fa1f576b7cde4a"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1013-result.json",
+        "bytes": 42046,
+        "sha256": "3a38807f74e99379ff11d6187ecdbf23f843d778fe70ca836df801700517f3bd"
+      },
+      "terminal_UI_round": 9,
+      "native_turn": 18,
+      "native_max": 80,
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "terminal_predicates_observed": [
+        "down_wall_nonpositive"
+      ],
+      "down_zone_counts": {
+        "deck": 0,
+        "hand": 1,
+        "field": 0,
+        "grave": 5
+      },
+      "original_friendly_count": 6,
+      "positive_to_nonpositive_HP_stores": [
+        {
+          "store_event_id": 189,
+          "step": 89,
+          "UI_round": 5,
+          "friendly_CardID": 24,
+          "hp_before": 529,
+          "hp_after": -2611,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 188,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 68,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 644,
+          "step": 225,
+          "UI_round": 8,
+          "friendly_CardID": 153,
+          "hp_before": 226,
+          "hp_after": -474,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 643,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 761,
+          "step": 253,
+          "UI_round": 8,
+          "friendly_CardID": 155,
+          "hp_before": 2250,
+          "hp_after": -1430,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 760,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 68,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 836,
+          "step": 271,
+          "UI_round": 8,
+          "friendly_CardID": 25,
+          "hp_before": 1404,
+          "hp_after": -1208,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 835,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillAlienate::exec(BattleLogic*)",
+            "prototype": 10,
+            "skill_id": 7058,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7058,
+              "Prototype": 10,
+              "owner_CardID": 597,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 897,
+          "step": 285,
+          "UI_round": 8,
+          "friendly_CardID": 157,
+          "hp_before": 729,
+          "hp_after": -2071,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 896,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillAlienate::exec(BattleLogic*)",
+            "prototype": 10,
+            "skill_id": 7058,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7058,
+              "Prototype": 10,
+              "owner_CardID": 597,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 955,
+          "step": 297,
+          "UI_round": 8,
+          "friendly_CardID": 65,
+          "hp_before": 1658,
+          "hp_after": -7842,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 954,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 597,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        }
+      ],
+      "wall_positive_to_nonpositive_stores": [
+        {
+          "store_event_id": 1055,
+          "UI_round": 9,
+          "writer_pc": "0xa0b754",
+          "API": "wallDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "caller_lr": "0x109dc5d4",
+          "causal_skill_if_unresolved": null
+        }
+      ],
+      "known_primary_candidate": 1854,
+      "increments": {
+        "8": 1854
+      },
+      "top3_UI_rounds": [
+        {
+          "UI_round": 8,
+          "candidate": 1854,
+          "share_of_known": 1.0
+        }
+      ],
+      "attribution_limits": "HP crossing is not proof of final death (338/revive may intervene); skill stack is context only. Unresolved queued wall source remains null, no nearest-event attribution."
+    },
+    {
+      "target": "SpecialBossLevelInfo:1014",
+      "case_id": "special1014-held-six-v7-reviewed",
+      "raw": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1014-native001/native/main.raw.json.gz",
+        "bytes": 260051,
+        "sha256": "c3625d1386ca8ad51f57551642ac81ae741390a2bd32790683450b9a54913956"
+      },
+      "result": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1014-native001/native/result.public.json",
+        "bytes": 900,
+        "sha256": "82a9b7fc23718c5963a0b435ed46ef049cf7ff030e2b809de009295209b0aff6"
+      },
+      "metrics": {
+        "file": "outputs/boss-target-native-root-20261102/batch001/special1014-native001/native/metrics.public.json",
+        "bytes": 500812,
+        "sha256": "04874003f13f6fc5cd420b7806f2da77bd8c492f2892ca30e30bdb3e8ba59155"
+      },
+      "summary": {
+        "file": "evidence/boss-target-native-20261102/special1014-result.json",
+        "bytes": 44094,
+        "sha256": "9a0fdfc19d24507132c05ae402141b5d925ceaa7f14988281759d7df88063cb1"
+      },
+      "terminal_UI_round": 10,
+      "native_turn": 20,
+      "native_max": 80,
+      "down_wall_HP": 0,
+      "terminal_flags": {
+        "player_down_win": false,
+        "condition_success": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "terminal_predicates_observed": [
+        "down_wall_nonpositive"
+      ],
+      "down_zone_counts": {
+        "deck": 0,
+        "hand": 1,
+        "field": 0,
+        "grave": 5
+      },
+      "original_friendly_count": 6,
+      "positive_to_nonpositive_HP_stores": [
+        {
+          "store_event_id": 1468,
+          "step": 348,
+          "UI_round": 9,
+          "friendly_CardID": 153,
+          "hp_before": 348,
+          "hp_after": -1852,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1467,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "normal_attacker": {
+            "CardID": 691,
+            "origin_side": "up",
+            "evidence": "receiveNormalDamage X1 matched saved registry; not a skill-ID inference"
+          },
+          "skill_contexts_not_causal_proof": [],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1744,
+          "step": 402,
+          "UI_round": 10,
+          "friendly_CardID": 65,
+          "hp_before": 7220,
+          "hp_after": -4414,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1743,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "PassiveSkillRevengeReflect::exec(BattleLogic*)",
+            "prototype": 205,
+            "skill_id": 7073,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7073,
+              "Prototype": 205,
+              "owner_CardID": 598,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1800,
+          "step": 417,
+          "UI_round": 10,
+          "friendly_CardID": 24,
+          "hp_before": 5991,
+          "hp_after": -15089,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1799,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillDivineDamage::exec(BattleLogic*)",
+            "prototype": 12,
+            "skill_id": 7070,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7070,
+              "Prototype": 12,
+              "owner_CardID": 598,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1807,
+          "step": 417,
+          "UI_round": 10,
+          "friendly_CardID": 155,
+          "hp_before": 7400,
+          "hp_after": -13680,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1806,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillDivineDamage::exec(BattleLogic*)",
+            "prototype": 12,
+            "skill_id": 7070,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7070,
+              "Prototype": 12,
+              "owner_CardID": 598,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1814,
+          "step": 417,
+          "UI_round": 10,
+          "friendly_CardID": 25,
+          "hp_before": 5460,
+          "hp_after": -15620,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1813,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillDivineDamage::exec(BattleLogic*)",
+            "prototype": 12,
+            "skill_id": 7070,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7070,
+              "Prototype": 12,
+              "owner_CardID": 598,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        },
+        {
+          "store_event_id": 1821,
+          "step": 417,
+          "UI_round": 10,
+          "friendly_CardID": 157,
+          "hp_before": 8849,
+          "hp_after": -12231,
+          "writer_pc": "0x9dd0b8",
+          "base_API_entry": 1820,
+          "API": "receiveDamage",
+          "direct_caller": {
+            "method": "ActiveSkillDivineDamage::exec(BattleLogic*)",
+            "prototype": 12,
+            "skill_id": 7070,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "normal_attacker": null,
+          "skill_contexts_not_causal_proof": [
+            {
+              "SkillID": 7070,
+              "Prototype": 12,
+              "owner_CardID": 598,
+              "owner_side": "up"
+            }
+          ],
+          "death_dispatch_or_last_cause_not_implied": true
+        }
+      ],
+      "wall_positive_to_nonpositive_stores": [
+        {
+          "store_event_id": 1868,
+          "UI_round": 10,
+          "writer_pc": "0xa0b754",
+          "API": "wallDamage",
+          "direct_caller": {
+            "method": null,
+            "prototype": null,
+            "skill_id": null,
+            "reason": "unknown_direct_method; outer stack is context only"
+          },
+          "caller_lr": "0x109dc5d4",
+          "causal_skill_if_unresolved": null
+        }
+      ],
+      "known_primary_candidate": 44808,
+      "increments": {
+        "7": 18902,
+        "8": 300,
+        "9": 1897,
+        "10": 23709
+      },
+      "top3_UI_rounds": [
+        {
+          "UI_round": 10,
+          "candidate": 23709,
+          "share_of_known": 0.5291242635243707
+        },
+        {
+          "UI_round": 7,
+          "candidate": 18902,
+          "share_of_known": 0.42184431351544366
+        },
+        {
+          "UI_round": 9,
+          "candidate": 1897,
+          "share_of_known": 0.042336189966077485
+        }
+      ],
+      "attribution_limits": "HP crossing is not proof of final death (338/revive may intervene); skill stack is context only. Unresolved queued wall source remains null, no nearest-event attribution."
+    }
+  ],
+  "new_VM_ELF_native_game_actions": 0,
+  "complete_accepted": false,
+  "status": "pending_independent_source_and_result_review",
+  "scope": "Declared14 baselines only; lineups/epochs differ, no cross-boss ranking. Direct source skill may be unknown; positive-to-nonpositive stores are not assumed death dispatch."
+}

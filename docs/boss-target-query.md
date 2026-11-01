@@ -49,3 +49,6 @@ Card14未觀測欄位、BP／策略gate、XML baseHP選作合成response值、�
 正常戰鬥入口使用[boss-v9](../models/boss-rotation-cli-binding-v9.json)，精確回查222來源路徑，保留原v8的209路徑及更早來源epoch。11場基準仍標原v7、A／B1仍標原v8，current入口則由v9 service原碼宣告；索引沒有回綁current boss blob形成雜湊環。v5／v6及既有案例原件保留。新綁定若有任一來源雜湊改變會拒絕，不跳過守門；原始大型結果、失敗版本及本機保存索引各留其原時點。
 
 本批新增11main＋11coldCP；沒有新增實戰。公開保存包的pending_review保留包裝時點，當前接受由精確根採納與peer共同綁定。若某情境沒有原王BASE交易，查詢保留Unknown/null而不補0；本批11場皆有BASE，empty分支另有純軟體拒絕測試，尚非自然實測。執行方式見[離線CLI](boss-rotation-offline.md)，實服限定缺口見[校準邊界](guild-boss1101-live-gaps.md)。
+
+
+[14個既有基準的終局診斷](boss-baseline-bottlenecks.md)與[採集缺口](boss-target-live-gaps.md)提供原case的只讀分析；基準選樣、34案例、既有D(t)及本查詢schema沒有改動。新診斷不增加正式0／14、條件14／14或完整族分子。

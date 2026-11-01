@@ -1,0 +1,876 @@
+{
+  "kind": "fourteen_scenario_and_assumptions_source_grouping_only",
+  "rows": [
+    {
+      "target_key": "GuildBossLevelInfo:1100",
+      "scenario": {
+        "file": "models/boss-rotation-guild1100-scenario-20261101-v1.json",
+        "bytes": 10772,
+        "sha256": "0dc807e8a43d68b95bf97057d6eb85adc0a7c013e1071322d4b58f926da2c499"
+      },
+      "assumptions_selector": {
+        "source": {
+          "file": "evidence/boss-rotation-20261101/guild1100-assumptions.json",
+          "bytes": 8557,
+          "sha256": "660ff0ac8de472f0d2985b9389979b028848cd542b3f182e1960d4bcfc683f0e"
+        },
+        "pointer": ""
+      },
+      "mode_context": {
+        "value": 8,
+        "direct_BattleLogic_argument": false,
+        "label": "guild_challenge_hypothesis",
+        "source": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "authenticated_current_server_context": false
+      },
+      "initialization_route": "guild_boss_start",
+      "response_producer": "guild_boss_response",
+      "max_native_turns": 80,
+      "attribution_keys": [
+        "BP_down",
+        "BP_up",
+        "clock",
+        "constraints",
+        "controls",
+        "enemy_cards",
+        "max_turns",
+        "rng",
+        "scoring",
+        "tuple"
+      ],
+      "assumptions_shape": [
+        "attribution",
+        "bonus_eligibility_count_aggregation_rounding",
+        "bonus_rule",
+        "bonus_rule_verified",
+        "conditional_score_projection_assumptions",
+        "config_id",
+        "constraints",
+        "control_profile",
+        "eligible_starting_card_count_assumption",
+        "initialization_route",
+        "kind",
+        "mode",
+        "mode_context",
+        "recorded_profile_is_posthoc_training",
+        "resource",
+        "response_producer",
+        "rotation_score_policy",
+        "scoring_hypotheses",
+        "server_legality",
+        "server_score_formula"
+      ]
+    },
+    {
+      "target_key": "GuildBossLevelInfo:1101",
+      "scenario": {
+        "file": "models/guild-boss1101-recorded-scenario-v1.json",
+        "bytes": 1325,
+        "sha256": "1a4f281c6e79cc185fe169a0cb6e7d746ba476384fa2f11c9c4e59fb8d54202f"
+      },
+      "assumptions_selector": {
+        "source": {
+          "file": "evidence/guild-boss1101-cli-runs-20261101/recorded-assumptions.json",
+          "bytes": 1279,
+          "sha256": "1f96b687559544631bd3cc663a065974a1a823104e7f67d93e2675f544bdcb1c"
+        },
+        "pointer": ""
+      },
+      "mode_context": null,
+      "initialization_route": null,
+      "response_producer": null,
+      "max_native_turns": null,
+      "attribution_keys": [],
+      "assumptions_shape": [
+        "attribution",
+        "bonus_eligibility_count_aggregation_rounding",
+        "constraints",
+        "control_profile",
+        "kind",
+        "recorded_profile_is_posthoc_training",
+        "scoring_hypotheses",
+        "server_legality",
+        "server_score_formula"
+      ]
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1015",
+      "scenario": {
+        "file": "models/boss-rotation-saturday1015-scenario-20261101-v1.json",
+        "bytes": 11564,
+        "sha256": "eb2f6fcd7fa4e2323b115b81eb774d64cc3e029d646cf5557a8597d27641ddef"
+      },
+      "assumptions_selector": {
+        "source": {
+          "file": "evidence/boss-rotation-20261101/saturday1015-assumptions.json",
+          "bytes": 8800,
+          "sha256": "abe365aadb00b0cbd0a0ea7181c937c0dbaabc6b87993f2926d0e9121d83fed7"
+        },
+        "pointer": ""
+      },
+      "mode_context": {
+        "value": 7,
+        "direct_BattleLogic_argument": false,
+        "label": "special_boss_practice_label_from_original_UI_setter",
+        "source": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "authenticated_current_server_context": false
+      },
+      "initialization_route": "boss_start",
+      "response_producer": "special_boss_response",
+      "max_native_turns": 80,
+      "attribution_keys": [
+        "BP_down",
+        "BP_up",
+        "clock",
+        "constraints",
+        "controls",
+        "enemy_cards",
+        "max_turns",
+        "rng",
+        "scoring",
+        "tuple"
+      ],
+      "assumptions_shape": [
+        "attribution",
+        "bonus_eligibility_count_aggregation_rounding",
+        "bonus_rule",
+        "bonus_rule_verified",
+        "conditional_score_projection_assumptions",
+        "config_id",
+        "constraints",
+        "control_profile",
+        "eligible_starting_card_count_assumption",
+        "initialization_route",
+        "kind",
+        "mode",
+        "mode_context",
+        "recorded_profile_is_posthoc_training",
+        "resource",
+        "response_producer",
+        "rotation_score_policy",
+        "scoring_hypotheses",
+        "server_legality",
+        "server_score_formula"
+      ]
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1000",
+      "scenario": {
+        "file": "models/boss-rotation-special1000-scenario-20261102-v2.json",
+        "bytes": 12286,
+        "sha256": "2e358c8d4d5b0f7f5f477372e8242477fd0f2df7798a86f8f06445165873de37"
+      },
+      "assumptions_selector": {
+        "source": {
+          "file": "evidence/boss-target-native-20261102/special1000-result.json",
+          "bytes": 63723,
+          "sha256": "da76b70edf95947f273f9201ab93f7ea58f7f47e17fcba25dac2650cc79ca964"
+        },
+        "pointer": "/assumptions_data"
+      },
+      "mode_context": {
+        "value": 7,
+        "direct_BattleLogic_argument": false,
+        "label": "special_boss_practice_label_from_original_UI_setter",
+        "source": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "authenticated_current_server_context": false
+      },
+      "initialization_route": "boss_start",
+      "response_producer": "special_boss_response",
+      "max_native_turns": 80,
+      "attribution_keys": [
+        "BP_down",
+        "BP_up",
+        "clock",
+        "constraints",
+        "controls",
+        "enemy_cards",
+        "max_turns",
+        "rng",
+        "scoring",
+        "tuple"
+      ],
+      "assumptions_shape": [
+        "attribution",
+        "bonus_eligibility_count_aggregation_rounding",
+        "bonus_rule",
+        "bonus_rule_verified",
+        "conditional_score_projection_assumptions",
+        "config_id",
+        "constraints",
+        "control_profile",
+        "eligible_starting_card_count_assumption",
+        "initialization_route",
+        "kind",
+        "mode",
+        "mode_context",
+        "recorded_profile_is_posthoc_training",
+        "resource",
+        "response_producer",
+        "rotation_score_policy",
+        "scoring_hypotheses",
+        "server_legality",
+        "server_score_formula"
+      ]
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1001",
+      "scenario": {
+        "file": "models/boss-rotation-special1001-scenario-20261102-v2.json",
+        "bytes": 12283,
+        "sha256": "5d4dda452501ac42b2dfb9f75e4a14fd09269d7c83624f8ada2ff0ba45b34058"
+      },
+      "assumptions_selector": {
+        "source": {
+          "file": "evidence/boss-target-native-20261102/special1001-result.json",
+          "bytes": 44728,
+          "sha256": "c0a3877ea9d345b569a3458a82d4b10a2c0b02e0ba28c5e8dd650b0cdc1fe46e"
+        },
+        "pointer": "/assumptions_data"
+      },
+      "mode_context": {
+        "value": 7,
+        "direct_BattleLogic_argument": false,
+        "label": "special_boss_practice_label_from_original_UI_setter",
+        "source": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "authenticated_current_server_context": false
+      },
+      "initialization_route": "boss_start",
+      "response_producer": "special_boss_response",
+      "max_native_turns": 80,
+      "attribution_keys": [
+        "BP_down",
+        "BP_up",
+        "clock",
+        "constraints",
+        "controls",
+        "enemy_cards",
+        "max_turns",
+        "rng",
+        "scoring",
+        "tuple"
+      ],
+      "assumptions_shape": [
+        "attribution",
+        "bonus_eligibility_count_aggregation_rounding",
+        "bonus_rule",
+        "bonus_rule_verified",
+        "conditional_score_projection_assumptions",
+        "config_id",
+        "constraints",
+        "control_profile",
+        "eligible_starting_card_count_assumption",
+        "initialization_route",
+        "kind",
+        "mode",
+        "mode_context",
+        "recorded_profile_is_posthoc_training",
+        "resource",
+        "response_producer",
+        "rotation_score_policy",
+        "scoring_hypotheses",
+        "server_legality",
+        "server_score_formula"
+      ]
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1002",
+      "scenario": {
+        "file": "models/boss-rotation-special1002-scenario-20261102-v2.json",
+        "bytes": 13748,
+        "sha256": "bd3226cedeccf3d3f7ae2c3e5d9c9b0f0460eb7ee420e4b84b760949138ad191"
+      },
+      "assumptions_selector": {
+        "source": {
+          "file": "evidence/boss-target-native-20261102/special1002-result.json",
+          "bytes": 47806,
+          "sha256": "f6e1f7ef4b965fbd2deca58ee898cd7c1d17b1c4a6413b7c6537b9ee00f5e1e8"
+        },
+        "pointer": "/assumptions_data"
+      },
+      "mode_context": {
+        "value": 7,
+        "direct_BattleLogic_argument": false,
+        "label": "special_boss_practice_label_from_original_UI_setter",
+        "source": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "authenticated_current_server_context": false
+      },
+      "initialization_route": "boss_start",
+      "response_producer": "special_boss_response",
+      "max_native_turns": 80,
+      "attribution_keys": [
+        "BP_down",
+        "BP_up",
+        "clock",
+        "constraints",
+        "controls",
+        "enemy_cards",
+        "max_turns",
+        "rng",
+        "scoring",
+        "tuple"
+      ],
+      "assumptions_shape": [
+        "attribution",
+        "bonus_eligibility_count_aggregation_rounding",
+        "bonus_rule",
+        "bonus_rule_verified",
+        "conditional_score_projection_assumptions",
+        "config_id",
+        "constraints",
+        "control_profile",
+        "eligible_starting_card_count_assumption",
+        "initialization_route",
+        "kind",
+        "mode",
+        "mode_context",
+        "recorded_profile_is_posthoc_training",
+        "resource",
+        "response_producer",
+        "rotation_score_policy",
+        "scoring_hypotheses",
+        "server_legality",
+        "server_score_formula"
+      ]
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1003",
+      "scenario": {
+        "file": "models/boss-rotation-special1003-scenario-20261102-v2.json",
+        "bytes": 12582,
+        "sha256": "2dc9f407c93ff242f9859a5acdea1c2d868c2ebdf2a3a5319ac42616a0abb649"
+      },
+      "assumptions_selector": {
+        "source": {
+          "file": "evidence/boss-target-native-20261102/special1003-result.json",
+          "bytes": 43043,
+          "sha256": "630bb880db88ea94fe5c68f224a60f8f61e815abf872ad1e710dc9b1e52007ff"
+        },
+        "pointer": "/assumptions_data"
+      },
+      "mode_context": {
+        "value": 7,
+        "direct_BattleLogic_argument": false,
+        "label": "special_boss_practice_label_from_original_UI_setter",
+        "source": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "authenticated_current_server_context": false
+      },
+      "initialization_route": "boss_start",
+      "response_producer": "special_boss_response",
+      "max_native_turns": 80,
+      "attribution_keys": [
+        "BP_down",
+        "BP_up",
+        "clock",
+        "constraints",
+        "controls",
+        "enemy_cards",
+        "max_turns",
+        "rng",
+        "scoring",
+        "tuple"
+      ],
+      "assumptions_shape": [
+        "attribution",
+        "bonus_eligibility_count_aggregation_rounding",
+        "bonus_rule",
+        "bonus_rule_verified",
+        "conditional_score_projection_assumptions",
+        "config_id",
+        "constraints",
+        "control_profile",
+        "eligible_starting_card_count_assumption",
+        "initialization_route",
+        "kind",
+        "mode",
+        "mode_context",
+        "recorded_profile_is_posthoc_training",
+        "resource",
+        "response_producer",
+        "rotation_score_policy",
+        "scoring_hypotheses",
+        "server_legality",
+        "server_score_formula"
+      ]
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1004",
+      "scenario": {
+        "file": "models/boss-rotation-special1004-scenario-20261102-v2.json",
+        "bytes": 12581,
+        "sha256": "d4bd6429a2327b03f14e795a1994d2dceda6892c8d60be80842a0f6cbeddd509"
+      },
+      "assumptions_selector": {
+        "source": {
+          "file": "evidence/boss-target-native-20261102/special1004-result.json",
+          "bytes": 44574,
+          "sha256": "777d9c795c4086c1df7d42304d0dc824f9466f88c1ea266c039d0ccab5b730f7"
+        },
+        "pointer": "/assumptions_data"
+      },
+      "mode_context": {
+        "value": 7,
+        "direct_BattleLogic_argument": false,
+        "label": "special_boss_practice_label_from_original_UI_setter",
+        "source": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "authenticated_current_server_context": false
+      },
+      "initialization_route": "boss_start",
+      "response_producer": "special_boss_response",
+      "max_native_turns": 80,
+      "attribution_keys": [
+        "BP_down",
+        "BP_up",
+        "clock",
+        "constraints",
+        "controls",
+        "enemy_cards",
+        "max_turns",
+        "rng",
+        "scoring",
+        "tuple"
+      ],
+      "assumptions_shape": [
+        "attribution",
+        "bonus_eligibility_count_aggregation_rounding",
+        "bonus_rule",
+        "bonus_rule_verified",
+        "conditional_score_projection_assumptions",
+        "config_id",
+        "constraints",
+        "control_profile",
+        "eligible_starting_card_count_assumption",
+        "initialization_route",
+        "kind",
+        "mode",
+        "mode_context",
+        "recorded_profile_is_posthoc_training",
+        "resource",
+        "response_producer",
+        "rotation_score_policy",
+        "scoring_hypotheses",
+        "server_legality",
+        "server_score_formula"
+      ]
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1005",
+      "scenario": {
+        "file": "models/boss-rotation-special1005-scenario-20261102-v2.json",
+        "bytes": 12859,
+        "sha256": "a8ec24ddd36fc26856911a606993642a92d37337e7bf42e9637cf308b9963f7e"
+      },
+      "assumptions_selector": {
+        "source": {
+          "file": "evidence/boss-target-native-20261102/special1005-result.json",
+          "bytes": 44335,
+          "sha256": "e2e6bafd04be826ee94774129fc87aa9b2a4019441d620fa4c48cc3b311f4ddb"
+        },
+        "pointer": "/assumptions_data"
+      },
+      "mode_context": {
+        "value": 7,
+        "direct_BattleLogic_argument": false,
+        "label": "special_boss_practice_label_from_original_UI_setter",
+        "source": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "authenticated_current_server_context": false
+      },
+      "initialization_route": "boss_start",
+      "response_producer": "special_boss_response",
+      "max_native_turns": 80,
+      "attribution_keys": [
+        "BP_down",
+        "BP_up",
+        "clock",
+        "constraints",
+        "controls",
+        "enemy_cards",
+        "max_turns",
+        "rng",
+        "scoring",
+        "tuple"
+      ],
+      "assumptions_shape": [
+        "attribution",
+        "bonus_eligibility_count_aggregation_rounding",
+        "bonus_rule",
+        "bonus_rule_verified",
+        "conditional_score_projection_assumptions",
+        "config_id",
+        "constraints",
+        "control_profile",
+        "eligible_starting_card_count_assumption",
+        "initialization_route",
+        "kind",
+        "mode",
+        "mode_context",
+        "recorded_profile_is_posthoc_training",
+        "resource",
+        "response_producer",
+        "rotation_score_policy",
+        "scoring_hypotheses",
+        "server_legality",
+        "server_score_formula"
+      ]
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1010",
+      "scenario": {
+        "file": "models/boss-rotation-special1010-scenario-20261102-v2.json",
+        "bytes": 12286,
+        "sha256": "89d4d64a3aeef64fc1e4e54369a1a218c55074b8dd7c206b349de9bcfeb0ac5a"
+      },
+      "assumptions_selector": {
+        "source": {
+          "file": "evidence/boss-target-native-20261102/special1010-result.json",
+          "bytes": 63862,
+          "sha256": "b86976c65be122ee4bc106dfc7e3f93f87acea76bee198430705238586d44a4b"
+        },
+        "pointer": "/assumptions_data"
+      },
+      "mode_context": {
+        "value": 7,
+        "direct_BattleLogic_argument": false,
+        "label": "special_boss_practice_label_from_original_UI_setter",
+        "source": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "authenticated_current_server_context": false
+      },
+      "initialization_route": "boss_start",
+      "response_producer": "special_boss_response",
+      "max_native_turns": 80,
+      "attribution_keys": [
+        "BP_down",
+        "BP_up",
+        "clock",
+        "constraints",
+        "controls",
+        "enemy_cards",
+        "max_turns",
+        "rng",
+        "scoring",
+        "tuple"
+      ],
+      "assumptions_shape": [
+        "attribution",
+        "bonus_eligibility_count_aggregation_rounding",
+        "bonus_rule",
+        "bonus_rule_verified",
+        "conditional_score_projection_assumptions",
+        "config_id",
+        "constraints",
+        "control_profile",
+        "eligible_starting_card_count_assumption",
+        "initialization_route",
+        "kind",
+        "mode",
+        "mode_context",
+        "recorded_profile_is_posthoc_training",
+        "resource",
+        "response_producer",
+        "rotation_score_policy",
+        "scoring_hypotheses",
+        "server_legality",
+        "server_score_formula"
+      ]
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1011",
+      "scenario": {
+        "file": "models/boss-rotation-special1011-scenario-20261102-v2.json",
+        "bytes": 12577,
+        "sha256": "ce22d2661eebe3e88369b3af9030c5ef95b39e2c36816c7c117ef84e7f9b3177"
+      },
+      "assumptions_selector": {
+        "source": {
+          "file": "evidence/boss-target-native-20261102/special1011-result.json",
+          "bytes": 45461,
+          "sha256": "ef0eb0a80ee692a7810d83d514517c9dcf1c76a5f5eba8612da438d10009526e"
+        },
+        "pointer": "/assumptions_data"
+      },
+      "mode_context": {
+        "value": 7,
+        "direct_BattleLogic_argument": false,
+        "label": "special_boss_practice_label_from_original_UI_setter",
+        "source": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "authenticated_current_server_context": false
+      },
+      "initialization_route": "boss_start",
+      "response_producer": "special_boss_response",
+      "max_native_turns": 80,
+      "attribution_keys": [
+        "BP_down",
+        "BP_up",
+        "clock",
+        "constraints",
+        "controls",
+        "enemy_cards",
+        "max_turns",
+        "rng",
+        "scoring",
+        "tuple"
+      ],
+      "assumptions_shape": [
+        "attribution",
+        "bonus_eligibility_count_aggregation_rounding",
+        "bonus_rule",
+        "bonus_rule_verified",
+        "conditional_score_projection_assumptions",
+        "config_id",
+        "constraints",
+        "control_profile",
+        "eligible_starting_card_count_assumption",
+        "initialization_route",
+        "kind",
+        "mode",
+        "mode_context",
+        "recorded_profile_is_posthoc_training",
+        "resource",
+        "response_producer",
+        "rotation_score_policy",
+        "scoring_hypotheses",
+        "server_legality",
+        "server_score_formula"
+      ]
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1012",
+      "scenario": {
+        "file": "models/boss-rotation-special1012-scenario-20261102-v2.json",
+        "bytes": 13751,
+        "sha256": "0d33b13b5b088698b7599fa2a42a0a43802f205c4a5253e0a56b825f2c01ec51"
+      },
+      "assumptions_selector": {
+        "source": {
+          "file": "evidence/boss-target-native-20261102/special1012-result.json",
+          "bytes": 45409,
+          "sha256": "3e946bd05c64ac42a4dd77f2524784682640eb1b0df939ec333b3bd398d0bbe7"
+        },
+        "pointer": "/assumptions_data"
+      },
+      "mode_context": {
+        "value": 7,
+        "direct_BattleLogic_argument": false,
+        "label": "special_boss_practice_label_from_original_UI_setter",
+        "source": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "authenticated_current_server_context": false
+      },
+      "initialization_route": "boss_start",
+      "response_producer": "special_boss_response",
+      "max_native_turns": 80,
+      "attribution_keys": [
+        "BP_down",
+        "BP_up",
+        "clock",
+        "constraints",
+        "controls",
+        "enemy_cards",
+        "max_turns",
+        "rng",
+        "scoring",
+        "tuple"
+      ],
+      "assumptions_shape": [
+        "attribution",
+        "bonus_eligibility_count_aggregation_rounding",
+        "bonus_rule",
+        "bonus_rule_verified",
+        "conditional_score_projection_assumptions",
+        "config_id",
+        "constraints",
+        "control_profile",
+        "eligible_starting_card_count_assumption",
+        "initialization_route",
+        "kind",
+        "mode",
+        "mode_context",
+        "recorded_profile_is_posthoc_training",
+        "resource",
+        "response_producer",
+        "rotation_score_policy",
+        "scoring_hypotheses",
+        "server_legality",
+        "server_score_formula"
+      ]
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1013",
+      "scenario": {
+        "file": "models/boss-rotation-special1013-scenario-20261102-v2.json",
+        "bytes": 12582,
+        "sha256": "a88368b9e6394ba47fe67295182eab04fcc6b2970b32287533ca1b6934f815f6"
+      },
+      "assumptions_selector": {
+        "source": {
+          "file": "evidence/boss-target-native-20261102/special1013-result.json",
+          "bytes": 42046,
+          "sha256": "3a38807f74e99379ff11d6187ecdbf23f843d778fe70ca836df801700517f3bd"
+        },
+        "pointer": "/assumptions_data"
+      },
+      "mode_context": {
+        "value": 7,
+        "direct_BattleLogic_argument": false,
+        "label": "special_boss_practice_label_from_original_UI_setter",
+        "source": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "authenticated_current_server_context": false
+      },
+      "initialization_route": "boss_start",
+      "response_producer": "special_boss_response",
+      "max_native_turns": 80,
+      "attribution_keys": [
+        "BP_down",
+        "BP_up",
+        "clock",
+        "constraints",
+        "controls",
+        "enemy_cards",
+        "max_turns",
+        "rng",
+        "scoring",
+        "tuple"
+      ],
+      "assumptions_shape": [
+        "attribution",
+        "bonus_eligibility_count_aggregation_rounding",
+        "bonus_rule",
+        "bonus_rule_verified",
+        "conditional_score_projection_assumptions",
+        "config_id",
+        "constraints",
+        "control_profile",
+        "eligible_starting_card_count_assumption",
+        "initialization_route",
+        "kind",
+        "mode",
+        "mode_context",
+        "recorded_profile_is_posthoc_training",
+        "resource",
+        "response_producer",
+        "rotation_score_policy",
+        "scoring_hypotheses",
+        "server_legality",
+        "server_score_formula"
+      ]
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1014",
+      "scenario": {
+        "file": "models/boss-rotation-special1014-scenario-20261102-v2.json",
+        "bytes": 12581,
+        "sha256": "b9ca37a58e1bad4e61919e99b1ed0d9b34e97cbb77aa2475171e22c326c4cfe3"
+      },
+      "assumptions_selector": {
+        "source": {
+          "file": "evidence/boss-target-native-20261102/special1014-result.json",
+          "bytes": 44094,
+          "sha256": "9a0fdfc19d24507132c05ae402141b5d925ceaa7f14988281759d7df88063cb1"
+        },
+        "pointer": "/assumptions_data"
+      },
+      "mode_context": {
+        "value": 7,
+        "direct_BattleLogic_argument": false,
+        "label": "special_boss_practice_label_from_original_UI_setter",
+        "source": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "authenticated_current_server_context": false
+      },
+      "initialization_route": "boss_start",
+      "response_producer": "special_boss_response",
+      "max_native_turns": 80,
+      "attribution_keys": [
+        "BP_down",
+        "BP_up",
+        "clock",
+        "constraints",
+        "controls",
+        "enemy_cards",
+        "max_turns",
+        "rng",
+        "scoring",
+        "tuple"
+      ],
+      "assumptions_shape": [
+        "attribution",
+        "bonus_eligibility_count_aggregation_rounding",
+        "bonus_rule",
+        "bonus_rule_verified",
+        "conditional_score_projection_assumptions",
+        "config_id",
+        "constraints",
+        "control_profile",
+        "eligible_starting_card_count_assumption",
+        "initialization_route",
+        "kind",
+        "mode",
+        "mode_context",
+        "recorded_profile_is_posthoc_training",
+        "resource",
+        "response_producer",
+        "rotation_score_policy",
+        "scoring_hypotheses",
+        "server_legality",
+        "server_score_formula"
+      ]
+    }
+  ],
+  "prior_1101_gap_doc": {
+    "file": "docs/guild-boss1101-live-gaps.md",
+    "bytes": 4823,
+    "sha256": "f3a6796bcadeceb9003d82cbd89b1449f6d22967635d784a26d9cc0e86d657aa"
+  },
+  "new_game_actions": 0,
+  "scope": "Existing exact scenario/assumption bytes only. No server observation or Begin implementation."
+}
