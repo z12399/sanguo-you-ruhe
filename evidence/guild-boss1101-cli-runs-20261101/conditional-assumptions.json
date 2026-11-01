@@ -1,0 +1,208 @@
+{
+  "kind": "Guild1101_explicit_scenario_assumptions",
+  "control_profile": "arbitrary_owned_Auto_from_start_hypothesis",
+  "attribution": {
+    "BP_down": {
+      "kind": "scenario_assumption",
+      "note": "Choose recorded BP/strategy as hypothetical environment for different actual owned cards; identifiers remain anonymous.",
+      "source_refs": [
+        {
+          "file": "models/guild-boss1101-recorded-inputs-20261101.json",
+          "bytes": 30971,
+          "sha256": "0b3c3e11d9822d7bc4ecbe17c035269de44084baab23552616cfea8b604a0750"
+        },
+        {
+          "file": "models/guild-boss1101-enemy-index-20261101.json",
+          "bytes": 31957,
+          "sha256": "1d0d79bf79931725abcd3cf9242ba95172ca70b2b2502a8257b5dd571984943a"
+        }
+      ]
+    },
+    "BP_up": {
+      "kind": "scenario_assumption",
+      "note": "Choose recorded BP/strategy/enemy wall500M as this scenario environment; not final server producer closure.",
+      "source_refs": [
+        {
+          "file": "models/guild-boss1101-recorded-inputs-20261101.json",
+          "bytes": 30971,
+          "sha256": "0b3c3e11d9822d7bc4ecbe17c035269de44084baab23552616cfea8b604a0750"
+        },
+        {
+          "file": "models/guild-boss1101-enemy-index-20261101.json",
+          "bytes": 31957,
+          "sha256": "1d0d79bf79931725abcd3cf9242ba95172ca70b2b2502a8257b5dd571984943a"
+        }
+      ]
+    },
+    "clock": {
+      "kind": "scenario_assumption",
+      "note": "Explicit saved six zero shorts plus weekday/yday0; API cannot represent nonzero last2. No live clock equivalence claim.",
+      "source_refs": [
+        {
+          "file": "models/guild-boss1101-recorded-inputs-20261101.json",
+          "bytes": 30971,
+          "sha256": "0b3c3e11d9822d7bc4ecbe17c035269de44084baab23552616cfea8b604a0750"
+        },
+        {
+          "file": "models/guild-boss1101-enemy-index-20261101.json",
+          "bytes": 31957,
+          "sha256": "1d0d79bf79931725abcd3cf9242ba95172ca70b2b2502a8257b5dd571984943a"
+        }
+      ]
+    },
+    "constraints": {
+      "kind": "scenario_assumption",
+      "note": "Conditional cost166/size6 choices; unchanged owned Card14/gear; no fresh server legality acceptance.",
+      "source_refs": [
+        {
+          "file": "models/guild-boss1101-recorded-inputs-20261101.json",
+          "bytes": 30971,
+          "sha256": "0b3c3e11d9822d7bc4ecbe17c035269de44084baab23552616cfea8b604a0750"
+        },
+        {
+          "file": "models/guild-boss1101-enemy-index-20261101.json",
+          "bytes": 31957,
+          "sha256": "1d0d79bf79931725abcd3cf9242ba95172ca70b2b2502a8257b5dd571984943a"
+        }
+      ]
+    },
+    "controls": {
+      "kind": "scenario_assumption",
+      "note": "Arbitrary owned roster uses original-ctor Auto-from-start; no old5/2/3 pause is imposed.",
+      "source_refs": [
+        {
+          "file": "models/guild-boss1101-recorded-inputs-20261101.json",
+          "bytes": 30971,
+          "sha256": "0b3c3e11d9822d7bc4ecbe17c035269de44084baab23552616cfea8b604a0750"
+        },
+        {
+          "file": "models/guild-boss1101-enemy-index-20261101.json",
+          "bytes": 31957,
+          "sha256": "1d0d79bf79931725abcd3cf9242ba95172ca70b2b2502a8257b5dd571984943a"
+        }
+      ]
+    },
+    "enemy_cards": {
+      "kind": "scenario_assumption",
+      "note": "OnlyID/level/star come from Guild index. NPC Card14 non-source fields are visibly assumed literal zeros; uid1..5 are synthetic; attack/hp copy raw template fields, not authenticated server Card14.",
+      "source_refs": [
+        {
+          "file": "models/guild-boss1101-recorded-inputs-20261101.json",
+          "bytes": 30971,
+          "sha256": "0b3c3e11d9822d7bc4ecbe17c035269de44084baab23552616cfea8b604a0750"
+        },
+        {
+          "file": "models/guild-boss1101-enemy-index-20261101.json",
+          "bytes": 31957,
+          "sha256": "1d0d79bf79931725abcd3cf9242ba95172ca70b2b2502a8257b5dd571984943a"
+        }
+      ]
+    },
+    "max_turns": {
+      "kind": "scenario_assumption",
+      "note": "Choose consumed80 native turns; not derived by multiplying Guild XML limitTurn; callback normal selector remains unclosed.",
+      "source_refs": [
+        {
+          "file": "models/guild-boss1101-recorded-inputs-20261101.json",
+          "bytes": 30971,
+          "sha256": "0b3c3e11d9822d7bc4ecbe17c035269de44084baab23552616cfea8b604a0750"
+        },
+        {
+          "file": "models/guild-boss1101-enemy-index-20261101.json",
+          "bytes": 31957,
+          "sha256": "1d0d79bf79931725abcd3cf9242ba95172ca70b2b2502a8257b5dd571984943a"
+        }
+      ]
+    },
+    "rng": {
+      "kind": "scenario_assumption",
+      "note": "Choose the saved256 battle bytes as a deterministic scenario tape; not a new server RNG or its seed/distribution.",
+      "source_refs": [
+        {
+          "file": "models/guild-boss1101-recorded-inputs-20261101.json",
+          "bytes": 30971,
+          "sha256": "0b3c3e11d9822d7bc4ecbe17c035269de44084baab23552616cfea8b604a0750"
+        },
+        {
+          "file": "models/guild-boss1101-enemy-index-20261101.json",
+          "bytes": 31957,
+          "sha256": "1d0d79bf79931725abcd3cf9242ba95172ca70b2b2502a8257b5dd571984943a"
+        }
+      ]
+    },
+    "scoring": {
+      "kind": "scenario_assumption",
+      "note": "Client reported100damage/point only. Target scope, floor/aggregation and multiplier1 are alternative hypotheses, not calibrated server formula.",
+      "source_refs": [
+        {
+          "file": "models/guild-boss1101-recorded-inputs-20261101.json",
+          "bytes": 30971,
+          "sha256": "0b3c3e11d9822d7bc4ecbe17c035269de44084baab23552616cfea8b604a0750"
+        },
+        {
+          "file": "models/guild-boss1101-enemy-index-20261101.json",
+          "bytes": 31957,
+          "sha256": "1d0d79bf79931725abcd3cf9242ba95172ca70b2b2502a8257b5dd571984943a"
+        }
+      ]
+    },
+    "tuple": {
+      "kind": "scenario_assumption",
+      "note": "Explicit today1101/source-inferred case tuple0/T131274920/third500M; not RPC authentication.",
+      "source_refs": [
+        {
+          "file": "models/guild-boss1101-recorded-inputs-20261101.json",
+          "bytes": 30971,
+          "sha256": "0b3c3e11d9822d7bc4ecbe17c035269de44084baab23552616cfea8b604a0750"
+        },
+        {
+          "file": "models/guild-boss1101-enemy-index-20261101.json",
+          "bytes": 31957,
+          "sha256": "1d0d79bf79931725abcd3cf9242ba95172ca70b2b2502a8257b5dd571984943a"
+        }
+      ]
+    }
+  },
+  "scoring_hypotheses": [
+    {
+      "label": "primary-gross-floor",
+      "damage_per_point": 100,
+      "rounding": "floor_total",
+      "targets": "primary",
+      "amount_basis": "gross_hp_debits",
+      "bonus_multiplier": 1
+    },
+    {
+      "label": "all-cards-gross-floor",
+      "damage_per_point": 100,
+      "rounding": "floor_total",
+      "targets": "all_enemy_cards",
+      "amount_basis": "gross_hp_debits",
+      "bonus_multiplier": 1
+    },
+    {
+      "label": "all-including-wall-gross-floor",
+      "damage_per_point": 100,
+      "rounding": "floor_total",
+      "targets": "all_enemy_including_wall",
+      "amount_basis": "gross_hp_debits",
+      "bonus_multiplier": 1
+    },
+    {
+      "label": "all-request-floor-each-call",
+      "damage_per_point": 100,
+      "rounding": "floor_each_call",
+      "targets": "all_enemy_including_wall",
+      "amount_basis": "nonnegative_requests",
+      "bonus_multiplier": 1
+    }
+  ],
+  "constraints": {
+    "cost_cap": 166,
+    "max_lineup_size": 6
+  },
+  "server_legality": null,
+  "server_score_formula": null,
+  "bonus_eligibility_count_aggregation_rounding": null,
+  "recorded_profile_is_posthoc_training": false
+}

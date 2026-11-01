@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "recorded_guild_calibration_scenario",
+  "source_ref": {
+    "file": "models/guild-boss1101-recorded-inputs-20261101.json",
+    "bytes": 30971,
+    "sha256": "0b3c3e11d9822d7bc4ecbe17c035269de44084baab23552616cfea8b604a0750"
+  },
+  "scoring": [
+    {
+      "label": "primary-gross-floor",
+      "damage_per_point": 100,
+      "rounding": "floor_total",
+      "targets": "primary",
+      "amount_basis": "gross_hp_debits",
+      "bonus_multiplier": 1
+    },
+    {
+      "label": "all-cards-gross-floor",
+      "damage_per_point": 100,
+      "rounding": "floor_total",
+      "targets": "all_enemy_cards",
+      "amount_basis": "gross_hp_debits",
+      "bonus_multiplier": 1
+    },
+    {
+      "label": "all-including-wall-gross-floor",
+      "damage_per_point": 100,
+      "rounding": "floor_total",
+      "targets": "all_enemy_including_wall",
+      "amount_basis": "gross_hp_debits",
+      "bonus_multiplier": 1
+    },
+    {
+      "label": "all-request-floor-each-call",
+      "damage_per_point": 100,
+      "rounding": "floor_each_call",
+      "targets": "all_enemy_including_wall",
+      "amount_basis": "nonnegative_requests",
+      "bonus_multiplier": 1
+    }
+  ],
+  "budgets": {
+    "wall_seconds": 600,
+    "microsteps": 20000,
+    "events": 200000,
+    "checkpoint_replays": 1
+  }
+}

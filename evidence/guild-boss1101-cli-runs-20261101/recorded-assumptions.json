@@ -1,0 +1,44 @@
+{
+  "kind": "Guild1101_explicit_scenario_assumptions",
+  "control_profile": "recorded_manual5-2-3_then_recorded_Auto",
+  "attribution": null,
+  "scoring_hypotheses": [
+    {
+      "label": "primary-gross-floor",
+      "damage_per_point": 100,
+      "rounding": "floor_total",
+      "targets": "primary",
+      "amount_basis": "gross_hp_debits",
+      "bonus_multiplier": 1
+    },
+    {
+      "label": "all-cards-gross-floor",
+      "damage_per_point": 100,
+      "rounding": "floor_total",
+      "targets": "all_enemy_cards",
+      "amount_basis": "gross_hp_debits",
+      "bonus_multiplier": 1
+    },
+    {
+      "label": "all-including-wall-gross-floor",
+      "damage_per_point": 100,
+      "rounding": "floor_total",
+      "targets": "all_enemy_including_wall",
+      "amount_basis": "gross_hp_debits",
+      "bonus_multiplier": 1
+    },
+    {
+      "label": "all-request-floor-each-call",
+      "damage_per_point": 100,
+      "rounding": "floor_each_call",
+      "targets": "all_enemy_including_wall",
+      "amount_basis": "nonnegative_requests",
+      "bonus_multiplier": 1
+    }
+  ],
+  "constraints": null,
+  "server_legality": null,
+  "server_score_formula": null,
+  "bonus_eligibility_count_aggregation_rounding": null,
+  "recorded_profile_is_posthoc_training": true
+}

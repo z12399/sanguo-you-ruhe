@@ -1,0 +1,1169 @@
+{
+  "kind": "GuildBoss_all_rotation_enemy_priority_index_source_only",
+  "date": "2026-11-01",
+  "sources": [
+    {
+      "file": "evidence/client-resources/boss-google-0.43.3/assets/config/GuildBossLevelInfo.xml",
+      "bytes": 4552,
+      "sha256": "ff249a6094849f2caa064804b84c8ade26d01249a97d9be4a2340623f9d37a22"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+      "bytes": 487862,
+      "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+      "bytes": 1584964,
+      "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9"
+    },
+    {
+      "file": "evidence/native-mechanics-complete-0433-20261031.json",
+      "bytes": 423697,
+      "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+    }
+  ],
+  "GuildBoss_namespace": "UI軍團邪神/mode8; do not confuse GuildInstance mode10 IDs1100..1105",
+  "rotations": [
+    {
+      "starttime": "132",
+      "endtime": "143",
+      "reborn": "10",
+      "bossid": "1100"
+    },
+    {
+      "starttime": "156",
+      "endtime": "167",
+      "reborn": "10",
+      "bossid": "1101"
+    }
+  ],
+  "event_raw": {
+    "maxfight": "10",
+    "name": "军团邪神活动",
+    "type": "guildboss",
+    "starttime": "0",
+    "endtime": "166",
+    "eventdesc": "每轮军团成员有10次挑战机会，每对邪神造成100点伤害获得1分。根据军团所有成员积分总和计算排名，按名次对军团全体成员发放奖励！",
+    "weekdesc": "每天23点结算奖励！"
+  },
+  "day_hour_interpretation": "Raw132..143/156..167 preserved; calendar weekday/timezone/native hour origin not newly validated here",
+  "scenarios": [
+    {
+      "namespace": "GuildBossLevelInfo",
+      "boss_info_raw": {
+        "id": "1100",
+        "name": "董白",
+        "limitTurn": "40",
+        "baseHP": "500000000",
+        "bossPos": "0",
+        "effectParam": "3"
+      },
+      "special_force_raw": [
+        {
+          "id": "0"
+        },
+        {
+          "id": "2"
+        }
+      ],
+      "battle_raw": {
+        "name": "邪*董白",
+        "icon": "585",
+        "level": "80",
+        "HP": "500000000",
+        "StrategyID": "1",
+        "StrategyLevel": "60",
+        "AI": "7",
+        "effectParam": "3"
+      },
+      "slots": [
+        {
+          "slot": 0,
+          "role": "primary",
+          "raw_descriptor": {
+            "id": "585",
+            "level": "80",
+            "star": "5"
+          },
+          "template_ref": 585,
+          "skills": [
+            {
+              "skill_id": 7024,
+              "prototype": 64,
+              "priority_from_ctor": 0
+            },
+            {
+              "skill_id": 7025,
+              "prototype": 12,
+              "priority_from_ctor": 0
+            },
+            {
+              "skill_id": 7027,
+              "prototype": 92,
+              "priority_from_ctor": 0
+            },
+            {
+              "skill_id": 2499,
+              "prototype": 205,
+              "priority_from_ctor": 100
+            },
+            {
+              "skill_id": 7040,
+              "prototype": 235,
+              "priority_from_ctor": 200
+            },
+            {
+              "skill_id": 1003,
+              "prototype": 340,
+              "priority_from_ctor": 0
+            },
+            {
+              "skill_id": 7013,
+              "prototype": 342,
+              "priority_from_ctor": 0
+            }
+          ]
+        }
+      ],
+      "final_card_producer_closed": false,
+      "parameterized_offline_candidate": true
+    },
+    {
+      "namespace": "GuildBossLevelInfo",
+      "boss_info_raw": {
+        "id": "1101",
+        "name": "张辽",
+        "limitTurn": "40",
+        "baseHP": "500000000",
+        "bossPos": "0",
+        "effectParam": "3"
+      },
+      "special_force_raw": [
+        {
+          "id": "1"
+        },
+        {
+          "id": "3"
+        }
+      ],
+      "battle_raw": {
+        "name": "邪*张辽",
+        "icon": "586",
+        "level": "80",
+        "HP": "500000000",
+        "StrategyID": "5",
+        "StrategyLevel": "60",
+        "AI": "7",
+        "effectParam": "3"
+      },
+      "slots": [
+        {
+          "slot": 0,
+          "role": "primary",
+          "raw_descriptor": {
+            "id": "586",
+            "level": "80",
+            "star": "5"
+          },
+          "template_ref": 586,
+          "skills": [
+            {
+              "skill_id": 7029,
+              "prototype": 204,
+              "priority_from_ctor": 100
+            },
+            {
+              "skill_id": 7026,
+              "prototype": 341,
+              "priority_from_ctor": 0
+            },
+            {
+              "skill_id": 7028,
+              "prototype": 63,
+              "priority_from_ctor": 0
+            },
+            {
+              "skill_id": 2200,
+              "prototype": 240,
+              "priority_from_ctor": 200
+            },
+            {
+              "skill_id": 1003,
+              "prototype": 340,
+              "priority_from_ctor": 0
+            },
+            {
+              "skill_id": 7013,
+              "prototype": 342,
+              "priority_from_ctor": 0
+            }
+          ]
+        },
+        {
+          "slot": 1,
+          "role": "add",
+          "raw_descriptor": {
+            "id": "587",
+            "level": "80",
+            "star": "3"
+          },
+          "template_ref": 587,
+          "skills": [
+            {
+              "skill_id": 945,
+              "prototype": 4,
+              "priority_from_ctor": 0
+            },
+            {
+              "skill_id": 2207,
+              "prototype": 340,
+              "priority_from_ctor": 0
+            },
+            {
+              "skill_id": 2200,
+              "prototype": 240,
+              "priority_from_ctor": 200
+            },
+            {
+              "skill_id": 7023,
+              "prototype": 221,
+              "priority_from_ctor": 0
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "role": "add",
+          "raw_descriptor": {
+            "id": "587",
+            "level": "80",
+            "star": "3"
+          },
+          "template_ref": 587,
+          "skills": [
+            {
+              "skill_id": 945,
+              "prototype": 4,
+              "priority_from_ctor": 0
+            },
+            {
+              "skill_id": 2207,
+              "prototype": 340,
+              "priority_from_ctor": 0
+            },
+            {
+              "skill_id": 2200,
+              "prototype": 240,
+              "priority_from_ctor": 200
+            },
+            {
+              "skill_id": 7023,
+              "prototype": 221,
+              "priority_from_ctor": 0
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "role": "add",
+          "raw_descriptor": {
+            "id": "587",
+            "level": "80",
+            "star": "3"
+          },
+          "template_ref": 587,
+          "skills": [
+            {
+              "skill_id": 945,
+              "prototype": 4,
+              "priority_from_ctor": 0
+            },
+            {
+              "skill_id": 2207,
+              "prototype": 340,
+              "priority_from_ctor": 0
+            },
+            {
+              "skill_id": 2200,
+              "prototype": 240,
+              "priority_from_ctor": 200
+            },
+            {
+              "skill_id": 7023,
+              "prototype": 221,
+              "priority_from_ctor": 0
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "role": "add",
+          "raw_descriptor": {
+            "id": "587",
+            "level": "80",
+            "star": "3"
+          },
+          "template_ref": 587,
+          "skills": [
+            {
+              "skill_id": 945,
+              "prototype": 4,
+              "priority_from_ctor": 0
+            },
+            {
+              "skill_id": 2207,
+              "prototype": 340,
+              "priority_from_ctor": 0
+            },
+            {
+              "skill_id": 2200,
+              "prototype": 240,
+              "priority_from_ctor": 200
+            },
+            {
+              "skill_id": 7023,
+              "prototype": 221,
+              "priority_from_ctor": 0
+            }
+          ]
+        }
+      ],
+      "final_card_producer_closed": false,
+      "parameterized_offline_candidate": true
+    }
+  ],
+  "enemy_cards": {
+    "585": {
+      "raw_template": {
+        "ID": "585",
+        "picID": "",
+        "SpineId": "",
+        "Name": "邪*董白",
+        "shili": "3",
+        "Prefession": "2",
+        "Female": "1",
+        "Rare": "4",
+        "maxstar": "5",
+        "AT": "1500",
+        "HP": "500000000",
+        "APL": "0",
+        "HPL": "0",
+        "Pre": "5",
+        "cost": "30",
+        "exp": "0",
+        "growexp": "2",
+        "gold": "0",
+        "type": "3",
+        "desc": "想要让你的军团扬名立万，那就来挑战她吧！（别用女卡来尝试她的铁拳）"
+      },
+      "requested_star": 5,
+      "config_birth_skill_order": [
+        {
+          "skill_id": 7024,
+          "prototype": 64,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 7025,
+          "prototype": 12,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 7027,
+          "prototype": 92,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 2499,
+          "prototype": 205,
+          "priority_from_ctor": 100
+        },
+        {
+          "skill_id": 7040,
+          "prototype": 235,
+          "priority_from_ctor": 200
+        },
+        {
+          "skill_id": 1003,
+          "prototype": 340,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 7013,
+          "prototype": 342,
+          "priority_from_ctor": 0
+        }
+      ],
+      "expected_nonnull_Nle30_stable_priority_order": [
+        {
+          "skill_id": 7024,
+          "prototype": 64,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 7025,
+          "prototype": 12,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 7027,
+          "prototype": 92,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 1003,
+          "prototype": 340,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 7013,
+          "prototype": 342,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 2499,
+          "prototype": 205,
+          "priority_from_ctor": 100
+        },
+        {
+          "skill_id": 7040,
+          "prototype": 235,
+          "priority_from_ctor": 200
+        }
+      ],
+      "whole_effects_not_accepted_by_factory_only": true,
+      "final_server_Card14": null
+    },
+    "586": {
+      "raw_template": {
+        "ID": "586",
+        "picID": "",
+        "SpineId": "",
+        "Name": "邪*张辽",
+        "shili": "0",
+        "Prefession": "2",
+        "Female": "",
+        "Rare": "4",
+        "maxstar": "5",
+        "AT": "1000",
+        "HP": "500000000",
+        "APL": "0",
+        "HPL": "0",
+        "Pre": "5",
+        "cost": "30",
+        "exp": "0",
+        "growexp": "2",
+        "gold": "0",
+        "type": "3",
+        "desc": "想要让你的军团扬名立万，那就来挑战他吧！（注意别死人哦，他会爆发的！）"
+      },
+      "requested_star": 5,
+      "config_birth_skill_order": [
+        {
+          "skill_id": 7029,
+          "prototype": 204,
+          "priority_from_ctor": 100
+        },
+        {
+          "skill_id": 7026,
+          "prototype": 341,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 7028,
+          "prototype": 63,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 2200,
+          "prototype": 240,
+          "priority_from_ctor": 200
+        },
+        {
+          "skill_id": 1003,
+          "prototype": 340,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 7013,
+          "prototype": 342,
+          "priority_from_ctor": 0
+        }
+      ],
+      "expected_nonnull_Nle30_stable_priority_order": [
+        {
+          "skill_id": 7026,
+          "prototype": 341,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 7028,
+          "prototype": 63,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 1003,
+          "prototype": 340,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 7013,
+          "prototype": 342,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 7029,
+          "prototype": 204,
+          "priority_from_ctor": 100
+        },
+        {
+          "skill_id": 2200,
+          "prototype": 240,
+          "priority_from_ctor": 200
+        }
+      ],
+      "whole_effects_not_accepted_by_factory_only": true,
+      "final_server_Card14": null
+    },
+    "587": {
+      "raw_template": {
+        "ID": "587",
+        "picID": "216",
+        "SpineId": "",
+        "Name": "虎豹骑",
+        "shili": "0",
+        "Prefession": "2",
+        "Female": "",
+        "Rare": "2",
+        "maxstar": "3",
+        "AT": "400",
+        "HP": "300000",
+        "APL": "0",
+        "HPL": "0",
+        "Pre": "3",
+        "cost": "30",
+        "exp": "0",
+        "growexp": "2",
+        "gold": "0",
+        "type": "3",
+        "desc": "曹土豪嫡系打手，均由武力值爆表的的城管精英队员高强度训练而成，负责扫荡商业竞争对手所有的门面店铺。"
+      },
+      "requested_star": 3,
+      "config_birth_skill_order": [
+        {
+          "skill_id": 945,
+          "prototype": 4,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 2207,
+          "prototype": 340,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 2200,
+          "prototype": 240,
+          "priority_from_ctor": 200
+        },
+        {
+          "skill_id": 7023,
+          "prototype": 221,
+          "priority_from_ctor": 0
+        }
+      ],
+      "expected_nonnull_Nle30_stable_priority_order": [
+        {
+          "skill_id": 945,
+          "prototype": 4,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 2207,
+          "prototype": 340,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 7023,
+          "prototype": 221,
+          "priority_from_ctor": 0
+        },
+        {
+          "skill_id": 2200,
+          "prototype": 240,
+          "priority_from_ctor": 200
+        }
+      ],
+      "whole_effects_not_accepted_by_factory_only": true,
+      "final_server_Card14": null
+    }
+  },
+  "skills": {
+    "7024": {
+      "skill_id": 7024,
+      "prototype": 64,
+      "raw": {
+        "ID": "7024",
+        "Name": "化身",
+        "Description": "[ {cg color='073213012'}主动{/cg} ]复制正对武将的攻击（属性高于自身）",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "化身",
+        "Prototype": "64"
+      },
+      "ordered_params": [
+        {
+          "tag": "param1",
+          "Value": "100"
+        },
+        {
+          "tag": "param2",
+          "Value": "0"
+        },
+        {
+          "tag": "param3",
+          "Value": "99999"
+        },
+        {
+          "tag": "param4",
+          "Value": "0"
+        }
+      ],
+      "original_class": "ActiveSkillCopyAttribute",
+      "source_priority": 0,
+      "source_magic": 1,
+      "source_trigger_type": null,
+      "classification_status": "constructor_metadata_projection_not_full_effect_spec",
+      "source_class_record_in": {
+        "file": "evidence/native-mechanics-complete-0433-20261031.json",
+        "bytes": 423697,
+        "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+      }
+    },
+    "7025": {
+      "skill_id": 7025,
+      "prototype": 12,
+      "raw": {
+        "ID": "7025",
+        "Name": "怒击",
+        "Description": "[ {cg color='073213012'}主动{/cg} ]对正对的敌人造成{cg color='253237012'}50%{/cg}生命上限真实伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "64",
+        "EffectA": "",
+        "NE": "怒击",
+        "Prototype": "12"
+      },
+      "ordered_params": [
+        {
+          "tag": "param1",
+          "Value": "50"
+        },
+        {
+          "tag": "param2",
+          "Value": "0"
+        },
+        {
+          "tag": "param3",
+          "Value": "1"
+        },
+        {
+          "tag": "param4",
+          "Value": "1"
+        },
+        {
+          "tag": "param5",
+          "Value": "0"
+        },
+        {
+          "tag": "param6",
+          "Value": "0"
+        },
+        {
+          "tag": "param7",
+          "Value": "100"
+        }
+      ],
+      "original_class": "ActiveSkillDivineDamage",
+      "source_priority": 0,
+      "source_magic": 1,
+      "source_trigger_type": null,
+      "classification_status": "constructor_metadata_projection_not_full_effect_spec",
+      "source_class_record_in": {
+        "file": "evidence/native-mechanics-complete-0433-20261031.json",
+        "bytes": 423697,
+        "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+      }
+    },
+    "7027": {
+      "skill_id": 7027,
+      "prototype": 92,
+      "raw": {
+        "ID": "7027",
+        "Name": "骄矜",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]攻击女性卡牌时，攻击力增加{cg color='253237012'}100%{/cg}",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "骄矜",
+        "Prototype": "92"
+      },
+      "ordered_params": [
+        {
+          "tag": "param1",
+          "Value": "100"
+        },
+        {
+          "tag": "param2",
+          "Value": "1"
+        },
+        {
+          "tag": "param3",
+          "Value": "1"
+        },
+        {
+          "tag": "param4",
+          "Value": "1"
+        }
+      ],
+      "original_class": "ActiveSkillCriticalByMale",
+      "source_priority": 0,
+      "source_magic": 0,
+      "source_trigger_type": null,
+      "classification_status": "constructor_metadata_projection_not_full_effect_spec",
+      "source_class_record_in": {
+        "file": "evidence/native-mechanics-complete-0433-20261031.json",
+        "bytes": 423697,
+        "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+      }
+    },
+    "2499": {
+      "skill_id": 2499,
+      "prototype": 205,
+      "raw": {
+        "ID": "2499",
+        "Name": "道心",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]反弹{cg color='253237012'}100%{/cg}物理伤害；额外受到{cg color='253237012'}200%{/cg}法术伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "道心",
+        "Prototype": "205"
+      },
+      "ordered_params": [
+        {
+          "tag": "param1",
+          "Value": "100"
+        },
+        {
+          "tag": "param2",
+          "Value": "100"
+        },
+        {
+          "tag": "param3",
+          "Value": "1"
+        },
+        {
+          "tag": "param4",
+          "Value": "2"
+        }
+      ],
+      "original_class": "PassiveSkillRevengeReflect",
+      "source_priority": 100,
+      "source_magic": 0,
+      "source_trigger_type": 3,
+      "classification_status": "constructor_metadata_projection_not_full_effect_spec",
+      "source_class_record_in": {
+        "file": "evidence/native-mechanics-complete-0433-20261031.json",
+        "bytes": 423697,
+        "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+      }
+    },
+    "7040": {
+      "skill_id": 7040,
+      "prototype": 235,
+      "raw": {
+        "ID": "7040",
+        "Name": "",
+        "Description": "",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "",
+        "Prototype": "235"
+      },
+      "ordered_params": [
+        {
+          "tag": "param1",
+          "Value": "200"
+        },
+        {
+          "tag": "param2",
+          "Value": "2"
+        }
+      ],
+      "original_class": "PassiveSkillIncreaseMagicDamage",
+      "source_priority": 200,
+      "source_magic": 0,
+      "source_trigger_type": 12,
+      "classification_status": "constructor_metadata_projection_not_full_effect_spec",
+      "source_class_record_in": {
+        "file": "evidence/native-mechanics-complete-0433-20261031.json",
+        "bytes": 423697,
+        "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+      }
+    },
+    "1003": {
+      "skill_id": 1003,
+      "prototype": 340,
+      "raw": {
+        "ID": "1003",
+        "Name": "魔躯",
+        "Description": "[ {cg color='108233255'}特殊{/cg} ]受到百分比伤害时最多扣除生命={cg color='253237012'}70{/cg}*百分比系数，并抵抗{cg color='253237012'}昏迷、斩杀、送还、吞噬、沉默{/cg}类效果",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "魔躯",
+        "Prototype": "340"
+      },
+      "ordered_params": [
+        {
+          "tag": "param1",
+          "Value": "7000"
+        }
+      ],
+      "original_class": "PassiveSkillPercentDefence",
+      "source_priority": 0,
+      "source_magic": 0,
+      "source_trigger_type": 0,
+      "classification_status": "constructor_metadata_projection_not_full_effect_spec",
+      "source_class_record_in": {
+        "file": "evidence/native-mechanics-complete-0433-20261031.json",
+        "bytes": 423697,
+        "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+      }
+    },
+    "7013": {
+      "skill_id": 7013,
+      "prototype": 342,
+      "raw": {
+        "ID": "7013",
+        "Name": "顽守",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]在场时代替城墙承受伤害，并使伤害降低{cg color='253237012'}90%{/cg}",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "顽守",
+        "Prototype": "342"
+      },
+      "ordered_params": [
+        {
+          "tag": "param1",
+          "Value": "100"
+        },
+        {
+          "tag": "param2",
+          "Value": "90"
+        }
+      ],
+      "original_class": "PassiveSkillWallCover",
+      "source_priority": 0,
+      "source_magic": 0,
+      "source_trigger_type": 17,
+      "classification_status": "constructor_metadata_projection_not_full_effect_spec",
+      "source_class_record_in": {
+        "file": "evidence/native-mechanics-complete-0433-20261031.json",
+        "bytes": 423697,
+        "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+      }
+    },
+    "7029": {
+      "skill_id": 7029,
+      "prototype": 204,
+      "raw": {
+        "ID": "7029",
+        "Name": "獠牙",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]被物理攻击时反击{cg color='253237012'}50%{/cg}自身攻击真实伤害（昏迷和缴械时无法触发）",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "獠牙",
+        "Prototype": "204"
+      },
+      "ordered_params": [
+        {
+          "tag": "param1",
+          "Value": "100"
+        },
+        {
+          "tag": "param2",
+          "Value": "50"
+        },
+        {
+          "tag": "param3",
+          "Value": "2"
+        }
+      ],
+      "original_class": "PassiveSkillRevengeCounter",
+      "source_priority": 100,
+      "source_magic": 0,
+      "source_trigger_type": 3,
+      "classification_status": "constructor_metadata_projection_not_full_effect_spec",
+      "source_class_record_in": {
+        "file": "evidence/native-mechanics-complete-0433-20261031.json",
+        "bytes": 423697,
+        "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+      }
+    },
+    "7026": {
+      "skill_id": 7026,
+      "prototype": 341,
+      "raw": {
+        "ID": "7026",
+        "Name": "噬魂",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]每当有敌人阵亡时，自身增加攻击力{cg color='253237012'}10000{/cg}点",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "70",
+        "EffectA": "",
+        "NE": "噬魂",
+        "Prototype": "341"
+      },
+      "ordered_params": [
+        {
+          "tag": "param1",
+          "Value": "10000"
+        },
+        {
+          "tag": "param2",
+          "Value": "0"
+        },
+        {
+          "tag": "param3",
+          "Value": "0"
+        }
+      ],
+      "original_class": "PassiveSkillPowerupDie",
+      "source_priority": 0,
+      "source_magic": 0,
+      "source_trigger_type": 16,
+      "classification_status": "constructor_metadata_projection_not_full_effect_spec",
+      "source_class_record_in": {
+        "file": "evidence/native-mechanics-complete-0433-20261031.json",
+        "bytes": 423697,
+        "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+      }
+    },
+    "7028": {
+      "skill_id": 7028,
+      "prototype": 63,
+      "raw": {
+        "ID": "7028",
+        "Name": "缓步",
+        "Description": "[ {cg color='073213012'}主动{/cg} ]敌方准备区最快上场的敌人减速{cg color='253237012'}5回合{/cg}",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "缓步",
+        "Prototype": "63"
+      },
+      "ordered_params": [
+        {
+          "tag": "param1",
+          "Value": "100"
+        },
+        {
+          "tag": "param2",
+          "Value": "5"
+        },
+        {
+          "tag": "param3",
+          "Value": "0"
+        }
+      ],
+      "original_class": "ActiveSkillCdIncrease",
+      "source_priority": 0,
+      "source_magic": 1,
+      "source_trigger_type": null,
+      "classification_status": "constructor_metadata_projection_not_full_effect_spec",
+      "source_class_record_in": {
+        "file": "evidence/native-mechanics-complete-0433-20261031.json",
+        "bytes": 423697,
+        "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+      }
+    },
+    "2200": {
+      "skill_id": 2200,
+      "prototype": 240,
+      "raw": {
+        "ID": "2200",
+        "Name": "豪气",
+        "Description": "[ {cg color='108233255'}特殊{/cg} ]抵抗{cg color='253237012'}持续掉血和斩杀、送还、减攻、缓步、吞噬、沉默、昏迷、封印、缴械{/cg}类技能（镇魂、重伤效果除外）",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "豪气",
+        "Prototype": "240"
+      },
+      "ordered_params": [],
+      "original_class": "PassiveSkillAntiAfflictionMagic",
+      "source_priority": 200,
+      "source_magic": 0,
+      "source_trigger_type": 11,
+      "classification_status": "constructor_metadata_projection_not_full_effect_spec",
+      "source_class_record_in": {
+        "file": "evidence/native-mechanics-complete-0433-20261031.json",
+        "bytes": 423697,
+        "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+      }
+    },
+    "945": {
+      "skill_id": 945,
+      "prototype": 4,
+      "raw": {
+        "ID": "945",
+        "Name": "冲锋",
+        "Description": "[ {cg color='073213012'}降临{/cg} ]上场时对1个敌人造成{cg color='253237012'}1000{/cg}点法术伤害，并使其昏迷1回合",
+        "Summon": "1",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "冲锋",
+        "Prototype": "4"
+      },
+      "ordered_params": [
+        {
+          "tag": "param1",
+          "Value": "100"
+        },
+        {
+          "tag": "param2",
+          "Value": "1"
+        },
+        {
+          "tag": "param3",
+          "Value": "1"
+        },
+        {
+          "tag": "param4",
+          "Value": "1000"
+        },
+        {
+          "tag": "param5",
+          "Value": "0"
+        }
+      ],
+      "original_class": "ActiveSkillStun",
+      "source_priority": 0,
+      "source_magic": 1,
+      "source_trigger_type": null,
+      "classification_status": "constructor_metadata_projection_not_full_effect_spec",
+      "source_class_record_in": {
+        "file": "evidence/native-mechanics-complete-0433-20261031.json",
+        "bytes": 423697,
+        "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+      }
+    },
+    "2207": {
+      "skill_id": 2207,
+      "prototype": 340,
+      "raw": {
+        "ID": "2207",
+        "Name": "天罡",
+        "Description": "[ {cg color='108233255'}特殊{/cg} ]受到百分比伤害时最多扣除生命={cg color='253237012'}20{/cg}*百分比系数，并抵抗{cg color='253237012'}昏迷、斩杀、送还、吞噬、沉默、缴械、封印{/cg}类效果",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "天罡",
+        "Prototype": "340"
+      },
+      "ordered_params": [
+        {
+          "tag": "param1",
+          "Value": "2000"
+        }
+      ],
+      "original_class": "PassiveSkillPercentDefence",
+      "source_priority": 0,
+      "source_magic": 0,
+      "source_trigger_type": 0,
+      "classification_status": "constructor_metadata_projection_not_full_effect_spec",
+      "source_class_record_in": {
+        "file": "evidence/native-mechanics-complete-0433-20261031.json",
+        "bytes": 423697,
+        "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+      }
+    },
+    "7023": {
+      "skill_id": 7023,
+      "prototype": 221,
+      "raw": {
+        "ID": "7023",
+        "Name": "分担",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]受到物理攻击时{cg color='253237012'}80%{/cg}伤害由其他队友分担",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "分担",
+        "Prototype": "221"
+      },
+      "ordered_params": [
+        {
+          "tag": "param1",
+          "Value": "80"
+        },
+        {
+          "tag": "param2",
+          "Value": "0"
+        }
+      ],
+      "original_class": "PassiveSkillCoverLink",
+      "source_priority": 0,
+      "source_magic": 0,
+      "source_trigger_type": 3,
+      "classification_status": "constructor_metadata_projection_not_full_effect_spec",
+      "source_class_record_in": {
+        "file": "evidence/native-mechanics-complete-0433-20261031.json",
+        "bytes": 423697,
+        "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+      }
+    }
+  },
+  "today_UI_candidate": {
+    "displayed": "張遼",
+    "candidate_GuildBossID": 1101,
+    "candidate_primary_CardID": 586,
+    "justification": "configuration name+既有UI/cache source, not active callback identity or finalserver input proof"
+  },
+  "formal_focus_acceptance": 0,
+  "formal_focus_denominator": 14,
+  "conditional_simulation_count_definition": "A rotation counts conditional-runnable only when every required scenario Card14/BP/override/initialization/tape/turn limit/strategy/control policy is explicitly provided with source or labelled synthetic assumptions; no Unknown default.",
+  "conditional_runnable_accepted_here": 0,
+  "new_VM_ELF_UI_Git_formal": 0
+}

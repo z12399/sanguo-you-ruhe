@@ -1,0 +1,64 @@
+"""Repository-contained, explicit portable source aliases; no ignored legacy IO."""
+from pathlib import Path
+
+
+def _repository():
+    for initial in [Path(__file__).resolve(),Path.cwd().resolve()]:
+        for p in [initial,*initial.parents]:
+            if (p/'pyproject.toml').is_file() and (p/'src/sanguo').is_dir():
+                return p
+    raise ValueError('run_inside_the_sanguo_repository')
+
+
+ROOT=_repository()
+PAYLOAD_ROOT=Path(__file__).resolve().parents[3]
+OWNED=set('''src/sanguo/guild_boss.py
+src/sanguo/_guild_boss/__init__.py
+src/sanguo/_guild_boss/context.py
+src/sanguo/_guild_boss/service.py
+src/sanguo/_guild_boss/report.py
+src/sanguo/_guild_boss/scenario.py
+src/sanguo/_guild_boss/io.py
+src/sanguo/_guild_boss/runtime.py
+src/sanguo/_guild_boss/runner.py
+src/sanguo/_guild_boss/observer.py
+src/sanguo/_guild_boss/metrics.py
+src/sanguo/_guild_boss/legacy_worker.py
+src/sanguo/_guild_boss/legacy_contracts.py
+src/sanguo/_guild_boss/legacy_safety.py
+models/guild-boss1101-cli-binding-v1.json
+models/guild-boss1101-enemy-index-20261101.json
+models/guild-boss1101-recorded-inputs-20261101.json
+models/guild-boss1101-scenario-example-v1.json
+models/guild-boss1101-recorded-scenario-v1.json
+models/guild-boss1101-score-hypotheses-v1.json'''.splitlines())
+
+
+def logical(name):
+    p=Path(name)
+    if p.is_absolute():
+        p=p.resolve()
+        if p.is_relative_to(PAYLOAD_ROOT):
+            label=p.relative_to(PAYLOAD_ROOT).as_posix()
+            if label in OWNED:return label
+        if p.is_relative_to(ROOT):return p.relative_to(ROOT).as_posix()
+        raise ValueError('source_must_be_inside_repository')
+    if '..' in p.parts:raise ValueError('parent_source_traversal_forbidden')
+    return p.as_posix()
+
+
+def locate(name):
+    label=logical(name)
+    base=PAYLOAD_ROOT if label in OWNED else ROOT
+    p=(base/label).resolve()
+    if not p.is_relative_to(ROOT):raise ValueError('source_symlink_or_path_escapes_repository')
+    return p
+
+
+def new_output(name):
+    p=Path(name)
+    p=(p if p.is_absolute()else ROOT/p).resolve()
+    root=(ROOT/'outputs').resolve()
+    if not p.is_relative_to(root)or p==root:raise ValueError('output_must_be_new_repository_outputs_child')
+    if p.exists():raise ValueError('output_directory_already_exists')
+    return p

@@ -1,5 +1,7 @@
 # 資料來源索引
 
+2026-11-01新增[正式今日1101離線指令](guild-boss1101-cli.md)：14正常module＋6小models，原生算法不重寫；兩profile完整raw與既有正式來源逐bytes相等，84來源／350條件實際＋49記錄實際／11可攜測試分域。v1舊import與兩次reviewer誤predicate全保留；CLI1／1獨立於B0／14／C10／125／A–H0／8，gross和server公式仍Unknown。
+
 2026-11-01新增[兩卡持有分支原生驗證](guild-boss1101-conditional-input.md)：120pins、7張完整初始卡、原Auto、main／CP各324exec，獨立590核對。新input不套舊23步停點；UI12牆0但仍有活卡，王體net4498，gross／server分數Unknown。root前授權host錯鍵與review001誤predicate原稿完整保存，未改source補過；條件後端1／1與正式CLI0／1分列。
 
 2026-11-01新增[今日1101九技與排程規格](guild-boss1101-mechanisms.md)及[原生基準／同輸入重播](guild-boss1101-native-baseline.md)：來源規格55＋14條、183源／119完整函式，與新main＋CP實際778exec各自分域。1519來源與422實際核對通過；84後端來源、兩完整raw、metrics及journal可逆保留，原host失敗不刪。王體net144051不是完整gross或積分公式；正式0／14與CLI0／1保持。

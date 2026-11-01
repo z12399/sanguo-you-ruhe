@@ -1,0 +1,161 @@
+{
+  "status": "native_terminal_and_CP_complete",
+  "result": {
+    "file": "outputs/guild1101-formal-cli-root-20261101/run-recorded001/native/result.public.json",
+    "bytes": 1063,
+    "sha256": "718fad01d7c763c7e866d540b67d78ec870bfbde5381c3f9a591709a8e34ccc8"
+  },
+  "metrics": {
+    "file": "outputs/guild1101-formal-cli-root-20261101/run-recorded001/native/metrics.public.json",
+    "bytes": 1781971,
+    "sha256": "5d0d298b5b20ae833cd68eee374e176db4c8b698ccfe66341390f9b44ac7171d"
+  },
+  "curve": {
+    "file": "outputs/guild1101-formal-cli-root-20261101/run-recorded001/curve.json",
+    "bytes": 7693,
+    "sha256": "c0202921859e6ac8e23557ddec43c90923e3d8091d81f3d72cad746804351a14"
+  },
+  "curve_csv": {
+    "file": "outputs/guild1101-formal-cli-root-20261101/run-recorded001/curve.csv",
+    "bytes": 1117,
+    "sha256": "23a6b8c1899b9cc78a70718c2be912ee11d73f0e2de25d04e44a65c84787477b"
+  },
+  "assumptions": {
+    "file": "outputs/guild1101-formal-cli-root-20261101/run-recorded001/assumptions.json",
+    "bytes": 1279,
+    "sha256": "1f96b687559544631bd3cc663a065974a1a823104e7f67d93e2675f544bdcb1c"
+  },
+  "whole_CP_observed_semantics_equal": true,
+  "certified_primary_gross": null,
+  "certified_all_enemy_gross": null,
+  "primary_known_quantities": {
+    "instances": [
+      "guest-card-0007"
+    ],
+    "incomplete_return_instances": [],
+    "incomplete_candidate_instances": [],
+    "base_calls": 67,
+    "nonnegative_requests": 144051,
+    "positive_native_returns": 144051,
+    "known_positive_native_return_lower_bound": 144051,
+    "settled_available_candidate_sum": 144051,
+    "known_settled_candidate_subtotal": 144051,
+    "gross_available_HP_damage": null,
+    "gross_raw_signed_damage": null
+  },
+  "interval_nets_not_damage": [
+    {
+      "instance": "guest-card-0007",
+      "role": "primary",
+      "initial_HP_signed": 500000000,
+      "terminal_last_observed_HP_signed": 131130869,
+      "raw_interval_net_HP_decrease_not_damage": 368869131,
+      "bounded_interval_net_HP_loss_not_damage": 368869131
+    },
+    {
+      "instance": "guest-card-0008",
+      "role": "add",
+      "initial_HP_signed": 300000,
+      "terminal_last_observed_HP_signed": 136559,
+      "raw_interval_net_HP_decrease_not_damage": 163441,
+      "bounded_interval_net_HP_loss_not_damage": 163441
+    },
+    {
+      "instance": "guest-card-0009",
+      "role": "add",
+      "initial_HP_signed": 300000,
+      "terminal_last_observed_HP_signed": 239994,
+      "raw_interval_net_HP_decrease_not_damage": 60006,
+      "bounded_interval_net_HP_loss_not_damage": 60006
+    },
+    {
+      "instance": "guest-card-0010",
+      "role": "add",
+      "initial_HP_signed": 300000,
+      "terminal_last_observed_HP_signed": 246900,
+      "raw_interval_net_HP_decrease_not_damage": 53100,
+      "bounded_interval_net_HP_loss_not_damage": 53100
+    },
+    {
+      "instance": "guest-card-0011",
+      "role": "add",
+      "initial_HP_signed": 300000,
+      "terminal_last_observed_HP_signed": 251092,
+      "raw_interval_net_HP_decrease_not_damage": 48908,
+      "bounded_interval_net_HP_loss_not_damage": 48908
+    }
+  ],
+  "conditional_score_hypotheses": [
+    {
+      "hypothesis": {
+        "label": "primary-gross-floor",
+        "damage_per_point": 100,
+        "rounding": "floor_total",
+        "targets": "primary",
+        "amount_basis": "gross_hp_debits",
+        "bonus_multiplier": 1
+      },
+      "amount": null,
+      "conditional_points": null,
+      "Unknown_reason": "certified_gross_not_yet_closed; do not substitute signed net or raw subtract stores",
+      "observed_points_for_comparison_only": null,
+      "calibration_residual_estimate_minus_observed": null,
+      "comparison_is_not_success_oracle": true,
+      "server_verified": false
+    },
+    {
+      "hypothesis": {
+        "label": "all-cards-gross-floor",
+        "damage_per_point": 100,
+        "rounding": "floor_total",
+        "targets": "all_enemy_cards",
+        "amount_basis": "gross_hp_debits",
+        "bonus_multiplier": 1
+      },
+      "amount": null,
+      "conditional_points": null,
+      "Unknown_reason": "certified_gross_not_yet_closed; do not substitute signed net or raw subtract stores",
+      "observed_points_for_comparison_only": null,
+      "calibration_residual_estimate_minus_observed": null,
+      "comparison_is_not_success_oracle": true,
+      "server_verified": false
+    },
+    {
+      "hypothesis": {
+        "label": "all-including-wall-gross-floor",
+        "damage_per_point": 100,
+        "rounding": "floor_total",
+        "targets": "all_enemy_including_wall",
+        "amount_basis": "gross_hp_debits",
+        "bonus_multiplier": 1
+      },
+      "amount": null,
+      "conditional_points": null,
+      "Unknown_reason": "certified_gross_not_yet_closed; do not substitute signed net or raw subtract stores",
+      "observed_points_for_comparison_only": null,
+      "calibration_residual_estimate_minus_observed": null,
+      "comparison_is_not_success_oracle": true,
+      "server_verified": false
+    },
+    {
+      "hypothesis": {
+        "label": "all-request-floor-each-call",
+        "damage_per_point": 100,
+        "rounding": "floor_each_call",
+        "targets": "all_enemy_including_wall",
+        "amount_basis": "nonnegative_requests",
+        "bonus_multiplier": 1
+      },
+      "amount": 514446,
+      "conditional_points": 5006,
+      "Unknown_reason": null,
+      "observed_points_for_comparison_only": null,
+      "calibration_residual_estimate_minus_observed": null,
+      "comparison_is_not_success_oracle": true,
+      "server_verified": false
+    }
+  ],
+  "server_score_formula": null,
+  "338_all_lineups_tested": false,
+  "no_new_live_game_actions": true
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "label": "primary-gross-floor",
+    "damage_per_point": 100,
+    "rounding": "floor_total",
+    "targets": "primary",
+    "amount_basis": "gross_hp_debits",
+    "bonus_multiplier": 1
+  },
+  {
+    "label": "all-cards-gross-floor",
+    "damage_per_point": 100,
+    "rounding": "floor_total",
+    "targets": "all_enemy_cards",
+    "amount_basis": "gross_hp_debits",
+    "bonus_multiplier": 1
+  },
+  {
+    "label": "all-including-wall-gross-floor",
+    "damage_per_point": 100,
+    "rounding": "floor_total",
+    "targets": "all_enemy_including_wall",
+    "amount_basis": "gross_hp_debits",
+    "bonus_multiplier": 1
+  },
+  {
+    "label": "all-request-floor-each-call",
+    "damage_per_point": 100,
+    "rounding": "floor_each_call",
+    "targets": "all_enemy_including_wall",
+    "amount_basis": "nonnegative_requests",
+    "bonus_multiplier": 1
+  }
+]

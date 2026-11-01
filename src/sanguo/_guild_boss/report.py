@@ -1,0 +1,61 @@
+"""Project saved settled metrics; no new damage formula and no certified gross."""
+import csv
+import gzip
+import io as stringio
+import json
+from .runtime import save_new,ref
+
+
+def project_curve(metrics,state):
+    primary=[name for name,row in state['registry'].items()if row['role']=='primary']
+    if len(primary)!=1:raise ValueError('one_original_primary_instance_required')
+    snapshots={row['UI_round']:row for row in state['curve']}
+    known_returns={}
+    for pair in metrics['API_pairs']:
+        if pair['api']=='receiveDamage'and pair['target_role']=='primary'and pair['native_return_signed32']is not None:
+            ui=pair['UI_round'];known_returns[ui]=known_returns.get(ui,0)+max(0,pair['native_return_signed32'])
+    cumulative=0;rows=[]
+    for row in metrics['UI_curve_candidates']:
+        ui=row['UI_round'];cumulative+=known_returns.get(ui,0)
+        observed=snapshots.get(ui)
+        card=next((c for c in observed['cards']if c and c['instance']==primary[0]),None)if observed else None
+        hp=card.get('hp')if card and not card.get('allocation_freed')else None
+        rows.append({'UI_round':ui,'original_primary_instance':primary[0],
+            'known_settled_candidate_increment':row['settled_available_loss_candidates_by_role'].get('primary',0),
+            'known_settled_candidate_cumulative':row['candidate_cumulative_by_role'].get('primary',0),
+            'known_positive_native_return_lower_bound_cumulative':cumulative,
+            'last_recorded_primary_HP_in_UI_round':hp,
+            'observed_primary_base_API_candidates_complete':None if 'primary'not in metrics['by_role']else not metrics['by_role']['primary']['incomplete_candidate_instances'],
+            'certified_gross':None,'server_score':None})
+    return rows
+
+
+def publish(out,request):
+    result=json.loads((out/'native/result.public.json').read_bytes())
+    metrics=json.loads((out/'native/metrics.public.json').read_bytes())
+    with gzip.open(out/'native/main.raw.json.gz','rb')as f:main=json.load(f)
+    curve=project_curve(metrics,main['readonly_observer'])
+    save_new(out/'curve.json',{'kind':'original_primary_known_candidate_curve_not_certified_gross','rows':curve,
+        'limits':['Known candidate subtotal is not certified gross; incomplete contributions remain Unknown.',
+            'HP is the last saved snapshot in that UI round, not independently verified round-end state.',
+            'Setup clamp/terminal copy are not damage; use original raw events for exact event timing.']})
+    stream=stringio.StringIO(newline='');writer=csv.DictWriter(stream,fieldnames=list(curve[0])if curve else ['UI_round']);writer.writeheader();writer.writerows(curve)
+    with(out/'curve.csv').open('x',encoding='utf-8',newline='')as f:f.write(stream.getvalue())
+    assumptions={'kind':'Guild1101_explicit_scenario_assumptions','control_profile':request['control_profile'],
+        'attribution':request.get('attribution'),'scoring_hypotheses':request['scoring_assumption'],
+        'constraints':request.get('constraints'),'server_legality':None,'server_score_formula':None,
+        'bonus_eligibility_count_aggregation_rounding':None,
+        'recorded_profile_is_posthoc_training':request['kind']=='recorded_Guild1101_calibration_request_draft'}
+    save_new(out/'assumptions.json',assumptions)
+    summary={'status':'native_terminal_and_CP_complete','result':ref(out/'native/result.public.json'),
+        'metrics':ref(out/'native/metrics.public.json'),'curve':ref(out/'curve.json'),
+        'curve_csv':ref(out/'curve.csv'),'assumptions':ref(out/'assumptions.json'),
+        'whole_CP_observed_semantics_equal':result['whole_checkpoint_replay_observed_semantics_equal'],
+        'certified_primary_gross':metrics['original_primary_gross_available_HP_damage'],
+        'certified_all_enemy_gross':metrics['all_enemy_gross_available_HP_damage'],
+        'primary_known_quantities':metrics['by_role'].get('primary'),
+        'interval_nets_not_damage':metrics['interval_nets_not_damage'],
+        'conditional_score_hypotheses':metrics['conditional_score_hypotheses'],
+        'server_score_formula':None,'338_all_lineups_tested':False,'no_new_live_game_actions':True}
+    save_new(out/'summary.json',summary)
+    return summary
