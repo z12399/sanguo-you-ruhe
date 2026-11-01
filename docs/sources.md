@@ -258,3 +258,9 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 [入口與限制](native-story-pilot-rule.md)、[機器binding](../models/story-pilot-rule-0433-v1.json)及[完整期待](../models/story-pilot-heldout-expectations-20261101-v1.json)分開原始來源時期與正式locator。初始Replay／context／Battle與7卡39技能rawcountry補讀均保存匿名projection；不是raw server packet或原live64完整相等。原生003 main／整份config CP各init＋1step的保存結果經[實際結果獨立審核](../evidence/story-pilot-20261101/independent-native-training-result003-review.json)，不是拿readiness代替結果peer。
 
 002原flag失敗、003metadata歸屬修正與全部原程式／預註冊／舊pending文字以[歷史epochs](../evidence/story-pilot-20261101/program-sources-original-epochs.json)保留，不回寫或換數值。root回圖只觀察attempt10→9、XP+222及含被動恢復的體力淨-2；報價3與實扣分開，未見完整terminal不升G。training不計sourceprediction通過，B所有主分子仍0，正式129／226／29Unknown／6觀測不變。
+
+## Story1原始來源預測與原UI初始化（2026-11-01）
+
+[Story1實收](native-story-ui-initialization.md)的25項raw預測全等，由[sourcepeer](../evidence/story1-ui-initialization-20261101/independent-source-review.json)獨立核；原固定一步的兩modelview同為(0,0,0)，由[failurepeer](../evidence/story1-ui-initialization-20261101/independent-fixed-step-failure-review.json)核未進CP。原私人journal留本機，只發布有歸屬的public state／metadata衍生，不出口private hash／pointer。
+
+原onWebBattleStart→processStartExtraCard的[完整source／v3規範](../evidence/native-story-original-UI-loop-source-20261101.json)與[readiness](../evidence/native-story-original-UI-loop-readiness-20261101.json)分域；原getter第2次firstTrue即停的兩整run、925B body與10卡48槽全等actual，由[posthoc結果peer](../evidence/story1-ui-initialization-20261101/independent-posthoc-result-review.json)另核。原失敗／期待不改，不把source預測成功與事後初始化校準相加成完整保留驗收；Story2新Start前另須發布此v3與GitHub全文回讀。正式129／226／29Unknown／6觀測不變。

@@ -25,3 +25,7 @@ Root回圖另報10/10→9/10、AP110→108、XP209117→209339。這些是root�
 另以[事前凍結程式與規範](../evidence/native-story-heldout-prestart-algorithm-20261101.json)保存嚴格Story1／2 composer、raw比較器、來源白名單、原init＋1step及整份CP算法；[獨立readiness](../evidence/native-story-heldout-prestart-readiness-20261101.json)先於新Start。原f3da規則／310645 literal期待及Story2有效phase0 null全不動；取得實際玩家／tape等外生後才執行條件算法，不冒事前全部數值預報。
 
 採集前基線已證詳情頁能把context改為1，但Replay敵方combat仍是舊0；因此改time、commands、RNG、UID或整hash都不能當新response，必須另有敵方combat變更及root同場動作關聯。raw不符即保失敗、0native；晚期、torn或缺overlay保raw分域，初始化Unknown，不搜尋便利phase。Replay初始position只接受0／原reset0；Battle當前position可由原init耗到N再全值比，不餵回位置或假設當前0。每實源1main＋1configCP、各恰1step，兩關最多4init，0fullfight；本補充沒有實際Start或增加B／G。
+
+## 後繼實收與原一步算法失敗（2026-11-01）
+
+Story1已正常單次開戰，25項原raw預測全等；但舊init＋1step未達實機初始邊界，原failure不改。依真正普通UIcaller，v3改為原getterfirstTrue循環，第2次exec的10卡48技能與全state／wholeCP相等；只作Story1事後校準。Story2尚未Start，其新v3出版proof必須先於Start。完整來源、兩個時期的native結果與未知見[UI初始化](native-story-ui-initialization.md)；不是改f3da／310645數字或為phase0 null填base。

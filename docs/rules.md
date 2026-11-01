@@ -91,3 +91,5 @@
 2026-11-01補[B黑箱驗收口徑](native-encounter-blackbox.md)：原正式B要求正確實例／覆寫及未知拒絕，沒有要求server原始碼。逐關事前來源預測與群規則推廣另計，server內部0／972、0／20及給定response接收端6／20保留。RNG／UID等外生來源不得計預測成功；training吻合不回標heldout，Story1／2舊UI／leveling暴露不冒完整G未見。這是驗收契約修訂，29項正式Unknown與9個有界native_confirmed子條款不變，沒有新對局／規則Verified。
 
 [Story訓練規則](native-story-pilot-rule.md)新增來源預測與外生欄位的可反駁切分，訓練0已對原初始化恰一步及CP的已解state／7卡39技能。NPC缺省0與AI→gate仍是學得假說，未冒server規則或正式Verified；Story1／2凍結期待尚待新response驗收，29項Unknown不變。
+
+[原UI入場循環](native-story-ui-initialization.md)證明有Extra時init＋1step不是通用起始邊界：Story1 raw25項預測全同而原一步仍失敗；原caller到Extra旗標firstTrue的v3兩步只作事後校準。這推進B/D指定子域，沒有把29正式Unknown或G／完整B升格。

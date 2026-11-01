@@ -113,3 +113,5 @@ python -m unittest discover -s tests -v
 新增[B可觀測關卡驗收](docs/native-encounter-blackbox.md)：逐關來源預測、群規則推廣、原server內部軸與接收端分開，不再把缺server原始碼作唯一終點。runtime972＋20與原包939＋20分版本，25來源語法群尚無群規則通過；Story0訓練及1／2 producer保留已事前固定，舊UI／leveling暴露明列。72個提出樣本不是開戰授權，本契約快照在開戰前只查到training0的3AP／10次報價，後續實際採集另批記錄。各新驗收分子仍0，C6／125及A–H0／8維持。
 
 新增[Story訓練來源與凍結規則](docs/native-story-pilot-rule.md)：Story0真實Replay／context／初始場面已實讀，原生初始化恰一步及整份config CP的已解state、7卡39個有序技能與raw勢力吻合。先前缺匿名歸屬flag的原失敗另留，沒有重寫規則／期待。Story1、2完整期待先正式固定，尚未新增保留開戰；訓練擬合不算B逐關通過或G，所有B分子仍0、C7／125及A–H0／8保持。
+
+[Story1來源與原UI初始化](docs/native-story-ui-initialization.md)新增25項事前raw預測全等與保留的原一步失敗；原UI會先循環處理入場直到Extra旗標成立。依原caller補充的v3在兩次exec後，全state／10卡48技能與整CP吻合，但只列事後校準、不回標原保留成功。Story2尚未Start，必須先發布v3再採；B各完整主分子仍0、C7／125與A–H0／8不升。

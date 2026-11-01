@@ -9,7 +9,7 @@
 | 門檻 | 整體已過／總數 | 已完成的可核對子域 | 還差什麼才能通過 |
 | --- | ---: | --- | --- |
 | A：來源與目錄 | 0／1 | 兩份52表已索引；快取477張Card、4333原始Skill列／4332唯一ID；已載Card／Skill選定欄位全量吻合 | 完整引用閉包、非戰鬥／占位分類、跨表及伺服器來源範圍仍須總驗收；原始目錄數不是語義完成數 |
-| B：玩家與敵方實例 | 0／1 | [當次338卡](player-current-input-model.md)共同12欄固定profile出生來源綁定（327同輸入沿用＋11新增／CP），原327缺基礎AT／HP欄位不補；338成本原API＋338整份CP全等；同窗Common48B／cost166、8槽、繼續升階UI閾7及111正ID銘文記錄分域；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通；Story0訓練原初始化恰一步／CP的7卡39技能及已解state全等，Story1、2期待已固定、尚未保留驗收 | **黑箱逐關驗收0／972、0／20；群規則推廣另為0／972、0／20，接受群規則0／25**。原server內部軸0／972、0／20與給定response的client context6／20分列；完整模式覆寫、持有／裝備／布陣合法性未閉合 |
+| B：玩家與敵方實例 | 0／1 | [當次338卡](player-current-input-model.md)共同12欄固定profile出生來源綁定（327同輸入沿用＋11新增／CP），原327缺基礎AT／HP欄位不補；338成本原API＋338整份CP全等；同窗Common48B／cost166、8槽、繼續升階UI閾7及111正ID銘文記錄分域；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通；Story0訓練7卡39技能／CP全等；Story1 raw25項事前預測全等，原一步初始化失敗；依原UI入場循環的2次exec／10卡48技能／CP僅作事後校準；Story2尚未Start | **黑箱逐關驗收0／972、0／20；群規則推廣另為0／972、0／20，接受群規則0／25**。原server內部軸0／972、0／20與給定response的client context6／20分列；完整模式覆寫、持有／裝備／布陣合法性未閉合 |
 | C：明文與隱藏效果 | 0／1 | 243／243圖鑑Card各有一次原生終局；Python IR為1034 supported原始列；完整可讀規格獨立接受40／55／62／64／206／207／240，原包249／快取252個選定SkillID | **完整人類可讀規格審核通過7／125個選定Prototype族**；逐族覆蓋觸發、條件、目標、數值／取整、到期及互動；oracle可執行不代替理解 |
 | D：基礎流程 | 0／1 | 已有抽牌／等待／入場佇列、死亡／復活／複製、勝負與UI回合映射的指定版本證據 | 尚無覆蓋契約全部流程分支的封閉清單及整體驗收；個別時序回歸保持各自範圍 |
 | E：抗性與互動 | 0／1 | 豪氣、異常、神速、物理／法術傷害、治療／吸血、反彈、復活／複製與304／311附加光環已有指定案例 | 每種效果的允許／免疫／bypass／驅散／到期／重入／疊加矩陣未齊；任意initial extra入口仍阻擋 |
@@ -365,3 +365,9 @@ Story0實收來源經原生ordinary false路徑，main與完整config CP各init�
 ### 2026-11-01保留關算法補充：固定B驗收流程，尚未新增對局
 
 [來源epochs及獨立readiness](../evidence/native-story-heldout-prestart-algorithm-20261101.json)在Story1／2新Start之前固定：NPC/BP/兵法/Special均取f3da／310645，actual只白名單外生；raw比較後才原init＋1step和整CP。原Story2 phase0 null不改，條件算法不是literal事前全數值預測。真preStart baseline已見context1與舊Replay0同存，新增enemy-material freshness守門；晚期／torn／缺視圖不填值或搜尋phase。B／cohort／G／server未加，C7／125與A–H0／8保持。
+
+### 2026-11-01 Story1來源與UI初始化：保留原失敗，增加B／D校準子域
+
+[原UI入場流程](native-story-ui-initialization.md)把Story1的兩項結論分開：25項raw來源預測事前全等，原固定init＋1step卻停(0,0,0)而失敗、未進CP。新源證onWebBattleStart在showDialog之前循環原execTurn直到isExtraCardStarted；v3每pass第2次firstTrue即停，全state／10卡48有序技能／925B body與wholeCP相等。這是源證導出的事後校準，原失敗與其公開狀態衍生／兩份resultpeer同時保留，不回標保留成功。v3的Story2 publicationproof在新Start前必須另證exactmanifest／commit／全文回讀及UTC順序。
+
+原f3da規則／310645 literal與phase0 null不改，未拿實收敵方機制餵回模型或搜尋phase。Story1後續Auto與回圖不當完整G；AP淨0不能當免耗，次數10→9與報價3分開。B逐關／群推廣／接受群／server所有完整分子保持0，C7／125、A–H0／8與9／29不升。

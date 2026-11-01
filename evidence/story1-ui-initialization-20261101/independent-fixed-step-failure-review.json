@@ -1,0 +1,187 @@
+{
+  "kind": "independent_actual_Story1_original_native_fixed_boundary_failure_review",
+  "status": "CONFIRMED_FAILED_AS_REGISTERED_NO_CP_NO_RETRY",
+  "reviewed_at_utc": "2026-11-01T00:36:47.932792+00:00",
+  "public_references": [
+    {
+      "file": "outputs/B-story-heldout-native-v2-20261101/native-story1-run001/result.public.json",
+      "bytes": 380,
+      "sha256": "910616fa0226d74a597ff57c95b83eb061c44219911eafbe035926c8ec5d7cdf"
+    },
+    {
+      "file": "outputs/story-battle-input-source-20261101/heldout1_after_response001/battle.public.json",
+      "bytes": 9822,
+      "sha256": "8f33a27be1b50d0e6a774441f0d9ba4dabc036423c2b0a25359eb1b58a48649c"
+    },
+    {
+      "file": "outputs/B-story-heldout-result-peer-20261101/independent-story1-source001.public.json",
+      "bytes": 13943,
+      "sha256": "b2ae4928b7a798adc384665e6fbb3fe1aa05902332d494a5e6b13f139a3a314d"
+    },
+    {
+      "file": "outputs/B-story-heldout-native-v2-20261101/worker001.py",
+      "bytes": 12346,
+      "sha256": "44e550af0091a816eeb463df97a89ae5a75f39e3805aec01b881c828eab93fbf"
+    },
+    {
+      "file": "outputs/B-story-heldout-result-peer-20261101/story1-failure-Extra-source002.public.json",
+      "bytes": 12272,
+      "sha256": "c471e123edfa5192aaa12c654b3804a34847a33355ecc23a4ec65af81f2c3d62"
+    }
+  ],
+  "source_peer": {
+    "file": "outputs/B-story-heldout-result-peer-20261101/independent-story1-source001.public.json",
+    "bytes": 13943,
+    "sha256": "b2ae4928b7a798adc384665e6fbb3fe1aa05902332d494a5e6b13f139a3a314d"
+  },
+  "actual_public_failure": {
+    "file": "outputs/B-story-heldout-native-v2-20261101/native-story1-run001/result.public.json",
+    "bytes": 380,
+    "sha256": "910616fa0226d74a597ff57c95b83eb061c44219911eafbe035926c8ec5d7cdf"
+  },
+  "private_evidence_handling": {
+    "root_explicitly_authorized_this_run_modelVM_diagnostic_journals": true,
+    "authorized_model_view_indices": [
+      15,
+      17
+    ],
+    "authorized_metadata_indices": [
+      16,
+      18
+    ],
+    "final_error_pair_public_SHA_binding_checked_in_memory": true,
+    "early_journal_count": 19,
+    "all_journal_names_contiguous": true,
+    "raw_source_or_derived_body_journals_not_read_by_reviewer": true,
+    "privatefile_hashes_UIDs_addresses_or_private_diagnostic_maps_published": false
+  },
+  "failure": {
+    "type": "ValueError",
+    "fixed_reason": "unique_fixed_initial_boundary_unavailable_no_search",
+    "target_tuple": [
+      1,
+      0,
+      1
+    ],
+    "recorded_fixed_view_tuples": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "matching_target_views": 0,
+    "whole_two_model_states_equal": true,
+    "whole_two_metadata_views_equal": true,
+    "init_main_observed": 1,
+    "step_main_observed": 1,
+    "CP_replay_entered": false,
+    "fullfight_runs": 0,
+    "retry_or_phase_search": false
+  },
+  "safe_anonymous_model_projection": {
+    "model_extra_started": false,
+    "model_random_position": 0,
+    "model_max_native_turns": 80,
+    "model_zones": {
+      "down": {
+        "deck": [
+          62,
+          25,
+          157,
+          61,
+          64,
+          38
+        ],
+        "hand": [],
+        "field": [],
+        "grave": []
+      },
+      "up": {
+        "deck": [
+          283
+        ],
+        "hand": [],
+        "field": [
+          257,
+          283,
+          283
+        ],
+        "grave": []
+      }
+    },
+    "actual_zones": {
+      "down": {
+        "deck": [
+          25,
+          157,
+          61,
+          64,
+          38
+        ],
+        "hand": [
+          62
+        ],
+        "field": [],
+        "grave": []
+      },
+      "up": {
+        "deck": [
+          283
+        ],
+        "hand": [],
+        "field": [
+          257,
+          283,
+          283
+        ],
+        "grave": []
+      }
+    },
+    "up_field_selected_stats_equal_to_actual": true,
+    "actual_tuple": [
+      1,
+      0,
+      1
+    ],
+    "actual_extra_started": true,
+    "actual_random_position": 0
+  },
+  "source_conclusion": [
+    "Original start resets turn/phase/extra-started and calls both players startExtraCard. Nonempty preplaced field invokes onStayFieldWithoutSummonSkill; type8 goes through original trigger/queue path.",
+    "execTurn processes extra arrivals, passive work, damage and moving queues before phase dispatch. False queue returns and one active work item can end a microstep without incrementing turn or setting nextPhase1.",
+    "Only the reached draw dispatch invokes execDrawPhase (turn++), writes nextPhase1 and sets extra_card_started. The two snapshots did not reach this boundary.",
+    "The source supports a concrete variable-length initialization-work path missing from a fixed-one-step guarantee. These journals lack queue contents/PC/caller trace, so the exact early-return branch and responsible SkillID remain Unknown.",
+    "This run therefore falsifies the preregistered fixed init+one-step applicability for this Story1 input. It is not a parser/frozen-rule numeric mismatch and is not repaired by selecting another phase or adding steps retrospectively."
+  ],
+  "preserved_claims": {
+    "public_raw25_source_comparisons_PASS": true,
+    "original_f3da_and310645_no_retune": true,
+    "original_fixed_guard_and_failed_native_result_unchanged": true,
+    "source_comparison_not_complete_B_case": true,
+    "B_G_server_or_group_increment": 0
+  },
+  "reviewer_scope_correction": {
+    "one_rg_search_was_overbroad": true,
+    "seen_extra_private_material": "Only old training result.private lines for extra_card_started booleans were matched by the read-only search; no UID, pointer or private hash was emitted.",
+    "subsequent_reads_limited_to_public_sources_and_four_explicitly_authorized_model_journals": true,
+    "not_an_author_source_or_native_failure": true
+  },
+  "new_VM_ADB_UI_Git_or_author_source_changes": 0,
+  "frozen_ELF_static_data_inspection_only": true,
+  "remaining_unknowns": [
+    "Actual early-return PC and queue/skill responsible are not recorded in this worker epoch.",
+    "No main-to-actual initialized-state equality or CP was accepted.",
+    "No more-step experiment, completion boundary selection or updated rule is authorized or performed by this review."
+  ],
+  "reviewer_source": {
+    "file": "outputs/B-story-heldout-result-peer-20261101/review_story1_failure002.py",
+    "bytes": 11702,
+    "sha256": "d53ce78ff8a033fed23228b6eec838e4269cd4296fb8aa4951fe6a68b64e9d70"
+  }
+}
