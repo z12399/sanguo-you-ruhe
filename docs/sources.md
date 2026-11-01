@@ -1,5 +1,7 @@
 # 資料來源索引
 
+2026-11-01已完成[韓當／孫權攻擊資源鏈的固定啟動實驗](guild-boss1100-attack-feedback.md)：成本43、194exec／UI9、王已知7520，main＋完整coldCP整份gzip相同。真正2971偷150成立，但反彈後韓當僅剩264HP，後續1250魔法分派使其離場，沒有王複攻或再偷攻；最外Strategy1只保來源支持歸因。卡內position與field容器index分開，未hook中間值不補猜。作者與審者曾混用分析目錄，已保原並撤回錯稱的獨審1336；隔離後fresh直接獨審1716項通過、非盲審且明示曝光，沒有重跑戰鬥。[機讀案例](../models/guild-boss1100-attack-feedback-mechanism-case-20261101-v1.json)保留D1／C1／D2與每個斷點。條件3／14、正式0／14、C11／125與A–H0／8不變，分數72–75僅無加成100假說，server未知。全程無登入／ADB／Computer Use／實戰／既有裝備或真金改動。
+
 ## 懼魔完整規格與法正機制鏈（2026-11-01）
 
 [完整規格](native-prototype235-magic-vulnerability.md)接受凍結Google國際0.43.3／102兩份manifest的普通P235選定域；原包4／快取5筆完整定義、12項獨立語義判定均Accepted_full_scope，源opcode與有限差分／真caller／同owner再觸發分列。數值37→111、部分盾27→81不外推所有極值；3600為calc／temp傷害，經假死後不能當最終HP實扣。小型[獨審](../evidence/native-prototype235-full-selected-review-20261101.json)、[C11查詢整合](../evidence/readable-query-C11-integration-review-20261101.json)及[完整本機保存索引](../evidence/boss-prototype235-local-preservation-20261101.json)可逐ref核對；raw／journal／失敗原件留本機。

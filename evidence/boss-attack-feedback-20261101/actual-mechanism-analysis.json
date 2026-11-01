@@ -1,0 +1,1481 @@
+{
+  "kind": "Guild1100_fixed_HanSun_feedback_AUTHOR_actual_analysis_v1",
+  "role": "AUTHOR：本代理撰寫兩卡來源提案與早期composer/score整合，未執行本批native。本文件不是獨立審查；獨立peer另用獨佔目錄。",
+  "status": "PASS_BOUNDED_AUTHOR_ANALYSIS",
+  "scope": "國際Google0.43.3/102、固定31ee庫、Guild1100情境；僅既存來源與封閉raw純host回查，無新native/ELF/帳號操作。",
+  "checks": {
+    "count": 140,
+    "failed": []
+  },
+  "reuse_author_core": {
+    "worker": {
+      "file": "outputs/guild1100-attack-feedback-actual-independent-20261101/review_core001.py",
+      "bytes": 24053,
+      "sha256": "3cb37bd19b68d8757b73dfbc4b530c1839ebbaa2b903b5074499d368793b2c83"
+    },
+    "receipt": {
+      "file": "outputs/guild1100-attack-feedback-actual-independent-20261101/pair1100-review001.public.json",
+      "bytes": 9948,
+      "sha256": "40ffbf09b0094ca9b909aa179ea9cbe103f7a17ac94d71cced7e4b1e7eb066e1"
+    },
+    "checks": 1336,
+    "rerun": false,
+    "role_disclosure_in_core_is_correct": true
+  },
+  "input_locator_resolution": {
+    "prelocked_request": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/composed-request002.public.json",
+      "bytes": 34753,
+      "sha256": "37a4db3bd06b0f0d0aaed800fd1c479a42bda17556e9a998e6990901cbeb87ed"
+    },
+    "actual_request": {
+      "file": "outputs/guild1100-attack-feedback-root-20261101/pair-native001/request.json",
+      "bytes": 34972,
+      "sha256": "3a549a6700d3f321d3509adc0ab47e98ff593850be32446058dad8121f9bb4d0"
+    },
+    "sole_added_key": "scenario_file",
+    "added_value": {
+      "file": "outputs/guild1100-attack-feedback-root-20261101/pair-native001/scenario.json",
+      "bytes": 10768,
+      "sha256": "e90e2745e111e6833b1d1cd1f269120c9722108fb493101a5aee21d8098b3a12"
+    },
+    "other_complete_input_equal": true,
+    "old_whole_object_equality_was_false_rejection": true
+  },
+  "raw_refs": {
+    "main": {
+      "file": "outputs/guild1100-attack-feedback-root-20261101/pair-native001/native/main.raw.json.gz",
+      "bytes": 52942,
+      "sha256": "6a3b8fda6ac4aba1830a98ff77ce0e2d665e4f1fdc053d4ad8b6e3c4288d7491"
+    },
+    "coldCP": {
+      "file": "outputs/guild1100-attack-feedback-root-20261101/pair-native001/native/CP.raw.json.gz",
+      "bytes": 52942,
+      "sha256": "6a3b8fda6ac4aba1830a98ff77ce0e2d665e4f1fdc053d4ad8b6e3c4288d7491"
+    },
+    "journal": {
+      "file": "outputs/guild1100-attack-feedback-root-20261101/pair-native001/native/raw-progress.public.jsonl",
+      "bytes": 8580537,
+      "sha256": "1e8f4496e7281cc5edfe9fce0ddc1c4879dc8581ede1de03ae73cbc872151d65"
+    },
+    "root_execution": {
+      "file": "outputs/guild1100-attack-feedback-root-20261101/pair-execution001.public.json",
+      "bytes": 1667,
+      "sha256": "f6651e64e39e1405fa5d836d293574698cf361161d2a90a1439171381b6f101f"
+    }
+  },
+  "outcome": {
+    "main_ends": 1,
+    "coldCP_ends": 1,
+    "exec_per_pass": 194,
+    "UI_terminal": 9,
+    "internal_turn_terminal": 17,
+    "known_primary_BASE_candidate": 7520,
+    "positive_native_returns": 7520,
+    "primary_HP": [
+      500000000,
+      499992480
+    ],
+    "primary_net": 7520,
+    "certified_gross": null,
+    "server_damage": null,
+    "server_score": null,
+    "conditional_unbonused100_points": [
+      72,
+      75
+    ]
+  },
+  "Q0_through_Q11": [
+    {
+      "id": "Q0-input",
+      "status": "confirmed",
+      "finding": "完整request只多正常CLI scenario_file；其值逐byte指向預凍情境。Card14/gear/13技/cost43/敵方/BP/tuple/time/tape/Auto不變。"
+    },
+    {
+      "id": "Q1-qualification",
+      "status": "selected_effect_observed_other_gates_Unknown",
+      "finding": "2971共5次exec，前4次無gate/API，不能倒推各次失敗理由；第5次真gate與AT轉移。孫權UI5入場，D1時state2同側。a17 helper未hook。"
+    },
+    {
+      "id": "Q2-counter",
+      "status": "selected_entry_return_confirmed",
+      "finding": "2971 entry counter99999/100000/100001/100002/100003；前4次return不變，第5次100003→0。沒有host重設或第二次偷攻。"
+    },
+    {
+      "id": "Q3-negative-query",
+      "status": "confirmed_with_original_wording_erratum",
+      "finding": "e169的this是原585，NULL source/-1/P85/false，return true；原預測Source card+a4措辭應為target/this+a4。未直接讀a4/NoPassive動態旗，不能推其分支。"
+    },
+    {
+      "id": "Q4-drain",
+      "status": "selected_F32_transfer_confirmed",
+      "finding": "同2971 frame中原王stored1500→1350、韓當1361→1511，q=F32截整150；兩者oneTurn皆0。"
+    },
+    {
+      "id": "Q5-copy",
+      "status": "no_positive_copy_observed_target_reconstruction_bounded",
+      "finding": "7024三次exec均無attackChangeTo。邊界位置與AT符合首輪1361≤1500；韓當死後第一場位孫權stored_position仍1，不把deque index0冒position0；再下一輪孫權position0/AT960≤1350。findOpposite返回及全部position/AT store未hook。"
+    },
+    {
+      "id": "Q6-minimal-regeneration",
+      "status": "not_witnessed_in_this_fixed_case",
+      "finding": "只有D1，無C1、無D2。原韓當在下次7024前死亡；本例未形成可再生AT鏈，不推所有其他條件下永遠不可能。"
+    },
+    {
+      "id": "Q7-reflect",
+      "status": "three_selected_source_reconstructed_chains",
+      "finding": "原normal→同2499 onTrigger/active1→queued exec→原攻擊者divine/BASE/HP store，三次incoming1511/960/960。slot68未直接讀，只做有源單筆重建，不驗全P205。"
+    },
+    {
+      "id": "Q8-survival",
+      "status": "first_break_observed_outer_strategy_source_supported",
+      "finding": "韓當先半上限3275＋normal1500，D1時1775；反彈1511後留264，下一敵策略原鏈1250才致死。孫權後由第二次反彈960從140→-820死亡。"
+    },
+    {
+      "id": "Q9-other-components",
+      "status": "all13_original_vectors_retained_not_all_effects_accepted",
+      "finding": "全部13技按實例/方法分流，7筆AT API包括兩方P300光環；e62的直接SkillID未解，保null。P235有onTrigger/exec各1，calcMagic未hook，不能稱全3x實測；runtime child242與所有記錄保留。"
+    },
+    {
+      "id": "Q10-natural-order",
+      "status": "fixed_order_observed",
+      "finding": "韓當UI3先場位0，孫權UI5場位1，王UI6場位0；非只由輸入順序猜。原256tape全程不改、position0→11，未換seed/順序/HP救結果。"
+    },
+    {
+      "id": "Q11-wholeCP",
+      "status": "complete_equal_reuses_AUTHOR1336",
+      "finding": "main/獨立coldCP兩gzip全bytes與全部8semantic整物件相同；沿用作者core1336對journal/inputs/來源門檻完整核。不是heldout/server校準或獨立作者審。"
+    }
+  ],
+  "original13_skill_method_inventory": [
+    {
+      "alias": "card76",
+      "CardID": 66,
+      "skill_id": 2964,
+      "prototype": 60,
+      "priority": 0,
+      "methods": {
+        "ActiveSkillMultiDamageEx::exec(BattleLogic*)": 5
+      },
+      "entry_ids": [
+        32,
+        47,
+        83,
+        107,
+        148
+      ]
+    },
+    {
+      "alias": "card76",
+      "CardID": 66,
+      "skill_id": 2969,
+      "prototype": 60,
+      "priority": 0,
+      "methods": {
+        "ActiveSkillMultiDamageEx::exec(BattleLogic*)": 5
+      },
+      "entry_ids": [
+        34,
+        49,
+        85,
+        109,
+        159
+      ]
+    },
+    {
+      "alias": "card76",
+      "CardID": 66,
+      "skill_id": 2970,
+      "prototype": 85,
+      "priority": 0,
+      "methods": {
+        "ActiveSkillDrainAttribute::exec(BattleLogic*)": 5
+      },
+      "entry_ids": [
+        36,
+        51,
+        87,
+        111,
+        166
+      ]
+    },
+    {
+      "alias": "card76",
+      "CardID": 66,
+      "skill_id": 2971,
+      "prototype": 85,
+      "priority": 0,
+      "methods": {
+        "ActiveSkillDrainAttribute::exec(BattleLogic*)": 5
+      },
+      "entry_ids": [
+        38,
+        53,
+        89,
+        113,
+        168
+      ]
+    },
+    {
+      "alias": "card76",
+      "CardID": 66,
+      "skill_id": 2972,
+      "prototype": 85,
+      "priority": 0,
+      "methods": {
+        "ActiveSkillDrainAttribute::exec(BattleLogic*)": 5
+      },
+      "entry_ids": [
+        40,
+        55,
+        91,
+        115,
+        176
+      ]
+    },
+    {
+      "alias": "card76",
+      "CardID": 66,
+      "skill_id": 2977,
+      "prototype": 302,
+      "priority": 0,
+      "methods": {
+        "PassiveSkillAuraAttackEffect::onTrigger(BattleCard*)": 2,
+        "PassiveSkillAuraAttackEffect::exec(BattleLogic*)": 2
+      },
+      "entry_ids": [
+        15,
+        21,
+        235,
+        248
+      ]
+    },
+    {
+      "alias": "card76",
+      "CardID": 66,
+      "skill_id": 2982,
+      "prototype": 300,
+      "priority": 0,
+      "methods": {
+        "PassiveSkillAuraAttackUp::onTrigger(BattleCard*)": 2,
+        "PassiveSkillAuraAttackUp::exec(BattleLogic*)": 2
+      },
+      "entry_ids": [
+        17,
+        23,
+        237,
+        250
+      ]
+    },
+    {
+      "alias": "card76",
+      "CardID": 66,
+      "skill_id": 2046,
+      "prototype": 79,
+      "priority": 0,
+      "methods": {
+        "ActiveSkillPowerupUnity::exec(BattleLogic*)": 1
+      },
+      "entry_ids": [
+        27
+      ]
+    },
+    {
+      "alias": "card54",
+      "CardID": 17,
+      "skill_id": 5,
+      "prototype": 301,
+      "priority": 0,
+      "methods": {
+        "PassiveSkillAuraHpUp::onTrigger(BattleCard*)": 2,
+        "PassiveSkillAuraHpUp::exec(BattleLogic*)": 2
+      },
+      "entry_ids": [
+        64,
+        69,
+        315,
+        324
+      ]
+    },
+    {
+      "alias": "card54",
+      "CardID": 17,
+      "skill_id": 231,
+      "prototype": 3,
+      "priority": 0,
+      "methods": {
+        "ActiveSkillFire::exec(BattleLogic*)": 5
+      },
+      "entry_ids": [
+        98,
+        122,
+        211,
+        265,
+        299
+      ]
+    },
+    {
+      "alias": "card54",
+      "CardID": 17,
+      "skill_id": 236,
+      "prototype": 81,
+      "priority": 0,
+      "methods": {
+        "ActiveSkillCriticalWhenDebuff::exec(BattleLogic*)": 5
+      },
+      "entry_ids": [
+        100,
+        124,
+        213,
+        267,
+        301
+      ]
+    },
+    {
+      "alias": "card54",
+      "CardID": 17,
+      "skill_id": 1665,
+      "prototype": 300,
+      "priority": 0,
+      "methods": {
+        "PassiveSkillAuraAttackUp::onTrigger(BattleCard*)": 2,
+        "PassiveSkillAuraAttackUp::exec(BattleLogic*)": 2
+      },
+      "entry_ids": [
+        66,
+        77,
+        317,
+        326
+      ]
+    },
+    {
+      "alias": "card54",
+      "CardID": 17,
+      "skill_id": 2200,
+      "prototype": 240,
+      "priority": 200,
+      "methods": {},
+      "entry_ids": []
+    }
+  ],
+  "all_observed_AT_APIs": [
+    {
+      "entry": 24,
+      "return": 25,
+      "step": 24,
+      "UI": 3,
+      "api": "attackChange",
+      "target": "guest-card-0001",
+      "CardID": 66,
+      "requested": 185,
+      "stored": [
+        926,
+        1111
+      ],
+      "oneTurn": [
+        0,
+        0
+      ],
+      "total": [
+        926,
+        1111
+      ],
+      "direct_source": {
+        "method": "PassiveSkillAuraAttackUp::exec(BattleLogic*)",
+        "prototype": 300,
+        "skill_id": 2982,
+        "reason": "exact method range; SkillID only matching guest entry"
+      },
+      "source_return_VA": "0xa0090c",
+      "parent_SkillIDs": [
+        2982
+      ]
+    },
+    {
+      "entry": 62,
+      "return": 63,
+      "step": 64,
+      "UI": 5,
+      "api": "attackChange",
+      "target": "guest-card-0002",
+      "CardID": 17,
+      "requested": 142,
+      "stored": [
+        710,
+        852
+      ],
+      "oneTurn": [
+        0,
+        0
+      ],
+      "total": [
+        710,
+        852
+      ],
+      "direct_source": {
+        "method": "PassiveSkillAuraAttackUp::onTriggerNewMember(BattleCard*)",
+        "prototype": 300,
+        "skill_id": null,
+        "reason": "exact method range; SkillID only matching guest entry"
+      },
+      "source_return_VA": "0xa00cf0",
+      "parent_SkillIDs": []
+    },
+    {
+      "entry": 78,
+      "return": 79,
+      "step": 66,
+      "UI": 5,
+      "api": "attackChange",
+      "target": "guest-card-0001",
+      "CardID": 66,
+      "requested": 250,
+      "stored": [
+        1111,
+        1361
+      ],
+      "oneTurn": [
+        0,
+        0
+      ],
+      "total": [
+        1111,
+        1361
+      ],
+      "direct_source": {
+        "method": "PassiveSkillAuraAttackUp::exec(BattleLogic*)",
+        "prototype": 300,
+        "skill_id": 1665,
+        "reason": "exact method range; SkillID only matching guest entry"
+      },
+      "source_return_VA": "0xa00918",
+      "parent_SkillIDs": [
+        1665
+      ]
+    },
+    {
+      "entry": 80,
+      "return": 81,
+      "step": 66,
+      "UI": 5,
+      "api": "attackChange",
+      "target": "guest-card-0002",
+      "CardID": 17,
+      "requested": 250,
+      "stored": [
+        852,
+        1102
+      ],
+      "oneTurn": [
+        0,
+        0
+      ],
+      "total": [
+        852,
+        1102
+      ],
+      "direct_source": {
+        "method": "PassiveSkillAuraAttackUp::exec(BattleLogic*)",
+        "prototype": 300,
+        "skill_id": 1665,
+        "reason": "exact method range; SkillID only matching guest entry"
+      },
+      "source_return_VA": "0xa00918",
+      "parent_SkillIDs": [
+        1665
+      ]
+    },
+    {
+      "entry": 171,
+      "return": 172,
+      "step": 128,
+      "UI": 7,
+      "api": "attackChange",
+      "target": "guest-card-0003",
+      "CardID": 585,
+      "requested": -150,
+      "stored": [
+        1500,
+        1350
+      ],
+      "oneTurn": [
+        0,
+        0
+      ],
+      "total": [
+        1500,
+        1350
+      ],
+      "direct_source": {
+        "method": "ActiveSkillDrainAttribute::exec(BattleLogic*)",
+        "prototype": 85,
+        "skill_id": 2971,
+        "reason": "exact method range; SkillID only matching guest entry"
+      },
+      "source_return_VA": "0x9f42b4",
+      "parent_SkillIDs": [
+        2971
+      ]
+    },
+    {
+      "entry": 173,
+      "return": 174,
+      "step": 128,
+      "UI": 7,
+      "api": "attackChange",
+      "target": "guest-card-0001",
+      "CardID": 66,
+      "requested": 150,
+      "stored": [
+        1361,
+        1511
+      ],
+      "oneTurn": [
+        0,
+        0
+      ],
+      "total": [
+        1361,
+        1511
+      ],
+      "direct_source": {
+        "method": "ActiveSkillDrainAttribute::exec(BattleLogic*)",
+        "prototype": 85,
+        "skill_id": 2971,
+        "reason": "exact method range; SkillID only matching guest entry"
+      },
+      "source_return_VA": "0x9f42c8",
+      "parent_SkillIDs": [
+        2971
+      ]
+    },
+    {
+      "entry": 251,
+      "return": 252,
+      "step": 149,
+      "UI": 7,
+      "api": "attackChange",
+      "target": "guest-card-0002",
+      "CardID": 17,
+      "requested": -142,
+      "stored": [
+        1102,
+        960
+      ],
+      "oneTurn": [
+        0,
+        0
+      ],
+      "total": [
+        1102,
+        960
+      ],
+      "direct_source": {
+        "method": "PassiveSkillAuraAttackUp::exec(BattleLogic*)",
+        "prototype": 300,
+        "skill_id": 2982,
+        "reason": "exact method range; SkillID only matching guest entry"
+      },
+      "source_return_VA": "0xa0090c",
+      "parent_SkillIDs": [
+        2982
+      ]
+    }
+  ],
+  "all_AT_writes_complete": null,
+  "all_AT_writes_limitation": "原observer監HP overlap stores，沒有全AT-word store tap。7個API與fullview端點可對上，不證無其他中間或零淨額writer。",
+  "P85_all_three_instances": [
+    {
+      "entry": 36,
+      "return": 37,
+      "step": 30,
+      "UI": 3,
+      "SkillID": 2970,
+      "counter": [
+        99999,
+        99999
+      ],
+      "owner": {
+        "instance": "guest-card-0001",
+        "card_id": 66,
+        "state": 2,
+        "position": 0,
+        "hp": 5150,
+        "max_hp": 5150,
+        "attack_stored": 1111,
+        "attack_one_turn": 0,
+        "attack_total": 1111
+      },
+      "child_API_entries": []
+    },
+    {
+      "entry": 38,
+      "return": 39,
+      "step": 31,
+      "UI": 3,
+      "SkillID": 2971,
+      "counter": [
+        99999,
+        99999
+      ],
+      "owner": {
+        "instance": "guest-card-0001",
+        "card_id": 66,
+        "state": 2,
+        "position": 0,
+        "hp": 5150,
+        "max_hp": 5150,
+        "attack_stored": 1111,
+        "attack_one_turn": 0,
+        "attack_total": 1111
+      },
+      "child_API_entries": []
+    },
+    {
+      "entry": 40,
+      "return": 41,
+      "step": 32,
+      "UI": 3,
+      "SkillID": 2972,
+      "counter": [
+        99999,
+        99999
+      ],
+      "owner": {
+        "instance": "guest-card-0001",
+        "card_id": 66,
+        "state": 2,
+        "position": 0,
+        "hp": 5150,
+        "max_hp": 5150,
+        "attack_stored": 1111,
+        "attack_one_turn": 0,
+        "attack_total": 1111
+      },
+      "child_API_entries": []
+    },
+    {
+      "entry": 51,
+      "return": 52,
+      "step": 49,
+      "UI": 4,
+      "SkillID": 2970,
+      "counter": [
+        100000,
+        100000
+      ],
+      "owner": {
+        "instance": "guest-card-0001",
+        "card_id": 66,
+        "state": 2,
+        "position": 0,
+        "hp": 5150,
+        "max_hp": 5150,
+        "attack_stored": 1111,
+        "attack_one_turn": 0,
+        "attack_total": 1111
+      },
+      "child_API_entries": []
+    },
+    {
+      "entry": 53,
+      "return": 54,
+      "step": 50,
+      "UI": 4,
+      "SkillID": 2971,
+      "counter": [
+        100000,
+        100000
+      ],
+      "owner": {
+        "instance": "guest-card-0001",
+        "card_id": 66,
+        "state": 2,
+        "position": 0,
+        "hp": 5150,
+        "max_hp": 5150,
+        "attack_stored": 1111,
+        "attack_one_turn": 0,
+        "attack_total": 1111
+      },
+      "child_API_entries": []
+    },
+    {
+      "entry": 55,
+      "return": 56,
+      "step": 51,
+      "UI": 4,
+      "SkillID": 2972,
+      "counter": [
+        100000,
+        100000
+      ],
+      "owner": {
+        "instance": "guest-card-0001",
+        "card_id": 66,
+        "state": 2,
+        "position": 0,
+        "hp": 5150,
+        "max_hp": 5150,
+        "attack_stored": 1111,
+        "attack_one_turn": 0,
+        "attack_total": 1111
+      },
+      "child_API_entries": []
+    },
+    {
+      "entry": 87,
+      "return": 88,
+      "step": 70,
+      "UI": 5,
+      "SkillID": 2970,
+      "counter": [
+        100001,
+        100001
+      ],
+      "owner": {
+        "instance": "guest-card-0001",
+        "card_id": 66,
+        "state": 2,
+        "position": 0,
+        "hp": 6550,
+        "max_hp": 6550,
+        "attack_stored": 1361,
+        "attack_one_turn": 0,
+        "attack_total": 1361
+      },
+      "child_API_entries": []
+    },
+    {
+      "entry": 89,
+      "return": 90,
+      "step": 71,
+      "UI": 5,
+      "SkillID": 2971,
+      "counter": [
+        100001,
+        100001
+      ],
+      "owner": {
+        "instance": "guest-card-0001",
+        "card_id": 66,
+        "state": 2,
+        "position": 0,
+        "hp": 6550,
+        "max_hp": 6550,
+        "attack_stored": 1361,
+        "attack_one_turn": 0,
+        "attack_total": 1361
+      },
+      "child_API_entries": []
+    },
+    {
+      "entry": 91,
+      "return": 92,
+      "step": 72,
+      "UI": 5,
+      "SkillID": 2972,
+      "counter": [
+        100001,
+        100001
+      ],
+      "owner": {
+        "instance": "guest-card-0001",
+        "card_id": 66,
+        "state": 2,
+        "position": 0,
+        "hp": 6550,
+        "max_hp": 6550,
+        "attack_stored": 1361,
+        "attack_one_turn": 0,
+        "attack_total": 1361
+      },
+      "child_API_entries": []
+    },
+    {
+      "entry": 111,
+      "return": 112,
+      "step": 95,
+      "UI": 6,
+      "SkillID": 2970,
+      "counter": [
+        100002,
+        100002
+      ],
+      "owner": {
+        "instance": "guest-card-0001",
+        "card_id": 66,
+        "state": 2,
+        "position": 0,
+        "hp": 6550,
+        "max_hp": 6550,
+        "attack_stored": 1361,
+        "attack_one_turn": 0,
+        "attack_total": 1361
+      },
+      "child_API_entries": []
+    },
+    {
+      "entry": 113,
+      "return": 114,
+      "step": 96,
+      "UI": 6,
+      "SkillID": 2971,
+      "counter": [
+        100002,
+        100002
+      ],
+      "owner": {
+        "instance": "guest-card-0001",
+        "card_id": 66,
+        "state": 2,
+        "position": 0,
+        "hp": 6550,
+        "max_hp": 6550,
+        "attack_stored": 1361,
+        "attack_one_turn": 0,
+        "attack_total": 1361
+      },
+      "child_API_entries": []
+    },
+    {
+      "entry": 115,
+      "return": 116,
+      "step": 97,
+      "UI": 6,
+      "SkillID": 2972,
+      "counter": [
+        100002,
+        100002
+      ],
+      "owner": {
+        "instance": "guest-card-0001",
+        "card_id": 66,
+        "state": 2,
+        "position": 0,
+        "hp": 6550,
+        "max_hp": 6550,
+        "attack_stored": 1361,
+        "attack_one_turn": 0,
+        "attack_total": 1361
+      },
+      "child_API_entries": []
+    },
+    {
+      "entry": 166,
+      "return": 167,
+      "step": 127,
+      "UI": 7,
+      "SkillID": 2970,
+      "counter": [
+        100003,
+        100003
+      ],
+      "owner": {
+        "instance": "guest-card-0001",
+        "card_id": 66,
+        "state": 2,
+        "position": 0,
+        "hp": 1775,
+        "max_hp": 6550,
+        "attack_stored": 1361,
+        "attack_one_turn": 0,
+        "attack_total": 1361
+      },
+      "child_API_entries": []
+    },
+    {
+      "entry": 168,
+      "return": 175,
+      "step": 128,
+      "UI": 7,
+      "SkillID": 2971,
+      "counter": [
+        100003,
+        0
+      ],
+      "owner": {
+        "instance": "guest-card-0001",
+        "card_id": 66,
+        "state": 2,
+        "position": 0,
+        "hp": 1775,
+        "max_hp": 6550,
+        "attack_stored": 1361,
+        "attack_one_turn": 0,
+        "attack_total": 1361
+      },
+      "child_API_entries": [
+        169,
+        171,
+        173
+      ]
+    },
+    {
+      "entry": 176,
+      "return": 177,
+      "step": 129,
+      "UI": 7,
+      "SkillID": 2972,
+      "counter": [
+        100003,
+        100003
+      ],
+      "owner": {
+        "instance": "guest-card-0001",
+        "card_id": 66,
+        "state": 2,
+        "position": 0,
+        "hp": 1775,
+        "max_hp": 6550,
+        "attack_stored": 1511,
+        "attack_one_turn": 0,
+        "attack_total": 1511
+      },
+      "child_API_entries": []
+    }
+  ],
+  "P64_all_three_execs": [
+    {
+      "entry": 132,
+      "return": 133,
+      "step": 112,
+      "UI": 6,
+      "counter": [
+        99999,
+        99999
+      ],
+      "boss_total_AT": 1500,
+      "boss_stored_position": 0,
+      "boundary_field": [
+        {
+          "CardID": 66,
+          "state": 2,
+          "stored_position": 0,
+          "total_AT": 1361
+        },
+        {
+          "CardID": 17,
+          "state": 2,
+          "stored_position": 1,
+          "total_AT": 1102
+        }
+      ],
+      "boundary_position_candidate": 66,
+      "direct_findOpposite_return": null,
+      "boundary_view_stable_through_step": true,
+      "observed_effect_APIs": [],
+      "interpretation_scope": "source-compatible boundary reconstruction; helper return and all position/AT stores not directly observed"
+    },
+    {
+      "entry": 254,
+      "return": 255,
+      "step": 151,
+      "UI": 7,
+      "counter": [
+        100000,
+        100000
+      ],
+      "boss_total_AT": 1350,
+      "boss_stored_position": 0,
+      "boundary_field": [
+        {
+          "CardID": 17,
+          "state": 2,
+          "stored_position": 1,
+          "total_AT": 960
+        }
+      ],
+      "boundary_position_candidate": null,
+      "direct_findOpposite_return": null,
+      "boundary_view_stable_through_step": true,
+      "observed_effect_APIs": [],
+      "interpretation_scope": "source-compatible boundary reconstruction; helper return and all position/AT stores not directly observed"
+    },
+    {
+      "entry": 283,
+      "return": 284,
+      "step": 173,
+      "UI": 8,
+      "counter": [
+        100001,
+        100001
+      ],
+      "boss_total_AT": 1350,
+      "boss_stored_position": 0,
+      "boundary_field": [
+        {
+          "CardID": 17,
+          "state": 2,
+          "stored_position": 0,
+          "total_AT": 960
+        }
+      ],
+      "boundary_position_candidate": 17,
+      "direct_findOpposite_return": null,
+      "boundary_view_stable_through_step": true,
+      "observed_effect_APIs": [],
+      "interpretation_scope": "source-compatible boundary reconstruction; helper return and all position/AT stores not directly observed"
+    }
+  ],
+  "P205_selected_reflections": [
+    {
+      "normal_entry": 178,
+      "normal_return": 184,
+      "incoming_D": 1511,
+      "trigger": 179,
+      "trigger_return": 180,
+      "active_before_after": [
+        0,
+        1
+      ],
+      "counter_before_after": [
+        100000,
+        0
+      ],
+      "exec": 187,
+      "divine_entry": 188,
+      "BASE_entry": 189,
+      "HP_store": 190,
+      "target_original": "guest-card-0001",
+      "requested_divine": 1511,
+      "positive_BASE_return": 1511,
+      "HP": [
+        1775,
+        264
+      ],
+      "step": [
+        131,
+        132
+      ],
+      "UI": 7,
+      "slot68_directly_observed": false,
+      "no_intervening_normal_slot_writer_observed": true,
+      "qualification_scope": "source type3 assignment plus unique same-instance trigger/exec; arbitrary +68 writes not hooked"
+    },
+    {
+      "normal_entry": 269,
+      "normal_return": 275,
+      "incoming_D": 960,
+      "trigger": 270,
+      "trigger_return": 271,
+      "active_before_after": [
+        1,
+        1
+      ],
+      "counter_before_after": [
+        1,
+        0
+      ],
+      "exec": 276,
+      "divine_entry": 277,
+      "BASE_entry": 278,
+      "HP_store": 279,
+      "target_original": "guest-card-0002",
+      "requested_divine": 960,
+      "positive_BASE_return": 960,
+      "HP": [
+        6150,
+        5190
+      ],
+      "step": [
+        165,
+        166
+      ],
+      "UI": 8,
+      "slot68_directly_observed": false,
+      "no_intervening_normal_slot_writer_observed": true,
+      "qualification_scope": "source type3 assignment plus unique same-instance trigger/exec; arbitrary +68 writes not hooked"
+    },
+    {
+      "normal_entry": 303,
+      "normal_return": 309,
+      "incoming_D": 960,
+      "trigger": 304,
+      "trigger_return": 305,
+      "active_before_after": [
+        1,
+        1
+      ],
+      "counter_before_after": [
+        1,
+        0
+      ],
+      "exec": 310,
+      "divine_entry": 311,
+      "BASE_entry": 312,
+      "HP_store": 313,
+      "target_original": "guest-card-0002",
+      "requested_divine": 960,
+      "positive_BASE_return": 140,
+      "HP": [
+        140,
+        -820
+      ],
+      "step": [
+        188,
+        189
+      ],
+      "UI": 9,
+      "slot68_directly_observed": false,
+      "no_intervening_normal_slot_writer_observed": true,
+      "qualification_scope": "source type3 assignment plus unique same-instance trigger/exec; arbitrary +68 writes not hooked"
+    }
+  ],
+  "first_chain": {
+    "first_positive2971": 168,
+    "negative_gate": 169,
+    "AT_APIs": [
+      171,
+      173
+    ],
+    "q150": 150,
+    "first_subsequent7024": 254,
+    "positive_sameHan_copy_C1": null,
+    "next_sameHan_drain_D2": null,
+    "finite_feedback_observed": false
+  },
+  "first_break": {
+    "Han_reflect_nonlethal": {
+      "divine": 188,
+      "BASE": 189,
+      "store": 190,
+      "HP": [
+        1775,
+        264
+      ]
+    },
+    "later_lethal": {
+      "gate": 230,
+      "BASE": 232,
+      "store": 233,
+      "dieCard": 234,
+      "grave": 246,
+      "step": 147,
+      "UI": 7,
+      "request": 1250,
+      "available_positive_return": 264,
+      "HP": [
+        264,
+        -986
+      ],
+      "direct_typed_caller": null,
+      "observed_BASE_LR_VA": "0x9ddb34",
+      "source_attribution": "原策略observer確認up Strategy1/L60/internal14，同行phase2→3且command[]→[14]、param1250；完整StrategyDamageAll源9e168c以NULL呼beginMagic，duringMagic源9ddb30→return9ddb34與實際BASE LR吻合。此為來源支持的外層策略歸因，並非未hook的typed StrategyDamageAll frame直接實測。"
+    }
+  },
+  "D_t_selected_BASE_candidates": [
+    {
+      "UI": 0,
+      "selected_BASE_candidate_increment": 0,
+      "selected_BASE_candidate_cumulative": 0
+    },
+    {
+      "UI": 1,
+      "selected_BASE_candidate_increment": 0,
+      "selected_BASE_candidate_cumulative": 0
+    },
+    {
+      "UI": 2,
+      "selected_BASE_candidate_increment": 0,
+      "selected_BASE_candidate_cumulative": 0
+    },
+    {
+      "UI": 3,
+      "selected_BASE_candidate_increment": 0,
+      "selected_BASE_candidate_cumulative": 0
+    },
+    {
+      "UI": 4,
+      "selected_BASE_candidate_increment": 0,
+      "selected_BASE_candidate_cumulative": 0
+    },
+    {
+      "UI": 5,
+      "selected_BASE_candidate_increment": 0,
+      "selected_BASE_candidate_cumulative": 0
+    },
+    {
+      "UI": 6,
+      "selected_BASE_candidate_increment": 0,
+      "selected_BASE_candidate_cumulative": 0
+    },
+    {
+      "UI": 7,
+      "selected_BASE_candidate_increment": 5600,
+      "selected_BASE_candidate_cumulative": 5600
+    },
+    {
+      "UI": 8,
+      "selected_BASE_candidate_increment": 960,
+      "selected_BASE_candidate_cumulative": 6560
+    },
+    {
+      "UI": 9,
+      "selected_BASE_candidate_increment": 960,
+      "selected_BASE_candidate_cumulative": 7520
+    }
+  ],
+  "primary_BASE_terms": [
+    {
+      "entry": 156,
+      "return": 158,
+      "UI": 7,
+      "step": 125,
+      "request": 2928,
+      "positive_return": 2928,
+      "observed_HP_debit": 2928,
+      "HP_stores": [
+        157
+      ],
+      "direct_source": {
+        "method": null,
+        "prototype": null,
+        "skill_id": null,
+        "reason": "unknown_direct_method; outer stack is context only"
+      },
+      "source_return_VA": "0x9ddda0",
+      "outer_API_entries": []
+    },
+    {
+      "entry": 161,
+      "return": 163,
+      "UI": 7,
+      "step": 126,
+      "request": 976,
+      "positive_return": 976,
+      "observed_HP_debit": 976,
+      "HP_stores": [
+        162
+      ],
+      "direct_source": {
+        "method": "ActiveSkillMultiDamageEx::exec(BattleLogic*)",
+        "prototype": 60,
+        "skill_id": 2969,
+        "reason": "exact method range; SkillID only matching guest entry"
+      },
+      "source_return_VA": "0x9ee0a0",
+      "outer_API_entries": [
+        160
+      ]
+    },
+    {
+      "entry": 181,
+      "return": 183,
+      "UI": 7,
+      "step": 131,
+      "request": 1511,
+      "positive_return": 1511,
+      "observed_HP_debit": 1511,
+      "HP_stores": [
+        182
+      ],
+      "direct_source": {
+        "method": null,
+        "prototype": null,
+        "skill_id": null,
+        "reason": "unknown_direct_method; outer stack is context only"
+      },
+      "source_return_VA": "0x9dd588",
+      "outer_API_entries": [
+        178
+      ]
+    },
+    {
+      "entry": 206,
+      "return": 208,
+      "UI": 7,
+      "step": 134,
+      "request": 75,
+      "positive_return": 75,
+      "observed_HP_debit": 75,
+      "HP_stores": [
+        207
+      ],
+      "direct_source": {
+        "method": "PassiveSkillWallCover::exec(BattleLogic*)",
+        "prototype": 342,
+        "skill_id": 7013,
+        "reason": "exact method range; SkillID only matching guest entry"
+      },
+      "source_return_VA": "0xa04724",
+      "outer_API_entries": [
+        205
+      ]
+    },
+    {
+      "entry": 225,
+      "return": 227,
+      "UI": 7,
+      "step": 140,
+      "request": 110,
+      "positive_return": 110,
+      "observed_HP_debit": 110,
+      "HP_stores": [
+        226
+      ],
+      "direct_source": {
+        "method": "PassiveSkillWallCover::exec(BattleLogic*)",
+        "prototype": 342,
+        "skill_id": 7013,
+        "reason": "exact method range; SkillID only matching guest entry"
+      },
+      "source_return_VA": "0xa04724",
+      "outer_API_entries": [
+        224
+      ]
+    },
+    {
+      "entry": 272,
+      "return": 274,
+      "UI": 8,
+      "step": 165,
+      "request": 960,
+      "positive_return": 960,
+      "observed_HP_debit": 960,
+      "HP_stores": [
+        273
+      ],
+      "direct_source": {
+        "method": null,
+        "prototype": null,
+        "skill_id": null,
+        "reason": "unknown_direct_method; outer stack is context only"
+      },
+      "source_return_VA": "0x9dd588",
+      "outer_API_entries": [
+        269
+      ]
+    },
+    {
+      "entry": 306,
+      "return": 308,
+      "UI": 9,
+      "step": 188,
+      "request": 960,
+      "positive_return": 960,
+      "observed_HP_debit": 960,
+      "HP_stores": [
+        307
+      ],
+      "direct_source": {
+        "method": null,
+        "prototype": null,
+        "skill_id": null,
+        "reason": "unknown_direct_method; outer stack is context only"
+      },
+      "source_return_VA": "0x9dd588",
+      "outer_API_entries": [
+        303
+      ]
+    }
+  ],
+  "rng": {
+    "initial": 0,
+    "terminal": 11,
+    "fixed_length": 256,
+    "tape_sha256": "05a7b452edf4666d7e397d11c85cb9ad81c91b89fc4e82ed50775717e808be47",
+    "changed_positions": [
+      {
+        "step": 0,
+        "position": 0
+      },
+      {
+        "step": 112,
+        "position": 1
+      },
+      {
+        "step": 113,
+        "position": 2
+      },
+      {
+        "step": 131,
+        "position": 3
+      },
+      {
+        "step": 133,
+        "position": 4
+      },
+      {
+        "step": 139,
+        "position": 5
+      },
+      {
+        "step": 151,
+        "position": 6
+      },
+      {
+        "step": 152,
+        "position": 7
+      },
+      {
+        "step": 165,
+        "position": 8
+      },
+      {
+        "step": 173,
+        "position": 9
+      },
+      {
+        "step": 174,
+        "position": 10
+      },
+      {
+        "step": 188,
+        "position": 11
+      }
+    ]
+  },
+  "source_refs": [
+    {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/prediction002.public.json",
+      "bytes": 19176,
+      "sha256": "e9eec992d0db24daec441020480f3f8ef5649ffc7f834365526c729eebaa1bb7"
+    },
+    {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-index001.public.json",
+      "bytes": 10427,
+      "sha256": "ad2b28c0a685c1fec25910c8c8b3316eb4637a859969d7f1a3592028e5ec9cb3"
+    },
+    {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-a0ba9c.txt",
+      "bytes": 2949,
+      "sha256": "0c416a966d87b4f59182ec050ca29a0f1d11b26cc848b0f77df71fb378b240a7"
+    },
+    {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9dd810.txt",
+      "bytes": 6548,
+      "sha256": "07b07cf891a163e276246febc65536fc02450ae86fb1ffda704e47136cc427a9"
+    },
+    {
+      "file": "outputs/guild1100-attack-feedback-actual-independent-20261101/source-9e1580.txt",
+      "bytes": 7386,
+      "sha256": "5235ab882883dd2183f1ed4d64606aa310c822ec6a6b01637922274dce5a7b6e"
+    },
+    {
+      "file": "outputs/guild1100-attack-feedback-actual-independent-20261101/source-9dda2c.txt",
+      "bytes": 4068,
+      "sha256": "388e3b7a7cf7aae7298e7281679af17c1c190d6ea5f1f4eddc2d2cfcd23ac44b"
+    },
+    {
+      "file": "outputs/guild1100-attack-feedback-actual-independent-20261101/source-9e0e40.txt",
+      "bytes": 13608,
+      "sha256": "21fca109145d80be4cef7f09690e8a0d3e253631a04d9fee23a7eded551e26d6"
+    },
+    {
+      "file": "src/sanguo/_guild_boss/observer.py",
+      "bytes": 19787,
+      "sha256": "6ff005f9f9cf3d11a7570589e729bcd174966772d24fd25c1ce72c031ae091e3"
+    }
+  ],
+  "not_accepted": [
+    "a17/findOpposite/slot68/allATwriter完整動態觀測",
+    "所有P64/P85/P205分支",
+    "無限循環或40回合存活",
+    "最佳隊或相較六卡baseline的強度排名",
+    "實服合法性/傷害或計分公式",
+    "0/14、C11/125、heldout等額外升格"
+  ],
+  "forbidden_attempts": [],
+  "new_native_ELF_live_CU_auth_formal_Git": 0
+}

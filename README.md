@@ -1,5 +1,7 @@
 # 三國又如何：戰鬥與卡牌模型
 
+2026-11-01已完成[韓當／孫權攻擊資源鏈的固定啟動實驗](docs/guild-boss1100-attack-feedback.md)：成本43、194exec／UI9、王已知7520，main＋完整coldCP整份gzip相同。真正2971偷150成立，但反彈後韓當僅剩264HP，後續1250魔法分派使其離場，沒有王複攻或再偷攻；最外Strategy1只保來源支持歸因。卡內position與field容器index分開，未hook中間值不補猜。作者與審者曾混用分析目錄，已保原並撤回錯稱的獨審1336；隔離後fresh直接獨審1716項通過、非盲審且明示曝光，沒有重跑戰鬥。[機讀案例](models/guild-boss1100-attack-feedback-mechanism-case-20261101-v1.json)保留D1／C1／D2與每個斷點。條件3／14、正式0／14、C11／125與A–H0／8不變，分數72–75僅無加成100假說，server未知。全程無登入／ADB／Computer Use／實戰／既有裝備或真金改動。
+
 2026-11-01機制批：已接受[懼魔P235的完整選定規格](docs/native-prototype235-magic-vulnerability.md)，兩版4／5個精確定義、12項完整語義獨審；**C11／125**，原包307／快取310、跨版聯集311個可查SkillID。共用查詢改為readable-v10／immutable-v11 delta／玩家輸入v6，正常魔王CLI來源為boss-v6；舊C10／v5等結果保留各自歷史時期。另以[六卡王越換法正](docs/guild-boss1100-fazheng-mechanism-chain.md)檢查魔傷增幅→自發群療：王體已知34347→46893、成本123→121，各main＋完整coldCP一致；UI7首次群補全溢出，孫尚香此前已被反死，沒有形成永動。屬整卡／裝備／時序的條件對照，不是單技能收益或最佳隊。**條件可模擬3／14、正式輸入0／14、A–H0／8**不變，server gross／積分仍Unknown；無登入、ADB、Computer Use、新實戰或帳號改動。
 
 2026-11-01輪替批已把[軍團董白1100與週六曹植1015](docs/boss-rotation-offline.md)接入同一離線CLI，各1main＋完整coldCP、gzip全bytes相同：373exec／UI12／王已知34347，447exec／UI13／王已知8082。**條件可模擬3／14，正式輸入接受仍0／14**；server分數未校準，兩例只用明示無加成100傷1分假說。全程不登入、不啟動Android模擬器、不使用Computer Use或挑戰次數。[338持有與焦點111族覆蓋表](docs/boss-focus-prototype-coverage.md)區分完整C10與selected條款；下一族選P235，原始大raw留本機，Git採每批2MiB上限。

@@ -1,0 +1,373 @@
+{
+  "kind": "Guild1100_HanDang_SunQuan_attack_resource_feedback_fixed_prerun_prediction",
+  "status": "source_only_not_executed",
+  "purpose": "Test whether original585 copy replenishes attack later drained again by the same originalHan66, and where reflect/normal/halfMaxHP breaks the chain; not best lineup or infinite loop.",
+  "scenario": {
+    "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/pair-scenario002.json",
+    "bytes": 10768,
+    "sha256": "e90e2745e111e6833b1d1cd1f269120c9722108fb493101a5aee21d8098b3a12"
+  },
+  "owned_input": {
+    "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/owned-pair001.public.json",
+    "bytes": 24478,
+    "sha256": "68446a6c35a350d910553fe6a00eb54f700ee8b3798ab5d520bfcdbf2ce64deb"
+  },
+  "fixed_aliases": [
+    "card76",
+    "card54"
+  ],
+  "cost": 43,
+  "all_original_birth_skills_retained": {
+    "card76": [
+      2964,
+      2969,
+      2970,
+      2971,
+      2972,
+      2977,
+      2982,
+      2046
+    ],
+    "card54": [
+      5,
+      231,
+      236,
+      1665,
+      2200
+    ]
+  },
+  "target": {
+    "resource": "GuildBossLevelInfo",
+    "config_id": 1100,
+    "primary_original_CardID": 585,
+    "initial_attack_base_from_selected_input": 1500,
+    "original_enemy_skillIDs": [
+      7024,
+      7025,
+      7027,
+      2499,
+      7040,
+      1003,
+      7013
+    ]
+  },
+  "execution_if_root_later_authorizes": {
+    "normal_CLI": true,
+    "new_worker": false,
+    "main": 1,
+    "whole_cold_CP": 1,
+    "maximum_native_ends": 2,
+    "budgets": {
+      "wall_seconds": 600,
+      "microsteps": 20000,
+      "events": 200000,
+      "checkpoint_replays": 1
+    },
+    "same_original_input_unchanged": true,
+    "raw_first": true,
+    "on_first_execution_or_input_or_CP_failure": "Preserve request/plan/prereg/auth/source pins, partial raw/journal/failure; stop. No reseed/reorder/HP/gear edits, no retry.",
+    "not_triggered_or_early_death": "Valid natural result; do not inject SunQuan, change position, force a skill, reset counter, or rescue either owner."
+  },
+  "identities": {
+    "Han": "original down slot0 Card66 from completeownedcard76; bind original pointer/lifecycle, not CardID or matching amount alone",
+    "Sun": "original down slot1 Card17 from completeownedcard54",
+    "boss": "original up slot0 Card585 primary; not a replacement/spawn with sameCardID"
+  },
+  "selection_rule": "Scan chronological complete original trace. Select the first original2971 execution satisfying all observed/source-reconstructable qualifications, not a later convenient matching amount. Then the first subsequent qualified original7024 whose actual opposite is that sameHan; then the next qualified original2971. Record all intervening executions/writers, failed gates, turns and deaths.",
+  "branches": [
+    {
+      "id": "Q0-input",
+      "prediction": "Exact original two Card14s/gear/birth and cost43; same enemyCard14/BPs/tuple(0,500000000,500000000), original256tape/time8zero/Auto/emptycommands/native80 as parent. Only input reduction and explicit size2 bound.",
+      "source_refs": [
+        {
+          "file": "models/boss-rotation-guild1100-scenario-20261101-v1.json",
+          "bytes": 10772,
+          "sha256": "0dc807e8a43d68b95bf97057d6eb85adc0a7c013e1071322d4b58f926da2c499"
+        }
+      ]
+    },
+    {
+      "id": "Q1-qualification",
+      "prediction": "2971: config/owner nonnull,6params, enemyselectedlist nonempty first; p1=101 requires counter>1; then actuala17 must find Card17 in this ownerPlayer getAllCardsInField (state2 occurrences). Each check repeats. Hand/deck/prior-ever-present is insufficient.",
+      "false_branch": "No selected enemy or insufficientcounter or faileda17 => no2971 drain. No event is not proof which gate failed. Unobserved dynamic qualification remainsUnknown.",
+      "source_refs": [
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9f3f60.txt",
+          "bytes": 16631,
+          "sha256": "5432695946396b5b8f68d6912212699d90df542e8ff39df3015ce5f3d631a2dd"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9ce214.txt",
+          "bytes": 8082,
+          "sha256": "a6941ab16c4031e4b16ca999a6579cf83b403d635ff385020b1177152ba930a3"
+        }
+      ]
+    },
+    {
+      "id": "Q2-counter",
+      "prediction": "checkSkillCondition success writes counter0 at9e4804; failure returnsfalse withoutthatwrite. Native resetSkillPhase sets19999 (all or allbutselected) and commonreset sets99999. These are original semantics, not host actions in this plan. No asserted natural fire interval or firstUIturn.",
+      "source_refs": [
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9e450c.txt",
+          "bytes": 13342,
+          "sha256": "4b259dad1477e0fb7fc498e5b721adca4ab00c6adf48dc5509329ea7f8bbe519"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9dbb28.txt",
+          "bytes": 1371,
+          "sha256": "8bbdb2e02cb21cb4a4cee72c6a05c704cad774c0b3855c02193313add214d1c0"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9dbba8.txt",
+          "bytes": 960,
+          "sha256": "2eb51012ac69857870dfeecd50333ffcee754dff2cef603edeabc4fe63b6ebad"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9e44bc.txt",
+          "bytes": 194,
+          "sha256": "f0b0edcc794effc87df64cc575889ce4c247accfa8801718c46285c3cac57faf"
+        }
+      ]
+    },
+    {
+      "id": "Q3-negative-query",
+      "prediction": "For each selected enemy,2971 calls checkCanBeMagic(NULL,-1,85,false). This is attribute qualification, not magicdamage; it doesnot itself enterP235. Source card+0xa4 positive mayrejectfirst; positive targetNoPassive returns true before negative-type passive checks. CasterNoMagic/upstream skip and target resistance are separate; actualbool must be recorded.",
+      "source_refs": [
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9f3f60.txt",
+          "bytes": 16631,
+          "sha256": "5432695946396b5b8f68d6912212699d90df542e8ff39df3015ce5f3d631a2dd"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9dd810.txt",
+          "bytes": 6548,
+          "sha256": "07b07cf891a163e276246febc65536fc02450ae86fb1ffda704e47136cc427a9"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9dbe8c.txt",
+          "bytes": 4184,
+          "sha256": "67fb60dbe83c11198604faf05b7c9647a0b111d6fd0be2949acc7364d0bdccec"
+        }
+      ]
+    },
+    {
+      "id": "Q4-drain",
+      "prediction": "At each true negativegate and saved signedBtotal>=1: q=minSigned(100000,FCVTZS32(FMUL32(FDIV32(SCVTF32(10),F32(100)),SCVTF32(Btotal)))); originaltarget attackChange(-q) at9f42b0, originalHan attackChange(sum minSigned(savedBtotal,q)) at9f42c4. For one originalboss this is one target. Gatefalse leaves it untransferred; successfulcondition can still endwith ownerattackChange(0).",
+      "qualification": "No unknown/reentrant target or overflow domain substituted. Preserve requested, actualstored deltas and total incloneTurn separately.",
+      "source_refs": [
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9f3f60.txt",
+          "bytes": 16631,
+          "sha256": "5432695946396b5b8f68d6912212699d90df542e8ff39df3015ce5f3d631a2dd"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9de938.txt",
+          "bytes": 214,
+          "sha256": "95e403a7134173c99d784010861779c9452c9590e24d84d70c97f4fa38fe2cc1"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9db25c.txt",
+          "bytes": 168,
+          "sha256": "4d2db5e34387e28f46b118ccd39945d1accef4f21d967f73d5250c82282df3b9"
+        }
+      ]
+    },
+    {
+      "id": "Q5-copy",
+      "prediction": "7024[100,0,99999,0] consumes original100% RNGcheck then uses nativefindOppositeCard. Only when actualopposite state2 and Htotal>Btotal does it copyAT. Inputslot0/Pre2 do not prove actualfieldposition. SunQuan mayoccupy opposite instead, or Han maynever becomeopposite.",
+      "amount": "Beforewrite targetAT is reread. With currentbase1500 the signedW32 cap1500*99999=149998500. attackChangeTo writes nonnegative stored=minSigned(actualrereadHtotal,cap), without subtracting bossoneTurn. Bosstotalafter is ADDW(stored,oneTurn); onlyoneTurn0/nootherwriter gives total==HanAT.",
+      "failure_branch": "Noopposite/otheropposite/H<=B => no claimedHan-to-boss copy. A SunQuan-to-boss copy is a different resource source and must not be called Han feedback.",
+      "source_refs": [
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9ef120.txt",
+          "bytes": 19493,
+          "sha256": "daeeb747924dbf9ce3948c4bbb088e3512fd5c63af97fc3d0e272109226ea7ed"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-a0ba9c.txt",
+          "bytes": 2949,
+          "sha256": "0c416a966d87b4f59182ec050ca29a0f1d11b26cc848b0f77df71fb378b240a7"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9de9b4.txt",
+          "bytes": 149,
+          "sha256": "c01ea1ddbb366b49079e0a46381e39d4ab041b24b95251cfe5bdb0eecc378a2e"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9db25c.txt",
+          "bytes": 168,
+          "sha256": "4d2db5e34387e28f46b118ccd39945d1accef4f21d967f73d5250c82282df3b9"
+        }
+      ]
+    },
+    {
+      "id": "Q6-minimal-regeneration",
+      "prediction": "A full positive witness is D1: sameHan2971 stealspositiveq from originalboss; C1: lateroriginalboss7024 positively raises its storedAT using actualsameHan opposite and raw cap; D2: next sameHan2971 again takes positiveq with Sunstillqualifying. This demonstrates a finite repeatable resource edge in this trace, not indefinite survival,40UIrounds or bestD(t).",
+      "exclusion": "Intervening AT writers, owner replacement,source ambiguity or incompletea17/opposite evidence => endpoint observations may remain valid but exclusive feedback attribution isUnknown. Do not allocate by coincidental amounts.",
+      "source_refs": [
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9ef120.txt",
+          "bytes": 19493,
+          "sha256": "daeeb747924dbf9ce3948c4bbb088e3512fd5c63af97fc3d0e272109226ea7ed"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9f3f60.txt",
+          "bytes": 16631,
+          "sha256": "5432695946396b5b8f68d6912212699d90df542e8ff39df3015ce5f3d631a2dd"
+        }
+      ]
+    },
+    {
+      "id": "Q7-reflect",
+      "prediction": "2499/P205 constructor type3. receiveNormalDamage stores actualnormal-stage incomingD to thatskill+68 at9dd728 before trigger9dd73c. P205onTrigger binds originalattacker, rejectsNULL/nonzeroattacker+27, p4=2 addsnogenderfilter, performsoriginalRNG<=100 and condition, marksactive. Activeexec uses FCVTZS32(FMUL32(FDIV32(SCVTF32(100),F32(100)),SCVTF32(slotD))); then receiveDivineDamage(NULL) at9fa614 on originalattacker. Not attackpanel, bossBASEreturn, or normalnetdamage bydefinition.",
+      "measurement": "SelectedHan normal->boss normalframe->same2499 onTrigger/queuedexec->originalHan divine/BASE/HP store. Distinguish requestedreflection, positiveAPIreturn, actualHPdelta and subsequent state/grave. If same68 slot overwritten beforeexec, keepUnknown; never match by amount.",
+      "scope": "PositivebossNoPassive upstreamreceiveNormal bypasses type3; queuedexec withactive0 is not an effect. Large signed values retain exact F32 policy,not integeridentityshortcut.",
+      "source_refs": [
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9fa4e8.txt",
+          "bytes": 1386,
+          "sha256": "0390d84172ea814527f33f36ba5cebf96682ff05f87675043cf0c349a1f65122"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9dd684.txt",
+          "bytes": 3486,
+          "sha256": "5f5cab87120a134e0f9bf470efc29090c23d95f2ec40cad547dc82ef5e3af16f"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9faa38.txt",
+          "bytes": 4100,
+          "sha256": "be00b2b121896ddf58548b1fe661c6a753966fea4a6cfe54470fecfd417e5fb5"
+        },
+        {
+          "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9fa56c.txt",
+          "bytes": 13705,
+          "sha256": "3a28374a7a0ef122646d13a2ec36b5a7b56e3fa0c896df966a4842be9f530483"
+        }
+      ]
+    },
+    {
+      "id": "Q8-survival",
+      "prediction": "AT growth can increase Hanordinary attack and the reflection burden. Separately record originalbossnormal,7025 halfMaxHP branch, HP/maxHP/aura/2046 writes and Han/Sundeaths. A death before C1/D2 is an observed startup/survival break, not falsification of an unqualified ATformula.",
+      "not_claimed": "No guessed firstcast/UIturn,HPafterround,totalD(t),damagegain or finalscore. PairhasnoFaZheng3289/P236; Hanmagic doesnot automatically feed teammatehealing."
+    },
+    {
+      "id": "Q9-other-components",
+      "prediction": "Keep all13 birthskills and all7 boss skills. Han2964 magic/P235,2969divine,2970a59/2972a18,2977wall-aura/2982ATaura/2046birthHP; Sun5/1665auras,231d3magic,236contextualAT,2200haoQi remain separatepossible writers/effects. Do not label all AT gains2971 or all bossdamagefeedback."
+    },
+    {
+      "id": "Q10-natural-order",
+      "prediction": "Two cards reduce blockers, not force position. Actualdraw/order/wait/basewait/fieldpositions/ownerstate determine the window. Pre2/3 is source metadata only. No permutation/reseed if Sunfirst, Hanafter,gateclosed or walllosesearly."
+    },
+    {
+      "id": "Q11-wholeCP",
+      "prediction": "Complete normalCLI main and independently cold-restored wholeCP must have sameoriginalrequest, readbacks, terminal8semantic domains, observerstate/events/views and gzipbytes under existingcontract. Failure keeps raw andstops; construction/skillentry/endalone isnot mechanism acceptance."
+    }
+  ],
+  "unmeasured": {
+    "first_Han_field_UI": null,
+    "first_Sun_field_UI": null,
+    "first_qualified_2971_UI": null,
+    "first_actual_Han_opposite_copy_UI": null,
+    "feedback_cycles": null,
+    "reflect_Han_HP_loss": null,
+    "D_t": null,
+    "terminal_HP": null,
+    "certified_gross": null,
+    "server_points": null,
+    "conditional_points": null
+  },
+  "score_policy": "Keep explicit unbonused100 hypothesis only; no1101country3%/2116 calibration; legality/server formula unverified.",
+  "source_refs": {
+    "9f3f60": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9f3f60.txt",
+      "bytes": 16631,
+      "sha256": "5432695946396b5b8f68d6912212699d90df542e8ff39df3015ce5f3d631a2dd"
+    },
+    "9ef120": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9ef120.txt",
+      "bytes": 19493,
+      "sha256": "daeeb747924dbf9ce3948c4bbb088e3512fd5c63af97fc3d0e272109226ea7ed"
+    },
+    "9e450c": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9e450c.txt",
+      "bytes": 13342,
+      "sha256": "4b259dad1477e0fb7fc498e5b721adca4ab00c6adf48dc5509329ea7f8bbe519"
+    },
+    "9ce214": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9ce214.txt",
+      "bytes": 8082,
+      "sha256": "a6941ab16c4031e4b16ca999a6579cf83b403d635ff385020b1177152ba930a3"
+    },
+    "a0ba9c": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-a0ba9c.txt",
+      "bytes": 2949,
+      "sha256": "0c416a966d87b4f59182ec050ca29a0f1d11b26cc848b0f77df71fb378b240a7"
+    },
+    "9db25c": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9db25c.txt",
+      "bytes": 168,
+      "sha256": "4d2db5e34387e28f46b118ccd39945d1accef4f21d967f73d5250c82282df3b9"
+    },
+    "9de938": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9de938.txt",
+      "bytes": 214,
+      "sha256": "95e403a7134173c99d784010861779c9452c9590e24d84d70c97f4fa38fe2cc1"
+    },
+    "9de9b4": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9de9b4.txt",
+      "bytes": 149,
+      "sha256": "c01ea1ddbb366b49079e0a46381e39d4ab041b24b95251cfe5bdb0eecc378a2e"
+    },
+    "9fa4e8": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9fa4e8.txt",
+      "bytes": 1386,
+      "sha256": "0390d84172ea814527f33f36ba5cebf96682ff05f87675043cf0c349a1f65122"
+    },
+    "9faa38": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9faa38.txt",
+      "bytes": 4100,
+      "sha256": "be00b2b121896ddf58548b1fe661c6a753966fea4a6cfe54470fecfd417e5fb5"
+    },
+    "9fa56c": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9fa56c.txt",
+      "bytes": 13705,
+      "sha256": "3a28374a7a0ef122646d13a2ec36b5a7b56e3fa0c896df966a4842be9f530483"
+    },
+    "9dd684": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9dd684.txt",
+      "bytes": 3486,
+      "sha256": "5f5cab87120a134e0f9bf470efc29090c23d95f2ec40cad547dc82ef5e3af16f"
+    },
+    "9dbb28": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9dbb28.txt",
+      "bytes": 1371,
+      "sha256": "8bbdb2e02cb21cb4a4cee72c6a05c704cad774c0b3855c02193313add214d1c0"
+    },
+    "9dbba8": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9dbba8.txt",
+      "bytes": 960,
+      "sha256": "2eb51012ac69857870dfeecd50333ffcee754dff2cef603edeabc4fe63b6ebad"
+    },
+    "9e44bc": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9e44bc.txt",
+      "bytes": 194,
+      "sha256": "f0b0edcc794effc87df64cc575889ce4c247accfa8801718c46285c3cac57faf"
+    },
+    "9dbe8c": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9dbe8c.txt",
+      "bytes": 4184,
+      "sha256": "67fb60dbe83c11198604faf05b7c9647a0b111d6fd0be2949acc7364d0bdccec"
+    },
+    "9dd810": {
+      "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/source-9dd810.txt",
+      "bytes": 6548,
+      "sha256": "07b07cf891a163e276246febc65536fc02450ae86fb1ffda704e47136cc427a9"
+    }
+  },
+  "no_new_VM_ELF_live_auth_CU_formal_Git": true,
+  "preserved_input_gate_failure": {
+    "file": "outputs/guild1100-attack-feedback-prerun-candidate-20261101/pure-check001-failure.public.json",
+    "bytes": 828,
+    "sha256": "052ef931b1f467d7fe42e421ba76ee70322641416e078f28a20c5725a83d5d44"
+  }
+}

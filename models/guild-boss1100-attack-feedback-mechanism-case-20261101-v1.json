@@ -1,0 +1,284 @@
+{
+  "kind": "source_bound_native_resource_feedback_mechanism_case",
+  "schema_version": 1,
+  "date": "2026-11-01",
+  "at_utc": "2026-11-01T15:41:54.801401+00:00",
+  "status": "native_single_transfer_observed_feedback_not_realized_under_exact_frozen_input",
+  "scope": {
+    "platform": "Google international Android0.43.3/102",
+    "manifest": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    "resource": "GuildBossLevelInfo",
+    "config_id": 1100,
+    "native_library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "live_input_or_server_equivalence": null
+  },
+  "scenario": {
+    "file": "models/guild-boss1100-attack-feedback-pair-scenario-20261101-v1.json",
+    "bytes": 10768,
+    "sha256": "e90e2745e111e6833b1d1cd1f269120c9722108fb493101a5aee21d8098b3a12"
+  },
+  "original_pre_execution_prediction": {
+    "file": "models/guild-boss1100-attack-feedback-prediction-20261101-v1.json",
+    "bytes": 19176,
+    "sha256": "e9eec992d0db24daec441020480f3f8ef5649ffc7f834365526c729eebaa1bb7"
+  },
+  "actors": [
+    {
+      "role": "Han",
+      "alias": "card76",
+      "CardID": 66,
+      "original_input_slot": 0,
+      "level": 60,
+      "stars": 5,
+      "inscription": 2046
+    },
+    {
+      "role": "Sun",
+      "alias": "card54",
+      "CardID": 17,
+      "original_input_slot": 1,
+      "level": 60,
+      "stars": 5,
+      "inscription": 2200
+    },
+    {
+      "role": "king",
+      "CardID": 585,
+      "original_enemy_position": 0
+    }
+  ],
+  "identity_policy": "Original pointer/lifecycle per pass, not CardID, equal numbers or addresses reused across coldCP.",
+  "original_birth_skills": {
+    "card76": [
+      2964,
+      2969,
+      2970,
+      2971,
+      2972,
+      2977,
+      2982,
+      2046
+    ],
+    "card54": [
+      5,
+      231,
+      236,
+      1665,
+      2200
+    ]
+  },
+  "cost": 43,
+  "main_and_full_cold_CP": [
+    1,
+    1
+  ],
+  "exec_per_pass": 194,
+  "terminal_UI": 9,
+  "whole_observed_semantics_and_gzip_bytes_equal": true,
+  "all_guest_memory_compared": false,
+  "mechanism_edges": [
+    {
+      "id": "D1",
+      "kind": "transfer_enemy_total_AT_to_owner_stored_AT",
+      "skill": 2971,
+      "Prototype": 85,
+      "params": [
+        101,
+        10,
+        5,
+        1,
+        100000,
+        0
+      ],
+      "condition": "a17, same-owner-player field Card17; successful condition and qualified negative query required",
+      "source_rule": "F32 10 percent of saved target total AT, per-target cap100000, stored subtraction and owner addition; no HP cost or P235 damage multiplier",
+      "observed_positive_instances": 1,
+      "observed_exec_entries": 5,
+      "event_entry": 168,
+      "step": 128,
+      "UI": 7,
+      "counter_entry_to_return": [
+        100003,
+        0
+      ],
+      "q": 150,
+      "king_stored_and_total_AT": [
+        1500,
+        1350
+      ],
+      "Han_stored_and_total_AT": [
+        1361,
+        1511
+      ],
+      "both_oneTurn_AT": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C1",
+      "kind": "copy_from_true_opposite_total_AT_to_king_stored_AT",
+      "skill": 7024,
+      "Prototype": 64,
+      "params": [
+        100,
+        0,
+        99999,
+        0
+      ],
+      "source_rule": "same actual position,state2,higher total AT; selected stored cap149998500. No subtraction from source. oneTurn is not subtracted before stored write.",
+      "original_exec_entries": [
+        132,
+        254,
+        283
+      ],
+      "positive_sameHan_copy_observed": false,
+      "whole_case_attackChangeTo_calls": 0,
+      "source_reconstructed_branches": [
+        "132: Han1361 below king1500",
+        "254 after Han death: Sun field array index0 but card.position1, king.position0",
+        "283: Sun now position0 but960 below king1350"
+      ],
+      "findOpposite_target_direct_hook": false
+    },
+    {
+      "id": "D2",
+      "kind": "subsequent_same_original2971_positive_transfer_after_C1",
+      "observed": false,
+      "reason": "No C1; Han dies before the first post-D1 king7024 opportunity."
+    }
+  ],
+  "survival_costs": [
+    {
+      "id": "R1",
+      "mechanism": "P205 selected normal-stage incoming reflected through divine(NULL)",
+      "skill": 2499,
+      "original_normal_entry": 178,
+      "trigger": 179,
+      "exec": 187,
+      "divine_entry": 188,
+      "BASE_entry": 189,
+      "HP_store": 190,
+      "requested": 1511,
+      "positive_available_HP_return": 1511,
+      "HP": [
+        1775,
+        264
+      ],
+      "lethal": false,
+      "slot68_direct_hook": false,
+      "scope": "Same original P205 instance, one preceding qualified normal writer and no interleaved same-target normal before exec supports source contraction; arbitrary overwrite/reentry remains Unknown."
+    },
+    {
+      "id": "M1",
+      "mechanism": "later magic damage dispatch",
+      "step": 147,
+      "native_turn": 14,
+      "BASE_entry": 232,
+      "HP_store": 233,
+      "die_event": 234,
+      "grave_event": 246,
+      "requested": 1250,
+      "positive_available_HP_return": 264,
+      "stored_HP": [
+        264,
+        -986
+      ],
+      "lethal": true,
+      "normalized_BASE_return_LR": "0x9ddb34",
+      "outer_attribution": "original up Strategy1 Lv60 hook/command[14]/param1250 and complete StrategyDamageAll source are compatible; outer LR/SP typed frame unhooked, source-supported rather than direct parent proof"
+    }
+  ],
+  "damage_and_score": {
+    "known_original_king_BASE_terms": [
+      2928,
+      976,
+      1511,
+      75,
+      110,
+      960,
+      960
+    ],
+    "known_candidate_and_positive_returns": 7520,
+    "curve_UI_cumulative": [
+      [
+        7,
+        5600
+      ],
+      [
+        8,
+        6560
+      ],
+      [
+        9,
+        7520
+      ]
+    ],
+    "raw_HP_interval": [
+      500000000,
+      499992480
+    ],
+    "interval_net_is_not_certified_gross": true,
+    "unbonused100_hypothesis_points": [
+      72,
+      75
+    ],
+    "server_score": null,
+    "certified_gross": null,
+    "country_bonus_applied": false
+  },
+  "measurement_limits": [
+    "a17 exact helper return, findOpposite returned pointer, slot68 and every AT/position intermediate memory store were not directly tapped",
+    "Source reconstruction is limited to unique observed boundary states and original source contract; not a blanket no-intervening-writer guarantee",
+    "No finite positive feedback cycle, UI40 steady survival, best lineup, standalone skill gain or server legality acceptance"
+  ],
+  "audit": {
+    "author": {
+      "file": "evidence/boss-attack-feedback-20261101/actual-mechanism-analysis.json",
+      "bytes": 36277,
+      "sha256": "7e4cb497ad5cb96d0c2af9beb362d26de83a4a839fd2efaed198a5835aa13fb3"
+    },
+    "fresh_independent_review": {
+      "file": "evidence/boss-attack-feedback-20261101/actual-independent-review.json",
+      "bytes": 22331,
+      "sha256": "ed471af5fa932b9118e6505e3a3d98f2c7566be6eb5ef6f2dcaf51daa79eb6cf"
+    },
+    "fresh_independent_handoff": {
+      "file": "evidence/boss-attack-feedback-20261101/actual-independent-handoff.json",
+      "bytes": 5045,
+      "sha256": "f70089a67656e81d35f60f06b72ff5a83854d60dbc43b77b8cc1eba459ac2e99"
+    },
+    "collision_history": {
+      "file": "evidence/boss-attack-feedback-20261101/analysis-collision-preservation.json",
+      "bytes": 4775,
+      "sha256": "c703690781095067e8b85d37094c10cfc087aa7e769b862588a787d6f7946feb"
+    },
+    "independence": "Fresh direct independent1716 checks, non-blind and exposure disclosed; author140/new + retained author1336 kept separate. No native rerun for review.",
+    "failed_attempts": "Source001 whitelist rejection, root failed-list schema assertion, collided reviewer/reader failures and all prior versions retained locally with exact pins."
+  },
+  "preservation": {
+    "file": "evidence/boss-attack-feedback-preservation-20261101.json",
+    "bytes": 16110,
+    "sha256": "2576f59432b8a8cfd9b52e712062053a27c6bb2ff73252edf481a03375f20d53"
+  },
+  "acceptance_unchanged": {
+    "C": "11/125",
+    "conditional_focus_targets": "3/14",
+    "formal_focus_inputs": "0/14",
+    "A_H": "0/8",
+    "server_formula": null
+  },
+  "next_required_predicate": "Keep original Han alive and truly opposite through the next king copy window, with Sun17 still qualifying, then observe another true2971 transfer. Any changed lineup must be a new prelocked mechanism case; no claim current flat HP support automatically rescues him.",
+  "actions": {
+    "Computer_Use": 0,
+    "ADB": 0,
+    "login": 0,
+    "live_challenges": 0,
+    "card_or_inscription_changes": 0,
+    "real_money": 0
+  }
+}
