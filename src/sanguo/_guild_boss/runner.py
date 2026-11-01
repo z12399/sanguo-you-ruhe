@@ -132,6 +132,8 @@ def initialize_started_battle(engine,observer,request,gate,journal):
     vectors=[engine._card_vector(record['cards'][side])for side in ['down','up']]
     engine._call(0x9D6C88,logic,*vectors,t['position'],t['nonnegative_gate'],t['card_hp']);engine.logic=logic
     engine._call(0x9D91D8,logic,request['max_native_turns'])
+    if request['kind']=='conditional_BossRotation_native_request_v1':
+        need(o.read32(logic+0x38)==request['max_native_turns'],'original_rotation_maxTurn_readback')
     engine._call(0x9D6F98,logic,record['pointer'],record['pointer']+0x68)
     engine._call(0x9D7010,logic,record['pointer']+0xD0)
     need(engine._special_snapshot(logic+0x128)=={'dialog_id':0,'extra_cards':[],'victory_conditions':[]},'Guild_original_ctor_empty_SpecialInfo')

@@ -3,8 +3,24 @@ import csv
 import gzip
 import io as stringio
 import json
+from copy import deepcopy
 from .runtime import save_new,ref
-from .scoring import eligibility,project as project_conditional_scores
+from .scoring import eligibility,project as project_conditional_scores,rotation_request
+
+
+def rotation_metadata(request):
+    if not rotation_request(request):return None
+    route,producer,mode={('GuildBossLevelInfo',1100):('guild_boss_start','guild_boss_response',8),
+        ('SpecialBossLevelInfo',1015):('boss_start','special_boss_response',7)}[(request['resource'],request['config_id'])]
+    if (request.get('initialization_route')!=route or request.get('response_producer')!=producer or
+        request.get('boss_initialization',{}).get('producer')!=producer or
+        type(request.get('mode_context',{}).get('value'))is not int or request['mode_context']['value']!=mode):
+        raise ValueError('BossRotation_report_route_producer_mode_mismatch')
+    return {'resource':request['resource'],'config_id':request['config_id'],
+        'initialization_route':route,'response_producer':producer,'mode':mode,
+        'mode_context':deepcopy(request['mode_context']),
+        'rotation_score_policy':request['rotation_score_policy'],
+        'bonus_rule_verified':False,'bonus_rule':'Unknown_not_applied'}
 
 
 def shared_hp_metadata(request):
@@ -60,6 +76,7 @@ def experimental_primary_hp_summary(out,result):
 
 
 def publish(out,request):
+    rotation=rotation_metadata(request)
     result=json.loads((out/'native/result.public.json').read_bytes())
     metrics=json.loads((out/'native/metrics.public.json').read_bytes())
     with gzip.open(out/'native/main.raw.json.gz','rb')as f:main=json.load(f)
@@ -79,6 +96,9 @@ def publish(out,request):
         'recorded_profile_is_posthoc_training':request['kind']=='recorded_Guild1101_calibration_request_draft'}
     assumptions['conditional_score_projection_assumptions']=score_projection['assumptions']
     assumptions['eligible_starting_card_count_assumption']=score_projection['eligibility']
+    if rotation is not None:
+        assumptions.update(rotation)
+        assumptions['kind']='BossRotation_explicit_scenario_assumptions'
     shared=shared_hp_metadata(request)
     if shared is not None:assumptions['shared_current_hp']=shared
     save_new(out/'assumptions.json',assumptions)
@@ -94,6 +114,11 @@ def publish(out,request):
         'server_score_formula':None,'338_all_lineups_tested':False,'no_new_live_game_actions':True}
     summary['conditional_score_projection']=score_projection
     summary['conditional_score_file']=ref(out/'conditional-score.json')
+    if rotation is not None:
+        summary.update(rotation)
+        summary['kind']='BossRotation_native_terminal_summary'
+        summary['certified_primary_gross']=None
+        summary['certified_all_enemy_gross']=None
     if shared is not None:summary['shared_current_hp']=shared
     experimental=experimental_primary_hp_summary(out,result)
     if experimental is not None:summary['experimental_primary_hp']=experimental

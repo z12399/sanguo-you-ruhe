@@ -1,6 +1,8 @@
 # 全遊戲模型：目前實作與接續工作
 
-本批推進D／H的[原王傷害計量](guild-boss1101-primary-hp-measurement.md)：1個固定六卡情境、2個Python來源版本、2main＋2coldCP，186筆來源合格扣血＝385004；所有舊語義gzip全等，初始化500M→T不入傷害。原王正生命範圍的量測已有[有限接受](../models/guild-boss1101-primary-hp-acceptance-20261101-v1.json)，其他情境與server gross／積分不繼承。v4b正常check／run及報表入口已接通；source-v4完整窄審、v4b147項、actual3290＋66增量與40個完整native aliases分域保存。C10／125、焦點0／14及A–H0／8不升。新Begin仍是待合併候選及事件collector缺口，不把來源設計當實服入口完成。
+2026-11-01輪替批已把[軍團董白1100與週六曹植1015](boss-rotation-offline.md)接入同一離線CLI，各1main＋完整coldCP、gzip全bytes相同：373exec／UI12／王已知34347，447exec／UI13／王已知8082。**條件可模擬3／14，正式輸入接受仍0／14**；server分數未校準，兩例只用明示無加成100傷1分假說。全程不登入、不啟動Android模擬器、不使用Computer Use或挑戰次數。[338持有與焦點111族覆蓋表](boss-focus-prototype-coverage.md)區分完整C10與selected條款；下一族選P235，原始大raw留本機，Git採每批2MiB上限。
+
+本批推進D／H的[原王傷害計量](guild-boss1101-primary-hp-measurement.md)：1個固定六卡情境、2個Python來源版本、2main＋2coldCP，186筆來源合格扣血＝385004；所有舊語義gzip全等，初始化500M→T不入傷害。原王正生命範圍的量測已有[有限接受](../models/guild-boss1101-primary-hp-acceptance-20261101-v1.json)，其他情境與server gross／積分不繼承。v4b正常check／run及報表入口已接通；source-v4完整窄審、v4b147項、actual3290＋66增量與40個完整native aliases分域保存。C10／125、焦點0／14及A–H0／8不升。新Begin依#9停在既有設計，不新增入口實作；不把來源設計當實服入口完成。
 
 本批推進D／E的具體調度與H的機制歸因：[三隊5830項原raw核對與97項窄審](guild-boss1101-mainline-mechanisms.md)將未上場組件與真正觸發分開；[155的330／331選定規格](guild-boss1101-card155-absorb.md)有12條源規則、兩種真caller及176項獨立窄查，沒有升完整族。[NoSlow新整隊](guild-boss1101-no-slow.md)只有slot4王越190→夏侯霸206，手牌抵抗端點吻合、補第五場位但已知王傷少34800；source85／actual1591及root原始首query核回，main＋coldCP各2204exec/UI40完整保存相同。核心原碼與舊raw未改；C10／125、焦點0／14及A–H0／8不升。下一個輸入閉合工作已定位[新Begin三個介面缺口](guild-boss1101-live-begin-readiness.md)，尚未實作／實戰；該時點完整HP寫入與host-write覆蓋仍待獨立profile驗證；目前已由頁首所述的有限量測閉合指定情境，仍不稱server gross。
 
@@ -44,7 +46,7 @@
 | 門檻 | 整體已過／總數 | 已完成的可核對子域 | 還差什麼才能通過 |
 | --- | ---: | --- | --- |
 | A：來源與目錄 | 0／1 | 兩份52表已索引；快取477張Card、4333原始Skill列／4332唯一ID；已載Card／Skill選定欄位全量吻合 | 完整引用閉包、非戰鬥／占位分類、跨表及伺服器來源範圍仍須總驗收；原始目錄數不是語義完成數 |
-| B/H今日條件後端／正式CLI | **1／1後端；1／1 CLI** | [原基準與兩卡持有輸入](guild-boss1101-conditional-input.md)分別完整原生重播；明示敵Card14／BP／tuple／RNG／control與假設 | 只接受今日1101兩個有界輸入，正式一指令已閉合；全338任意組合與實服合法性未驗；不取代下列0／14 |
+| B/H條件後端／正常CLI | **條件可模擬3／14** | 1101既存正常入口；[1100／1015](boss-rotation-offline.md)各1main＋完整coldCP、D(t)／有限估分／假設與獨立審核 | 只對固定完整情境成立；其餘11個焦點目標、338任意組合與實服合法性未驗，不取代下列正式0／14 |
 | D/H今日原王HP量測 | **1個情境／2個來源版本** | [逐API與全部HP寫入](guild-boss1101-primary-hp-measurement.md)的186筆＝385004，main／coldCP與原語義全bytes相同；setup、host通知、commit及終局身分已核 | 限原王正生命／單調扣血範圍；回血、修正、重入、未知writer及其他情境須另驗。不是server gross或整體D／H通過 |
 | B焦點：魔王／軍團邪神輸入 | **0／14** | 一般魔王來源0／12、UI軍團邪神0／2；兩配置來源分類及唯讀快取已保存 | 最終敵Card／覆寫／實際回合／特殊卡／召喚需按事前規則對真來源接受；群推廣另0／14，與歷史20分母分開 |
 | G焦點：傷害→積分 | **Unknown／未定分母** | 既有魔王對照及[軍團邪神唯一訓練實測](guild-boss-live-training-result.md)：個人+2116／共享淨減144051，與3%文字分列 | 必須實測原傷害、UI／server積分與結算，不能以傷害直接代積分 |
@@ -55,6 +57,29 @@
 | F：隨機與取整 | 0／1 | byte亂數帶、選取分支、部分float32及有號取整鏈已有原生差分 | 初始化隨機與戰鬥亂數來源須完整分開；全部算法的零、負、邊界、大值及分支域尚未封閉 |
 | G：實服與持續回歸 | 0／1 | 魔王及地牢已有真來源的有限場面／終局對照，保留事前預測與事後補測之別 | 缺逐事件、跨模式及未參與調整的完整保留驗收；中途切Auto、未實讀回合上限等限制不取消 |
 | H：分析輸出 | 0／1 | [機制搜尋契約及HP轉攻回補鏈](boss-mechanism-engines.md)：5精確技能／17條款／9邊、59完整函式及412純來源核對；首自然2條件＋1CP的32項數值通過，具體斷環定位與王傷／HP成長曲線分列。舊比較與幻境來源保留 | **穩定循環接受仍0**；全合法來源池、完整覆蓋與實服校準未齊；來源圖或局部試驗不得升格為最優陣容、勝率或伺服器積分 |
+
+### 14焦點目標的條件可模擬狀態
+
+**條件可模擬3／14；正式輸入閉合0／14**。每個目標只計一個已固定情境，必須正常CLI完整main＋coldCP、曲線／估分／假設與獨立審核通過；XML、草稿、constructor或舊benchmark不加分。[機器台帳](../models/boss-focus-conditional-ledger-20261101-v1.json)逐欄保留兩版XML、SpecialSex／Card／Force、來源與缺口；各版本同ID未必同敵人。
+
+| 資源／ID | 原包名稱／快取名稱 | 條件可模擬 | 尚缺的條件輸入／驗收 |
+| --- | --- | ---: | --- |
+| GuildBossLevelInfo／1100 | 董白 | 1 | 指定情境已通；實服覆寫與server積分仍待校準 |
+| GuildBossLevelInfo／1101 | 张辽 | 1 | 指定情境已通；實服覆寫與server積分仍待校準 |
+| SpecialBossLevelInfo／1000 | 魔\*诸葛果  | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
+| SpecialBossLevelInfo／1001 | 魔\*王平／魔\*许褚 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
+| SpecialBossLevelInfo／1002 | 魔\*花曼 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
+| SpecialBossLevelInfo／1003 | 魔\*辛宪英／魔\*陆逊 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
+| SpecialBossLevelInfo／1004 | 魔\*法正／魔\*孙坚 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
+| SpecialBossLevelInfo／1005 | 魔\*曹植 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
+| SpecialBossLevelInfo／1010 | 魔\*诸葛果 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
+| SpecialBossLevelInfo／1011 | 魔\*王平／魔\*许褚 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
+| SpecialBossLevelInfo／1012 | 魔\*花曼 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
+| SpecialBossLevelInfo／1013 | 魔\*辛宪英／魔\*陆逊 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
+| SpecialBossLevelInfo／1014 | 魔\*法正／魔\*孙坚 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
+| SpecialBossLevelInfo／1015 | 魔\*曹植 | 1 | 指定情境已通；實服覆寫與server積分仍待校準 |
+
+另6個GuildInstance保持獨立，不進14分母。兩新例80上限是情境輸入，不保證UI40；1015是mode7試打標籤，正式mode6未混用。新Begin依#9停在既有設計，沒有實作或新實戰。
 
 B採用[可觀測黑箱終點](native-encounter-blackbox.md)：固定來源／規則對實收最終combat投影逐欄驗證，保留外生RNG／UID等來源；不要求取得server原始碼，也不把回餵response的自洽當來源預測。逐關與群推廣各自計數，原server軸及[20項接收端對照](native-encounter-producer-closure.md)另留。原歷史分母是runtime候選972＋20，現行主分母改為焦點14；原包939＋20及33缺列分開，FirstBattle／19個Vip不加入。25來源語法群仍須數值、缺省及覆寫分支審核後才能經驗性推廣；既有Boss／Story／Rog資料只作training，不回標未見驗收。
 
@@ -486,3 +511,9 @@ boss／mode0／20、群推廣0、接受群0／25、server軸0、C7／125、G與A
 [Guild一次唯讀來源](native-guild-boss-cache-source.md)取得cached1101／40及guild第二vector的1100／1101逐40，719節點、3820讀／55698B、雙讀與code前後一致，helper閉合。獨立來源READY、實際saved及提升metadata審核分期；原作者16pure及獨立16pure各留原時期，這批不重跑。
 
 真GuildLayer／GOT／cache偏移另有完整來源，不沿Daily猜；UI走GuildConfig選取／guild表，原戰鬥callback另有normal來源，故不從UI cache推active／callback／server ID或80。只補必要欄位；當頁未開放挑戰／試打，無新戰或支出。B逐關3／972、boss0／20、群0／25、C9／125、G／A–H0／8及query不變，後續真開戰仍須mode／tuple／BP／Card／兵法／RNG等投影，見[整合](../evidence/full-model-guild-boss-cache-source-integration-20261101.json)。
+
+### 2026-11-01輪替離線入口：推進B／H條件可模擬1→3／14
+
+兩源route77項與正常v5來源／host191項獨審通過，84既有host＋新29、max180補充16與CLI6分域。兩新場各main＋完整coldCP，已知王傷34347與8082；曹植另有真曹操光環+1400，生命淨差6682不當傷害。完整輸入、曲線、估分與[本機raw索引](../evidence/boss-rotation-preservation-20261101.json)保存，沒有新增實戰／登入／ADB／CU。C仍10／125、正式0／14、A–H0／8及server公式Unknown不變。
+
+[覆蓋表](boss-focus-prototype-coverage.md)分清338實例／171CardID、102持有族與runtime union109／packaged108／跨版111；完整10族與九技／155等selected條款獨立。下一機制源規格優先P235，再從P43成長組件選擇可驗因果。新Begin只保設計；大raw不再放Git，原件與失敗本機保全，依[2MiB政策](research-evidence-storage.md)執行。

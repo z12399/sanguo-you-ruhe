@@ -1,0 +1,468 @@
+{
+  "kind": "boss_rotation_local_raw_preservation_and_rebuild_index",
+  "schema_version": 1,
+  "source_date": "2026-11-01",
+  "cases": [
+    {
+      "target_key": "GuildBossLevelInfo:1100",
+      "resource": "GuildBossLevelInfo",
+      "config_id": 1100,
+      "local_case": "outputs/boss-rotation-root-20261101/guild1100-native001",
+      "scenario": {
+        "file": "outputs/boss-rotation-root-20261101/guild1100-native001/scenario.json",
+        "bytes": 10772,
+        "sha256": "0dc807e8a43d68b95bf97057d6eb85adc0a7c013e1071322d4b58f926da2c499"
+      },
+      "source_binding": {
+        "file": "models/boss-rotation-cli-binding-v5.json",
+        "bytes": 22273,
+        "sha256": "f734ee2f8284e839e93fa0a54c419976fc7fdcdea9a8dba2044d4656ff679f57"
+      },
+      "execution": {
+        "label": "guild1100",
+        "command": [
+          "C:\\Users\\DefaultUser\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "-m",
+          "sanguo.guild_boss",
+          "run",
+          "--scenario",
+          "models/boss-rotation-guild1100-scenario-20261101-v1.json",
+          "--library",
+          "E:/sanguo-you-ruhe-local/apk-resources/native-static-20261031-2m6aobg0/libMyGame.so",
+          "--out",
+          "outputs/boss-rotation-root-20261101/guild1100-native001"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 75.39100000000326,
+        "native_output": "outputs/boss-rotation-root-20261101/guild1100-native001",
+        "stdout": {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-stdout001.log",
+          "bytes": 13400,
+          "sha256": "658712652e22446a71ff25b78f052a118dfb7a62b4579966390b43663c726464"
+        },
+        "live_game_actions": 0,
+        "CU": 0,
+        "attempt": 1,
+        "no_retry": true
+      },
+      "route": "guild_boss_start",
+      "producer": "guild_boss_response",
+      "mode_context": {
+        "value": 8,
+        "direct_BattleLogic_argument": false,
+        "label": "guild_challenge_hypothesis",
+        "source": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "authenticated_current_server_context": false
+      },
+      "tuple_fields": {
+        "0x14": 0,
+        "0x27c": 500000000,
+        "0x280": 500000000
+      },
+      "max_native_turns": 80,
+      "ordered_owned_aliases": [
+        "card47",
+        "card260",
+        "card192",
+        "card194",
+        "card190",
+        "card214"
+      ],
+      "cost": 123,
+      "main": 1,
+      "cold_CP": 1,
+      "whole_observed_semantics_CP_equal": true,
+      "compressed_main_CP_bytes_equal": true,
+      "exec_per_pass": 373,
+      "terminal_UI_round": 12,
+      "curve_last": {
+        "UI_round": 12,
+        "original_primary_instance": "guest-card-0007",
+        "known_settled_candidate_increment": 6515,
+        "known_settled_candidate_cumulative": 34347,
+        "known_positive_native_return_lower_bound_cumulative": 34347,
+        "last_recorded_primary_HP_in_UI_round": 499965653,
+        "observed_primary_base_API_candidates_complete": true,
+        "certified_gross": null,
+        "server_score": null
+      },
+      "conditional_primary_points": [
+        331,
+        343
+      ],
+      "unbonused_hypothesis_only": true,
+      "certified_primary_gross": null,
+      "server_score_formula": null,
+      "full_local_files": [
+        {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-native001/assumptions.json",
+          "bytes": 8557,
+          "sha256": "660ff0ac8de472f0d2985b9389979b028848cd542b3f182e1960d4bcfc683f0e"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-native001/authorization.json",
+          "bytes": 22313,
+          "sha256": "52b408c397fd52318f48f5286f5641ae54f45b562cc96b589dd11727776f99df"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-native001/conditional-score.json",
+          "bytes": 13834,
+          "sha256": "0a74d5ddfefd710c684f8cc3ff4d354a5620dd81a7323ef1d044d9d63dc4381b"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-native001/curve.csv",
+          "bytes": 880,
+          "sha256": "16b28017903b073fd35f9658614ce8d53dca4a591af0f150265285398b03a845"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-native001/curve.json",
+          "bytes": 5940,
+          "sha256": "fdd955cd62057fa9df50d7b686d5bbe345f674aabdf2312174097a2c7ce2f59c"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-native001/native/CP.raw.json.gz",
+          "bytes": 164599,
+          "sha256": "afb5cc0ef526b69d8c2728473e404d38dbcd04fbbb17c577e0d2be34e39bdd47",
+          "decoded": {
+            "bytes": 11137574,
+            "sha256": "e36f4b854c7606f6dc69932d62cbf582db42f7dabe1dc9e4ea76f7d324169cf1"
+          }
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-native001/native/main.raw.json.gz",
+          "bytes": 164599,
+          "sha256": "afb5cc0ef526b69d8c2728473e404d38dbcd04fbbb17c577e0d2be34e39bdd47",
+          "decoded": {
+            "bytes": 11137574,
+            "sha256": "e36f4b854c7606f6dc69932d62cbf582db42f7dabe1dc9e4ea76f7d324169cf1"
+          }
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-native001/native/metrics.public.json",
+          "bytes": 328437,
+          "sha256": "41c1bf7b50fe91043a615ccebb7dd71903bd59254ee8fe3c1b7a385ba1d375d2"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-native001/native/raw-progress.public.jsonl",
+          "bytes": 27310571,
+          "sha256": "7567079da8a49d1f1dedb07b3a9b39636a4661a835e297b85aa963e1ba41ea28"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-native001/native/result.public.json",
+          "bytes": 868,
+          "sha256": "d43cd003b2094602041d8f1188864ff0f015828fd8f5fe9899c3dc3d82f2474f"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-native001/native/started.public.json",
+          "bytes": 820,
+          "sha256": "aff85754397da9c1a3e6ddfbd0c54a604e3f9c1e356ca639bf3f2021ca64fc5d"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-native001/plan.json",
+          "bytes": 22483,
+          "sha256": "18c11193f90b734410d11eb3cfeaddc90d39e6afaccb00a151251d5e333aa593"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-native001/preregistration.json",
+          "bytes": 7014,
+          "sha256": "3b640d847e61fd831a6f6a002d5077cd5de29f0f720007d66ea81022b8b95823"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-native001/request.json",
+          "bytes": 36358,
+          "sha256": "9843f4036e8693396bbfe218cbf9d29c99b0b9d505dc6aeb51b65fbdf2e362fb"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-native001/scenario.json",
+          "bytes": 10772,
+          "sha256": "0dc807e8a43d68b95bf97057d6eb85adc0a7c013e1071322d4b58f926da2c499"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/guild1100-native001/summary.json",
+          "bytes": 18680,
+          "sha256": "c7e9a39e9d73be379ea5d41cd67f1acc0498bbff41deccf63c02fab08b17fd75"
+        }
+      ],
+      "published_small_outputs": {
+        "curve.csv": {
+          "file": "evidence/boss-rotation-20261101/guild1100-curve.csv",
+          "bytes": 880,
+          "sha256": "16b28017903b073fd35f9658614ce8d53dca4a591af0f150265285398b03a845"
+        },
+        "curve.json": {
+          "file": "evidence/boss-rotation-20261101/guild1100-curve.json",
+          "bytes": 5940,
+          "sha256": "fdd955cd62057fa9df50d7b686d5bbe345f674aabdf2312174097a2c7ce2f59c"
+        },
+        "assumptions.json": {
+          "file": "evidence/boss-rotation-20261101/guild1100-assumptions.json",
+          "bytes": 8557,
+          "sha256": "660ff0ac8de472f0d2985b9389979b028848cd542b3f182e1960d4bcfc683f0e"
+        },
+        "conditional-score.json": {
+          "file": "evidence/boss-rotation-20261101/guild1100-conditional-score.json",
+          "bytes": 13834,
+          "sha256": "0a74d5ddfefd710c684f8cc3ff4d354a5620dd81a7323ef1d044d9d63dc4381b"
+        },
+        "summary.json": {
+          "file": "evidence/boss-rotation-20261101/guild1100-summary.json",
+          "bytes": 18680,
+          "sha256": "c7e9a39e9d73be379ea5d41cd67f1acc0498bbff41deccf63c02fab08b17fd75"
+        }
+      },
+      "rebuild_command": [
+        "python",
+        "-m",
+        "sanguo.guild_boss",
+        "run",
+        "--scenario",
+        "models/boss-rotation-guild1100-scenario-20261101-v1.json",
+        "--library",
+        "E:/sanguo-you-ruhe-local/apk-resources/native-static-20261031-2m6aobg0/libMyGame.so",
+        "--out",
+        "outputs/NEW-guild1100-run"
+      ],
+      "rebuild_limits": "Install declared native dependencies; supply the same frozen local library; use a new output directory. Fresh times/process logs cannot be regenerated byte-identically."
+    },
+    {
+      "target_key": "SpecialBossLevelInfo:1015",
+      "resource": "SpecialBossLevelInfo",
+      "config_id": 1015,
+      "local_case": "outputs/boss-rotation-root-20261101/saturday1015-native001",
+      "scenario": {
+        "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/scenario.json",
+        "bytes": 11564,
+        "sha256": "eb2f6fcd7fa4e2323b115b81eb774d64cc3e029d646cf5557a8597d27641ddef"
+      },
+      "source_binding": {
+        "file": "models/boss-rotation-cli-binding-v5.json",
+        "bytes": 22273,
+        "sha256": "f734ee2f8284e839e93fa0a54c419976fc7fdcdea9a8dba2044d4656ff679f57"
+      },
+      "execution": {
+        "label": "saturday1015",
+        "command": [
+          "C:\\Users\\DefaultUser\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "-m",
+          "sanguo.guild_boss",
+          "run",
+          "--scenario",
+          "models/boss-rotation-saturday1015-scenario-20261101-v1.json",
+          "--library",
+          "E:/sanguo-you-ruhe-local/apk-resources/native-static-20261031-2m6aobg0/libMyGame.so",
+          "--out",
+          "outputs/boss-rotation-root-20261101/saturday1015-native001"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 80.63999999995576,
+        "native_output": "outputs/boss-rotation-root-20261101/saturday1015-native001",
+        "stdout": {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-stdout001.log",
+          "bytes": 13431,
+          "sha256": "b86ba29849336af4c9973472d0fa4a90955381d6cd380a2abc12c9d1eb4fc7ab"
+        },
+        "live_game_actions": 0,
+        "CU": 0,
+        "attempt": 1,
+        "no_retry": true
+      },
+      "route": "boss_start",
+      "producer": "special_boss_response",
+      "mode_context": {
+        "value": 7,
+        "direct_BattleLogic_argument": false,
+        "label": "special_boss_practice_label_from_original_UI_setter",
+        "source": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "authenticated_current_server_context": false
+      },
+      "tuple_fields": {
+        "0x14": 0,
+        "0x18": 1000000000
+      },
+      "max_native_turns": 80,
+      "ordered_owned_aliases": [
+        "card47",
+        "card260",
+        "card192",
+        "card194",
+        "card190",
+        "card214"
+      ],
+      "cost": 123,
+      "main": 1,
+      "cold_CP": 1,
+      "whole_observed_semantics_CP_equal": true,
+      "compressed_main_CP_bytes_equal": true,
+      "exec_per_pass": 447,
+      "terminal_UI_round": 13,
+      "curve_last": {
+        "UI_round": 13,
+        "original_primary_instance": "guest-card-0007",
+        "known_settled_candidate_increment": 0,
+        "known_settled_candidate_cumulative": 8082,
+        "known_positive_native_return_lower_bound_cumulative": 8082,
+        "last_recorded_primary_HP_in_UI_round": 999993318,
+        "observed_primary_base_API_candidates_complete": true,
+        "certified_gross": null,
+        "server_score": null
+      },
+      "conditional_primary_points": [
+        80,
+        80
+      ],
+      "unbonused_hypothesis_only": true,
+      "certified_primary_gross": null,
+      "server_score_formula": null,
+      "full_local_files": [
+        {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/assumptions.json",
+          "bytes": 8800,
+          "sha256": "abe365aadb00b0cbd0a0ea7181c937c0dbaabc6b87993f2926d0e9121d83fed7"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/authorization.json",
+          "bytes": 22322,
+          "sha256": "4ed71bf1983cbececda2bf75a4163be14749c3a317c0488746f69ccebb927e36"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/conditional-score.json",
+          "bytes": 10646,
+          "sha256": "d94fb5ff297bbca1d673e7ca96701ea40374be743c56e48a11d1347cd59221bc"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/curve.csv",
+          "bytes": 923,
+          "sha256": "43cec0b157c930b18d6ae2c9806025df7b320774ab46e4f284725fe8d6970bff"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/curve.json",
+          "bytes": 6362,
+          "sha256": "c20371c07636e405ae6bd0791f91032101b1e2a4f8d0736086c90d8ebb0cc5a2"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/native/CP.raw.json.gz",
+          "bytes": 231446,
+          "sha256": "a72b07c5e6b93e413437bb33c689f347de5b53e3b80cd55d61cda4255d1d045f",
+          "decoded": {
+            "bytes": 16850829,
+            "sha256": "515e53846040571b38d43df210f6c6fc5c61326f86cbba2453e6c9cc9dfe8952"
+          }
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/native/main.raw.json.gz",
+          "bytes": 231446,
+          "sha256": "a72b07c5e6b93e413437bb33c689f347de5b53e3b80cd55d61cda4255d1d045f",
+          "decoded": {
+            "bytes": 16850829,
+            "sha256": "515e53846040571b38d43df210f6c6fc5c61326f86cbba2453e6c9cc9dfe8952"
+          }
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/native/metrics.public.json",
+          "bytes": 421803,
+          "sha256": "345357fe5b9290b25d4ed2110411219d28ec6ad0e6206de47775faced6c84eaf"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/native/raw-progress.public.jsonl",
+          "bytes": 40837577,
+          "sha256": "d1991259195fc3d16a93aa030fda2fd82e470e1a834c81ecd748881c7ff1a5ee"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/native/result.public.json",
+          "bytes": 874,
+          "sha256": "998dc25c53877b634f7ae552236248867dced128084b8d18a8643bca1de6af82"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/native/started.public.json",
+          "bytes": 829,
+          "sha256": "c49e052505e97a74ffd262c672748b118c7992123d5024b446feea30012d9914"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/plan.json",
+          "bytes": 22489,
+          "sha256": "5d7b5627ada7f7b398ecc806d4f8a11d9a22bc4b243748faa66c9b83219543bc"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/preregistration.json",
+          "bytes": 7246,
+          "sha256": "ceb5361f2d7fc205dc2988c9637a31e159dea2a0aff3dda6d6c6fb34e661c6e8"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/request.json",
+          "bytes": 86277,
+          "sha256": "beddcd87ece1d7f8a319aae620c4322a1b521642ec056c5b3ddba13d7a523868"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/scenario.json",
+          "bytes": 11564,
+          "sha256": "eb2f6fcd7fa4e2323b115b81eb774d64cc3e029d646cf5557a8597d27641ddef"
+        },
+        {
+          "file": "outputs/boss-rotation-root-20261101/saturday1015-native001/summary.json",
+          "bytes": 16439,
+          "sha256": "f17179da6d2bdc02beb33bbe8ad73009b1b8c0c4e91b5ab4b5f814d58e436a1e"
+        }
+      ],
+      "published_small_outputs": {
+        "curve.csv": {
+          "file": "evidence/boss-rotation-20261101/saturday1015-curve.csv",
+          "bytes": 923,
+          "sha256": "43cec0b157c930b18d6ae2c9806025df7b320774ab46e4f284725fe8d6970bff"
+        },
+        "curve.json": {
+          "file": "evidence/boss-rotation-20261101/saturday1015-curve.json",
+          "bytes": 6362,
+          "sha256": "c20371c07636e405ae6bd0791f91032101b1e2a4f8d0736086c90d8ebb0cc5a2"
+        },
+        "assumptions.json": {
+          "file": "evidence/boss-rotation-20261101/saturday1015-assumptions.json",
+          "bytes": 8800,
+          "sha256": "abe365aadb00b0cbd0a0ea7181c937c0dbaabc6b87993f2926d0e9121d83fed7"
+        },
+        "conditional-score.json": {
+          "file": "evidence/boss-rotation-20261101/saturday1015-conditional-score.json",
+          "bytes": 10646,
+          "sha256": "d94fb5ff297bbca1d673e7ca96701ea40374be743c56e48a11d1347cd59221bc"
+        },
+        "summary.json": {
+          "file": "evidence/boss-rotation-20261101/saturday1015-summary.json",
+          "bytes": 16439,
+          "sha256": "f17179da6d2bdc02beb33bbe8ad73009b1b8c0c4e91b5ab4b5f814d58e436a1e"
+        }
+      },
+      "rebuild_command": [
+        "python",
+        "-m",
+        "sanguo.guild_boss",
+        "run",
+        "--scenario",
+        "models/boss-rotation-saturday1015-scenario-20261101-v1.json",
+        "--library",
+        "E:/sanguo-you-ruhe-local/apk-resources/native-static-20261031-2m6aobg0/libMyGame.so",
+        "--out",
+        "outputs/NEW-saturday1015-run"
+      ],
+      "rebuild_limits": "Install declared native dependencies; supply the same frozen local library; use a new output directory. Fresh times/process logs cannot be regenerated byte-identically."
+    }
+  ],
+  "full_raw_saved_in_Git": false,
+  "full_local_root": "outputs/boss-rotation-root-20261101/",
+  "hash_is_not_a_content_backup": true,
+  "originals_and_failures_retained": true,
+  "operations": {
+    "new_live_challenges": 0,
+    "login": 0,
+    "ADB": 0,
+    "Computer_Use": 0,
+    "currency_spent": 0
+  },
+  "scope": "Two frozen explicit conditional scenarios; no all-lineup or live/server acceptance."
+}

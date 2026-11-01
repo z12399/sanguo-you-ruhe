@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 軍團1100與週六1015共用離線入口（2026-11-01）
+
+[說明](boss-rotation-offline.md)、[精確來源v5](../models/boss-rotation-cli-binding-v5.json)、[本機完整raw／小結果索引](../evidence/boss-rotation-preservation-20261101.json)各自記錄兩個固定情境，原生main與coldCP逐bytes同。原route來源77、v5 gate191獨審與actual審核分列；王已知34347／8082，後者含曹操原HP上限光環+1400，net6682不同。這些只增加條件可模擬至3／14，正式0／14與server積分Unknown不變；沒有登入／ADB／CU／實戰。原338與敵方族的[111列compact](../models/boss-focus-prototype-coverage-20261101-v1.json)保留37sourcepins及完整本機原件雜湊；完整10族與selected條款不混算。往後每批Git內容≤2MiB／單份evidence≤256KiB，完整raw留本機，不改寫舊歷史。
+
 ## 今日1101：完整原王HP寫入副錄（2026-11-01）
 
 [保存索引](../evidence/guild-boss1101-full-primary-HP-preservation-20261101.json)保留兩來源版本、40個native aliases／429021556B原檔及全部journal，壓為兩個可逆bundle；323個source／QA aliases另包，110＋111個來源pin均可按epoch還原。v4／v4b各2010exec、UI40及完整coldCP，186筆合格原王扣血均385004；整份舊語義gzip不變。source-v4 peer與v4b147項、actual3290項及66項增量分列；原錯誤比較、包裝失敗、初始ABI漏驗與後繼修正保留，未淨化草稿及其hash未公開。認證範圍與正常CLI見[說明](guild-boss1101-primary-hp-measurement.md)，[根代理有限接受](../models/guild-boss1101-primary-hp-acceptance-20261101-v1.json)另立，沒有改寫原審核的pending-final欄。凍結.so效果不變，Python觀測包裝按新binding記錄；server公式及0／14不升。0新登入／ADB／Computer Use／實戰／帳號裝備變更。

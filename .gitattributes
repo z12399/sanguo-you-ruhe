@@ -203,3 +203,12 @@ evidence/guild-boss1101-T-runs-20261101/**/*.csv -text whitespace=cr-at-eol
 
 # Keep derived mainline CSV evidence byte-exact across Windows checkouts.
 evidence/guild-boss1101-mainline-20261101/curves.csv -text
+
+# Small rotation evidence retains the exact reviewed bytes; full raw stays local.
+evidence/boss-rotation-*.json -text whitespace=cr-at-eol
+evidence/boss-rotation-20261101/** -text whitespace=cr-at-eol
+models/boss-rotation-*.json -text whitespace=cr-at-eol
+models/boss-focus-prototype-coverage-20261101-v1.json -text whitespace=cr-at-eol
+docs/boss-focus-prototype-coverage.md text eol=lf
+docs/boss-rotation-offline.md text eol=lf
+docs/research-evidence-storage.md text eol=lf

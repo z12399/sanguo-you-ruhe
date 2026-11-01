@@ -8,7 +8,7 @@ from . import io
 from .context import ROOT,OWNED,locate,new_output
 from .scenario import need,canonical,compose,recorded_baseline,exact,integer,scoring
 
-BINDING='models/guild-boss1101-cli-binding-v4b-primary-hp.json'
+BINDING='models/boss-rotation-cli-binding-v5.json'
 RECORDED_KEYS={'schema_version','kind','source_ref','scoring','budgets'}
 
 
@@ -65,16 +65,12 @@ def apply_owned_lineup_override(scenario,lineup,roster,roster_ref):
 def prepare(scenario_name,lineup=None):
     binding=check_sources()
     scenario=io.read(scenario_name)
-    if scenario.get('kind')=='conditional_guild_offline_scenario':
+    if scenario.get('kind')in {'conditional_guild_offline_scenario','conditional_boss_offline_scenario'}:
         scenario=deepcopy(scenario)
-        roster,index,costs,refs=io.load_sources()
+        roster,index,costs,refs=io.load_sources(scenario)
         if lineup is not None:
             apply_owned_lineup_override(scenario,lineup,roster,refs['roster'])
-        request=compose(scenario,roster,index,costs,refs)
-        for row in scenario['attribution'].values():
-            for pin in row['source_refs']:
-                need(pin in list(refs.values())+[io.ref(io.BASELINE)],'unapproved_attribution_source')
-                need(io.ref(pin['file'])==pin,'attribution_source_changed')
+        request=io.compose_request(scenario,roster,index,costs,refs)
         budget=scenario['budgets']
     elif scenario.get('kind')=='recorded_guild_calibration_scenario':
         exact(scenario,RECORDED_KEYS,'recorded_scenario')
@@ -110,6 +106,8 @@ def check(scenario,lineup=None,*,experimental_primary_hp=False):
         'native_terminal':None,'CP_equal':None,'gross_damage':None,'server_score':None}
     if request.get('schema_version')==2:
         answer['shared_current_hp']=request['boss_initialization']['response_fields']['0x27c']
+    if request['kind']=='conditional_BossRotation_native_request_v1':
+        answer['target']={key:request[key]for key in ('resource','config_id','initialization_route','response_producer','mode_context')}
     profile=experimental_profile(request,experimental_primary_hp)
     if profile is not None:answer['experimental_profile']=profile;answer['certified_primary_gross']=None
     return answer
@@ -124,7 +122,8 @@ def execute(scenario_name,out_name,*,lineup=None,library=None,experimental_prima
     from .runtime import save_new,ref,now,LIBRARY_BYTES,LIBRARY_SHA
     out.mkdir(parents=True,exist_ok=False)
     effective=out/'scenario.json';save_new(effective,scenario)
-    if request['kind']=='conditional_Guild_native_request_draft':
+    rotation=request['kind']=='conditional_BossRotation_native_request_v1'
+    if request['kind']in {'conditional_Guild_native_request_draft','conditional_BossRotation_native_request_v1'}:
         request=io.compose_file(str(effective))
     save_new(out/'request.json',request)
     pins=binding['files']+binding['external_formal_dependencies']+[io.ref(BINDING),io.ref(effective),io.ref(scenario_name)]
@@ -140,6 +139,7 @@ def execute(scenario_name,out_name,*,lineup=None,library=None,experimental_prima
         'library':{'path':lib,'bytes':LIBRARY_BYTES,'sha256':LIBRARY_SHA},
         'native_result_yet':None,'execution_requires_separate_root_exact_authorization':False,
         'scope':'One explicit user-command offline scenario, main plus complete cold-config CP; no live game action, search, fit or retry.'}
+    if rotation:plan['kind']='root_BossRotation_native_plan_v1'
     if profile is not None:plan.update(kind='root_Guild1101_primary_hp_plan_v1',experimental_profile=profile)
     plan_pin=save_new(out/'plan.json',plan)
     save_new(out/'preregistration.json',{'kind':'Guild1101_user_command_preregistration',
@@ -154,6 +154,7 @@ def execute(scenario_name,out_name,*,lineup=None,library=None,experimental_prima
         'authorization_basis':'Explicit local guild_boss run command supplied by user; offline execution only.',
         'plan':plan_pin,'request':request_pin,'source_pins':plan['source_pins'],'budgets':budget,
         'maximum_native_ends':2,'conditional_assumptions_accepted':True}
+    if rotation:authorization['kind']='root_authorized_BossRotation_native_v1'
     if profile is not None:authorization['experimental_profile']=profile
     save_new(out/'authorization.json',authorization)
     # The original gate hashes the ELF only after exact plan/input authorization.

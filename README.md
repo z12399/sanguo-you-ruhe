@@ -1,5 +1,7 @@
 # 三國又如何：戰鬥與卡牌模型
 
+2026-11-01輪替批已把[軍團董白1100與週六曹植1015](docs/boss-rotation-offline.md)接入同一離線CLI，各1main＋完整coldCP、gzip全bytes相同：373exec／UI12／王已知34347，447exec／UI13／王已知8082。**條件可模擬3／14，正式輸入接受仍0／14**；server分數未校準，兩例只用明示無加成100傷1分假說。全程不登入、不啟動Android模擬器、不使用Computer Use或挑戰次數。[338持有與焦點111族覆蓋表](docs/boss-focus-prototype-coverage.md)區分完整C10與selected條款；下一族選P235，原始大raw留本機，Git採每批2MiB上限。
+
 2026-11-01已接入[逐筆原王HP量測](docs/guild-boss1101-primary-hp-measurement.md)：固定六卡情境的186筆原生實扣合計385004；v4與v4b各main＋完整coldCP，與既存戰鬥整份gzip相同。七筆初始化寫入另列，源／實際獨立審核與完整raw已納入保存模型；這是指定正生命範圍的原王生命扣除量，server gross／積分公式仍Unknown。正常CLI可選`--experimental-primary-hp-v1`；全程離線，沒有新增實戰或Computer Use。
 
 2026-11-01已補[三隊實際機制歸因](docs/guild-boss1101-mainline-mechanisms.md)與[諸葛果吸收量化規格](docs/guild-boss1101-card155-absorb.md)：生命成長真來自3394；董白／王越及鞠義在各該場未上場。吸收成功擋整筆，20%依來襲值增storedAT；少兩次成功仍可因吸到更多1900攻擊而增攻較多。新[抗緩步單卡對照](docs/guild-boss1101-no-slow.md)在手牌原3378同步擋下7028、UI9補第五場位，但原王已知小計385004→350204，負結果照存；不當單技能收益或最佳隊。新Begin仍缺[版本化輸入／8short／事件關聯](docs/guild-boss1101-live-begin-readiness.md)，沒有因此新增實戰。
@@ -16,7 +18,7 @@
 
 ## 目前進度
 
-**今日優先為軍團邪神1101張遼。** [唯一實測與既存原生對照](docs/guild-boss-live-training-result.md)已納入正式證據：個人+2116分、共享HP淨減144051分域保存，公式仍Unknown。已保存[九技人讀規格](docs/guild-boss1101-mechanisms.md)與[新基準／同輸入原生重播](docs/guild-boss1101-native-baseline.md)：各778步、step23可比停點全等、終局UI16與王體net144051；曲線及53498護衛分攤來源已分列。[兩卡持有輸入分支](docs/guild-boss1101-conditional-input.md)已main＋CP各324步、獨立590核過，依原Auto自然終局，未套舊停點；今日條件後端另計1／1，[正式離線指令](docs/guild-boss1101-cli.md)已接受1／1，兩profile共4個終局與原raw逐byte相同；可輸入持有alias、產生曲線／條件估分／假設。九技API差分與計分來源已分別保存，見頁首新增證據。使用者已重新授權登入，改以原生配置／離線程式及ADB唯讀採集；[新頁面](evidence/guild-boss1101-adb-readonly-observation-20261101.json)確認40回合及蜀／群每張3%積分文字，沒有新增挑戰。其他輪替留後，HP線暫停、不再新epoch。見[有效排序v4](models/active-research-priority-20261101-v4.json)與[HP收尾](docs/hp-engine-startup4-replay.md)。
+**1101張遼既存證據（保留原來源範圍）。** [唯一實測與既存原生對照](docs/guild-boss-live-training-result.md)已納入正式證據：個人+2116分、共享HP淨減144051分域保存，公式仍Unknown。已保存[九技人讀規格](docs/guild-boss1101-mechanisms.md)與[新基準／同輸入原生重播](docs/guild-boss1101-native-baseline.md)：各778步、step23可比停點全等、終局UI16與王體net144051；曲線及53498護衛分攤來源已分列。[兩卡持有輸入分支](docs/guild-boss1101-conditional-input.md)已main＋CP各324步、獨立590核過，依原Auto自然終局，未套舊停點；今日條件後端另計1／1，[正式離線指令](docs/guild-boss1101-cli.md)已接受1／1，兩profile共4個終局與原raw逐byte相同；可輸入持有alias、產生曲線／條件估分／假設。九技API差分與計分來源已分別保存，見頁首新增證據。使用者已重新授權登入，改以原生配置／離線程式及ADB唯讀採集；[新頁面](evidence/guild-boss1101-adb-readonly-observation-20261101.json)確認40回合及蜀／群每張3%積分文字，沒有新增挑戰。輪替已按新指示擴至1100與1015，HP轉攻線仍暫停、不再新epoch。見[有效排序v4](models/active-research-priority-20261101-v4.json)與[HP收尾](docs/hp-engine-startup4-replay.md)。
 
 已整理使用者指定的[V6四卡機制與限制](docs/vip6-four-card-mechanisms.md)：朱然的物攻自療光環、郝昭的自身HP與承牆、程昱的臨時攻擊乘算／受法增HP，以及張溫的有時限降攻。全部星槽與helper按原配置綁定，取得卡魂與整卡分開；這批是來源規格，尚未建立四卡的邊際王傷或升VIP收益。
 

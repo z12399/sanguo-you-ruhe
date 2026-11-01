@@ -20,6 +20,17 @@ TRAINING_SOURCE_SHA='0b3c3e11d9822d7bc4ecbe17c035269de44084baab23552616cfea8b604
 SOURCE_REFS={'reported_100':'evidence/live-guild-boss-score-rule-client-reported-20261101.json',
              'client_bonus_helper':'models/guild-boss1101-score-producer-0433-v1.json',
              'reported_training_2116':'evidence/guild-boss-live-training-result-20261101.json'}
+ROTATION_REQUEST='conditional_BossRotation_native_request_v1'
+ROTATION_POLICY='unbonused_100_only_rule_unverified'
+
+def rotation_request(request):
+    """Validate the isolated unbonused policy; never infer another boss's bonus."""
+    if type(request)is not dict or request.get('kind')!=ROTATION_REQUEST:return False
+    need(request.get('rotation_score_policy')==ROTATION_POLICY,'explicit_rotation_unbonused_score_policy')
+    need(type(request.get('resource'))is str and type(request.get('config_id'))is int and
+         (request['resource'],request['config_id'])in {('GuildBossLevelInfo',1100),('SpecialBossLevelInfo',1015)},
+         'supported_BossRotation_score_scope')
+    return True
 
 def need(ok,code):
     if not ok:raise ValueError(code)
@@ -55,7 +66,7 @@ def native_cards(request):
     if request.get('kind')=='recorded_Guild1101_calibration_request_draft':
         replay=request['recorded_inputs_exact']['bridge']['native_replay_json']
     else:
-        need(request.get('kind')=='conditional_Guild_native_request_draft','supported_request_kind')
+        need(request.get('kind')=='conditional_Guild_native_request_draft'or rotation_request(request),'supported_request_kind')
         replay=request['native_replay_json']
     cards=replay['playerinfodown']['card'];need(type(cards)is list and 1<=len(cards)<=128,'explicit_starting_roster')
     for card in cards:
@@ -70,7 +81,16 @@ def eligibility(request,main=None):
     construction, including Rune503. No card-name/UID mapping or template fallback.
     Missing/mismatching evidence gives the explicit scenario range k=0..N.
     """
-    cards=native_cards(request);n=len(cards);values=None;reason='initial_effective_country_evidence_unavailable'
+    cards=native_cards(request);n=len(cards)
+    if rotation_request(request):
+        return {'starting_card_count':n,'eligible_country_ids':[],'eligible_labels_reported':[],
+            'k_range':[0,0],'country_values':None,'evidence_kind':'BossRotation_explicit_unbonused_policy',
+            'Unknown_reason':'BossRotation_bonus_rule_Unknown_not_applied',
+            'counting_point_assumption':'all_starting_roster_Card_occurrences_including_reserves_no_summons',
+            'actual_helper_BPI_and_server_counting_point':None,'counts_are_not_deployment_or_survival_counts':True,
+            'rule_classification':'BossRotation_bonus_rule_Unknown; explicitly no bonus applied',
+            'rotation_score_policy':ROTATION_POLICY,'bonus_rule_verified':False}
+    values=None;reason='initial_effective_country_evidence_unavailable'
     if type(main)is dict and type(main.get('full_views'))is list and main['full_views']:
         view=main['full_views'][0];state=view.get('state',{});meta=view.get('metadata',{})
         down=state.get('players',{}).get('down',{}).get('zones',{});deck=down.get('deck')
@@ -199,9 +219,18 @@ def project(metrics,hypotheses,context,*,request=None):
     if request is not None:need(type(request)is dict,'request_object')
     if request is not None and request.get('kind')=='conditional_Guild_native_request_draft':
         need(request.get('resource')=='GuildBossLevelInfo'and type(request.get('config_id'))is int and request['config_id']==1101,'today1101_bonus_rule_scope_only')
+    is_rotation=rotation_request(request)
     validate_hypotheses(hypotheses);lo,hi=validate_eligibility(context)
+    if is_rotation:
+        need(all(h['bonus_multiplier']==1 for h in hypotheses),'BossRotation_multiplier_must_be_one')
+        need([lo,hi]==[0,0]and context.get('eligible_country_ids')==[]and
+             context.get('evidence_kind')=='BossRotation_explicit_unbonused_policy'and
+             context.get('rotation_score_policy')==ROTATION_POLICY,'BossRotation_no_country_eligibility_only')
     if request is not None:need(len(native_cards(request))==context['starting_card_count'],'eligibility_count_matches_exact_starting_roster')
     pools={s:quantities(metrics,s)for s in ROLES};comparison=training_comparison(request,metrics)if request is not None else {'enabled':False,'observed_points':None,'basis':'no_training_request','not_calibrated_not_a_success_oracle':True}
+    if is_rotation:
+        comparison={'enabled':False,'observed_points':None,'basis':'BossRotation_has_no_training_calibration',
+            'source':None,'not_calibrated_not_a_success_oracle':True,'multiplier_fitted':False}
     rows=[];scope_values={s:[]for s in ROLES}
     for h in hypotheses:
         bases=['known_settled_candidate','known_positive_return_lower_bound']if h['amount_basis']=='gross_hp_debits'else['known_positive_return_lower_bound']if h['amount_basis']=='positive_native_returns'else['known_nonnegative_requests']
@@ -209,7 +238,7 @@ def project(metrics,hypotheses,context,*,request=None):
         for basis in bases:
             q=pools[h['targets']][basis]
             profiles=[('none',[0])]
-            if Fraction(str(h['bonus_multiplier']))==1:profiles += [('decimal_additive_3pct',range(lo,hi+1)),('client_F32_additions_3pct',range(lo,hi+1))]
+            if not is_rotation and Fraction(str(h['bonus_multiplier']))==1:profiles += [('decimal_additive_3pct',range(lo,hi+1)),('client_F32_additions_3pct',range(lo,hi+1))]
             for rounding in rounding_modes:
                 for model,ks in profiles:
                     for stage in (['before_floor']if rounding=='rational_only'or model=='none'else['before_floor','after_base_floor']):
@@ -231,7 +260,7 @@ def project(metrics,hypotheses,context,*,request=None):
                             'gross_basis_substitution_is_hypothesis_only':h['amount_basis']=='gross_hp_debits',
                             'client_F32_coefficient_application_by_caller_is_unverified':model=='client_F32_additions_3pct'})
     envelopes={scope:([number(min(v)),number(max(v))]if v else None)for scope,v in scope_values.items()}
-    return {'kind':'Guild1101_conditional_score_projection_envelope','status':'uncalibrated_explicit_hypothesis_family',
+    answer={'kind':'Guild1101_conditional_score_projection_envelope','status':'uncalibrated_explicit_hypothesis_family',
         'primary_comparison_interval':envelopes['primary'],'projection_envelope_by_scope':envelopes,'hypothesis_projections':rows,
         'eligibility':deepcopy(context),'training_comparison':comparison,'reported_rule_sources':deepcopy(SOURCE_REFS),
         'certified_primary_gross':None,'server_score_formula':None,'server_verified':False,
@@ -242,3 +271,18 @@ def project(metrics,hypotheses,context,*,request=None):
             '100 damage per point and Shu/Qun 3% are Reported UI/client-source rules; true server target scope, rounding, bonus caller and counting time remain unverified.',
             'F32 coefficient follows the saved client helper; applying it to this subtotal/rounding stage is still a declared hypothesis, not a validated caller.',
             'No residual is shown against2116 unless both exact recorded inputs and original recorded metrics match; no multiplier is inferred from that score.']}
+    if is_rotation:
+        answer.update(kind='BossRotation_conditional_score_projection_envelope',
+            hypothesis_namespace='BossRotation',rotation_score_policy=ROTATION_POLICY,
+            reported_rule_sources=None,
+            hypothesis_sources={'unbonused_100_hypothesis':'Explicit BossRotation input hypothesis; rule and server formula Unknown.',
+                'target_configuration':'models/boss-rotation-enemy-inputs-20261101-v1.json'},
+            assumptions=[
+                'BossRotation finite ranges project only the explicit hypothesis family; they are not server bounds or confidence intervals.',
+                'Known candidates, positive returns and requests remain distinct bases; unknown remainders are not factual zero.',
+                'Primary, all enemy cards and enemy-wall-inclusive alternatives stay separate; setup clamps, outer divine calls and interval nets are excluded.',
+                '100 damage per point is an explicit unbonused BossRotation hypothesis; target scope, rounding and server score rules remain Unknown.',
+                'No country, sex or special-card bonus is applied; eligible countries are empty and k is fixed to0.',
+                'No training calibration, residual or fitted multiplier is used for these rotations.'])
+        for row in rows:row['source_hypothesis_namespace']='BossRotation'
+    return answer

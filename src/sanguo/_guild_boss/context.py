@@ -19,6 +19,7 @@ src/sanguo/_guild_boss/service.py
 src/sanguo/_guild_boss/report.py
 src/sanguo/_guild_boss/scoring.py
 src/sanguo/_guild_boss/scenario.py
+src/sanguo/_guild_boss/rotation.py
 src/sanguo/_guild_boss/io.py
 src/sanguo/_guild_boss/runtime.py
 src/sanguo/_guild_boss/runner.py
@@ -39,6 +40,12 @@ src/sanguo/native_boss.py
 src/sanguo/native_replay.py
 models/guild-boss1101-cli-binding-v4-primary-hp.json
 models/guild-boss1101-cli-binding-v4b-primary-hp.json
+models/boss-rotation-cli-binding-v5.json
+models/boss-rotation-enemy-inputs-20261101-v1.json
+models/boss-rotation-source-refs-20261101-v1.json
+models/boss-rotation-guild1100-scenario-20261101-v1.json
+models/boss-rotation-saturday1015-scenario-20261101-v1.json
+evidence/boss-rotation-callback-support-20261101.json
 models/guild-boss1101-scenario-v2-control.json
 models/guild-boss1101-scenario-v2-odd-T.json
 models/guild-boss1101-enemy-index-20261101.json

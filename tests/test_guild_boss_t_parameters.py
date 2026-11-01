@@ -182,8 +182,8 @@ class GuildBossTParameterTests(unittest.TestCase):
     def test_same_runtime_caps_sourcebinding_and_no_fallback(self):
         for field,value in [('wall_seconds',601),('microsteps',20001),('events',200001),('checkpoint_replays',0)]:
             with self.subTest(field=field),self.assertRaises(ValueError):self.mutated(lambda s:s['budgets'].update({field:value}))
-        b=service.check_sources();self.assertEqual(len(b['files']),29)
-        self.assertEqual(service.BINDING,'models/guild-boss1101-cli-binding-v4b-primary-hp.json')
+        b=service.check_sources();self.assertEqual(len(b['files']),35)
+        self.assertEqual(service.BINDING,'models/boss-rotation-cli-binding-v5.json')
     def test_JSON_duplicates_nonfinite_and_schema_bool_rejected(self):
         for b in [b'{"T":1,"T":2}',b'{"T":NaN}']:
             with self.assertRaises(ValueError):io.strict(b)

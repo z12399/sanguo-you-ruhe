@@ -1,0 +1,645 @@
+{
+  "status": "native_terminal_and_CP_complete",
+  "result": {
+    "file": "outputs/boss-rotation-root-20261101/guild1100-native001/native/result.public.json",
+    "bytes": 868,
+    "sha256": "d43cd003b2094602041d8f1188864ff0f015828fd8f5fe9899c3dc3d82f2474f"
+  },
+  "metrics": {
+    "file": "outputs/boss-rotation-root-20261101/guild1100-native001/native/metrics.public.json",
+    "bytes": 328437,
+    "sha256": "41c1bf7b50fe91043a615ccebb7dd71903bd59254ee8fe3c1b7a385ba1d375d2"
+  },
+  "curve": {
+    "file": "outputs/boss-rotation-root-20261101/guild1100-native001/curve.json",
+    "bytes": 5940,
+    "sha256": "fdd955cd62057fa9df50d7b686d5bbe345f674aabdf2312174097a2c7ce2f59c"
+  },
+  "curve_csv": {
+    "file": "outputs/boss-rotation-root-20261101/guild1100-native001/curve.csv",
+    "bytes": 880,
+    "sha256": "16b28017903b073fd35f9658614ce8d53dca4a591af0f150265285398b03a845"
+  },
+  "assumptions": {
+    "file": "outputs/boss-rotation-root-20261101/guild1100-native001/assumptions.json",
+    "bytes": 8557,
+    "sha256": "660ff0ac8de472f0d2985b9389979b028848cd542b3f182e1960d4bcfc683f0e"
+  },
+  "whole_CP_observed_semantics_equal": true,
+  "certified_primary_gross": null,
+  "certified_all_enemy_gross": null,
+  "primary_known_quantities": {
+    "instances": [
+      "guest-card-0007"
+    ],
+    "incomplete_return_instances": [],
+    "incomplete_candidate_instances": [],
+    "base_calls": 30,
+    "nonnegative_requests": 34347,
+    "positive_native_returns": 34347,
+    "known_positive_native_return_lower_bound": 34347,
+    "settled_available_candidate_sum": 34347,
+    "known_settled_candidate_subtotal": 34347,
+    "gross_available_HP_damage": null,
+    "gross_raw_signed_damage": null
+  },
+  "interval_nets_not_damage": [
+    {
+      "instance": "guest-card-0007",
+      "role": "primary",
+      "initial_HP_signed": 500000000,
+      "terminal_last_observed_HP_signed": 499965653,
+      "raw_interval_net_HP_decrease_not_damage": 34347,
+      "bounded_interval_net_HP_loss_not_damage": 34347
+    }
+  ],
+  "conditional_score_hypotheses": [
+    {
+      "hypothesis": {
+        "label": "unbonused-100-hypothesis",
+        "damage_per_point": 100,
+        "rounding": "floor_total",
+        "targets": "primary",
+        "amount_basis": "gross_hp_debits",
+        "bonus_multiplier": 1
+      },
+      "amount": null,
+      "conditional_points": null,
+      "Unknown_reason": "certified_gross_not_yet_closed; do not substitute signed net or raw subtract stores",
+      "observed_points_for_comparison_only": null,
+      "calibration_residual_estimate_minus_observed": null,
+      "comparison_is_not_success_oracle": true,
+      "server_verified": false
+    }
+  ],
+  "server_score_formula": null,
+  "338_all_lineups_tested": false,
+  "no_new_live_game_actions": true,
+  "conditional_score_projection": {
+    "kind": "BossRotation_conditional_score_projection_envelope",
+    "status": "uncalibrated_explicit_hypothesis_family",
+    "primary_comparison_interval": [
+      331,
+      343
+    ],
+    "projection_envelope_by_scope": {
+      "primary": [
+        331,
+        343
+      ],
+      "all_enemy_cards": null,
+      "all_enemy_including_wall": null
+    },
+    "hypothesis_projections": [
+      {
+        "source_hypothesis": {
+          "label": "unbonused-100-hypothesis",
+          "damage_per_point": 100,
+          "rounding": "floor_total",
+          "targets": "primary",
+          "amount_basis": "gross_hp_debits",
+          "bonus_multiplier": 1
+        },
+        "quantity": {
+          "amount": 34347,
+          "terms": [
+            930,
+            79,
+            170,
+            1400,
+            195,
+            192,
+            326,
+            1702,
+            195,
+            222,
+            326,
+            1955,
+            326,
+            1400,
+            3510,
+            252,
+            326,
+            1955,
+            326,
+            3510,
+            282,
+            326,
+            1955,
+            326,
+            3365,
+            1955,
+            326,
+            4234,
+            1955,
+            326
+          ],
+          "known_entry_ids": [
+            186,
+            226,
+            265,
+            272,
+            293,
+            333,
+            354,
+            460,
+            507,
+            550,
+            571,
+            589,
+            606,
+            652,
+            664,
+            715,
+            736,
+            749,
+            766,
+            800,
+            858,
+            879,
+            892,
+            909,
+            971,
+            995,
+            1012,
+            1042,
+            1076,
+            1093
+          ],
+          "unknown_entry_ids": [],
+          "selected_base_calls": 30,
+          "scope": "primary",
+          "roles": [
+            "primary"
+          ],
+          "quantity_semantics": "known_settled_candidate",
+          "not_certified_gross": true,
+          "projection_assumption": "this_known_subtotal_is_the_scoring_base; unknown contributions are not factual zero",
+          "unmeasured_remainder_upper_bound": null,
+          "no_observed_calls_is_not_server_zero": false
+        },
+        "projection_rounding": "floor_total",
+        "rounding_is_explicit_alternative_to_original": false,
+        "bonus_model": "none",
+        "bonus_application_stage": "before_floor",
+        "counting_point_assumption": "all_starting_roster_Card_occurrences_including_reserves_no_summons",
+        "eligible_k_range": [
+          0,
+          0
+        ],
+        "eligible_count_not_used_in_no_bonus_model": true,
+        "existing_nonunit_multiplier_not_stacked_with_another_3pct_model": false,
+        "projection_interval": [
+          343,
+          343
+        ],
+        "per_k": [
+          {
+            "k": null,
+            "coefficient": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "conditional_points": 343,
+            "conditional_points_exact": {
+              "numerator": 343,
+              "denominator": 1
+            }
+          }
+        ],
+        "gross_basis_substitution_is_hypothesis_only": true,
+        "client_F32_coefficient_application_by_caller_is_unverified": false,
+        "source_hypothesis_namespace": "BossRotation"
+      },
+      {
+        "source_hypothesis": {
+          "label": "unbonused-100-hypothesis",
+          "damage_per_point": 100,
+          "rounding": "floor_total",
+          "targets": "primary",
+          "amount_basis": "gross_hp_debits",
+          "bonus_multiplier": 1
+        },
+        "quantity": {
+          "amount": 34347,
+          "terms": [
+            930,
+            79,
+            170,
+            1400,
+            195,
+            192,
+            326,
+            1702,
+            195,
+            222,
+            326,
+            1955,
+            326,
+            1400,
+            3510,
+            252,
+            326,
+            1955,
+            326,
+            3510,
+            282,
+            326,
+            1955,
+            326,
+            3365,
+            1955,
+            326,
+            4234,
+            1955,
+            326
+          ],
+          "known_entry_ids": [
+            186,
+            226,
+            265,
+            272,
+            293,
+            333,
+            354,
+            460,
+            507,
+            550,
+            571,
+            589,
+            606,
+            652,
+            664,
+            715,
+            736,
+            749,
+            766,
+            800,
+            858,
+            879,
+            892,
+            909,
+            971,
+            995,
+            1012,
+            1042,
+            1076,
+            1093
+          ],
+          "unknown_entry_ids": [],
+          "selected_base_calls": 30,
+          "scope": "primary",
+          "roles": [
+            "primary"
+          ],
+          "quantity_semantics": "known_settled_candidate",
+          "not_certified_gross": true,
+          "projection_assumption": "this_known_subtotal_is_the_scoring_base; unknown contributions are not factual zero",
+          "unmeasured_remainder_upper_bound": null,
+          "no_observed_calls_is_not_server_zero": false
+        },
+        "projection_rounding": "floor_each_call",
+        "rounding_is_explicit_alternative_to_original": true,
+        "bonus_model": "none",
+        "bonus_application_stage": "before_floor",
+        "counting_point_assumption": "all_starting_roster_Card_occurrences_including_reserves_no_summons",
+        "eligible_k_range": [
+          0,
+          0
+        ],
+        "eligible_count_not_used_in_no_bonus_model": true,
+        "existing_nonunit_multiplier_not_stacked_with_another_3pct_model": false,
+        "projection_interval": [
+          331,
+          331
+        ],
+        "per_k": [
+          {
+            "k": null,
+            "coefficient": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "conditional_points": 331,
+            "conditional_points_exact": {
+              "numerator": 331,
+              "denominator": 1
+            }
+          }
+        ],
+        "gross_basis_substitution_is_hypothesis_only": true,
+        "client_F32_coefficient_application_by_caller_is_unverified": false,
+        "source_hypothesis_namespace": "BossRotation"
+      },
+      {
+        "source_hypothesis": {
+          "label": "unbonused-100-hypothesis",
+          "damage_per_point": 100,
+          "rounding": "floor_total",
+          "targets": "primary",
+          "amount_basis": "gross_hp_debits",
+          "bonus_multiplier": 1
+        },
+        "quantity": {
+          "amount": 34347,
+          "terms": [
+            930,
+            79,
+            170,
+            1400,
+            195,
+            192,
+            326,
+            1702,
+            195,
+            222,
+            326,
+            1955,
+            326,
+            1400,
+            3510,
+            252,
+            326,
+            1955,
+            326,
+            3510,
+            282,
+            326,
+            1955,
+            326,
+            3365,
+            1955,
+            326,
+            4234,
+            1955,
+            326
+          ],
+          "known_entry_ids": [
+            186,
+            226,
+            265,
+            272,
+            293,
+            333,
+            354,
+            460,
+            507,
+            550,
+            571,
+            589,
+            606,
+            652,
+            664,
+            715,
+            736,
+            749,
+            766,
+            800,
+            858,
+            879,
+            892,
+            909,
+            971,
+            995,
+            1012,
+            1042,
+            1076,
+            1093
+          ],
+          "unknown_entry_ids": [],
+          "selected_base_calls": 30,
+          "scope": "primary",
+          "roles": [
+            "primary"
+          ],
+          "quantity_semantics": "known_positive_return_lower_bound",
+          "not_certified_gross": true,
+          "projection_assumption": "this_known_subtotal_is_the_scoring_base; unknown contributions are not factual zero",
+          "unmeasured_remainder_upper_bound": null,
+          "no_observed_calls_is_not_server_zero": false
+        },
+        "projection_rounding": "floor_total",
+        "rounding_is_explicit_alternative_to_original": false,
+        "bonus_model": "none",
+        "bonus_application_stage": "before_floor",
+        "counting_point_assumption": "all_starting_roster_Card_occurrences_including_reserves_no_summons",
+        "eligible_k_range": [
+          0,
+          0
+        ],
+        "eligible_count_not_used_in_no_bonus_model": true,
+        "existing_nonunit_multiplier_not_stacked_with_another_3pct_model": false,
+        "projection_interval": [
+          343,
+          343
+        ],
+        "per_k": [
+          {
+            "k": null,
+            "coefficient": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "conditional_points": 343,
+            "conditional_points_exact": {
+              "numerator": 343,
+              "denominator": 1
+            }
+          }
+        ],
+        "gross_basis_substitution_is_hypothesis_only": true,
+        "client_F32_coefficient_application_by_caller_is_unverified": false,
+        "source_hypothesis_namespace": "BossRotation"
+      },
+      {
+        "source_hypothesis": {
+          "label": "unbonused-100-hypothesis",
+          "damage_per_point": 100,
+          "rounding": "floor_total",
+          "targets": "primary",
+          "amount_basis": "gross_hp_debits",
+          "bonus_multiplier": 1
+        },
+        "quantity": {
+          "amount": 34347,
+          "terms": [
+            930,
+            79,
+            170,
+            1400,
+            195,
+            192,
+            326,
+            1702,
+            195,
+            222,
+            326,
+            1955,
+            326,
+            1400,
+            3510,
+            252,
+            326,
+            1955,
+            326,
+            3510,
+            282,
+            326,
+            1955,
+            326,
+            3365,
+            1955,
+            326,
+            4234,
+            1955,
+            326
+          ],
+          "known_entry_ids": [
+            186,
+            226,
+            265,
+            272,
+            293,
+            333,
+            354,
+            460,
+            507,
+            550,
+            571,
+            589,
+            606,
+            652,
+            664,
+            715,
+            736,
+            749,
+            766,
+            800,
+            858,
+            879,
+            892,
+            909,
+            971,
+            995,
+            1012,
+            1042,
+            1076,
+            1093
+          ],
+          "unknown_entry_ids": [],
+          "selected_base_calls": 30,
+          "scope": "primary",
+          "roles": [
+            "primary"
+          ],
+          "quantity_semantics": "known_positive_return_lower_bound",
+          "not_certified_gross": true,
+          "projection_assumption": "this_known_subtotal_is_the_scoring_base; unknown contributions are not factual zero",
+          "unmeasured_remainder_upper_bound": null,
+          "no_observed_calls_is_not_server_zero": false
+        },
+        "projection_rounding": "floor_each_call",
+        "rounding_is_explicit_alternative_to_original": true,
+        "bonus_model": "none",
+        "bonus_application_stage": "before_floor",
+        "counting_point_assumption": "all_starting_roster_Card_occurrences_including_reserves_no_summons",
+        "eligible_k_range": [
+          0,
+          0
+        ],
+        "eligible_count_not_used_in_no_bonus_model": true,
+        "existing_nonunit_multiplier_not_stacked_with_another_3pct_model": false,
+        "projection_interval": [
+          331,
+          331
+        ],
+        "per_k": [
+          {
+            "k": null,
+            "coefficient": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "conditional_points": 331,
+            "conditional_points_exact": {
+              "numerator": 331,
+              "denominator": 1
+            }
+          }
+        ],
+        "gross_basis_substitution_is_hypothesis_only": true,
+        "client_F32_coefficient_application_by_caller_is_unverified": false,
+        "source_hypothesis_namespace": "BossRotation"
+      }
+    ],
+    "eligibility": {
+      "starting_card_count": 6,
+      "eligible_country_ids": [],
+      "eligible_labels_reported": [],
+      "k_range": [
+        0,
+        0
+      ],
+      "country_values": null,
+      "evidence_kind": "BossRotation_explicit_unbonused_policy",
+      "Unknown_reason": "BossRotation_bonus_rule_Unknown_not_applied",
+      "counting_point_assumption": "all_starting_roster_Card_occurrences_including_reserves_no_summons",
+      "actual_helper_BPI_and_server_counting_point": null,
+      "counts_are_not_deployment_or_survival_counts": true,
+      "rule_classification": "BossRotation_bonus_rule_Unknown; explicitly no bonus applied",
+      "rotation_score_policy": "unbonused_100_only_rule_unverified",
+      "bonus_rule_verified": false
+    },
+    "training_comparison": {
+      "enabled": false,
+      "observed_points": null,
+      "basis": "BossRotation_has_no_training_calibration",
+      "source": null,
+      "not_calibrated_not_a_success_oracle": true,
+      "multiplier_fitted": false
+    },
+    "reported_rule_sources": null,
+    "certified_primary_gross": null,
+    "server_score_formula": null,
+    "server_verified": false,
+    "assumptions": [
+      "BossRotation finite ranges project only the explicit hypothesis family; they are not server bounds or confidence intervals.",
+      "Known candidates, positive returns and requests remain distinct bases; unknown remainders are not factual zero.",
+      "Primary, all enemy cards and enemy-wall-inclusive alternatives stay separate; setup clamps, outer divine calls and interval nets are excluded.",
+      "100 damage per point is an explicit unbonused BossRotation hypothesis; target scope, rounding and server score rules remain Unknown.",
+      "No country, sex or special-card bonus is applied; eligible countries are empty and k is fixed to0.",
+      "No training calibration, residual or fitted multiplier is used for these rotations."
+    ],
+    "hypothesis_namespace": "BossRotation",
+    "rotation_score_policy": "unbonused_100_only_rule_unverified",
+    "hypothesis_sources": {
+      "unbonused_100_hypothesis": "Explicit BossRotation input hypothesis; rule and server formula Unknown.",
+      "target_configuration": "models/boss-rotation-enemy-inputs-20261101-v1.json"
+    }
+  },
+  "conditional_score_file": {
+    "file": "outputs/boss-rotation-root-20261101/guild1100-native001/conditional-score.json",
+    "bytes": 13834,
+    "sha256": "0a74d5ddfefd710c684f8cc3ff4d354a5620dd81a7323ef1d044d9d63dc4381b"
+  },
+  "resource": "GuildBossLevelInfo",
+  "config_id": 1100,
+  "initialization_route": "guild_boss_start",
+  "response_producer": "guild_boss_response",
+  "mode": 8,
+  "mode_context": {
+    "value": 8,
+    "direct_BattleLogic_argument": false,
+    "label": "guild_challenge_hypothesis",
+    "source": {
+      "file": "evidence/boss-rotation-callback-support-20261101.json",
+      "bytes": 126355,
+      "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+    },
+    "authenticated_current_server_context": false
+  },
+  "rotation_score_policy": "unbonused_100_only_rule_unverified",
+  "bonus_rule_verified": false,
+  "bonus_rule": "Unknown_not_applied",
+  "kind": "BossRotation_native_terminal_summary"
+}
