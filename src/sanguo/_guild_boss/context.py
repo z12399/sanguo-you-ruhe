@@ -30,6 +30,15 @@ src/sanguo/_guild_boss/legacy_safety.py
 models/guild-boss1101-cli-binding-v1.json
 models/guild-boss1101-cli-binding-v2.json
 models/guild-boss1101-cli-binding-v3.json
+src/sanguo/_guild_boss/primary_hp.py
+src/sanguo/_guild_boss/primary_hp_native.py
+src/sanguo/native_oracle.py
+src/sanguo/native_battle.py
+src/sanguo/native_player.py
+src/sanguo/native_boss.py
+src/sanguo/native_replay.py
+models/guild-boss1101-cli-binding-v4-primary-hp.json
+models/guild-boss1101-cli-binding-v4b-primary-hp.json
 models/guild-boss1101-scenario-v2-control.json
 models/guild-boss1101-scenario-v2-odd-T.json
 models/guild-boss1101-enemy-index-20261101.json

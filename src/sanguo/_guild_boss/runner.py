@@ -36,7 +36,7 @@ def _before_original_start(engine,observer,request,logic):
     observer.capture_curve(force=True)
 
 
-def build_battle(request,gate,journal,observer_options=None,*,permit,initialize=True,progress=None):
+def build_battle(request,gate,journal,observer_options=None,*,permit,initialize=True,progress=None,primary_hp_profile=None,primary_hp_journal=None):
     """Actual VM construction only after exact root permit; never used by pure QA.
 
     Returns(engine,observer). observer.cold_checkpoint is whole original config
@@ -58,6 +58,8 @@ def build_battle(request,gate,journal,observer_options=None,*,permit,initialize=
         def reconstruction_journal_cursor(self,value):getattr(self,STATE)['journal_cursor']=value
         def _call(self,target,*args,**kwargs):
             gate.check();observer=holder.get('observer')
+            if target==0x9D6C88 and observer is not None and observer.primary_hp_tap is not None:
+                observer.primary_hp_tap.configure(args[0],args[2],args[3])
             if target==0x9D71D8 and observer is not None:_before_original_start(self,observer,request,args[0])
             value=super()._call(target,*args,**kwargs)
             if observer is not None:observer.flush_host_return()
@@ -72,6 +74,10 @@ def build_battle(request,gate,journal,observer_options=None,*,permit,initialize=
     Observer.__init__(observer,engine,inventory,gate,observer_options);holder['observer']=observer
     progress['stage']='observer_constructor_completed'
     observer.legacy=legacy_module();observer.request=deepcopy(request)
+    if primary_hp_profile is not None:
+        from .primary_hp_native import Tap
+        need(primary_hp_journal is not None,'independent_primary_HP_raw_journal_required')
+        observer.primary_hp_tap=Tap(observer,gate,primary_hp_journal,primary_hp_profile)
     # Exact whole loaded-ELF hash was checked before construction; original
     # provider validates every consumed XML byte against its frozen manifest.
     progress['stage']='original_combat_config_load_entered'
@@ -223,39 +229,68 @@ def run_authorized(plan_path,auth_path,out_path):
     out.mkdir(parents=True,exist_ok=False);journal=Journal(out);gate=Gate(plan['budgets'])
     save_new(out/'started.public.json',{'started_at_utc':now(),'plan':permit['plan_ref'],'authorization':permit['auth_ref'],
         'request':plan['request'],'budgets':plan['budgets'],'no_retry':True})
-    engine=None;observer=None;runs=[];progress={}
+    engine=None;observer=None;runs=[];progress={};hp_runs=[];hp_refs=[];hp_journal=None
+    hp_profile=plan.get('experimental_profile')
+    if hp_profile is not None:
+        from .primary_hp_native import SidecarJournal
+        hp_journal=SidecarJournal(out)
     try:
         journal.save('complete_explicit_request_before_native_import',request)
-        engine,observer=build_battle(request,gate,journal,permit=permit,initialize=False,progress=progress)
+        engine,observer=build_battle(request,gate,journal,permit=permit,initialize=False,progress=progress,primary_hp_profile=hp_profile,primary_hp_journal=hp_journal)
         for i in range(1+plan['budgets']['checkpoint_replays']):
-            if i:engine.restore(observer.cold_checkpoint);gate.check()
+            if i:
+                tap=observer.primary_hp_tap
+                if tap is not None:tap.suspended=True;hp_journal.save('restore_begin_outside_per_pass_semantics',{'pass':i})
+                engine.restore(observer.cold_checkpoint);gate.check()
+                if tap is not None:tap.suspended=False;hp_journal.save('restore_end_cold_dictionary_replaced',{'pass':i})
             journal.save('before_authorized_pass',{'pass':i,'role':'main'if i==0 else'whole_cold_config_CP_replay'})
             semantic=_run_pass(engine,observer,request,gate,journal)
             save_new(out/('main.raw.json.gz'if i==0 else'CP.raw.json.gz'),semantic,compressed=True);runs.append(semantic)
+            if observer.primary_hp_tap is not None:
+                hp_raw=observer.primary_hp_tap.snapshot_terminal_unsealed()
+                hp_refs.append(save_new(out/('primary-hp-main.raw.json.gz'if i==0 else'primary-hp-CP.raw.json.gz'),hp_raw,compressed=True));hp_runs.append(hp_raw)
         equal=None
         if len(runs)==2:
             delta=observer.legacy.first_difference(runs[0],runs[1]);journal.save('whole_CP_first_difference_before_decision',delta)
             need(delta is None,'whole_checkpoint_replay_observed_semantics_diverged');equal=True
+        hp_equal=None
+        if hp_profile is not None:
+            need(len(hp_runs)==2,'primary_HP_requires_full_main_plus_cold_CP')
+            hp_delta=observer.legacy.first_difference(hp_runs[0],hp_runs[1]);hp_journal.save('complete_primary_HP_CP_first_difference_before_verdict',hp_delta)
+            need(hp_delta is None,'primary_HP_whole_sidecar_CP_diverged');hp_equal=True
         for p in plan['source_pins']:checked(p)
         need(ref(plan_path)==permit['plan_ref']and ref(auth_path)==permit['auth_ref'],'plan_or_authorization_changed')
         gate.check()
         from .metrics import measure
         measured=measure(runs[0]['readonly_observer'],request['scoring_assumption'])
         save_new(out/'metrics.public.json',measured)
+        if hp_profile is not None:
+            from .primary_hp_native import project_completed
+            for p in hp_refs:checked(p)
+            hp_measure=project_completed(hp_runs[0],whole_CP_equal=hp_equal,source_pins_current=True,raw_saved_before_projection=True)
+            hp_journal.save('derived_primary_HP_measurement_after_full_raw_and_CP',hp_measure)
+            save_new(out/'primary-hp-measure.public.json',hp_measure)
         result={'status':'native_terminal_complete','finished_at_utc':now(),'native_main_ends':1,'CP_ends':len(runs)-1,
             'whole_checkpoint_replay_observed_semantics_equal':equal,'all_guest_end_memory_bytes_compared':False,
             'calibration':runs[0]['calibration'],'metrics':ref(out/'metrics.public.json'),
             'gross_not_net_and_scoring_still_hypothetical':True,'server_verified':None,'source_request':plan['request'],
             'budget_used':{'steps':gate.steps,'events':gate.events},'no_retry':True}
+        if hp_profile is not None:
+            result['experimental_primary_hp']={'profile':deepcopy(hp_profile),'measurement':ref(out/'primary-hp-measure.public.json'),
+                'raw_main':hp_refs[0],'raw_CP':hp_refs[1],'whole_sidecar_CP_equal':hp_equal}
         gate.check();save_new(out/'result.public.json',result);print(json.dumps(result,ensure_ascii=False))
     except BaseException as exc:
+        if observer is not None and observer.primary_hp_tap is not None:
+            save_new(out/'failure-primary-hp.raw.json.gz',deepcopy(observer.primary_hp_tap.state),compressed=True)
         partial=preserve_partial_failure(out,progress)
         error={'status':'failed_raw_retained','native_main_ends_completed':len(runs)>0,'CP_passed':None,'error':type(exc).__name__+':'+str(exc),
             'no_retry':True,'accepted_as_completed':False,
             'first_comparable_deviation':deepcopy(getattr(exc,'public_first_divergence',None)),
             'partial_raw_preservation':partial}
         save_new(out/'failure.public.json',error);raise
-    finally:journal.close()
+    finally:
+        journal.close()
+        if hp_journal is not None:hp_journal.close()
 
 
 def main():

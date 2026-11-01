@@ -270,7 +270,7 @@ class NativeBattle:
             address = arguments[0]
             if address not in self.cxx_guards_in_progress:
                 raise NativeOracleError("C++ guard release without acquisition")
-            machine.uc.mem_write(address, b"\x01")
+            machine.write_memory(address, b"\x01")
             self.cxx_guards_in_progress.remove(address)
             return None
 
@@ -394,7 +394,7 @@ class NativeBattle:
             if size > bound or size > 1_000_000:
                 raise NativeOracleError("Native diagnostic buffer bound exceeded")
             if size:
-                machine.uc.mem_write(arguments[0], raw[:size - 1] + b"\0")
+                machine.write_memory(arguments[0], raw[:size - 1] + b"\0")
             return len(raw)
 
         self.oracle.stub_handlers["__vsnprintf_chk"] = xml_error_format
@@ -479,7 +479,7 @@ class NativeBattle:
         # The real constructor has just initialized the isolated singleton.
         # Mark its C++ guard initialized so later inline instance() paths do
         # not construct it again. No game state or configuration is fabricated.
-        oracle.uc.mem_write(oracle.symbols[CONFIG_GUARD], b"\x01")
+        oracle.write_memory(oracle.symbols[CONFIG_GUARD], b"\x01")
         self.boundaries.append({"kind": "abi_bootstrap", "function_va": hex(CONFIG_CTOR),
                                 "object": CONFIG_GLOBAL, "guard": CONFIG_GUARD,
                                 "reason": "native constructor executed once in isolated address space"})
@@ -500,7 +500,7 @@ class NativeBattle:
                 raise NativeOracleError("CardPool singleton symbols unavailable")
             self.cardpool = self.oracle.symbols[object_symbol]
             self._call(0x9D51D0, self.cardpool)
-            self.oracle.uc.mem_write(self.oracle.symbols[guard_symbol], b"\x01")
+            self.oracle.write_memory(self.oracle.symbols[guard_symbol], b"\x01")
             target = self.cardpool
             self.boundaries.append({"kind": "abi_bootstrap", "function_va": "0x9d51d0",
                                     "object": object_symbol, "guard": guard_symbol,
@@ -800,7 +800,7 @@ class NativeBattle:
             raise NativeOracleError("Native battle needs vectors of owned Card objects")
         data = self.oracle.allocate(len(cards) * 0x40)
         for index, card in enumerate(cards):
-            self.oracle.uc.mem_write(data + index * 0x40,
+            self.oracle.write_memory(data + index * 0x40,
                                      bytes(self.oracle.uc.mem_read(card, 0x40)))
         vector = self.oracle.allocate(24)
         self.oracle.write64(vector, data)

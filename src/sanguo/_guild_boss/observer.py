@@ -41,7 +41,7 @@ def empty_state():
 
 class Observer:
     def __init__(self,battle,inventory,gate,options=None):
-        self.battle=battle;self.oracle=battle.oracle;self.gate=gate;self.options=deepcopy(options or {})
+        self.battle=battle;self.oracle=battle.oracle;self.gate=gate;self.options=deepcopy(options or {});self.primary_hp_tap=None
         need(not self.options,'observer_options_not_yet_supported_no_silent_ignored_flags')
         setattr(battle,STATE,empty_state());self.hooks=set();self.skill_entries={};self.method_ranges=[]
         for row in inventory['classes']:
@@ -74,7 +74,9 @@ class Observer:
         logic=self.battle.logic;turn=self.oracle.read32(logic+0x28,signed=True)if logic else None
         row={'id':s['next_id'],'kind':kind,'step':s['step'],'turn_internal':turn,
              'UI_round':(turn+1)//2 if turn is not None else None,'phase_label':s['phase_label'],**value}
-        s['next_id']+=1;s['events'].append(row);return row
+        s['next_id']+=1;s['events'].append(row)
+        if self.primary_hp_tap is not None:self.primary_hp_tap.original_event(row)
+        return row
     def _hook(self,address):
         if address in self.hooks:return
         need(len(self.hooks)<16384,'bounded_readonly_hook_addresses')
@@ -167,6 +169,7 @@ class Observer:
             else:self.emit('extra_return',entry_id=f['event_id'],name=f['kind'],W0_raw=signed32(self.reg('W0')),
                            semantics='raw ABI value; no generic effect/cause inference')
     def flush_host_return(self):
+        if self.primary_hp_tap is not None:self.primary_hp_tap.flush_host_return()
         if not self.state['active']:return
         address=self.reg('PC');self._flush_stores(address);self._return(address)
         need(not self.state['pending_stores'],'pending_HP_store_after_original_host_call')
@@ -210,6 +213,7 @@ class Observer:
                             W3_signed32=signed32(self.reg('W3')),caller_lr=hex(self.reg('LR')),parent_skill_stack=self.contexts())
                 self._push({'kind':name,'event_id':e['id']})
     def _memory(self,machine,access,address,size,value,context):
+        if self.primary_hp_tap is not None:self.primary_hp_tap.guest_memory(machine,access,address,size,value,context)
         s=self.state
         if not s['active']:return
         pc=self.reg('PC');va=pc-self.oracle.BASE
@@ -238,6 +242,7 @@ class Observer:
                 r['role']='primary'if p==s['primary_pointer']else'add'if side=='up'else'friendly_original'
                 r['origin_side']=side;self.card(p)
         s['initial_bound']=True;s['active']=True
+        if self.primary_hp_tap is not None:self.primary_hp_tap.verify_binding(up,players,primary_position)
         self.emit('original_bind',primary_instance=self.identity_for(s['primary_pointer']),originals={k:[self.identity_for(p)for p in v]for k,v in s['originals'].items()})
     def zone_presence(self):
         out={}

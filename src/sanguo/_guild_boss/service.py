@@ -8,7 +8,7 @@ from . import io
 from .context import ROOT,OWNED,locate,new_output
 from .scenario import need,canonical,compose,recorded_baseline,exact,integer,scoring
 
-BINDING='models/guild-boss1101-cli-binding-v3.json'
+BINDING='models/guild-boss1101-cli-binding-v4b-primary-hp.json'
 RECORDED_KEYS={'schema_version','kind','source_ref','scoring','budgets'}
 
 
@@ -94,7 +94,15 @@ def library_path(given):
     return str(Path(value).expanduser().resolve())
 
 
-def check(scenario,lineup=None):
+def experimental_profile(request,enabled):
+    need(type(enabled)is bool,'explicit_experimental_primary_HP_flag')
+    if not enabled:return None
+    from .primary_hp_native import PROFILE
+    need(request['kind']=='conditional_Guild_native_request_draft'and request['control']=='Auto-from-original-ctor-start','primary_HP_v1_conditional_Auto_only')
+    return deepcopy(PROFILE)
+
+
+def check(scenario,lineup=None,*,experimental_primary_hp=False):
     _,request,budget,_=prepare(scenario,lineup)
     answer={'status':'checked_sources_and_composition_only','profile':request['kind'],
         'owned_aliases':request['owned_instance_order'],'cost':request.get('cost'),
@@ -102,12 +110,15 @@ def check(scenario,lineup=None):
         'native_terminal':None,'CP_equal':None,'gross_damage':None,'server_score':None}
     if request.get('schema_version')==2:
         answer['shared_current_hp']=request['boss_initialization']['response_fields']['0x27c']
+    profile=experimental_profile(request,experimental_primary_hp)
+    if profile is not None:answer['experimental_profile']=profile;answer['certified_primary_gross']=None
     return answer
 
 
-def execute(scenario_name,out_name,*,lineup=None,library=None):
+def execute(scenario_name,out_name,*,lineup=None,library=None,experimental_primary_hp=False):
     # Validation precedes output creation. No ELF open or native module import yet.
     scenario,request,budget,binding=prepare(scenario_name,lineup)
+    profile=experimental_profile(request,experimental_primary_hp)
     lib=library_path(library)
     out=new_output(out_name)
     from .runtime import save_new,ref,now,LIBRARY_BYTES,LIBRARY_SHA
@@ -129,6 +140,7 @@ def execute(scenario_name,out_name,*,lineup=None,library=None):
         'library':{'path':lib,'bytes':LIBRARY_BYTES,'sha256':LIBRARY_SHA},
         'native_result_yet':None,'execution_requires_separate_root_exact_authorization':False,
         'scope':'One explicit user-command offline scenario, main plus complete cold-config CP; no live game action, search, fit or retry.'}
+    if profile is not None:plan.update(kind='root_Guild1101_primary_hp_plan_v1',experimental_profile=profile)
     plan_pin=save_new(out/'plan.json',plan)
     save_new(out/'preregistration.json',{'kind':'Guild1101_user_command_preregistration',
         'created_at_utc':now(),'plan':plan_pin,'request':request_pin,
@@ -138,10 +150,12 @@ def execute(scenario_name,out_name,*,lineup=None,library=None):
         'required_whole_observed_semantic_CP_equal':True,'maximum_native_ends':2,
         'damage_prediction':None,'terminal_turn_prediction':None,'score_prediction':None,
         'baseline144051_or2116_used_as_output_oracle':False,'no_retry':True})
-    save_new(out/'authorization.json',{'kind':'root_authorized_Guild1101_native_v1','allowed':True,
+    authorization={'kind':'root_authorized_Guild1101_primary_hp_v1'if profile is not None else'root_authorized_Guild1101_native_v1','allowed':True,
         'authorization_basis':'Explicit local guild_boss run command supplied by user; offline execution only.',
         'plan':plan_pin,'request':request_pin,'source_pins':plan['source_pins'],'budgets':budget,
-        'maximum_native_ends':2,'conditional_assumptions_accepted':True})
+        'maximum_native_ends':2,'conditional_assumptions_accepted':True}
+    if profile is not None:authorization['experimental_profile']=profile
+    save_new(out/'authorization.json',authorization)
     # The original gate hashes the ELF only after exact plan/input authorization.
     from .runner import run_authorized
     try:

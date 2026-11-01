@@ -82,15 +82,25 @@ def validated_request(value):
 
 def load_plan(path):
     plan=pure.read(path)
-    need(plan.get('kind')=='root_Guild1101_native_plan_v1','exact_Guild1101_plan_kind')
+    need(plan.get('kind')in {'root_Guild1101_native_plan_v1','root_Guild1101_primary_hp_plan_v1'},'exact_Guild1101_plan_kind')
+    experimental=plan.get('kind')=='root_Guild1101_primary_hp_plan_v1'
+    if experimental:
+        from .primary_hp_native import validate_profile
+        validate_profile(plan.get('experimental_profile'))
+        from .service import check_sources,BINDING
+        bound=check_sources()
+        need(all(p in plan['source_pins']for p in bound['files']+bound['external_formal_dependencies']+[pure.ref(BINDING)]),'complete_v4_primary_HP_source_gate')
+    else:need('experimental_profile'not in plan,'experimental_profile_requires_new_plan_namespace')
     need(plan.get('single_worker')is True,'single_worker_plan')
     need(type(plan['source_pins'])is list and plan['source_pins'],'nonempty_exact_source_pins')
     for p in plan['source_pins']:checked(p)
     request=validated_request(pure.strict(checked(plan['request']).read_bytes()))
+    if experimental:need(request['kind']=='conditional_Guild_native_request_draft'and request['control']=='Auto-from-original-ctor-start','primary_HP_v1_conditional_Auto_only')
     b=plan['budgets'];need(set(b)=={'wall_seconds','microsteps','events','checkpoint_replays'},'exact_runtime_budget_keys')
     integer(b['wall_seconds'],'wall_seconds',1,600);integer(b['microsteps'],'microsteps',1,20000)
     integer(b['events'],'events',1,200000);integer(b['checkpoint_replays'],'checkpoint_replays',0,1)
     need(plan['maximum_native_ends']==1+b['checkpoint_replays'],'exact_main_plus_CP_end_bound')
+    if experimental:need(b['checkpoint_replays']==1 and plan['maximum_native_ends']==2,'primary_HP_full_cold_CP_required_before_native')
     if request['kind']=='conditional_Guild_native_request_draft':need(request['budgets']==b,'plan_request_budget_consistency')
     lib=plan['library']
     need(lib['bytes']==LIBRARY_BYTES and lib['sha256']==LIBRARY_SHA and type(lib['path'])is str,'fixed_original_library_metadata_only_in_pure_check')
@@ -100,7 +110,9 @@ def load_plan(path):
 
 def authorize(plan_path,auth_path):
     plan,request=load_plan(plan_path);auth=pure.read(auth_path)
-    need(auth.get('kind')=='root_authorized_Guild1101_native_v1'and auth.get('allowed')is True,'root_exact_native_authorization_required')
+    expected_kind='root_authorized_Guild1101_primary_hp_v1'if plan['kind']=='root_Guild1101_primary_hp_plan_v1'else'root_authorized_Guild1101_native_v1'
+    need(auth.get('kind')==expected_kind and auth.get('allowed')is True,'root_exact_native_authorization_required')
+    if plan['kind']=='root_Guild1101_primary_hp_plan_v1':need(auth.get('experimental_profile')==plan['experimental_profile'],'exact_primary_HP_profile_authorization')
     need(auth.get('plan')==ref(plan_path)and auth.get('request')==plan['request']and auth.get('source_pins')==plan['source_pins'],'exact_plan_request_sources_authorization')
     need(auth.get('budgets')==plan['budgets']and auth.get('maximum_native_ends')==plan['maximum_native_ends'],'exact_budget_authorization')
     need(auth.get('conditional_assumptions_accepted')is True,'explicit_conditional_assumptions_accepted')

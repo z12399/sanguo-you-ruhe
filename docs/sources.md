@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 今日1101：完整原王HP寫入副錄（2026-11-01）
+
+[保存索引](../evidence/guild-boss1101-full-primary-HP-preservation-20261101.json)保留兩來源版本、40個native aliases／429021556B原檔及全部journal，壓為兩個可逆bundle；323個source／QA aliases另包，110＋111個來源pin均可按epoch還原。v4／v4b各2010exec、UI40及完整coldCP，186筆合格原王扣血均385004；整份舊語義gzip不變。source-v4 peer與v4b147項、actual3290項及66項增量分列；原錯誤比較、包裝失敗、初始ABI漏驗與後繼修正保留，未淨化草稿及其hash未公開。認證範圍與正常CLI見[說明](guild-boss1101-primary-hp-measurement.md)，[根代理有限接受](../models/guild-boss1101-primary-hp-acceptance-20261101-v1.json)另立，沒有改寫原審核的pending-final欄。凍結.so效果不變，Python觀測包裝按新binding記錄；server公式及0／14不升。0新登入／ADB／Computer Use／實戰／帳號裝備變更。
+
 ## 今日1101：實際觸發、手牌抗性與吸收（2026-11-01）
 
 [本批保存索引](../evidence/guild-boss1101-mechanism-followup-preservation-20261101.json)保留原三路caller ledger、26完整抗緩步源、26完整155吸收源與雙方窄審、F(Begin)39份來源及失敗／更正稿。新NoSlow單替換是1main＋1coldCP，137.09秒、各2204exec／UI40；16個原alias共231030244B完整保真，含219248120B journal，壓為7995996B單bundle，沒有複製舊三場大raw。來源與效果的範圍分別見[原三隊](guild-boss1101-mainline-mechanisms.md)、[P230實測](guild-boss1101-no-slow.md)、[3399／3404](guild-boss1101-card155-absorb.md)及[新Begin接口盤點](guild-boss1101-live-begin-readiness.md)。原王只按初始pointer追蹤，友軍587複製物與四個敵護衛不合併；來源條件下端點不冒全族／server驗收。0新登入／Computer Use／實戰／裝備修改／真金購買。

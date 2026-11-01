@@ -1,5 +1,7 @@
 # 三國又如何：戰鬥與卡牌模型
 
+2026-11-01已接入[逐筆原王HP量測](docs/guild-boss1101-primary-hp-measurement.md)：固定六卡情境的186筆原生實扣合計385004；v4與v4b各main＋完整coldCP，與既存戰鬥整份gzip相同。七筆初始化寫入另列，源／實際獨立審核與完整raw已納入保存模型；這是指定正生命範圍的原王生命扣除量，server gross／積分公式仍Unknown。正常CLI可選`--experimental-primary-hp-v1`；全程離線，沒有新增實戰或Computer Use。
+
 2026-11-01已補[三隊實際機制歸因](docs/guild-boss1101-mainline-mechanisms.md)與[諸葛果吸收量化規格](docs/guild-boss1101-card155-absorb.md)：生命成長真來自3394；董白／王越及鞠義在各該場未上場。吸收成功擋整筆，20%依來襲值增storedAT；少兩次成功仍可因吸到更多1900攻擊而增攻較多。新[抗緩步單卡對照](docs/guild-boss1101-no-slow.md)在手牌原3378同步擋下7028、UI9補第五場位，但原王已知小計385004→350204，負結果照存；不當單技能收益或最佳隊。新Begin仍缺[版本化輸入／8short／事件關聯](docs/guild-boss1101-live-begin-readiness.md)，沒有因此新增實戰。
 
 2026-11-01已修復[多卡CLI與條件估分](docs/guild-boss1101-lineup-and-score.md)，53項正常測試與成本166六卡原生終局通過；全程離線、不需Computer Use。[三個預固定機制方案](docs/guild-boss1101-mainline-comparison.md)都完成UI40及完整coldCP，原王已知候選為370558／385004／379810；前期方案UI30仍領先，同成本替換版UI33起超過，條件原王估分分列，未稱實服分數或最佳陣容。[伺服器觀測缺口](docs/guild-boss1101-live-gaps.md)另列最多1次校準＋可選1次保留驗證的提案，未執行。

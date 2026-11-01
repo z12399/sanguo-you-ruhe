@@ -1,0 +1,101 @@
+{
+  "kind": "Guild1101_selected_primary_available_HP_measurement_acceptance",
+  "schema_version": 1,
+  "status": "accepted_selected_native_positive_monotone_primary_domain",
+  "accepted_at_utc": "2026-11-01T13:24:07.448942+00:00",
+  "source_library": {
+    "platform": "Google International Android",
+    "version": "0.43.3 / 102",
+    "bytes": 19307264,
+    "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+  },
+  "accepted_distinct_scenarios": 1,
+  "accepted_runtime_source_epochs": 2,
+  "new_main_ends": 2,
+  "new_cold_CP_ends": 2,
+  "scenario": {
+    "file": "models/guild-boss1101-mainline-survival-output-scenario-v1.json",
+    "bytes": 13259,
+    "sha256": "8f4f402349b39874e64c970664bcf30862f562d72762c7d0aff5fad492526ca5"
+  },
+  "lineup": [
+    "card47",
+    "card260",
+    "card192",
+    "card194",
+    "card190",
+    "card214"
+  ],
+  "cost": 123,
+  "active_binding": {
+    "file": "models/guild-boss1101-cli-binding-v4b-primary-hp.json",
+    "bytes": 19417,
+    "sha256": "f8ece6d3a918cc86d6e4698b883fd81b5ae15cba91115d9f45ba829ef5aa309b"
+  },
+  "prior_v4_binding": {
+    "file": "models/guild-boss1101-cli-binding-v4-primary-hp.json",
+    "bytes": 19636,
+    "sha256": "6deb81f7226c47144593c82518480d7c21d5a3a20019701776e86f4ce40f0eec"
+  },
+  "certified_selected_primary_available_HP_damage": 385004,
+  "qualified_damage_store_count": 186,
+  "setup_writes_excluded": 7,
+  "counting_start_HP": 131274920,
+  "terminal_HP": 130889916,
+  "setup_initial_HP": 500000000,
+  "net_is_reconciliation_only": true,
+  "validation": {
+    "root_old_and_new_whole_gzip_equal": true,
+    "whole_semantic_CP_equal": true,
+    "whole_HP_sidecar_CP_equal": true,
+    "independent_raw_checks": 3290,
+    "independent_incremental_checks": 66,
+    "initial_25_supplement_checks_had_one_list_equality_failure": true,
+    "diagnosed_expected_pin_additions_checks": 15,
+    "source_v4_peer": {
+      "file": "outputs/guild1101-full-primary-HP-preintegration-review-20261101/handoff002.public.json",
+      "bytes": 1414,
+      "sha256": "da31a3d2f5e7c7846b78b9f1f365962be51deae5624d344cfd3860466477af50"
+    },
+    "source_v4b_peer": {
+      "file": "outputs/guild1101-primary-HP-terminal-guard-independent-20261101/handoff001.public.json",
+      "bytes": 935,
+      "sha256": "c39b4b6da25f8eed61848721092d79e431ca3c2f562eaf0b5e405dfb5eef80cc"
+    },
+    "source_v4b_checks": 147,
+    "actual_run001_public_manifest": {
+      "file": "outputs/guild1101-full-primary-HP-actual-independent-20261101/public-export004/manifest.public.json",
+      "bytes": 2047,
+      "sha256": "e41af3e2792acf7da3e049965477540ba8bb840c417eccf4cafeddef1caa02e4"
+    },
+    "actual_run002_public_manifest": {
+      "file": "outputs/guild1101-full-primary-HP-actual-independent-20261101/run002-delta/manifest.public.json",
+      "bytes": 2188,
+      "sha256": "3eb85db716be7ae2e831a91fe1888b829a18f50c502eed13f683d7c74d48019b"
+    }
+  },
+  "preservation_index": {
+    "file": "evidence/guild-boss1101-full-primary-HP-preservation-20261101.json",
+    "bytes": 3454,
+    "sha256": "704f59149356e251a795d6185e8cb19cf78b8cc36302c8de8fed2de81244ac2a"
+  },
+  "scope": "Original primary constructor pointer; all source-qualified positive receiveDamage HP writes, no unclassified write, HPMax/heal/reset/correction/lifecycle conflict in the counted interval. Own-team healing and HP growth still execute normally.",
+  "root_final_decision": "Source closure, actual per-write/API/raw journal checks, full old-semantics equality, terminal identity and whole cold CP jointly meet the preregistered selected domain. Reviewer pending-final fields remain immutable; this separate decision accepts only the stated scenario/source epochs.",
+  "original_v4_allocation_issue_guard_already_present": true,
+  "v4b_strengthening": "Reject before terminal dereference; exact live allocation size, source lineage, generation, owner and CardID. Does not relabel run001 as a false certificate.",
+  "original_metrics_gross_None_fields_unchanged": true,
+  "server_gross": null,
+  "server_damage_to_points_formula": null,
+  "server_score": null,
+  "server_input_and_formation_legality_verified": null,
+  "all_other_lineups_or_RNG_verified": false,
+  "whole_game_verified": false,
+  "complete_Prototype_families_accepted": 10,
+  "focus_inputs_accepted": 0,
+  "focus_input_total": 14,
+  "full_A_to_H_gates_passed": 0,
+  "full_A_to_H_gates_total": 8,
+  "formal_29_rule_confidence_modified": false,
+  "login_or_ADB_or_Computer_Use_or_live_challenge_actions": 0,
+  "card_or_inscription_mutation_or_cash_purchase": 0
+}

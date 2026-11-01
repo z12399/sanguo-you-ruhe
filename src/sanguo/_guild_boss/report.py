@@ -43,6 +43,22 @@ def project_curve(metrics,state):
     return rows
 
 
+def experimental_primary_hp_summary(out,result):
+    record=result.get('experimental_primary_hp')
+    if record is None:return None
+    from .primary_hp_native import validate_profile
+    validate_profile(record['profile'])
+    path=out/'native/primary-hp-measure.public.json'
+    if ref(path)!=record['measurement']:raise ValueError('experimental_primary_HP_measure_changed')
+    measured=json.loads(path.read_bytes())
+    amount=measured['certified_selected_primary_available_HP_damage']
+    if amount is not None and(type(amount)is not int or amount<0):raise ValueError('experimental_primary_HP_exact_nonnegative_int_or_Unknown')
+    return {'profile':record['profile'],'measurement_file':record['measurement'],'status':measured['status'],
+        'certified_selected_primary_available_HP_damage':amount,'scope':measured['scope'],
+        'whole_sidecar_CP_equal':record['whole_sidecar_CP_equal'],'old_metrics_None_unchanged':True,
+        'server_gross':None,'server_score_formula':None}
+
+
 def publish(out,request):
     result=json.loads((out/'native/result.public.json').read_bytes())
     metrics=json.loads((out/'native/metrics.public.json').read_bytes())
@@ -79,5 +95,7 @@ def publish(out,request):
     summary['conditional_score_projection']=score_projection
     summary['conditional_score_file']=ref(out/'conditional-score.json')
     if shared is not None:summary['shared_current_hp']=shared
+    experimental=experimental_primary_hp_summary(out,result)
+    if experimental is not None:summary['experimental_primary_hp']=experimental
     save_new(out/'summary.json',summary)
     return summary

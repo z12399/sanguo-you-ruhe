@@ -79,7 +79,8 @@ class NativePlayerBoundaryTest(unittest.TestCase):
             memory[address:address + len(raw)] = raw
 
         oracle = SimpleNamespace(stub_handlers={}, allocations={}, freed_allocations={},
-                                 allocate=allocate, _host_read=read, uc=SimpleNamespace(mem_write=write))
+                                 allocate=allocate, _host_read=read, write_memory=write,
+                                 uc=SimpleNamespace(mem_write=write))
         battle = NativePlayerBattle.__new__(NativePlayerBattle)
         battle.oracle, battle.boundaries = oracle, []
         battle._install_player_json_libc()

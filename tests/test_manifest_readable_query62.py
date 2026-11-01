@@ -64,9 +64,14 @@ class Query6Tests(unittest.TestCase):
    self.assertEqual(q.query('skill',2201)['result']['native_subclauses'],old.query('skill',2201)['result']['native_subclauses'])
    self.assertEqual(q.query('card',65)['result']['acquisition'],old.query('card',65)['result']['acquisition'])
   dataset=load_dataset(R/'data');self.assertEqual(len(dataset['rules']),29);self.assertTrue(all(r['status']=='Unknown'for r in dataset['rules']))
- def test_prior5_entire_byte_prefix_and_facade_import_only(self):
+ def test_prior5_entire_domain_prefix_and_current_facade_source_binding(self):
   self.assertEqual(sha256((R/'src/sanguo/manifest_domains.py').read_bytes()[:24087]).hexdigest(),'176d8ee56040a0cdf721a7a32b477da411c318474dff1b715aaf9ce9c78e0ac0')
-  self.assertEqual(sha256((R/'src/sanguo/manifest_readable_query.py').read_bytes()).hexdigest(),'83e2d453341f27ff9cd5cd814c404cabd47351ae08c6819714ad3166d81987fa')
+  # Later accepted families changed the facade's source epoch. Check the
+  # published current application pin while retaining the five-family prefix.
+  current=json.loads((R/'models/observed-player-inputs-bindings-20261101-v5.json').read_bytes())
+  pin=next(p for p in current['implementation_sources']if p['file']=='src/sanguo/manifest_readable_query.py')
+  raw=(R/pin['file']).read_bytes()
+  self.assertEqual(len(raw),pin['bytes']);self.assertEqual(sha256(raw).hexdigest(),pin['sha256'])
  def test_exact_C62_peer_kind_flags_and12criteria(self):
   for axis in ['kind','status','proto','flag','sufficient','key','criterion','blocker','criterion_sufficient','count']:
    p=deepcopy(self.peer)

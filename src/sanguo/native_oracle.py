@@ -63,7 +63,7 @@ class NativeOracle:
         self.uc.mem_map(self.BASE, (end + 0xFFF) & ~0xFFF)
         self.writable_regions = []
         for segment in loads:
-            self.uc.mem_write(self.BASE + segment["p_vaddr"], segment.data())
+            self.write_memory(self.BASE + segment["p_vaddr"], segment.data())
         for start, size in [(self.HEAP, self.HEAP_SIZE), (self.STACK, self.STACK_SIZE),
                             (self.STUBS, 0x10000), (self.RETURN, 0x1000), (self.TLS, 0x1000), (self.OBJECTS, 0x1000)]:
             self.uc.mem_map(start, size)
@@ -132,12 +132,15 @@ class NativeOracle:
         """
         ranges = [*self.writable_regions, (self.HEAP, self.cursor-self.HEAP),
                   (self.STACK, self.STACK_SIZE), (self.TLS, 0x1000), (self.OBJECTS, 0x1000)]
-        return {"owner": self, "cpu": self.uc.context_save(),
+        result = {"owner": self, "cpu": self.uc.context_save(),
                 "memory": [(start, bytes(self.uc.mem_read(start, size))) for start, size in ranges if size],
                 "cursor": self.cursor, "allocations": dict(self.allocations),
                 "freed_allocations": dict(self.freed_allocations), "calls": tuple(self.calls),
                 "imports": dict(self.imports), "overrides": list(self.overrides),
                 "stub_handlers": dict(self.stub_handlers)}
+        if getattr(self, "readonly_memory_listeners", ()):
+            result["readonly_memory_listener_identity"] = self.readonly_memory_listeners
+        return result
 
     def restore(self, checkpoint):
         if checkpoint.get("owner") is not self:
@@ -145,20 +148,51 @@ class NativeOracle:
         if (checkpoint["imports"] != self.imports or checkpoint["overrides"] != self.overrides
                 or checkpoint["stub_handlers"] != self.stub_handlers):
             raise NativeOracleError("Native boundaries changed after checkpoint")
+        if checkpoint.get("readonly_memory_listener_identity", ()) != getattr(self, "readonly_memory_listeners", ()):
+            raise NativeOracleError("Readonly memory listener boundary changed after checkpoint")
         start, end = checkpoint["cursor"], self.cursor
         # Memory beyond the captured heap was zero in the checkpoint. Clear it
         # before reusing addresses, rather than retaining a prior battle's data.
         while start < end:
             size = min(1 << 20, end-start)
-            self.uc.mem_write(start, b"\0" * size)
+            self.write_memory(start, b"\0" * size)
             start += size
         for address, raw in checkpoint["memory"]:
-            self.uc.mem_write(address, raw)
+            self.write_memory(address, raw)
         self.uc.context_restore(checkpoint["cpu"])
         self.cursor = checkpoint["cursor"]
         self.allocations = dict(checkpoint["allocations"])
         self.freed_allocations = dict(checkpoint["freed_allocations"])
         self.calls = list(checkpoint["calls"])
+
+    def register_readonly_memory_listener(self, listener):
+        """Normal source-versioned observation extension; never an override."""
+        if not callable(getattr(listener, "before_host_write", None)) or not callable(getattr(listener, "after_host_write", None)):
+            raise NativeOracleError("Readonly listener requires before/after methods")
+        listeners = getattr(self, "readonly_memory_listeners", ())
+        if listener in listeners:
+            raise NativeOracleError("Duplicate readonly memory listener")
+        self.readonly_memory_listeners = (*listeners, listener)
+
+    def write_memory(self, address, payload):
+        """Notify exact host writes; same original payload, one original write.
+
+        Native emulated instructions are observed by the existing memory hook.
+        The no-listener path does not create counters/events or copy the payload.
+        """
+        listeners = getattr(self, "readonly_memory_listeners", ())
+        if not listeners:
+            return self.uc.mem_write(address, payload)
+        tokens = [(p, p.before_host_write(address, bytes(payload))) for p in listeners]
+        try:
+            result = self.uc.mem_write(address, payload)
+        except BaseException:
+            for p, token in tokens:
+                failed = getattr(p, "failed_host_write", None)
+                if failed is not None: failed(token)
+            raise
+        for p, token in tokens: p.after_host_write(token)
+        return result
 
     def _data_access(self, uc, access, address, size, value, context):
         guard = self.data_imports.get("__stack_chk_guard")
@@ -203,7 +237,7 @@ class NativeOracle:
         raw = value.encode("utf-8") if isinstance(value, str) else bytes(value)
         obj = self.allocate(24)
         if len(raw) <= 22:
-            self.uc.mem_write(obj, bytes([len(raw) << 1]) + raw + b"\0")
+            self.write_memory(obj, bytes([len(raw) << 1]) + raw + b"\0")
         else:
             data = self.bytes(raw)
             self.write64(obj, self.allocations[data] | 1)
@@ -233,20 +267,20 @@ class NativeOracle:
         return address
 
     def write64(self, address, value):
-        self.uc.mem_write(address, struct.pack("<Q", value & 0xFFFFFFFFFFFFFFFF))
+        self.write_memory(address, struct.pack("<Q", value & 0xFFFFFFFFFFFFFFFF))
 
     def read64(self, address):
         return struct.unpack("<Q", self.uc.mem_read(address, 8))[0]
 
     def write32(self, address, value):
-        self.uc.mem_write(address, struct.pack("<I", value & 0xFFFFFFFF))
+        self.write_memory(address, struct.pack("<I", value & 0xFFFFFFFF))
 
     def read32(self, address, *, signed=False):
         return struct.unpack("<i" if signed else "<I", self.uc.mem_read(address, 4))[0]
 
     def bytes(self, value):
         address = self.allocate(len(value) + 1)
-        self.uc.mem_write(address, value + b"\0")
+        self.write_memory(address, value + b"\0")
         return address
 
     def string(self, address, maximum=1_000_000):
@@ -340,10 +374,10 @@ class NativeOracle:
                 self.freed_allocations[args[0]] = self.allocations.pop(args[0])
             result = 0
         elif name in {"memcpy", "memmove"}:
-            uc.mem_write(args[0], bytes(uc.mem_read(args[1], args[2])))
+            self.write_memory(args[0], bytes(uc.mem_read(args[1], args[2])))
             result = args[0]
         elif name == "memset":
-            uc.mem_write(args[0], bytes([args[1] & 255]) * args[2])
+            self.write_memory(args[0], bytes([args[1] & 255]) * args[2])
             result = args[0]
         elif name == "strlen":
             result = len(self.string(args[0]))

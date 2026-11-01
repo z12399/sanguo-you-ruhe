@@ -1,6 +1,8 @@
 # 全遊戲模型：目前實作與接續工作
 
-本批推進D／E的具體調度與H的機制歸因：[三隊5830項原raw核對與97項窄審](guild-boss1101-mainline-mechanisms.md)將未上場組件與真正觸發分開；[155的330／331選定規格](guild-boss1101-card155-absorb.md)有12條源規則、兩種真caller及176項獨立窄查，沒有升完整族。[NoSlow新整隊](guild-boss1101-no-slow.md)只有slot4王越190→夏侯霸206，手牌抵抗端點吻合、補第五場位但已知王傷少34800；source85／actual1591及root原始首query核回，main＋coldCP各2204exec/UI40完整保存相同。核心原碼與舊raw未改；C10／125、焦點0／14及A–H0／8不升。下一個輸入閉合工作已定位[新Begin三個介面缺口](guild-boss1101-live-begin-readiness.md)，尚未實作／實戰；完整HP寫入與host-write覆蓋也仍待獨立profile驗證，不能把目前小計改叫certified gross。
+本批推進D／H的[原王傷害計量](guild-boss1101-primary-hp-measurement.md)：1個固定六卡情境、2個Python來源版本、2main＋2coldCP，186筆來源合格扣血＝385004；所有舊語義gzip全等，初始化500M→T不入傷害。原王正生命範圍的量測已有[有限接受](../models/guild-boss1101-primary-hp-acceptance-20261101-v1.json)，其他情境與server gross／積分不繼承。v4b正常check／run及報表入口已接通；source-v4完整窄審、v4b147項、actual3290＋66增量與40個完整native aliases分域保存。C10／125、焦點0／14及A–H0／8不升。新Begin仍是待合併候選及事件collector缺口，不把來源設計當實服入口完成。
+
+本批推進D／E的具體調度與H的機制歸因：[三隊5830項原raw核對與97項窄審](guild-boss1101-mainline-mechanisms.md)將未上場組件與真正觸發分開；[155的330／331選定規格](guild-boss1101-card155-absorb.md)有12條源規則、兩種真caller及176項獨立窄查，沒有升完整族。[NoSlow新整隊](guild-boss1101-no-slow.md)只有slot4王越190→夏侯霸206，手牌抵抗端點吻合、補第五場位但已知王傷少34800；source85／actual1591及root原始首query核回，main＋coldCP各2204exec/UI40完整保存相同。核心原碼與舊raw未改；C10／125、焦點0／14及A–H0／8不升。下一個輸入閉合工作已定位[新Begin三個介面缺口](guild-boss1101-live-begin-readiness.md)，尚未實作／實戰；該時點完整HP寫入與host-write覆蓋仍待獨立profile驗證；目前已由頁首所述的有限量測閉合指定情境，仍不稱server gross。
 
 最新批次直接推進H的條件配隊比較與今日1101可用入口：[多卡／估分修正](guild-boss1101-lineup-and-score.md)通過正常53項測試、獨立來源1117核及成本166六卡main＋CP；[三方向機制案例](guild-boss1101-mainline-comparison.md)各達UI40，原王已知候選370558／385004／379810，同成本替換版UI33超過前期方案。這是固定輸入、固定tape下的條件曲線，不是H整體、最佳配隊、完整gross或實服積分驗收。完整A–H0／8、C10／125、焦點輸入0／14不升；972依使用者指示暫緩。新工作不再另開不影響這條比較的小差分。真正server缺口與所需最多2次試驗見[一頁提案](guild-boss1101-live-gaps.md)，本批0新增實戰與Computer Use。
 
@@ -43,6 +45,7 @@
 | --- | ---: | --- | --- |
 | A：來源與目錄 | 0／1 | 兩份52表已索引；快取477張Card、4333原始Skill列／4332唯一ID；已載Card／Skill選定欄位全量吻合 | 完整引用閉包、非戰鬥／占位分類、跨表及伺服器來源範圍仍須總驗收；原始目錄數不是語義完成數 |
 | B/H今日條件後端／正式CLI | **1／1後端；1／1 CLI** | [原基準與兩卡持有輸入](guild-boss1101-conditional-input.md)分別完整原生重播；明示敵Card14／BP／tuple／RNG／control與假設 | 只接受今日1101兩個有界輸入，正式一指令已閉合；全338任意組合與實服合法性未驗；不取代下列0／14 |
+| D/H今日原王HP量測 | **1個情境／2個來源版本** | [逐API與全部HP寫入](guild-boss1101-primary-hp-measurement.md)的186筆＝385004，main／coldCP與原語義全bytes相同；setup、host通知、commit及終局身分已核 | 限原王正生命／單調扣血範圍；回血、修正、重入、未知writer及其他情境須另驗。不是server gross或整體D／H通過 |
 | B焦點：魔王／軍團邪神輸入 | **0／14** | 一般魔王來源0／12、UI軍團邪神0／2；兩配置來源分類及唯讀快取已保存 | 最終敵Card／覆寫／實際回合／特殊卡／召喚需按事前規則對真來源接受；群推廣另0／14，與歷史20分母分開 |
 | G焦點：傷害→積分 | **Unknown／未定分母** | 既有魔王對照及[軍團邪神唯一訓練實測](guild-boss-live-training-result.md)：個人+2116／共享淨減144051，與3%文字分列 | 必須實測原傷害、UI／server積分與結算，不能以傷害直接代積分 |
 | B：玩家與敵方實例 | 0／1 | [當次338卡](player-current-input-model.md)共同12欄固定profile出生來源綁定（327同輸入沿用＋11新增／CP），原327缺基礎AT／HP欄位不補；338成本原API＋338整份CP全等；同窗Common48B／cost166、8槽、繼續升階UI閾7及111正ID銘文記錄分域；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通；Story0訓練7卡39技能／CP全等；Story1 raw25項事前預測全等，原一步初始化失敗；依原UI入場循環的2次exec／10卡48技能／CP僅作事後校準；Story2原UI循環5exec／13卡61技能／CP已接受；Story3／4各1exec／8卡42技能／整CP已各獨立接受 | **歷史黑箱逐關3／972依使用者指示暫緩；原20來源0／20留存，其中焦點14另列上方。群規則推廣原0／972、0／20及接受群0／25保留歷史，不再安排legacy新工**。原server內部軸0／972、0／20與給定response的client context6／20分列；完整模式覆寫、持有／裝備／布陣合法性未閉合 |

@@ -98,7 +98,7 @@ class NativePlayerBattle(NativeBattle):
             replacement = machine.allocate(size)
             if address:
                 previous_size = machine.allocations.pop(address)
-                machine.uc.mem_write(replacement, machine._host_read(address, min(previous_size, size)))
+                machine.write_memory(replacement, machine._host_read(address, min(previous_size, size)))
                 machine.freed_allocations[address] = previous_size
             return replacement
 

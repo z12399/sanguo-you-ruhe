@@ -37,6 +37,9 @@ class FakeOracle:
         self.overrides = []
         self.calls = []
 
+    def write_memory(self, address, payload):
+        return self.uc.mem_write(address, payload)
+
     def allocate(self, size):
         address = self.cursor
         self.cursor += max(16, (size + 15) & ~15)
