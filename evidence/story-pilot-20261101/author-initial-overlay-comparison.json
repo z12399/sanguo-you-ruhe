@@ -1,0 +1,96 @@
+{
+  "kind": "author_public_training_live_overlay_vs_frozen_rule",
+  "checked_at_utc": "2026-10-31T23:18:31.998941+00:00",
+  "status": "equal_in_selected_training_projection",
+  "actual_overlay": {
+    "file": "outputs/story-initial-skill-overlay-20261101/root-capture001/snapshot.public.json",
+    "bytes": 20437,
+    "sha256": "837ec253664ac43fd1c1c430fb4e7204a678e37d0240b0d3cfeed770348264aa"
+  },
+  "actual_original_battle": {
+    "file": "outputs/story-battle-input-source-20261101/after_response001/battle.public.json",
+    "bytes": 8638,
+    "sha256": "402ef6fc2981184cb3f31970e05813c874ca3b9bc7eaf7261a96267a3066f07a"
+  },
+  "frozen_rule": {
+    "file": "outputs/B-story-training-rule-20261101/rule001.py",
+    "bytes": 11014,
+    "sha256": "f3da6a6f077d99c9742693e198be6199b543490f56ef22b56de37ab35f9bb95a"
+  },
+  "source_method": {
+    "file": "outputs/B-story-training-rule-20261101/execution002-with-overlay/overlay_source002.py",
+    "bytes": 4924,
+    "sha256": "6ca6206f5849d83bede7b2c2b5977a586098dd07f5ef3bad3a53e5796310db2f"
+  },
+  "expectation": {
+    "file": "outputs/B-story-training-rule-20261101/execution002-with-overlay/overlay-expectation002.public.json",
+    "bytes": 7974,
+    "sha256": "d8f6aeb69d50606d3331cc61d30609a7244a5760b7e9b6b524df958d1a6e4696"
+  },
+  "comparisons": {
+    "NPC_id": {
+      "expected": 283,
+      "actual": 283,
+      "equal": true
+    },
+    "NPC_ordered_skills": {
+      "expected": [
+        {
+          "skill_id": 36,
+          "prototype": 231,
+          "priority": -100
+        },
+        {
+          "skill_id": 504,
+          "prototype": 252,
+          "priority": 0
+        },
+        {
+          "skill_id": 722,
+          "prototype": 342,
+          "priority": 0
+        }
+      ],
+      "actual": [
+        {
+          "skill_id": 36,
+          "prototype": 231,
+          "priority": -100
+        },
+        {
+          "skill_id": 504,
+          "prototype": 252,
+          "priority": 0
+        },
+        {
+          "skill_id": 722,
+          "prototype": 342,
+          "priority": 0
+        }
+      ],
+      "equal": true
+    },
+    "NPC_raw_current_country": {
+      "expected": 3,
+      "actual": 3,
+      "equal": true
+    },
+    "NPC_typed_equipment": {
+      "expected": {
+        "inscription": 0,
+        "rune": 0,
+        "skin": 0
+      },
+      "actual": {
+        "inscription": 0,
+        "rune": 0,
+        "skin": 0
+      },
+      "equal": true
+    }
+  },
+  "all7_expected_skill_slots": 39,
+  "actual_native_result_already_observed": false,
+  "independent_peer": false,
+  "not_heldout_or_B_G_acceptance": true
+}

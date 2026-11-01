@@ -252,3 +252,9 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 [40完整規格](native-prototype40-critical.md)由真正[完整語義peer](../evidence/native-prototype40-full-selected-review-20261101.json)接受，原包／快取各71列。34接受main／2 config CP與一個原錯oracle失敗分開，原014全文、71列原始來源、100清Rune校正與取整／生命周期來源均正式存檔；未因查詢提升重跑native。
 
 [查詢語義peer](../evidence/native-query7-C40-semantic-review-20261101.json)核245refs與18pure，保存的CLI／fresh另由[結果peer](../evidence/native-query7-C40-saved-query-review-20261101.json)回查。正式提升的測試衍生、zeroignored fresh及中央一致性見[整合收據](../evidence/full-model-prototype40-query7-integration-20261101.json)；歷史候選QA不是正式路徑新測。C完整族為7／125，兩manifest精確ID249／252、聯集252；其他118族、B／G及29正式Unknown不升格。
+
+## Story0實收來源、原初始化與保留期待凍結（2026-11-01）
+
+[入口與限制](native-story-pilot-rule.md)、[機器binding](../models/story-pilot-rule-0433-v1.json)及[完整期待](../models/story-pilot-heldout-expectations-20261101-v1.json)分開原始來源時期與正式locator。初始Replay／context／Battle與7卡39技能rawcountry補讀均保存匿名projection；不是raw server packet或原live64完整相等。原生003 main／整份config CP各init＋1step的保存結果經[實際結果獨立審核](../evidence/story-pilot-20261101/independent-native-training-result003-review.json)，不是拿readiness代替結果peer。
+
+002原flag失敗、003metadata歸屬修正與全部原程式／預註冊／舊pending文字以[歷史epochs](../evidence/story-pilot-20261101/program-sources-original-epochs.json)保留，不回寫或換數值。root回圖只觀察attempt10→9、XP+222及含被動恢復的體力淨-2；報價3與實扣分開，未見完整terminal不升G。training不計sourceprediction通過，B所有主分子仍0，正式129／226／29Unknown／6觀測不變。

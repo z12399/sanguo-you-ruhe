@@ -1,0 +1,146 @@
+{
+  "kind": "author_saved_public_Story0_original_initialization_result_comparison",
+  "reviewed_at_utc": "2026-10-31T23:35:42.413554+00:00",
+  "status": "equal_in_declared_training_projection",
+  "source_refs": [
+    {
+      "file": "outputs/B-story-training-rule-20261101/execution003-attribution/native-run001/result.public.json",
+      "bytes": 92770,
+      "sha256": "09adec75082ebefea0920b6b96c5c60300360fb218b5f2e28787a79fe6936def"
+    },
+    {
+      "file": "outputs/B-story-training-rule-20261101/execution003-attribution/worker003.py",
+      "bytes": 19103,
+      "sha256": "82ede9156c7ee671e34c8ce699774b02ad14d67f752a1e8c3db497b560433e6b"
+    },
+    {
+      "file": "outputs/B-story-training-rule-20261101/execution003-attribution/source-inputs004.public.json",
+      "bytes": 12819,
+      "sha256": "9afca1f91034e91403e29156e4e37b891642c29a512b96ddc4a48bb200940f8f"
+    },
+    {
+      "file": "outputs/B-story-training-rule-20261101/execution001/prepared-input001.public.json",
+      "bytes": 23502,
+      "sha256": "e84932036c20f93d3079a86fe1ba873e1c32176e97e99875bb0c00bbcc15fe55"
+    },
+    {
+      "file": "outputs/story-battle-input-source-20261101/after_response001/battle.public.json",
+      "bytes": 8638,
+      "sha256": "402ef6fc2981184cb3f31970e05813c874ca3b9bc7eaf7261a96267a3066f07a"
+    },
+    {
+      "file": "outputs/story-initial-skill-overlay-20261101/root-capture001/snapshot.public.json",
+      "bytes": 20437,
+      "sha256": "837ec253664ac43fd1c1c430fb4e7204a678e37d0240b0d3cfeed770348264aa"
+    },
+    {
+      "file": "outputs/B-story-training-rule-20261101/execution002-with-overlay/overlay-expectation002.public.json",
+      "bytes": 7974,
+      "sha256": "d8f6aeb69d50606d3331cc61d30609a7244a5760b7e9b6b524df958d1a6e4696"
+    },
+    {
+      "file": "outputs/B-story-training-rule-20261101/author-result003/compare001.py",
+      "bytes": 7682,
+      "sha256": "34847700578c8f767f0eab83f5c2e48fe81b15bb02dc485aa4be8e8e892f7b71"
+    }
+  ],
+  "fixed_observations": [
+    {
+      "index": 0,
+      "turn": 0,
+      "phase": 0,
+      "next_phase": 0,
+      "random_position": 0
+    },
+    {
+      "index": 1,
+      "turn": 1,
+      "phase": 0,
+      "next_phase": 1,
+      "random_position": 0
+    }
+  ],
+  "matched_index": 1,
+  "init_index0_is_not_actual_live_boundary": true,
+  "NPC_rule_projection": {
+    "attack": 50,
+    "attack_base": 50,
+    "hp": 220,
+    "hp_base": 220,
+    "max_hp": 220,
+    "remaining_wait": 1,
+    "evolve": 0,
+    "card_id": 283,
+    "level": 1,
+    "stars": 1,
+    "blessing1": 0,
+    "blessing2": 0,
+    "skin": 0
+  },
+  "NPC_ordered_skills": [
+    {
+      "skill_id": 36,
+      "prototype": 231,
+      "priority": -100
+    },
+    {
+      "skill_id": 504,
+      "prototype": 252,
+      "priority": 0
+    },
+    {
+      "skill_id": 722,
+      "prototype": 342,
+      "priority": 0
+    }
+  ],
+  "NPC_raw_current_country": {
+    "expected": 3,
+    "actual": 3,
+    "equal": true
+  },
+  "all7_external_overlay_comparison": {
+    "status": "equal_in_declared_projection",
+    "native_passes": 2,
+    "cards_each": 7,
+    "ordered_skill_slots_each": 39,
+    "full_country_predicate_or_VM_state_verified": false
+  },
+  "source_fields": {
+    "Card14_exceptUID_13_predicted_NPC_fields": "originalrule with learneddefaults",
+    "player_UID_time_tape_opaque": "real public external source preserved",
+    "legacy_blessing1_2": "semantic aliases inscription/rune, not Card14.bless/lucky"
+  },
+  "complete_saved_public_runs_exact": true,
+  "unchanged_original_source_asserted_by_frozen_worker_and_readback": true,
+  "reported_elapsed_seconds": 27.676218,
+  "counts": {
+    "independent_training_inputs": 1,
+    "root_new003_native_attempts": 1,
+    "main_initializations": 1,
+    "complete_config_CP_replays": 1,
+    "total_initializations": 2,
+    "microsteps_each": 1,
+    "complete_battle_runs": 0,
+    "heldout_runs": 0,
+    "author_new_VM_runs": 0
+  },
+  "previous_actual002_failure_preserved": {
+    "file": "outputs/B-story-training-rule-20261101/execution002-with-overlay/native-run001/result.public.json",
+    "bytes": 354,
+    "sha256": "90d51667a0d898e0106a9ae7878eb0ba907bf87e391988c8bf41b78a6e4a0fb9"
+  },
+  "actual_AP_or_attempts_paid": null,
+  "quoted_AP_offer": 3,
+  "verification_limits": [
+    "savedpublic/source-controlflow review, not posthoc VMmemory read",
+    "monotonic deadline acceptance enforced by frozenworker; UTCelapsed alone is not its proof",
+    "orderedID/Prototype/priority/nullslots and rawcountry only, not fullskillcounters/params/identity/status/queue/isSameCountry",
+    "actualsourceposition0 and originalreset0 only, no resume/live64tail reconstruction",
+    "trainingfit not prospective/fullB/server/G acceptance; Story1/2 phase0extra/aura still blocked"
+  ],
+  "independent_review": false,
+  "roster_independent_native_result_peer": "PENDING_EXTERNAL_RECEIPT_NOT_READ",
+  "B_sourceprediction_or_cohort_or_G_increment": 0,
+  "private_ELF_VM_ADB_UI_Git_by_author": 0
+}

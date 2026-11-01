@@ -1,0 +1,112 @@
+{
+  "kind": "pilot_Story_XML_to_NPC_BP_Special_birth_rule_candidate",
+  "frozen_at_utc": "2026-10-31T23:04:48.894069+00:00",
+  "status": "training_fit_frozen_before_heldout_not_native_server_rule_or_case_acceptance",
+  "implementation": {
+    "file": "outputs/B-story-training-rule-20261101/rule001.py",
+    "bytes": 11014,
+    "sha256": "f3da6a6f077d99c9742693e198be6199b543490f56ef22b56de37ab35f9bb95a"
+  },
+  "heldout_expectations": {
+    "file": "outputs/B-story-training-rule-20261101/heldout-expectations001.public.json",
+    "bytes": 222927,
+    "sha256": "310645f57106624b4a36ba82d4a138ad43fb4709df6e108f9e23cf479328d185"
+  },
+  "training_fit": {
+    "file": "outputs/B-story-training-rule-20261101/training-fit001.public.json",
+    "bytes": 23404,
+    "sha256": "7e5f0aab3e75a61f0569e4fbdb5fc7737d2fcc1b725adc1b3064ad0478176860"
+  },
+  "domain": {
+    "profiles": {
+      "packaged_0433": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "runtime_cache_20261031": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    "StoryIDs": [
+      0,
+      1,
+      2
+    ],
+    "DifficultyOrdinal": 0,
+    "route": 0,
+    "opaque_external_condition": 2,
+    "Card_numeric_domain": "selected1..60 positive level,1..5stars,all stats exact integerf32 below2^24"
+  },
+  "rules": {
+    "R1": "ordered direct Card children -> primary IDs/levels/stars; no flattening ExtraCards",
+    "R2": "Difficulty level/icon/HP -> predicted enemyBP scalars",
+    "R3": "unique root BattleField/BattleId Story membership AI -> gate hypothesis (training0 only fit)",
+    "R4": "missingNPC exp/bless/lucky/evolve/ins/rune/skin/locked ->0 training hypothesis only",
+    "R5": "absentStrategy -> id/level/exp/locked0 training hypothesis only; UID external",
+    "R6": "config AT+(level-1)*APL / HP+(level-1)*HPL and Pre, no装备 modifier in selected predicted-zero input",
+    "R7": "effectiveStar base skill group, stable smallN priority order -> candidate vector; not observed full live vector",
+    "R8": "SpecialInfo exactDialog/ordered sixfieldExtraCards/emptyVictory; down boolean retains original side",
+    "R9": "ordinary originalinitPlayers tuple -1/false, ctor80; no XML sideHP into boss tuple"
+  },
+  "external_fields_not_learned_or_scored": [
+    "player prestate",
+    "actual tape/position",
+    "UID relations/zeros",
+    "opaque BPfields and raw3a",
+    "DateTime8short",
+    "current process/session and actual costs"
+  ],
+  "required_before_full_case_acceptance": [
+    "same-event source association external to stable cache",
+    "fresh original native initialization comparison",
+    "actual live full skill vector/current faction source or explicit narrowed accepted subprojection",
+    "native extra-entry/aura phase0 expected projection frozen before heldout",
+    "independent peer and root attestation of heldout producer-output nonfitting"
+  ],
+  "not_generalized": [
+    "all552Story",
+    "all972legacy",
+    "25cohorts",
+    "server implementation",
+    "player/server legality",
+    "G"
+  ],
+  "source_evidence": [
+    {
+      "file": "evidence/native-ordinary-context-0433-20261031.json",
+      "bytes": 35675,
+      "sha256": "79d19f6354febdbde972a8d9d74b97b5961524d4cf7cbbc69c37ca1e6cc0430f"
+    },
+    {
+      "file": "evidence/native-legacy-encounter-producer-static-0433-20261031.json",
+      "bytes": 43155,
+      "sha256": "a35268364b7ea1e2a2f6fdf0aef6344877fb89888b30075ad3d98e0d6735116e"
+    },
+    {
+      "file": "evidence/native-player-initialization-0433-20261031.json",
+      "bytes": 25748,
+      "sha256": "019d22e58db921aeb47a79029a3c89d5b986617f9706372880c7277d004f6f17"
+    },
+    {
+      "file": "evidence/native-skill-order-0433-20261031.json",
+      "bytes": 10593,
+      "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+    },
+    {
+      "file": "evidence/native-response-producer-0433-20261031.json",
+      "bytes": 179225,
+      "sha256": "6131a14e4cab81730c9cc0ed8d2b681b4deac0a71ae1066f45cf12426834226a"
+    },
+    {
+      "file": "evidence/encounter-producers-0433-20261031.json",
+      "bytes": 13092,
+      "sha256": "f572a7ddedc2842494e58a73d9ca9c6fd60119aab3f92e349c03f786bb5fce9d"
+    },
+    {
+      "file": "evidence/b-blackbox-20261101/story-exposure003.json",
+      "bytes": 4372,
+      "sha256": "19c3acc0a000317258fd0a371aa6b2fce8f5aca5a6d2057ad1d61cd195923717"
+    },
+    {
+      "file": "models/encounter-blackbox-contract-20261101-v1.json",
+      "bytes": 14789,
+      "sha256": "f9f8d3868548ac47d8a1146e02d5a6acada714271c91b4cf1d391337cf5e10df"
+    }
+  ],
+  "candidate_changes_no_formal_counts": true
+}

@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "kind": "source_frozen_Story_pilot_training_rule_and_heldout_expectation_bindings",
+  "status": "training_source_candidate_only_no_case_or_cohort_acceptance",
+  "implementation": {
+    "file": "src/sanguo/story_pilot_rule.py",
+    "bytes": 11014,
+    "sha256": "f3da6a6f077d99c9742693e198be6199b543490f56ef22b56de37ab35f9bb95a"
+  },
+  "heldout_expectations": {
+    "file": "models/story-pilot-heldout-expectations-20261101-v1.json",
+    "bytes": 222927,
+    "sha256": "310645f57106624b4a36ba82d4a138ad43fb4709df6e108f9e23cf479328d185"
+  },
+  "runtime_required_implementation_sources": [
+    {
+      "file": "src/sanguo/game_catalog.py",
+      "bytes": 35213,
+      "sha256": "f735306c5804f2f34438b2a918fdd9c98ccac4e34a9eb9e63b05db230b6f3019"
+    },
+    {
+      "file": "src/sanguo/ordinary_context.py",
+      "bytes": 13433,
+      "sha256": "8de7a4272472a883c6d583386c625fcf741de6e15da34f59ace62c1ffcec4cd2"
+    }
+  ],
+  "domain": {
+    "StoryIDs": [
+      0,
+      1,
+      2
+    ],
+    "difficulty_ordinal": 0,
+    "route": 0,
+    "opaque_u16_external": 2,
+    "profiles": {
+      "packaged_0433": {
+        "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+        "bytes": 19777,
+        "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+      },
+      "runtime_cache_20261031": {
+        "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+        "bytes": 31908,
+        "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+      }
+    },
+    "original_native_training_profile_only": "runtime_cache_20261031",
+    "heldout_predictions_per_profile": 2
+  },
+  "learned_training_hypotheses": [
+    "missing NPC exp/bless/lucky/evolve/inscription/rune/skin/locked->0",
+    "absent Strategy id/level/exp/locked->0",
+    "unique BattleField Story membership AI->gate"
+  ],
+  "exogenous_not_predicted": [
+    "player BP/Card14/Strategy/commands",
+    "UID relations,0 and separate namespace ordinals",
+    "actual RNGtape/position",
+    "DateTime8short",
+    "BP60 and Card3a",
+    "caller/source and actual cost"
+  ],
+  "training_result": {
+    "native_result": {
+      "file": "evidence/story-pilot-20261101/native-training-initialization003.json",
+      "bytes": 92770,
+      "sha256": "09adec75082ebefea0920b6b96c5c60300360fb218b5f2e28787a79fe6936def"
+    },
+    "independent_result_review": {
+      "file": "evidence/story-pilot-20261101/independent-native-training-result003-review.json",
+      "bytes": 26836,
+      "sha256": "57be425199a3cf1c7e11a55ff3e10ad447fa69baec4fcc593855810f80f1163c"
+    },
+    "independent_training_inputs": 1,
+    "main_init": 1,
+    "config_CP_replays": 1,
+    "total_init": 2,
+    "microsteps_each": 1,
+    "fixed_views": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "unique_matching_index": 1,
+    "cards": 7,
+    "ordered_skill_slots": 39,
+    "raw_currentcountry_not_complete_predicate": true,
+    "complete_battle_runs": 0,
+    "source_counted_as_heldout_or_G": false
+  },
+  "historical_source_bindings": [
+    {
+      "original_ref": {
+        "file": "outputs/B-story-training-rule-20261101/rule001.py",
+        "bytes": 11014,
+        "sha256": "f3da6a6f077d99c9742693e198be6199b543490f56ef22b56de37ab35f9bb95a"
+      },
+      "formal_exactcopy": {
+        "file": "src/sanguo/story_pilot_rule.py",
+        "bytes": 11014,
+        "sha256": "f3da6a6f077d99c9742693e198be6199b543490f56ef22b56de37ab35f9bb95a"
+      }
+    },
+    {
+      "original_ref": {
+        "file": "outputs/B-story-training-rule-20261101/heldout-expectations001.public.json",
+        "bytes": 222927,
+        "sha256": "310645f57106624b4a36ba82d4a138ad43fb4709df6e108f9e23cf479328d185"
+      },
+      "formal_exactcopy": {
+        "file": "models/story-pilot-heldout-expectations-20261101-v1.json",
+        "bytes": 222927,
+        "sha256": "310645f57106624b4a36ba82d4a138ad43fb4709df6e108f9e23cf479328d185"
+      }
+    }
+  ],
+  "evidence": {
+    "evidence/story-pilot-20261101/original-rule-contract.json": {
+      "file": "evidence/story-pilot-20261101/original-rule-contract.json",
+      "bytes": 4633,
+      "sha256": "942c49c88701783e3f40faa74e93ccc4e1dc61dafaef3220bae07d825cdc55e0"
+    },
+    "evidence/story-pilot-20261101/original-training-fit.json": {
+      "file": "evidence/story-pilot-20261101/original-training-fit.json",
+      "bytes": 23404,
+      "sha256": "7e5f0aab3e75a61f0569e4fbdb5fc7737d2fcc1b725adc1b3064ad0478176860"
+    },
+    "evidence/story-pilot-20261101/original-source-association-supplement.json": {
+      "file": "evidence/story-pilot-20261101/original-source-association-supplement.json",
+      "bytes": 1345,
+      "sha256": "1c48a7b4be8f1204afd79ea29238a8333a97d07f27d0bc026401ea917a1bcd15"
+    },
+    "evidence/story-pilot-20261101/author-initial-overlay-comparison.json": {
+      "file": "evidence/story-pilot-20261101/author-initial-overlay-comparison.json",
+      "bytes": 2603,
+      "sha256": "106c0d1f5a2f31cd32e9f65d1fb59aea17d421c649491b0872e007bf3671cede"
+    },
+    "evidence/story-pilot-20261101/native-attribution-failure002.json": {
+      "file": "evidence/story-pilot-20261101/native-attribution-failure002.json",
+      "bytes": 354,
+      "sha256": "90d51667a0d898e0106a9ae7878eb0ba907bf87e391988c8bf41b78a6e4a0fb9"
+    },
+    "evidence/story-pilot-20261101/root-training-source-association.json": {
+      "file": "evidence/story-pilot-20261101/root-training-source-association.json",
+      "bytes": 5935,
+      "sha256": "19a48845e928c64d91d1e7a2dcadfc8f1d8a585db78f6173ba74a397934a73a9"
+    },
+    "evidence/story-pilot-20261101/independent-rule-source-review.json": {
+      "file": "evidence/story-pilot-20261101/independent-rule-source-review.json",
+      "bytes": 12262,
+      "sha256": "46c1dbe7759ea22be10cd47bfd83b572b4a1e3df7e23eb9f6cbba682238db5d8"
+    },
+    "evidence/story-pilot-20261101/independent-worker001-readiness.json": {
+      "file": "evidence/story-pilot-20261101/independent-worker001-readiness.json",
+      "bytes": 12041,
+      "sha256": "0ed4eb37dd0b71300ed95422eb043dd87013f39a3d327cf0bf610076c7ab4855"
+    },
+    "evidence/story-pilot-20261101/independent-worker002-readiness.json": {
+      "file": "evidence/story-pilot-20261101/independent-worker002-readiness.json",
+      "bytes": 13574,
+      "sha256": "c9cb53f01beaae7f7e91e40b0ea54f35612580e1fa5f77e04375379db348a3ec"
+    },
+    "evidence/story-pilot-20261101/native-training-initialization003.json": {
+      "file": "evidence/story-pilot-20261101/native-training-initialization003.json",
+      "bytes": 92770,
+      "sha256": "09adec75082ebefea0920b6b96c5c60300360fb218b5f2e28787a79fe6936def"
+    },
+    "evidence/story-pilot-20261101/author-native-training-comparison003.json": {
+      "file": "evidence/story-pilot-20261101/author-native-training-comparison003.json",
+      "bytes": 4968,
+      "sha256": "43605388d0d7feec58240c3585151cf39a4cc2f7c421b9f9d2607560b86ad7dc"
+    },
+    "evidence/story-pilot-20261101/independent-worker003-readiness.json": {
+      "file": "evidence/story-pilot-20261101/independent-worker003-readiness.json",
+      "bytes": 14902,
+      "sha256": "d154c65c5f45eeef9d65cf4510255dd3518b7698850727dbfcb1efa4a5f4f251"
+    },
+    "evidence/story-pilot-20261101/independent-native-training-result003-review.json": {
+      "file": "evidence/story-pilot-20261101/independent-native-training-result003-review.json",
+      "bytes": 26836,
+      "sha256": "57be425199a3cf1c7e11a55ff3e10ad447fa69baec4fcc593855810f80f1163c"
+    },
+    "evidence/story-pilot-20261101/program-sources-original-epochs.json": {
+      "file": "evidence/story-pilot-20261101/program-sources-original-epochs.json",
+      "bytes": 436949,
+      "sha256": "f2009f2e28fa064747ff7499c7330bea6109781a4d30bf420fae6e7fb321506e"
+    },
+    "evidence/story-pilot-20261101/observed-initial-inputs.json": {
+      "file": "evidence/story-pilot-20261101/observed-initial-inputs.json",
+      "bytes": 89590,
+      "sha256": "8b8828b2379e57e7be880746a72db9d5819a491a77e79b70c017e6da0962754d"
+    }
+  },
+  "known_missing": {
+    "heldout1_2_new_response_validations": "not yet collected under this frozen source rule",
+    "heldout2_extra_entry_aura_affected_phase0_effective_state": null,
+    "server_generation_code": null,
+    "player_server_legality": null,
+    "rawUID_live64_tail_or_fullVMstate_equality": false,
+    "actual_AP_or_attempt_debit": null,
+    "AP_offer": 3
+  },
+  "acceptance": {
+    "sourceprediction_case_increment": 0,
+    "cohort_increment": 0,
+    "G_passed": false,
+    "full_B_passed": false,
+    "old_server_axis_0_972_and_0_20_unchanged": true
+  },
+  "runtime_resolution": "only formal src/config inputs; historical text archives and old source paths are not executed or opened by predictor"
+}

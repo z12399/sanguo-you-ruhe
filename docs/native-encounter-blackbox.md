@@ -49,3 +49,7 @@
 [完整提出清單](../models/encounter-blackbox-collection-plan-20261101-v1.json)有25個training與47個heldout位置。它是後續清單，沒有批准一口氣進行72場；其他群的現行可達性、次數、AP及元寶費用仍是具體null，XML的ap／chance／unlock只是配置提示。帳號限制維持不分解卡牌、不改動既有銘文、不真金付款。
 
 原始48個跨版本群／110樣本草稿及失敗均保留，現在的驗收群只屬runtime候選。獨立root[XML審核](../evidence/b-blackbox-20261101/root-XML-review002.json)直接讀manifest指定實際路徑與XML，核對1951個適用variant；[接續審核](../evidence/b-blackbox-20261101/root-group-review003.json)確認所有逐列來源值不變，只有runtime分群與必要bless／lucky欄補齊。沒有重跑原生矩陣。被引用的原草稿仍保留原status與路徑，正式採用狀態及精確來源映射以契約v1為準；監工收件匣及私人原圖留本機。
+
+## 後繼：Story訓練來源與期待正式固定
+
+[Story0規則](native-story-pilot-rule.md)已接實收初始來源，原初始化恰一步及整份CP的已解state／7卡39技能全等；仍屬training in-sample。Story1／2兩manifest的[完整期待](../models/story-pilot-heldout-expectations-20261101-v1.json)原bytes保留；新Start必須在GitHub推送及回讀確認之後。這批尚未採新保留response，不計逐關、群推廣、server或G分子。光環後有效值未知、舊UI曝光及真正消費區分詳見規則文件。

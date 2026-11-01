@@ -9,7 +9,7 @@
 | 門檻 | 整體已過／總數 | 已完成的可核對子域 | 還差什麼才能通過 |
 | --- | ---: | --- | --- |
 | A：來源與目錄 | 0／1 | 兩份52表已索引；快取477張Card、4333原始Skill列／4332唯一ID；已載Card／Skill選定欄位全量吻合 | 完整引用閉包、非戰鬥／占位分類、跨表及伺服器來源範圍仍須總驗收；原始目錄數不是語義完成數 |
-| B：玩家與敵方實例 | 0／1 | [當次338卡](player-current-input-model.md)共同12欄固定profile出生來源綁定（327同輸入沿用＋11新增／CP），原327缺基礎AT／HP欄位不補；338成本原API＋338整份CP全等；同窗Common48B／cost166、8槽、繼續升階UI閾7及111正ID銘文記錄分域；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通 | **黑箱逐關驗收0／972、0／20；群規則推廣另為0／972、0／20，接受群規則0／25**。原server內部軸0／972、0／20與給定response的client context6／20分列；完整模式覆寫、持有／裝備／布陣合法性未閉合 |
+| B：玩家與敵方實例 | 0／1 | [當次338卡](player-current-input-model.md)共同12欄固定profile出生來源綁定（327同輸入沿用＋11新增／CP），原327缺基礎AT／HP欄位不補；338成本原API＋338整份CP全等；同窗Common48B／cost166、8槽、繼續升階UI閾7及111正ID銘文記錄分域；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通；Story0訓練原初始化恰一步／CP的7卡39技能及已解state全等，Story1、2期待已固定、尚未保留驗收 | **黑箱逐關驗收0／972、0／20；群規則推廣另為0／972、0／20，接受群規則0／25**。原server內部軸0／972、0／20與給定response的client context6／20分列；完整模式覆寫、持有／裝備／布陣合法性未閉合 |
 | C：明文與隱藏效果 | 0／1 | 243／243圖鑑Card各有一次原生終局；Python IR為1034 supported原始列；完整可讀規格獨立接受40／55／62／64／206／207／240，原包249／快取252個選定SkillID | **完整人類可讀規格審核通過7／125個選定Prototype族**；逐族覆蓋觸發、條件、目標、數值／取整、到期及互動；oracle可執行不代替理解 |
 | D：基礎流程 | 0／1 | 已有抽牌／等待／入場佇列、死亡／復活／複製、勝負與UI回合映射的指定版本證據 | 尚無覆蓋契約全部流程分支的封閉清單及整體驗收；個別時序回歸保持各自範圍 |
 | E：抗性與互動 | 0／1 | 豪氣、異常、神速、物理／法術傷害、治療／吸血、反彈、復活／複製與304／311附加光環已有指定案例 | 每種效果的允許／免疫／bypass／驅散／到期／重入／疊加矩陣未齊；任意initial extra入口仍阻擋 |
@@ -353,3 +353,11 @@ UI056顯示「陣容保存成功」、無兵法及119/124。原v1在`deck001`因
 依監工#4修訂先前需要server內部來源的單一計量。新增[可達終點與採集順序](native-encounter-blackbox.md)及正式[契約v1](../models/encounter-blackbox-contract-20261101-v1.json)，將逐關事前來源預測、群規則推廣、給定response接收端及server內部來源分列。直接XML獨立審核1951個適用variant，確認runtime972＋20與原包939＋20；25個runtime群及72提出樣本是來源分層，沒有72次開戰授權。Story0 training／1、2 producer保留先固定；舊UI／leveling暴露及3AP當次報價明示，尚無實付或新對局。
 
 原跨版48群草稿、兩個來源假設失敗及精確來源epochs保留；supervisor內容與原識別媒體不發布。這批使B有可達測試標準，不以更名增加通過數：逐關0／972、0／20，群推廣0／972、0／20，接受群0／25，原server0／972、0／20與client6／20；完整族6／125、A–H0／8、9項原生子條款及29正式Unknown維持。下一步先單次training0真來源，再凍結保留關預測；C40新原生結果另批審核。
+
+### 2026-11-01 Story訓練與預測凍結批：推進B驗收前置，通過分子未增加
+
+[正式規則及完整期待](native-story-pilot-rule.md)只接受兩manifest的Story0／1／2、difficulty ordinal0、route0及外生opaque2；XML來源欄與訓練學得缺省假說分開。Story1、2已在新Start之前固定，原222927B期待及11014B規則exact，沒有看到新response後改值。Story2光環後有效phase0仍null，不能用進場前base取代；其舊UI／leveling曝光不冒完整G未見域。
+
+Story0實收來源經原生ordinary false路徑，main與完整config CP各init＋恰1step；唯一tuple(1,0,1)的全部已解state、7卡39有序技能與raw currentcountry全等，與完整技能內部狀態／isSameCountry不同。002缺identifiers_anonymized歸屬flag在writer前拒絕，003只更正metadata，原失敗及readiness保留。root完成單次訓練後回圖UI剩9／10、報價3AP，淨體力110→108含被動恢復不能推實扣2；未錄完整terminal或explicit勝利面板，不增加G。
+
+正式source／觀測／原結果／獨立peer與程式epochs可查，真正formal-only fresh完成12項純回歸，沒有重跑native。訓練屬in-sample，B逐關0／972、0／20，群推廣0／972、0／20，接受群0／25、原server軸與client6／20不變。C7／125、A–H0／8與9原生子條款／29正式Unknown不升。下一步才採固定保留1／2並逐欄驗收；群推廣仍須覆蓋來源、數值、缺省及覆寫分支。
