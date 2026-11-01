@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "kind": "fixed_saturday1005_growth_export_whole_six_pre_registration",
+  "frozen_at_utc": "2026-11-01T18:32:59.274223+00:00",
+  "base_commit": "e5942655a8ee9462adb25abbad68a7ffbc51ccab",
+  "source_A_priority": {
+    "file": "outputs/boss-next-mechanism-source-author-20261102/A-priority-source001.public.json",
+    "bytes": 70269,
+    "sha256": "47c5d67e89fe9bf62d0d6a9e03f4c956f207e72cf07508f8de55195f4af0b428"
+  },
+  "original_scenario": {
+    "file": "models/boss-rotation-special1005-scenario-20261102-v2.json",
+    "bytes": 12859,
+    "sha256": "a8ec24ddd36fc26856911a606993642a92d37337e7bf42e9637cf308b9963f7e"
+  },
+  "binding": {
+    "file": "models/boss-rotation-cli-binding-v8.json",
+    "bytes": 34006,
+    "sha256": "55762f984ec5c497f32623490798658e55b9ea9a09635baa16a73671fdab8800"
+  },
+  "jobs": [
+    {
+      "case": "B1",
+      "lineup": [
+        "card47",
+        "card212",
+        "card192",
+        "card194",
+        "card190",
+        "card214"
+      ],
+      "cost": 123,
+      "prepare_request": {
+        "file": "outputs/saturday1005-growth-export-root-20261102/prereg001/B1-prepare-request.json",
+        "bytes": 35478,
+        "sha256": "2324023b459657cc59775a91b76aab14f0c60f29160c57f0a0e1d8332eb92b76"
+      },
+      "compose_request": {
+        "file": "outputs/saturday1005-growth-export-root-20261102/prereg001/B1-compose-request.json",
+        "bytes": 35706,
+        "sha256": "7917be4c6356e63123e1bc59692ec87e59e5cf8a7db3ca6ba90b6732b2cdbca2"
+      },
+      "effective_scenario": {
+        "file": "outputs/saturday1005-growth-export-root-20261102/prereg001/B1-effective-scenario.json",
+        "bytes": 13070,
+        "sha256": "75b4117ca4a58be03b0130f42115d5dafa0c5d6e73c8fe7419fab7008b71cc54"
+      },
+      "budget": {
+        "wall_seconds": 600,
+        "microsteps": 20000,
+        "events": 200000,
+        "checkpoint_replays": 1
+      },
+      "binding": {
+        "file": "models/boss-rotation-cli-binding-v8.json",
+        "bytes": 34006,
+        "sha256": "55762f984ec5c497f32623490798658e55b9ea9a09635baa16a73671fdab8800"
+      },
+      "source_count": 209
+    },
+    {
+      "case": "A",
+      "lineup": [
+        "card47",
+        "card212",
+        "card192",
+        "card194",
+        "card60",
+        "card214"
+      ],
+      "cost": 120,
+      "prepare_request": {
+        "file": "outputs/saturday1005-growth-export-root-20261102/prereg001/A-prepare-request.json",
+        "bytes": 35475,
+        "sha256": "d59c85ede4368179df8f973437681d5da29ca1f1229bc4e2043e97120410940c"
+      },
+      "compose_request": {
+        "file": "outputs/saturday1005-growth-export-root-20261102/prereg001/A-compose-request.json",
+        "bytes": 35702,
+        "sha256": "3fb98c15a95280d1689d665fb37ded3ca5cb5c27efd90dc7b3d214d9f0ab43c9"
+      },
+      "effective_scenario": {
+        "file": "outputs/saturday1005-growth-export-root-20261102/prereg001/A-effective-scenario.json",
+        "bytes": 13068,
+        "sha256": "0255d9893306be3d77d0929807c616ca439092954646b56576401f93e8849933"
+      },
+      "budget": {
+        "wall_seconds": 600,
+        "microsteps": 20000,
+        "events": 200000,
+        "checkpoint_replays": 1
+      },
+      "binding": {
+        "file": "models/boss-rotation-cli-binding-v8.json",
+        "bytes": 34006,
+        "sha256": "55762f984ec5c497f32623490798658e55b9ea9a09635baa16a73671fdab8800"
+      },
+      "source_count": 209
+    }
+  ],
+  "historical_B0": {
+    "public_result": {
+      "file": "evidence/boss-target-native-20261102/special1005-result.json",
+      "bytes": 44335,
+      "sha256": "e2e6bafd04be826ee94774129fc87aa9b2a4019441d620fa4c48cc3b311f4ddb"
+    },
+    "known_primary": 8653,
+    "terminal_UI_round": 14,
+    "cost": 123,
+    "lineup": [
+      "card47",
+      "card260",
+      "card192",
+      "card194",
+      "card190",
+      "card214"
+    ],
+    "rerun": false,
+    "execution_epoch": "models/boss-rotation-cli-binding-v7.json"
+  },
+  "ordered_interventions": [
+    "B0 to B1 replaces only slot1 card260 with card212; all other exact Card14/gear/order held.",
+    "B1 to A replaces only slot4 card190 with card60; all other exact Card14/gear/order held."
+  ],
+  "mechanism_hypotheses": {
+    "M1": "An actual Skill366/P43 caller changes a live friendly allocation storedAT by480; later Skill1108/P97 borrows that same allocation and its request matches the original F32/FCVTZS formula. Recipient may be original or naturally summoned, classified separately.",
+    "M1_primary": "Separately require at least one such request resolved to the original primary592, not an add, enemy spawn or untraced queued wall route.",
+    "M2": "Same tracked recipient has qualified growth/borrow linkage across at least two distinct UI windows without silently crossing reset/free/reallocation.",
+    "P1": "A known primary settled-candidate total > historicalB0 8653.",
+    "P2": "A known primary settled-candidate total > newly observed B1 total.",
+    "P3": "Compare complete D(t), terminal T and trace timing; survival40 is recorded separately, not a necessary substitute for maximum total damage."
+  },
+  "numerical_scope": {
+    "P43": "p=[480,0,0,5,1], Condition=a25; per-call signed-W32 addition and negative clamp, no compound currentAT percentage. Multiple calls apply recurrence per call; no overflow-free aggregate assumption.",
+    "P97": "p=[100,0,175,1]; current stored+temporary signed getAttack, original F32 chain then FCVTZS; receiver and queued routes separate. Requests are not gross.",
+    "P344": "Keep original2253 param40 and latch semantics. XML45% remains Reported; no infinite/geometric activation multiplier assumed."
+  },
+  "observation_policy": [
+    "Use original attackChange entry/return snapshots and exact366 caller/SkillID; void W0 is not an AT amount.",
+    "Direct chosen-getAttack tap is not added in this epoch. A unique donor may be reconstructed only from complete source-preserving snapshots and unchanged selector inputs; explicitly label source contraction, never claim independent tapped pointer/getter.",
+    "If multiple allocations/timing/writers prevent unique reconstruction, M1/M2 are Unknown. Keep ordinary lineup damage comparison if its quantity domain remains known.",
+    "Count original primary BASE transactions only; do not double-count outer Divine and inner BASE. All damage domains and server gross/null remain separate."
+  ],
+  "outcome_forecast": {
+    "B1_damage": null,
+    "A_damage": null,
+    "B1_turns": null,
+    "A_turns": null,
+    "server_points": null,
+    "reason": "Outcomes are Unknown before execution; fixed event predicates and comparison inequalities are falsifiable success criteria, not fitted numeric forecasts."
+  },
+  "maximum_new_jobs": 2,
+  "maximum_new_native_ends": 4,
+  "maximum_concurrent_CLI": 2,
+  "automatic_retry": false,
+  "fourth_factorial_corner": false,
+  "stop": [
+    "No changed seed/tape, order, cards, gear, deleted skills, boosted HP or extra control to rescue this batch.",
+    "Failure, missing causal observability or lower performance is retained with the first differing event; no universal impossibility claim.",
+    "No family acceptance or recommendations from this two-case study; whole-card bundles, healing/summon/recast side effects and differing RNG consumption remain explicit."
+  ],
+  "account_actions": {
+    "login": 0,
+    "ADB": 0,
+    "ComputerUse": 0,
+    "live": 0,
+    "money": 0,
+    "card_or_inscription_changes": 0
+  },
+  "counts_unchanged": {
+    "formal": 0,
+    "conditional": 14,
+    "C": "11/125",
+    "A_H": "0/8"
+  }
+}

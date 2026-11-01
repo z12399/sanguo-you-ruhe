@@ -36,10 +36,16 @@ python -m sanguo.guild_boss check --scenario models/boss-rotation-special1005-sc
 
 Card14未觀測欄位、BP／策略gate、XML baseHP選作合成response值、有限RNG、時鐘、Auto與回合輸入均保留逐組歸因。合成response值不表示現在伺服器共享HP；輸入中的80 native turn是明示上限，不保證打滿UI40。新情境的來源覆寫及實服合法性仍未驗。
 
+## 新增兩個完整隊機制案例
+
+1005新增[加攻／借攻A與B1](saturday1005-growth-export.md)：兩場各main＋完整coldCP、獨審與根採納均通過，但機制及性能判準為負結果。王本體已知候選分別866與3266，沒有借用同目標舊基準的8653或BASE筆數；控制隊的not-applicable也不改成A的Boolean。直接donor／早期queued producer保持Unknown。
+
+原32案例與整份台帳v3不改，透過[已審機制批次registry](../models/boss-target-mechanism-extensions-20261102-v1.json)追加為34案例。每批有自己的事前計畫、peer、根採納及原執行binding；增加隊伍不增加14目標分子。查詢只讀正式小結果包，重建原summary、曲線／CSV、估分、假設、scenario與完整請求後逐bytes／SHA核對，不實讀ignored原串流。
+
 ## 來源層與重現
 
-[target binding](../models/boss-target-query-binding-20261102-v2.json)精確綁定provider、索引及原ApplicationQuery契約；[target index](../models/boss-target-query-index-20261102-v2.json)聯結正式原檔，[台帳v3](../models/boss-focus-conditional-ledger-20261102-v3.json)保留14列原來源與前版，只對根與獨審共同接受的新11案更新條件狀態。舊C10台帳文字明標歷史，現況C11的來源另列。正式data catalog仍有18＋11項Unknown規則，沒有因索引建好而升格。
+[target binding-v3](../models/boss-target-query-binding-20261102-v3.json)精確綁定provider、獨立機制guard、索引及原ApplicationQuery契約；[target index-v3](../models/boss-target-query-index-20261102-v3.json)聯結正式原檔。base-v2原32案例仍先走完整原11場／v7接受守門，再由獨立registry守門追加機制批次，不能由manifest自行授權。原ApplicationQuery八個來源不變。[台帳v3](../models/boss-focus-conditional-ledger-20261102-v3.json)仍為同一份完整原件，條件14／14、正式0／14與C11不增。正式data catalog仍有18＋11項Unknown規則，沒有因索引建好而升格。
 
-正常戰鬥入口使用[boss-v8](../models/boss-rotation-cli-binding-v8.json)，保留舊140個來源路徑與舊1100／1015兩個來源epoch。v5／v6及既有案例原件保留，舊三個完整請求與五類原查詢答案已逐值對照。新綁定若有任一來源雜湊改變會拒絕，不跳過守門；原始大型結果、失敗版本及本機保存索引各留其原時點。
+正常戰鬥入口使用[boss-v9](../models/boss-rotation-cli-binding-v9.json)，精確回查222來源路徑，保留原v8的209路徑及更早來源epoch。11場基準仍標原v7、A／B1仍標原v8，current入口則由v9 service原碼宣告；索引沒有回綁current boss blob形成雜湊環。v5／v6及既有案例原件保留。新綁定若有任一來源雜湊改變會拒絕，不跳過守門；原始大型結果、失敗版本及本機保存索引各留其原時點。
 
 本批新增11main＋11coldCP；沒有新增實戰。公開保存包的pending_review保留包裝時點，當前接受由精確根採納與peer共同綁定。若某情境沒有原王BASE交易，查詢保留Unknown/null而不補0；本批11場皆有BASE，empty分支另有純軟體拒絕測試，尚非自然實測。執行方式見[離線CLI](boss-rotation-offline.md)，實服限定缺口見[校準邊界](guild-boss1101-live-gaps.md)。

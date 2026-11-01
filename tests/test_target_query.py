@@ -57,6 +57,17 @@ def copy_declared_fixture(source, destination):
     legacy = json.loads(verified_bytes(source, binding["legacy_application_binding"]))
     refs = [reference(source, BINDING), *references(binding), *references(index),
             *legacy["implementation_sources"]]
+    # The extension registry/root receipts declare additional public dependencies.
+    # Follow only these schema fields; never recurse into original local/raw refs.
+    extension = index["mechanism_extensions"]["registry"]
+    registry = json.loads(verified_bytes(source, extension))
+    refs.extend(registry["manifests"])
+    for manifest_ref in registry["manifests"]:
+        manifest = json.loads(verified_bytes(source, manifest_ref))
+        refs.extend(references(manifest))
+    for root_ref in binding["mechanism_extension_trust"]["root_adoptions"]:
+        adoption = json.loads(verified_bytes(source, root_ref))
+        refs.extend([adoption["peer_review"], adoption["preregistration"]])
     for ref in refs:
         raw = verified_bytes(source, ref)
         target = destination / ref["file"]
@@ -102,7 +113,11 @@ class TargetQueryTests(unittest.TestCase):
         previous = read(ROOT / self.query.index["successor"]["predecessor_index"]["file"])
         self.assertEqual(previous["counts"], {"formal": 0, "conditional": 3, "total": 14})
         self.assertEqual(self.query.index["cases"][:21], previous["cases"])
-        self.assertEqual(len(self.query.index["cases"]), 32)
+        base_ref = self.query.binding["mechanism_extension_trust"]["base"]["index"]
+        base = json.loads(verified_bytes(ROOT, base_ref))
+        self.assertEqual(len(base["cases"]), 32)
+        self.assertEqual(self.query.index["cases"][:32], base["cases"])
+        self.assertEqual(len(self.query.index["cases"]), 32 + len(self.query.mechanism_measurements))
         historical_prepared = []
         for answer in answers:
             self.assertEqual(answer["coverage"]["global_any_declared_profile"], {"formal": 0, "conditional": 14, "total": 14})
@@ -159,14 +174,14 @@ class TargetQueryTests(unittest.TestCase):
             a, b = index["profiles"]
             a["manifest"], b["manifest"] = b["manifest"], a["manifest"]
         with self.fixture(edit) as root:
-            with self.assertRaisesRegex(NativeEvidenceError, "native_legacy_profile_library_decision_drift"):
+            with self.assertRaisesRegex(NativeEvidenceError, "mechanism_base_field_changed:profiles"):
                 TargetQuery(root)
 
     def test_rebound_partial_probe_cannot_be_relabelled_full_six(self):
         def edit(root, index):
             next(c for c in index["cases"] if c["case_id"] == "guild1100-attack-pair")["comparison_scope"] = "complete_six_card_comparison"
         with self.fixture(edit) as root:
-            with self.assertRaisesRegex(NativeEvidenceError, "native_case_prefix_or_materialization_changed"):
+            with self.assertRaisesRegex(NativeEvidenceError, "mechanism_case_prefix_or_projection_changed"):
                 TargetQuery(root)
 
     def test_rebound_scope_requires_unique_lineup_and_consistent_kind(self):
@@ -176,7 +191,7 @@ class TargetQueryTests(unittest.TestCase):
             index["cases"][0]["slots"]["lineup"] = {"selection": {"source": reference(root, path), "pointer": "/lineup"}}
         def wrong_scope(root, index):
             next(c for c in index["cases"] if c["kind"] == "source_analysis")["comparison_scope"] = "complete_six_card_comparison"
-        for edit, reason in [(duplicate, "native_case_prefix_or_materialization_changed"), (wrong_scope, "native_case_prefix_or_materialization_changed")]:
+        for edit, reason in [(duplicate, "mechanism_case_prefix_or_projection_changed"), (wrong_scope, "mechanism_case_prefix_or_projection_changed")]:
             with self.subTest(reason=reason), self.fixture(edit) as root:
                 with self.assertRaisesRegex(NativeEvidenceError, reason):
                     TargetQuery(root)
@@ -184,9 +199,9 @@ class TargetQueryTests(unittest.TestCase):
     def test_real_hash_pointer_and_exact_reference_guards(self):
         edits = [
             (lambda r, x: x["limits"].append("changed without binding"), False, "source_fingerprint_mismatch"),
-            (lambda r, x: x["cases"][0]["slots"]["D_t"]["selection"].update(pointer="/missing"), True, "native_case_prefix_or_materialization_changed"),
-            (lambda r, x: x["cases"][0]["slots"]["D_t"]["selection"]["source"].update(pointer="/rows"), True, "native_case_prefix_or_materialization_changed"),
-            (lambda r, x: x["cases"][0]["slots"]["D_t"]["selection"]["source"].update(file="outputs/forbidden.json"), True, "native_case_prefix_or_materialization_changed"),
+            (lambda r, x: x["cases"][0]["slots"]["D_t"]["selection"].update(pointer="/missing"), True, "mechanism_case_prefix_or_projection_changed"),
+            (lambda r, x: x["cases"][0]["slots"]["D_t"]["selection"]["source"].update(pointer="/rows"), True, "mechanism_case_prefix_or_projection_changed"),
+            (lambda r, x: x["cases"][0]["slots"]["D_t"]["selection"]["source"].update(file="outputs/forbidden.json"), True, "mechanism_case_prefix_or_projection_changed"),
         ]
         for edit, rebind, reason in edits:
             with self.subTest(reason=reason), self.fixture(edit, rebind) as root:
@@ -199,10 +214,27 @@ class TargetQueryTests(unittest.TestCase):
             case["slots"]["known_primary"] = {"status": "Unknown", "value": 0, "reason": "not measured"}
         def wrong_semantics(root, index):
             index["cases"][0]["known_primary_quantity_semantics"] = "actual_available_HP_damage"
-        for edit, reason in [(zero, "native_case_prefix_or_materialization_changed"), (wrong_semantics, "native_case_prefix_or_materialization_changed")]:
+        for edit, reason in [(zero, "mechanism_case_prefix_or_projection_changed"), (wrong_semantics, "mechanism_case_prefix_or_projection_changed")]:
             with self.subTest(reason=reason), self.fixture(edit) as root:
                 with self.assertRaisesRegex(NativeEvidenceError, reason):
                     TargetQuery(root)
+
+    def test_reviewed_mechanism_cases_keep_explicit_epochs_prereg_and_domains(self):
+        for case_id, metadata in self.query.mechanism_measurements.items():
+            root_ref = metadata["root_selection"]["source"]
+            adoption = json.loads(verified_bytes(ROOT, root_ref))
+            expected = next(row for row in adoption["cases"] if row["case_id"] == case_id)
+            config_id = int(expected["target_key"].split(":")[1])
+            case = next(row for row in self.ask(config_id)["cases"] if row["case_id"] == case_id)
+            self.assertEqual(case["known_primary"]["value"], expected["known_primary"])
+            self.assertEqual(case["cost"]["value"], expected["frozen_cost"])
+            self.assertEqual(case["lineup"]["value"], expected["frozen_lineup"])
+            self.assertEqual(case["conditional_points"]["value"], expected["conditional_points"])
+            self.assertEqual(case["execution_epoch"]["source"]["source"], adoption["execution_binding"])
+            self.assertEqual(case["accepted_measurement_scope"]["BASE"]["count"], expected["BASE_calls"])
+            self.assertEqual(case["preregistration"]["value"], json.loads(verified_bytes(ROOT, adoption["preregistration"])))
+            self.assertIsNone(case["server_score"]["value"])
+            self.assertIsNone(case["accepted_measurement_scope"]["secondary_attribution"]["donor_identity"])
 
     def test_cli_strict_identifier_star_and_portable_real_module(self):
         with self.fixture() as root:

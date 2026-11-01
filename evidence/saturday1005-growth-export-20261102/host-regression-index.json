@@ -1,0 +1,69 @@
+{
+  "kind": "root_host_acceptance_with_preserved_selector_error",
+  "first_run": {
+    "file": "outputs/saturday1005-growth-export-root-20261102/host-v9-tests001.public.json",
+    "bytes": 693,
+    "sha256": "f22455091068db20aa545d6db8326fabe563402181aaa6b497a769d1ee45b420"
+  },
+  "original_log": {
+    "file": "outputs/saturday1005-growth-export-root-20261102/host-v9-tests001.log",
+    "bytes": 3689,
+    "sha256": "beefa671ccebd6bce47b9c2caf3a8c63d671d3f31a324e9334bb193ac8219d3f"
+  },
+  "ordinary_tests_passed": 19,
+  "loader_error_preserved": 1,
+  "corrected_only_previously_unexecuted_T_method": {
+    "kind": "root_test_selector_name_correction_only",
+    "first_run_log": "outputs/saturday1005-growth-export-root-20261102/host-v9-tests001.log",
+    "first_run_ordinary_tests_passed": 19,
+    "first_run_loader_errors": 1,
+    "why": "Root selected nonexistent TParameterTests; actual class is GuildBossTParameterTests. No production change; rerun only the previously unexecuted test.",
+    "argv": [
+      "C:\\Users\\DefaultUser\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "test_guild_boss_t_parameters.GuildBossTParameterTests.test_same_runtime_caps_sourcebinding_and_no_fallback",
+      "-v"
+    ],
+    "returncode": 0,
+    "log": {
+      "file": "outputs/saturday1005-growth-export-root-20261102/host-v9-T-corrected002.log",
+      "bytes": 272,
+      "sha256": "a960effd802a45dfef62e0994038fd610a5be70932f570bbba3420307fbd13be"
+    },
+    "earlier19_not_rerun": true,
+    "new_VM_ELF_native_game_actions": 0
+  },
+  "historical_native_guards": {
+    "kind": "root_current_native_guards_over_original_v7_base32_historical_IO",
+    "argv": [
+      "C:\\Users\\DefaultUser\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "test_target_query_successor",
+      "-v"
+    ],
+    "returncode": 0,
+    "script": {
+      "file": "tests/test_target_query_successor.py",
+      "bytes": 16031,
+      "sha256": "ce0c07ae735f6137efbfe344d10784c85a37d109a8c899e1f968c4f767af8b68"
+    },
+    "log": {
+      "file": "outputs/saturday1005-growth-export-root-20261102/historical-native-guards003.log",
+      "bytes": 2334,
+      "sha256": "abe870de407ffdc3f60038fbb740c8c1f80e38a2e9b3402310cdf6c4e16150ad"
+    },
+    "scope": "Historical15 original methods/reasons retained; current v3 registry/module entrypoint covered separately. No current module-v2 initialization claim.",
+    "new_VM_ELF_native_game_actions": 0
+  },
+  "historical_tests_passed": 15,
+  "no_claim_of_one_clean35_test_run": true,
+  "new_VM_ELF_native_game_actions": 0
+}

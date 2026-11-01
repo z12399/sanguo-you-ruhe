@@ -9,9 +9,10 @@ from pathlib import Path
 import re
 
 from .native_evidence import NativeEvidenceError, local_path, pointer, strict_json, verified_bytes
+from . import target_mechanism_extensions as mechanism_extensions
 
-BINDING = "models/boss-target-query-binding-20261102-v2.json"
-IMPLEMENTATIONS = {"src/sanguo/target_query.py", "src/sanguo/query.py",
+BINDING = "models/boss-target-query-binding-20261102-v3.json"
+IMPLEMENTATIONS = {"src/sanguo/target_query.py", "src/sanguo/target_mechanism_extensions.py", "src/sanguo/query.py",
                    "src/sanguo/native_evidence.py", "src/sanguo/data.py", "src/sanguo/game_catalog.py"}
 LEGACY_IMPLEMENTATIONS = {f"src/sanguo/{name}.py" for name in ["manifest_domains", "manifest_readable_query",
     "readable_query", "query_facade", "native_evidence", "readable_ledger", "application_query", "observed_player_inputs"]}
@@ -267,6 +268,38 @@ def _native_successor(self,index):
     return 3+len(accepted)
 
 
+MECHANISM_BASE = {'index': {'file': 'models/boss-target-query-index-20261102-v2.json', 'bytes': 82500, 'sha256': 'e0e6c8fde71eb1ebca3a2335f5cdbcc92480cb255355b35298e5fb1641f5632c'}, 'binding': {'file': 'models/boss-target-query-binding-20261102-v2.json', 'bytes': 1052, 'sha256': '52dc577719e914247c7f2c97e710a6dfb70a7dcef67e9d10fb1b19b9ae5090c2'}, 'ledger': {'file': 'models/boss-focus-conditional-ledger-20261102-v3.json', 'bytes': 327991, 'sha256': '8801a84833b7a7e97c29d4a2e11fd4ceddbf6960edd99313c5979b607faf7dd3'}}
+
+
+def _mechanism_extensions(self,index,binding):
+    """Validate the unchanged32/v7 base, then separately adopted experiment batches."""
+    trust=binding["mechanism_extension_trust"]
+    require(type(trust)is dict and set(trust)=={"base","root_adoptions","execution_bindings"}
+            and trust["base"]==MECHANISM_BASE,"mechanism_trust_base_required")
+    for field in ("root_adoptions","execution_bindings"):
+        require(type(trust[field])is list and 1<=len(trust[field])<=68 and all(type(x)is dict for x in trust[field])and len({(x.get("file"),x.get("sha256"))for x in trust[field]})==len(trust[field]),"mechanism_trust_ref_list")
+        for source in trust[field]:self._json(source)
+    base=self._json(MECHANISM_BASE["index"])
+    require(index["ledger"]==MECHANISM_BASE["ledger"],"mechanism_whole_ledger_ref_changed")
+    conditional_count=_native_successor(self,base)
+    previous_ids={c["case_id"]for c in self._json(PREVIOUS_INDEX)["cases"]}
+    self.native_reviewed_case_ids={c["case_id"]for c in base["cases"]if c["case_id"]not in previous_ids}
+    for field in ("profiles","library","current_decisions","limits","counts","successor"):
+        require(index[field]==base[field],"mechanism_base_field_changed:"+field)
+    value=index["mechanism_extensions"]
+    require(type(value)is dict and set(value)=={"registry"},"mechanism_extension_index_shape")
+    try:
+        projected=mechanism_extensions.materialize_registry(self.root,value["registry"],expected_base=MECHANISM_BASE,
+            trusted_root_refs=trust["root_adoptions"],expected_execution_refs=trust["execution_bindings"])
+    except mechanism_extensions.ExtensionError as exc:
+        raise NativeEvidenceError(str(exc)) from exc
+    require(index["cases"]==projected["cases"],"mechanism_case_prefix_or_projection_changed")
+    require(self.ledger==projected["ledger"]and index["counts"]==projected["counts"],"mechanism_ledger_or_counts_changed")
+    self.mechanism_measurements=projected["measurement_metadata"]
+    self.native_empty_case_ids.update(c["case_id"]for c in projected["new_cases"]if c["known_primary_quantity_semantics"]=="Unknown")
+    return conditional_count
+
+
 class TargetQuery:
     """A declared index joins existing artifacts; recursive historical refs are not followed."""
 
@@ -285,7 +318,7 @@ class TargetQuery:
         self.binding_ref = {"file": binding_path, "bytes": len(raw), "sha256": sha256(raw).hexdigest()}
         binding = strict_json(raw)
         finite(binding)
-        require(isinstance(binding, dict) and set(binding) == {"schema_version", "kind", "index", "implementation_sources", "legacy_application_binding"}
+        require(isinstance(binding, dict) and set(binding) == {"schema_version", "kind", "index", "implementation_sources", "legacy_application_binding", "mechanism_extension_trust"}
                 and binding["schema_version"] == 1 and binding["kind"] == "boss_target_query_binding", "unsupported_target_binding")
         pins = binding["implementation_sources"]
         require(isinstance(pins, list) and len(pins) == len(IMPLEMENTATIONS)
@@ -295,6 +328,8 @@ class TargetQuery:
             self._bytes(pin)
         active = next(p for p in pins if p["file"] == "src/sanguo/target_query.py")
         require(sha256(Path(__file__).read_bytes()).hexdigest() == active["sha256"], "active_target_module_fingerprint_mismatch")
+        helper = next(p for p in pins if p["file"] == "src/sanguo/target_mechanism_extensions.py")
+        require(sha256(Path(mechanism_extensions.__file__).read_bytes()).hexdigest() == helper["sha256"], "active_mechanism_helper_fingerprint_mismatch")
         legacy = self._json(binding["legacy_application_binding"])
         require(legacy.get("kind") == "observed_player_inputs_application_bindings", "target_legacy_binding_kind")
         require(isinstance(legacy["implementation_sources"], list) and len(legacy["implementation_sources"]) == 8
@@ -304,10 +339,10 @@ class TargetQuery:
             self._bytes(pin)
         self.index = self._json(binding["index"])
         index = self.index
-        require(isinstance(index, dict) and set(index) == {"schema_version", "kind", "ledger", "profiles", "cases", "current_decisions", "limits", "counts", "current_entrypoint", "library", "successor"}
-                and index["schema_version"] == 2 and index["kind"] == "boss_target_query_index", "unsupported_target_index")
+        require(isinstance(index, dict) and set(index) == {"schema_version", "kind", "ledger", "profiles", "cases", "current_decisions", "limits", "counts", "current_entrypoint", "library", "successor", "mechanism_extensions"}
+                and index["schema_version"] == 3 and index["kind"] == "boss_target_query_index", "unsupported_target_index")
         self.ledger = self._json(index["ledger"])
-        conditional_count = _native_successor(self,index)
+        conditional_count = _mechanism_extensions(self,index,binding)
         self.library = self._slot(index["library"])
         require(isinstance(self.library["value"], str) and re.fullmatch('[0-9a-f]{64}', self.library["value"]) is not None,
                 "target_frozen_library_scope_required")
@@ -483,7 +518,15 @@ class TargetQuery:
                 continue
             item = {k: deepcopy(v) for k, v in case.items() if k != "slots"}
             item.update(deepcopy(slots))
-            if case["case_id"] not in {c["case_id"]for c in self._json(PREVIOUS_INDEX)["cases"]}:
+            if case["case_id"] in self.mechanism_measurements:
+                measurement=self.mechanism_measurements[case["case_id"]]
+                item["accepted_measurement_scope"]={"BASE":deepcopy(measurement["BASE"]),
+                    "selection":deepcopy(measurement["root_selection"]),"peer_selection":deepcopy(measurement["peer_selection"]),
+                    "case_specific_predicates":deepcopy(measurement["case_specific_predicates"]),
+                    "secondary_attribution":{"donor_identity":None,"queued_wall_producer":None,"status":"Unknown_not_directly_observed"},
+                    "D_t_policy":"Complete original curve retained; observed known subtotal, net HP, gross and conditional scores remain separate."}
+                item["preregistration"]=self._slot({"selection":{"source":deepcopy(measurement["preregistration"]),"pointer":""}})
+            elif case["case_id"] in self.native_reviewed_case_ids:
                 native_index,native_row=self.native_rows[case["target_key"]]
                 item["accepted_measurement_scope"]={"BASE":deepcopy(native_row["BASE"]),
                     "selection":{"source":deepcopy(self.index["successor"]["reviewed_cohort"]),"pointer":f"/targets/{native_index}"},

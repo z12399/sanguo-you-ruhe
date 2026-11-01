@@ -1,4 +1,8 @@
-"""Successor query: typed peer/root acceptance, immutable history and real IO."""
+"""Historical v7 cohort: current pure native guards over exact base32 real IO.
+
+This does not initialize the current TargetQuery with a historical v2 binding.
+The current provider/registry is covered separately by test_target_query.py.
+"""
 from pathlib import Path
 from hashlib import sha256
 from copy import deepcopy
@@ -33,12 +37,41 @@ def refs(v):
     elif isinstance(v,list):
         for child in v:yield from refs(child)
 def materialize(root):
+    # Only the historical data closure is needed, not its obsolete code pins.
     binding=read(FINAL/BINDING);index=read(FINAL/INDEX)
-    legacy=read(ROOT/binding['legacy_application_binding']['file'])
-    needed=[{'file':BINDING},*refs(binding),*refs(index),*legacy['implementation_sources']]
+    needed=[{'file':BINDING},{'file':INDEX}]
+    for key in ('ledger','profiles','cases','library','successor'):
+        needed.extend(refs(index[key]))
     for p in needed:
         name=p['file'];source=(FINAL/name)if(FINAL/name).is_file()else(ROOT/name)
         destination=root/name;destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,destination)
+
+class HistoricalNativeContext:
+    """Real current reader/slot methods + unchanged native_successor; no mocks.
+
+    The count assertion is the same final typed metadata invariant as the
+    current provider. It is kept here because native_successor returns the
+    verified union; the constructor itself deliberately is not invoked.
+    """
+    _bytes=m.TargetQuery._bytes
+    _json=m.TargetQuery._json
+    _slot=m.TargetQuery._slot
+
+    def __init__(self,root):
+        self.root=Path(root).resolve();self.cache={}
+        self.binding=m.strict_json((self.root/BINDING).read_bytes())
+        self.index=self._json(self.binding['index'])
+        m.require(self.index['schema_version']==2 and self.index['kind']=='boss_target_query_index','historical_base32_index_required')
+        self.ledger=self._json(self.index['ledger'])
+        conditional=m._native_successor(self,self.index)
+        rows=self.ledger['targets']
+        counts={'formal':sum(r['formal_focused_input_accepted']for r in rows),
+                'conditional':sum(r['conditional_CLI_reproducible']for r in rows),'total':len(rows)}
+        m.require(type(self.index['counts'])is dict and all(type(v)is int for v in self.index['counts'].values())
+                  and counts==self.index['counts']=={'formal':0,'conditional':conditional,'total':14},'target_count_epoch_mismatch')
+        self.profiles={p['profile']:p['manifest']for p in self.index['profiles']}
+        self.cases=[(deepcopy(case),{k:self._slot(v)for k,v in case['slots'].items()})for case in self.index['cases']]
+
 def rebind(root,index,ledger=None):
     if ledger is not None:write(root/LEDGER,ledger);index['ledger']=ref(root,LEDGER)
     write(root/INDEX,index);binding=read(root/BINDING);binding['index']=ref(root,INDEX);write(root/BINDING,binding)
@@ -93,7 +126,7 @@ def make_synthetic_empty(root,index):
 class SuccessorTests(unittest.TestCase):
     def test_current_native_gaps_close_without_score_or_formal_promotion(self):
         with fixture()as(root,index):
-            q=m.TargetQuery(root);old=read(root/m.PREVIOUS_LEDGER['file'])
+            q=HistoricalNativeContext(root);old=read(root/m.PREVIOUS_LEDGER['file'])
             old_rows={r['target_key']:r for r in old['targets']}
             fields=('enemy_Card14','enemy_BP_strategy','tuple','limit','route','RNG_clock_control_own_input','special_cards_summons')
             for row in q.ledger['targets']:
@@ -106,32 +139,32 @@ class SuccessorTests(unittest.TestCase):
                         value=row['input_fields'][field]
                         self.assertEqual(value['historical_before_native_acceptance'],before['input_fields'][field])
                         self.assertEqual(value['missing'],[]);self.assertNotIn('shared_pending_group',value)
-                    gaps=q.query(row['config_id'],manifest=q.profiles['runtime_candidate']['file'])['result']['input_gaps']
-                    self.assertTrue(any(g['blocking_axis']=='formal'for g in gaps))
-                    self.assertTrue(any(g['blocking_axis']=='score_calibration'for g in gaps))
-                    self.assertFalse(any(g['blocking_axis']=='conditional'for g in gaps))
+                    # Historical native projection closes those seven conditional
+                    # fields while preserving the explicit formal/score gaps.
+                    self.assertIs(row['formal_focused_input_accepted'],False)
+                    self.assertTrue(row['input_fields']['score']['missing'])
+                    self.assertFalse(any(row['input_fields'][field]['missing']for field in fields))
             self.assertEqual(q.ledger['next_targets_pending_not_counted'],[])
             self.assertEqual(q.ledger['prepared_update']['prepared_pending_acceptance'],0)
             self.assertEqual(q.ledger['inherited_v2_scope_not_current'],{k:old[k]for k in ('status','next_targets_pending_not_counted','prepared_update','root_acceptance_scope')})
     def test_actual_all32_cases_all14_targets_and_old21_exact(self):
         with fixture()as(root,index):
-            q=m.TargetQuery(root)
+            q=HistoricalNativeContext(root)
             self.assertEqual(index['cases'][:21],read(root/m.PREVIOUS_INDEX['file'])['cases'])
             self.assertEqual(index['counts'],{'formal':0,'conditional':14,'total':14})
             self.assertEqual(len(q.cases),32)
             for row in q.ledger['targets']:
-                answer=q.query(row['config_id'],manifest=q.profiles['runtime_candidate']['file'])
-                self.assertFalse(answer['result']['coverage']['formal_input_accepted'])
-                self.assertTrue(answer['result']['coverage']['conditional_reproducible_any_profile'])
+                self.assertFalse(row['formal_focused_input_accepted'])
+                self.assertTrue(row['conditional_CLI_reproducible'])
             self.assertFalse((root/'models/boss-rotation-cli-binding-v8.json').exists())
     def test_index_tamper_without_repin_rejected(self):
         with fixture()as(root,index):
             index['limits'].append('tamper');write(root/INDEX,index)
-            with self.assertRaisesRegex(NativeEvidenceError,'source_fingerprint_mismatch'):m.TargetQuery(root)
+            with self.assertRaisesRegex(NativeEvidenceError,'source_fingerprint_mismatch'):HistoricalNativeContext(root)
     def test_old_case_prefix_cannot_drift(self):
         with fixture()as(root,index):
             index['cases'][0]['kind']='comparison';rebind(root,index)
-            with self.assertRaisesRegex(NativeEvidenceError,'native_case_prefix_or_materialization_changed'):m.TargetQuery(root)
+            with self.assertRaisesRegex(NativeEvidenceError,'native_case_prefix_or_materialization_changed'):HistoricalNativeContext(root)
     def test_raw_profile_or_formal_boolean_cannot_drift(self):
         for field in ('profile','formal'):
             with self.subTest(field=field),fixture()as(root,index):
@@ -139,61 +172,62 @@ class SuccessorTests(unittest.TestCase):
                 if field=='profile':ledger['targets'][0]['name_by_source_profile']['packaged']='changed'
                 else:ledger['targets'][0]['formal_focused_input_accepted']=True
                 rebind(root,index,ledger)
-                with self.assertRaisesRegex(NativeEvidenceError,'native_ledger_drift_outside_accepted_projection'):m.TargetQuery(root)
+                with self.assertRaisesRegex(NativeEvidenceError,'native_ledger_drift_outside_accepted_projection'):HistoricalNativeContext(root)
     def test_root_peer_set_mismatch_rejected(self):
         with fixture()as(root,index):
             adoption=read(root/ADOPTION);adoption['accepted_target_keys'].pop();write(root/ADOPTION,adoption)
             index['successor']['root_adoption']=ref(root,ADOPTION);rebind(root,index)
-            with self.assertRaisesRegex(NativeEvidenceError,'native_root_peer_accepted_set_mismatch'):m.TargetQuery(root)
+            with self.assertRaisesRegex(NativeEvidenceError,'native_root_peer_accepted_set_mismatch'):HistoricalNativeContext(root)
     def test_exit0_alone_and_integer_true_axis_rejected(self):
         for value,reason in ((False,'native_acceptance_requires_all_axes'),(1,'native_axes_exact_typed_bools')):
             with self.subTest(value=value),fixture()as(root,index):
                 peer=read(root/PEER);peer['targets'][0]['acceptance_axes']['review_complete']=value;write(root/PEER,peer)
                 index['successor']['reviewed_cohort']=ref(root,PEER);rebind(root,index)
-                with self.assertRaisesRegex(NativeEvidenceError,reason):m.TargetQuery(root)
+                with self.assertRaisesRegex(NativeEvidenceError,reason):HistoricalNativeContext(root)
     def test_native_execution_cannot_be_relabelled_v8(self):
         with fixture()as(root,index):
             peer=read(root/PEER);peer['targets'][0]['execution_binding']['file']='models/boss-rotation-cli-binding-v8.json';write(root/PEER,peer)
             index['successor']['reviewed_cohort']=ref(root,PEER);rebind(root,index)
-            with self.assertRaisesRegex(NativeEvidenceError,'native_execution_epoch_must_be_exact_v7'):m.TargetQuery(root)
+            with self.assertRaisesRegex(NativeEvidenceError,'native_execution_epoch_must_be_exact_v7'):HistoricalNativeContext(root)
     def test_result_curve_tamper_rejected_without_ignored_IO(self):
         with fixture()as(root,index):
             change_public(root,index,lambda d:d['curve_data']['rows'][-1].update(known_settled_candidate_cumulative=999999999))
-            with self.assertRaisesRegex(NativeEvidenceError,'native_embedded_source_fingerprint_mismatch:curve'):m.TargetQuery(root)
+            with self.assertRaisesRegex(NativeEvidenceError,'native_embedded_source_fingerprint_mismatch:curve'):HistoricalNativeContext(root)
     def test_assumptions_and_formula_tamper_rejected(self):
         for name,change,reason in [('assumptions',lambda d:d['assumptions_data'].update(server_legality=True),'assumptions'),
                                    ('formula',lambda d:d.update(server_score_formula='invented-formula'),'summary')]:
             with self.subTest(name=name),fixture()as(root,index):
                 change_public(root,index,change)
-                with self.assertRaisesRegex(NativeEvidenceError,'native_embedded_source_fingerprint_mismatch:'+reason):m.TargetQuery(root)
+                with self.assertRaisesRegex(NativeEvidenceError,'native_embedded_source_fingerprint_mismatch:'+reason):HistoricalNativeContext(root)
     def test_embedded_plus_provenance_ref_paired_tamper_rejected(self):
         def change(d):
             d['curve_data']['rows'][-1]['known_settled_candidate_cumulative']=999999999
             d['provenance']['original_artifacts']['curve']=metadata_ref('curve.json',d['curve_data'])
         with fixture()as(root,index):
             change_public(root,index,change)
-            with self.assertRaisesRegex(NativeEvidenceError,'native_embedded_source_ref_not_original_summary_bound'):m.TargetQuery(root)
+            with self.assertRaisesRegex(NativeEvidenceError,'native_embedded_source_ref_not_original_summary_bound'):HistoricalNativeContext(root)
     def test_empty_BASE_host_fixture_is_Unknown_without_fake_pointer(self):
         with fixture()as(root,index):
-            make_synthetic_empty(root,index);q=m.TargetQuery(root)
-            case=next(c for c in q.query(1000,manifest=q.profiles['runtime_candidate']['file'])['result']['cases']if c['execution_status']=='reviewed_main_full_CP')
+            make_synthetic_empty(root,index);q=HistoricalNativeContext(root)
+            case,slots=next((c,v)for c,v in q.cases if c['case_id']=='special1000-held-six-v7-reviewed')
             self.assertEqual(case['known_primary_quantity_semantics'],'Unknown')
-            self.assertIsNone(case['known_primary']['value']);self.assertIsNone(case['conditional_points']['value'])
-            self.assertNotIn('source',case['known_primary'])
+            self.assertIn(case['case_id'],q.native_empty_case_ids)
+            self.assertIsNone(slots['known_primary']['value']);self.assertIsNone(slots['conditional_points']['value'])
+            self.assertNotIn('source',slots['known_primary'])
     def test_empty_BASE_cannot_add_zero_or_fake_pointer(self):
         with fixture()as(root,index):
             make_synthetic_empty(root,index);index=read(root/INDEX)
             case=next(c for c in index['cases']if c['case_id']=='special1000-held-six-v7-reviewed')
             case['slots']['known_primary']={'status':'Unknown','value':0,'reason':'fake zero'};rebind(root,index)
-            with self.assertRaisesRegex(NativeEvidenceError,'native_case_prefix_or_materialization_changed'):m.TargetQuery(root)
+            with self.assertRaisesRegex(NativeEvidenceError,'native_case_prefix_or_materialization_changed'):HistoricalNativeContext(root)
     def test_count_cannot_exceed_verified_union(self):
         with fixture()as(root,index):
             index['counts']['conditional']=15;rebind(root,index)
-            with self.assertRaisesRegex(NativeEvidenceError,'target_count_epoch_mismatch'):m.TargetQuery(root)
+            with self.assertRaisesRegex(NativeEvidenceError,'target_count_epoch_mismatch'):HistoricalNativeContext(root)
     def test_SourceRef_remains_exact_three_keys(self):
         with fixture()as(root,index):
             index['successor']['results'][0]['source']['pointer']='';rebind(root,index)
-            with self.assertRaisesRegex(NativeEvidenceError,'exact_target_SourceRef_required'):m.TargetQuery(root)
+            with self.assertRaisesRegex(NativeEvidenceError,'exact_target_SourceRef_required'):HistoricalNativeContext(root)
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

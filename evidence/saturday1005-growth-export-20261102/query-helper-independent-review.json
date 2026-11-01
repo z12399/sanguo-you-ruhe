@@ -1,0 +1,373 @@
+{
+  "kind": "independent_mechanism_extension_helper005_source_review",
+  "scope": "Helper005 and exact root5 public candidate bodies only; nonblind source review, no raw native rerun or author test-suite rerun",
+  "source": {
+    "file": "outputs/boss-target-mechanism-extension-author-20261102/mechanism_extensions005.py",
+    "bytes": 22844,
+    "sha256": "29fe5a686621feba77852c105bec2bbfd6516da48ed3347c7ba6c28afb4b5309"
+  },
+  "author_handoff": {
+    "file": "outputs/boss-target-mechanism-extension-author-20261102/handoff001.public.json",
+    "bytes": 6201,
+    "sha256": "ced666199a1155fa5b3416e38713bf8b144e0fd9942b9c1cfe5a6cb2f7699b45"
+  },
+  "public5_full_reads": [
+    {
+      "canonical": {
+        "file": "models/saturday1005-growth-export-acceptance-20261102-v1.json",
+        "bytes": 4460,
+        "sha256": "3069457efb9b9d748553c6ac9d6c504e76572ba8eab4ba27557427275bc60d60"
+      },
+      "actual_candidate": {
+        "file": "outputs/saturday1005-growth-export-root-20261102/publication001/models/saturday1005-growth-export-acceptance-20261102-v1.json",
+        "bytes": 4460,
+        "sha256": "3069457efb9b9d748553c6ac9d6c504e76572ba8eab4ba27557427275bc60d60"
+      },
+      "full_bytes_read": true
+    },
+    {
+      "canonical": {
+        "file": "evidence/saturday1005-growth-export-20261102/independent-acceptance.json",
+        "bytes": 19354,
+        "sha256": "627e97ccdee2a72b0e764920dcebef23b6aa39d0eeaef066f66bae138b1bb339"
+      },
+      "actual_candidate": {
+        "file": "outputs/saturday1005-growth-export-root-20261102/publication001/evidence/saturday1005-growth-export-20261102/independent-acceptance.json",
+        "bytes": 19354,
+        "sha256": "627e97ccdee2a72b0e764920dcebef23b6aa39d0eeaef066f66bae138b1bb339"
+      },
+      "full_bytes_read": true
+    },
+    {
+      "canonical": {
+        "file": "models/saturday1005-growth-export-preregistration-20261102-v1.json",
+        "bytes": 7578,
+        "sha256": "bcc4c98a9275e93cf4127791f776c48557b1139f7620b546ea6a94f75ae81c4d"
+      },
+      "actual_candidate": {
+        "file": "outputs/saturday1005-growth-export-root-20261102/publication001/models/saturday1005-growth-export-preregistration-20261102-v1.json",
+        "bytes": 7578,
+        "sha256": "bcc4c98a9275e93cf4127791f776c48557b1139f7620b546ea6a94f75ae81c4d"
+      },
+      "full_bytes_read": true
+    },
+    {
+      "canonical": {
+        "file": "evidence/saturday1005-growth-export-20261102/B1-result.json",
+        "bytes": 95703,
+        "sha256": "f09dd062ff04b89f3de5cb1098f24b0afa192b170c0e0bb0c8d73b81a594b015"
+      },
+      "actual_candidate": {
+        "file": "outputs/saturday1005-growth-export-root-20261102/publication001/evidence/saturday1005-growth-export-20261102/B1-result.json",
+        "bytes": 95703,
+        "sha256": "f09dd062ff04b89f3de5cb1098f24b0afa192b170c0e0bb0c8d73b81a594b015"
+      },
+      "full_bytes_read": true
+    },
+    {
+      "canonical": {
+        "file": "evidence/saturday1005-growth-export-20261102/A-result.json",
+        "bytes": 94404,
+        "sha256": "773a36aef7c6ee4c141dcf1d569c92ac67a78c6f62a4152c4cecd538f5860c06"
+      },
+      "actual_candidate": {
+        "file": "outputs/saturday1005-growth-export-root-20261102/publication001/evidence/saturday1005-growth-export-20261102/A-result.json",
+        "bytes": 94404,
+        "sha256": "773a36aef7c6ee4c141dcf1d569c92ac67a78c6f62a4152c4cecd538f5860c06"
+      },
+      "full_bytes_read": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "real_IO_root5_exact_candidates_materialize34",
+      "pass": true
+    },
+    {
+      "name": "base32_entire_objects_exact_prefix",
+      "pass": true
+    },
+    {
+      "name": "complete_ledger_exact_not_recounted",
+      "pass": true
+    },
+    {
+      "name": "no_ignored_outputs_IO_needed",
+      "pass": true
+    },
+    {
+      "name": "frozen_execution_v8_both_new_slots",
+      "pass": true
+    },
+    {
+      "name": "negative_A_indexed_without_positive_mechanism_requirement",
+      "pass": true
+    },
+    {
+      "name": "control_not_applicable_strings_preserved",
+      "pass": true
+    },
+    {
+      "name": "donor_queued_unknown_not_materialized_as_identity",
+      "pass": true
+    },
+    {
+      "name": "root_peer_selection_distinct_exact",
+      "pass": true
+    },
+    {
+      "name": "byte_identical_current_locator_cannot_substitute_frozen_v8",
+      "pass": true
+    },
+    {
+      "name": "returned_projection_mutation_cannot_modify_base_or_next_read",
+      "pass": true
+    },
+    {
+      "name": "no_VM_ELF_native_modules_imported",
+      "pass": true
+    }
+  ],
+  "passed": 12,
+  "failed": 0,
+  "manual_source_findings": [
+    {
+      "claim": "Full old32 preserved; helper does not revalidate their native source contract. Provider must still run original base validation.",
+      "source": "materialize/materialize_registry exact expected_base + deepcopy prefix; integration pending"
+    },
+    {
+      "claim": "Root adoption authority is external: manifest cannot self-authorize trusted_root_refs or expected_execution_refs.",
+      "source": "materialize root_adoption in trusted_root_refs and adoption.execution_binding in expected_execution_refs"
+    },
+    {
+      "claim": "Peer schema is typed11 axes with terminal/main/CP/whole8; exit0 alone is insufficient.",
+      "source": "peer_case"
+    },
+    {
+      "claim": "Complete original9 small objects are reconstructed and matched to peer/root/prereg refs; outputs locators are historical metadata only.",
+      "source": "package_contract + Resolver"
+    },
+    {
+      "claim": "Known primary settled candidate, empty BASE Unknown, server gross/formula null and full six Card14 separate from mechanism success.",
+      "source": "package_contract quantity/empty/no-promotion gates"
+    },
+    {
+      "claim": "No current query provider/v9 acceptance claimed by this helper review. Integration source closure and schema hooks remain separate work.",
+      "source": "handoff001 and DESIGN002/003"
+    }
+  ],
+  "projection": {
+    "case_ids": [
+      "saturday1005-growth-export-B1-v1",
+      "saturday1005-growth-export-A-v1"
+    ],
+    "base32_canonical_sha256": "bf8cf56fb9903fc1039c455539c9ba0ea604ade1951351d7db3943866fd8997f",
+    "ledger_canonical_sha256": "ef097e1ad04a0ec927e513c7822fdb31898041db8dc8731069c8c34978776385",
+    "counts": {
+      "formal": 0,
+      "conditional": 14,
+      "total": 14
+    },
+    "new_case_metadata": {
+      "saturday1005-growth-export-B1-v1": {
+        "BASE": {
+          "observation": "nonempty",
+          "count": 4,
+          "known_settled_candidate": 3266,
+          "interval_net_HP_decrease_not_damage": 866,
+          "positive_HP_stores_not_all_heal": 2400
+        },
+        "peer_selection": {
+          "source": {
+            "file": "evidence/saturday1005-growth-export-20261102/independent-acceptance.json",
+            "bytes": 19354,
+            "sha256": "627e97ccdee2a72b0e764920dcebef23b6aa39d0eeaef066f66bae138b1bb339"
+          },
+          "pointer": "/cases/1"
+        },
+        "root_selection": {
+          "source": {
+            "file": "models/saturday1005-growth-export-acceptance-20261102-v1.json",
+            "bytes": 4460,
+            "sha256": "3069457efb9b9d748553c6ac9d6c504e76572ba8eab4ba27557427275bc60d60"
+          },
+          "pointer": "/cases/0"
+        },
+        "case_specific_predicates": {
+          "M1": "not_applicable_control_has_no366",
+          "M1_primary": "not_applicable_control_has_no366",
+          "M2": "not_applicable_control_has_no366"
+        },
+        "shared_study_mechanism_selection": {
+          "source": {
+            "file": "models/saturday1005-growth-export-acceptance-20261102-v1.json",
+            "bytes": 4460,
+            "sha256": "3069457efb9b9d748553c6ac9d6c504e76572ba8eab4ba27557427275bc60d60"
+          },
+          "pointer": "/mechanism"
+        },
+        "preregistration": {
+          "file": "models/saturday1005-growth-export-preregistration-20261102-v1.json",
+          "bytes": 7578,
+          "sha256": "bcc4c98a9275e93cf4127791f776c48557b1139f7620b546ea6a94f75ae81c4d"
+        },
+        "donor_identity": null,
+        "queued_wall_producer": null
+      },
+      "saturday1005-growth-export-A-v1": {
+        "BASE": {
+          "observation": "nonempty",
+          "count": 1,
+          "known_settled_candidate": 866,
+          "interval_net_HP_decrease_not_damage": -1534,
+          "positive_HP_stores_not_all_heal": 2400
+        },
+        "peer_selection": {
+          "source": {
+            "file": "evidence/saturday1005-growth-export-20261102/independent-acceptance.json",
+            "bytes": 19354,
+            "sha256": "627e97ccdee2a72b0e764920dcebef23b6aa39d0eeaef066f66bae138b1bb339"
+          },
+          "pointer": "/cases/0"
+        },
+        "root_selection": {
+          "source": {
+            "file": "models/saturday1005-growth-export-acceptance-20261102-v1.json",
+            "bytes": 4460,
+            "sha256": "3069457efb9b9d748553c6ac9d6c504e76572ba8eab4ba27557427275bc60d60"
+          },
+          "pointer": "/cases/1"
+        },
+        "case_specific_predicates": {
+          "M1": false,
+          "M1_primary": false,
+          "M2": false
+        },
+        "shared_study_mechanism_selection": {
+          "source": {
+            "file": "models/saturday1005-growth-export-acceptance-20261102-v1.json",
+            "bytes": 4460,
+            "sha256": "3069457efb9b9d748553c6ac9d6c504e76572ba8eab4ba27557427275bc60d60"
+          },
+          "pointer": "/mechanism"
+        },
+        "preregistration": {
+          "file": "models/saturday1005-growth-export-preregistration-20261102-v1.json",
+          "bytes": 7578,
+          "sha256": "bcc4c98a9275e93cf4127791f776c48557b1139f7620b546ea6a94f75ae81c4d"
+        },
+        "donor_identity": null,
+        "queued_wall_producer": null
+      }
+    },
+    "all_formal_refs_read": [
+      {
+        "file": "models/boss-target-mechanism-extensions-20261102-v1.json",
+        "bytes": 891,
+        "sha256": "41470b5e3a205a7c761e5d4ac82cdb7da339ecb8550dee85c392e265222c728f"
+      },
+      {
+        "file": "models/boss-target-query-index-20261102-v2.json",
+        "bytes": 82500,
+        "sha256": "e0e6c8fde71eb1ebca3a2335f5cdbcc92480cb255355b35298e5fb1641f5632c"
+      },
+      {
+        "file": "models/boss-focus-conditional-ledger-20261102-v3.json",
+        "bytes": 327991,
+        "sha256": "8801a84833b7a7e97c29d4a2e11fd4ceddbf6960edd99313c5979b607faf7dd3"
+      },
+      {
+        "file": "evidence/saturday1005-growth-export-20261102/independent-acceptance.json",
+        "bytes": 19354,
+        "sha256": "627e97ccdee2a72b0e764920dcebef23b6aa39d0eeaef066f66bae138b1bb339"
+      },
+      {
+        "file": "evidence/saturday1005-growth-export-20261102/independent-acceptance.json",
+        "bytes": 19354,
+        "sha256": "627e97ccdee2a72b0e764920dcebef23b6aa39d0eeaef066f66bae138b1bb339"
+      },
+      {
+        "file": "models/reviewed-mechanism-extension-20261102-v1.json",
+        "bytes": 3343,
+        "sha256": "d37270f6bb0a8b2c990638f2383231739c79690a3fcb2a3ad6c10fb5813a59bb"
+      },
+      {
+        "file": "models/boss-target-query-index-20261102-v2.json",
+        "bytes": 82500,
+        "sha256": "e0e6c8fde71eb1ebca3a2335f5cdbcc92480cb255355b35298e5fb1641f5632c"
+      },
+      {
+        "file": "models/boss-focus-conditional-ledger-20261102-v3.json",
+        "bytes": 327991,
+        "sha256": "8801a84833b7a7e97c29d4a2e11fd4ceddbf6960edd99313c5979b607faf7dd3"
+      },
+      {
+        "file": "models/boss-target-query-binding-20261102-v2.json",
+        "bytes": 1052,
+        "sha256": "52dc577719e914247c7f2c97e710a6dfb70a7dcef67e9d10fb1b19b9ae5090c2"
+      },
+      {
+        "file": "models/saturday1005-growth-export-acceptance-20261102-v1.json",
+        "bytes": 4460,
+        "sha256": "3069457efb9b9d748553c6ac9d6c504e76572ba8eab4ba27557427275bc60d60"
+      },
+      {
+        "file": "models/boss-rotation-cli-binding-v8.json",
+        "bytes": 34006,
+        "sha256": "55762f984ec5c497f32623490798658e55b9ea9a09635baa16a73671fdab8800"
+      },
+      {
+        "file": "evidence/saturday1005-growth-export-20261102/independent-acceptance.json",
+        "bytes": 19354,
+        "sha256": "627e97ccdee2a72b0e764920dcebef23b6aa39d0eeaef066f66bae138b1bb339"
+      },
+      {
+        "file": "models/saturday1005-growth-export-preregistration-20261102-v1.json",
+        "bytes": 7578,
+        "sha256": "bcc4c98a9275e93cf4127791f776c48557b1139f7620b546ea6a94f75ae81c4d"
+      },
+      {
+        "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+        "bytes": 31908,
+        "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+      },
+      {
+        "file": "evidence/saturday1005-growth-export-20261102/B1-result.json",
+        "bytes": 95703,
+        "sha256": "f09dd062ff04b89f3de5cb1098f24b0afa192b170c0e0bb0c8d73b81a594b015"
+      },
+      {
+        "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+        "bytes": 31908,
+        "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+      },
+      {
+        "file": "evidence/saturday1005-growth-export-20261102/A-result.json",
+        "bytes": 94404,
+        "sha256": "773a36aef7c6ee4c141dcf1d569c92ac67a78c6f62a4152c4cecd538f5860c06"
+      }
+    ]
+  },
+  "blockers": [],
+  "integration_status": "Pending final integration handoff; old base32 native gate, external trust closure and provider metadata hooks must be independently checked then.",
+  "reader_failures": [
+    {
+      "error": "Canonical root acceptance file absent in formal worktree",
+      "disposition": "Root package handoff explicitly names publication001 candidates; read all5 there and stage only in owned TemporaryDirectory. Not a missing adopted production file and not a native failure."
+    }
+  ],
+  "operations": {
+    "VM": 0,
+    "ELF": 0,
+    "native": 0,
+    "formal_writes": 0,
+    "Git": 0
+  },
+  "counts_unchanged": {
+    "C": "11/125",
+    "formal": 0,
+    "conditional": 14,
+    "total": 14
+  },
+  "not_our_author_22_5_5_7_or_native_peer_counts": true
+}
