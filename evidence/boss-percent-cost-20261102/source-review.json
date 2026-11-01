@@ -1,0 +1,731 @@
+{
+  "kind": "guild1100_percent_cost_countermeasures_source_independent_conclusion",
+  "status": "SOURCE_ONLY_BOUNDED_FEASIBILITY_CLOSED_NO_NEW_TEAM_RECOMMENDATION",
+  "scope": "Frozen original31ee saved ASM and both config manifests; no binary open, VM, native, live/account, formal or Git operation. Existing actual is referenced, never rerun.",
+  "answer": "\u5728\u5df2\u6838\u666e\u901aphase\u8207\u539f\u914d\u7f6e\u4e0b\uff0c\u4e0d\u80fd\u9760\u5171\u4eabNoMagic\u3001NoPassive\u3001Condition\u6216\u7a7a\u5c0d\u4f4dgate\u53ea\u6291\u52367025\u4e26\u4fdd\u75597024\u3002\u5df2\u6301\u6709\u7684\u7d50\u69cb\u6027\u81ea\u4fdd\u4f86\u6e90\u5b58\u5728\uff0c\u4f46\u672a\u5efa\u7acb\u5c0d\u539f\u97d3\u7576\u7684\u5916\u6388\u4fdd\u8b77\uff1b\u4e0d\u8db3\u4ee5\u652f\u6301\u7e7c\u7e8c\u76f2\u52a0\u88dc\u5e2b\u6216\u5ba3\u7a31\u6b63\u56de\u994b\u6210\u529f\u3002",
+  "evidence": {
+    "parent_gate": {
+      "file": "outputs/guild1100-percent-cost-countermeasures-source-peer-20261102/gate-review002.public.json",
+      "bytes": 28094,
+      "sha256": "092187899ddba7a1703d926aac4728daa5e603845b68bb009243c45e20177cd7"
+    },
+    "downstream_child": {
+      "file": "outputs/guild1100-percent-cost-countermeasures-source-peer-20261102/downstream-types/review002.public.json",
+      "bytes": 24610,
+      "sha256": "030efd2c259187a9ea3cc775eb4b77f93ad6bc8d118a3398431aa31286784228"
+    },
+    "child_handoff": {
+      "file": "outputs/guild1100-percent-cost-countermeasures-source-peer-20261102/downstream-types/handoff001.public.json",
+      "bytes": 19541,
+      "sha256": "9d5c89f51104333bbfa297da53cb6dfe7a3a9717e9caf6c255dbd68e0eb752de"
+    },
+    "old_actual_reference_only": {
+      "file": "outputs/guild1100-support-jiaxu-actual-peer-20261101/review002.public.json",
+      "bytes": 7495,
+      "sha256": "7cbf2f6482e85fe02987a9cfd307c33ecbd411b9fc9a7cf91539054fec0dd21d"
+    },
+    "prior_P61_full_source": {
+      "file": "outputs/boss-prototype43-and-HP-prerequisites-independent-20261101/p43-source/heal-boundary001.public.json",
+      "bytes": 8212,
+      "sha256": "b551082da41a278143a06f42bec716b1933754b34d0b9b56ea3a9d14f56d4951"
+    },
+    "auditor": {
+      "file": "outputs/guild1100-percent-cost-countermeasures-source-peer-20261102/freeze_review001.py",
+      "bytes": 14854,
+      "sha256": "058fb915c2bb185aabf5d8a7f3254453f1a007cce1abd7dce6461a731e446cb9"
+    }
+  },
+  "library_epoch": {
+    "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "bytes": 19307264,
+    "binary_read_this_audit": false,
+    "saved_ASM": {
+      "file": "outputs/encounter-native-20261031/library.disassembly.txt",
+      "bytes": 112753150,
+      "sha256": "99eb29c59ac8a70b4ed25d4831f71424bd734311397b0be367794dc2e2f35ccd"
+    }
+  },
+  "boss_source": {
+    "CardID": 585,
+    "source": {
+      "member": "assets/config/CardBaseInfo.xml",
+      "node_path": "/CardRoot[1]/Card[323]"
+    },
+    "all_five_groups_ordered_original_skills": [
+      "7024",
+      "7025",
+      "7027",
+      "2499",
+      "7040",
+      "1003",
+      "7013"
+    ]
+  },
+  "shared_gates": [
+    {
+      "gate": "magic/active classification",
+      "verdict": "Both magic=true from constructor byte+14; both active because isActiveSkill reads prototype+8<200 (12/64). +20 is not the actual active dispatch predicate.",
+      "source": [
+        "9e792c",
+        "9ef0d0",
+        "9e4454",
+        "9e4444"
+      ]
+    },
+    {
+      "gate": "NoMagic type4/+128 or NoMagic2 type15/+180 on king",
+      "verdict": "Positive duration skips both magic active skills; cannot separate. Actual type4 producer and king1003 resistance are source-closed; merely finding type15 class does not prove a held reachable producer.",
+      "source": "9dbf08..38"
+    },
+    {
+      "gate": "NoPassive type8/+148 on king",
+      "verdict": "The dispatcher only applies it to nonmagic active skills, so it does not directly disable either12 or64. It can affect other passive behavior; not a selective7025 silence.",
+      "source": "9dbf3c..74"
+    },
+    {
+      "gate": "king+a4 / whole skill phase skip",
+      "verdict": "Shared gate suppresses both12/64 (onlyP77 is excepted from+a4 active skip); not selective.",
+      "source": "9dbef0..04;9dbbf4"
+    },
+    {
+      "gate": "Condition/ConditionStar/Summon and original RNG/counters",
+      "verdict": "Both raw Condition/ConditionStar/Summon empty. P12 p7=100 and P64 p1=100 follow their own original RNG gates, not a newly available selective control. P64 additionally needs the higher opposite AT for copy; this can fail copy while percent still runs, which is the opposite direction of the requested separation.",
+      "source": "9e797c;9ef120;9e450c"
+    },
+    {
+      "gate": "target absence/position",
+      "verdict": "Old saved selector table f16430=00140b1d closes P12 mode0,count1\u2192findOppositeCard, empty means no target and no random fallback; P64 p4=0 calls the same helper. At unchanged adjacent original field state, removing Han from the opposite slot loses this Han copy as well. A different target/lifecycle intervention was not established.",
+      "source": "a0fa4c;9e7ab8..c0;9ef2f4..308"
+    }
+  ],
+  "resistance_reachability": {
+    "1003_P340": "Original boss585 carries1003. initSkills recognizes340 and writes p1=7000 to owner+1c. beginReceiveAffliction positive+1c tests exact0x138 mask=[3,4,5,8], including ordinary NoMagic4 and NoPassive8. These real producers call beginReceiveAffliction with those types; therefore ordinary silence/passive-disable proposals are rejected by this reachable source guard. This is a precise mask, not every control ever invented.",
+    "7013_P342": "Original7013 ctor writes owner+25 and its lifecycle registers wall-cover trigger17. Its trigger/exec are a separate wall damage route, not evidence of generic silence immunity. Ordinary4/8 rejection above is attributed to1003/+1c, not7013.",
+    "NoMagic2": "Type15 exists and is checked by common magic gate; it is outside the1003 four-bit mask. A real held producer and all its target/condition/resistance gates were not established here. Even if it landed, both7024/7025 would be disabled."
+  },
+  "selected_damage_route": "7025 params[50,0,1,1,0,0,100]: P12 selected p4=1,p5=0 calls receiveDamagePercent(50), not the alternate receiveDivineDamage branch. Recipient +1c>0 is the fixed percentage basis; otherwise maxHP+8c. It is not min(maxHP,+1c). F32 divide/multiply\u2192FCVTZS then BASE9dd05c. Neither selected P12 nor P64 calls target checkCanBeMagic. Normal/magic-specific cap, absorption, dodge and+a8 shield are bypassed by this direct route.",
+  "downstream_types": [
+    {
+      "type": "P340 fixed percentage basis",
+      "reachable": "yes, on skill owner",
+      "held_source_example": {
+        "alias": "card115",
+        "CardID": 58,
+        "skill_id": 2779,
+        "p1": 1
+      },
+      "limit": "Ten owned original instances carryP340. At unchanged50% and basis1, source request truncates0. This is self protection/alternative receiver source, not a team aura or transfer to Han, nor a tested team recommendation."
+    },
+    {
+      "type": "P77 positive owner+a4",
+      "reachable": "BASE returns-1 before HPwrite",
+      "limit": "Only owner in checked full exec. Same owner+a4 also pauses all ordinary active exceptP77, including2971/P85; king copy gate is on the king, not on Han. No externally granted originalHan path established."
+    },
+    {
+      "type": "P338 fake death / owner lethal retention",
+      "reachable": "common BASE lethal path",
+      "limit": "Charge/NoPassive conditions; immediateHP1 is separate from queued receiveHeal(desiredHP-currentHP). Wound/cap and unreviewed lifetime matter. Does not grant to originalHan."
+    },
+    {
+      "type": "P202 revive",
+      "reachable": "post-death onDied, not prevention",
+      "limit": "Owner must satisfy original gates; revives to hand/deck, resets base attributes and temporaryAT. Does not promise immediatefieldD2 or retained stolenAT/maxHP."
+    },
+    {
+      "type": "P50/P51/P61 true currentHP recovery; P52 proportional selfheal",
+      "reachable": "receiveHeal can restore before fatal hit",
+      "limit": "Recipient must be alive, legally selected and reached before7025; wound/cap apply. P50/51/61 selected forms use healerAT; P52 selected form uses ownmaxHP and remains owner only. P54 dispel is not currentHP recovery."
+    },
+    {
+      "type": "type20 calcDamage insertion",
+      "reachable": "existingP238 is NULL-disabled in this path",
+      "limit": "Do not name it percent protection. receiveDamagePercent passesNULL; P238 onTrigger clears enabled. Its nonNULL calcDamage increases damage; no owned original338 birth hit."
+    }
+  ],
+  "existing_actual_cost_context": {
+    "status": "Prior frozen result, no new actual run; arithmetic context only, not a new counterfactual battle.",
+    "original_Han_maxHP": 7950,
+    "two_percent_requests": [
+      3975,
+      3975
+    ],
+    "sum_percent_requests": 7950,
+    "other_original_HP_requests": [
+      1500,
+      1511,
+      1250
+    ],
+    "actual_currentHP_heal_to_Han": 636,
+    "same_trace_final_storedHP": -3625,
+    "meaning": "For this even7950 max, the two unchanged half-max requests consume the entiremax before other attrition. Raisingmax alone does not create an independent sustainable supply. The prior636 is calculated per recipient from casterJiaXu totalAT455 with600+8%, not recipientHanAT; no direct growth link to Han steal is present. This does not assert JiaXuAT is eternally fixed or predict a new lineup."
+  },
+  "decision": "\u53ef\u7d50\u675f\u76ee\u524d\u300c\u539fHan\uff0b\u76f2\u52a0\u88dc\u5e2b\u300d\u7684\u53ef\u884c\u6027\u7dda\u3002\u5c11\u91cfP340/P52\u7b49\u4f86\u6e90\u986f\u793a\u53e6\u7a2e\u6301\u6709\u8005\u81ea\u4fdd\u7d50\u69cb\uff0c\u4f46\u82e5\u7814\u7a76\u66ff\u63db\u627f\u53d7\u8005\u3001\u6388\u6280\u6216\u914d\u88dd\uff0c\u9808\u5148\u5efa\u7acb\u65b0\u7684\u5168\u5361/\u5408\u6cd5target/\u6642\u5e8f\u554f\u984c\uff1b\u672c\u6536\u64da\u4e0d\u63d0\u51fa\u6216\u6388\u6b0a\u65b0\u5834\u3001\u4e0d\u505a\u50b7\u5bb3\u63a8\u85a6\u3002",
+  "unknowns": [
+    "Unreviewed real type15 producer and gates",
+    "Unreviewed skill-grant/equipment changes transferring protection to originalHan",
+    "New team timing, position, RNG and whole-card side effects",
+    "Unhooked wound, a17, selector/internalwrites; source contracts are not direct observations",
+    "Server/live outcome and sustained feedback"
+  ],
+  "QA": {
+    "parent_source_predicates": 156,
+    "child_source_predicates": 182,
+    "child_50_full_extract_pins_fresh_rechecked_separate": true,
+    "final_local_checks": [
+      {
+        "id": "parent156_no_failed_source_predicates",
+        "pass": true
+      },
+      {
+        "id": "child182_no_failed_source_predicates",
+        "pass": true
+      },
+      {
+        "id": "child_active_review_frozen_exact",
+        "pass": true
+      },
+      {
+        "id": "child_handoff_frozen_exact",
+        "pass": true
+      },
+      {
+        "id": "boss585_Skills_1_original_seven",
+        "pass": true
+      },
+      {
+        "id": "boss585_Skills_2_original_seven",
+        "pass": true
+      },
+      {
+        "id": "boss585_Skills_3_original_seven",
+        "pass": true
+      },
+      {
+        "id": "boss585_Skills_4_original_seven",
+        "pass": true
+      },
+      {
+        "id": "boss585_Skills_5_original_seven",
+        "pass": true
+      },
+      {
+        "id": "7024_both_manifest_raw_attributes_equal",
+        "pass": true
+      },
+      {
+        "id": "7024_both_manifest_params_equal",
+        "pass": true
+      },
+      {
+        "id": "7025_both_manifest_raw_attributes_equal",
+        "pass": true
+      },
+      {
+        "id": "7025_both_manifest_params_equal",
+        "pass": true
+      },
+      {
+        "id": "1003_both_manifest_raw_attributes_equal",
+        "pass": true
+      },
+      {
+        "id": "1003_both_manifest_params_equal",
+        "pass": true
+      },
+      {
+        "id": "7013_both_manifest_raw_attributes_equal",
+        "pass": true
+      },
+      {
+        "id": "7013_both_manifest_params_equal",
+        "pass": true
+      },
+      {
+        "id": "original7950_endpoint_balance",
+        "pass": true
+      },
+      {
+        "id": "no_transfer_claim_on_originalHan",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_audit_gate001.py",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_audit_gate002.py",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_freeze_review001.py",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-attempt001.failure.public.json",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-review002.public.json",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source-index001.public.json",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source-index002.public.json",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source-index003.public.json",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/extract_source001.py",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/extract_source002.py",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/extract_source003.py",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/freeze_handoff001.py",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/handoff001.public.json",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/inventory001.public.json",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/inventory001.py",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/reader-failure001.public.json",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/README.md",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/review001.public.json",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/review001.py",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/review002.public.json",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/review002.py",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9d8aec002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9d8c38002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9daba8002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9db1b4002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9db384002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9db3b4002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9db3bc002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9dba38002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9dc2e8003.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9dca5c002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9dcd08001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9dd05c001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9dd1b8001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9dd2b0001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9dd38c001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9dd3a8001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9dd454001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9dd684001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9dd7b4001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9dd810002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9dda2c001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9ddc20001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9de29c002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9de5dc001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9de9c0002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9deda4002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9eaea8003.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9eb318003.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9eba58003.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9ec484003.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9f2724003.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9f2778003.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9f9a50001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9f9acc001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9f9d5c001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9faf50001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9fb2f0001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9fcdd4001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9fdccc002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9fdd4c002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9fdd58002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-9fde60002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-a024b4001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-a02904001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-a03980001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-a03a90001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-a03d14001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-a03eac002.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-a0ac08001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-a0ada4001.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-index001.public.json",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-index002.public.json",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_downstream-types/source-index003.public.json",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9d171c.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9d1e64.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9d1e84.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9d1eb4.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9d1ed4.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9d1f2c.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9d1f4c.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9daba8.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9db1b4.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9db384.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9dbbf4.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9dbe8c.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9dd05c.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9dd1b8.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9dd810.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9de9e0.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9e1b20.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9e3764.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9e4444.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9e4454.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9e450c.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9e6b5c.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9e792c.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9e797c.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9ef0d0.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9ef120.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/9f0a6c.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/a03eac.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/a04514.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/a04594.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/a04850.txt",
+        "pass": true
+      },
+      {
+        "id": "artifact_under256KiB_gate-source/a0fa4c.txt",
+        "pass": true
+      }
+    ],
+    "failures": [],
+    "interpretation": "Finite saved-source/data assertions, not native tests or full-family acceptance. Child asserts177 oldpasses retained,1 locator corrected,4 phasechecks added."
+  },
+  "preserved_history": {
+    "parent_first_auditor_schema_failure": {
+      "file": "outputs/guild1100-percent-cost-countermeasures-source-peer-20261102/gate-attempt001.failure.public.json",
+      "bytes": 409,
+      "sha256": "acedacc1c27126ca6b315c6a747ed6d0c987a48600f8031595827c91ee097e0f"
+    },
+    "parent_original_program": {
+      "file": "outputs/guild1100-percent-cost-countermeasures-source-peer-20261102/audit_gate001.py",
+      "bytes": 8882,
+      "sha256": "65d4446ee902eb06624beacda9da3b4ced58d29a1d87eff186959edb4574f5dc"
+    },
+    "child_prior_locator_failure": {
+      "file": "outputs/guild1100-percent-cost-countermeasures-source-peer-20261102/downstream-types/review001.public.json",
+      "bytes": 22398,
+      "sha256": "dedbd5e31f678ca8ec3fdda2cfeb1d91f35060750c784b6ddd7ca5be3f1501d9"
+    },
+    "no_frozen_source_rewrite": true
+  },
+  "boundary": {
+    "C11_125_unchanged": true,
+    "AH_unchanged": true,
+    "new_native_VM_ELF_live_formal_Git": 0,
+    "direct_team_recommendation": false,
+    "native_authorization": false,
+    "success_guarantee": false,
+    "formal_focus_inputs": {
+      "accepted": 0,
+      "total": 14,
+      "unchanged": true
+    },
+    "conditional_focus_targets": {
+      "available": 3,
+      "total": 14,
+      "unchanged": true
+    }
+  },
+  "metadata_successor": {
+    "reason": "Disambiguate formal focus acceptance0/14 from conditionally simulatable focus targets3/14.",
+    "source_semantics_and_original_QA_rerun": false,
+    "predecessor": {
+      "file": "outputs/guild1100-percent-cost-countermeasures-source-peer-20261102/review001.public.json",
+      "bytes": 24739,
+      "sha256": "35f68936d83499e6944a3b934f6ee2ad95257c2710ca7a0336d238ebefcca859"
+    },
+    "writer": {
+      "file": "outputs/guild1100-percent-cost-countermeasures-source-peer-20261102/freeze_review002.py",
+      "bytes": 5821,
+      "sha256": "9de81f75d66e203e314d444dc2d03a839061ce8f192dffd51c7674be4dbad8b2"
+    },
+    "original_values_policy": "All original values outside boundary are exact, including answer, decision, selected route, actual numbers, source refs and all original predicate outcomes. JSON escapes are serialization only.",
+    "old_gate_receipt_labels": "Historical gate-review002 remaining_acceptance inputs=3 means conditional availability; conditional_inputs=0 was an ambiguous label for formal acceptance. Original receipt remains unchanged; use the explicit boundary fields above."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "kind": "independent_reader_predicate_correction_only",
+  "prior_preserved": {
+    "file": "outputs/guild1100-percent-cost-countermeasures-source-independent-20261102/checks001.public.json",
+    "bytes": 70848,
+    "sha256": "6f4153227b89e94f572dd63e04e630a0bd86b2abd46dbcda3a70997d4cccf1e9"
+  },
+  "checks": [
+    {
+      "check": "metadata_successor_original_values_except_boundary_exact",
+      "pass": true,
+      "added_metadata": {
+        "reason": "Disambiguate formal focus acceptance0/14 from conditionally simulatable focus targets3/14.",
+        "source_semantics_and_original_QA_rerun": false,
+        "predecessor": {
+          "file": "outputs/guild1100-percent-cost-countermeasures-source-peer-20261102/review001.public.json",
+          "bytes": 24739,
+          "sha256": "35f68936d83499e6944a3b934f6ee2ad95257c2710ca7a0336d238ebefcca859"
+        },
+        "writer": {
+          "file": "outputs/guild1100-percent-cost-countermeasures-source-peer-20261102/freeze_review002.py",
+          "bytes": 5821,
+          "sha256": "9de81f75d66e203e314d444dc2d03a839061ce8f192dffd51c7674be4dbad8b2"
+        },
+        "original_values_policy": "All original values outside boundary are exact, including answer, decision, selected route, actual numbers, source refs and all original predicate outcomes. JSON escapes are serialization only.",
+        "old_gate_receipt_labels": "Historical gate-review002 remaining_acceptance inputs=3 means conditional availability; conditional_inputs=0 was an ambiguous label for formal acceptance. Original receipt remains unchanged; use the explicit boundary fields above."
+      }
+    },
+    {
+      "check": "boss585_allfive_child_vectors_exact",
+      "pass": true,
+      "vectors": [
+        [
+          "7024",
+          "7025",
+          "7027",
+          "2499",
+          "7040",
+          "1003",
+          "7013"
+        ],
+        [
+          "7024",
+          "7025",
+          "7027",
+          "2499",
+          "7040",
+          "1003",
+          "7013"
+        ],
+        [
+          "7024",
+          "7025",
+          "7027",
+          "2499",
+          "7040",
+          "1003",
+          "7013"
+        ],
+        [
+          "7024",
+          "7025",
+          "7027",
+          "2499",
+          "7040",
+          "1003",
+          "7013"
+        ],
+        [
+          "7024",
+          "7025",
+          "7027",
+          "2499",
+          "7040",
+          "1003",
+          "7013"
+        ]
+      ]
+    }
+  ],
+  "failures": [],
+  "corrections": [
+    {
+      "prior_failed_check": "metadata_successor_only_boundary",
+      "cause": "Reviewer predicate failed to allow declared added metadata_successor field. Original values outside boundary are exact."
+    },
+    {
+      "prior_failed_check": "boss585_allfive_vectors_exact",
+      "cause": "Reviewer selected first ID585 element (a Skill reference), then looked for attributes. Original Card585 uses child Skills_N/Skill vectors."
+    }
+  ],
+  "all_other203_prior_checks_retained_not_rerun": true,
+  "new_native_VM_ELF_formal_Git": 0
+}
