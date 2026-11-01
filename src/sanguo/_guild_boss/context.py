@@ -53,7 +53,27 @@ models/guild-boss1101-enemy-index-20261101.json
 models/guild-boss1101-recorded-inputs-20261101.json
 models/guild-boss1101-scenario-example-v1.json
 models/guild-boss1101-recorded-scenario-v1.json
-models/guild-boss1101-score-hypotheses-v1.json'''.splitlines())
+models/guild-boss1101-score-hypotheses-v1.json
+models/boss-rotation-cli-binding-v7.json
+src/sanguo/_guild_boss/targets.py
+models/boss-rotation-enemy-inputs-20261102-v2.json
+models/boss-rotation-source-refs-20261102-v2.json
+src/sanguo/query.py
+src/sanguo/target_query.py
+models/boss-target-query-index-20261102-v1.json
+models/boss-target-query-binding-20261102-v1.json
+models/boss-rotation-special1000-scenario-20261102-v2.json
+models/boss-rotation-special1001-scenario-20261102-v2.json
+models/boss-rotation-special1002-scenario-20261102-v2.json
+models/boss-rotation-special1003-scenario-20261102-v2.json
+models/boss-rotation-special1004-scenario-20261102-v2.json
+models/boss-rotation-special1005-scenario-20261102-v2.json
+models/boss-rotation-special1010-scenario-20261102-v2.json
+models/boss-rotation-special1011-scenario-20261102-v2.json
+models/boss-rotation-special1012-scenario-20261102-v2.json
+models/boss-rotation-special1013-scenario-20261102-v2.json
+models/boss-rotation-special1014-scenario-20261102-v2.json
+models/boss-focus-conditional-ledger-20261102-v2.json'''.splitlines())
 
 
 def logical(name):

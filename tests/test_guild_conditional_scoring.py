@@ -13,7 +13,9 @@ sys.dont_write_bytecode=True
 ROOT=next(p for p in Path(__file__).resolve().parents if(p/'pyproject.toml').is_file()and(p/'src/sanguo').is_dir())
 CAND=Path(__file__).resolve().parents[1]
 if not(CAND/'src/sanguo/_guild_boss/scoring.py').is_file():CAND=ROOT
-spec=importlib.util.spec_from_file_location('_pure_conditional_scoring_candidate',CAND/'src/sanguo/_guild_boss/scoring.py')
+sys.path.insert(0,str(CAND/'src'))
+# Preserve the isolated scoring module while resolving its pure registry dependency.
+spec=importlib.util.spec_from_file_location('sanguo._guild_boss._pure_conditional_scoring_candidate',CAND/'src/sanguo/_guild_boss/scoring.py')
 s=importlib.util.module_from_spec(spec);spec.loader.exec_module(s)
 
 def read(path):return json.loads(Path(path).read_bytes())

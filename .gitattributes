@@ -250,3 +250,13 @@ docs/changelog/*.md text eol=lf
 evidence/boss-doc-dashboard-*.json -text whitespace=cr-at-eol
 evidence/boss-doc-dashboard-*.md -text whitespace=cr-at-eol
 data/README.md text eol=lf
+
+# Source-bound target query files retain the exact reviewed Windows bytes.
+src/sanguo/query.py -text whitespace=cr-at-eol
+models/boss-target-query-*.json -text whitespace=cr-at-eol
+models/boss-focus-conditional-ledger-20261102-*.json -text whitespace=cr-at-eol
+models/boss-rotation-*-20261102-v2.json -text whitespace=cr-at-eol
+models/boss-rotation-cli-binding-v7.json -text whitespace=cr-at-eol
+evidence/boss-target-v7-20261102/** -text whitespace=cr-at-eol
+evidence/boss-target-v7-*.json -text whitespace=cr-at-eol
+docs/boss-target-query.md text eol=lf

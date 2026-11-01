@@ -5,6 +5,7 @@ Every number says which known quantity is being hypothetically used as score bas
 """
 from copy import deepcopy
 from fractions import Fraction
+from .targets import target_tuple
 from hashlib import sha256
 import json
 import math
@@ -27,9 +28,7 @@ def rotation_request(request):
     """Validate the isolated unbonused policy; never infer another boss's bonus."""
     if type(request)is not dict or request.get('kind')!=ROTATION_REQUEST:return False
     need(request.get('rotation_score_policy')==ROTATION_POLICY,'explicit_rotation_unbonused_score_policy')
-    need(type(request.get('resource'))is str and type(request.get('config_id'))is int and
-         (request['resource'],request['config_id'])in {('GuildBossLevelInfo',1100),('SpecialBossLevelInfo',1015)},
-         'supported_BossRotation_score_scope')
+    target_tuple(request.get('resource'),request.get('config_id'),'supported_BossRotation_score_scope')
     return True
 
 def need(ok,code):

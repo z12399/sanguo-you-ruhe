@@ -1,0 +1,100 @@
+{
+  "kind": "independent_runtime_code_final_handoff",
+  "status": "PASS_BOUNDED_CODE_REVIEW_P2_RESOLVED",
+  "active_author_handoff": {
+    "file": "outputs/boss-target-batch-runtime-candidate-author-20261102/handoff002.public.json",
+    "bytes": 2607,
+    "sha256": "a8c5ff6646e898eb411234f90d7b9a86a9496256e3584ea80325638c35b12189"
+  },
+  "active_payload": {
+    "file": "outputs/boss-target-batch-runtime-candidate-author-20261102/file-map004.public.json",
+    "bytes": 9610,
+    "sha256": "2f456ea4ba31cd241fdea565391df608ce146ebbe4c0ee427a54ae736e7cd7cf"
+  },
+  "active_revised_test": {
+    "file": "outputs/boss-target-batch-runtime-candidate-author-20261102/files004/tests/test_boss_rotation_batch.py",
+    "bytes": 11485,
+    "sha256": "06c2dc579660434dfdaaa16114d0f33d668eb7a02c735cf5b36c5b259005ed6f"
+  },
+  "author_narrow_diff": {
+    "file": "outputs/boss-target-batch-runtime-candidate-author-20261102/test-isolation004.patch",
+    "bytes": 2726,
+    "sha256": "4c020cc0bc3d9ec1307ce843647bd8bebdb1160a5a9d834e4b1ea910c22686d9"
+  },
+  "author_single_test_receipt": {
+    "file": "outputs/boss-target-batch-runtime-candidate-author-20261102/host-test004.public.json",
+    "bytes": 1510,
+    "sha256": "180416f0809cde8f9bf6c6eb4ea60ade2b0eb570e8a6d6ced6fdba7de64a4c47"
+  },
+  "independent_final_review": {
+    "file": "outputs/boss-target-runtime-code-independent-20261102/review002.md",
+    "bytes": 2264,
+    "sha256": "7052c2a0a1f21bf77718e2d058d165ea78669c438536e54e0cf43a60d98b9fd1"
+  },
+  "independent_successor_checks": {
+    "file": "outputs/boss-target-runtime-code-independent-20261102/checks002.public.json",
+    "bytes": 7406,
+    "sha256": "8356c600d9e554d3be0bb580c0930be26954425385eb97385b1f327b7cbcd327"
+  },
+  "independent_successor_probe": {
+    "file": "outputs/boss-target-runtime-code-independent-20261102/audit002.py",
+    "bytes": 4475,
+    "sha256": "624dac0454f9d6672680a4e0e84616b3ea42aab81bd0b4f74b6b569d2d7455b4"
+  },
+  "preserved_prior_review": {
+    "file": "outputs/boss-target-runtime-code-independent-20261102/review001.md",
+    "bytes": 3201,
+    "sha256": "6fce612b695bcf69748da9d406be518cc6d3540866e0570e0f54bff775549bd9"
+  },
+  "preserved_prior_checks": {
+    "file": "outputs/boss-target-runtime-code-independent-20261102/checks001.public.json",
+    "bytes": 7810,
+    "sha256": "df1bbc14aae435c3603859e9893118b058d3940d261380e5f80201eacb7a607b"
+  },
+  "preserved_prior_probe": {
+    "file": "outputs/boss-target-runtime-code-independent-20261102/audit001.py",
+    "bytes": 6483,
+    "sha256": "7d4557044e151c574d4abbe7ca323c5904d09cdca27cd4013bc9ed662f2e8996"
+  },
+  "independent_counts": {
+    "prior_selected_checks": 46,
+    "prior_failures": 0,
+    "successor_checks": 42,
+    "successor_failures": 0,
+    "single_revised_test_executed": 1,
+    "prior46_not_rerun": true,
+    "author_other34_not_rerun": true,
+    "prior394_not_rerun": true
+  },
+  "p2": {
+    "status": "resolved",
+    "original": "Adopted files003 test would temporarily overwrite canonical pinned dependency index.",
+    "resolution": "files004 copies 22 real inputs to TemporaryDirectory and redirects data roots only; actual source gate remains in use.",
+    "independent_execution": "Single revised test passed under denial of every write outside this review directory.",
+    "recorded_write_events": 23,
+    "outside_review_write_events": 0
+  },
+  "unchanged_reviewed_scope": {
+    "other19_adoptable_files_exact003": true,
+    "exact_enemy_and_dependency_epoch_pins": true,
+    "attribution_allowlist_and_source_derived_requirements": true,
+    "shared13_target_registry_strict_tuple_types": true,
+    "primary1003_1013_index1_and_unique_stable_identity": true,
+    "scoring_report_use_shared_table": true,
+    "legacy_three_complete_request_dicts_and_canonical_hashes_equal": true
+  },
+  "nonblocking_test_gaps": [
+    "No independent enemy-index byte-tamper negative test was added.",
+    "Per-field new-target route/producer/mode negative cases are not claimed as executed."
+  ],
+  "root_remaining": "Root owns final epoch/default/OWNED/query integration and normal source-binding checks; prior v6 gate refusal was not bypassed.",
+  "claim_boundaries": {
+    "candidate_prepared_only": true,
+    "source_to_server_acceptance": "unknown",
+    "formal_target_acceptance": "0/14",
+    "conditional_target_coverage": "3/14",
+    "new_native_VM_ELF_live_network_formal_Git": 0,
+    "no_unresolved_code_blocker_in_reviewed_scope": true
+  },
+  "stop_after_handoff": true
+}

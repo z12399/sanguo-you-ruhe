@@ -1,0 +1,100 @@
+{
+  "kind": "independent_target_query_code_review_initial",
+  "status": "TWO_P2_SEMANTIC_GUARD_FINDINGS_AWAIT_NARROW_SUCCESSOR",
+  "role": "Independent source/code review, not the query author. Runtime overlay author role disclosed; no query implementation authored here.",
+  "reviewed_handoff": {
+    "file": "outputs/boss-target-query-candidate-author-20261102/handoff001.public.json",
+    "bytes": 7005,
+    "sha256": "5010fa89aa87a79e97e3a0b028d0feac0a8e9c1e3f7f07c888101c72987eb640"
+  },
+  "reviewed_files": [
+    {
+      "destination": "src/sanguo/query.py",
+      "file": "outputs/boss-target-query-candidate-author-20261102/candidate/src/sanguo/query.py",
+      "bytes": 3021,
+      "sha256": "635f8d99b08dfe6e2c9e844c5f67b3555752621fe4c67af4413e1c0b933aad5a"
+    },
+    {
+      "destination": "src/sanguo/target_query.py",
+      "file": "outputs/boss-target-query-candidate-author-20261102/candidate/src/sanguo/target_query.py",
+      "bytes": 18314,
+      "sha256": "485f1bdd313ad7d9ba3c1e67b20e1f51bef9ca7b61ead34634bf7a770b468a1f"
+    },
+    {
+      "destination": "models/boss-target-query-index-20261102-v1.json",
+      "file": "outputs/boss-target-query-candidate-author-20261102/candidate/models/boss-target-query-index-20261102-v1.json",
+      "bytes": 40784,
+      "sha256": "af63e3cfb74deb5ecea30fdc872b31f02e8902efc51c6aca6e64fe549290fa14"
+    },
+    {
+      "destination": "models/boss-target-query-binding-20261102-v1.json",
+      "file": "outputs/boss-target-query-candidate-author-20261102/candidate/models/boss-target-query-binding-20261102-v1.json",
+      "bytes": 1329,
+      "sha256": "1d6fe9b47e0c4c7e1060984b7b3a5395bbeafc37705bfbb23cadd6a864474361"
+    }
+  ],
+  "generator": {
+    "file": "outputs/boss-target-query-candidate-author-20261102/build_candidate001.py",
+    "bytes": 12936,
+    "sha256": "7b0753102cf2de1800340f6e20a30f33a1905fc91f6f21552672482b3024062e"
+  },
+  "independent_probes": {
+    "file": "outputs/boss-target-query-code-independent-20261102/probe001.public.json",
+    "bytes": 7243,
+    "sha256": "f8c565cc57569fc4e2ca917f12b0cc5fd5ce7e0ae0719783c7a20f5e28294c03"
+  },
+  "probe_source": {
+    "file": "outputs/boss-target-query-code-independent-20261102/probe001.py",
+    "bytes": 9520,
+    "sha256": "213dd71af1d075d45abc1d9274c42312a0305e123266da777553322a78349869"
+  },
+  "findings": [
+    {
+      "id": "P2-profile-ledger-pair",
+      "file": "src/sanguo/target_query.py",
+      "line": 102,
+      "trigger": "A scratch index with the two profile manifest SourceRefs swapped and the index normally re-pinned is accepted.",
+      "observed": "Querying the runtime manifest path now reports source_profile=packaged and selected_profile_has_reviewed_case=true; runtime cases become applicable to the packaged-labelled profile.",
+      "cause": "Profile labels are enum-checked and SourceRefs hash-verified, but the label-to-ref mapping is not compared with ledger.source_pins.packaged_manifest/runtime_candidate_manifest.",
+      "repair": "Require the exact profile-to-SourceRef pairing declared by the pinned ledger, including file/bytes/sha256. Preserve both original profile identities."
+    },
+    {
+      "id": "P2-partial-as-six",
+      "file": "src/sanguo/target_query.py",
+      "line": 124,
+      "trigger": "A scratch index changes only guild1100-attack-pair.comparison_scope to complete_six_card_comparison and normally re-pins the index.",
+      "observed": "Provider accepts and returns complete_six_card_comparison with lineup [card76,card54].",
+      "cause": "comparison_scope is checked only against an enum; the extracted lineup and case kind/status are not checked against that scope.",
+      "repair": "At minimum require complete_six_card_comparison to extract exactly six unique real lineup identifiers. Check source/prepared/recorded/partial scope against the declared kind/status without promoting unexecuted cases."
+    }
+  ],
+  "interpretation": "These are semantic validation gaps for a newly built/rebound index, not a bypass of a pre-existing immutable binding. The pristine active003 index has correct profile mappings and correct partial/full labels. No original hash gate was mocked or altered.",
+  "confirmed": [
+    "Active quantity successor uses exact known_settled_candidate source pointers and explicit Unknown/null for source/prepared; net pointer relabel is rejected.",
+    "Strict three-key SourceRef, bound byte/hash checks, canonical target IDs and --star negative gates work in independent probes.",
+    "Pristine 14 unique targets, 0 formal, 3 conditional; current source-only cases do not increase counts.",
+    "Real CSV adapter preserves all41 points and endpoints370558/385004/379810 without deriving damage from net or gross.",
+    "Three independent CLI old-kind comparisons (ui_round/rule/prototype) equal the unchanged ApplicationQuery answers; author historical nine-kind tests were source-reviewed, not claimed as our executions.",
+    "Provider logical sources are restricted to formal src/models/evidence/data and nested historical outputs refs are not recursively followed.",
+    "Current entrypoint stores only a model path plus exact pinned service source; it does not read/hash the current v7 binding blob. Actual final root v7/prepared map remains integration-pending.",
+    "The old ApplicationQuery eight implementation files and old binding are unchanged; provider validates their exact set and hashes.",
+    "Author tamper tests write copied TemporaryDirectory fixtures; no counterpart of the former runtime test canonical-model mutation was found."
+  ],
+  "test_scope": {
+    "self_written_narrow_probes": 12,
+    "passed": 10,
+    "expected_rejections_missing": 2,
+    "author19_full_suite_rerun": false,
+    "canonical_source_writes": 0,
+    "hash_source_gates_mocked": false,
+    "temporary_fixture_roots_removed": true
+  },
+  "boundaries": {
+    "formal_focus_inputs": "0/14",
+    "conditional_focus_targets": "3/14",
+    "C": "11/125",
+    "A_H": "0/8",
+    "new_VM_ELF_native_formal_Git": 0
+  },
+  "next": "Author preserve current freeze and produce a narrow source/test/binding successor; independent review reruns only changed guards, then root assembles final prepared index and v7 closure."
+}

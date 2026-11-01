@@ -7,7 +7,7 @@
 | 門檻 | 整體已過／總數 | 已完成的可核對子域 | 還差什麼才能通過 |
 | --- | ---: | --- | --- |
 | A：來源與目錄 | 0／1 | 兩份52表已索引；快取477張Card、4333原始Skill列／4332唯一ID；已載Card／Skill選定欄位全量吻合 | 完整引用閉包、非戰鬥／占位分類、跨表及伺服器來源範圍仍須總驗收；原始目錄數不是語義完成數 |
-| B/H條件後端／正常CLI | **條件可模擬3／14** | 1101既存正常入口；[1100／1015](boss-rotation-offline.md)各1main＋完整coldCP、D(t)／有限估分／假設與獨立審核 | 只對固定完整情境成立；其餘11個焦點目標、338任意組合與實服合法性未驗，不取代下列正式0／14 |
+| B/H條件後端／正常CLI | **條件可模擬3／14** | 1101既存正常入口；[1100／1015](boss-rotation-offline.md)各1main＋完整coldCP、D(t)／有限估分／假設與獨立審核；[新增11個情境／target入口](boss-target-query.md)已正常check，僅prepared、不加分 | 新11尚無原生main＋完整coldCP接受；338任意組合與實服合法性未驗，不取代下列正式0／14 |
 | D/H今日原王HP量測 | **1個情境／2個來源版本** | [逐API與全部HP寫入](guild-boss1101-primary-hp-measurement.md)的186筆＝385004，main／coldCP與原語義全bytes相同；setup、host通知、commit及終局身分已核 | 限原王正生命／單調扣血範圍；回血、修正、重入、未知writer及其他情境須另驗。不是server gross或整體D／H通過 |
 | B焦點：魔王／軍團邪神輸入 | **0／14** | 一般魔王來源0／12、UI軍團邪神0／2；兩配置來源分類及唯讀快取已保存 | 最終敵Card／覆寫／實際回合／特殊卡／召喚需按事前規則對真來源接受；群推廣另0／14，與歷史20分母分開 |
 | G焦點：傷害→積分 | **Unknown／未定分母** | 既有魔王對照及[軍團邪神唯一訓練實測](guild-boss-live-training-result.md)：個人+2116／共享淨減144051，與3%文字分列 | 必須實測原傷害、UI／server積分與結算，不能以傷害直接代積分 |
@@ -21,23 +21,23 @@
 
 ### 14焦點目標的條件可模擬狀態
 
-**條件可模擬3／14；正式輸入閉合0／14**。每個目標只計一個已固定情境，必須正常CLI完整main＋coldCP、曲線／估分／假設與獨立審核通過；XML、草稿、constructor或舊benchmark不加分。[機器台帳](../models/boss-focus-conditional-ledger-20261101-v1.json)逐欄保留兩版XML、SpecialSex／Card／Force、來源與缺口；各版本同ID未必同敵人。
+**條件可模擬3／14；正式輸入閉合0／14**。每個目標只計一個已固定情境，必須正常CLI完整main＋coldCP、曲線／估分／假設與獨立審核通過；XML、草稿、constructor或舊benchmark不加分。[現行機器台帳v2](../models/boss-focus-conditional-ledger-20261102-v2.json)逐欄保留兩版XML、SpecialSex／Card／Force、來源與待驗收分組；[v1歷史原件](../models/boss-focus-conditional-ledger-20261101-v1.json)保留先前缺口。各版本同ID未必同敵人。
 
 | 資源／ID | 原包名稱／快取名稱 | 條件可模擬 | 尚缺的條件輸入／驗收 |
 | --- | --- | ---: | --- |
 | GuildBossLevelInfo／1100 | 董白 | 1 | 指定情境已通；實服覆寫與server積分仍待校準 |
 | GuildBossLevelInfo／1101 | 张辽 | 1 | 指定情境已通；實服覆寫與server積分仍待校準 |
-| SpecialBossLevelInfo／1000 | 魔\*诸葛果  | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
-| SpecialBossLevelInfo／1001 | 魔\*王平／魔\*许褚 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
-| SpecialBossLevelInfo／1002 | 魔\*花曼 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
-| SpecialBossLevelInfo／1003 | 魔\*辛宪英／魔\*陆逊 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
-| SpecialBossLevelInfo／1004 | 魔\*法正／魔\*孙坚 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
-| SpecialBossLevelInfo／1005 | 魔\*曹植 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
-| SpecialBossLevelInfo／1010 | 魔\*诸葛果 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
-| SpecialBossLevelInfo／1011 | 魔\*王平／魔\*许褚 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
-| SpecialBossLevelInfo／1012 | 魔\*花曼 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
-| SpecialBossLevelInfo／1013 | 魔\*辛宪英／魔\*陆逊 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
-| SpecialBossLevelInfo／1014 | 魔\*法正／魔\*孙坚 | 0 | 完整Card14／BP／tuple／limit／RNG及控制情境、正常CLI目標、main＋coldCP |
+| SpecialBossLevelInfo／1000 | 魔\*诸葛果  | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1001 | 魔\*王平／魔\*许褚 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1002 | 魔\*花曼 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1003 | 魔\*辛宪英／魔\*陆逊 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1004 | 魔\*法正／魔\*孙坚 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1005 | 魔\*曹植 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1010 | 魔\*诸葛果 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1011 | 魔\*王平／魔\*许褚 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1012 | 魔\*花曼 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1013 | 魔\*辛宪英／魔\*陆逊 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
+| SpecialBossLevelInfo／1014 | 魔\*法正／魔\*孙坚 | 0 | 明示假設情境與正常CLI check已通；待原生main＋完整coldCP／獨審，實服覆寫與積分未校準 |
 | SpecialBossLevelInfo／1015 | 魔\*曹植 | 1 | 指定情境已通；實服覆寫與server積分仍待校準 |
 
 另6個GuildInstance保持獨立，不進14分母。兩新例80上限是情境輸入，不保證UI40；1015是mode7試打標籤，正式mode6未混用。新Begin依#9停在既有設計，沒有實作或新實戰。
@@ -55,7 +55,7 @@ B採用[可觀測黑箱終點](native-encounter-blackbox.md)：固定來源／�
 
 ## 目前排序與機制線止損
 
-依最新審查#10，先批次處理SpecialBoss 1000–1005、1010–1014的共用輸入缺口，週六相關目標優先，再將14目標台帳、情境、已有傷害曲線與假設接入統一target查詢。一般關卡與地牢新工作維持暫緩。新增候選或來源檢查不增加條件可模擬分子；須完成指定情境的原生main與完整coldCP並審核後另計。
+依最新審查#10，SpecialBoss 1000–1005、1010–1014的11個明示假設情境已通過正常CLI輸入檢查，[target入口](boss-target-query.md)已接入14目標、10個歷史案例與11個未執行情境。下一步以週六相關目標優先，完成指定情境的原生main與完整coldCP及獨審，再更新3／14分子。新[台帳v2](../models/boss-focus-conditional-ledger-20261102-v2.json)將已準備來源與尚待原生驗收分開，正式0／14、C11／125與A–H0／8不升格。一般關卡與地牢新工作維持暫緩。
 
 韓當／孫權線依指示停止追加救線試驗，已測範圍結案為負結果。已測兩卡7520、賈詡三卡9341，第二次偷攻未出現；法正完整六卡的46893另有原情境，不把兩、三卡結果當成完整隊比較。最新要求的成功條件是「第二次偷攻成立，且完整六卡王已知傷害高於46893」，目前未達；六卡改造未測，不補造勝負，也不回稱先前已事前登記此新條件。見[原三卡結果](guild-boss1100-jiaxu-support.md)與[比例扣血反制邊界](guild-boss1100-percent-cost-countermeasures.md)。下一條機制由[持有／敵方覆蓋表](boss-focus-prototype-coverage.md)選擇，先固定完整隊對照與成功條件。
 

@@ -1,0 +1,577 @@
+{
+  "kind": "root_adoption_target14_lookup_and_new11_prepared_native_scenarios",
+  "status": "ACCEPT_SOURCE_CODE_DATA_AND_NORMAL_ENTRYPOINT_NOT_NEW_NATIVE_RESULTS",
+  "at_utc": "2026-11-01T17:23:40.828323+00:00",
+  "base_main": "b53d7e061eb4aea9061ded8942efd95f2f7b4279",
+  "binding": {
+    "file": "models/boss-rotation-cli-binding-v7.json",
+    "bytes": 37484,
+    "sha256": "fd6c6666425c2c8afe2ac2f6ef1adfae4cab2053080debabd795612a860109b1"
+  },
+  "target_binding": {
+    "file": "models/boss-target-query-binding-20261102-v1.json",
+    "bytes": 1329,
+    "sha256": "2e1946f4b82bf562bd02aff318421316e49a9f42ab2953e993799a74a65ca92b"
+  },
+  "target_index": {
+    "file": "models/boss-target-query-index-20261102-v1.json",
+    "bytes": 72949,
+    "sha256": "ad58140605b26c51886aaa2011c16456956229cf30e36cb52bd10ef413d5afcb"
+  },
+  "ledger": {
+    "file": "models/boss-focus-conditional-ledger-20261102-v2.json",
+    "bytes": 289258,
+    "sha256": "97cecf3770229a1bcb93a4cdf5bc618d9931bb8631d49cf4d64d182841b00ada"
+  },
+  "new_target_scenario_ids": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014
+  ],
+  "normal_entrypoints": {
+    "rotation_checks": 11,
+    "target_queries": 14,
+    "old_full_requests_exact": 3,
+    "old_ApplicationQuery_answers_exact": 5,
+    "final_checks": 45,
+    "receipt": {
+      "file": "evidence/boss-target-v7-20261102/root-normal-source-checks.json",
+      "bytes": 8692,
+      "sha256": "e22720298ffe22f60b33aa70ecc8f7351fa20dfb1e650d74663936e3e723d166"
+    },
+    "earlier45_before_metadata_precision_not_new_native": true
+  },
+  "index_cases": {
+    "reviewed_main_full_CP_historical": 9,
+    "source_only": 1,
+    "prepared_not_executed": 11,
+    "total": 21
+  },
+  "source_closure": {
+    "active": 53,
+    "external": 139,
+    "all_old140_paths_retained": true,
+    "old_changed_code_paths": 7,
+    "no_query_to_v7_blob_hash_cycle": true,
+    "old_epochs_unchanged": [
+      {
+        "file": "models/boss-rotation-cli-binding-v6.json",
+        "bytes": 26352,
+        "sha256": "a8f9da0e8bcf7072f0a09669e3903320982e6fe5d33e7ae4bb45b424422fcfd2"
+      },
+      {
+        "file": "models/boss-focus-conditional-ledger-20261101-v1.json",
+        "bytes": 149799,
+        "sha256": "7663658d99150e61a7e5b62a6322698321a222798c0f0eb4320e223f4b762143"
+      },
+      {
+        "file": "models/boss-rotation-enemy-inputs-20261101-v1.json",
+        "bytes": 87989,
+        "sha256": "67d3e4d5bb915483b4dfb4bb1b6c6c28c73008814fd0420245f90f10d39be9d8"
+      },
+      {
+        "file": "models/boss-rotation-source-refs-20261101-v1.json",
+        "bytes": 5190,
+        "sha256": "edaf067a6f771c16643430a0d69ce3b6c75a3f120e37c55b93625c6a75b60c91"
+      },
+      {
+        "file": "models/boss-rotation-guild1100-scenario-20261101-v1.json",
+        "bytes": 10772,
+        "sha256": "0dc807e8a43d68b95bf97057d6eb85adc0a7c013e1071322d4b58f926da2c499"
+      },
+      {
+        "file": "models/boss-rotation-saturday1015-scenario-20261101-v1.json",
+        "bytes": 11564,
+        "sha256": "eb2f6fcd7fa4e2323b115b81eb774d64cc3e029d646cf5557a8597d27641ddef"
+      }
+    ]
+  },
+  "review_layers_separate_not_deduplicated_or_summed": [
+    {
+      "scope": "new11_input_source_independent",
+      "checks": 394,
+      "failures": 0
+    },
+    {
+      "scope": "runtime_code_independent_initial",
+      "checks": 46,
+      "failures": 0
+    },
+    {
+      "scope": "runtime_test_isolation_successor",
+      "checks": 42,
+      "failures": 0
+    },
+    {
+      "scope": "query_code_initial_independent",
+      "checks": 12,
+      "pass": 10,
+      "P2_counterexamples": 2,
+      "original_failures_preserved": true
+    },
+    {
+      "scope": "query_P2_successor",
+      "checks": 5,
+      "failures": 0
+    },
+    {
+      "scope": "root_v7_integration_independent",
+      "checks": 35,
+      "failures": 0
+    },
+    {
+      "scope": "C11_metadata_precision_independent",
+      "checks": 21,
+      "failures": 0
+    },
+    {
+      "scope": "root_test_harness_corrections_independent",
+      "checks": 12,
+      "failures": 0
+    }
+  ],
+  "root_host_regression": {
+    "first_batch": {
+      "tests": 123,
+      "passes": 121,
+      "failed_test": 1,
+      "loader_error": 1,
+      "skips": 0,
+      "receipt": {
+        "file": "evidence/boss-target-v7-20261102/root-host-original-with-two-harness-failures.json",
+        "bytes": 981,
+        "sha256": "91020102fbe07b1fe06d38cb3a15f2caeb0bc080431bb1955208dcd7be99236c"
+      }
+    },
+    "resolved_only_test_harness": {
+      "causes": [
+        "Old test hard-coded sourcecount35/defaultv6 instead of new retained-source contract",
+        "Standalone scoring test loader lacked package context for new pure targets registry"
+      ],
+      "targeted_tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "receipt": {
+        "file": "evidence/boss-target-v7-20261102/root-host-harness-fixes-delta.json",
+        "bytes": 692,
+        "sha256": "3cd186cbda56bc15f73e8083ebd4f8b93780520a27b756c771ca52b287f07d8f"
+      }
+    },
+    "no_new_full_suite_136_of136_claim": true,
+    "other_prior_passes_not_repeated": true,
+    "new_native_constructor_or_ELF_attempts": []
+  },
+  "issues_resolved_with_originals_retained": [
+    "Dependency tamper test now writes only22 temporary fixture copies and uses true IO source guard",
+    "Two manifest names must match exact same-named ledger source pins",
+    "A two-card fragment cannot claim complete-six; resolved unique six aliases and scope/status/kind checked",
+    "Known settled candidate is not universally relabelled as actual availableHP; source/prepared remain null",
+    "Inherited v1 C10 metadata preserved historically while current C11 points to readable-v10",
+    "Exact reviewed query.py/target JSON CRLF bytes preserved through narrow Git attributes"
+  ],
+  "evidence_aliases": [
+    {
+      "original": {
+        "file": "outputs/boss-target-batch-inputs-independent-20261102/handoff001.public.json",
+        "bytes": 3825,
+        "sha256": "a2c6e8290f3fa00b769b83a744ba702d78c15a85fe8f623d18b6453f69ceac13"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/inputs-independent-handoff.json",
+        "bytes": 3825,
+        "sha256": "a2c6e8290f3fa00b769b83a744ba702d78c15a85fe8f623d18b6453f69ceac13"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-batch-inputs-independent-20261102/checks001.public.json",
+        "bytes": 54650,
+        "sha256": "a1b59fb2125c246748790384a08384f0e82740ee88638274124d04f388ab0a78"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/inputs-independent-checks.json",
+        "bytes": 54650,
+        "sha256": "a1b59fb2125c246748790384a08384f0e82740ee88638274124d04f388ab0a78"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-batch-inputs-independent-20261102/README001.md",
+        "bytes": 3829,
+        "sha256": "3e42973992ad934af0ee4c969edd309d6b4a446dbd9aff23d08964d3306e7f98"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/inputs-independent-review.md",
+        "bytes": 3829,
+        "sha256": "3e42973992ad934af0ee4c969edd309d6b4a446dbd9aff23d08964d3306e7f98"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-batch-runtime-candidate-author-20261102/handoff002.public.json",
+        "bytes": 2607,
+        "sha256": "a8c5ff6646e898eb411234f90d7b9a86a9496256e3584ea80325638c35b12189"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/runtime-author-handoff.json",
+        "bytes": 2607,
+        "sha256": "a8c5ff6646e898eb411234f90d7b9a86a9496256e3584ea80325638c35b12189"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-batch-runtime-candidate-author-20261102/file-map004.public.json",
+        "bytes": 9610,
+        "sha256": "2f456ea4ba31cd241fdea565391df608ce146ebbe4c0ee427a54ae736e7cd7cf"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/runtime-author-map.json",
+        "bytes": 9610,
+        "sha256": "2f456ea4ba31cd241fdea565391df608ce146ebbe4c0ee427a54ae736e7cd7cf"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-batch-runtime-candidate-author-20261102/host-test003.public.json",
+        "bytes": 6943,
+        "sha256": "3e1cde10f28eb5bdd7530c319865272e3a39fac4db95b1e097712246bdf4421d"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/runtime-host-original35.json",
+        "bytes": 6943,
+        "sha256": "3e1cde10f28eb5bdd7530c319865272e3a39fac4db95b1e097712246bdf4421d"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-batch-runtime-candidate-author-20261102/host-test004.public.json",
+        "bytes": 1510,
+        "sha256": "180416f0809cde8f9bf6c6eb4ea60ade2b0eb570e8a6d6ced6fdba7de64a4c47"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/runtime-host-isolated-delta.json",
+        "bytes": 1510,
+        "sha256": "180416f0809cde8f9bf6c6eb4ea60ade2b0eb570e8a6d6ced6fdba7de64a4c47"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-runtime-code-independent-20261102/handoff001.public.json",
+        "bytes": 4596,
+        "sha256": "a0badd5138eb1175ab4abc8e92b900e0f609fddd7eef747ab9a02d398f503010"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/runtime-independent-handoff.json",
+        "bytes": 4596,
+        "sha256": "a0badd5138eb1175ab4abc8e92b900e0f609fddd7eef747ab9a02d398f503010"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-runtime-code-independent-20261102/checks001.public.json",
+        "bytes": 7810,
+        "sha256": "df1bbc14aae435c3603859e9893118b058d3940d261380e5f80201eacb7a607b"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/runtime-independent-checks-initial.json",
+        "bytes": 7810,
+        "sha256": "df1bbc14aae435c3603859e9893118b058d3940d261380e5f80201eacb7a607b"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-runtime-code-independent-20261102/checks002.public.json",
+        "bytes": 7406,
+        "sha256": "8356c600d9e554d3be0bb580c0930be26954425385eb97385b1f327b7cbcd327"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/runtime-independent-checks-final.json",
+        "bytes": 7406,
+        "sha256": "8356c600d9e554d3be0bb580c0930be26954425385eb97385b1f327b7cbcd327"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-runtime-code-independent-20261102/review002.md",
+        "bytes": 2264,
+        "sha256": "7052c2a0a1f21bf77718e2d058d165ea78669c438536e54e0cf43a60d98b9fd1"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/runtime-independent-review.md",
+        "bytes": 2264,
+        "sha256": "7052c2a0a1f21bf77718e2d058d165ea78669c438536e54e0cf43a60d98b9fd1"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-query-candidate-author-20261102/handoff002.public.json",
+        "bytes": 7863,
+        "sha256": "503a712208014677dd2a33208b20d5198737a4db0ebda4881ff5877775fee19b"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/query-author-handoff.json",
+        "bytes": 7863,
+        "sha256": "503a712208014677dd2a33208b20d5198737a4db0ebda4881ff5877775fee19b"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-query-code-independent-20261102/handoff002.public.json",
+        "bytes": 1504,
+        "sha256": "dc17d8f6b87b4de98af29eb077cf0531fc3e72db3617905cd66e753ccbfd705f"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/query-independent-handoff.json",
+        "bytes": 1504,
+        "sha256": "dc17d8f6b87b4de98af29eb077cf0531fc3e72db3617905cd66e753ccbfd705f"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-query-code-independent-20261102/review001.public.json",
+        "bytes": 6225,
+        "sha256": "3a7c03801048bf2ee75ca0eed2e49c6f7c37367b716141fe84b7223796837fbc"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/query-independent-initial-findings.json",
+        "bytes": 6225,
+        "sha256": "3a7c03801048bf2ee75ca0eed2e49c6f7c37367b716141fe84b7223796837fbc"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-query-code-independent-20261102/review002.public.json",
+        "bytes": 7452,
+        "sha256": "88397119435ca891d6250b168910171362b44042ea7a636dafea67840675a975"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/query-independent-final-review.json",
+        "bytes": 7452,
+        "sha256": "88397119435ca891d6250b168910171362b44042ea7a636dafea67840675a975"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-query-code-independent-20261102/probe001.public.json",
+        "bytes": 7243,
+        "sha256": "f8c565cc57569fc4e2ca917f12b0cc5fd5ce7e0ae0719783c7a20f5e28294c03"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/query-independent-probes-initial.json",
+        "bytes": 7243,
+        "sha256": "f8c565cc57569fc4e2ca917f12b0cc5fd5ce7e0ae0719783c7a20f5e28294c03"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-query-code-independent-20261102/probe002.public.json",
+        "bytes": 2210,
+        "sha256": "52dc77b24179c5381c5d4304722bf84d4fc80b14220cf550af97677dd8c35924"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/query-independent-probes-final.json",
+        "bytes": 2210,
+        "sha256": "52dc77b24179c5381c5d4304722bf84d4fc80b14220cf550af97677dd8c35924"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-v7-integration-independent-20261102/handoff002.public.json",
+        "bytes": 6203,
+        "sha256": "ede076eca77f7438161ce9242bd7e751f9a3989f62603108da3dd326c7ee90ff"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/integration-independent-handoff.json",
+        "bytes": 6203,
+        "sha256": "ede076eca77f7438161ce9242bd7e751f9a3989f62603108da3dd326c7ee90ff"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-v7-integration-independent-20261102/checks001.public.json",
+        "bytes": 5929,
+        "sha256": "a8fdee86cf16e970d6faaf6569a4b82425bc91d6d3d2f0e06ac3e32526c23590"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/integration-independent-before-precision.json",
+        "bytes": 5929,
+        "sha256": "a8fdee86cf16e970d6faaf6569a4b82425bc91d6d3d2f0e06ac3e32526c23590"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-v7-integration-independent-20261102/checks002.public.json",
+        "bytes": 4166,
+        "sha256": "52d84e0e58ae0cdb8a7f029bcd1720f7caec1b4b064d92a417038ca6fbde9357"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/integration-independent-metadata-delta.json",
+        "bytes": 4166,
+        "sha256": "52d84e0e58ae0cdb8a7f029bcd1720f7caec1b4b064d92a417038ca6fbde9357"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-v7-integration-independent-20261102/checks003.public.json",
+        "bytes": 4667,
+        "sha256": "0559259920f8957d063ab00e06a5f0dd7bcd090b2ea9fe705dc5dcda5cf844b2"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/integration-independent-host-delta.json",
+        "bytes": 4667,
+        "sha256": "0559259920f8957d063ab00e06a5f0dd7bcd090b2ea9fe705dc5dcda5cf844b2"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-v7-integration-independent-20261102/review003.md",
+        "bytes": 1847,
+        "sha256": "b536f873d3195ee339f6c670556eeea005cd6a7d03ed81e2c67b436eb5710d6c"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/integration-independent-review.md",
+        "bytes": 1847,
+        "sha256": "b536f873d3195ee339f6c670556eeea005cd6a7d03ed81e2c67b436eb5710d6c"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-integration-root-20261102/normal-integration002.public.json",
+        "bytes": 8692,
+        "sha256": "e22720298ffe22f60b33aa70ecc8f7351fa20dfb1e650d74663936e3e723d166"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/root-normal-source-checks.json",
+        "bytes": 8692,
+        "sha256": "e22720298ffe22f60b33aa70ecc8f7351fa20dfb1e650d74663936e3e723d166"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-integration-root-20261102/host-tests001.public.json",
+        "bytes": 981,
+        "sha256": "91020102fbe07b1fe06d38cb3a15f2caeb0bc080431bb1955208dcd7be99236c"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/root-host-original-with-two-harness-failures.json",
+        "bytes": 981,
+        "sha256": "91020102fbe07b1fe06d38cb3a15f2caeb0bc080431bb1955208dcd7be99236c"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-integration-root-20261102/host-tests002.public.json",
+        "bytes": 692,
+        "sha256": "3cd186cbda56bc15f73e8083ebd4f8b93780520a27b756c771ca52b287f07d8f"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/root-host-harness-fixes-delta.json",
+        "bytes": 692,
+        "sha256": "3cd186cbda56bc15f73e8083ebd4f8b93780520a27b756c771ca52b287f07d8f"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-integration-root-20261102/metadata-precision002.public.json",
+        "bytes": 2739,
+        "sha256": "63c8e0c2ff87d0765b46913f5d56295ea82fb776a6c807b07cbc01d34c60226d"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/root-C11-metadata-history.json",
+        "bytes": 2739,
+        "sha256": "63c8e0c2ff87d0765b46913f5d56295ea82fb776a6c807b07cbc01d34c60226d"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-integration-root-20261102/boss-v7-creation002.public.json",
+        "bytes": 6817,
+        "sha256": "db36c61c2d6215f3ef65eda24ab33fe0820c21e8d6872cd7fa617f3685e7c934"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/root-final-binding-closure.json",
+        "bytes": 6817,
+        "sha256": "db36c61c2d6215f3ef65eda24ab33fe0820c21e8d6872cd7fa617f3685e7c934"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-integration-root-20261102/target-models002.public.json",
+        "bytes": 1378,
+        "sha256": "8f4e10d7fe892fb29f0d55de652248588b1e95d29426235023863566e6286c93"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/root-final-target-models.json",
+        "bytes": 1378,
+        "sha256": "8f4e10d7fe892fb29f0d55de652248588b1e95d29426235023863566e6286c93"
+      },
+      "byte_exact": true
+    },
+    {
+      "original": {
+        "file": "outputs/boss-target-integration-root-20261102/target-builder-derivation001.public.json",
+        "bytes": 789,
+        "sha256": "fc3177cadc5ae6701daec16dbe96d8e1290741071a298ce2e4df85e4a8b03b7a"
+      },
+      "canonical": {
+        "file": "evidence/boss-target-v7-20261102/root-generator-derivation.json",
+        "bytes": 789,
+        "sha256": "fc3177cadc5ae6701daec16dbe96d8e1290741071a298ce2e4df85e4a8b03b7a"
+      },
+      "byte_exact": true
+    }
+  ],
+  "preservation": "All raw results, old candidates, reader/test failures and unpublished pre-precision drafts remain locally; Git contains code, small data/models and bounded exact review evidence. Existing raw bundles are not copied into this batch.",
+  "retained_acceptance": {
+    "formal_focus_inputs": "0/14",
+    "conditional_focus_targets": "3/14",
+    "C": "11/125",
+    "A_H": "0/8",
+    "server_gross": null,
+    "server_score_formula": null
+  },
+  "operations": {
+    "native_VM_ELF_live_login_ADB_CU": 0,
+    "cards_or_existing_inscriptions_changed": 0,
+    "real_money": 0,
+    "formal_data_catalog_JSONs_changed": 0,
+    "Han_or_P340_rescue_trials": 0
+  },
+  "next_step": "Publish and full-body readback, then prelock reviewed prepared requests and run new native main/wholeCP for Saturday priority and remaining source groups. Only actual independently reviewed successes may update conditional counts.",
+  "publication_postconditions": "Separate full safe-value scan, payload<=2MiB/evidence<=256KiB and exact Git index/worktree comparison, push, then all changed complete GitHub UTF8 bodies read back; final receipts retained locally."
+}

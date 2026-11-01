@@ -1,4 +1,4 @@
-"""Pure schema3 composition for two source-bound boss rotations.
+"""Pure schema3 composition for thirteen source-bound boss rotations.
 
 No VM is constructed. Source IO/binding validation remains the caller's job;
 all executable uncertainty must be an explicit attributed scenario input.
@@ -14,19 +14,36 @@ from .scenario import (
 from sanguo.native_boss import parse_boss_initialization, NativeOracleError
 
 REQUEST_KIND = "conditional_BossRotation_native_request_v1"
-ENEMY_SOURCE = {
-    "file": "models/boss-rotation-enemy-inputs-20261101-v1.json",
-    "bytes": 87989,
-    "sha256": "67d3e4d5bb915483b4dfb4bb1b6c6c28c73008814fd0420245f90f10d39be9d8",
-}
-TARGETS = {
-    ("GuildBossLevelInfo", 1100): (
-        "guild_boss_start", "guild_boss_response", 8, 585,
-    ),
-    ("SpecialBossLevelInfo", 1015): (
-        "boss_start", "special_boss_response", 7, 592,
-    ),
-}
+ENEMY_SOURCE = {'file': 'models/boss-rotation-enemy-inputs-20261102-v2.json', 'bytes': 225358, 'sha256': 'c4317de9f1e0ad6c26fee39076c70dc2edf0290092348e9171b5cb5af075c73b'}
+LEGACY_ENEMY_SOURCE = {'file': 'models/boss-rotation-enemy-inputs-20261101-v1.json', 'bytes': 87989, 'sha256': '67d3e4d5bb915483b4dfb4bb1b6c6c28c73008814fd0420245f90f10d39be9d8'}
+from .targets import TARGETS, PRIMARY_POSITIONS, LEGACY_TARGETS, target_tuple
+
+
+def accepted_enemy_source(value, target_key=None):
+    need(type(value) is dict and value in (LEGACY_ENEMY_SOURCE, ENEMY_SOURCE),
+         "exact_rotation_enemy_source_pin")
+    need(target_key is None or value != LEGACY_ENEMY_SOURCE or target_key in LEGACY_TARGETS,
+         "target_not_in_legacy_rotation_epoch")
+    return value
+
+
+def source_primary_position(selected):
+    if "bossPos_initial_up_vector_index" in selected:
+        value = selected["bossPos_initial_up_vector_index"]
+    elif type(selected.get("boss_info_raw")) is dict:
+        value = selected["boss_info_raw"].get("bossPos")
+    elif type(selected.get("raw")) is dict and type(selected["raw"].get("attributes")) is dict:
+        value = selected["raw"]["attributes"].get("bossPos")
+    else:
+        raise ValueError("source_primary_position_required")
+    if type(value) is str:
+        import re
+        need(re.fullmatch(r"0|[1-9][0-9]*", value) is not None, "source_primary_position_integer")
+        value = int(value)
+    integer(value, "source_primary_position", 0)
+    return value
+
+
 TOP = {
     "schema_version", "kind", "scenario_id", "resource", "config_id",
     "enemy_index_source", "lineup", "enemy_card14", "down_bp", "up_bp",
@@ -39,7 +56,7 @@ TOP = {
 
 
 def compose_rotation(scenario, roster, enemy_index, costs, source_refs):
-    """Resolve full338 owned instances and explicit Guild1100/Special1015 inputs."""
+    """Resolve full338 owned instances and exact source-bound rotation inputs."""
     exact(scenario, TOP, "rotation_schema3")
     need(type(scenario["schema_version"]) is int and scenario["schema_version"] == 3,
          "rotation_schema_version3")
@@ -52,8 +69,7 @@ def compose_rotation(scenario, roster, enemy_index, costs, source_refs):
     integer(scenario["config_id"], "config_id", 1)
     need(type(scenario["resource"]) is str, "rotation_resource")
     target_key = (scenario["resource"], scenario["config_id"])
-    need(target_key in TARGETS, "supported_rotation_resource_config_pair")
-    route, producer, mode, primary_id = TARGETS[target_key]
+    route, producer, mode, primary_id = target_tuple(*target_key)
     need(scenario["initialization_route"] == route and
          scenario["response_producer"] == producer,
          "source_bound_rotation_route_producer")
@@ -64,8 +80,8 @@ def compose_rotation(scenario, roster, enemy_index, costs, source_refs):
         need(type(key) is str and key, "rotation_source_ref_key")
         pin(value, "rotation_source." + key)
     pin(scenario["enemy_index_source"], "enemy_index_source")
-    need(scenario["enemy_index_source"] == source_refs["enemy_index"] == ENEMY_SOURCE,
-         "exact_rotation_enemy_source_pin")
+    expected_enemy_source = accepted_enemy_source(scenario["enemy_index_source"], target_key)
+    need(source_refs["enemy_index"] == expected_enemy_source, "exact_rotation_enemy_source_pin")
     need(type(enemy_index) is dict and type(enemy_index.get("targets")) is list,
          "rotation_enemy_targets")
     selected = [row for row in enemy_index["targets"]
@@ -75,6 +91,9 @@ def compose_rotation(scenario, roster, enemy_index, costs, source_refs):
     selected = selected[0]
     source_cards = selected.get("Card14")
     need(type(source_cards) is list and source_cards, "complete_rotation_source_cards")
+    source_position = source_primary_position(selected)
+    need(source_position == PRIMARY_POSITIONS[target_key] and source_position < len(source_cards),
+         "source_bound_rotation_primary_position")
 
     need(type(roster) is dict and type(roster.get("cards")) is list and
          len(roster["cards"]) == 338, "full_actual338_profile_required")
@@ -130,8 +149,7 @@ def compose_rotation(scenario, roster, enemy_index, costs, source_refs):
     except NativeOracleError as exc:
         raise ValueError("rotation_boss_tuple_invalid:" + str(exc)) from exc
     position = prepared["native_tuple"]["position"]
-    # Both selected source descriptors identify slot0; do not move the boss by renaming a request.
-    need(position == 0 and enemy[position]["id"] == primary_id,
+    need(position == source_position and enemy[position]["id"] == primary_id,
          "source_primary_slot_and_identity")
     integer(scenario["max_native_turns"], "max_native_turns", 1, 180)
     mode_context = scenario["mode_context"]

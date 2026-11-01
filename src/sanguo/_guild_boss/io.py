@@ -10,6 +10,7 @@ ENEMY='models/guild-boss1101-enemy-index-20261101.json'
 BASELINE='models/guild-boss1101-recorded-inputs-20261101.json'
 EXPECTED_ENEMY_SHA='1d0d79bf79931725abcd3cf9242ba95172ca70b2b2502a8257b5dd571984943a'
 ROTATION_SOURCES='models/boss-rotation-source-refs-20261101-v1.json'
+ROTATION_SOURCE_INDEXES={'67d3e4d5bb915483b4dfb4bb1b6c6c28c73008814fd0420245f90f10d39be9d8': {'file': 'models/boss-rotation-source-refs-20261101-v1.json', 'bytes': 5190, 'sha256': 'edaf067a6f771c16643430a0d69ce3b6c75a3f120e37c55b93625c6a75b60c91'}, 'c4317de9f1e0ad6c26fee39076c70dc2edf0290092348e9171b5cb5af075c73b': {'file': 'models/boss-rotation-source-refs-20261102-v2.json', 'bytes': 5800, 'sha256': '93d11965ce8f90a31543d50e2476e482e30796cd999a6d72972b5dc95e5d4acd'}}
 def public_path(name):
     path=locate(name)
     need(path.is_file(),'public_source_file_required')
@@ -37,13 +38,16 @@ def load_sources(scenario=None):
     rotation=type(scenario)is dict and scenario.get('kind')=='conditional_boss_offline_scenario'
     enemy=ENEMY
     if rotation:
-        from .rotation import ENEMY_SOURCE
-        enemy=ENEMY_SOURCE['file']
+        from .rotation import accepted_enemy_source
+        expected=accepted_enemy_source(scenario.get('enemy_index_source'))
+        enemy=expected['file']
     refs={'roster':ref(ROSTER),'costs':ref(COSTS),'enemy_index':ref(enemy)}
     if rotation:
-        need(refs['enemy_index']==ENEMY_SOURCE,'exact_rotation_enemy_source_pin')
-        refs['rotation_sources']=ref(ROTATION_SOURCES)
-        dependencies=read(ROTATION_SOURCES)
+        need(refs['enemy_index']==expected,'exact_rotation_enemy_source_pin')
+        dependency_pin=ROTATION_SOURCE_INDEXES[expected['sha256']]
+        refs['rotation_sources']=ref(dependency_pin['file'])
+        need(refs['rotation_sources']==dependency_pin,'exact_rotation_dependency_source_pin')
+        dependencies=read(dependency_pin['file'])
         need(dependencies.get('kind')=='boss_rotation_public_exact_source_dependencies','rotation_dependency_kind')
         need(type(dependencies.get('sources'))is dict and dependencies['sources'],'rotation_dependency_sources')
         for key,value in dependencies['sources'].items():

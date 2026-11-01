@@ -1,0 +1,80 @@
+{
+  "kind": "independent_target_query_narrow_successor_guard_probe002",
+  "reviewed_handoff": {
+    "file": "outputs/boss-target-query-candidate-author-20261102/handoff002.public.json",
+    "bytes": 7863,
+    "sha256": "503a712208014677dd2a33208b20d5198737a4db0ebda4881ff5877775fee19b"
+  },
+  "provider": {
+    "file": "outputs/boss-target-query-candidate-author-20261102/candidate/src/sanguo/target_query.py",
+    "bytes": 20300,
+    "sha256": "2366efa32ddef1c6c59bad3874a8cdceded7292d9a465fef3af25b4e18865e9d"
+  },
+  "probe_source": {
+    "file": "outputs/boss-target-query-code-independent-20261102/probe002.py",
+    "bytes": 6020,
+    "sha256": "c318c8beb7730b13a76b06a4df9a1b00e43a2e5cb310a52538bc11a9bb4fd8c4"
+  },
+  "probe_count": 5,
+  "passed": 5,
+  "failed": 0,
+  "results": [
+    {
+      "probe": "pristine_all_cases_validate_including_mainline_override_and_partial",
+      "passed": true,
+      "detail": {
+        "case_count": 10,
+        "full_lineup_lengths": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "partial_lineup_lengths": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "probe": "original_P2_profile_manifest_swap_rejected",
+      "passed": true,
+      "detail": {
+        "accepted": false,
+        "error": "target_profile_ledger_manifest_pair_mismatch"
+      }
+    },
+    {
+      "probe": "original_P2_two_card_as_six_rejected",
+      "passed": true,
+      "detail": {
+        "accepted": false,
+        "error": "target_full_six_unique_lineup_required"
+      }
+    },
+    {
+      "probe": "new_counterexample_duplicate_six_rejected",
+      "passed": true,
+      "detail": {
+        "accepted": false,
+        "error": "target_full_six_unique_lineup_required"
+      }
+    },
+    {
+      "probe": "new_counterexample_reviewed_baseline_source_scope_rejected",
+      "passed": true,
+      "detail": {
+        "accepted": false,
+        "error": "target_scope_kind_execution_mismatch"
+      }
+    }
+  ],
+  "old10_pass_probes_rerun": false,
+  "author19_rerun": false,
+  "hash_source_gates_mocked": false,
+  "canonical_write_attempts": 0,
+  "temporary_fixture_trees_removed": true,
+  "new_VM_ELF_native_formal_Git": 0
+}

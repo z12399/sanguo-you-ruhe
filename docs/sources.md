@@ -1,5 +1,10 @@
 # 資料來源索引
 
+## 2026-11-02：14目標索引與11個prepared情境
+
+[查詢說明](boss-target-query.md)、[target index](../models/boss-target-query-index-20261102-v1.json)、[target binding](../models/boss-target-query-binding-20261102-v1.json)、[台帳v2](../models/boss-focus-conditional-ledger-20261102-v2.json)與[boss-v7](../models/boss-rotation-cli-binding-v7.json)聯結正式原件。11個新增情境逐組保留Card14／BP／tuple／RNG等假設，真正常check通過；原王index1、圖示與CardID、動態召喚及計分列表分域。舊三個完整request與五類原查詢答案全等，既有C11與0／14正式、3／14條件狀態不變。索引列10歷史案例及11未執行案例，沒有新增native、登入、Computer Use或實戰，也不把source-only標成已知王傷。
+
+
 2026-11-02新增[半上限扣血反制的來源模型](guild-boss1100-percent-cost-countermeasures.md)：已核同一持續有效禁法、phase或穩定空對位不能只停7025而保留7024；選定百分比直進BASE，不經普通／魔法專用防護。P340等自身保護與原韓當的外授路徑分開；賈詡2053讀補師攻擊，韓當偷攻不直接增加該治療。這批收斂下一個機制問題，沒有新反制對局，不宣稱所有反制皆不可能；完整C11／125、條件3／14、正式0／14及A–H0／8不升格。
 
 2026-11-02已完成[賈詡支援的三卡固定對照](guild-boss1100-jiaxu-support.md)：原韓當／孫權加入持有賈詡，成本64、261exec／UI10、王本體已知扣血9341，main與完整coldCP整份gzip相同。入場增加1400生命上限與當前生命、首次實療636，讓韓當通過原1250致死窗口，首次實現王儲存攻擊1350→1511的複製；下一筆半上限3975仍使韓當離場，沒有第二次偷攻。九筆生命寫入已逐筆閉合，這是整卡／裝備／時序條件對照，尚非穩定循環或單技能收益。[P43人讀來源表](native-prototype43-powerup-source.md)覆蓋277列／9種參數形態、持有61實例；仍有未測分支，完整族接受維持C11／125。條件可模擬3／14、正式0／14及A–H0／8不變；85–93分僅無加成100傷1分假說，server積分未知。全程離線，沒有登入、ADB、Computer Use或新實戰。

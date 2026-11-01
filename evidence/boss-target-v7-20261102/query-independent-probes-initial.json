@@ -1,0 +1,289 @@
+{
+  "kind": "independent_query_narrow_probe001",
+  "author_handoff": {
+    "file": "outputs/boss-target-query-candidate-author-20261102/handoff001.public.json",
+    "bytes": 7005,
+    "sha256": "5010fa89aa87a79e97e3a0b028d0feac0a8e9c1e3f7f07c888101c72987eb640"
+  },
+  "provider_source": {
+    "file": "outputs/boss-target-query-candidate-author-20261102/candidate/src/sanguo/target_query.py",
+    "bytes": 18314,
+    "sha256": "485f1bdd313ad7d9ba3c1e67b20e1f51bef9ca7b61ead34634bf7a770b468a1f"
+  },
+  "probe_source": {
+    "file": "outputs/boss-target-query-code-independent-20261102/probe001.py",
+    "bytes": 9520,
+    "sha256": "213dd71af1d075d45abc1d9274c42312a0305e123266da777553322a78349869"
+  },
+  "probe_count": 12,
+  "passed": 10,
+  "failed": 2,
+  "results": [
+    {
+      "probe": "pristine_14_unique_0formal_3conditional",
+      "passed": true,
+      "detail": {
+        "counts": {
+          "formal": 0,
+          "conditional": 3,
+          "total": 14
+        }
+      }
+    },
+    {
+      "probe": "pristine_profiles_not_cross_applied",
+      "passed": true,
+      "detail": {
+        "packaged_case_count": 5
+      }
+    },
+    {
+      "probe": "source_only_unknown_metrics",
+      "passed": true,
+      "detail": {
+        "case": "guild1100-percent-source"
+      }
+    },
+    {
+      "probe": "real_csv_adapter_exact_endpoints",
+      "passed": true,
+      "detail": {
+        "known_primary": [
+          370558,
+          385004,
+          379810
+        ]
+      }
+    },
+    {
+      "probe": "unrebound_index_tamper_rejected",
+      "passed": true,
+      "detail": {
+        "accepted": false,
+        "error": "source_fingerprint_mismatch"
+      }
+    },
+    {
+      "probe": "exact_three_key_SourceRef_rejected",
+      "passed": true,
+      "detail": {
+        "accepted": false,
+        "error": "exact_target_SourceRef_required"
+      }
+    },
+    {
+      "probe": "net_damage_relabel_rejected",
+      "passed": true,
+      "detail": {
+        "accepted": false,
+        "error": "target_known_primary_source_semantics_mismatch"
+      }
+    },
+    {
+      "probe": "conditional_count_promotion_rejected",
+      "passed": true,
+      "detail": {
+        "accepted": false,
+        "error": "target_count_epoch_mismatch"
+      }
+    },
+    {
+      "probe": "rebound_profile_swap_expected_rejection",
+      "passed": false,
+      "detail": {
+        "accepted": true,
+        "packaged_has_reviewed_case": true,
+        "identity_profile": "packaged",
+        "cases": [
+          {
+            "id": "guild1100-rotation-six",
+            "scope": "complete_six_card_comparison",
+            "applicable": true,
+            "lineup": [
+              "card47",
+              "card260",
+              "card192",
+              "card194",
+              "card190",
+              "card214"
+            ]
+          },
+          {
+            "id": "guild1100-fazheng-six",
+            "scope": "complete_six_card_comparison",
+            "applicable": true,
+            "lineup": [
+              "card47",
+              "card260",
+              "card192",
+              "card194",
+              "card161",
+              "card214"
+            ]
+          },
+          {
+            "id": "guild1100-attack-pair",
+            "scope": "partial_chain_probe",
+            "applicable": true,
+            "lineup": [
+              "card76",
+              "card54"
+            ]
+          },
+          {
+            "id": "guild1100-jiaxu-triplet",
+            "scope": "partial_chain_probe",
+            "applicable": true,
+            "lineup": [
+              "card76",
+              "card54",
+              "card104"
+            ]
+          },
+          {
+            "id": "guild1100-percent-source",
+            "scope": "source_only",
+            "applicable": true,
+            "lineup": null
+          }
+        ]
+      }
+    },
+    {
+      "probe": "rebound_partial_to_six_expected_rejection",
+      "passed": false,
+      "detail": {
+        "accepted": true,
+        "packaged_has_reviewed_case": false,
+        "identity_profile": "packaged",
+        "cases": [
+          {
+            "id": "guild1100-rotation-six",
+            "scope": "complete_six_card_comparison",
+            "applicable": false,
+            "lineup": [
+              "card47",
+              "card260",
+              "card192",
+              "card194",
+              "card190",
+              "card214"
+            ]
+          },
+          {
+            "id": "guild1100-fazheng-six",
+            "scope": "complete_six_card_comparison",
+            "applicable": false,
+            "lineup": [
+              "card47",
+              "card260",
+              "card192",
+              "card194",
+              "card161",
+              "card214"
+            ]
+          },
+          {
+            "id": "guild1100-attack-pair",
+            "scope": "complete_six_card_comparison",
+            "applicable": false,
+            "lineup": [
+              "card76",
+              "card54"
+            ]
+          },
+          {
+            "id": "guild1100-jiaxu-triplet",
+            "scope": "partial_chain_probe",
+            "applicable": false,
+            "lineup": [
+              "card76",
+              "card54",
+              "card104"
+            ]
+          },
+          {
+            "id": "guild1100-percent-source",
+            "scope": "source_only",
+            "applicable": false,
+            "lineup": null
+          }
+        ]
+      }
+    },
+    {
+      "probe": "cli_star_and_identifiers_rejected",
+      "passed": true,
+      "detail": [
+        {
+          "args": [
+            "target",
+            "1100",
+            "--star",
+            "5"
+          ],
+          "code": 2,
+          "reason": "--star_only_supported_for_card_queries"
+        },
+        {
+          "args": [
+            "target",
+            "01100"
+          ],
+          "code": 2,
+          "reason": "canonical_decimal_integer_identifier_required"
+        },
+        {
+          "args": [
+            "target",
+            "0"
+          ],
+          "code": 2,
+          "reason": "positive_signed32_target_required"
+        },
+        {
+          "args": [
+            "target",
+            "2147483648"
+          ],
+          "code": 2,
+          "reason": "positive_signed32_target_required"
+        },
+        {
+          "args": [
+            "target",
+            "9999"
+          ],
+          "code": 2,
+          "reason": "target_not_in_focused_ledger"
+        }
+      ]
+    },
+    {
+      "probe": "three_old_kind_answers_canonical_equal",
+      "passed": true,
+      "detail": [
+        {
+          "kind": "ui_round",
+          "equal": true
+        },
+        {
+          "kind": "rule",
+          "equal": true
+        },
+        {
+          "kind": "prototype",
+          "equal": true
+        }
+      ]
+    }
+  ],
+  "writes_only_peer_temporary_fixture": true,
+  "temporary_roots_removed": true,
+  "hash_and_source_gates_mocked": false,
+  "canonical_source_writes": 0,
+  "forbidden_events": [],
+  "native_constructor_attempts": 0,
+  "no_new_VM_ELF_native_formal_Git": true,
+  "scope": "Not a rerun of author19. Adversarial tests intentionally rebind a scratch index to test semantic guards; no original pinned artifact was modified."
+}

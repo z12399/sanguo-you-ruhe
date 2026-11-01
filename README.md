@@ -13,11 +13,13 @@
 | 運算 | 243圖鑑卡各有一次人工條件原生終局；可執行不表示全部技能分支或server等價已驗 |
 | 分數 | 有明示假設的條件估分；server gross與積分公式仍Unknown |
 
+已新增[target查詢](docs/boss-target-query.md)，可連查14目標狀態、情境、D(t)與假設。另11個SpecialBoss情境已通過正常CLI輸入檢查，仍為未執行候選，不增加3／14計數。
+
 離線流程直接讀本機配置與已保存原卡，命令列執行凍結原生戰鬥核心，輸出逐回合傷害、技能紀錄及假設。不需要Computer Use、登入遊戲或使用挑戰次數。
 
 ## 目前工作
 
-依最新審查#10，先整批補齊11個SpecialBoss候選情境，週六相關目標優先，再建立target查詢連接14目標的狀態、具體缺口、情境與已跑結果。新增候選不算已條件模擬。一般Story／legacy與地牢新工作依使用者指示暫緩。
+依最新審查#10，11個SpecialBoss候選情境與統一target入口已接通；下一步以週六相關目標優先，驗證原生main與完整coldCP，再更新條件台帳與傷害曲線。新增候選不算已條件模擬。一般Story／legacy與地牢新工作依使用者指示暫緩。
 
 韓當／孫權偷攻複製線已按停損指示結案為已測範圍負結果：第二次偷攻未出現；「完整六卡且王已知傷害高於46893」的新增條件未達，未測部分保留未知。下一條機制由持有卡／敵方覆蓋表選擇，採完整隊對照，先固定成功條件。
 
@@ -26,6 +28,7 @@
 - [完整模型現況與A–H／14目標儀表](docs/full-game-model.md)。
 - [魔王CLI、1100與週六1015情境](docs/boss-rotation-offline.md)、[軍團1101入口](docs/guild-boss1101-cli.md)。
 - [卡牌／技能／規則／敵方證據查詢](docs/evidence-query.md)、[完整選定技能規格](docs/accepted-readable-query.md)。
+- [14目標查詢與11個批次情境](docs/boss-target-query.md)。
 - [玩家來源](docs/player-current-input-model.md)、[取得分級](docs/user-card-access.md)、[V6四卡來源機制](docs/vip6-four-card-mechanisms.md)。
 - [來源](docs/sources.md)、[規則與未知](docs/rules.md)、[完整驗收契約](docs/full-model-contract.md)。
 - [README歷史全文與逐批紀錄](docs/changelog/README-through-20261102.md)、[完整模型歷史全文](docs/changelog/full-game-model-through-20261102.md)。原內容全部搬移保留，歷史數字不作現況覆蓋。

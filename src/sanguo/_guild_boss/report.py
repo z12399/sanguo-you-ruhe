@@ -4,14 +4,14 @@ import gzip
 import io as stringio
 import json
 from copy import deepcopy
+from .targets import target_tuple
 from .runtime import save_new,ref
 from .scoring import eligibility,project as project_conditional_scores,rotation_request
 
 
 def rotation_metadata(request):
     if not rotation_request(request):return None
-    route,producer,mode={('GuildBossLevelInfo',1100):('guild_boss_start','guild_boss_response',8),
-        ('SpecialBossLevelInfo',1015):('boss_start','special_boss_response',7)}[(request['resource'],request['config_id'])]
+    route,producer,mode,_=target_tuple(request['resource'],request['config_id'])
     if (request.get('initialization_route')!=route or request.get('response_producer')!=producer or
         request.get('boss_initialization',{}).get('producer')!=producer or
         type(request.get('mode_context',{}).get('value'))is not int or request['mode_context']['value']!=mode):

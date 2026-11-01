@@ -17,7 +17,7 @@ from .application_query import ApplicationQuery
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="查詢有源配置／原生子條款／匿名持有／cached取得途徑；不執行對局")
-    parser.add_argument("kind", choices=["card", "skill", "rule", "enemy", "name", "status", "ui_round", "prototype", "player_constraints"])
+    parser.add_argument("kind", choices=["card", "skill", "rule", "enemy", "name", "status", "ui_round", "prototype", "player_constraints", "target"])
     parser.add_argument("identifier")
     parser.add_argument("--star", type=int)
     parser.add_argument("--manifest", default=str(RUNTIME_MANIFEST))
@@ -27,13 +27,17 @@ def main(argv=None):
         if args.star is not None and args.kind != "card":
             raise NativeEvidenceError("--star_only_supported_for_card_queries")
         identifier = args.identifier
-        if args.kind in {"card", "skill", "ui_round", "prototype"}:
+        if args.kind in {"card", "skill", "ui_round", "prototype", "target"}:
             if not re.fullmatch("0|[1-9][0-9]*", identifier):
                 raise NativeEvidenceError("canonical_decimal_integer_identifier_required")
             identifier = int(identifier)
         bindings = "models/observed-player-inputs-bindings-20261101-v6.json"
-        query = ApplicationQuery(GameCatalog(args.manifest, repo_root=ROOT), ROOT, bindings)
-        answer = query.query(args.kind, identifier, **({"star": args.star} if args.kind == "card" else {}))
+        if args.kind == "target":
+            from .target_query import TargetQuery
+            answer = TargetQuery(ROOT).query(identifier, manifest=args.manifest)
+        else:
+            query = ApplicationQuery(GameCatalog(args.manifest, repo_root=ROOT), ROOT, bindings)
+            answer = query.query(args.kind, identifier, **({"star": args.star} if args.kind == "card" else {}))
         raw = (json.dumps(answer, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8")
         if args.output is None:
             print(raw.decode("utf-8"), end="")

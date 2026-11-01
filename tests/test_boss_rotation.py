@@ -34,6 +34,7 @@ class RotationComposerTests(unittest.TestCase):
                  if special else [card14(0, 585, 80, 5)])
         index = {"targets": [{"namespace": resource, "config_id": cid,
                               "Card14": deepcopy(enemy),
+                              "bossPos_initial_up_vector_index": 0,
                               "raw_descriptor_must_be_retained": [primary, "host-fixture"]}]}
         refs = {"roster": fake_pin("models/host-roster.json"),
                 "costs": fake_pin("evidence/host-costs.json"),

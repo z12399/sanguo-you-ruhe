@@ -1,0 +1,126 @@
+{
+  "kind": "independent_target_query_code_review_narrow_successor",
+  "status": "BOTH_P2_FINDINGS_CLOSED_NO_UNRESOLVED_FINDING_IN_REVIEWED_DELTA_ROOT_FINAL_INDEX_AND_V7_PENDING",
+  "reviewed_author_handoff": {
+    "file": "outputs/boss-target-query-candidate-author-20261102/handoff002.public.json",
+    "bytes": 7863,
+    "sha256": "503a712208014677dd2a33208b20d5198737a4db0ebda4881ff5877775fee19b"
+  },
+  "reviewed_adoptable_files": [
+    {
+      "destination": "src/sanguo/query.py",
+      "file": "outputs/boss-target-query-candidate-author-20261102/history/active004/src/sanguo/query.py",
+      "bytes": 3021,
+      "sha256": "635f8d99b08dfe6e2c9e844c5f67b3555752621fe4c67af4413e1c0b933aad5a",
+      "working_copy": "outputs/boss-target-query-candidate-author-20261102/candidate/src/sanguo/query.py"
+    },
+    {
+      "destination": "src/sanguo/target_query.py",
+      "file": "outputs/boss-target-query-candidate-author-20261102/history/active004/src/sanguo/target_query.py",
+      "bytes": 20300,
+      "sha256": "2366efa32ddef1c6c59bad3874a8cdceded7292d9a465fef3af25b4e18865e9d",
+      "working_copy": "outputs/boss-target-query-candidate-author-20261102/candidate/src/sanguo/target_query.py"
+    },
+    {
+      "destination": "models/boss-target-query-index-20261102-v1.json",
+      "file": "outputs/boss-target-query-candidate-author-20261102/history/active004/models/boss-target-query-index-20261102-v1.json",
+      "bytes": 40784,
+      "sha256": "af63e3cfb74deb5ecea30fdc872b31f02e8902efc51c6aca6e64fe549290fa14",
+      "working_copy": "outputs/boss-target-query-candidate-author-20261102/candidate/models/boss-target-query-index-20261102-v1.json"
+    },
+    {
+      "destination": "models/boss-target-query-binding-20261102-v1.json",
+      "file": "outputs/boss-target-query-candidate-author-20261102/history/active004/models/boss-target-query-binding-20261102-v1.json",
+      "bytes": 1329,
+      "sha256": "6a87c45e980720bdb0a688d5a1205160351c2cbaa9481651938fc074c64b9ea3",
+      "working_copy": "outputs/boss-target-query-candidate-author-20261102/candidate/models/boss-target-query-binding-20261102-v1.json"
+    },
+    {
+      "destination": "tests/test_target_query.py",
+      "file": "outputs/boss-target-query-candidate-author-20261102/history/active004/tests/test_target_query.py",
+      "bytes": 13197,
+      "sha256": "95663d9b412c03125714b56862ad9ecb74e87e40daa65817e036283620a89cff",
+      "working_copy": "outputs/boss-target-query-candidate-author-20261102/candidate/tests/test_target_query.py"
+    }
+  ],
+  "original_independent_review": {
+    "file": "outputs/boss-target-query-code-independent-20261102/review001.public.json",
+    "bytes": 6225,
+    "sha256": "3a7c03801048bf2ee75ca0eed2e49c6f7c37367b716141fe84b7223796837fbc"
+  },
+  "original12_probes_preserved": {
+    "file": "outputs/boss-target-query-code-independent-20261102/probe001.public.json",
+    "bytes": 7243,
+    "sha256": "f8c565cc57569fc4e2ca917f12b0cc5fd5ce7e0ae0719783c7a20f5e28294c03"
+  },
+  "original003_exact_history_locators": {
+    "file": "outputs/boss-target-query-candidate-author-20261102/history003-exact-locators001.public.json",
+    "bytes": 1205,
+    "sha256": "e508041173d0e68a8194dc231c0661fa1586f4e6e5067267bc16e94a562f7ed0"
+  },
+  "source_delta": {
+    "file": "outputs/boss-target-query-code-independent-20261102/reviewed-provider-delta002.patch",
+    "bytes": 3396,
+    "sha256": "096ac4a9580719a56ddcde94b4c34f03cc323d8dbd91f9419c7732ac012ad398"
+  },
+  "delta_scope": {
+    "provider": "Only adds exact named profile-to-ledger SourceRef equality and extracted-lineup/scope/kind/status checks.",
+    "query_entrypoint_unchanged": true,
+    "default_index_unchanged": true,
+    "generator_unchanged": true,
+    "binding_only_updates_provider_implementation_pin": true,
+    "new_portable_test_source_reviewed": {
+      "destination": "tests/test_target_query.py",
+      "file": "outputs/boss-target-query-candidate-author-20261102/history/active004/tests/test_target_query.py",
+      "bytes": 13197,
+      "sha256": "95663d9b412c03125714b56862ad9ecb74e87e40daa65817e036283620a89cff",
+      "working_copy": "outputs/boss-target-query-candidate-author-20261102/candidate/tests/test_target_query.py"
+    },
+    "portable_test_writes": "All fixture/tamper writes target TemporaryDirectory copies. copy_declared_fixture follows binding/index/legacy-implementation refs only; it does not recursively follow raw payload refs. CLI subprocess points at the copied pure package with -B and PYTHONDONTWRITEBYTECODE=1."
+  },
+  "closed_findings": [
+    {
+      "id": "P2-profile-ledger-pair",
+      "resolution": "Each profile manifest exact SourceRef must equal pinned ledger source_pins packaged_manifest/runtime_candidate_manifest. Original swap now rejects target_profile_ledger_manifest_pair_mismatch."
+    },
+    {
+      "id": "P2-partial-as-six",
+      "resolution": "Full scope requires six unique card-instance strings from the extracted lineup slot. Partial scope requires a unique lineup shorter than six; scope/kind/status pairs are explicit. Original two-card-as-six and new duplicate-six reject target_full_six_unique_lineup_required; reviewed-baseline/source-only scope rejects target_scope_kind_execution_mismatch."
+    }
+  ],
+  "new_independent_validation": {
+    "receipt": {
+      "file": "outputs/boss-target-query-code-independent-20261102/probe002.public.json",
+      "bytes": 2210,
+      "sha256": "52dc77b24179c5381c5d4304722bf84d4fc80b14220cf550af97677dd8c35924"
+    },
+    "source": {
+      "file": "outputs/boss-target-query-code-independent-20261102/probe002.py",
+      "bytes": 6020,
+      "sha256": "c318c8beb7730b13a76b06a4df9a1b00e43a2e5cb310a52538bc11a9bb4fd8c4"
+    },
+    "probes": 5,
+    "passed": 5,
+    "failed": 0,
+    "positive_case_initialization": "All10 original cases validate: six full-comparison lineups have6; two partial lineups have2/3. Mainline uses the extracted6-card override rather than the base2 scenario.",
+    "hash_source_gate_mocked": false,
+    "canonical_write_attempts": 0,
+    "temporary_roots_cleaned": true,
+    "old10_pass_probes_rerun": false,
+    "author19_suite_rerun": false
+  },
+  "retained_prior_results": "The original10 passed independent probes and author historical19 remain historical evidence. Three CLI old-kind comparisons, strict reference/hash/net/count/identifier probes and pristine14/0/3 were not repeated for this narrow provider change.",
+  "adoption_recommendation": "The frozen active004 query source/test candidate is suitable for root integration within the declared source-only query scope. Root must regenerate the explicit11-prepared map and current pinned-service/path index, then build/check the coordinated v7 closure. This review does not certify that later regenerated index or a new native execution.",
+  "limits": [
+    "No new target became formally accepted or conditionally simulated. Prepared/source-only cases retain Unknown/null metrics and do not increase the3 target count.",
+    "Current-v7 pointer is a path plus exact service-code pin, not a SourceRef to the current binding blob; per-case old v5/v6 execution refs remain historical.",
+    "No server gross/score equivalence, optimal lineup, full native family or stopped Han/P340 research is accepted."
+  ],
+  "boundaries": {
+    "formal_focus_inputs": "0/14",
+    "conditional_focus_targets": "3/14",
+    "C": "11/125",
+    "A_H": "0/8",
+    "new_VM_ELF_native_formal_Git": 0
+  }
+}
