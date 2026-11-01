@@ -1,0 +1,133 @@
+{
+  "kind": "independent_user_card_access_executable_candidate_review",
+  "status": "PASS_no_promotion_blockers",
+  "reviewed_candidate": {
+    "file": "outputs/user-card-access-executable-20261101/access_profile.py",
+    "bytes": 15192,
+    "sha256": "65f15a219d3315cea468b5c0f38179c9eeacc2854747f0b972dc06c0a68a5390"
+  },
+  "reviewed_tests": {
+    "file": "outputs/user-card-access-executable-20261101/test_access_profile.py",
+    "bytes": 9223,
+    "sha256": "fbf9e2765c03d80b5cfba18555c3afa5cae6dbc3cd32a69e47d2e571f9e1ee6f"
+  },
+  "handoff": {
+    "file": "outputs/user-card-access-executable-20261101/handoff001.public.json",
+    "bytes": 2676,
+    "sha256": "1bbf84f4b2a8e5ca3b436e0db2429f4b703199607d1f31457539e624258f106b"
+  },
+  "all_recursive_handoff_manifest_QA_refs_checked": 23,
+  "ref_mismatches": [],
+  "candidate_author_files_and_six_formal_data_unchanged": true,
+  "independent_fresh_result": {
+    "kind": "independent_outputs_candidate_epoch_not_formal",
+    "passed": true,
+    "candidate_author_tests_run": 18,
+    "independent_tests_run": 8,
+    "candidate_test_failures": 0,
+    "candidate_test_errors": 0,
+    "independent_failures": 0,
+    "independent_errors": 0,
+    "fresh_six_kinds": [
+      "currently_unobtainable",
+      "conditional_VIP6",
+      "currently_unobtainable",
+      "rare_1",
+      "rare_3",
+      "Unknown"
+    ],
+    "six_formal_data_paths": [
+      "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+      "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardGuide.xml",
+      "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "evidence/user-card-access-report-20261101.json",
+      "models/owned-roster-current-frozen-profile-20261101.json",
+      "models/user-card-access-20261101-v1.json"
+    ],
+    "data_reads_outside_six": 0,
+    "forbidden_attempts": [],
+    "candidate_source_exceptions": [
+      "access_profile.py",
+      "test_access_profile.py",
+      "this independent helper"
+    ],
+    "operations": {
+      "VM": 0,
+      "ELF": 0,
+      "private": 0,
+      "network": 0,
+      "real_device": 0,
+      "Git": 0
+    },
+    "actual_formal_module_tests_run": 0,
+    "actual_formal_fresh_run": false,
+    "exactcopy_source_ROOT_compatibility": true,
+    "scope": "Pure candidate source, six frozen data files only; root must separately run formal18/fresh after promotion."
+  },
+  "execution_evidence": [
+    {
+      "file": "outputs/user-card-access-executable-independent-20261101/fresh_review001.py",
+      "bytes": 9427,
+      "sha256": "eab9995332619442ede7f734af38352db2839e445a612739871f54f1f1052c0a"
+    },
+    {
+      "file": "outputs/user-card-access-executable-independent-20261101/fresh001.stdout.json",
+      "bytes": 1292,
+      "sha256": "cf2dc3c93d54739ca5e517043df3e7405f5585371bddf345a0afe251fdc18503"
+    },
+    {
+      "file": "outputs/user-card-access-executable-independent-20261101/fresh001.stderr.log",
+      "bytes": 233,
+      "sha256": "842ab6d13e1bccd126088f59655e96326bef17cdfcf22eed418da9fb9c337efe"
+    }
+  ],
+  "semantic_checks": {
+    "Guide_unavailable_exact_ordered_interval_88_through119": 32,
+    "named_tier_distribution": {
+      "tier1": 7,
+      "tier2": 4,
+      "tier3": 2
+    },
+    "VIP_known_exact": [
+      163,
+      168,
+      173
+    ],
+    "VIP_unresolved_card_id": null,
+    "172_not_promoted": true,
+    "70_pending_not_additional_input": true,
+    "held155157_preserved_original_profile": true,
+    "outside_Guide586_unknown": true,
+    "ordinary_is_not_role_or_legality": true,
+    "starting_deck_vs_generated_units_separate_root_interpretation": true,
+    "no_unknown_producer_pool_inferred": true
+  },
+  "promotion_assessment": {
+    "exactcopy_module_to": "src/sanguo/user_card_access.py",
+    "module_exactcopy_bytes": 15192,
+    "module_exactcopy_sha256": "65f15a219d3315cea468b5c0f38179c9eeacc2854747f0b972dc06c0a68a5390",
+    "tests_import_only_derivation_to": "tests/test_user_card_access.py",
+    "only_changed_statement": [
+      "import access_profile as api",
+      "from sanguo import user_card_access as api"
+    ],
+    "derived_test_class_AST_equal": true,
+    "expected_derived_test_bytes": 9237,
+    "expected_derived_test_sha256": "dd545795c87c249b92bc33022d3f968f035177b162dc772f6d6c45b110e7b437",
+    "formal_target_written_by_review": false,
+    "formal_18_or_fresh_executed_by_review": false,
+    "root_must_run_formal_18_and_fresh_after_copy": true,
+    "query10_bindings_changed": false
+  },
+  "blockers": [],
+  "operations": {
+    "VM": 0,
+    "ELF": 0,
+    "private": 0,
+    "network": 0,
+    "real_device": 0,
+    "Git": 0,
+    "author_frozen_writes": 0
+  },
+  "scope": "Independent rerun of candidate18 + 8 independent checks in a fresh process; no claim of actual formal module validation."
+}

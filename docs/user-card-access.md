@@ -32,3 +32,11 @@
 先前[週六整理](saturday-boss-evaluation.md)中的王越65／于吉69／王平79／諸葛恪154，是當時快取卡池相對勢力包的四卡差集，**不是本次指定的V6四卡**。原輸入、傷害與評級保留其歷史範圍，不能挪用來回答是否值得升VIP6。
 
 分析會分開比較：當前持有實例、普通與各稀有層可取得情境、以及VIP6新增卡。V6收益以增加的王本體傷害曲線、是否補上不可替代的機制、最低所需星級，以及是否依賴難取得搭配卡判斷。尚未算完這些增益，不提出升VIP6結論，也不進行購買。
+
+## 分析器可直接讀取的取得層
+
+[純查詢模組](../src/sanguo/user_card_access.py)的 `Profile().query(card_id, vip6=False)`讀取同一份正式分級模型與五份必要來源，不複製另一套名單。也可用 `python -m sanguo.user_card_access 163 --vip6`查詢條件情境；這是本機資料查詢，不登入或執行戰鬥。
+
+已知VIP例外只有163／168／173；172仍是未綁定的提問候選。70的身分待確認會顯示出來，不能直接據此建追加取得輸入。155／157現有實例保留原快照，取得層不生成滿星Card14，也不代替戰鬥角色／合法性。原技能正常生成的召喚或複製產物，另由已驗證的producer／池決定，不能被當成玩家已取得；這個輸入階段區分是研究者解讀，沒有冒稱使用者逐字指定。
+
+[正式綁定與QA](../models/user-card-access-query-binding-20261101-v1.json)記錄18項正式測試、fresh六答案與兩次CLI；[原候選獨立審](../evidence/user-card-access-query-independent-review-20261101.json)的26格另算。[正式提升審核](../evidence/user-card-access-query-formal-review-20261101.json)核對完整來源與保存的fresh／CLI輸出。舊Query10 immutable binding未被此獨立介面替換，原生效果與積分狀態不增加。
