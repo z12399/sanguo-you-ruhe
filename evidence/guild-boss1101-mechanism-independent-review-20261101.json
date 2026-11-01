@@ -1,0 +1,184 @@
+{
+  "kind": "independent_Guild1101_mechanism_publication_candidate002_review001",
+  "status": "PASS_source_candidate_no_blockers",
+  "blockers": [],
+  "scope": "Only candidate002 source/text/archive portability. No new skill endpoint, full family, native battle, server formula or formal adoption accepted.",
+  "source_pins": [
+    {
+      "file": "outputs/guild1101-mechanism-publication-20261101/handoff002.public.json",
+      "bytes": 5281,
+      "sha256": "360cc004f044e19a017ad03fb199e197822882c02edbcce7d4b0f1fe3a64bfc6"
+    },
+    {
+      "file": "outputs/guild1101-mechanism-publication-20261101/manifest002.public.json",
+      "bytes": 53989,
+      "sha256": "9d6ffe3d3318d074faa6e531db73aa81512195ddaa69657e3c99d88650e8a2f5"
+    },
+    {
+      "file": "outputs/guild1101-mechanism-publication-20261101/readback002.public.json",
+      "bytes": 27415,
+      "sha256": "31762058d63ad41814ccaf7aad48b4f2274d76ecc726fe44c884f7eadce5510c"
+    },
+    {
+      "file": "outputs/guild1101-mechanism-publication-20261101/human-erratum001.public.json",
+      "bytes": 654,
+      "sha256": "281511dc9b68025dd35ca7cbb4728476944ca6371509755fe607ef0dac1c4bd0"
+    },
+    {
+      "file": "outputs/guild-offline-enemy-source-20261101/today-exact9-spec-plan004.public.json",
+      "bytes": 226781,
+      "sha256": "5ce9d401332273b4397c2b5898e418e168cbf901cc3bbd9c00cbe8e7e0160a9e"
+    },
+    {
+      "file": "outputs/guild-boss586-skill-specs-20261101/skill-specs007.public.json",
+      "bytes": 206510,
+      "sha256": "97b3f7391a595305b0da00071ba336b9c6d590ce3d3ffa123eedb020ec2ca787"
+    },
+    {
+      "file": "outputs/guild1101-npc9-source-20261101/mechanism-spec001.public.json",
+      "bytes": 71948,
+      "sha256": "a9022cc2d99adb5e16bf80473ea8546fbdce962673183b3491ae24f5388aba57"
+    },
+    {
+      "file": "outputs/guild1101-mechanism-publication-20261101/candidate002/models/guild-boss1101-mechanism-spec-0433-v1.json",
+      "bytes": 306056,
+      "sha256": "cf7642062f1fadee529a8303ced05db1bf5754ba2695a4707dce6a26ecbf87de"
+    },
+    {
+      "file": "outputs/guild1101-mechanism-publication-20261101/candidate002/docs/guild-boss1101-mechanisms.md",
+      "bytes": 7817,
+      "sha256": "82c8f325e2d6c81adf00647cb0019708004463fd79a2b97028f0a4e7329be1d2"
+    },
+    {
+      "file": "outputs/guild1101-mechanism-independent-review-20261101/review003.py",
+      "bytes": 10255,
+      "sha256": "21c32832dd51517c090493ff78fbecbeed72a23d09e675f04127e6547dcf22b3"
+    },
+    {
+      "file": "outputs/guild1101-mechanism-independent-review-20261101/finalize001.py",
+      "bytes": 8996,
+      "sha256": "e43ea178b356bdcd37f8c0919358fb6447919d21850bacdda058bbc1e014c681"
+    }
+  ],
+  "machine_checks": {
+    "file": "outputs/guild1101-mechanism-independent-review-20261101/checks002.public.json",
+    "bytes": 147149,
+    "sha256": "3544ad0202e92dfa2272d62303914b92ef5823e4bff59e105f6ddb8cc22ba415"
+  },
+  "raw_XML_checks": {
+    "file": "outputs/guild1101-mechanism-independent-review-20261101/raw-XML001.public.json",
+    "bytes": 1814,
+    "sha256": "a3e7585d0a0dd06fc24cc26e234a02757a91aa6103ff702edae1b0ed95441300"
+  },
+  "counts": {
+    "members": 183,
+    "enemy_clauses": 55,
+    "kernel_clauses": 14,
+    "master_functions": 100,
+    "current_direct_functions": 71,
+    "scheduler_functions": 24,
+    "unique_union": 119
+  },
+  "checks_passed": 1519,
+  "checks_failed": 0,
+  "literal_copy_result": "All9 whole enemy skill records and55 clauses equal current004; selected raw/params/clauses also equal master007. All14 kernel clauses/phase table/producer annex equal NPC9 source.",
+  "archive_result": "All183 unique members decode to exact original UTF8 bytes and manifest SHA; all indexed full function byte lengths/body SHA and source pointers checked. 100 master union71 direct union24 kernel gives119 distinct VA/body records; vtables are not counted as functions.",
+  "human_checks": [
+    {
+      "subject": "945",
+      "line": 19,
+      "verdict": "PASS_selected_source_wording",
+      "result": "原Summon1入場法傷1000；非治療。非負傷害回傳才繼續嘗試type5，回傳、實扣與昏迷成功分欄。",
+      "source_locator": "945.damage_then_control /945.damage_gate /945.control_gate；原9e5bdc與9e5c18兩個不同caller。"
+    },
+    {
+      "subject": "7013",
+      "line": 16,
+      "verdict": "PASS_selected_source_wording",
+      "result": "精確[100,90]；同步牆return−1與queued owner divine分開。FDIV/FMUL/FADD/FCVTZS保單精度，不當全D或整數D/10。",
+      "source_locator": "7013.queued-damage；原a04704/a04708/a0470c/a04710/a04720。"
+    },
+    {
+      "subject": "340",
+      "line": 15,
+      "verdict": "PASS_selected_source_wording",
+      "result": "1003=7000、2207=2000僅percent basis及明示property consumers，不是normal/divine全部傷害cap。",
+      "source_locator": "1003.percent-basis/2207.percent-basis；原9dd1cc..9dd200與type20/receiveDamage尾路。"
+    },
+    {
+      "subject": "7029/341",
+      "line": 17,
+      "verdict": "PASS_selected_source_wording",
+      "result": "7029 queued讀當時getAttack×50%，不取incoming D/固定baseAT；341依死者不同Player及listener/NoPassive/state2原gate加storedAT，不當once-turn。",
+      "source_locator": "7029.value及7026.death-dispatch/side-and-disable/exec/lifetime；原9fa114 getAttack。"
+    },
+    {
+      "subject": "221",
+      "line": 21,
+      "verdict": "PASS_selected_source_wording",
+      "result": "N是原選中其他state2收件者數；先q分給recipient再self s，餘數不補。aggregate與王份額/net分開，divine不再走type3，null source不補成原攻擊者。",
+      "source_locator": "7023.targets_rng/arithmetic/damage_order/not_recursive_normal；原9fc064..6c SDIV、9fc094/9fc0b4兩層調用。"
+    },
+    {
+      "subject": "Conjure94/100 vs ENTRY4",
+      "line": 39,
+      "verdict": "PASS_selected_source_wording",
+      "result": "945入場active不當造卡。原P94 level用owner.level/P5容量計數；P346臨時2886/P100與current1/base欄分開，新造牌onGotoFieldWithoutSummonSkill不重播普通Summon1。",
+      "source_locator": "own_baseline_producer_annex完整與NPC9原值相同；lifetime與D18仍保Unknown，不把消失當已知死亡。"
+    },
+    {
+      "subject": "NPC9",
+      "line": 7,
+      "verdict": "PASS_selected_source_wording",
+      "result": "NPC9只保九技集合的待驗證推論，未造獨立NPCID9；AI7與BP gate7、PrototypeStrategy9分域。",
+      "source_locator": "terminology及scope與current004逐值相同。"
+    },
+    {
+      "subject": "BP11/P9",
+      "line": 33,
+      "verdict": "PASS_selected_source_wording",
+      "result": "我方StrategyID11/L60/PrototypeStrategy9是解狀態，非BP9、非heal；敵StrategyID5/P6平加900 one-turnAT，非900%。",
+      "source_locator": "K10/K11/K12完整等於NPC9原kernel與phase表。"
+    }
+  ],
+  "history": "Original001 human error retained with erratum; only945 wording changes in002. Other3 candidate payloads are byte-identical001→002.",
+  "review_helper_failures_preserved": [
+    {
+      "file": "outputs/guild1101-mechanism-independent-review-20261101/review-helper-failure001.public.json",
+      "bytes": 431,
+      "sha256": "e8483a847577e4377cd7c7dedf67af66eb8ba3f936811c354c16079334e432ac"
+    },
+    {
+      "file": "outputs/guild1101-mechanism-independent-review-20261101/review-helper-failure001.log",
+      "bytes": 553,
+      "sha256": "58c2761ec322fdca47b331bf9687da97eb51c5f6c1a100c026130823f996cc1d"
+    },
+    {
+      "file": "outputs/guild1101-mechanism-independent-review-20261101/review-helper-failure002.public.json",
+      "bytes": 510,
+      "sha256": "0ef5344f64bda6acc6521aa7ac526f8b8214512e1060654e1ae9b7701b138954"
+    },
+    {
+      "file": "outputs/guild1101-mechanism-independent-review-20261101/checks001.public.json",
+      "bytes": 147157,
+      "sha256": "dabecf0bed10b306286bafe45a66272f49633238d1ce16e9a4c8c4390e39083b"
+    }
+  ],
+  "helper_correction_boundary": "Reviewer001 assumed every kernel ref hasJSON_pointer; two94 refs are source+VA+SHA. Reviewer002 required disassembly/full_disassembly and falsely rejected four name+original_source records although complete bytes/hash matched. Both reviewer failures retained; reviewer003 corrects schema recognition only. Candidate/source bytes unchanged.",
+  "unclosed": [
+    "Source preservation/selected semantic review does not prove all possible119 function branches or effect endpoints.",
+    "No new native differential/caller/lifecycle acceptance in this package; root baseline actual has a separate receipt.",
+    "Original server response tuple, legality, gross attribution and score/bonus aggregation/rounding remain as declared Unknown.",
+    "Root must independently finish exact private-value scan and adoption/Git receipt; this review reads no private file."
+  ],
+  "operations": {
+    "VM": 0,
+    "ELF": 0,
+    "UI_ADB": 0,
+    "private": 0,
+    "network": 0,
+    "Git": 0,
+    "formal_write": 0,
+    "author_file_modifications": 0
+  }
+}

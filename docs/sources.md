@@ -1,5 +1,7 @@
 # 資料來源索引
 
+2026-11-01新增[今日1101九技與排程規格](guild-boss1101-mechanisms.md)及[原生基準／同輸入重播](guild-boss1101-native-baseline.md)：來源規格55＋14條、183源／119完整函式，與新main＋CP實際778exec各自分域。1519來源與422實際核對通過；84後端來源、兩完整raw、metrics及journal可逆保留，原host失敗不刪。王體net144051不是完整gross或積分公式；正式0／14與CLI0／1保持。
+
 2026-11-01新增[軍團邪神唯一訓練實測](guild-boss-live-training-result.md)：2116個人分與共享HP淨差144051分列，九份安全源完整可逆封裝，244與14361既存審核收據及兩次review helper失敗保留。原outcome臺北13:02:50與「13:13」轉述標籤並存；不是新server response、gross或積分公式驗證。同期[ADB新頁面](../evidence/guild-boss1101-adb-readonly-observation-20261101.json)補40回合及蜀／群每張3%文字，0新挑戰，原識別媒體與hash留本機。
 
 本批[95完整規格／Query10／焦點整合](../evidence/full-model-prototype95-query10-focus-integration-20261101.json)接受C10／125與303／305精確SkillID；原10main＋2CP沿用，98正式回歸、16 fresh及13 CLI為新實際整合驗證。14來源盤點與338出生技能索引可攜保存，焦點輸入接受仍0／14。軍團邪神每100傷害1分只有[client/UI來源](../evidence/live-guild-boss-score-rule-client-reported-20261101.json)，server積分校準未完成；正式data／Verified計數不升格。

@@ -1,0 +1,55 @@
+{
+  "kind": "root_fixed_Guild1101_baseline_pre_native_prediction",
+  "created_at_utc": "2026-11-01T08:16:40.394906+00:00",
+  "plan": {
+    "file": "outputs/guild-offline-scenario-cli-20261101/native-plan002.public.json",
+    "bytes": 22785,
+    "sha256": "49a9e0362b3aad8628dc07096adcef379b7467be11f149dbc53741ebadd76658"
+  },
+  "request": {
+    "file": "outputs/guild-offline-scenario-cli-20261101/recorded-baseline001.public.json",
+    "bytes": 36263,
+    "sha256": "9d004912bcbe50e0ada0e247463ca9bbb8aedb243b04617cce887bdc050e9c1c"
+  },
+  "peer": {
+    "file": "outputs/guild-scenario-metrics-review-20261101/review002.public.json",
+    "bytes": 6124,
+    "sha256": "5a540cd0e85182f0bad5d9ba88730e6f6a597719193c6672ba416e52de522800"
+  },
+  "source_pins_count": 116,
+  "expected_source_comparison": {
+    "first_manual_projection": [
+      5,
+      2,
+      3
+    ],
+    "first_comparable_deviation": null,
+    "all_preserved_source_state_and_metadata_required": true
+  },
+  "prior_native_training_prediction": {
+    "expected_exec_calls_each": 778,
+    "expected_terminal_internal_turn": 32,
+    "expected_original_primary_HP": 131130869,
+    "expected_primary_signed_net_decrease": 144051,
+    "attribution": "previous complete saved native training case, not unseen live validation"
+  },
+  "new_observer_metric_predictions": {
+    "gross": null,
+    "all_enemy_damage": null,
+    "score": null,
+    "why": "Not measured with this observer; no requirement that any new metric equal2116 or inferred184000"
+  },
+  "allowed_maximum_native_ends": 2,
+  "allowed_profiles": [
+    "recorded baseline only"
+  ],
+  "new_Guild_trial_or_challenge": 0,
+  "if_failure": "Save raw and stop this epoch; any repair requires new exact plan/authorization, no automatic retry",
+  "budgets": {
+    "wall_seconds": 600,
+    "microsteps": 20000,
+    "events": 200000,
+    "checkpoint_replays": 1
+  },
+  "formal_acceptance_unchanged": "0/14; CLI0/1 until separate arbitrary-owned validation"
+}
