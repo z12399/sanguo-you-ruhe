@@ -1,0 +1,95 @@
+{
+  "kind": "independent_P61_full_selected_source_semantics_and_bounded_evidence_review",
+  "author_handoff": {
+    "file": "outputs/boss-prototype61-source-author-20261102/handoff003.public.json",
+    "bytes": 3861,
+    "sha256": "6d6f25fbee3d2ad722302474c6e0cd1c93d492984776c35f5ddd174dd621d21c"
+  },
+  "source_index": {
+    "file": "outputs/boss-prototype61-source-author-20261102/source-index001.public.json",
+    "bytes": 13228,
+    "sha256": "c32a51c26a3bc674be7a6fa8ed991ceb370712dd9c08f9c2b0131e01f1cdb8e7"
+  },
+  "specification": {
+    "file": "outputs/boss-prototype61-source-author-20261102/readable-spec-source003.public.json",
+    "bytes": 42324,
+    "sha256": "82c2da26f239500cc0e0e9c4a5997f657e4bf2ae780edea27e22c9210a70f770"
+  },
+  "human": {
+    "file": "outputs/boss-prototype61-source-independent-20261102/README001.md",
+    "bytes": 5996,
+    "sha256": "6e327b6ba72e08b9709daa053eb47b49048686cdaffde1302c37682b1376209f"
+  },
+  "source_algorithm_faithful_after003": true,
+  "substantive_source_correction": {
+    "found": "reset(false) bossflag currentHP clamp missing in002",
+    "source_PC": "9dee44..70",
+    "fixed_in003": true,
+    "other_narrow_precision": [
+      "effect26 after nonempty targets and successful Condition",
+      "equal-position tie retains draw insertion order"
+    ]
+  },
+  "independent_counterexamples": {
+    "file": "outputs/boss-prototype61-source-independent-20261102/counterexamples001.public.json",
+    "bytes": 2288,
+    "sha256": "824db461f52d53325978d309c636f9781e2febf2b9e8dee7f48979060192fa1c"
+  },
+  "existing_dynamic": {
+    "file": "outputs/boss-prototype61-source-independent-20261102/existing-P61-dynamic001.public.json",
+    "bytes": 148720,
+    "sha256": "fce48f4e2c750a61c6ca4881c6b345cdb85b4a3ab5ae58b497919dec996385c9"
+  },
+  "shared_receiveHeal_reuse": {
+    "file": "outputs/boss-prototype61-source-independent-20261102/shared-receiveHeal-reuse001.public.json",
+    "bytes": 3032,
+    "sha256": "86a674e28bacd42efe4c95a97915afe7bcc77741a18b9d3c09bac054ac373b53"
+  },
+  "what_is_source_decidable": [
+    "Gate RNG -> HpNotFull selector -> Condition -> name/effect26 -> recipient loop",
+    "Count limits recipients, never a heal denominator",
+    "p4=0 flat+casterTotalAT each recipient, no p5 read; distinct FMUL/FADD/FCVTZS",
+    "p4!=0 recipient current MaxHP then FCVTZS then signed p5 cap",
+    "Recipient receiveHeal void/currentHP only; Wound and cap separate; no max/base writer",
+    "No P61-specific duration/buff; reset and boss clamp source precise",
+    "All17 nonempty selected conditions/emptyStar via same common helper, no star heal multiplier"
+  ],
+  "source_not_runtime_unknown": [
+    "server tape distribution and legal negative-index domain",
+    "arbitrary FPCR/nonfinite/Wound/W32/copy/free safety beyond observed cases",
+    "direct late getAttack/MaxHP tap and Wound per-recipient values absent from these old baseline observers"
+  ],
+  "acceptance_limit": "Source spec and named shared/API clauses can be reused. Dynamic positive cases are not all branches; no automatic C12. P61-specific Summon, condition-failure selector cursor, p5 cap-binding and recipient reentry need coverage determination, not automatic new-VM demand.",
+  "full_P61_accepted": false,
+  "C_increment": 0,
+  "operations_ELF_VM_native_live_formal_Git_spawn": 0,
+  "predecessor": {
+    "file": "outputs/boss-prototype61-source-independent-20261102/review001.public.json",
+    "bytes": 3326,
+    "sha256": "55c02024bf4ffcea95fa4ffc241ecc1af0755c35153602cc1b1934a2185f754a"
+  },
+  "criteria_matrix": {
+    "file": "outputs/boss-prototype61-source-independent-20261102/criteria-matrix001.public.json",
+    "bytes": 6515,
+    "sha256": "ae9ebbe0e7d651bb2d32ef2a56aef59cc4ffcdb63f3e906a7df5f89e0bd7b2e8"
+  },
+  "guard_errata": {
+    "file": "outputs/boss-prototype61-source-independent-20261102/checks002.public.json",
+    "bytes": 814,
+    "sha256": "2495d26679de9de86a8c117db7efc458fecf5a0d3e5f8ff514962a61d1eb753e"
+  },
+  "validated_coverage_source_only": {
+    "owned": [
+      46,
+      35,
+      16,
+      46
+    ],
+    "target_profile_rows": 28,
+    "source": {
+      "file": "outputs/boss-prototype61-source-author-20261102/coverage-owned338-target14001.public.json",
+      "bytes": 51217,
+      "sha256": "41e9b35fbcd40ecaccd407e22c71bfbf712b2ea460534d1536c39a230767ea58"
+    }
+  }
+}

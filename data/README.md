@@ -13,3 +13,6 @@
 當前魔王焦點採正式輸入0／14與條件可模擬14／14分域。D(t)、假設與已跑案例各自保留輸入及來源epoch；尚未執行的完整情境不增加條件分子，已跑多隊也不重複計同一target。server gross與積分公式尚未閉合。
 
 後續新增資料仍須記錄來源、取得日期、平台／版本與驗證範圍，分開使用者提供、已確認、假設與未知。原始觀測與整理後資料分開，不覆蓋歷史；不提交個資、帳號識別或大型媒體。`templates/`只是錄入範本；SQLite等查詢快取可再生，來源JSON及其精確binding才是版本依據。
+
+
+已獨審但尚未完成全族驗收的[治療／攻擊吸血來源模型](../models/health-source-semantics-adoption-20261102-v1.json)另記source_semantics_reviewed，並保完整原資料及可逆source payload。它不加入accepted_readable C11，不把RawCatalog的uncompiled/null effect當空效果，也不改29項正式Unknown或native後端。

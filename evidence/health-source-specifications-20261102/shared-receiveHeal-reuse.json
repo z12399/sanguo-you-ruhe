@@ -1,0 +1,97 @@
+{
+  "kind": "exact_saved_shared_recipient_writer_bounded_reuse",
+  "source": {
+    "file": "evidence/native-damage-heal-0433-20261031.json",
+    "bytes": 56952,
+    "sha256": "727f7346246e00ead6b8149c94ec3735e3dda933bd441373b2bd19a60cf34f0a"
+  },
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "functions": [
+    {
+      "name": "BattleCard::receiveHeal(int)",
+      "va": "0x9dd3a8",
+      "size_bytes": 104,
+      "file_offset": 10343336,
+      "sha256": "b59ab35b36e9f97efb5c7af7156fe432b299cd1a2a36fa7f681ebc8caa03eb95"
+    },
+    {
+      "name": "BattleCard::calcHealReduce(int)",
+      "va": "0x9dd410",
+      "size_bytes": 68,
+      "file_offset": 10343440,
+      "sha256": "71000603562aeb4413376ce36c0817e9ef26f806d2738bdc4bdf0e22a4a731a0"
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "packaged",
+      "direct_heal_capture": {
+        "file": "outputs/native-damage-heal-20261031/run-002/direct-heal-packaged.json.gz",
+        "bytes": 847,
+        "sha256": "89a03fdef6f1b5ca6893863c56921964b6e7d1066a3c6c1faec5978bdf107993"
+      },
+      "helper_and_signed_capture": {
+        "file": "outputs/native-damage-heal-20261031/run-002/float-signed-packaged.json.gz",
+        "bytes": 421,
+        "sha256": "03849ce83801a7f2477d8825eece78b81bca5a75df85d70c6a8995bb9bbc844f"
+      },
+      "direct_cells": 12,
+      "Wound_values": [
+        0,
+        37,
+        100,
+        101
+      ],
+      "amounts": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        90,
+        999,
+        1000,
+        1001,
+        16777217,
+        2147483647
+      ],
+      "intmax_after_HP": -2147481249,
+      "scope": "Same receiveHeal 9dd3a8 currentHP/Wound/negative/cap/W32 ADD limited inputs. calcHealReduce is separate and not called by P61. No blanket FPCR/signed extremes, P61 cap, or whole-family acceptance."
+    },
+    {
+      "profile": "cache_candidate",
+      "direct_heal_capture": {
+        "file": "outputs/native-damage-heal-20261031/run-002/direct-heal-cache_candidate.json.gz",
+        "bytes": 847,
+        "sha256": "89a03fdef6f1b5ca6893863c56921964b6e7d1066a3c6c1faec5978bdf107993"
+      },
+      "helper_and_signed_capture": {
+        "file": "outputs/native-damage-heal-20261031/run-002/float-signed-cache_candidate.json.gz",
+        "bytes": 421,
+        "sha256": "03849ce83801a7f2477d8825eece78b81bca5a75df85d70c6a8995bb9bbc844f"
+      },
+      "direct_cells": 12,
+      "Wound_values": [
+        0,
+        37,
+        100,
+        101
+      ],
+      "amounts": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        90,
+        999,
+        1000,
+        1001,
+        16777217,
+        2147483647
+      ],
+      "intmax_after_HP": -2147481249,
+      "scope": "Same receiveHeal 9dd3a8 currentHP/Wound/negative/cap/W32 ADD limited inputs. calcHealReduce is separate and not called by P61. No blanket FPCR/signed extremes, P61 cap, or whole-family acceptance."
+    }
+  ],
+  "C55_wall_heal_used_as_role_heal": false,
+  "new_native_ELF_VM": 0
+}

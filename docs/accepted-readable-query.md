@@ -281,3 +281,6 @@ v8的7個正銘文ID只因真正`GeneralRewardInfo+90 → getSkillConfig`consume
 </details>
 
 </details>
+
+
+[P61來源規格](prototype61-source-reviewed.md)與[P250來源規格](prototype250-source-reviewed.md)已通過來源語義審核，已有有界native條款分開重用；完整十二項／F門檻尚未通過，所以不列入本accepted_readable C11查詢。來源可讀不等於full族接受，查詢未升格不代表沒有算法資料，詳[來源接受層](../models/health-source-semantics-adoption-20261102-v1.json)。

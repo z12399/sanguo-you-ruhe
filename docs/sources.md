@@ -371,3 +371,11 @@ UI GuildConfig與原battle normalcallback不混一，沒有從表40推80或activ
 ## 14個既有魔王基準的終局瓶頸（2026-11-02）
 
 [人讀總表](boss-baseline-bottlenecks.md)採現行target-index-v3的14個baseline，完整讀原main raw共5,385,429B並對exact summary／metrics／result；根盤點與獨審數值、終態無差。11牆0、1全空、2timeout，71筆HP跨零中12筆後有正HP；最高三回合不代全部回合總額、queued最後牆傷SkillID保持Unknown。[有界接受層](../models/boss-baseline-terminal-acceptance-20261102-v1.json)只接受這14份既有基準的診斷，1101明確為recorded144051，沒有換成另385004情境。原581／28審者pointer-schema失敗及窄28／0更正全保，沒有重跑native／CP或修改原raw。[14目標實戰缺口頁](boss-target-live-gaps.md)只列來源、校準與保留驗證的資料下限，不是新Begin實作或挑戰授權；C11、正式0／14、條件14／14及A–H0／8不變。
+
+
+## P61治療與P250攻擊吸血完整選定來源（2026-11-02）
+
+[P61人讀](prototype61-source-reviewed.md)／[P250人讀](prototype250-source-reviewed.md)按各自兩manifest完整列出79／81與65／66原定義、全部原params／Condition／Star／Summon及持有來源；[現行採用](../models/health-source-semantics-adoption-20261102-v1.json)接獨立語義審核、P61原207請求與共用writer有限證據。原source/draft、失敗及code可逆保存，root只調導航及接受邊界文字；沒有新native／ELF／帳號操作或配隊推薦。來源算法已決與F數值觀測欠項分開；完整C11不升，正式0／14、條件14／14及A–H0／8不變。
+
+
+本批亦更正一份來源封裝的本機定位欄：[投影勘誤](../evidence/source-metadata-locator-projection-20261102/erratum001.json)保留原始metadata於本機ZIP；公開只另列同31ee、原常量及code引用的明示安全投影。回血來源保留144份完整原payload，另1份metadata為非原件投影；既有14基準的portable來源封裝同樣採15份原件＋1份投影。診斷資料、算法、計數與Git歷史不變。

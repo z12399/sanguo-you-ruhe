@@ -1,0 +1,215 @@
+{
+  "kind": "P250_independent_semantic_source_review_v1",
+  "date": "2026-11-02",
+  "reviewer": "/root/ledger_query_review",
+  "subject_handoff": {
+    "file": "outputs/boss-prototype250-complete-source-author-20261102/handoff001.public.json",
+    "bytes": 6252,
+    "sha256": "73013cea041e7ef3c89e40c063c0da96fa7803704efd8b6b2e8fe15ff456008f"
+  },
+  "subject_human": {
+    "file": "outputs/boss-prototype250-complete-source-author-20261102/README002.md",
+    "bytes": 26056,
+    "sha256": "7c7d0b9411356fc16cf0a207c872fb02288d02d0c64aba2338cad1f60e4381c8"
+  },
+  "subject_spec": {
+    "file": "outputs/boss-prototype250-complete-source-author-20261102/specification002.public.json",
+    "bytes": 11649,
+    "sha256": "987542cfb8d6265da752858ac2383feb12846c8b00b5c1b5861d06c84664cf18"
+  },
+  "human": {
+    "file": "outputs/boss-prototype250-complete-source-independent-20261102/獨立語義審核001.md",
+    "bytes": 7139,
+    "sha256": "6bfa6734a37dbb3da258444c57dea56536eb03217a9c6bcd756df355774db166"
+  },
+  "verdict": {
+    "source_human_readable_candidate": "acceptable_with_bounded_precision_notes",
+    "core_algorithm_blockers": [],
+    "existing_selected_native_clauses": "reusable_only_899_3389_exact_recorded_scope",
+    "full_family_accepted": false,
+    "C_increment": false
+  },
+  "independent_new_work": {
+    "input_source_projection_checks": 31,
+    "semantic_counterexamples": 11,
+    "source_order_checks": 5,
+    "failed_active_checks": 0,
+    "author_QA_import_or_recount": false,
+    "fresh_native_or_full_old_raw_audit": false
+  },
+  "evidence": [
+    {
+      "file": "outputs/boss-prototype250-complete-source-independent-20261102/input-review002.public.json",
+      "bytes": 15775,
+      "sha256": "5f881fd3f249cb441ade167fb25df8665b36cbf0aff543207de9165be7a37293"
+    },
+    {
+      "file": "outputs/boss-prototype250-complete-source-independent-20261102/semantic-counterexamples001.public.json",
+      "bytes": 7335,
+      "sha256": "e1301e2827b1dc57cc591dc6f4514a9caf39324de2934b7bc22cd31d8478bd01"
+    },
+    {
+      "file": "outputs/boss-prototype250-complete-source-independent-20261102/reader-history001.public.json",
+      "bytes": 737,
+      "sha256": "2c4ed56717def0bd9f0571184e7ff53f0419b6e3bb821ced03287651f18a4209"
+    }
+  ],
+  "acceptance_12": [
+    {
+      "id": 1,
+      "topic": "原定義閉包",
+      "source_determined": "兩版65/66十欄、共通65原attrs/ordered children、runtime2297、全部三參數/空條件、held29/17/16/34均獨核。",
+      "PCs": "a3ab04–a3ab14; a3af20–a3af4c",
+      "existing_exact_native_reuse": "舊338原出生完整row可精確重用，不能當本族效果測試。",
+      "remaining_classification": "來源已閉合；不是要求重跑全338或全65/66出生。",
+      "source_semantic_blocker": false,
+      "full_family_acceptance_granted": false
+    },
+    {
+      "id": 2,
+      "topic": "物件與旗標",
+      "source_determined": "原factory申請168B；C1/type4/passive/magic0/priority0/counter99999與同址舊metadata相符。",
+      "PCs": "9fe504–9fe57c; 9e4444; a3ab04–a3ab14",
+      "existing_exact_native_reuse": "899/3389真exec/caller可支持使用到該原族，但不等每個C1欄位readback。",
+      "remaining_classification": "完整vtable/runtime欄位本次未新驗，不由三個virtual slot冒全表。這是未觀測，不是已見ABI歧義。",
+      "source_semantic_blocker": false,
+      "full_family_acceptance_granted": false
+    },
+    {
+      "id": 3,
+      "topic": "producer與D域",
+      "source_determined": "普通與Splash同步D>=1；kind0 receiveNormal返回D無同本地正值門；NoPassive先擋回呼。",
+      "PCs": "9dc7e8–9dc804; a001bc–a001e4; 9d7888–9d7958; 9dce84–9dcf60",
+      "existing_exact_native_reuse": "舊899/3389真P250 enclosing receiveHeal clauses可重用。",
+      "remaining_classification": "不以舊總量倒推全部D；具體多caller/D身份要實際紀錄。正常caller分支算法來源已決。",
+      "source_semantic_blocker": false,
+      "full_family_acceptance_granted": false
+    },
+    {
+      "id": 4,
+      "topic": "recipient選取",
+      "source_determined": "self owner；group exec時目前Player field非null/state2依deque順序，包含owner/滿血，不抽樣。",
+      "PCs": "9fe67c–9fe688; a0d12c–a0d168; 9fe788–9fe794",
+      "existing_exact_native_reuse": "舊3/4/5人group frame與滿血實補0可重用，並非所有recipient變動。",
+      "remaining_classification": "列出某場實際晚讀列表需紀錄；規則本身非來源Unknown，不自動開0/1/N矩陣。",
+      "source_semantic_blocker": false,
+      "full_family_acceptance_granted": false
+    },
+    {
+      "id": 5,
+      "topic": "先pop與gate順序",
+      "source_determined": "done、pop D先於enable/Config/owner/state/params、Condition、RNG；self滿HP在RNG後。",
+      "PCs": "9fe5b0–9fe638; 9fe790–9fe794",
+      "existing_exact_native_reuse": "舊選定群療沒有直接FIFO readback。",
+      "remaining_classification": "先pop及失敗耗D來源可判；未動態觀察多筆D不等必須native才知算法。",
+      "source_semantic_blocker": false,
+      "full_family_acceptance_granted": false
+    },
+    {
+      "id": 6,
+      "topic": "Condition/Star",
+      "source_determined": "所有selected原空；空list成功，sum0/counter0；沒有p250星數乘量或counter>0門。",
+      "PCs": "9e4554; 9e4568–9e45c4; 9e4790–9e4804; 9fe618–9fe620",
+      "existing_exact_native_reuse": "重用同hash空條件條款，不轉授非空500/501/502。",
+      "remaining_classification": "非空mutation不屬selected域，毋須重跑C43補證。",
+      "source_semantic_blocker": false,
+      "full_family_acceptance_granted": false
+    },
+    {
+      "id": 7,
+      "topic": "RNG與閾值",
+      "source_determined": "一個signed raw draw，r>p2拒絕；p2=50/100不是實服校準百分率；wrapper不使用bounds裁值。",
+      "PCs": "9fe624–9fe648; 9d8ae4; a52158",
+      "existing_exact_native_reuse": "舊group正常發動證據不驗p50/任意tape。",
+      "remaining_classification": "來源比較/游標函數可決；實服分布與合法值域Unknown，無需為形式已知比較做盲native。",
+      "source_semantic_blocker": false,
+      "full_family_acceptance_granted": false
+    },
+    {
+      "id": 8,
+      "topic": "數值與取整",
+      "source_determined": "逐步SCVTF/F32除100×D、group再F32除N、最後FCVTZS；非整數floor或守恆分配。",
+      "PCs": "9fe730–9fe75c; 9fe850–9fe874",
+      "existing_exact_native_reuse": "舊899/3389原請求可有限重用，不得反推其未tap D。",
+      "remaining_classification": "本機finite來源反例可檢模型等價；FPCR/FPSR及超界FCVTZS結果真Unknown。",
+      "source_semantic_blocker": false,
+      "full_family_acceptance_granted": false
+    },
+    {
+      "id": 9,
+      "topic": "Wound與HP writer",
+      "source_determined": "receiveHeal拒q<0/滿HP，Wound signedfactor、F32→FCVTZS負值清0，再W32 ADD/signedmin；不改max/base。",
+      "PCs": "9dd3a8–9dd40c; 9fe780; 9fe878",
+      "existing_exact_native_reuse": "舊request/actualHP分域與滿HP0可重用；未有本次新Wound差分。",
+      "remaining_classification": "正常writer算術來源已決；極大值可達性與負HP過渡/實際狀態仍有界未知。",
+      "source_semantic_blocker": false,
+      "full_family_acceptance_granted": false
+    },
+    {
+      "id": 10,
+      "topic": "FIFO/快照/cleanup",
+      "source_determined": "每callback先queue skill再append D；context覆寫但D FIFO；exec前cleanup只移每object第一個同pointer node，回後+89決pop。",
+      "PCs": "9dcf2c–9dcf60; 9feab0; 9d76b8–9d77f4",
+      "existing_exact_native_reuse": "舊群療收據不聲稱FIFO或任意free安全。",
+      "remaining_classification": "不推重複pointer全取消；特定移除/重入/換隊交錯須身份與lifetime紀錄，不靠數字配對。",
+      "source_semantic_blocker": false,
+      "full_family_acceptance_granted": false
+    },
+    {
+      "id": 11,
+      "topic": "防護與致死互動",
+      "source_determined": "D為normal防護/保命/致死後返回域；NoPassive在producer，P250 consumer無額外NoPassive讀；ownerstate2才執行。",
+      "PCs": "9dcd08; 9dd454; 9dd684; 9dd05c; 9dce84; 9fe5fc",
+      "existing_exact_native_reuse": "舊已審normal/group路有限重用；不能升所有傷害均吸血或全抗性族。",
+      "remaining_classification": "晚加NoPassive不改consumer既有條件；哪次死亡/召喚發生仍由具體raw判，無全域免疫捷徑。",
+      "source_semantic_blocker": false,
+      "full_family_acceptance_granted": false
+    },
+    {
+      "id": 12,
+      "topic": "reset/到期/接受邊界",
+      "source_determined": "本體無duration/temp writer；共用reset僅counter，retain D/enable；完整cleanup清lists/params，原移除不是任意pointer安全保證。",
+      "PCs": "9e44bc; 9deda4; 9db0c8; a07dc0; a07f5c",
+      "existing_exact_native_reuse": "舊兩長戰main+wholeCP僅其固定selected條款，不是全族新自然場。",
+      "remaining_classification": "不因exec/constructor/來源QA計數升full；本審無新probe/授權，root另決可讀性採納與C分子。",
+      "source_semantic_blocker": false,
+      "full_family_acceptance_granted": false
+    }
+  ],
+  "nonblocking_precision_notes": [
+    {
+      "id": "N1_gap_is_not_algorithm_ambiguity",
+      "location": "README002 十二項接受狀態與最小缺口／必要的下一步",
+      "finding": "先pop、門檻、滿HP分母、正常Wound/cap已由來源決定；將它們統稱來源尚不能判定，容易帶出不必要native。",
+      "requested_projection": "來源已決但尚無逐例動態觀察，與FP越界/特定實際生命週期等真Unknown分開；不自動排新矩陣。"
+    },
+    {
+      "id": "N2_cleanup_first_match",
+      "location": "README002 重入、到期、移除與交互",
+      "finding": "9d7728直接跳外層下一cleanup object；每object只刪第一個匹配FIFO node。候選沒有說all且保任意free Unknown，並非剩餘算法blocker。",
+      "requested_projection": "採用摘要明示first matching；不要以cleanup宣稱重複pointer全清或任意free安全。"
+    }
+  ],
+  "unresolved_not_new_probe_authorization": [
+    "FPCR/FPSR與越界FCVTZS值",
+    "畸形容器/任意free安全與具體重複排程可達交錯",
+    "未見某場晚讀Player/field/ownerstate/完整D資料流",
+    "實服RNG分布、server合法性與gross"
+  ],
+  "new_probe_plan": [],
+  "scope": {
+    "C": "11/125",
+    "formal_focus_inputs": "0/14",
+    "conditional_focus_targets": "14/14",
+    "AH": "0/8",
+    "server_legality": null,
+    "certified_gross": null,
+    "new_ELF": 0,
+    "new_VM": 0,
+    "new_native": 0,
+    "formal_writes": 0,
+    "Git": 0,
+    "spawn": 0
+  },
+  "read_scope": "Full saved P250 C1/exec/onTrigger and main producer/heal/shared lifecycle sources read. Exact prior complete factory/damage-consumer/common BASE function bodies reused where hashes match, relevant callsite branches reread. Splash callback scope only; no full Splash-family acceptance."
+}

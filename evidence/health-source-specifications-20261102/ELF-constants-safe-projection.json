@@ -1,0 +1,122 @@
+{
+  "kind": "explicit_public_safe_projection_of_original_ELF_constant_metadata",
+  "projection_only_not_exact_original_bytes": true,
+  "original_metadata": {
+    "file": "outputs/boss-prototype97-constants-root-20261102/ELF-constants001.public.json",
+    "bytes": 3167,
+    "sha256": "d70a68e3bca012270d49d01642c148c0fb5fcb8fccc0864b9f781a7e269cbb09"
+  },
+  "omitted_original_fields": [
+    "/library/path",
+    "/external_parent_AGENTS_checked_absent"
+  ],
+  "policy": "Only the absolute local library locator and external ancestor AGENTS locators are omitted. All original constant bytes/decoded values, source refs, code PCs, historical operation counts, timestamp and acceptance limits remain unchanged in metadata. This projection cannot reconstruct the exact original body. The original is preserved locally in the indexed archive.",
+  "metadata": {
+    "kind": "root_source_bound_P97_two_ELF_constant_reads",
+    "at_utc": "2026-11-01T19:27:52.058043+00:00",
+    "library": {
+      "bytes": 19307264,
+      "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+    },
+    "source_refs": [
+      {
+        "file": "outputs/boss-prototype97-complete-source-author-20261102/new-saved-source/0x9f648c.txt",
+        "bytes": 882,
+        "sha256": "837a5ed25e1c9d513d0c75d73791645bcc3c267749cc0bb2c79e1cedf66a73b0"
+      },
+      {
+        "file": "outputs/boss-prototype97-complete-source-author-20261102/new-saved-source/0x9d7830.txt",
+        "bytes": 24648,
+        "sha256": "3a0e1143911ce78dcd14155199c2e390eccb4b865a6e95166547e316a410baa1"
+      }
+    ],
+    "reads": [
+      {
+        "name": "P97_constructor_packed_priority_counter",
+        "VA": "0xf15500",
+        "bytes": 8,
+        "file_offset": 15815936,
+        "hex": "000000009f860100",
+        "PT_LOAD": {
+          "p_offset": 0,
+          "p_vaddr": 0,
+          "p_filesz": 18054040,
+          "p_memsz": 18054040,
+          "p_flags": 5
+        },
+        "little_endian_signed_W32": [
+          0,
+          99999
+        ],
+        "written_to_this_offsets": [
+          "0x0c",
+          "0x10"
+        ],
+        "load_source_PC": "0x9f64a4",
+        "store_PC": "0x9f64d0"
+      },
+      {
+        "name": "execTurn_damage_kind_dispatch_table",
+        "VA": "0xf15316",
+        "bytes": 4,
+        "file_offset": 15815446,
+        "hex": "008549c8",
+        "PT_LOAD": {
+          "p_offset": 0,
+          "p_vaddr": 0,
+          "p_filesz": 18054040,
+          "p_memsz": 18054040,
+          "p_flags": 5
+        },
+        "table_bytes": [
+          0,
+          133,
+          73,
+          200
+        ],
+        "source_index_guard": "unsigned kind <=3; 9d7868..9d786c",
+        "target_formula": "0x9d7888 + 4 * table[kind]",
+        "source_formula_PCs": [
+          "0x9d7870",
+          "0x9d7874",
+          "0x9d7878",
+          "0x9d787c",
+          "0x9d7880",
+          "0x9d7884"
+        ],
+        "calculated_targets": [
+          {
+            "kind": 0,
+            "VA": "0x9d7888"
+          },
+          {
+            "kind": 1,
+            "VA": "0x9d7a9c"
+          },
+          {
+            "kind": 2,
+            "VA": "0x9d79ac"
+          },
+          {
+            "kind": 3,
+            "VA": "0x9d7ba8"
+          }
+        ]
+      }
+    ],
+    "source_address_erratum": "Draft f150500 was an author page/offset concatenation error; actual ADRP f15000 + LDR offset500 = f15500. Original draft preserved by source author.",
+    "scope": "Only12 constant bytes selected from the exact frozen ELF. Branch meaning still requires full caller/source interpretation. No dynamic producer/donor observation.",
+    "ELF_file_reads": 1,
+    "VM": 0,
+    "native_calls": 0,
+    "game_CU_login_live_actions": 0,
+    "counts_unchanged": {
+      "C": "11/125",
+      "formal": 0,
+      "conditional": 14,
+      "total": 14,
+      "A_H": "0/8"
+    }
+  },
+  "new_VM_ELF_native_live_formal_Git_actions": 0
+}

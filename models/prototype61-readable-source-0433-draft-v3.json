@@ -1,0 +1,1093 @@
+{
+  "kind": "P61_complete_selected_readable_source_candidate",
+  "schema_version": 1,
+  "prototype": 61,
+  "title": "多目標補血：百分比上限／固定量加施術者攻擊",
+  "status": "SOURCE_ONLY_COMPLETE_SELECTED_ROWS_NOT_FULL_FAMILY_ACCEPTED",
+  "platform": "Google international Android AArch64 0.43.3 /102",
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "profiles": {
+    "runtime": {
+      "manifest": {
+        "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+        "bytes": 31908,
+        "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+      },
+      "CardSkill_XML": {
+        "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+        "bytes": 1584964,
+        "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9"
+      },
+      "definition_ref": {
+        "file": "outputs/boss-prototype61-source-author-20261102/definitions-runtime001.public.json",
+        "bytes": 174418,
+        "sha256": "c86fedbbbd5451147f81a31cd0c7f4b59e0a6f8688dfe013f653c33f15d781bf"
+      },
+      "raw_count": 81,
+      "selected_count": 81,
+      "p4_flat_plus_casterAT_count": 22,
+      "p4_targetMaxHP_cap_count": 59,
+      "p3_counts": {
+        "100": 81
+      },
+      "conditions": {
+        "a11,a12,a13,a14": 5,
+        "": 64,
+        "a17": 4,
+        "a9": 3,
+        "a39": 5
+      },
+      "Summon_IDs": [
+        767,
+        768,
+        1423,
+        2252
+      ],
+      "ConditionStar_all_empty": true
+    },
+    "packaged": {
+      "manifest": {
+        "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+        "bytes": 19777,
+        "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+      },
+      "CardSkill_XML": {
+        "file": "evidence/client-resources/taptap-0.43.3/assets/config/CardSkill.xml",
+        "bytes": 1557543,
+        "sha256": "4c5ca0b9d341bee58aedd6920dafa81fc94d67087bab1f9efe7d2940cc1fc060"
+      },
+      "definition_ref": {
+        "file": "outputs/boss-prototype61-source-author-20261102/definitions-packaged001.public.json",
+        "bytes": 170079,
+        "sha256": "28f8b787204731ff91b9de32d14df1912917813f754b07a10e8d1e424c5bce37"
+      },
+      "raw_count": 79,
+      "selected_count": 79,
+      "p4_flat_plus_casterAT_count": 22,
+      "p4_targetMaxHP_cap_count": 57,
+      "p3_counts": {
+        "100": 79
+      },
+      "conditions": {
+        "a11,a12,a13,a14": 5,
+        "": 62,
+        "a17": 4,
+        "a9": 3,
+        "a39": 5
+      },
+      "Summon_IDs": [
+        767,
+        768,
+        1423,
+        2252
+      ],
+      "ConditionStar_all_empty": true
+    }
+  },
+  "source_index": {
+    "file": "outputs/boss-prototype61-source-author-20261102/source-index001.public.json",
+    "bytes": 13228,
+    "sha256": "c32a51c26a3bc674be7a6fa8ed991ceb370712dd9c08f9c2b0131e01f1cdb8e7"
+  },
+  "coverage": {
+    "file": "outputs/boss-prototype61-source-author-20261102/coverage-owned338-target14001.public.json",
+    "bytes": 51217,
+    "sha256": "41e9b35fbcd40ecaccd407e22c71bfbf712b2ea460534d1536c39a230767ea58"
+  },
+  "clauses": [
+    {
+      "id": "C61.01",
+      "title": "原始域",
+      "status": "SOURCE_CONFIRMED_SELECTED_DOMAIN_NOT_NEW_NATIVE",
+      "statement": "原包79、快取81，均六個signed32參數、p3=100、ConditionStar空；4個Summon為767/768/1423/2252。角色名/描述文字只作原文，語義由完整函式而來。",
+      "complete_functions": [
+        {
+          "VA": "0x9ee29c",
+          "symbol": "ActiveSkillMultiHealEx::ActiveSkillMultiHealEx(BattleCard*)",
+          "first_line": 939053,
+          "last_line": 939074,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9ee29c.txt",
+            "bytes": 880,
+            "sha256": "7f3c3e47924f4346312335c2066781e4a76b4aa81da8ae7b49546754342efd01"
+          }
+        },
+        {
+          "VA": "0x9ee2ec",
+          "symbol": "ActiveSkillMultiHealEx::exec(BattleLogic*)",
+          "first_line": 939075,
+          "last_line": 939319,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9ee2ec.txt",
+            "bytes": 11161,
+            "sha256": "587de579629514aec31dfabcfb244b77c5c847f8e222ed71634ac52ba1e7f47b"
+          }
+        }
+      ],
+      "PCs": [
+        "9ee324..334"
+      ]
+    },
+    {
+      "id": "C61.02",
+      "title": "建構/ABI",
+      "status": "SOURCE_CONFIRMED_SELECTED_DOMAIN_NOT_NEW_NATIVE",
+      "statement": "C1設Prototype61與owner、magic byte+14=1、Summon等flags初值0、params空、ConditionStars0、latch+28=0。Config/參數綁定由原factory；本批無新C1/exec通過或全族接受。D0釋放param allocation與this；不能讀free後物件。",
+      "complete_functions": [
+        {
+          "VA": "0x9ee29c",
+          "symbol": "ActiveSkillMultiHealEx::ActiveSkillMultiHealEx(BattleCard*)",
+          "first_line": 939053,
+          "last_line": 939074,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9ee29c.txt",
+            "bytes": 880,
+            "sha256": "7f3c3e47924f4346312335c2066781e4a76b4aa81da8ae7b49546754342efd01"
+          }
+        },
+        {
+          "VA": "0xa072b4",
+          "symbol": "ActiveSkillMultiHealEx::~ActiveSkillMultiHealEx()",
+          "first_line": 965263,
+          "last_line": 965280,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0xa072b4.txt",
+            "bytes": 702,
+            "sha256": "180065b72bf983e08c6ffb4414b71b4c927643392885f0466959776fd3365986"
+          }
+        },
+        {
+          "VA": "0x9e4404",
+          "symbol": "PrototypeSkill::~PrototypeSkill()",
+          "first_line": 928733,
+          "last_line": 928750,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9e4404.txt",
+            "bytes": 670,
+            "sha256": "16ad802670e65709bd898e8b11df7ae6d90bb375c18ed09f2d2b693a6d32f958"
+          }
+        },
+        {
+          "VA": "0x9e4444",
+          "symbol": "PrototypeSkill::isActiveSkill()",
+          "first_line": 928751,
+          "last_line": 928756,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9e4444.txt",
+            "bytes": 166,
+            "sha256": "f3d7c039fcf753d2091c474a1436c68ae4fbe0293ca0e3d1ee721aee5cf8803a"
+          }
+        },
+        {
+          "VA": "0x9e4454",
+          "symbol": "PrototypeSkill::isMagicSkill()",
+          "first_line": 928757,
+          "last_line": 928760,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9e4454.txt",
+            "bytes": 109,
+            "sha256": "7f2757a214f5526a497afb4babfe3bc7674ed8d73498bf8968aa04c74f18c5fc"
+          }
+        }
+      ],
+      "PCs": [
+        "9ee29c..9ee2e8",
+        "a072c8..a072f0"
+      ]
+    },
+    {
+      "id": "C61.03",
+      "title": "普通主動",
+      "status": "SOURCE_CONFIRMED_SELECTED_DOMAIN_NOT_NEW_NATIVE",
+      "statement": "普通phase先經stun(+130)跳過phase，再逐原skill iterator取active且非Summon；owner+a4>=1只放行Prototype77，故61略過。magic61受NoMagic(+128)與NoMagic2(+180)正值阻擋；NoPassive(+148)那條是非magic分支，不能直接拿來封61。原priority/iterator決定caller，非每UI回合固定一次。",
+      "complete_functions": [
+        {
+          "VA": "0x9dbbf4",
+          "symbol": "BattleCard::execBattlePhase(BattleLogic*)",
+          "first_line": 919767,
+          "last_line": 919934,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9dbbf4.txt",
+            "bytes": 8061,
+            "sha256": "b1bb6aa1c730261d1e46e80c2041c12f7a5f8a5c1f36a1d02e249e151dfa81b5"
+          }
+        },
+        {
+          "VA": "0x9dbe8c",
+          "symbol": "BattleCard::execBattlePhaseSkill(BattleLogic*)",
+          "first_line": 919935,
+          "last_line": 920016,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9dbe8c.txt",
+            "bytes": 4035,
+            "sha256": "71bf9bb32da262c9a574b4ab85058d8daddc9e5139db3cdc65a4cbd8b87cbae1"
+          }
+        },
+        {
+          "VA": "0x9e4444",
+          "symbol": "PrototypeSkill::isActiveSkill()",
+          "first_line": 928751,
+          "last_line": 928756,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9e4444.txt",
+            "bytes": 166,
+            "sha256": "f3d7c039fcf753d2091c474a1436c68ae4fbe0293ca0e3d1ee721aee5cf8803a"
+          }
+        },
+        {
+          "VA": "0x9e4454",
+          "symbol": "PrototypeSkill::isMagicSkill()",
+          "first_line": 928757,
+          "last_line": 928760,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9e4454.txt",
+            "bytes": 109,
+            "sha256": "7f2757a214f5526a497afb4babfe3bc7674ed8d73498bf8968aa04c74f18c5fc"
+          }
+        }
+      ],
+      "PCs": [
+        "9dbc28..44",
+        "9dbedc..9dbf90"
+      ]
+    },
+    {
+      "id": "C61.04",
+      "title": "Summon入口",
+      "status": "SOURCE_CONFIRMED_SELECTED_DOMAIN_NOT_NEW_NATIVE",
+      "statement": "原onGotoField另遍歷ActiveSkill且Summon byte+15非零入queue；execTurn依passive/damageTemp/moving優先序後處理Summon，LR9d7500呼exec。該路由不經普通phase NoMagic gate，exec本身亦無NoMagic檢查；不能混同initial-extra的onStayFieldWithoutSummonSkill，也不能把Summon當作召喚卡牌。",
+      "complete_functions": [
+        {
+          "VA": "0x9ddfa4",
+          "symbol": "BattleCard::onGotoField()",
+          "first_line": 922109,
+          "last_line": 922193,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9ddfa4.txt",
+            "bytes": 3639,
+            "sha256": "2df97b329e01ca770e20e3b611704944abf0efe1d485654562af0619d1a71c29"
+          }
+        },
+        {
+          "VA": "0x9de1b8",
+          "symbol": "BattleCard::onStayFieldWithoutSummonSkill()",
+          "first_line": 922246,
+          "last_line": 922304,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9de1b8.txt",
+            "bytes": 2670,
+            "sha256": "8b77e31fb516cd119f399d281d4cf251ae705c7e2c0fdca420d7fddbe83261d4"
+          }
+        },
+        {
+          "VA": "0x9d8bd8",
+          "symbol": "BattleLogic::triggerSummonSkill(ActiveSkill*)",
+          "first_line": 916584,
+          "last_line": 916609,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9d8bd8.txt",
+            "bytes": 1043,
+            "sha256": "41875009b61df253ccbd8592bbf3ba691c9addce060e21d27f0da5c9eb7e9a58"
+          }
+        },
+        {
+          "VA": "0x9d7424",
+          "symbol": "BattleLogic::execTurn()",
+          "first_line": 915023,
+          "last_line": 915147,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9d7424.txt",
+            "bytes": 5477,
+            "sha256": "38b4cc184bd8b005437087a544bdc626fe4bf728b95d0ca95e576f9c2eb22cd5"
+          }
+        }
+      ],
+      "PCs": [
+        "9de02c..9de08c",
+        "9d74b4..9d7500"
+      ]
+    },
+    {
+      "id": "C61.05",
+      "title": "exec前置與順序",
+      "status": "SOURCE_CONFIRMED_SELECTED_DOMAIN_NOT_NEW_NATIVE",
+      "statement": "exec先config非NULL、owner非NULL、param vector至少6；沒有直接owner state2 guard。先p3 gate，再HpNotFull選目標；空清單便返回、不查Condition。非空後才查commonCondition，失敗釋放暫存清單且無治療。 非空且Condition成功後才先呼playSkillNameEffect，再走原Effect事件；所有selected Effect原值空，原Config沒有正Effect時使用26。這些呼叫在逐受者治療前，不能把effect入口當實療。",
+      "complete_functions": [
+        {
+          "VA": "0x9ee2ec",
+          "symbol": "ActiveSkillMultiHealEx::exec(BattleLogic*)",
+          "first_line": 939075,
+          "last_line": 939319,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9ee2ec.txt",
+            "bytes": 11161,
+            "sha256": "587de579629514aec31dfabcfb244b77c5c847f8e222ed71634ac52ba1e7f47b"
+          }
+        }
+      ],
+      "PCs": [
+        "9ee310..444",
+        "9ee5a8..5ec",
+        "9ee44c..4f0"
+      ]
+    },
+    {
+      "id": "C61.06",
+      "title": "真RNG",
+      "status": "SOURCE_CONFIRMED_SELECTED_DOMAIN_NOT_NEW_NATIVE",
+      "statement": "BattleLogic.getRandomValue(100,1)忽略max/min，直接尾呼BattleRandInfo signed byte。非空tape按position取byte、到尾回0再取、position+1；空tape回0。所有selected p3=100仍拒101..127，負byte可通；每次gate含空目標都耗一byte（空tape除外），不得稱100%或實服均勻概率。",
+      "complete_functions": [
+        {
+          "VA": "0x9ee2ec",
+          "symbol": "ActiveSkillMultiHealEx::exec(BattleLogic*)",
+          "first_line": 939075,
+          "last_line": 939319,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9ee2ec.txt",
+            "bytes": 11161,
+            "sha256": "587de579629514aec31dfabcfb244b77c5c847f8e222ed71634ac52ba1e7f47b"
+          }
+        },
+        {
+          "VA": "0x9d8ae4",
+          "symbol": "BattleLogic::getRandomValue(int, int)",
+          "first_line": 916517,
+          "last_line": 916520,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9d8ae4.txt",
+            "bytes": 165,
+            "sha256": "52078c2a35d792de16ee59e01aa19db64a962349b29f1144238fc7dad084a9dc"
+          }
+        },
+        {
+          "VA": "0xa52158",
+          "symbol": "BattleRandInfo::getRandomValue()",
+          "first_line": 1042810,
+          "last_line": 1042827,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0xa52158.txt",
+            "bytes": 608,
+            "sha256": "891e2fdc3ce8e3384dfcfdac9f744efcfc4f38de07e75eb5c948278bfd0f693d"
+          }
+        }
+      ],
+      "PCs": [
+        "9ee360..388",
+        "9d8ae4..e8",
+        "a52158..194"
+      ]
+    },
+    {
+      "id": "C61.07",
+      "title": "未選counter域",
+      "status": "SOURCE_CONFIRMED_SELECTED_DOMAIN_NOT_NEW_NATIVE",
+      "statement": "完整函式含101..199依counter>p3-100、200..299先必要時counter-=99998再比較、>=300含latch+28。這些是可讀來源分支，兩版79/81全p3=100不觸及；不為此任造Config/新增native。 PrototypeSkill.reset只寫counter=99999，clearTurnCount只寫counter=0；二者不清skill+28。該未選latch不能假稱普通reset必清。",
+      "complete_functions": [
+        {
+          "VA": "0x9ee2ec",
+          "symbol": "ActiveSkillMultiHealEx::exec(BattleLogic*)",
+          "first_line": 939075,
+          "last_line": 939319,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9ee2ec.txt",
+            "bytes": 11161,
+            "sha256": "587de579629514aec31dfabcfb244b77c5c847f8e222ed71634ac52ba1e7f47b"
+          }
+        },
+        {
+          "VA": "0x9e44bc",
+          "symbol": "PrototypeSkill::reset()",
+          "first_line": 928789,
+          "last_line": 928794,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9e44bc.txt",
+            "bytes": 194,
+            "sha256": "f0b0edcc794effc87df64cc575889ce4c247accfa8801718c46285c3cac57faf"
+          }
+        },
+        {
+          "VA": "0x9e49d8",
+          "symbol": "PrototypeSkill::clearTurnCount()",
+          "first_line": 929124,
+          "last_line": 929127,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9e49d8.txt",
+            "bytes": 111,
+            "sha256": "66a822012830e95fadb2df8a0fef46bdd385c22e001b1b2b624820b90daf446c"
+          }
+        }
+      ],
+      "PCs": [
+        "9ee38c..420"
+      ]
+    },
+    {
+      "id": "C61.08",
+      "title": "受者集合",
+      "status": "SOURCE_CONFIRMED_SELECTED_DOMAIN_NOT_NEW_NATIVE",
+      "statement": "chooseCardsHpNotFull(p2,NULL)讀同BattlePlayer場上非NULL/state2/currentHP<maxHP，排除僅等於第二pointer參數者；NULL不排除caster。只篩當下HP未滿，不按受傷比例/最低HP排序；手牌/牌庫/墓地不選。",
+      "complete_functions": [
+        {
+          "VA": "0x9ee2ec",
+          "symbol": "ActiveSkillMultiHealEx::exec(BattleLogic*)",
+          "first_line": 939075,
+          "last_line": 939319,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9ee2ec.txt",
+            "bytes": 11161,
+            "sha256": "587de579629514aec31dfabcfb244b77c5c847f8e222ed71634ac52ba1e7f47b"
+          }
+        },
+        {
+          "VA": "0xa0dfc0",
+          "symbol": "BattlePlayer::chooseCardsHpNotFull(int, BattleCard*)",
+          "first_line": 972564,
+          "last_line": 972724,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0xa0dfc0.txt",
+            "bytes": 7501,
+            "sha256": "67bc08aa47e5a7e6ba55e873368589dd9c289e1e83e5af70e6abf4b76577caea"
+          }
+        },
+        {
+          "VA": "0x9db274",
+          "symbol": "BattleCard::getHP()",
+          "first_line": 919105,
+          "last_line": 919108,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9db274.txt",
+            "bytes": 97,
+            "sha256": "68b90b67075954e075136ef009ab906ef535011ce8096fa454521a11752714ce"
+          }
+        },
+        {
+          "VA": "0x9db284",
+          "symbol": "BattleCard::getMaxHP()",
+          "first_line": 919113,
+          "last_line": 919116,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9db284.txt",
+            "bytes": 100,
+            "sha256": "1db0dedd1c3724ec0eadc10b824b925863976325ff061d100642fb26aef61895"
+          }
+        }
+      ],
+      "PCs": [
+        "9ee424..438",
+        "a0e078..0e0"
+      ]
+    },
+    {
+      "id": "C61.09",
+      "title": "抽樣/次序",
+      "status": "SOURCE_CONFIRMED_SELECTED_DOMAIN_NOT_NEW_NATIVE",
+      "statement": "HpNotFull即使候選<=Count亦呼chooseCards。每選一人讀原signed byte，以C signed餘數R%N取位置，與最後候選交換縮減；結果依position插入；同position的新入選者排在既有同位者之後，保抽樣插入先後，不保原field順序。負非整除餘數可形成vector前方地址，原碼無abs/floorMod；live合法tape域Unknown，不能在模型偷修。Count<=0/無候選回空、不抽selector byte。",
+      "complete_functions": [
+        {
+          "VA": "0xa0dfc0",
+          "symbol": "BattlePlayer::chooseCardsHpNotFull(int, BattleCard*)",
+          "first_line": 972564,
+          "last_line": 972724,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0xa0dfc0.txt",
+            "bytes": 7501,
+            "sha256": "67bc08aa47e5a7e6ba55e873368589dd9c289e1e83e5af70e6abf4b76577caea"
+          }
+        },
+        {
+          "VA": "0xa0ccac",
+          "symbol": "BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)",
+          "first_line": 971325,
+          "last_line": 971426,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0xa0ccac.txt",
+            "bytes": 5095,
+            "sha256": "662f43e9baa6751d7cb0d1bafe5ea7833ecded15989f8d2b1c38f1550f9daf1b"
+          }
+        },
+        {
+          "VA": "0xa52158",
+          "symbol": "BattleRandInfo::getRandomValue()",
+          "first_line": 1042810,
+          "last_line": 1042827,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0xa52158.txt",
+            "bytes": 608,
+            "sha256": "891e2fdc3ce8e3384dfcfdac9f744efcfc4f38de07e75eb5c948278bfd0f693d"
+          }
+        }
+      ],
+      "PCs": [
+        "a0e0fc..118",
+        "a0cccc..cf4",
+        "a0cd00..cdcc"
+      ]
+    },
+    {
+      "id": "C61.10",
+      "title": "Condition",
+      "status": "SOURCE_CONFIRMED_SELECTED_DOMAIN_NOT_NEW_NATIVE",
+      "statement": "64/62空Condition與各17非空列完整保留：a11,a12,a13,a14；a39；a17；a9。使用原有序common helper/shared見證set及P502 fallback/early規則；ConditionStar全空且P61沒有任何星數乘法，helper累積星數不變成heal倍率。Condition在selector RNG後，失敗不退還RNG。",
+      "complete_functions": [
+        {
+          "VA": "0x9ee2ec",
+          "symbol": "ActiveSkillMultiHealEx::exec(BattleLogic*)",
+          "first_line": 939075,
+          "last_line": 939319,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9ee2ec.txt",
+            "bytes": 11161,
+            "sha256": "587de579629514aec31dfabcfb244b77c5c847f8e222ed71634ac52ba1e7f47b"
+          }
+        },
+        {
+          "VA": "0x9e450c",
+          "symbol": "PrototypeSkill::checkSkillCondition()",
+          "first_line": 928815,
+          "last_line": 929123,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9e450c.txt",
+            "bytes": 13342,
+            "sha256": "4b259dad1477e0fb7fc498e5b721adca4ab00c6adf48dc5509329ea7f8bbe519"
+          }
+        },
+        {
+          "VA": "0x9ce114",
+          "symbol": "SkillCondition::checkCondition(BattleCard*, std::__ndk1::set<BattleCard*, std::__ndk1::less<BattleCard*>, std::__ndk1::allocator<BattleCard*>>&)",
+          "first_line": 905297,
+          "last_line": 905362,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9ce114.txt",
+            "bytes": 5102,
+            "sha256": "78800d1fc9669d662a964fec222c5e0a0160c70b038c70c382c7c9435da9b7af"
+          }
+        },
+        {
+          "VA": "0x9ce214",
+          "symbol": "SkillCondition::checkSpecialCard(BattleCard*, std::__ndk1::set<BattleCard*, std::__ndk1::less<BattleCard*>, std::__ndk1::allocator<BattleCard*>>&)",
+          "first_line": 905363,
+          "last_line": 905496,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9ce214.txt",
+            "bytes": 8082,
+            "sha256": "a6941ab16c4031e4b16ca999a6579cf83b403d635ff385020b1177152ba930a3"
+          }
+        },
+        {
+          "VA": "0x9cee28",
+          "symbol": "SkillCondition::checkArbitrarilyCard(BattleCard*, std::__ndk1::set<BattleCard*, std::__ndk1::less<BattleCard*>, std::__ndk1::allocator<BattleCard*>>&)",
+          "first_line": 906146,
+          "last_line": 906312,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9cee28.txt",
+            "bytes": 11207,
+            "sha256": "e80325b3a96ae0676ec682ac5dbfd9fa93665ed3fe34edb6f6dd0657904bc2c4"
+          }
+        }
+      ],
+      "PCs": [
+        "9ee440..448",
+        "9e45c8..4608"
+      ]
+    },
+    {
+      "id": "C61.11",
+      "title": "比例MaxHP分支",
+      "status": "SOURCE_CONFIRMED_SELECTED_DOMAIN_NOT_NEW_NATIVE",
+      "statement": "p4非零：對每個非NULL已選受者，在迴圈讀該受者當時getMaxHP；v=F32(F32(F32(p1)/F32(100))*F32(targetMaxHP))；q=signed_min(p5,FCVTZS_W32(v))；再receiveHeal(q)。p6不讀，cap在轉整數後，不是先cap浮點/取casterHPBase。",
+      "complete_functions": [
+        {
+          "VA": "0x9ee2ec",
+          "symbol": "ActiveSkillMultiHealEx::exec(BattleLogic*)",
+          "first_line": 939075,
+          "last_line": 939319,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9ee2ec.txt",
+            "bytes": 11161,
+            "sha256": "587de579629514aec31dfabcfb244b77c5c847f8e222ed71634ac52ba1e7f47b"
+          }
+        },
+        {
+          "VA": "0x9db284",
+          "symbol": "BattleCard::getMaxHP()",
+          "first_line": 919113,
+          "last_line": 919116,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9db284.txt",
+            "bytes": 100,
+            "sha256": "1db0dedd1c3724ec0eadc10b824b925863976325ff061d100642fb26aef61895"
+          }
+        }
+      ],
+      "PCs": [
+        "9ee520..564"
+      ]
+    },
+    {
+      "id": "C61.12",
+      "title": "Flat＋施術者AT分支",
+      "status": "SOURCE_CONFIRMED_SELECTED_DOMAIN_NOT_NEW_NATIVE",
+      "statement": "p4=0：每個非NULL受者各重新讀caster.getAttack()（W32 storedAT+temporaryAT），r=F32(F32(p6)/F32(100))；m=F32(r*F32(casterTotalAT))；v=F32(m+F32(p1))；q=FCVTZS_W32(v)再receiveHeal。FADD在截斷前；p5在此支完全不讀，不得任套10000等cap。不是受者AT、AttackBase或整次exec鎖一次AT。",
+      "complete_functions": [
+        {
+          "VA": "0x9ee2ec",
+          "symbol": "ActiveSkillMultiHealEx::exec(BattleLogic*)",
+          "first_line": 939075,
+          "last_line": 939319,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9ee2ec.txt",
+            "bytes": 11161,
+            "sha256": "587de579629514aec31dfabcfb244b77c5c847f8e222ed71634ac52ba1e7f47b"
+          }
+        },
+        {
+          "VA": "0x9db25c",
+          "symbol": "BattleCard::getAttack()",
+          "first_line": 919095,
+          "last_line": 919100,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9db25c.txt",
+            "bytes": 168,
+            "sha256": "4d2db5e34387e28f46b118ccd39945d1accef4f21d967f73d5250c82282df3b9"
+          }
+        }
+      ],
+      "PCs": [
+        "9ee568..5a4",
+        "9db25c..9db268"
+      ]
+    },
+    {
+      "id": "C61.13",
+      "title": "實療/重傷",
+      "status": "SOURCE_CONFIRMED_SELECTED_DOMAIN_NOT_NEW_NATIVE",
+      "statement": "receiveHeal是void：q<0或currentHP>=maxHP立即回。否則W=受者Wound(+138)->+8，無狀態視0；r=max_signed(0,FCVTZS(F32(F32(W32(100-W))/100)*F32(q)))；Hnew=min_signed(W32(H+r),maxHP)。只寫currentHP，不寫max/base，不作receiveDamage/反擊/魔法抗性派發；W0不是實療量。",
+      "complete_functions": [
+        {
+          "VA": "0x9dd3a8",
+          "symbol": "BattleCard::receiveHeal(int)",
+          "first_line": 921322,
+          "last_line": 921349,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9dd3a8.txt",
+            "bytes": 1110,
+            "sha256": "0007e3c28bb3e7ff37a4be66d9695c270d61dcd771419dbf4fd0c970d8357a02"
+          }
+        },
+        {
+          "VA": "0x9dd410",
+          "symbol": "BattleCard::calcHealReduce(int)",
+          "first_line": 921350,
+          "last_line": 921368,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9dd410.txt",
+            "bytes": 732,
+            "sha256": "b2610fe91de551524a09d177b291d6af9af41137288708a6261193f73a58613f"
+          }
+        }
+      ],
+      "PCs": [
+        "9dd3a8..40c",
+        "9dd3bc..408"
+      ]
+    },
+    {
+      "id": "C61.14",
+      "title": "截斷與域",
+      "status": "SOURCE_CONFIRMED_SELECTED_DOMAIN_NOT_NEW_NATIVE",
+      "statement": "SCVTF/FDIV/FMUL/FADD/FCVTZS分開且binary32逐步；W32加法不是Python大整數，cap/最終min均signed。兩版selected MaxHP百分比5..50%、AT係數0/6/8/50與flat<=10000，使正常signed正MaxHP/AT的P61請求轉換在signed32內；任意FPCR/非有限/Wound極值/異常W32域不由此升格，無新增native數值結果。",
+      "complete_functions": [
+        {
+          "VA": "0x9ee2ec",
+          "symbol": "ActiveSkillMultiHealEx::exec(BattleLogic*)",
+          "first_line": 939075,
+          "last_line": 939319,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9ee2ec.txt",
+            "bytes": 11161,
+            "sha256": "587de579629514aec31dfabcfb244b77c5c847f8e222ed71634ac52ba1e7f47b"
+          }
+        },
+        {
+          "VA": "0x9dd3a8",
+          "symbol": "BattleCard::receiveHeal(int)",
+          "first_line": 921322,
+          "last_line": 921349,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9dd3a8.txt",
+            "bytes": 1110,
+            "sha256": "0007e3c28bb3e7ff37a4be66d9695c270d61dcd771419dbf4fd0c970d8357a02"
+          }
+        }
+      ],
+      "PCs": [
+        "9ee534..55c",
+        "9ee578..59c",
+        "9dd3e0..408"
+      ]
+    },
+    {
+      "id": "C61.15",
+      "title": "效期/疊加/重設",
+      "status": "SOURCE_CONFIRMED_SELECTED_DOMAIN_NOT_NEW_NATIVE",
+      "statement": "此族不建立buff/到期物件，實際治療是當前HP立即變更，之後可再受傷或被其他heal改寫；不是HP上限成長。順序不同會因受者變滿、selector集合/RNG與當時casterAT改變。resetAttribute(true)先從Base直寫current/AT，false略過該兩項Base直寫；兩路均重設maxHP/temporaryAT/技能counter等，且兩路共用尾段：Card+20 bossflag非零、LogicBossHP小於當時current時，仍把current夾到LogicBossHP；不能說治療跨死亡/復活/複製永久留存。",
+      "complete_functions": [
+        {
+          "VA": "0x9dd3a8",
+          "symbol": "BattleCard::receiveHeal(int)",
+          "first_line": 921322,
+          "last_line": 921349,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9dd3a8.txt",
+            "bytes": 1110,
+            "sha256": "0007e3c28bb3e7ff37a4be66d9695c270d61dcd771419dbf4fd0c970d8357a02"
+          }
+        },
+        {
+          "VA": "0x9deda4",
+          "symbol": "BattleCard::resetAttribute(bool)",
+          "first_line": 923039,
+          "last_line": 923096,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9deda4.txt",
+            "bytes": 2507,
+            "sha256": "f40e757eb8cf78cbe23cb778a2fa3c4b20cb6ba818a95d2da47b0955136f04d0"
+          }
+        },
+        {
+          "VA": "0x9e44bc",
+          "symbol": "PrototypeSkill::reset()",
+          "first_line": 928789,
+          "last_line": 928794,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9e44bc.txt",
+            "bytes": 194,
+            "sha256": "f0b0edcc794effc87df64cc575889ce4c247accfa8801718c46285c3cac57faf"
+          }
+        },
+        {
+          "VA": "0x9db0c8",
+          "symbol": "BattleCard::removeOnceSkills()",
+          "first_line": 918990,
+          "last_line": 919050,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9db0c8.txt",
+            "bytes": 2509,
+            "sha256": "b9444236d8eaae7e396f3eb25c84a57e3b9bf9dcde8c81b750d93a20983c35e7"
+          }
+        }
+      ],
+      "PCs": [
+        "9dd408",
+        "9dedb8..9dee40",
+        "9dee44..70"
+      ]
+    },
+    {
+      "id": "C61.16",
+      "title": "抗性與跨效果",
+      "status": "SOURCE_CONFIRMED_SELECTED_DOMAIN_NOT_NEW_NATIVE",
+      "statement": "原P61 exec與receiveHeal未呼checkCanBeMagic、enemy抵抗或反彈；施術者普通phase的magic阻斷與受者Wound減療不同。選好後只跳NULL，不逐受者重做state2/未滿檢查（receiveHeal自行查未滿）；不由此推論死亡復活效果。P43增max/current/base不變會改P61 p4基數及eligible；P250是另個FIFO/分攤caller，不合併。",
+      "complete_functions": [
+        {
+          "VA": "0x9ee2ec",
+          "symbol": "ActiveSkillMultiHealEx::exec(BattleLogic*)",
+          "first_line": 939075,
+          "last_line": 939319,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9ee2ec.txt",
+            "bytes": 11161,
+            "sha256": "587de579629514aec31dfabcfb244b77c5c847f8e222ed71634ac52ba1e7f47b"
+          }
+        },
+        {
+          "VA": "0x9dd3a8",
+          "symbol": "BattleCard::receiveHeal(int)",
+          "first_line": 921322,
+          "last_line": 921349,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0x9dd3a8.txt",
+            "bytes": 1110,
+            "sha256": "0007e3c28bb3e7ff37a4be66d9695c270d61dcd771419dbf4fd0c970d8357a02"
+          }
+        },
+        {
+          "VA": "0xa0dfc0",
+          "symbol": "BattlePlayer::chooseCardsHpNotFull(int, BattleCard*)",
+          "first_line": 972564,
+          "last_line": 972724,
+          "complete_function": true,
+          "source": {
+            "file": "outputs/boss-prototype61-source-author-20261102/source/0xa0dfc0.txt",
+            "bytes": 7501,
+            "sha256": "67bc08aa47e5a7e6ba55e873368589dd9c289e1e83e5af70e6abf4b76577caea"
+          }
+        }
+      ],
+      "PCs": [
+        "9ee4f0..5a4"
+      ]
+    }
+  ],
+  "criteria": {
+    "version_and_selected_ID_scope": {
+      "status": "SOURCE_CANDIDATE",
+      "clauses": [
+        "C61.01"
+      ],
+      "full_family_accepted": false
+    },
+    "constructor_and_initialization": {
+      "status": "SOURCE_CANDIDATE",
+      "clauses": [
+        "C61.02"
+      ],
+      "full_family_accepted": false
+    },
+    "trigger_and_queue_order": {
+      "status": "SOURCE_CANDIDATE",
+      "clauses": [
+        "C61.03",
+        "C61.04",
+        "C61.05"
+      ],
+      "full_family_accepted": false
+    },
+    "conditions_and_ConditionStar": {
+      "status": "SOURCE_CANDIDATE",
+      "clauses": [
+        "C61.10"
+      ],
+      "full_family_accepted": false
+    },
+    "targets_and_source_identity": {
+      "status": "SOURCE_CANDIDATE",
+      "clauses": [
+        "C61.08",
+        "C61.09"
+      ],
+      "full_family_accepted": false
+    },
+    "all_selected_params_and_numeric_policy": {
+      "status": "SOURCE_CANDIDATE",
+      "clauses": [
+        "C61.11",
+        "C61.12",
+        "C61.13",
+        "C61.14"
+      ],
+      "full_family_accepted": false
+    },
+    "duration_expiry_reentry_and_stacking": {
+      "status": "SOURCE_CANDIDATE",
+      "clauses": [
+        "C61.15"
+      ],
+      "full_family_accepted": false
+    },
+    "resistance_bypass_dispel_and_cross_effects": {
+      "status": "SOURCE_CANDIDATE",
+      "clauses": [
+        "C61.03",
+        "C61.04",
+        "C61.13",
+        "C61.16"
+      ],
+      "full_family_accepted": false
+    },
+    "randomness_and_candidate_order": {
+      "status": "SOURCE_CANDIDATE",
+      "clauses": [
+        "C61.06",
+        "C61.09"
+      ],
+      "full_family_accepted": false
+    },
+    "native_differential_branch_cases": {
+      "status": "PENDING_SCOPED_EXISTING_EVIDENCE_AND_INDEPENDENT_REVIEW",
+      "clauses": [],
+      "full_family_accepted": false
+    },
+    "complete_battle_and_checkpoint_regression": {
+      "status": "PENDING_SCOPED_EXISTING_EVIDENCE_AND_INDEPENDENT_REVIEW",
+      "clauses": [],
+      "full_family_accepted": false
+    },
+    "independent_full_scope_review": {
+      "status": "PENDING_SCOPED_EXISTING_EVIDENCE_AND_INDEPENDENT_REVIEW",
+      "clauses": [],
+      "full_family_accepted": false
+    }
+  },
+  "shared_accepted_subclauses": [
+    {
+      "accepted_model": {
+        "file": "models/prototype40-readable-spec-0433-v1.json",
+        "bytes": 448150,
+        "sha256": "6b0f190cb47a939dec8bf7acf58e0be251bac7e8b7b593e44f040eb334f6a9d8"
+      },
+      "json_pointer": "/criteria/trigger_and_queue_order",
+      "status_in_original": "Accepted_full_scope",
+      "reusable_only": "同一普通phase/magic gate函式；不借C40效果/自然終局接受。",
+      "P61_full_acceptance_transferred": false
+    },
+    {
+      "accepted_model": {
+        "file": "models/prototype64-readable-spec-0433-v1.json",
+        "bytes": 397836,
+        "sha256": "f47737193f4e2ea4edc658500ee2d8bc258f795b4701cd9fbc46757c91a0c3af"
+      },
+      "json_pointer": "/criteria/conditions_and_ConditionStar",
+      "status_in_original": "Accepted_full_scope",
+      "reusable_only": "同一commonCondition/helper條款，P61的實際caller順序與非空literal另由完整source核，不借64整族。",
+      "P61_full_acceptance_transferred": false
+    },
+    {
+      "accepted_model": {
+        "file": "models/prototype64-readable-spec-0433-v1.json",
+        "bytes": 397836,
+        "sha256": "f47737193f4e2ea4edc658500ee2d8bc258f795b4701cd9fbc46757c91a0c3af"
+      },
+      "json_pointer": "/criteria/duration_expiry_reentry_and_stacking",
+      "status_in_original": "Accepted_full_scope",
+      "reusable_only": "僅resetAttribute/PrototypeSkill.reset同body與原Base重設條款；不借64複製數值到P61。",
+      "P61_full_acceptance_transferred": false
+    },
+    {
+      "accepted_model": {
+        "file": "models/prototype55-readable-spec-0433-v1.json",
+        "bytes": 104372,
+        "sha256": "4b5a4d006d9940877575676a297379a3467f0f159f4582c9792c6e5f404130e0"
+      },
+      "json_pointer": "/criteria/conditions_and_ConditionStar",
+      "status_in_original": "Accepted_full_scope",
+      "reusable_only": "僅common空Condition/魔法主動gate；C55是牆修葺，不能借成BattleCard receiveHeal或Wound已驗。",
+      "P61_full_acceptance_transferred": false
+    }
+  ],
+  "existing_bounded_actual_reference_only": {
+    "source": {
+      "file": "evidence/boss-support-jiaxu-20261101/actual-independent-HP.json",
+      "bytes": 28428,
+      "sha256": "4354880658de7bf82443897cd67ee0c311d693832333ee1450dc18ac8b9369aa"
+    },
+    "scope": "只沿原2053 selected frame：5筆heal請求3180、實HP增加3158；22未逐recipient Wound/overheal直接拆分保持Unknown；不是全P61。",
+    "not_an_exhaustive_catalog_of_all_saved_P61_actuals": true
+  },
+  "unresolved": [
+    {
+      "item": "server RNG有效tape與概率",
+      "status": "Unknown",
+      "value": null,
+      "need_new_native": false,
+      "reason": "client只消費signed bytes；離線native不能證server分布/來源。"
+    },
+    {
+      "item": "負非整除RNG索引的有效輸入契約",
+      "status": "Unknown_live_domain_source_arithmetic_known",
+      "value": null,
+      "need_new_native": false,
+      "reason": "原SDIV/MSUB與負offset來源已確定；不得靠abs/floorMod修成另一模型。"
+    },
+    {
+      "item": "P61最終12條獨立聯合驗收",
+      "status": "Pending",
+      "value": null,
+      "need_new_native": null,
+      "reason": "source稿/既存2053證據需獨審決定可復用範圍；本作者不預設增加native矩陣或全族分子。"
+    },
+    {
+      "item": "任意極端FPCR/Wound/W32與全部copy/free安全",
+      "status": "Out_of_selected_normal_domain_unaccepted",
+      "value": null,
+      "need_new_native": null
+    },
+    {
+      "item": "server最終14敵人覆寫/玩家新配裝合法性/gross/積分",
+      "status": "Unknown",
+      "value": null,
+      "need_new_native": false
+    }
+  ],
+  "not_a_new_native_plan": true,
+  "full_family_accepted": false,
+  "C_increment": 0,
+  "operations": {
+    "VM": 0,
+    "ELF": 0,
+    "native_calls": 0,
+    "formal_writes": 0,
+    "Git": 0
+  },
+  "predecessor_source_draft_preserved": {
+    "file": "outputs/boss-prototype61-source-author-20261102/readable-spec-source002.public.json",
+    "bytes": 41611,
+    "sha256": "9c1bfa3dbf60533d62599e9df5dcc13f99a6c4d4182fa8207d5911f45a4c782e"
+  },
+  "numeric_policy": {
+    "each_instruction_rounds_binary32": true,
+    "flat_branch": [
+      "r=FDIV_F32(SCVTF_W32(p6),F32(100))",
+      "m=FMUL_F32(r,SCVTF_W32(caster.getAttack()))",
+      "v=FADD_F32(m,SCVTF_W32(p1))",
+      "q=FCVTZS_W32(v)"
+    ],
+    "maxHP_branch": [
+      "r=FDIV_F32(SCVTF_W32(p1),F32(100))",
+      "v=FMUL_F32(r,SCVTF_W32(recipient.getMaxHP()))",
+      "q0=FCVTZS_W32(v)",
+      "q=min_signed32(p5,q0)"
+    ],
+    "not_FMA": true,
+    "no_host_arbitrary_precision_substitution": true
+  },
+  "source_amendment003": "依獨審補Card bossHP clamp、presentation effect門與同position tie精確時序；不改定義、數值或重跑原200QA。"
+}

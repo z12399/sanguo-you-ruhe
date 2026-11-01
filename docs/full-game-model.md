@@ -76,3 +76,10 @@ B採用[可觀測黑箱終點](native-encounter-blackbox.md)：固定來源／�
 新Begin仍停在設計；實戰需先固定預測並經使用者同意。禁止分解／熔煉卡牌、改動／熔煉既有銘文與真金購買；憑證、原始識別媒體及帳號識別不入Git。完整raw、失敗與版本保留本機，每批Git內容不超過2MiB、單evidence不超過256KiB。
 
 準備階段3d7106的README／儀表／target說明／資料分層全文保留於[前階段現況快照](changelog/boss-target-v7-state-20261102.md)。
+
+
+## 治療與攻擊吸血的來源模型（2026-11-02）
+
+[P61](prototype61-source-reviewed.md)與[P250](prototype250-source-reviewed.md)已完整列出兩配置79／81與65／66個定義、46／29持有實例的來源範圍、觸發／目標／逐步F32／W32、到期／重設及互動，並通過獨立語義審核。P61既有207個API request與來源公式吻合；原writer有限格另精確重用，沒有冒成新native或p5 cap-binding。P250是攻擊回呼返回量的FIFO回補，滿血者仍占群療分母；不是受傷回血或所有傷害皆吸血。
+
+[來源接受層](../models/health-source-semantics-adoption-20261102-v1.json)與完整族C分子分開：P61仍缺request數值邊界／cap觀測或可接受縮約，P250數值極端／具體生命週期域也未全驗；來源已決不新增VM，C11、正式0／14、條件14／14及A–H0／8不變。P346的19組selected child契約補寫中，未以一行索引代完整效果規格。

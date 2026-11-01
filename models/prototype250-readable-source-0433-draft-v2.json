@@ -1,0 +1,301 @@
+{
+  "kind": "P250_complete_selected_human_readable_source_candidate",
+  "schema_version": 1,
+  "prototype": 250,
+  "status": "source_only_not_full_family_accepted",
+  "full_spec_accepted": false,
+  "platform": "Android Google international 0.43.3/102; separate packaged and 2026-10-31 runtime-cache candidate, not current server",
+  "inventory": {
+    "file": "outputs/boss-prototype250-complete-source-author-20261102/inventory001.public.json",
+    "bytes": 38291,
+    "sha256": "0ec2712c102ae08bf47823b0db40f0a6fc89e00dff31b4723d108d3a015bcffd"
+  },
+  "human_spec": {
+    "file": "outputs/boss-prototype250-complete-source-author-20261102/README002.md",
+    "bytes": 26056,
+    "sha256": "7c7d0b9411356fc16cf0a207c872fb02288d02d0c64aba2338cad1f60e4381c8"
+  },
+  "source_contract": {
+    "file": "outputs/boss-prototype250-complete-source-author-20261102/source-contract002.public.json",
+    "bytes": 16917,
+    "sha256": "76a25966c4ba7b74bb4bd9674a2fc8dffd2fd1ac4733e1f2ca88f377a473b2fc"
+  },
+  "root_prior_constants": {
+    "file": "outputs/boss-prototype97-constants-root-20261102/ELF-constants001.public.json",
+    "bytes": 3167,
+    "sha256": "d70a68e3bca012270d49d01642c148c0fb5fcb8fccc0864b9f781a7e269cbb09"
+  },
+  "parameters": {
+    "p1": "signed damage percentage, 17 selected positive literals 40..300 enumerated by inventory",
+    "p2": "signed raw RNG threshold 50 or100; not calibrated probability",
+    "p3": "1=whole current field equal request; 0=self; original branch accepts any !=1 as self but only0 selected"
+  },
+  "algorithm": {
+    "D_semantics": "callback_return_derived_signed_W32_FIFO_not_AT_not_certified_gross",
+    "ordered_steps": [
+      "done=1",
+      "pop_D_FIFO_if_present_else_keep_cached_D",
+      "enable/Config/owner/state2/params>=3",
+      "checkSkillCondition",
+      "raw_signed_RNG_r<=p2",
+      "p3_branch",
+      "original_receiveHeal_each_target"
+    ],
+    "self": "isFullHp(current>=max) after RNG => skip; otherwise FCVTZS_W32(F32(F32(SCVTF_W32(p1)/100.0f)*SCVTF_W32(D)))",
+    "group": "list=current owner.Player.getAllCardsInField(nonnull,state2,dequeorder), N=list.size; N0skip; same q=FCVTZS_W32(F32(F32(F32(SCVTF_W32(p1)/100.0f)*SCVTF_W32(D))/SCVTF_W32(W32(N)))) to each current list pointer; fullHP stays in denominator",
+    "receiveHeal": "if q<0 or current>=max skip; factor=W32(100-Wound.counter) if pointer else100; h=FCVTZS_W32(F32(F32(SCVTF(factor)/100.0f)*SCVTF(q))); h=clear_negative(h); current=min_signed(W32(current+h),max)",
+    "no_amount_oracle_for_invalid_conversion": true,
+    "conversion_out_of_range_FPCR_FPSR": "Unknown",
+    "server_gross_score": "Unknown"
+  },
+  "acceptance_criteria": [
+    {
+      "id": "01_definitions",
+      "topic": "selected_definition_closure",
+      "functions": [
+        "a3a214"
+      ],
+      "source_contract": "65/66 full ten-field rows; runtime-only2297; exact XML/owned338/focus14 references, not actual spawns.",
+      "remaining": "Both-profile factory readback not newly tested.",
+      "source_status": "source_readable_candidate",
+      "full_family_native_accepted": false
+    },
+    {
+      "id": "02_abi",
+      "topic": "factory_object_and_flags",
+      "functions": [
+        "9fe504",
+        "a3a214",
+        "9e4444"
+      ],
+      "source_contract": "requested168, Prototype250/passive/type4, magicfalse, raw20/21, priority0/counter99999 same f15500 metadata.",
+      "remaining": "Complete static vtable and runtime C1 readback unclosed here.",
+      "source_status": "source_readable_candidate",
+      "full_family_native_accepted": false
+    },
+    {
+      "id": "03_callers",
+      "topic": "normal_splash_and_queued_callback",
+      "functions": [
+        "9dc6f8",
+        "9ffbc0",
+        "9d7830",
+        "9dce68"
+      ],
+      "source_contract": "sync normal/splash D>=1 versus queued kind0 callback-return D without local positive gate; NoPassive upstream.",
+      "remaining": "Original caller and damage-return flow per persistent identity need dynamic differential.",
+      "source_status": "source_readable_candidate",
+      "full_family_native_accepted": false
+    },
+    {
+      "id": "04_selection",
+      "topic": "self_or_full_current_field",
+      "functions": [
+        "9fe580",
+        "a0d0bc",
+        "9db370"
+      ],
+      "source_contract": "self isFullHp gate after RNG; group current nonnull state2 deque includes owner/fullHP; no chooseCards.",
+      "remaining": "0/1/multiple targets, leave/reentry/sameID summon identity not newly tested.",
+      "source_status": "source_readable_candidate",
+      "full_family_native_accepted": false
+    },
+    {
+      "id": "05_order",
+      "topic": "D_before_gates_condition_before_RNG",
+      "functions": [
+        "9fe580",
+        "9e450c"
+      ],
+      "source_contract": "done and D FIFO pop precede enable/owner/state/params; Condition then signed RNG then branch.",
+      "remaining": "Multiple D with intermediate failure and cursor consumption not observed here.",
+      "source_status": "source_readable_candidate",
+      "full_family_native_accepted": false
+    },
+    {
+      "id": "06_conditions",
+      "topic": "all_selected_empty_not_full_grammar_transfer",
+      "functions": [
+        "9e450c"
+      ],
+      "source_contract": "All selected Condition/Star empty; original empty list passes, sum0/counter0; no P250 star multiplier.",
+      "remaining": "No all-condition/500/501/502 acceptance transferred; nonselected mutation outside bounded schema.",
+      "source_status": "source_readable_candidate",
+      "full_family_native_accepted": false
+    },
+    {
+      "id": "07_trigger",
+      "topic": "raw_signed_RNG_threshold",
+      "functions": [
+        "9d8ae4",
+        "a52158",
+        "9fe580"
+      ],
+      "source_contract": "p2 50/100 signed comparison, wrapper ignores bounds; empty0; cyclic signed tape.",
+      "remaining": "Regular server tape distribution/legal cursor and native threshold readbacks unknown.",
+      "source_status": "source_readable_candidate",
+      "full_family_native_accepted": false
+    },
+    {
+      "id": "08_amount",
+      "topic": "SCVTF_F32_FCVTZS",
+      "functions": [
+        "9fe580"
+      ],
+      "source_contract": "qself=FCVTZS(F32(F32(p1)/100*F32(D))); group additionally F32 divide by F32(W32(N)) before FCVTZS.",
+      "remaining": "Representability edges, zero/negative, selected p300 large D and FP environment untested.",
+      "source_status": "source_readable_candidate",
+      "full_family_native_accepted": false
+    },
+    {
+      "id": "09_receiving",
+      "topic": "Wound_cap_and_W32_HP_writer",
+      "functions": [
+        "9dd3a8"
+      ],
+      "source_contract": "negative q rejected; fullHP skipped; signed Wound factor, F32 then FCVTZS, negative h cleared, W32 ADD and signed min; no max/base change.",
+      "remaining": "Actual q/request/HPdelta, Wound/cap/overflow and transient negative HP not newly tested.",
+      "source_status": "source_readable_candidate",
+      "full_family_native_accepted": false
+    },
+    {
+      "id": "10_queue",
+      "topic": "FIFO_D_late_field_and_overwritten_context",
+      "functions": [
+        "9d8aec",
+        "9dce68",
+        "9feab0",
+        "9d76a8",
+        "9d7424"
+      ],
+      "source_contract": "Each callback enqueues skill then D; latest trigger pointer/list overwrites while D is FIFO; group field late-read; done consumes queue entry.",
+      "remaining": "Multiple/nested callbacks and removal versus object reuse need exact dynamic lifetime evidence.",
+      "source_status": "source_readable_candidate",
+      "full_family_native_accepted": false
+    },
+    {
+      "id": "11_defenses",
+      "topic": "NoPassive_owner_state_and_damage_return",
+      "functions": [
+        "9dcd08",
+        "9dd454",
+        "9dd684",
+        "9dd05c"
+      ],
+      "source_contract": "NoPassive callback gate; ownerstate2 execution; upstream normal defenses/keepalive/death alter returned D, not certified gross.",
+      "remaining": "No new full immunity/lethal/summon family acceptance; no blanket all-damage callback claim.",
+      "source_status": "source_readable_candidate",
+      "full_family_native_accepted": false
+    },
+    {
+      "id": "12_lifecycle",
+      "topic": "reset_expiry_cleanup_and_full_natural_CP",
+      "functions": [
+        "9e44bc",
+        "9deda4",
+        "9db0c8",
+        "a07dc0",
+        "a07f5c"
+      ],
+      "source_contract": "No own temporary/duration effect; shared reset only counter, not D/enable/FIFO; original cleanup frees lists/params; normal pending-removal before D0.",
+      "remaining": "Arbitrary free/reentry/reset safety and complete natural fixture main+wholeCP remain unaccepted here.",
+      "source_status": "source_readable_candidate",
+      "full_family_native_accepted": false
+    }
+  ],
+  "normal_representable_host_source_examples_not_native": [
+    {
+      "p1": 40,
+      "D": 1000,
+      "N": null,
+      "q": 400
+    },
+    {
+      "p1": 300,
+      "D": 123,
+      "N": 2,
+      "q": 184
+    },
+    {
+      "p1": 70,
+      "D": 29,
+      "N": 3,
+      "q": 6
+    },
+    {
+      "p1": 85,
+      "D": 0,
+      "N": 1,
+      "q": 0
+    },
+    {
+      "p1": 100,
+      "D": -17,
+      "N": null,
+      "q": -17
+    },
+    {
+      "p1": 100,
+      "D": 10,
+      "N": 0,
+      "q": null
+    }
+  ],
+  "historical_selected_only": {
+    "coverage_source": {
+      "file": "models/boss-focus-prototype-coverage-20261101-v1.json",
+      "bytes": 229246,
+      "sha256": "f3640c297a01290a34c29fa62e92832138abb5e74d9801fe7c57141844f05007"
+    },
+    "scope": "899/3389 selected group-heal observations only, no fresh raw audit or full-family acceptance"
+  },
+  "operations": {
+    "ELF": 0,
+    "VM": 0,
+    "native": 0,
+    "live": 0,
+    "formal_write": 0,
+    "Git": 0,
+    "subagents": 0
+  },
+  "counts_unchanged": {
+    "C": "11/125",
+    "formal": "0/14",
+    "conditional": "14/14",
+    "A_H": "0/8"
+  },
+  "reader_failure_preservation": [
+    {
+      "file": "outputs/boss-prototype250-complete-source-author-20261102/build_inventory001.py",
+      "bytes": 8442,
+      "sha256": "49ead4168b78bd1e986ca7b17924e4faec481907398f920e47df8df7342630b4"
+    },
+    {
+      "file": "outputs/boss-prototype250-complete-source-author-20261102/inventory-run001-failed.txt",
+      "bytes": 146,
+      "sha256": "d3fc39249ecbb75594bcd59f7124f96637a68415e059a9f4dc099e826c4c0e06"
+    },
+    {
+      "file": "outputs/boss-prototype250-complete-source-author-20261102/build_inventory002.py",
+      "bytes": 8441,
+      "sha256": "3b775fdbc4dcc804e76ff7b90fd37026c0fc62df93159981e3fb70ebfff1d129"
+    },
+    {
+      "file": "outputs/boss-prototype250-complete-source-author-20261102/inventory-run002-failed.txt",
+      "bytes": 204,
+      "sha256": "28aaabe3457bd2399e8e3367e4eecfbaeabdc23509e629efeb70d9bd1851ee67"
+    }
+  ],
+  "scope": "Full selected source-readable draft only. Existing other-family same-function acceptance is not all-family acceptance; no new runner/epoch or native authorization.",
+  "predecessor": {
+    "file": "outputs/boss-prototype250-complete-source-author-20261102/specification001.public.json",
+    "bytes": 11008,
+    "sha256": "5df5a9d61ffa5cc4c1e3752eba17ead2de69f80ce8f540677d41017fbf2fb096"
+  },
+  "derivation_closure": {
+    "file": "outputs/boss-prototype250-complete-source-author-20261102/derivation-closure001.public.json",
+    "bytes": 54342,
+    "sha256": "9635056511fb98bbe33d0c1f62be6111bdb2b876783c5d7606a0a2ccd40b0caf"
+  },
+  "source_scope_label_erratum": "001 callback-scope label accidentally contained guessed P258; removed numeric family label. No code/PC/body/algorithm/selected row changed."
+}
