@@ -1,11 +1,15 @@
-# 遊戲資料
+# 遊戲資料與查詢來源
 
-此目錄是主要 JSON 資料來源，目前卡牌目錄尚未錄入任何遊戲數值。所有 JSON 使用 schema_version=1.0 的 catalog 格式，完整規格見 [資料模型](../docs/data-model.md)。
+`data/`保存正式的版本化sources、entities、claims、rules與observations catalog；目前已有來源、數值及觀測，不是全遊戲機制的完整資料庫。所有JSON仍使用schema_version=1.0的catalog格式，規格見[資料模型](../docs/data-model.md)。新領域的型別資料不直接混入此loader的遞迴範圍。
 
-- `entities/` 分別保存武將、技能、狀態、兵法、銘文、符文、將緣、模式、培養與持有卡的識別；初始空陣列表示未蒐集，不能解讀為遊戲沒有此系統。
-- `rules/core.json` 保存 18 個 Unknown 規則槽。來源與欄位斷言使用 sources／claims catalog，後續按批次或版本拆檔。
-- `../templates/` 提供武將、技能、狀態、持有卡與實戰觀測錄入範本，不算正式遊戲資料。
-- 每份資料保留來源編號、取得日期、版本與驗證狀態。
-- 原始觀測與整理後資料分開保存，不用推測值覆蓋原始紀錄。
-- 大型媒體另存並在 `docs/sources.md` 記錄位置。
-- 可重複產生的模擬輸出不預設提交；值得保留的分析結論整理成文件。
+現行來源依用途分層：
+
+- `data/`：正式欄位斷言與觀測。正式規則共29項，來自`rules/core.json`的18項及`rules/dungeon-20261030.json`的11項；目前仍全為Unknown／null。空catalog代表該正式槽未蒐集，不代表遊戲沒有該系統。
+- `evidence/`：原始配置、manifest、可公開觀測、小型審核與保存索引。完整本機raw的位置由索引記錄，hash供核對，不代替原件保存。
+- `models/`：綁定原來源的規格、情境、接受台帳、機制案例與版本化查詢binding。`native_confirmed`、完整可讀選定族、條件可模擬與正式Verified是不同軸；各項範圍回讀其精確manifest及來源，不因收進models就升格。
+- `src/sanguo/query.py`：唯讀聯結入口。現有card／skill／rule等查詢及已採納的target索引應各回傳來源版本、未知與適用範圍。target入口尚未採納時，請依[魔王儀表](../docs/full-game-model.md)與[條件台帳](../models/boss-focus-conditional-ledger-20261101-v1.json)查狀態；不要把這段導航當作入口已實作。
+- `docs/`：人讀導航與解釋，不能代替原始證據或把未驗證假設改成遊戲規則。
+
+當前魔王焦點採正式輸入0／14與條件可模擬3／14分域。D(t)、假設與已跑案例各自保留輸入及來源epoch；尚未執行的完整情境不增加條件分子，已跑多隊也不重複計同一target。server gross與積分公式尚未閉合。
+
+後續新增資料仍須記錄來源、取得日期、平台／版本與驗證範圍，分開使用者提供、已確認、假設與未知。原始觀測與整理後資料分開，不覆蓋歷史；不提交個資、帳號識別或大型媒體。`templates/`只是錄入範本；SQLite等查詢快取可再生，來源JSON及其精確binding才是版本依據。
