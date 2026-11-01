@@ -1,0 +1,495 @@
+{
+  "schema_version": "1.0",
+  "prototype": 235,
+  "spec_status": "draft_partial",
+  "full_spec_accepted": false,
+  "scope": {
+    "manifest": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    "selected_skill_ids": [
+      6017,
+      7006,
+      7030,
+      7040,
+      7071
+    ],
+    "native_ELF_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "platform": "Google Android 0.43.3/102 original AArch64; two frozen config manifests",
+    "created_date": "2026-11-01",
+    "profile_scopes": [
+      {
+        "profile": "packaged",
+        "manifest": {
+          "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+          "bytes": 19777,
+          "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+        },
+        "selected_skill_ids": [
+          6017,
+          7006,
+          7030,
+          7040
+        ]
+      },
+      {
+        "profile": "runtime_candidate",
+        "manifest": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+          "bytes": 31908,
+          "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+        },
+        "selected_skill_ids": [
+          6017,
+          7006,
+          7030,
+          7040,
+          7071
+        ]
+      }
+    ]
+  },
+  "criteria": {
+    "version_and_selected_ID_scope": {
+      "status": "Sourced_static",
+      "specification": "原包4、runtime5個selected定義；共同6017/7006/7030/7040，7071僅runtime。全原attrs、原行span及兩版Card出生群在definitions001，沒有由名字推公式。",
+      "source_refs": [
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/definitions001.public.json",
+          "bytes": 184475,
+          "sha256": "5450ec526d618e4b2724b62624c3fa07b0a67f4ff861de3ce95f0aff720b60af"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/existing-traces001.public.json",
+          "bytes": 11105,
+          "sha256": "e268eb4ca3a7143aa68a9dd056fb2fb82a6f8ee510413d11f62a161748a67ae1"
+        }
+      ],
+      "remaining": [
+        "完整族仍需本規格的動態及獨立語義驗收。"
+      ]
+    },
+    "constructor_and_initialization": {
+      "status": "Sourced_static",
+      "specification": "factory 0xa3aa74分支配置168B原物件；C1的Prototype235、priority200、type12、counter99999、magic0、active88=0、done89=0。factory複製原param向量並綁config，保Summon/ConditionStar；selected兩欄皆空。",
+      "source_refs": [
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd380.txt",
+          "bytes": 1360,
+          "sha256": "8bd12e8fc51069fda644372c959fade71a64d8168b433d916be15d7ba624a69f"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0xa3a214.txt",
+          "bytes": 54267,
+          "sha256": "e6576f8aac01b8c1a0a96a9f96be7108d4de941acb2e7045e9e9eea3bb9c7224"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9da80c.txt",
+          "bytes": 9904,
+          "sha256": "48fc69873d97a1b73271785605d7cc5b4b753855ecac565ecfb4245fc8070b66"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9daba8.txt",
+          "bytes": 6671,
+          "sha256": "c07c23c3604de5a6f0b5332aad5bce8e729f0fa6d4de46d73deb884b8b0ba37c"
+        }
+      ],
+      "remaining": []
+    },
+    "trigger_and_queue_order": {
+      "status": "Sourced_static",
+      "specification": "duringReceiveMagicDamage盾後逐native raw向量掃type12；同步onTrigger後立即讀active88，真才calcDamage。triggerPassiveSkill對非type2排原被動queue，無論active是否真。任一type12 active後最終damage type1延後；exec只done89=1，沒有第二次乘法。execTurn優先passive再damageTemp。",
+      "source_refs": [
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dda2c.txt",
+          "bytes": 4068,
+          "sha256": "388e3b7a7cf7aae7298e7281679af17c1c190d6ea5f1f4eddc2d2cfcd23ac44b"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9d8aec.txt",
+          "bytes": 1522,
+          "sha256": "cc19ad9d802799ed2434aa9197c3fe689b61889e1918a031282cc9eb5f804be2"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd40c.txt",
+          "bytes": 3234,
+          "sha256": "dd5daaae9c2cfcb77a306f15e23be5cf1701c9d381f6bf32f0e96aadec437fd8"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd400.txt",
+          "bytes": 180,
+          "sha256": "feb6c20cace48e5301bebc40f127839c20fcfdd78229b6836258077e42e8c54a"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9d76a8.txt",
+          "bytes": 4251,
+          "sha256": "1d05d47fad0f8a553f4824a57751515d4bc9c190f79044e10d465aa5e3c1d442"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9d7424.txt",
+          "bytes": 5477,
+          "sha256": "38b4cc184bd8b005437087a544bdc626fe4bf728b95d0ca95e576f9c2eb22cd5"
+        }
+      ],
+      "remaining": []
+    },
+    "conditions_and_ConditionStar": {
+      "status": "Sourced_static",
+      "specification": "P235.onTrigger未調共同Condition/RNG helper；先清targets、記source60，NULL清active0。p2=0只非女性、p2=1只女性，p2>1或負數不篩；少於2param也不篩，但仍要非NULL。selected全部p2=2，故性別分支不是這9個分版selected節點可達條件。",
+      "source_refs": [
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd40c.txt",
+          "bytes": 3234,
+          "sha256": "dd5daaae9c2cfcb77a306f15e23be5cf1701c9d381f6bf32f0e96aadec437fd8"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9db4d4.txt",
+          "bytes": 101,
+          "sha256": "94b72400cd7f1c9ee00b4a1cf697ccb9da975fbad72564fb67e9271a55b09ffc"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9d3574.txt",
+          "bytes": 3574,
+          "sha256": "72330b559dcad492b7f5985aed5da944bf841a9ffd53751093a52a527ed1f6a6"
+        }
+      ],
+      "remaining": []
+    },
+    "targets_and_source_identity": {
+      "status": "Sourced_static",
+      "specification": "被增傷的是持有235的受擊者；onTrigger引數是來襲BattleCard，不是owner/同勢力搜尋。targets90清後只append owner38供原被動結構；calc只讀param與incoming、不遍歷targets。BattleCard.isFemale讀b2，Card原Female可被Rune504改寫；selected p2=2不會走這個讀取。",
+      "source_refs": [
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd40c.txt",
+          "bytes": 3234,
+          "sha256": "dd5daaae9c2cfcb77a306f15e23be5cf1701c9d381f6bf32f0e96aadec437fd8"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd514.txt",
+          "bytes": 572,
+          "sha256": "53010d143787c263707cdb7065154008f44a2ac4b12e1baba519839f359b8169"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9db4d4.txt",
+          "bytes": 101,
+          "sha256": "94b72400cd7f1c9ee00b4a1cf697ccb9da975fbad72564fb67e9271a55b09ffc"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9d3574.txt",
+          "bytes": 3574,
+          "sha256": "72330b559dcad492b7f5985aed5da944bf841a9ffd53751093a52a527ed1f6a6"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9da80c.txt",
+          "bytes": 9904,
+          "sha256": "48fc69873d97a1b73271785605d7cc5b4b753855ecac565ecfb4245fc8070b66"
+        }
+      ],
+      "remaining": []
+    },
+    "all_selected_params_and_numeric_policy": {
+      "status": "Sourced_static",
+      "specification": "空param calc原值返回；否則先ADD W32(param1,100)，SCVTF signed32→f32，FDIV f32除100，再SCVTF incoming→f32，FMUL f32，FCVTZS W0向0。selected p1=100/200/300對應因子2/3/4，均p2=2。每個type12逐次取整；不得用總倍率一次floor、double或整數百分比替代。溢位/無窮/FP例外域不由本稿填值。",
+      "source_refs": [
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd514.txt",
+          "bytes": 572,
+          "sha256": "53010d143787c263707cdb7065154008f44a2ac4b12e1baba519839f359b8169"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dda2c.txt",
+          "bytes": 4068,
+          "sha256": "388e3b7a7cf7aae7298e7281679af17c1c190d6ea5f1f4eddc2d2cfcd23ac44b"
+        }
+      ],
+      "remaining": [
+        "原F32差分與selected p1三種值仍未專用native端點驗證。"
+      ]
+    },
+    "duration_expiry_reentry_and_stacking": {
+      "status": "Sourced_static",
+      "specification": "不是有回合duration的affliction；對當前native技能向量每次受法傷計算。C1初active/done為0；每次onTrigger覆寫60/88及targets；exec只89，不重乘、不改參數。PrototypeSkill.reset只counter99999，沒有清88/89；resetAttribute先移除affliction/strategy/once/aura再reset留下的技能。普通出生技能持續是否存在以原vector為準，不另發明到期；死亡後尚在queue的物件安全與所有重建caller未完整驗。",
+      "source_refs": [
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd380.txt",
+          "bytes": 1360,
+          "sha256": "8bd12e8fc51069fda644372c959fade71a64d8168b433d916be15d7ba624a69f"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd40c.txt",
+          "bytes": 3234,
+          "sha256": "dd5daaae9c2cfcb77a306f15e23be5cf1701c9d381f6bf32f0e96aadec437fd8"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd400.txt",
+          "bytes": 180,
+          "sha256": "feb6c20cace48e5301bebc40f127839c20fcfdd78229b6836258077e42e8c54a"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9e44bc.txt",
+          "bytes": 194,
+          "sha256": "f0b0edcc794effc87df64cc575889ce4c247accfa8801718c46285c3cac57faf"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9deda4.txt",
+          "bytes": 2507,
+          "sha256": "f40e757eb8cf78cbe23cb778a2fa3c4b20cb6ba818a95d2da47b0955136f04d0"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9db0c8.txt",
+          "bytes": 2509,
+          "sha256": "b9444236d8eaae7e396f3eb25c84a57e3b9bf9dcde8c81b750d93a20983c35e7"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dee84.txt",
+          "bytes": 2524,
+          "sha256": "7905b19dab7b505baa69c3300f0292848775c32d95b40043b3bb8e63affdb833"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9db958.txt",
+          "bytes": 2408,
+          "sha256": "36092499c76be8b9a24c5013c5a8c1e31725028ccc6a82906158a34f2c45de37"
+        }
+      ],
+      "remaining": [
+        "死亡/重建/多次重入排程與混合同priority實際端點未補成完整族。"
+      ]
+    },
+    "resistance_bypass_dispel_and_cross_effects": {
+      "status": "Sourced_static",
+      "specification": "begin先checkCanBeMagic，+a4>0先false；之後正NoPassive使此gate直接true。during→trigger→235.onTrigger本鏈沒有NoPassive/NoMagic/state2 gate，不能泛稱封被動會封235。盾扣足直接return0，不進type12；已進type12且任一active，算後0/負仍排temp。direct receiveMagic跳過type12；normal type2和divine type20不選235。232反彈用divine(null)，不經235。receiveMagic還會掃type13/208及來源type14等，再receiveDamage，所以235結果不是最後扣HP。",
+      "source_refs": [
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dd7b4.txt",
+          "bytes": 1047,
+          "sha256": "e1321c40bb823f56229908d1093ed95823efd483aa7d77031e3d4719590efda8"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dd810.txt",
+          "bytes": 6399,
+          "sha256": "d89e53a7a866224b5f9763a1e66e99305cb30cc39ae4ace3f914bedcb5fc76fa"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dda2c.txt",
+          "bytes": 4068,
+          "sha256": "388e3b7a7cf7aae7298e7281679af17c1c190d6ea5f1f4eddc2d2cfcd23ac44b"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9d8aec.txt",
+          "bytes": 1522,
+          "sha256": "cc19ad9d802799ed2434aa9197c3fe689b61889e1918a031282cc9eb5f804be2"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd40c.txt",
+          "bytes": 3234,
+          "sha256": "dd5daaae9c2cfcb77a306f15e23be5cf1701c9d381f6bf32f0e96aadec437fd8"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9ddc20.txt",
+          "bytes": 6977,
+          "sha256": "40a7695c0a1ef0fcfc4016a2fc09ca276c6ccdde4a732a45fb47074bb3293ee8"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dd454.txt",
+          "bytes": 6750,
+          "sha256": "1098f024fc48dbc1be3ce032737bee99a3ed60bfe8dd4654153ef4d582c354e2"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dd2b0.txt",
+          "bytes": 2471,
+          "sha256": "3d6baf4e87f383193c197ead14aa9d80ad93a5b6729a20fd2c532a40bc7361de"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fc8d4.txt",
+          "bytes": 12283,
+          "sha256": "3e62ecf80213e788865aed034b92e6ce5a9308ade0aaeb5aba50fd7cb505ebb8"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dd05c.txt",
+          "bytes": 3916,
+          "sha256": "9303f1950f547fcfb28406a9b62214688ff565a321d1cbaeec1572e7f063dc2f"
+        }
+      ],
+      "remaining": [
+        "正NoPassive、shield及其他type12交互尚無235專用native對照；不得外推所有上游caller可達。"
+      ]
+    },
+    "randomness_and_candidate_order": {
+      "status": "Sourced_static",
+      "specification": "235本體/原受傷type12遍歷與calc不取RNG；不能推出整場不消耗RNG。原initSkills調std::__sort；後續按實際vector逐一處理。233與235同priority200，不能單由SkillID、XML順序或priority斷言同priority穩定順序；須原向量readback。",
+      "source_refs": [
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd40c.txt",
+          "bytes": 3234,
+          "sha256": "dd5daaae9c2cfcb77a306f15e23be5cf1701c9d381f6bf32f0e96aadec437fd8"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd514.txt",
+          "bytes": 572,
+          "sha256": "53010d143787c263707cdb7065154008f44a2ac4b12e1baba519839f359b8169"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dda2c.txt",
+          "bytes": 4068,
+          "sha256": "388e3b7a7cf7aae7298e7281679af17c1c190d6ea5f1f4eddc2d2cfcd23ac44b"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9daba8.txt",
+          "bytes": 6671,
+          "sha256": "c07c23c3604de5a6f0b5332aad5bce8e729f0fa6d4de46d73deb884b8b0ba37c"
+        }
+      ],
+      "remaining": [
+        "混合同priority順序的專用對照待定；不以host排序重寫原順序。"
+      ]
+    },
+    "native_differential_branch_cases": {
+      "status": "Unknown",
+      "specification": "無235專用數值/gate差分已通過。兩新輪替只有出生存在及173 hooks內235入口0次的有限負觀測；普通/神聖已見caller不是法術增傷測例。",
+      "source_refs": [
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/definitions001.public.json",
+          "bytes": 184475,
+          "sha256": "5450ec526d618e4b2724b62624c3fa07b0a67f4ff861de3ce95f0aff720b60af"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/existing-traces001.public.json",
+          "bytes": 11105,
+          "sha256": "e268eb4ca3a7143aa68a9dd056fb2fb82a6f8ee510413d11f62a161748a67ae1"
+        }
+      ],
+      "remaining": [
+        "見native-probe-proposal001：先小型原API、真calc入參/回傳、NULL/NP與bypass；source-only不得升完整接受。"
+      ]
+    },
+    "complete_battle_and_checkpoint_regression": {
+      "status": "Unknown",
+      "specification": "1100/1015完整main/coldCP可復用背景及出生/版本證據，但235入口均0，不能當235生效的完整回歸。",
+      "source_refs": [
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/definitions001.public.json",
+          "bytes": 184475,
+          "sha256": "5450ec526d618e4b2724b62624c3fa07b0a67f4ff861de3ce95f0aff720b60af"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/existing-traces001.public.json",
+          "bytes": 11105,
+          "sha256": "e268eb4ca3a7143aa68a9dd056fb2fb82a6f8ee510413d11f62a161748a67ae1"
+        }
+      ],
+      "remaining": [
+        "最少一組真魔法caller→235的正鏈、完整原生終局與coldCP，並綁本規格source版本；另manifest與其selected ID範圍分列。"
+      ]
+    },
+    "independent_full_scope_review": {
+      "status": "Unknown",
+      "specification": "子代理只針對定義摘錄及五個完整函式做窄反例審查；不是12條整族獨立驗收。",
+      "source_refs": [
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/definitions001.public.json",
+          "bytes": 184475,
+          "sha256": "5450ec526d618e4b2724b62624c3fa07b0a67f4ff861de3ce95f0aff720b60af"
+        },
+        {
+          "file": "outputs/boss-prototype235-spec-candidate-20261101/existing-traces001.public.json",
+          "bytes": 11105,
+          "sha256": "e268eb4ca3a7143aa68a9dd056fb2fb82a6f8ee510413d11f62a161748a67ae1"
+        }
+      ],
+      "remaining": [
+        "待獨立審者審source/全部selected分支與新實際差分後才能提議C11；此稿不改C10。"
+      ]
+    }
+  },
+  "source_refs": [
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/source-index001.public.json",
+      "bytes": 9507,
+      "sha256": "a84815ae7dc4f9a6aa9cae28b1a834c10b903df4256125248576d602f8c43cb9"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/source-index002.public.json",
+      "bytes": 5010,
+      "sha256": "204ef49ca34f66d5c2977a9ef971f9a5273437dba80f84f30ece782a6fdf1940"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/source-index003.public.json",
+      "bytes": 1703,
+      "sha256": "a89563391d357ba39ba276033b5cbae424f58adc7f044920b9ab143dcbcadb1f"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/definitions001.public.json",
+      "bytes": 184475,
+      "sha256": "5450ec526d618e4b2724b62624c3fa07b0a67f4ff861de3ce95f0aff720b60af"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/existing-traces001.public.json",
+      "bytes": 11105,
+      "sha256": "e268eb4ca3a7143aa68a9dd056fb2fb82a6f8ee510413d11f62a161748a67ae1"
+    },
+    {
+      "file": "models/prototype-readable-spec.schema.json",
+      "bytes": 25583,
+      "sha256": "8aed08670ea5000326bcf3235ae6b02e863ad3efdccc345ea16765021c887890"
+    }
+  ],
+  "acceptance": {
+    "full_family_numerator_increment": 0,
+    "previous_full_family_count": 10,
+    "selected_family_denominator": 125,
+    "server_verified": false,
+    "new_native_runs": 0
+  },
+  "source_model": {
+    "class": "PassiveSkillIncreaseMagicDamage",
+    "trigger_type": 12,
+    "priority": 200,
+    "is_magic": false,
+    "selected_parameters": {
+      "6017": [
+        100,
+        2
+      ],
+      "7006": [
+        300,
+        2
+      ],
+      "7030": [
+        200,
+        2
+      ],
+      "7040": [
+        200,
+        2
+      ],
+      "7071": [
+        100,
+        2
+      ]
+    },
+    "onTrigger_pseudocode": [
+      "clear_previous_targets(); source60 = incoming_source;",
+      "if source60 == NULL: active88=0; return;",
+      "if params.size>=2 and params[1]==0 and source.isFemale(): active88=0; return;",
+      "if params.size>=2 and params[1]==1 and not source.isFemale(): active88=0; return;",
+      "active88=1; targets.append(owner38);"
+    ],
+    "calc_pseudocode": [
+      "if params.empty(): return incoming_W32;",
+      "q = signed32_wrap(params[0] + 100);",
+      "a = F32(SCVTF(q)); b = F32(a / F32(100));",
+      "c = F32(SCVTF(incoming_W32)); d = F32(b * c);",
+      "return original_FCVTZS_W32(d); // finite representable examples below only"
+    ],
+    "exec_pseudocode": [
+      "done89 = 1;"
+    ],
+    "not_final_damage": "shield/type12順序/來源type14/最終receiveDamage死亡與修正等均另層，不能乘總傷害。",
+    "configuration_unreachable_branch_examples": [
+      "p2=0/1性別篩選、p2負數、param缺省或空向量：原碼可讀，但本兩manifest selected P235皆完整[positive,2]。",
+      "p1負數/ADD溢位不是本selected配置域；incoming極值只可列人工數值域，不能推實服可達。"
+    ]
+  }
+}

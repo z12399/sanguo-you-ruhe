@@ -1,0 +1,645 @@
+{
+  "prototype": 235,
+  "selected_skill_row_count": 5,
+  "selected_skill_ids": [
+    6017,
+    7006,
+    7030,
+    7040,
+    7071
+  ],
+  "native_constructor_classes": [
+    "PassiveSkillIncreaseMagicDamage"
+  ],
+  "names_are_not_semantics": [
+    "惧魔"
+  ],
+  "parameter_shapes": [
+    {
+      "ordered_keys": [
+        "param1",
+        "param2"
+      ],
+      "row_count": 5
+    }
+  ],
+  "parameter_literal_domains": {
+    "param1": {
+      "present_rows": 5,
+      "absent_rows": 0,
+      "literal_values": [
+        "100",
+        "200",
+        "300"
+      ],
+      "semantic_status": "Unknown until the specific family clause binds type/unit/meaning"
+    },
+    "param2": {
+      "present_rows": 5,
+      "absent_rows": 0,
+      "literal_values": [
+        "2"
+      ],
+      "semantic_status": "Unknown until the specific family clause binds type/unit/meaning"
+    }
+  },
+  "Condition_literals": [
+    ""
+  ],
+  "ConditionStar_literals": [
+    ""
+  ],
+  "Summon_literals": [
+    ""
+  ],
+  "spec_status": "accepted_full_scope",
+  "full_spec_accepted": true,
+  "criteria": {
+    "version_and_selected_ID_scope": {
+      "status": "Accepted_full_scope",
+      "specification": "兩固定manifest真XML全集分別原包4、runtime5；全部attrs、有序p1/p2與直接出生引用由既有352 source核回查，本批全ID原factory再核。7071不灌原包。第三manifest不繼承。",
+      "independent_accepted": true,
+      "independent_assessment": {
+        "criterion": "version_and_selected_ID_scope",
+        "status": "Accepted_full_scope",
+        "accepted_for_declared_selected_scope": true,
+        "assessment": "兩固定manifest真XML全集分別原包4、runtime5；全部attrs、有序p1/p2與直接出生引用由既有352 source核回查，本批全ID原factory再核。7071不灌原包。第三manifest不繼承。",
+        "remaining": []
+      },
+      "source_refs": [
+        {
+          "file": "evidence/native-prototype235-full-selected-review-20261101.json",
+          "bytes": 13130,
+          "sha256": "f909df03765013294a30e15771ff8a131866271da3dbcd0d80169d959b024c97"
+        },
+        {
+          "file": "evidence/native-prototype235-scope-precision-20261101.json",
+          "bytes": 20739,
+          "sha256": "85f595cb84f047433eb3fbf44fde8a71209912253102ce87e933b8c49c9c611c"
+        },
+        {
+          "file": "evidence/native-prototype235-actual-selected-review-20261101.json",
+          "bytes": 38063,
+          "sha256": "7d46291cd08b00c60b63c313365be255256297147bcb07a2d7c48e2bcb1d06f3"
+        },
+        {
+          "file": "evidence/native-prototype235-source-selected-review-20261101.json",
+          "bytes": 19067,
+          "sha256": "d2df2cf4e55cb0fefb04afbb71957af076377441f23af60e0b8ffff654b9a55d"
+        },
+        {
+          "file": "evidence/native-prototype235-source-reference-closure-20261101.json",
+          "bytes": 1309,
+          "sha256": "8d40fe9b67845c92bf9db070c2a345ddd1e4a5108fcfa016b3732b9f58c81ba3"
+        }
+      ],
+      "remaining": [],
+      "historical_subject": {
+        "status": "Sourced_static",
+        "specification": "原包4、runtime5個selected定義；共同6017/7006/7030/7040，7071僅runtime。全原attrs、原行span及兩版Card出生群在definitions001，沒有由名字推公式。",
+        "remaining": [
+          "完整族仍需本規格的動態及獨立語義驗收。"
+        ],
+        "source_refs_storage": "Exact original draft alias retains the original local-only pointers."
+      }
+    },
+    "constructor_and_initialization": {
+      "status": "Accepted_full_scope",
+      "specification": "完整C1/factory/initSkills及常數池、168B/owner/config/params/type12/priority200/初active done均來源閉合，兩版全ID原factory object readback一致。factory入口未額外hook，沒有把名稱當class證據。",
+      "independent_accepted": true,
+      "independent_assessment": {
+        "criterion": "constructor_and_initialization",
+        "status": "Accepted_full_scope",
+        "accepted_for_declared_selected_scope": true,
+        "assessment": "完整C1/factory/initSkills及常數池、168B/owner/config/params/type12/priority200/初active done均來源閉合，兩版全ID原factory object readback一致。factory入口未額外hook，沒有把名稱當class證據。",
+        "remaining": []
+      },
+      "source_refs": [
+        {
+          "file": "evidence/native-prototype235-full-selected-review-20261101.json",
+          "bytes": 13130,
+          "sha256": "f909df03765013294a30e15771ff8a131866271da3dbcd0d80169d959b024c97"
+        },
+        {
+          "file": "evidence/native-prototype235-scope-precision-20261101.json",
+          "bytes": 20739,
+          "sha256": "85f595cb84f047433eb3fbf44fde8a71209912253102ce87e933b8c49c9c611c"
+        },
+        {
+          "file": "evidence/native-prototype235-actual-selected-review-20261101.json",
+          "bytes": 38063,
+          "sha256": "7d46291cd08b00c60b63c313365be255256297147bcb07a2d7c48e2bcb1d06f3"
+        },
+        {
+          "file": "evidence/native-prototype235-source-selected-review-20261101.json",
+          "bytes": 19067,
+          "sha256": "d2df2cf4e55cb0fefb04afbb71957af076377441f23af60e0b8ffff654b9a55d"
+        },
+        {
+          "file": "evidence/native-prototype235-source-reference-closure-20261101.json",
+          "bytes": 1309,
+          "sha256": "8d40fe9b67845c92bf9db070c2a345ddd1e4a5108fcfa016b3732b9f58c81ba3"
+        }
+      ],
+      "remaining": [],
+      "historical_subject": {
+        "status": "Sourced_static",
+        "specification": "factory 0xa3aa74分支配置168B原物件；C1的Prototype235、priority200、type12、counter99999、magic0、active88=0、done89=0。factory複製原param向量並綁config，保Summon/ConditionStar；selected兩欄皆空。",
+        "remaining": [],
+        "source_refs_storage": "Exact original draft alias retains the original local-only pointers."
+      }
+    },
+    "trigger_and_queue_order": {
+      "status": "Accepted_full_scope",
+      "specification": "真during同步trigger/active/calc的PC/LR/SP/父frame與type1 temp、先passive exec再base/HP皆核。NULL active0仍可queued exec，zero active計算0仍排type1；exec只done，沒有第二次倍率。",
+      "independent_accepted": true,
+      "independent_assessment": {
+        "criterion": "trigger_and_queue_order",
+        "status": "Accepted_full_scope",
+        "accepted_for_declared_selected_scope": true,
+        "assessment": "真during同步trigger/active/calc的PC/LR/SP/父frame與type1 temp、先passive exec再base/HP皆核。NULL active0仍可queued exec，zero active計算0仍排type1；exec只done，沒有第二次倍率。",
+        "remaining": []
+      },
+      "source_refs": [
+        {
+          "file": "evidence/native-prototype235-full-selected-review-20261101.json",
+          "bytes": 13130,
+          "sha256": "f909df03765013294a30e15771ff8a131866271da3dbcd0d80169d959b024c97"
+        },
+        {
+          "file": "evidence/native-prototype235-scope-precision-20261101.json",
+          "bytes": 20739,
+          "sha256": "85f595cb84f047433eb3fbf44fde8a71209912253102ce87e933b8c49c9c611c"
+        },
+        {
+          "file": "evidence/native-prototype235-actual-selected-review-20261101.json",
+          "bytes": 38063,
+          "sha256": "7d46291cd08b00c60b63c313365be255256297147bcb07a2d7c48e2bcb1d06f3"
+        },
+        {
+          "file": "evidence/native-prototype235-source-selected-review-20261101.json",
+          "bytes": 19067,
+          "sha256": "d2df2cf4e55cb0fefb04afbb71957af076377441f23af60e0b8ffff654b9a55d"
+        },
+        {
+          "file": "evidence/native-prototype235-source-reference-closure-20261101.json",
+          "bytes": 1309,
+          "sha256": "8d40fe9b67845c92bf9db070c2a345ddd1e4a5108fcfa016b3732b9f58c81ba3"
+        }
+      ],
+      "remaining": [],
+      "historical_subject": {
+        "status": "Sourced_static",
+        "specification": "duringReceiveMagicDamage盾後逐native raw向量掃type12；同步onTrigger後立即讀active88，真才calcDamage。triggerPassiveSkill對非type2排原被動queue，無論active是否真。任一type12 active後最終damage type1延後；exec只done89=1，沒有第二次乘法。execTurn優先passive再damageTemp。",
+        "remaining": [],
+        "source_refs_storage": "Exact original draft alias retains the original local-only pointers."
+      }
+    },
+    "conditions_and_ConditionStar": {
+      "status": "Accepted_full_scope",
+      "specification": "全部selected Condition/ConditionStar/Summon原欄真空，235本體不呼共同Condition/RNG helper。p2皆2無性別限制，男/原Rune女/NULL實際有1/1/0；不把空欄或未有的p2=0/1當未知待補。",
+      "independent_accepted": true,
+      "independent_assessment": {
+        "criterion": "conditions_and_ConditionStar",
+        "status": "Accepted_full_scope",
+        "accepted_for_declared_selected_scope": true,
+        "assessment": "全部selected Condition/ConditionStar/Summon原欄真空，235本體不呼共同Condition/RNG helper。p2皆2無性別限制，男/原Rune女/NULL實際有1/1/0；不把空欄或未有的p2=0/1當未知待補。",
+        "remaining": []
+      },
+      "source_refs": [
+        {
+          "file": "evidence/native-prototype235-full-selected-review-20261101.json",
+          "bytes": 13130,
+          "sha256": "f909df03765013294a30e15771ff8a131866271da3dbcd0d80169d959b024c97"
+        },
+        {
+          "file": "evidence/native-prototype235-scope-precision-20261101.json",
+          "bytes": 20739,
+          "sha256": "85f595cb84f047433eb3fbf44fde8a71209912253102ce87e933b8c49c9c611c"
+        },
+        {
+          "file": "evidence/native-prototype235-actual-selected-review-20261101.json",
+          "bytes": 38063,
+          "sha256": "7d46291cd08b00c60b63c313365be255256297147bcb07a2d7c48e2bcb1d06f3"
+        },
+        {
+          "file": "evidence/native-prototype235-source-selected-review-20261101.json",
+          "bytes": 19067,
+          "sha256": "d2df2cf4e55cb0fefb04afbb71957af076377441f23af60e0b8ffff654b9a55d"
+        },
+        {
+          "file": "evidence/native-prototype235-source-reference-closure-20261101.json",
+          "bytes": 1309,
+          "sha256": "8d40fe9b67845c92bf9db070c2a345ddd1e4a5108fcfa016b3732b9f58c81ba3"
+        }
+      ],
+      "remaining": [],
+      "historical_subject": {
+        "status": "Sourced_static",
+        "specification": "P235.onTrigger未調共同Condition/RNG helper；先清targets、記source60，NULL清active0。p2=0只非女性、p2=1只女性，p2>1或負數不篩；少於2param也不篩，但仍要非NULL。selected全部p2=2，故性別分支不是這9個分版selected節點可達條件。",
+        "remaining": [],
+        "source_refs_storage": "Exact original draft alias retains the original local-only pointers."
+      }
+    },
+    "targets_and_source_identity": {
+      "status": "Accepted_full_scope",
+      "specification": "onTrigger完整源先清targets再寫source60，source非NULL後把owner加入targets；actual全frame原owner/指標/config保持、男/女/NULL分開、type1 down→up及base同目標，沒有合併同CardID實例。",
+      "independent_accepted": true,
+      "independent_assessment": {
+        "criterion": "targets_and_source_identity",
+        "status": "Accepted_full_scope",
+        "accepted_for_declared_selected_scope": true,
+        "assessment": "onTrigger完整源先清targets再寫source60，source非NULL後把owner加入targets；actual全frame原owner/指標/config保持、男/女/NULL分開、type1 down→up及base同目標，沒有合併同CardID實例。",
+        "remaining": []
+      },
+      "source_refs": [
+        {
+          "file": "evidence/native-prototype235-full-selected-review-20261101.json",
+          "bytes": 13130,
+          "sha256": "f909df03765013294a30e15771ff8a131866271da3dbcd0d80169d959b024c97"
+        },
+        {
+          "file": "evidence/native-prototype235-scope-precision-20261101.json",
+          "bytes": 20739,
+          "sha256": "85f595cb84f047433eb3fbf44fde8a71209912253102ce87e933b8c49c9c611c"
+        },
+        {
+          "file": "evidence/native-prototype235-actual-selected-review-20261101.json",
+          "bytes": 38063,
+          "sha256": "7d46291cd08b00c60b63c313365be255256297147bcb07a2d7c48e2bcb1d06f3"
+        },
+        {
+          "file": "evidence/native-prototype235-source-selected-review-20261101.json",
+          "bytes": 19067,
+          "sha256": "d2df2cf4e55cb0fefb04afbb71957af076377441f23af60e0b8ffff654b9a55d"
+        },
+        {
+          "file": "evidence/native-prototype235-source-reference-closure-20261101.json",
+          "bytes": 1309,
+          "sha256": "8d40fe9b67845c92bf9db070c2a345ddd1e4a5108fcfa016b3732b9f58c81ba3"
+        }
+      ],
+      "remaining": [],
+      "historical_subject": {
+        "status": "Sourced_static",
+        "specification": "被增傷的是持有235的受擊者；onTrigger引數是來襲BattleCard，不是owner/同勢力搜尋。targets90清後只append owner38供原被動結構；calc只讀param與incoming、不遍歷targets。BattleCard.isFemale讀b2，Card原Female可被Rune504改寫；selected p2=2不會走這個讀取。",
+        "remaining": [],
+        "source_refs_storage": "Exact original draft alias retains the original local-only pointers."
+      }
+    },
+    "all_selected_params_and_numeric_policy": {
+      "status": "Accepted_full_scope",
+      "specification": "selected p1只有100/200/300、p2皆2。全ID37/0、原p200大值、逐次兩calc與雙235真vector回查，獨立F32重算合；W32 ADD100→SCVTF32→FDIV32→incoming SCVTF32→FMUL32→FCVTZS逐階定義，不替換整數比或乘積一次算。",
+      "independent_accepted": true,
+      "independent_assessment": {
+        "criterion": "all_selected_params_and_numeric_policy",
+        "status": "Accepted_full_scope",
+        "accepted_for_declared_selected_scope": true,
+        "assessment": "selected p1只有100/200/300、p2皆2。全ID37/0、原p200大值、逐次兩calc與雙235真vector回查，獨立F32重算合；W32 ADD100→SCVTF32→FDIV32→incoming SCVTF32→FMUL32→FCVTZS逐階定義，不替換整數比或乘積一次算。",
+        "remaining": []
+      },
+      "source_refs": [
+        {
+          "file": "evidence/native-prototype235-full-selected-review-20261101.json",
+          "bytes": 13130,
+          "sha256": "f909df03765013294a30e15771ff8a131866271da3dbcd0d80169d959b024c97"
+        },
+        {
+          "file": "evidence/native-prototype235-scope-precision-20261101.json",
+          "bytes": 20739,
+          "sha256": "85f595cb84f047433eb3fbf44fde8a71209912253102ce87e933b8c49c9c611c"
+        },
+        {
+          "file": "evidence/native-prototype235-actual-selected-review-20261101.json",
+          "bytes": 38063,
+          "sha256": "7d46291cd08b00c60b63c313365be255256297147bcb07a2d7c48e2bcb1d06f3"
+        },
+        {
+          "file": "evidence/native-prototype235-source-selected-review-20261101.json",
+          "bytes": 19067,
+          "sha256": "d2df2cf4e55cb0fefb04afbb71957af076377441f23af60e0b8ffff654b9a55d"
+        },
+        {
+          "file": "evidence/native-prototype235-source-reference-closure-20261101.json",
+          "bytes": 1309,
+          "sha256": "8d40fe9b67845c92bf9db070c2a345ddd1e4a5108fcfa016b3732b9f58c81ba3"
+        }
+      ],
+      "remaining": [],
+      "historical_subject": {
+        "status": "Sourced_static",
+        "specification": "空param calc原值返回；否則先ADD W32(param1,100)，SCVTF signed32→f32，FDIV f32除100，再SCVTF incoming→f32，FMUL f32，FCVTZS W0向0。selected p1=100/200/300對應因子2/3/4，均p2=2。每個type12逐次取整；不得用總倍率一次floor、double或整數百分比替代。溢位/無窮/FP例外域不由本稿填值。",
+        "remaining": [
+          "原F32差分與selected p1三種值仍未專用native端點驗證。"
+        ],
+        "source_refs_storage": "Exact original draft alias retains the original local-only pointers."
+      }
+    },
+    "duration_expiry_reentry_and_stacking": {
+      "status": "Accepted_full_scope",
+      "specification": "本體無duration/expiry或專屬reset。新增完整callee源證普通出生235不被四remover移除，reset只counter且trigger/calc不讀它/不讀done；真同owner done1/假死修復後重入與雙235逐次stack吻合。沒有專用reset native不構成此無新增分支的硬缺口；實際未測仍如實列在limits。",
+      "independent_accepted": true,
+      "independent_assessment": {
+        "criterion": "duration_expiry_reentry_and_stacking",
+        "status": "Accepted_full_scope",
+        "accepted_for_declared_selected_scope": true,
+        "assessment": "本體無duration/expiry或專屬reset。新增完整callee源證普通出生235不被四remover移除，reset只counter且trigger/calc不讀它/不讀done；真同owner done1/假死修復後重入與雙235逐次stack吻合。沒有專用reset native不構成此無新增分支的硬缺口；實際未測仍如實列在limits。",
+        "remaining": []
+      },
+      "source_refs": [
+        {
+          "file": "evidence/native-prototype235-full-selected-review-20261101.json",
+          "bytes": 13130,
+          "sha256": "f909df03765013294a30e15771ff8a131866271da3dbcd0d80169d959b024c97"
+        },
+        {
+          "file": "evidence/native-prototype235-scope-precision-20261101.json",
+          "bytes": 20739,
+          "sha256": "85f595cb84f047433eb3fbf44fde8a71209912253102ce87e933b8c49c9c611c"
+        },
+        {
+          "file": "evidence/native-prototype235-actual-selected-review-20261101.json",
+          "bytes": 38063,
+          "sha256": "7d46291cd08b00c60b63c313365be255256297147bcb07a2d7c48e2bcb1d06f3"
+        },
+        {
+          "file": "evidence/native-prototype235-source-selected-review-20261101.json",
+          "bytes": 19067,
+          "sha256": "d2df2cf4e55cb0fefb04afbb71957af076377441f23af60e0b8ffff654b9a55d"
+        },
+        {
+          "file": "evidence/native-prototype235-source-reference-closure-20261101.json",
+          "bytes": 1309,
+          "sha256": "8d40fe9b67845c92bf9db070c2a345ddd1e4a5108fcfa016b3732b9f58c81ba3"
+        }
+      ],
+      "remaining": [],
+      "historical_subject": {
+        "status": "Sourced_static",
+        "specification": "不是有回合duration的affliction；對當前native技能向量每次受法傷計算。C1初active/done為0；每次onTrigger覆寫60/88及targets；exec只89，不重乘、不改參數。PrototypeSkill.reset只counter99999，沒有清88/89；resetAttribute先移除affliction/strategy/once/aura再reset留下的技能。普通出生技能持續是否存在以原vector為準，不另發明到期；死亡後尚在queue的物件安全與所有重建caller未完整驗。",
+        "remaining": [
+          "死亡/重建/多次重入排程與混合同priority實際端點未補成完整族。"
+        ],
+        "source_refs_storage": "Exact original draft alias retains the original local-only pointers."
+      }
+    },
+    "resistance_bypass_dispel_and_cross_effects": {
+      "status": "Accepted_full_scope",
+      "specification": "本族正NoPassive真begin、全/部分盾及directMagic/divine/normal跳層已反駁性驗證。a4是上游共同gate且先於NP，完整源可縮約；mixed233 genericfold、13/208/14/15下游與232 divine(NULL)按完整caller來源分層，不以局部235量冒最終HP。原N3寫mixed233 OR multiple235，本批後者已合，不擴成全125×125動態。",
+      "independent_accepted": true,
+      "independent_assessment": {
+        "criterion": "resistance_bypass_dispel_and_cross_effects",
+        "status": "Accepted_full_scope",
+        "accepted_for_declared_selected_scope": true,
+        "assessment": "本族正NoPassive真begin、全/部分盾及directMagic/divine/normal跳層已反駁性驗證。a4是上游共同gate且先於NP，完整源可縮約；mixed233 genericfold、13/208/14/15下游與232 divine(NULL)按完整caller來源分層，不以局部235量冒最終HP。原N3寫mixed233 OR multiple235，本批後者已合，不擴成全125×125動態。",
+        "remaining": []
+      },
+      "source_refs": [
+        {
+          "file": "evidence/native-prototype235-full-selected-review-20261101.json",
+          "bytes": 13130,
+          "sha256": "f909df03765013294a30e15771ff8a131866271da3dbcd0d80169d959b024c97"
+        },
+        {
+          "file": "evidence/native-prototype235-scope-precision-20261101.json",
+          "bytes": 20739,
+          "sha256": "85f595cb84f047433eb3fbf44fde8a71209912253102ce87e933b8c49c9c611c"
+        },
+        {
+          "file": "evidence/native-prototype235-actual-selected-review-20261101.json",
+          "bytes": 38063,
+          "sha256": "7d46291cd08b00c60b63c313365be255256297147bcb07a2d7c48e2bcb1d06f3"
+        },
+        {
+          "file": "evidence/native-prototype235-source-selected-review-20261101.json",
+          "bytes": 19067,
+          "sha256": "d2df2cf4e55cb0fefb04afbb71957af076377441f23af60e0b8ffff654b9a55d"
+        },
+        {
+          "file": "evidence/native-prototype235-source-reference-closure-20261101.json",
+          "bytes": 1309,
+          "sha256": "8d40fe9b67845c92bf9db070c2a345ddd1e4a5108fcfa016b3732b9f58c81ba3"
+        }
+      ],
+      "remaining": [],
+      "historical_subject": {
+        "status": "Sourced_static",
+        "specification": "begin先checkCanBeMagic，+a4>0先false；之後正NoPassive使此gate直接true。during→trigger→235.onTrigger本鏈沒有NoPassive/NoMagic/state2 gate，不能泛稱封被動會封235。盾扣足直接return0，不進type12；已進type12且任一active，算後0/負仍排temp。direct receiveMagic跳過type12；normal type2和divine type20不選235。232反彈用divine(null)，不經235。receiveMagic還會掃type13/208及來源type14等，再receiveDamage，所以235結果不是最後扣HP。",
+        "remaining": [
+          "正NoPassive、shield及其他type12交互尚無235專用native對照；不得外推所有上游caller可達。"
+        ],
+        "source_refs_storage": "Exact original draft alias retains the original local-only pointers."
+      }
+    },
+    "randomness_and_candidate_order": {
+      "status": "Accepted_full_scope",
+      "specification": "完整235 trigger/calc與type12 fold不取RNG；相同priority依真vector逐項。雙235原vec7040→7030及逐次入參/回傳已核；不宣稱std::sort對相同priority穩定，也不宣稱整場不耗tape。",
+      "independent_accepted": true,
+      "independent_assessment": {
+        "criterion": "randomness_and_candidate_order",
+        "status": "Accepted_full_scope",
+        "accepted_for_declared_selected_scope": true,
+        "assessment": "完整235 trigger/calc與type12 fold不取RNG；相同priority依真vector逐項。雙235原vec7040→7030及逐次入參/回傳已核；不宣稱std::sort對相同priority穩定，也不宣稱整場不耗tape。",
+        "remaining": []
+      },
+      "source_refs": [
+        {
+          "file": "evidence/native-prototype235-full-selected-review-20261101.json",
+          "bytes": 13130,
+          "sha256": "f909df03765013294a30e15771ff8a131866271da3dbcd0d80169d959b024c97"
+        },
+        {
+          "file": "evidence/native-prototype235-scope-precision-20261101.json",
+          "bytes": 20739,
+          "sha256": "85f595cb84f047433eb3fbf44fde8a71209912253102ce87e933b8c49c9c611c"
+        },
+        {
+          "file": "evidence/native-prototype235-actual-selected-review-20261101.json",
+          "bytes": 38063,
+          "sha256": "7d46291cd08b00c60b63c313365be255256297147bcb07a2d7c48e2bcb1d06f3"
+        },
+        {
+          "file": "evidence/native-prototype235-source-selected-review-20261101.json",
+          "bytes": 19067,
+          "sha256": "d2df2cf4e55cb0fefb04afbb71957af076377441f23af60e0b8ffff654b9a55d"
+        },
+        {
+          "file": "evidence/native-prototype235-source-reference-closure-20261101.json",
+          "bytes": 1309,
+          "sha256": "8d40fe9b67845c92bf9db070c2a345ddd1e4a5108fcfa016b3732b9f58c81ba3"
+        }
+      ],
+      "remaining": [],
+      "historical_subject": {
+        "status": "Sourced_static",
+        "specification": "235本體/原受傷type12遍歷與calc不取RNG；不能推出整場不消耗RNG。原initSkills調std::__sort；後續按實際vector逐一處理。233與235同priority200，不能單由SkillID、XML順序或priority斷言同priority穩定順序；須原向量readback。",
+        "remaining": [
+          "混合同priority順序的專用對照待定；不以host排序重寫原順序。"
+        ],
+        "source_refs_storage": "Exact original draft alias retains the original local-only pointers."
+      }
+    },
+    "native_differential_branch_cases": {
+      "status": "Accepted_full_scope",
+      "specification": "兩版全ID factory、11 leaf原API、F32可區分點及零/NULL/NP/盾/跳層/stack已獨立核。未測混合233可由已驗genericfold與完整來源縮約；已測source差分與無SkillID分支支持其他相同selected參數共享方法。不是只看1195計數或全綠作者oracle。",
+      "independent_accepted": true,
+      "independent_assessment": {
+        "criterion": "native_differential_branch_cases",
+        "status": "Accepted_full_scope",
+        "accepted_for_declared_selected_scope": true,
+        "assessment": "兩版全ID factory、11 leaf原API、F32可區分點及零/NULL/NP/盾/跳層/stack已獨立核。未測混合233可由已驗genericfold與完整來源縮約；已測source差分與無SkillID分支支持其他相同selected參數共享方法。不是只看1195計數或全綠作者oracle。",
+        "remaining": []
+      },
+      "source_refs": [
+        {
+          "file": "evidence/native-prototype235-full-selected-review-20261101.json",
+          "bytes": 13130,
+          "sha256": "f909df03765013294a30e15771ff8a131866271da3dbcd0d80169d959b024c97"
+        },
+        {
+          "file": "evidence/native-prototype235-scope-precision-20261101.json",
+          "bytes": 20739,
+          "sha256": "85f595cb84f047433eb3fbf44fde8a71209912253102ce87e933b8c49c9c611c"
+        },
+        {
+          "file": "evidence/native-prototype235-actual-selected-review-20261101.json",
+          "bytes": 38063,
+          "sha256": "7d46291cd08b00c60b63c313365be255256297147bcb07a2d7c48e2bcb1d06f3"
+        },
+        {
+          "file": "evidence/native-prototype235-source-selected-review-20261101.json",
+          "bytes": 19067,
+          "sha256": "d2df2cf4e55cb0fefb04afbb71957af076377441f23af60e0b8ffff654b9a55d"
+        },
+        {
+          "file": "evidence/native-prototype235-source-reference-closure-20261101.json",
+          "bytes": 1309,
+          "sha256": "8d40fe9b67845c92bf9db070c2a345ddd1e4a5108fcfa016b3732b9f58c81ba3"
+        }
+      ],
+      "remaining": [],
+      "historical_subject": {
+        "status": "Unknown",
+        "specification": "無235專用數值/gate差分已通過。兩新輪替只有出生存在及173 hooks內235入口0次的有限負觀測；普通/神聖已見caller不是法術增傷測例。",
+        "remaining": [
+          "見native-probe-proposal001：先小型原API、真calc入參/回傳、NULL/NP與bypass；source-only不得升完整接受。"
+        ],
+        "source_refs_storage": "Exact original draft alias retains the original local-only pointers."
+      }
+    },
+    "complete_battle_and_checkpoint_regression": {
+      "status": "Accepted_full_scope",
+      "specification": "每版真764父frame→begin→2351200/3600→type1→base的正鏈，原38step自然終局/UI2；整個factory＋11leaf＋自然場均從full cold config重建CP，所有aggregate/各case完整gzip及解壓bytes全等。未把單leaf當完整對局。",
+      "independent_accepted": true,
+      "independent_assessment": {
+        "criterion": "complete_battle_and_checkpoint_regression",
+        "status": "Accepted_full_scope",
+        "accepted_for_declared_selected_scope": true,
+        "assessment": "每版真764父frame→begin→2351200/3600→type1→base的正鏈，原38step自然終局/UI2；整個factory＋11leaf＋自然場均從full cold config重建CP，所有aggregate/各case完整gzip及解壓bytes全等。未把單leaf當完整對局。",
+        "remaining": []
+      },
+      "source_refs": [
+        {
+          "file": "evidence/native-prototype235-full-selected-review-20261101.json",
+          "bytes": 13130,
+          "sha256": "f909df03765013294a30e15771ff8a131866271da3dbcd0d80169d959b024c97"
+        },
+        {
+          "file": "evidence/native-prototype235-scope-precision-20261101.json",
+          "bytes": 20739,
+          "sha256": "85f595cb84f047433eb3fbf44fde8a71209912253102ce87e933b8c49c9c611c"
+        },
+        {
+          "file": "evidence/native-prototype235-actual-selected-review-20261101.json",
+          "bytes": 38063,
+          "sha256": "7d46291cd08b00c60b63c313365be255256297147bcb07a2d7c48e2bcb1d06f3"
+        },
+        {
+          "file": "evidence/native-prototype235-source-selected-review-20261101.json",
+          "bytes": 19067,
+          "sha256": "d2df2cf4e55cb0fefb04afbb71957af076377441f23af60e0b8ffff654b9a55d"
+        },
+        {
+          "file": "evidence/native-prototype235-source-reference-closure-20261101.json",
+          "bytes": 1309,
+          "sha256": "8d40fe9b67845c92bf9db070c2a345ddd1e4a5108fcfa016b3732b9f58c81ba3"
+        }
+      ],
+      "remaining": [],
+      "historical_subject": {
+        "status": "Unknown",
+        "specification": "1100/1015完整main/coldCP可復用背景及出生/版本證據，但235入口均0，不能當235生效的完整回歸。",
+        "remaining": [
+          "最少一組真魔法caller→235的正鏈、完整原生終局與coldCP，並綁本規格source版本；另manifest與其selected ID範圍分列。"
+        ],
+        "source_refs_storage": "Exact original draft alias retains the original local-only pointers."
+      }
+    },
+    "independent_full_scope_review": {
+      "status": "Accepted_full_scope",
+      "specification": "此審者非spec/nativeworker/oracle作者；既有345＋7 source核、本批1195 raw核及本新增普通生命週期完整源縮約，已逐12條作本次獨立終判。舊source/partial/pending原稿不改；接受單位為兩manifest全部selected235，不是exec入口或單ID。",
+      "independent_accepted": true,
+      "independent_assessment": {
+        "criterion": "independent_full_scope_review",
+        "status": "Accepted_full_scope",
+        "accepted_for_declared_selected_scope": true,
+        "assessment": "此審者非spec/nativeworker/oracle作者；既有345＋7 source核、本批1195 raw核及本新增普通生命週期完整源縮約，已逐12條作本次獨立終判。舊source/partial/pending原稿不改；接受單位為兩manifest全部selected235，不是exec入口或單ID。",
+        "remaining": []
+      },
+      "source_refs": [
+        {
+          "file": "evidence/native-prototype235-full-selected-review-20261101.json",
+          "bytes": 13130,
+          "sha256": "f909df03765013294a30e15771ff8a131866271da3dbcd0d80169d959b024c97"
+        },
+        {
+          "file": "evidence/native-prototype235-scope-precision-20261101.json",
+          "bytes": 20739,
+          "sha256": "85f595cb84f047433eb3fbf44fde8a71209912253102ce87e933b8c49c9c611c"
+        },
+        {
+          "file": "evidence/native-prototype235-actual-selected-review-20261101.json",
+          "bytes": 38063,
+          "sha256": "7d46291cd08b00c60b63c313365be255256297147bcb07a2d7c48e2bcb1d06f3"
+        },
+        {
+          "file": "evidence/native-prototype235-source-selected-review-20261101.json",
+          "bytes": 19067,
+          "sha256": "d2df2cf4e55cb0fefb04afbb71957af076377441f23af60e0b8ffff654b9a55d"
+        },
+        {
+          "file": "evidence/native-prototype235-source-reference-closure-20261101.json",
+          "bytes": 1309,
+          "sha256": "8d40fe9b67845c92bf9db070c2a345ddd1e4a5108fcfa016b3732b9f58c81ba3"
+        }
+      ],
+      "remaining": [],
+      "historical_subject": {
+        "status": "Unknown",
+        "specification": "子代理只針對定義摘錄及五個完整函式做窄反例審查；不是12條整族獨立驗收。",
+        "remaining": [
+          "待獨立審者審source/全部selected分支與新實際差分後才能提議C11；此稿不改C10。"
+        ],
+        "source_refs_storage": "Exact original draft alias retains the original local-only pointers."
+      }
+    }
+  },
+  "spec_file": "models/prototype235-readable-spec-0433-v1.json",
+  "acceptance_warning": "native factory/exec coverage or existing IR handler does not imply complete readable specification",
+  "accepted_full_spec": {
+    "file": "models/prototype235-readable-spec-0433-v1.json",
+    "bytes": 64442,
+    "sha256": "1fec69d14c3e9deb0020ec174313506a15d5765fbd5a5831dd0d6c9feb5c083e"
+  },
+  "independent_full_scope_review": {
+    "file": "evidence/native-prototype235-full-selected-review-20261101.json",
+    "bytes": 13130,
+    "sha256": "f909df03765013294a30e15771ff8a131866271da3dbcd0d80169d959b024c97"
+  },
+  "source_policy_evidence": {
+    "file": "evidence/native-prototype235-source-policy-20261101.json",
+    "bytes": 15118,
+    "sha256": "74e9ff6ed35de8ddcae49065215ff8d8b0b2c7dcdaedb2c1b4608528c57e1375"
+  },
+  "acceptance_scope": "Original selected4 packaged/5 runtime rows; full12 semantic review plus source-contracted shared paths. No server, producer cross-product or uncompiled execution promotion."
+}

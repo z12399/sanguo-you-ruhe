@@ -8,7 +8,7 @@ from . import io
 from .context import ROOT,OWNED,locate,new_output
 from .scenario import need,canonical,compose,recorded_baseline,exact,integer,scoring
 
-BINDING='models/boss-rotation-cli-binding-v5.json'
+BINDING='models/boss-rotation-cli-binding-v6.json'
 RECORDED_KEYS={'schema_version','kind','source_ref','scoring','budgets'}
 
 

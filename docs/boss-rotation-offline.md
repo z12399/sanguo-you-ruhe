@@ -1,5 +1,7 @@
 # 軍團董白與週六曹植：共用離線入口
 
+目前正常入口使用[boss-v6](../models/boss-rotation-cli-binding-v6.json)，保留本頁兩個輪替情境／原生效果，接入C11的查詢來源核驗；v5是本頁原執行時期。另有[法正六卡機制對照](guild-boss1100-fazheng-mechanism-chain.md)：成本121、380exec／UI13、王體已知46893，main與完整coldCP相同。C11／125、條件可模擬3／14、正式0／14；不改本頁歷史34347／8082兩份基準。
+
 這條流程直接讀本機完整Card14、配置與明示情境，在AArch64 CPU模擬器內執行凍結客戶端原戰鬥函式。**不需要Computer Use、啟動Android模擬器、登入遊戲或使用挑戰次數。** 換卡、機制對照與逐回合曲線都走這個入口。最新實服覆寫、活動與分數校準另需連線取證，不是離線計算的前置。
 
 來源為Google國際版0.43.3／102、保存的runtime配置候選與原庫31ee。新增兩個目標：GuildBossLevelInfo1100董白585，以及SpecialBossLevelInfo1015週六魔*曹植592＋郭嘉2＋曹操1；[完整情境1100](../models/boss-rotation-guild1100-scenario-20261101-v1.json)、[情境1015](../models/boss-rotation-saturday1015-scenario-20261101-v1.json)、[版本來源](../models/boss-rotation-cli-binding-v5.json)分別可查。既有1101張遼的原兩種情境保留。

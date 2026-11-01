@@ -212,3 +212,15 @@ models/boss-focus-prototype-coverage-20261101-v1.json -text whitespace=cr-at-eol
 docs/boss-focus-prototype-coverage.md text eol=lf
 docs/boss-rotation-offline.md text eol=lf
 docs/research-evidence-storage.md text eol=lf
+
+# Preserve P235 finite native results, exact scenario aliases and query receipts.
+evidence/boss-p235-mechanism-20261101/** -text whitespace=cr-at-eol
+evidence/boss-prototype235-*.json -text whitespace=cr-at-eol
+evidence/readable-query-C11-*.json -text whitespace=cr-at-eol
+models/guild-boss1100-fazheng-*.json -text whitespace=cr-at-eol
+models/boss-focus-prototype-coverage-20261101-v2.json -text whitespace=cr-at-eol
+docs/guild-boss1100-fazheng-mechanism-chain.md text eol=lf
+
+# Matplotlib path attributes preserve generated trailing spaces byte-for-byte.
+evidence/boss-p235-mechanism-20261101/owned-comparison.svg whitespace=-blank-at-eol
+evidence/readable-query-C10-canonical-results-20261101.json -text whitespace=cr-at-eol

@@ -1,5 +1,7 @@
 # 原生證據子條款與統一查詢
 
+目前預設為**Query11**：readable-v10／immutable-v11 delta／最外玩家輸入v6，11族含新增235懼魔，原包307／快取310、聯集311。`prototype 235`、`skill 7006`可查完整選定規格；7071僅快取版本接受，原包仍Unknown／null。9條native_confirmed、29項正式Unknown及原成本來源不變。舊Query10段落保持歷史口徑，詳見[當前整合](accepted-readable-query.md)。
+
 當前[Query10](accepted-readable-query.md)已接入十族40／55／62／64／95／203／206／207／240／334，原包303／快取305、聯集306個精確SkillID；預設最外binding-v5。98正式回歸、16 fresh及13 CLI通過；以下兩族及29ID段落保留其歷史來源時期。魔王與軍團邪神為[現行研究焦點](boss-focus.md)，條件性持有卡分析不再等待全部125族／972關。
 
 日期：2026-11-01。本入口可查有來源的規則子條款、卡牌與技能、匿名持有快照及取得候選，不執行對局或讀取帳號。正式29項規則仍為`Unknown`、value仍為`null`；九項`native_confirmed`只是一個獨立、受版本與範圍限制的證據軸，沒有將整項問題改為Verified。

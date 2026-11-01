@@ -1010,3 +1010,185 @@ def c95_domains_from_descriptor(root,descriptor):
  return C95DefinitionDomains(spec,peer,policy,descriptor['configuration_manifests'])
 
 DOMAIN_HANDLERS={**DOMAIN_HANDLERS,(95,MODE95):c95_domains_from_descriptor}
+
+# C235 appends to the complete C10 source, without rewriting its prefix.
+import json as _c235_json
+def c235_canonical(value):return _c235_json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)
+MODE235='raw_selected_C235_magic_incoming_F32_two_profiles_v1'
+CRITERIA235=set(CRITERIA95)
+C235_PROFILE={'dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149':'packaged','ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf':'runtime_candidate'}
+C235_IDS={'packaged':[6017,7006,7030,7040],'runtime_candidate':[6017,7006,7030,7040,7071]}
+C235_PAIRS={6017:[100,2],7006:[300,2],7030:[200,2],7040:[200,2],7071:[100,2]}
+C235_REFS={'source': {'file': 'models/prototype235-readable-spec-0433-v1.json', 'bytes': 64442, 'sha256': '1fec69d14c3e9deb0020ec174313506a15d5765fbd5a5831dd0d6c9feb5c083e'}, 'independent_review': {'file': 'evidence/native-prototype235-full-selected-review-20261101.json', 'bytes': 13130, 'sha256': 'f909df03765013294a30e15771ff8a131866271da3dbcd0d80169d959b024c97'}, 'source_policy_evidence': {'file': 'evidence/native-prototype235-source-policy-20261101.json', 'bytes': 15118, 'sha256': '74e9ff6ed35de8ddcae49065215ff8d8b0b2c7dcdaedb2c1b4608528c57e1375'}}
+C235_LINEAGE={'draft_original': {'file': 'outputs/boss-prototype235-spec-candidate-20261101/spec001.public.json', 'bytes': 22257, 'sha256': '007ea2840e07407ef5ae105faf3957e17ae1aabd42350d7c7437634935127cc9'}, 'draft_formal': {'file': 'models/prototype235-readable-spec-0433-draft-v1.json', 'bytes': 22257, 'sha256': '007ea2840e07407ef5ae105faf3957e17ae1aabd42350d7c7437634935127cc9'}, 'peer_original': {'file': 'outputs/boss-prototype235-native-actual-independent-20261101/selected-scope-judgment004.public.json', 'bytes': 13130, 'sha256': 'f909df03765013294a30e15771ff8a131866271da3dbcd0d80169d959b024c97'}, 'peer_formal': {'file': 'evidence/native-prototype235-full-selected-review-20261101.json', 'bytes': 13130, 'sha256': 'f909df03765013294a30e15771ff8a131866271da3dbcd0d80169d959b024c97'}, 'precision_original': {'file': 'outputs/boss-prototype235-native-actual-independent-20261101/precision-addendum005.public.json', 'bytes': 20739, 'sha256': '85f595cb84f047433eb3fbf44fde8a71209912253102ce87e933b8c49c9c611c'}, 'precision_formal': {'file': 'evidence/native-prototype235-scope-precision-20261101.json', 'bytes': 20739, 'sha256': '85f595cb84f047433eb3fbf44fde8a71209912253102ce87e933b8c49c9c611c'}, 'source_review_original': {'file': 'outputs/boss-prototype235-full-source-independent-20261101/review001.public.json', 'bytes': 19067, 'sha256': 'd2df2cf4e55cb0fefb04afbb71957af076377441f23af60e0b8ffff654b9a55d'}, 'source_review_formal': {'file': 'evidence/native-prototype235-source-selected-review-20261101.json', 'bytes': 19067, 'sha256': 'd2df2cf4e55cb0fefb04afbb71957af076377441f23af60e0b8ffff654b9a55d'}}
+
+def c235_criteria(peer):
+ rows=peer.get('criteria12')
+ require(type(rows)is list and len(rows)==12 and all(type(r)is dict for r in rows),'C235_twelve_typed_peer_rows_required')
+ require(all(type(r.get('criterion'))is str for r in rows),'C235_typed_criterion_names_required')
+ result={r['criterion']:r for r in rows}
+ require(len(result)==12 and set(result)==CRITERIA235,'C235_exact_twelve_unique_peer_criteria_required')
+ require(all(r.get('status')=='Accepted_full_scope'and r.get('accepted_for_declared_selected_scope')is True
+  and type(r.get('assessment'))is str and bool(r['assessment'])and r.get('remaining')==[]for r in rows),'C235_complete_peer_criteria_required')
+ return result
+
+def c235_review_accepted(peer):
+ require(peer.get('kind')=='P235_independent_twelve_criterion_final_selected_scope_semantic_recommendation'
+  and peer.get('status')=='RECOMMEND_ACCEPT_FULL_DECLARED_SELECTED_P235_SCOPE_AFTER_SOURCE_CONTRACTION'
+  and peer.get('recommended_full_spec_accepted')is True and type(peer.get('recommended_family_increment'))is int
+  and peer['recommended_family_increment']==1 and peer.get('formal_ledger_changed_by_reviewer')is False
+  and peer.get('not_a_new_native_or_execution_authorization')is True,'C235_exact_independent_recommendation_required')
+ require(type(peer.get('criteria_count'))is int and peer['criteria_count']==12
+  and peer.get('all_statuses_Accepted_full_scope')is True and peer.get('N_A_used')is False
+  and peer.get('new_source_contraction_failures')==[]and peer.get('new_actual_failures')==[],
+  'C235_full_peer_without_remaining_failures_required')
+ scope=peer.get('scope');require(type(scope)is dict and type(scope.get('library_bytes'))is int and scope['library_bytes']==19307264
+  and scope.get('library_sha256')==LIBRARY,'C235_peer_original_library_scope_required')
+ require(c235_canonical(scope.get('selected_IDs_packaged'))==c235_canonical(C235_IDS['packaged'])and c235_canonical(scope.get('selected_IDs_runtime'))==c235_canonical(C235_IDS['runtime_candidate'])
+  and c235_canonical(scope.get('selected_params'))==c235_canonical([[100,2],[200,2],[300,2]]),'C235_exact_peer4_5_and_three_param_pairs_required')
+ return c235_criteria(peer)
+
+class C235DefinitionDomains:
+ """Two exact complete enriched235 definition domains, independent of names."""
+ def __init__(self,spec,peer,policy,manifest_refs):
+  require(type(spec)is dict and type(peer)is dict and type(policy)is dict,'C235_typed_source_objects_required')
+  require(spec.get('schema_version')=='1.0'and type(spec.get('prototype'))is int and spec['prototype']==235
+   and spec.get('kind')=='P235_accepted_readable_two_manifest_selected_definition_contract'
+   and spec.get('full_spec_accepted')is True and spec.get('spec_status')=='accepted_full_scope','C235_exact_full_selected_spec_required')
+  assessments=c235_review_accepted(peer)
+  require(type(manifest_refs)is list and len(manifest_refs)==2 and all(c95_typed_ref(p)for p in manifest_refs),'C235_two_typed_manifest_refs_required')
+  refs={p['sha256']:deepcopy(p)for p in manifest_refs}
+  require(len(refs)==2 and set(refs)==set(C235_PROFILE),'C235_exact_two_manifest_refs_required')
+  ps=peer['scope']
+  require(refs[next(k for k,v in C235_PROFILE.items()if v=='packaged')]==ps.get('packaged_manifest')
+   and refs[next(k for k,v in C235_PROFILE.items()if v=='runtime_candidate')]==ps.get('runtime_manifest'),
+   'C235_complete_manifest_refs_must_equal_peer')
+  scope=spec.get('scope');require(type(scope)is dict and scope.get('native_ELF_sha256')==LIBRARY,'C235_exact_ELF_scope_required')
+  groups=scope.get('manifests');require(type(groups)is list and len(groups)==2,'C235_two_raw_scope_groups_required')
+  self.index_ids=ids(scope.get('selected_skill_ids'),'C235_typed_family_index_required')
+  require(self.index_ids==C235_IDS['runtime_candidate'],'C235_exact_five_ID_union_index_required')
+  criteria=spec.get('criteria');require(type(criteria)is dict and set(criteria)==CRITERIA235,'C235_twelve_spec_criteria_required')
+  for name,row in criteria.items():
+   require(type(row)is dict and row.get('status')=='Accepted_full_scope'and row.get('remaining')==[]
+    and row.get('independent_accepted')is True and row.get('independent_assessment')==assessments[name]
+    and type(row.get('source_refs'))is list and C235_REFS['independent_review']in row['source_refs']
+    and C235_LINEAGE['precision_formal']in row['source_refs'],'C235_criterion_must_equal_exact_independent_assessment')
+  domains={}
+  for group in groups:
+   require(type(group)is dict and set(group)=={'profile','manifest','selected_skill_ids','selected_count','raw_selected_rows_unchanged'},'C235_exact_scope_group_fields_required')
+   origin=group['manifest'];require(c95_typed_ref(origin),'C235_typed_scope_manifest_required');digest=origin['sha256']
+   require(digest in refs and digest not in domains and origin==refs[digest]and group['profile']==C235_PROFILE[digest],'C235_scope_manifest_mismatch')
+   selected=ids(group['selected_skill_ids'],'C235_typed_selected_IDs_required')
+   require(selected==C235_IDS[group['profile']]and type(group['selected_count'])is int and group['selected_count']==len(selected),'C235_exact_per_manifest4_5_IDs_required')
+   raw=group['raw_selected_rows_unchanged'];require(type(raw)is list and len(raw)==len(selected),'C235_all_original_enriched_rows_required')
+   rows={}
+   for source in raw:
+    require(type(source)is dict and set(source)==C95_ROW_KEYS,'C235_exact_original_enriched_row_keys_required')
+    raw_id=source['id'];require(type(raw_id)is str and re.fullmatch(r'[1-9][0-9]*',raw_id,flags=re.ASCII)is not None,'C235_original_canonical_ID_required')
+    identifier=int(raw_id);require(identifier in selected and identifier not in rows,'C235_unselected_or_duplicate_row_ID')
+    attrs,children,origin=source['attributes'],source['children'],source['source']
+    require(type(attrs)is dict and all(type(k)is str and type(v)is str for k,v in attrs.items())and attrs.get('ID')==raw_id
+     and attrs.get('Prototype')=='235'and all(attrs.get(k)==''for k in('Condition','ConditionStar','Summon')),'C235_original_ID_or_blank_condition_domain_mismatch')
+    require(type(children)is list and len(children)==2 and all(type(c)is dict and set(c)=={'tag','attributes'}for c in children)
+     and [c['tag']for c in children]==['param1','param2'],'C235_original_ordered_two_params_required')
+    values=[]
+    for child in children:
+     a=child['attributes'];require(type(a)is dict and set(a)=={'Value'}and type(a['Value'])is str
+      and re.fullmatch(r'0|[1-9][0-9]*',a['Value'],flags=re.ASCII)is not None,'C235_original_integer_parameter_text_required');values.append(int(a['Value']))
+    require(values==C235_PAIRS[identifier]and source['params']=={c['tag']:c['attributes']['Value']for c in children}
+     and source['prototype']=='235','C235_exact_ID_parameter_pair_and_derived_fields_required')
+    require(type(source['priority'])is int and source['priority']==200 and type(source['hidden_text_fields'])is bool
+     and all(k in attrs for k in('Name','Description'))and source['hidden_text_fields']==(not attrs['Name']or not attrs['Description'])
+     and type(source['native_binding'])is dict and type(source['execution'])is dict,'C235_original_enriched_metadata_required')
+    require(type(origin)is dict and set(origin)=={'member','node_path'}and origin['member']=='assets/config/CardSkill.xml'
+     and all(type(v)is str and bool(v)for v in origin.values()),'C235_original_XML_source_required')
+    row=deepcopy(source);row['skill_id']=identifier;row['raw_children']=deepcopy(children);row['ordered_param_nodes']=deepcopy(children);rows[identifier]=row
+   require(list(rows)==selected,'C235_original_row_order_required')
+   domains[digest]={'manifest':deepcopy(refs[digest]),'profile':group['profile'],'selected_ids':selected,'rows':rows}
+  require(set(domains)==set(refs),'C235_all_profile_domains_required')
+  self.spec=deepcopy(spec);self.domains=domains;self.manifest_refs=refs;self.library_sha256=LIBRARY
+
+ def applicability(self,manifest_sha256,library_sha256):
+  if manifest_sha256 not in self.domains:return unknown('此manifest不在C235兩份精確定義域，不能沿族號或近似版本繼承',prototype=235)
+  if library_sha256!=self.library_sha256:return unknown('原生ELF不同，不能沿用C235可讀規格',prototype=235)
+  domain=self.domains[manifest_sha256]
+  return {'status':'definition_scope_validated_not_ledger_acceptance','prototype':235,'manifest':deepcopy(domain['manifest']),'configuration_manifest':deepcopy(domain['manifest']),'native_ELF_sha256':self.library_sha256,'selected_skill_count':len(domain['selected_ids']),'selected_skill_ids':list(domain['selected_ids']),'family_index_union_count':5,'server_equivalence_verified':False,'effective_runtime_skill_vector_verified':False,'ledger_checked':False}
+
+ def skill(self,identifier,manifest_sha256,library_sha256):
+  require(type(identifier)is int and 0<identifier<1<<31,'positive_integer_SkillID_required')
+  scope=self.applicability(manifest_sha256,library_sha256)
+  if scope.get('status')=='Unknown':return {**scope,'skill_id':identifier}
+  domain=self.domains[manifest_sha256]
+  if identifier not in domain['rows']:return unknown('此SkillID不在本manifest已接受C235 selected索引',skill_id=identifier,prototype=235,known_in_other_manifest=identifier in self.index_ids,applicable_manifest=deepcopy(domain['manifest']))
+  return {'status':'definition_scope_validated_not_ledger_acceptance','skill_id':identifier,'prototype':235,'selected_definition':deepcopy(domain['rows'][identifier]),'scope':scope,'ledger_checked':False}
+
+ def prototype(self,manifest_sha256,library_sha256):
+  scope=self.applicability(manifest_sha256,library_sha256)
+  if scope.get('status')=='Unknown':return scope
+  return {'status':'definition_scope_validated_not_ledger_acceptance','prototype':235,'applicable_scope':scope,'full_specification':deepcopy(self.spec),'full_specification_not_trimmed':True,'ledger_checked':False}
+
+ def validate_catalog(self,catalog):
+  digest=catalog.provenance['manifest_sha256'];scope=self.applicability(digest,catalog.native['source']['lib_sha256'])
+  if scope.get('status')=='Unknown':return scope
+  domain=self.domains[digest]
+  actual={int(i)for i,row in catalog.skills.items()if row['attributes'].get('Prototype')=='235'}
+  require(actual==set(domain['selected_ids']),'C235_catalog_family_ID_domain_mismatch')
+  for identifier,row in domain['rows'].items():
+   current=catalog.skill(identifier)
+   require(all(c235_canonical(current.get(k))==c235_canonical(row[k])for k in C95_ROW_KEYS),'C235_catalog_full_original_enriched_row_mismatch')
+  return {'status':'definition_scope_validated_not_ledger_acceptance','manifest_sha256':digest,'validated_rows':len(actual),'ledger_checked':False}
+
+def c235_domains_from_descriptor(root,descriptor):
+ root=Path(root).resolve()
+ require(type(descriptor)is dict and set(descriptor)=={'schema_version','kind','prototype','selection_mode','source','independent_review','source_policy_evidence','configuration_manifests'},'C235_exact_descriptor_fields_required')
+ require(descriptor['schema_version']=='1.1-readable-per-manifest'and descriptor['kind']=='per_manifest_selected_definition_descriptor'
+  and type(descriptor['prototype'])is int and descriptor['prototype']==235 and descriptor['selection_mode']==MODE235,'unsupported_C235_descriptor')
+ require(all(descriptor[k]==C235_REFS[k]for k in('source','independent_review','source_policy_evidence')),'C235_exact_source_peer_policy_refs_required')
+ spec=strict_json(verified_bytes(root,descriptor['source']));peer=strict_json(verified_bytes(root,descriptor['independent_review']));policy=strict_json(verified_bytes(root,descriptor['source_policy_evidence']))
+ require(policy.get('kind')=='P235_exact_alias_and_accepted_derivation_source_policy','C235_typed_source_policy_required')
+ metadata=spec.get('accepted_derivation');acceptance=spec.get('acceptance')
+ require(type(metadata)is dict and metadata.get('relationship')=='derived_accepted_model_not_exact_alias'
+  and metadata.get('original_subject')==C235_LINEAGE['draft_original']
+  and metadata.get('formal_exact_draft_alias')==C235_LINEAGE['draft_formal']
+  and metadata.get('original_subject_preserved_exact')is True
+  and metadata.get('full_peer')==C235_REFS['independent_review']
+  and metadata.get('precision')==C235_LINEAGE['precision_formal']
+  and metadata.get('source_model_canonical_unchanged')is True
+  and metadata.get('selected_parameter_domain_unchanged')is True
+  and type(metadata.get('new_native_runs'))is int and metadata['new_native_runs']==0,'C235_exact_draft_to_derived_lineage_required')
+ require(type(acceptance)is dict and acceptance.get('full_selected_family_accepted')is True
+  and type(acceptance.get('criteria_count'))is int and acceptance['criteria_count']==12
+  and type(acceptance.get('full_family_numerator_increment'))is int and acceptance['full_family_numerator_increment']==1
+  and acceptance.get('independent_full_scope_review')==C235_REFS['independent_review']
+  and acceptance.get('precision_addendum')==C235_LINEAGE['precision_formal']
+  and acceptance.get('server_verified')is False and type(acceptance.get('new_native_runs'))is int and acceptance['new_native_runs']==0,
+  'C235_exact_acceptance_metadata_required')
+ draft=strict_json(verified_bytes(root,C235_LINEAGE['draft_formal']))
+ require(draft.get('prototype')==235 and draft.get('spec_status')=='draft_partial'and draft.get('full_spec_accepted')is False
+  and c235_canonical(draft.get('source_model'))==c235_canonical(spec.get('source_model')),
+  'C235_original_draft_and_source_model_lineage_required')
+ nodes=policy.get('exact_alias_nodes');require(type(nodes)is list,'C235_exact_alias_nodes_required')
+ for role,original,formal in [
+  ('original_partial_subject',C235_LINEAGE['draft_original'],C235_LINEAGE['draft_formal']),
+  ('final_independent_source_contracted_selected_judgment',C235_LINEAGE['peer_original'],C235_REFS['independent_review']),
+  ('cleanup_precision',C235_LINEAGE['precision_original'],C235_LINEAGE['precision_formal']),
+  ('independent_full_source_345',C235_LINEAGE['source_review_original'],C235_LINEAGE['source_review_formal'])]:
+  selected=[n for n in nodes if type(n)is dict and n.get('role')==role]
+  require(len(selected)==1 and selected[0].get('relationship')=='exact_bytes_alias'
+   and selected[0].get('source')==original and selected[0].get('canonical_alias')==formal
+   and c95_typed_ref(original)and c95_typed_ref(formal)
+   and original['bytes']==formal['bytes']and original['sha256']==formal['sha256'],'C235_exact_alias_lineage_required')
+  verified_bytes(root,formal)
+ derivation=policy.get('derived_accepted_model')
+ require(type(derivation)is dict and derivation.get('relationship')=='derived_accepted_model_not_exact_alias'
+  and derivation.get('subject')==C235_LINEAGE['draft_original']
+  and derivation.get('exact_draft_alias')==C235_LINEAGE['draft_formal']
+  and derivation.get('result')==C235_REFS['source']and derivation.get('full_peer')==C235_REFS['independent_review']
+  and derivation.get('precision')==C235_LINEAGE['precision_formal'],'C235_derived_model_must_not_alias_original_draft')
+ source_review=strict_json(verified_bytes(root,C235_LINEAGE['source_review_formal']))
+ require(C235_LINEAGE['source_review_original']in peer.get('references',[])
+  and C235_LINEAGE['draft_original']in source_review.get('source_pins',[]),'C235_original_source_peer_subject_lineage_required')
+ for item in descriptor['configuration_manifests']:verified_bytes(root,item)
+ return C235DefinitionDomains(spec,peer,policy,descriptor['configuration_manifests'])
+
+DOMAIN_HANDLERS={**DOMAIN_HANDLERS,(235,MODE235):c235_domains_from_descriptor}

@@ -68,7 +68,7 @@ class Query6Tests(unittest.TestCase):
   self.assertEqual(sha256((R/'src/sanguo/manifest_domains.py').read_bytes()[:24087]).hexdigest(),'176d8ee56040a0cdf721a7a32b477da411c318474dff1b715aaf9ce9c78e0ac0')
   # Later accepted families changed the facade's source epoch. Check the
   # published current application pin while retaining the five-family prefix.
-  current=json.loads((R/'models/observed-player-inputs-bindings-20261101-v5.json').read_bytes())
+  current=json.loads((R/'models/observed-player-inputs-bindings-20261101-v6.json').read_bytes())
   pin=next(p for p in current['implementation_sources']if p['file']=='src/sanguo/manifest_readable_query.py')
   raw=(R/pin['file']).read_bytes()
   self.assertEqual(len(raw),pin['bytes']);self.assertEqual(sha256(raw).hexdigest(),pin['sha256'])

@@ -1,0 +1,508 @@
+{
+  "kind": "P235_P236_FaZheng_single_owned_replacement_preregisterable_source_proposal",
+  "status": "source_candidate_not_executed_not_authorization",
+  "date": "2026-11-01",
+  "client": {
+    "platform": "Google Android",
+    "version": "0.43.3/102",
+    "native_library_sha256_identity_only": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+  },
+  "baseline_scenario": {
+    "file": "models/boss-rotation-guild1100-scenario-20261101-v1.json",
+    "bytes": 10772,
+    "sha256": "0dc807e8a43d68b95bf97057d6eb85adc0a7c013e1071322d4b58f926da2c499"
+  },
+  "scenario": {
+    "file": "outputs/boss-p235-owned-chain-candidate-20261101/A-guild1100-scenario003.json",
+    "bytes": 10836,
+    "sha256": "a2194c268640e2032ca8bab3d06f9df33d88451383da3fbb9c2ac9bf199b88d2"
+  },
+  "input_delta": {
+    "only_card_replacement": [
+      "card190",
+      "card161"
+    ],
+    "ordered_aliases": [
+      "card47",
+      "card260",
+      "card192",
+      "card194",
+      "card161",
+      "card214"
+    ],
+    "baseline_cost": 123,
+    "new_cost": 121,
+    "max_lineup_size_assumption": 6,
+    "unchanged_scenario_fields": [
+      "schema_version",
+      "kind",
+      "resource",
+      "config_id",
+      "enemy_index_source",
+      "enemy_card14",
+      "down_bp",
+      "up_bp",
+      "response_fields",
+      "expected_primary_card_id",
+      "max_native_turns",
+      "random_tape",
+      "replay_time",
+      "weekday_year_day",
+      "excluded_fields",
+      "specialinfo",
+      "turnofstrategy",
+      "control",
+      "constraints",
+      "scoring",
+      "budgets",
+      "initialization_route",
+      "response_producer",
+      "mode_context"
+    ],
+    "preserve_all_Card14_and_gear": true,
+    "selected_card": {
+      "alias": "card161",
+      "Card14": {
+        "id": 80,
+        "level": 70,
+        "exp": 0,
+        "stars": 4,
+        "bless": 608,
+        "inscription": 2243,
+        "rune": 0,
+        "skin": 0,
+        "evolve": 5,
+        "lucky": 1,
+        "attack": 732.0,
+        "hp": 5060.0,
+        "locked": 1,
+        "uid": 161
+      },
+      "cost": 21,
+      "anonymous_uid": true,
+      "u16_0x3a": {
+        "value": 0,
+        "semantics": "Unknown",
+        "source": "actual same-window saved Card64/journal, bound by the nested inventory decoder and outer joint fence",
+        "nonzero_JSON_policy": "nonzero cannot be defaulted; known nonzero unsupported initialization remains blocked"
+      },
+      "base_config_attributes": {
+        "ID": "80",
+        "picID": "",
+        "SpineId": "",
+        "Name": "法正",
+        "shili": "1",
+        "Prefession": "1",
+        "Female": "",
+        "Rare": "4",
+        "maxstar": "5",
+        "AT": "180",
+        "HP": "920",
+        "APL": "8",
+        "HPL": "60",
+        "Pre": "2",
+        "cost": "19",
+        "exp": "50000",
+        "growexp": "1",
+        "gold": "25000",
+        "type": "0",
+        "desc": "刘备早年安插在竞争企业里的暗桩经理人，并购对方集团后被草鞋刘重用，一度是堂口头号白纸扇。"
+      },
+      "original_birth": {
+        "card_id": 80,
+        "level": 70,
+        "stars": 4,
+        "attack": 732,
+        "hp": 5060,
+        "max_hp": 5060,
+        "skills": [
+          {
+            "skill_id": 3284,
+            "prototype": 2,
+            "priority": 0
+          },
+          {
+            "skill_id": 3289,
+            "prototype": 236,
+            "priority": 0
+          },
+          {
+            "skill_id": 3294,
+            "prototype": 10,
+            "priority": 0
+          },
+          {
+            "skill_id": 2243,
+            "prototype": 65,
+            "priority": 0
+          }
+        ],
+        "evolve": 5,
+        "exp": 0,
+        "inscription": 2243,
+        "rune": 0,
+        "skin": 0
+      },
+      "ordered_complete_birth_skills": [
+        {
+          "birth_slot_0based": 0,
+          "skill_id": 3284,
+          "prototype": 2,
+          "priority": 0,
+          "raw_skill_attributes": {
+            "ID": "3284",
+            "Name": "暴电4",
+            "Description": "[ {cg color='073213012'}主动{/cg} ]对3个敌人造成{cg color='253237012'}800+40%攻击{/cg}点法术伤害",
+            "Summon": "",
+            "Condition": "",
+            "ConditionStar": "",
+            "Effect": "16",
+            "EffectA": "",
+            "NE": "暴电",
+            "Prototype": "2"
+          },
+          "ordered_parameters": [
+            {
+              "tag": "param1",
+              "Value": "800"
+            },
+            {
+              "tag": "param2",
+              "Value": "40"
+            },
+            {
+              "tag": "param3",
+              "Value": "3"
+            },
+            {
+              "tag": "param4",
+              "Value": "100"
+            }
+          ]
+        },
+        {
+          "birth_slot_0based": 1,
+          "skill_id": 3289,
+          "prototype": 236,
+          "priority": 0,
+          "raw_skill_attributes": {
+            "ID": "3289",
+            "Name": "恩怨4",
+            "Description": "[ {cg color='108233255'}被动{/cg} ]法术攻击敌方武将时吸取{cg color='253237012'}120%{/cg}伤害值平均给全体己方卡牌恢复生命",
+            "Summon": "",
+            "Condition": "",
+            "ConditionStar": "",
+            "Effect": "",
+            "EffectA": "",
+            "NE": "恩怨",
+            "Prototype": "236"
+          },
+          "ordered_parameters": [
+            {
+              "tag": "param1",
+              "Value": "120"
+            },
+            {
+              "tag": "param2",
+              "Value": "100"
+            },
+            {
+              "tag": "param3",
+              "Value": "1"
+            }
+          ]
+        },
+        {
+          "birth_slot_0based": 2,
+          "skill_id": 3294,
+          "prototype": 10,
+          "priority": 0,
+          "raw_skill_attributes": {
+            "ID": "3294",
+            "Name": "眩惑4",
+            "Description": "[ {cg color='073213012'}主动{/cg} ]法正专属技，使3个敌人伤害其队友或城墙，造成{cg color='253237012'}80%敌人攻击{/cg}真实伤害",
+            "Summon": "",
+            "Condition": "",
+            "ConditionStar": "",
+            "Effect": "",
+            "EffectA": "",
+            "NE": "眩惑",
+            "Prototype": "10"
+          },
+          "ordered_parameters": [
+            {
+              "tag": "param1",
+              "Value": "100"
+            },
+            {
+              "tag": "param2",
+              "Value": "1"
+            },
+            {
+              "tag": "param3",
+              "Value": "3"
+            },
+            {
+              "tag": "param4",
+              "Value": "80"
+            },
+            {
+              "tag": "param5",
+              "Value": "0"
+            }
+          ]
+        },
+        {
+          "birth_slot_0based": 3,
+          "skill_id": 2243,
+          "prototype": 65,
+          "priority": 0,
+          "raw_skill_attributes": {
+            "ID": "2243",
+            "Name": "蓝瞳!",
+            "Description": "[ {cg color='108233255'}特殊{/cg} ]每回合随机复制1个{cg color='253237012'}队友{/cg}的主动技能（将缘、降临技除外）",
+            "Summon": "",
+            "Condition": "",
+            "ConditionStar": "",
+            "Effect": "",
+            "EffectA": "",
+            "NE": "蓝瞳!",
+            "Prototype": "65"
+          },
+          "ordered_parameters": [
+            {
+              "tag": "param1",
+              "Value": "100"
+            },
+            {
+              "tag": "param2",
+              "Value": "2"
+            },
+            {
+              "tag": "param3",
+              "Value": "0"
+            }
+          ]
+        }
+      ]
+    },
+    "native_runs_proposed": {
+      "main": 1,
+      "whole_cold_checkpoint_replay": 1,
+      "maximum_ends": 2
+    },
+    "budgets": {
+      "wall_seconds": 600,
+      "microsteps": 20000,
+      "events": 200000,
+      "checkpoint_replays": 1
+    },
+    "automatic_retry": false,
+    "untriggered_reseed_or_reorder": false
+  },
+  "acquisition": {
+    "card80": "current owned card161 Lv70 stars4; ordinary tier user default",
+    "extra_development_or_purchase": false,
+    "server_legality": "Unknown"
+  },
+  "fixed_baseline_background": {
+    "known_primary_candidate": 34347,
+    "native_execs": 373,
+    "UI_terminal": 12,
+    "not_a_prediction_for_new_lineup": true,
+    "certified_gross": null,
+    "server_score": null
+  },
+  "hypothesis": {
+    "chain": [
+      "original FaZheng3284/P2 exec",
+      "original enemy585 selected state2",
+      "beginReceiveMagicDamage at9e55d0 nonnull owner",
+      "enemy7040/P235 type12 onTrigger/calc",
+      "original receiveMagicDamage then BASE actual return",
+      "source type15 slot68 and trigger",
+      "original FaZheng3289/P236 exec",
+      "120percent Rslot/n requests via receiveHeal",
+      "actual healing and later survival"
+    ],
+    "P2_formula": "FCVTZS(F32(F32(800)+F32(F32(F32(40)/F32(100))*F32(current_getAttack))))",
+    "P2_gate": "params>=4 selected; original RNG100 draw<=100 still consumes RNG; enemy field max3; common condition; caster skillphase NoMagic/alive gates",
+    "P235_formula_scope": "p=[200,2], W32 add100 then signedF32/div100/mul incoming/FCVTZS; this stage only, not final damage x3",
+    "P236_actual_return_source": "9ddd9c BASE call -> w21=W0 ->9dde14 source type15 skill+68 ->9dde24 triggerPassiveSkill",
+    "P236_formula": "FCVTZS(F32(F32(F32(F32(120)/F32(100))*F32(Rslot))/F32(n_field_occurrences)))",
+    "P236_qualifications": [
+      "active/config/nonNULL owner",
+      "owner state2 at exec",
+      "params>=3 and p3=1",
+      "common condition true",
+      "RNG100 draw<=100",
+      "nonnull copied field occurrences; multiplicity preserved"
+    ],
+    "P236_request_not_actual_heal": true,
+    "P236_slot_hazard": "receiveMagicDamage does not append type4 damage FIFO. onTrigger builds target list, not damage queue. Multi-target returns may overwrite +68 before queued exec; never sum120percent each hit without actual slot provenance.",
+    "no_heal_to_2114_edge": "2114/P251 is type4 attack damage; receiving a heal does not feed that FIFO",
+    "survival_costs": [
+      "remove original WangYue all skills; FaZheng lower original HP5060 vs6020",
+      "field slots and timing changed; no six-simultaneous assumption",
+      "normal attacks may still meet physical reflect",
+      "FaZheng3294/P10 and original2243/P65 copy alter extra damage/RNG; keep all and attribute separately"
+    ],
+    "D_t_expectation": "conditional local true magic/possible damage-to-heal source exists. Natural complete primary D(t), terminal turns and strength direction Unknown; no promised improvement over34347.",
+    "new_damage_prediction": null,
+    "new_terminal_turn_prediction": null,
+    "eternal_loop": false
+  },
+  "selection_rule": {
+    "primary_identity": "original585 pointer/lifecycle, not CardID-only or amount",
+    "first_hit": "first chronological original3284 qualified primary hit, not first matching amount",
+    "first_heal": "first chronological3289 execution uniquely carrying that hit BASE return; if overwritten/multiple possible sources => Unknown",
+    "missing_trigger": "preserve natural result; do not change lineup/seed/HP/gear"
+  },
+  "proof_obligations": [
+    {
+      "id": "A-entry",
+      "available": "existing173 skill entry tracks exact3284 owner and7040/P235 methods",
+      "need": "original owner/state/params and ordered primary identity; absence with failed upstream qualification is not numeric refutation"
+    },
+    {
+      "id": "A-P235-numeric",
+      "available": "source support; BASE/HP evidence partly observed",
+      "missing_in_current_observer": "begin/during/receiveMagic APIs and235calc incoming/return are not hooked",
+      "minimal_future_readonly": "source-pinned original begin/during/receiveMagic plus235calc entry/return and type1 temp source/target/amount link; no effect writes",
+      "current_allowed_conclusion": "positive exact7040 entry supports trigger reachability, never full x3 numeric acceptance"
+    },
+    {
+      "id": "A-Rslot",
+      "need": "source type15 slot68 must equal observed BASE return and no intervening overwrite; preserve queued exec order",
+      "current_limit": "normal observer can show236 entry/BASE/heal, but if slot or parent chain not unique mark Unknown; single-enemy1100 chosen to reduce ambiguity"
+    },
+    {
+      "id": "A-group-heal",
+      "need": "n copied original field occurrences incl owner/fullHP, actual Rslot and exact9fd7c8 caller heal request; real HP deltas per target",
+      "limit": "zero calls can be early return, not proof n0; no state/deque constancy inferred merely from matching before/after views"
+    }
+  ],
+  "source_refs": [
+    {
+      "file": "models/boss-focus-prototype-coverage-20261101-v1.json",
+      "bytes": 229246,
+      "sha256": "f3640c297a01290a34c29fa62e92832138abb5e74d9801fe7c57141844f05007"
+    },
+    {
+      "file": "evidence/native-mechanics-complete-0433-20261031.json",
+      "bytes": 423697,
+      "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/spec001.public.json",
+      "bytes": 22257,
+      "sha256": "007ea2840e07407ef5ae105faf3957e17ae1aabd42350d7c7437634935127cc9"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/README.md",
+      "bytes": 8719,
+      "sha256": "b62874725c735d440009325c3f071f450cdbaa5e5d5ed450aaf2f9cd11c6f539"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9ddc20.txt",
+      "bytes": 6977,
+      "sha256": "40a7695c0a1ef0fcfc4016a2fc09ca276c6ccdde4a732a45fb47074bb3293ee8"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dbe8c.txt",
+      "bytes": 4035,
+      "sha256": "71bf9bb32da262c9a574b4ab85058d8daddc9e5139db3cdc65a4cbd8b87cbae1"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dd810.txt",
+      "bytes": 6399,
+      "sha256": "d89e53a7a866224b5f9763a1e66e99305cb30cc39ae4ace3f914bedcb5fc76fa"
+    },
+    {
+      "file": "outputs/guild1101-indirect-damage-engine-source-20261101/candidates002.public.json",
+      "bytes": 71862,
+      "sha256": "c7503afb45b14b929b62c03c3dfdd2b815ff185117aa726cf9868f6d0e16fc5e"
+    },
+    {
+      "file": "src/sanguo/_guild_boss/observer.py",
+      "bytes": 19787,
+      "sha256": "6ff005f9f9cf3d11a7570589e729bcd174966772d24fd25c1ce72c031ae091e3"
+    },
+    {
+      "file": "src/sanguo/user_card_access.py",
+      "bytes": 15201,
+      "sha256": "c31f4abb66a0abaa56a4588b10f45e1f86eb24db2e3e03b27f0be346cc9af967"
+    },
+    {
+      "file": "models/user-card-access-20261101-v2.json",
+      "bytes": 34148,
+      "sha256": "0ff893be12eb92295638ad927f71b9adb843404046f55963f3a17f76d5df1f0c"
+    }
+  ],
+  "direct_local_complete_sources": [
+    {
+      "file": "outputs/boss-p235-owned-chain-candidate-20261101/source-9e535c.txt",
+      "bytes": 10446,
+      "sha256": "0975d7edbdc57c2c25dee411a798171efe4850dc3aff604a4e2d6b5129e9fd91"
+    },
+    {
+      "file": "outputs/boss-p235-owned-chain-candidate-20261101/source-9fd54c.txt",
+      "bytes": 1305,
+      "sha256": "0c15ca06aa3f1a84159a61d5ad7449018f02f0e0e504d5c16926c8b351ef40ed"
+    },
+    {
+      "file": "outputs/boss-p235-owned-chain-candidate-20261101/source-9fd5c8.txt",
+      "bytes": 14851,
+      "sha256": "7909eb4562ad6070acfef0ae2ad490b2c6f79eb9a64107d7a51ba9e76421cb68"
+    },
+    {
+      "file": "outputs/boss-p235-owned-chain-candidate-20261101/source-9fdaf8.txt",
+      "bytes": 1677,
+      "sha256": "e386e192da074969f839d368679d27475810867704fc0bd927ffb619b4c34482"
+    },
+    {
+      "file": "outputs/boss-p235-owned-chain-candidate-20261101/source-a0ce3c.txt",
+      "bytes": 7638,
+      "sha256": "b3fed2412342e9da538077b4472997e453f1caf0cd110c37214b483fc68530d5"
+    },
+    {
+      "file": "outputs/boss-p235-owned-chain-candidate-20261101/source-9e450c.txt",
+      "bytes": 13342,
+      "sha256": "4b259dad1477e0fb7fc498e5b721adca4ab00c6adf48dc5509329ea7f8bbe519"
+    }
+  ],
+  "commands_proposed_not_run": {
+    "check": "python -m sanguo.guild_boss check --scenario outputs/boss-p235-owned-chain-candidate-20261101/A-guild1100-scenario003.json",
+    "run": "python -m sanguo.guild_boss run --scenario outputs/boss-p235-owned-chain-candidate-20261101/A-guild1100-scenario003.json --library <root-explicit-existing-library> --out <NEW-output-directory>"
+  },
+  "non_acceptance": [
+    "no new VM",
+    "not full235 or236 family",
+    "input0/14 and C10/125 unchanged",
+    "no live/server validation or score fitting",
+    "no revival of paused HP-to-AT epoch"
+  ],
+  "authoring_history": {
+    "original_prediction": {
+      "file": "outputs/boss-p235-owned-chain-candidate-20261101/A-prediction001.public.json",
+      "bytes": 16839,
+      "sha256": "78e3ff7a16f5e3dd29494dad1f98e165c9f8c585a9b52c4650210b878d6ed924"
+    },
+    "original_scenario": {
+      "file": "outputs/boss-p235-owned-chain-candidate-20261101/A-guild1100-scenario001.json",
+      "bytes": 10855,
+      "sha256": "44fb183b2b11eb90a09a4a7953668ae818f907975c489bf2083a7dee4d6a1c65"
+    },
+    "failure": {
+      "file": "outputs/boss-p235-owned-chain-candidate-20261101/A-check001-failure.public.json",
+      "bytes": 501,
+      "sha256": "55bc609354285b4373c0b0ed1f618d9015d1e43ccf1c2f82e380459fd7ec711f"
+    },
+    "delta": "only lowercase scenario_id schema correction; original001/002 preserved, actual numeric inputs/forecasts unchanged",
+    "second_history_clarification": {
+      "file": "outputs/boss-p235-owned-chain-candidate-20261101/A-check002-history-clarification.public.json",
+      "bytes": 548,
+      "sha256": "0cf11b4486b5bced884d2c35376713279c3a123dff40b6ee6b6b63283b42307b"
+    }
+  }
+}

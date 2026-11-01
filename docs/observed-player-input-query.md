@@ -1,5 +1,7 @@
 # 當次成本與普通玩家UI限制查詢
 
+目前最外入口為[玩家輸入v6](../models/observed-player-inputs-bindings-20261101-v6.json)，沿用本頁338成本及UI限制來源，接readable-v10／immutable-v11 delta的11族查詢；App嚴格核8份共用實作（加入readable_ledger.py）。下列v1／六族及候選敘述保留原時期，不代表現在仍是預設版本；詳見[當前Query11](accepted-readable-query.md)。
+
 目前`python -m sanguo.query card <CardID>`在原回覆旁提供`observed_current_cost`；`python -m sanguo.query player_constraints standard`提供同窗普通牌組UI限制。這是一個應用層composition，原六族facade／Domains與327持有、出生資料維持原bytes，原`GameQuery`別名亦保留相容；沒有新增逐族或遞迴wrapper。
 
 正式[data binding](../models/observed-player-inputs-bindings-20261101-v1.json)綁[338卡成本來源](../evidence/live-player-current-cost-and-ui-limits-20261101.json)、[原getCost與整份CP](../evidence/native-player-current-cost-api-0433-20261101.json)、[真實例連結](../evidence/live-owned-current327-to338-20261101.json)及各獨立peer。每實例只按所選manifest的必要Card.cost／銘文或符文rare／Rune Prototype與507有序首參數核對；Common48B採實收，Unknown不補0。

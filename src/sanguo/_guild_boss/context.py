@@ -41,6 +41,7 @@ src/sanguo/native_replay.py
 models/guild-boss1101-cli-binding-v4-primary-hp.json
 models/guild-boss1101-cli-binding-v4b-primary-hp.json
 models/boss-rotation-cli-binding-v5.json
+models/boss-rotation-cli-binding-v6.json
 models/boss-rotation-enemy-inputs-20261101-v1.json
 models/boss-rotation-source-refs-20261101-v1.json
 models/boss-rotation-guild1100-scenario-20261101-v1.json

@@ -1,0 +1,908 @@
+{
+  "kind": "P235_finite_original_native_witness_projection",
+  "profiles": [
+    {
+      "profile": "runtime",
+      "selected_IDs": [
+        6017,
+        7006,
+        7030,
+        7040,
+        7071
+      ],
+      "cases": [
+        {
+          "case": "selected_factory",
+          "factory_rows": [
+            {
+              "SkillID": 6017,
+              "active_male": 1,
+              "active_NULL": 0,
+              "active_female": 1,
+              "calc37": 74,
+              "calc0": 0,
+              "calc5592407": null
+            },
+            {
+              "SkillID": 7006,
+              "active_male": 1,
+              "active_NULL": 0,
+              "active_female": 1,
+              "calc37": 148,
+              "calc0": 0,
+              "calc5592407": null
+            },
+            {
+              "SkillID": 7030,
+              "active_male": 1,
+              "active_NULL": 0,
+              "active_female": 1,
+              "calc37": 111,
+              "calc0": 0,
+              "calc5592407": 16777220
+            },
+            {
+              "SkillID": 7040,
+              "active_male": 1,
+              "active_NULL": 0,
+              "active_female": 1,
+              "calc37": 111,
+              "calc0": 0,
+              "calc5592407": 16777220
+            },
+            {
+              "SkillID": 7071,
+              "active_male": 1,
+              "active_NULL": 0,
+              "active_female": 1,
+              "calc37": 74,
+              "calc0": 0,
+              "calc5592407": null
+            }
+          ],
+          "stacked_original_calc_inputs": [
+            5592407,
+            16777220
+          ],
+          "stacked_original_calc_outputs": [
+            16777220,
+            50331660
+          ],
+          "HP_unchanged": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-runtime-native001/main-factory.raw.json.gz",
+            "bytes": 3091,
+            "sha256": "8225ae0f62ef3d9703d5a15a3378baa1cce4bb979fc137bfc1cb02f869a2f797"
+          }
+        },
+        {
+          "case": "male37",
+          "api": "during",
+          "incoming": 37,
+          "shield": 0,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3400,
+          "after_HP": 3289,
+          "selected_HP_debit": 111,
+          "raw_W0": 0,
+          "semantic_return": 0,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [
+            {
+              "entry_sequence": 4,
+              "return_sequence": 5,
+              "SkillID": 7040,
+              "incoming_W1": 37,
+              "returned_W0": 111,
+              "owner": "up",
+              "parents": [
+                "duringMagic"
+              ]
+            }
+          ],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-runtime-native001/main-male37.raw.json.gz",
+            "bytes": 2764,
+            "sha256": "32092129fd3935c25019b4290c29c4576fd6282e04fce837740570761ee74298"
+          }
+        },
+        {
+          "case": "female37",
+          "api": "during",
+          "incoming": 37,
+          "shield": 0,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3400,
+          "after_HP": 3289,
+          "selected_HP_debit": 111,
+          "raw_W0": 0,
+          "semantic_return": 0,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [
+            {
+              "entry_sequence": 4,
+              "return_sequence": 5,
+              "SkillID": 7040,
+              "incoming_W1": 37,
+              "returned_W0": 111,
+              "owner": "up",
+              "parents": [
+                "duringMagic"
+              ]
+            }
+          ],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-runtime-native001/main-female37.raw.json.gz",
+            "bytes": 2832,
+            "sha256": "bacc2f87e143955d72b173386ac26cc104fe7d0e8c309228a8f0216c84b8077b"
+          }
+        },
+        {
+          "case": "NULL37",
+          "api": "during",
+          "incoming": 37,
+          "shield": 0,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3363,
+          "after_HP": 3363,
+          "selected_HP_debit": 37,
+          "raw_W0": 37,
+          "semantic_return": 37,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-runtime-native001/main-NULL37.raw.json.gz",
+            "bytes": 2487,
+            "sha256": "288ee0376ca94413b2e271d05b6eca54432c1719872c428c411ed6f12ab8c8d0"
+          }
+        },
+        {
+          "case": "shield37",
+          "api": "during",
+          "incoming": 37,
+          "shield": 37,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3400,
+          "after_HP": 3400,
+          "selected_HP_debit": 0,
+          "raw_W0": 0,
+          "semantic_return": 0,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-runtime-native001/main-shield37.raw.json.gz",
+            "bytes": 1934,
+            "sha256": "30442194aae857b5058fda3066aeadf944c6e1ff687a60d005d2a61f40a41b76"
+          }
+        },
+        {
+          "case": "shield10",
+          "api": "during",
+          "incoming": 37,
+          "shield": 10,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3400,
+          "after_HP": 3319,
+          "selected_HP_debit": 81,
+          "raw_W0": 0,
+          "semantic_return": 0,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [
+            {
+              "entry_sequence": 6,
+              "return_sequence": 7,
+              "SkillID": 7040,
+              "incoming_W1": 27,
+              "returned_W0": 81,
+              "owner": "up",
+              "parents": [
+                "duringMagic"
+              ]
+            }
+          ],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-runtime-native001/main-shield10.raw.json.gz",
+            "bytes": 2821,
+            "sha256": "8080c054cf566212bf3eb18a39517e9a5522123641df9775063353b9edba808e"
+          }
+        },
+        {
+          "case": "NoPassive_begin37",
+          "api": "begin",
+          "incoming": 37,
+          "shield": 0,
+          "NoPassive_before": 5,
+          "gate_before": true,
+          "before_HP": 3400,
+          "immediate_HP": 3400,
+          "after_HP": 3289,
+          "selected_HP_debit": 111,
+          "raw_W0": 0,
+          "semantic_return": 0,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [
+            {
+              "entry_sequence": 11,
+              "return_sequence": 12,
+              "SkillID": 7040,
+              "incoming_W1": 37,
+              "returned_W0": 111,
+              "owner": "up",
+              "parents": [
+                "beginMagic",
+                "duringMagic"
+              ]
+            }
+          ],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-runtime-native001/main-NoPassive_begin37.raw.json.gz",
+            "bytes": 2969,
+            "sha256": "fe297216221e68d28f1ed0ebf34323ea9c61608040287b685fe7304eaeed8679"
+          }
+        },
+        {
+          "case": "directMagic37",
+          "api": "direct_magic",
+          "incoming": 37,
+          "shield": 0,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3363,
+          "after_HP": 3363,
+          "selected_HP_debit": 37,
+          "raw_W0": 0,
+          "semantic_return": null,
+          "return_policy": "raw_W0_only_semantic_Unknown",
+          "calc_pairs": [],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-runtime-native001/main-directMagic37.raw.json.gz",
+            "bytes": 2047,
+            "sha256": "977062c8a92e3052a24f582d0c467eec33aa57eb81eedcdf66c8cb5aa9a84a5b"
+          }
+        },
+        {
+          "case": "divine37",
+          "api": "divine",
+          "incoming": 37,
+          "shield": 0,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3363,
+          "after_HP": 3363,
+          "selected_HP_debit": 37,
+          "raw_W0": 37,
+          "semantic_return": 37,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-runtime-native001/main-divine37.raw.json.gz",
+            "bytes": 1995,
+            "sha256": "37d43242cdc4c16bb50fdfec2682e6e46212c4ed03e44d2c36be1842bb08c989"
+          }
+        },
+        {
+          "case": "normal37",
+          "api": "normal",
+          "incoming": 37,
+          "shield": 0,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3363,
+          "after_HP": 3363,
+          "selected_HP_debit": 37,
+          "raw_W0": 37,
+          "semantic_return": 37,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-runtime-native001/main-normal37.raw.json.gz",
+            "bytes": 2006,
+            "sha256": "bc31a7c1a3ae9ecb2925bb2afbb8b4eef8a5caade270446ffb59cc8b9d2923cd"
+          }
+        },
+        {
+          "case": "stacked37",
+          "api": "during",
+          "incoming": 37,
+          "shield": 0,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3400,
+          "after_HP": 3067,
+          "selected_HP_debit": 333,
+          "raw_W0": 0,
+          "semantic_return": 0,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [
+            {
+              "entry_sequence": 4,
+              "return_sequence": 5,
+              "SkillID": 7040,
+              "incoming_W1": 37,
+              "returned_W0": 111,
+              "owner": "up",
+              "parents": [
+                "duringMagic"
+              ]
+            },
+            {
+              "entry_sequence": 8,
+              "return_sequence": 9,
+              "SkillID": 7030,
+              "incoming_W1": 111,
+              "returned_W0": 333,
+              "owner": "up",
+              "parents": [
+                "duringMagic"
+              ]
+            }
+          ],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-runtime-native001/main-stacked37.raw.json.gz",
+            "bytes": 3033,
+            "sha256": "f027b683b097c4541972eb0a82e3dc9616461461ce421cffd3d6be1359a86023"
+          }
+        },
+        {
+          "case": "zero0",
+          "api": "during",
+          "incoming": 0,
+          "shield": 0,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3400,
+          "after_HP": 3400,
+          "selected_HP_debit": 0,
+          "raw_W0": 0,
+          "semantic_return": 0,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [
+            {
+              "entry_sequence": 4,
+              "return_sequence": 5,
+              "SkillID": 7040,
+              "incoming_W1": 0,
+              "returned_W0": 0,
+              "owner": "up",
+              "parents": [
+                "duringMagic"
+              ]
+            }
+          ],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-runtime-native001/main-zero0.raw.json.gz",
+            "bytes": 2709,
+            "sha256": "fc638d747001d453e86318a72a8cf1565e42a643ad5c4455e8d489442357f27a"
+          }
+        },
+        {
+          "case": "autonomous",
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-runtime-native001/main-autonomous.raw.json.gz",
+            "bytes": 11862,
+            "sha256": "a928532144a83e7c5d84c937af7191d0b4b37c4fce8e6518ce029d4d645d2a33"
+          },
+          "snapshot_count": 39,
+          "calc_pairs": [
+            {
+              "entry_sequence": 12,
+              "return_sequence": 13,
+              "SkillID": 7040,
+              "incoming_W1": 384,
+              "returned_W0": 1152,
+              "owner": "up",
+              "parents": [
+                "beginMagic",
+                "duringMagic"
+              ]
+            },
+            {
+              "entry_sequence": 33,
+              "return_sequence": 34,
+              "SkillID": 7040,
+              "incoming_W1": 1200,
+              "returned_W0": 3600,
+              "owner": "up",
+              "parents": [
+                "P60.exec",
+                "beginMagic",
+                "duringMagic"
+              ]
+            },
+            {
+              "entry_sequence": 89,
+              "return_sequence": 90,
+              "SkillID": 7040,
+              "incoming_W1": 300,
+              "returned_W0": 900,
+              "owner": "up",
+              "parents": [
+                "beginMagic",
+                "duringMagic"
+              ]
+            }
+          ],
+          "limitation": "Local calc/temp amounts are not certified HP damage. Original false-death correction and later HP restoration remain in raw and independent precision receipt."
+        }
+      ],
+      "original_terminal_main": 1,
+      "original_terminal_cold_CP": 1,
+      "whole_batch_CP_equal": true,
+      "full_raw_saved_in_Git": false
+    },
+    {
+      "profile": "packaged",
+      "selected_IDs": [
+        6017,
+        7006,
+        7030,
+        7040
+      ],
+      "cases": [
+        {
+          "case": "selected_factory",
+          "factory_rows": [
+            {
+              "SkillID": 6017,
+              "active_male": 1,
+              "active_NULL": 0,
+              "active_female": 1,
+              "calc37": 74,
+              "calc0": 0,
+              "calc5592407": null
+            },
+            {
+              "SkillID": 7006,
+              "active_male": 1,
+              "active_NULL": 0,
+              "active_female": 1,
+              "calc37": 148,
+              "calc0": 0,
+              "calc5592407": null
+            },
+            {
+              "SkillID": 7030,
+              "active_male": 1,
+              "active_NULL": 0,
+              "active_female": 1,
+              "calc37": 111,
+              "calc0": 0,
+              "calc5592407": 16777220
+            },
+            {
+              "SkillID": 7040,
+              "active_male": 1,
+              "active_NULL": 0,
+              "active_female": 1,
+              "calc37": 111,
+              "calc0": 0,
+              "calc5592407": 16777220
+            }
+          ],
+          "stacked_original_calc_inputs": [
+            5592407,
+            16777220
+          ],
+          "stacked_original_calc_outputs": [
+            16777220,
+            50331660
+          ],
+          "HP_unchanged": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-packaged-native001/main-factory.raw.json.gz",
+            "bytes": 2893,
+            "sha256": "679834bfbbe480a062cf86cf83b7dae35e30dadcd5d578031c4d7d0599aa5ff3"
+          }
+        },
+        {
+          "case": "male37",
+          "api": "during",
+          "incoming": 37,
+          "shield": 0,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3400,
+          "after_HP": 3289,
+          "selected_HP_debit": 111,
+          "raw_W0": 0,
+          "semantic_return": 0,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [
+            {
+              "entry_sequence": 4,
+              "return_sequence": 5,
+              "SkillID": 7040,
+              "incoming_W1": 37,
+              "returned_W0": 111,
+              "owner": "up",
+              "parents": [
+                "duringMagic"
+              ]
+            }
+          ],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-packaged-native001/main-male37.raw.json.gz",
+            "bytes": 2766,
+            "sha256": "d3fd816c5e81c1045262966f91067b1fc565cd06acea8eb9e3937b1a00a137df"
+          }
+        },
+        {
+          "case": "female37",
+          "api": "during",
+          "incoming": 37,
+          "shield": 0,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3400,
+          "after_HP": 3289,
+          "selected_HP_debit": 111,
+          "raw_W0": 0,
+          "semantic_return": 0,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [
+            {
+              "entry_sequence": 4,
+              "return_sequence": 5,
+              "SkillID": 7040,
+              "incoming_W1": 37,
+              "returned_W0": 111,
+              "owner": "up",
+              "parents": [
+                "duringMagic"
+              ]
+            }
+          ],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-packaged-native001/main-female37.raw.json.gz",
+            "bytes": 2837,
+            "sha256": "b120d986ec4522d860024a3c2cac06337db60db07828b0ea1cf966d5c5861d9d"
+          }
+        },
+        {
+          "case": "NULL37",
+          "api": "during",
+          "incoming": 37,
+          "shield": 0,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3363,
+          "after_HP": 3363,
+          "selected_HP_debit": 37,
+          "raw_W0": 37,
+          "semantic_return": 37,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-packaged-native001/main-NULL37.raw.json.gz",
+            "bytes": 2490,
+            "sha256": "02f88b7a515ec61835b6c72b0898c1590b681097287da942a7f51b0deee25601"
+          }
+        },
+        {
+          "case": "shield37",
+          "api": "during",
+          "incoming": 37,
+          "shield": 37,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3400,
+          "after_HP": 3400,
+          "selected_HP_debit": 0,
+          "raw_W0": 0,
+          "semantic_return": 0,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-packaged-native001/main-shield37.raw.json.gz",
+            "bytes": 1933,
+            "sha256": "166c37924f22d2227b87b0ca29b0907b8c1ab0d75369875fa50a305d4186452e"
+          }
+        },
+        {
+          "case": "shield10",
+          "api": "during",
+          "incoming": 37,
+          "shield": 10,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3400,
+          "after_HP": 3319,
+          "selected_HP_debit": 81,
+          "raw_W0": 0,
+          "semantic_return": 0,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [
+            {
+              "entry_sequence": 6,
+              "return_sequence": 7,
+              "SkillID": 7040,
+              "incoming_W1": 27,
+              "returned_W0": 81,
+              "owner": "up",
+              "parents": [
+                "duringMagic"
+              ]
+            }
+          ],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-packaged-native001/main-shield10.raw.json.gz",
+            "bytes": 2822,
+            "sha256": "9e7d2d4fa3ba50065e76c75c3e669b89c59adba4af078ac8b57ef6e86e0ece5c"
+          }
+        },
+        {
+          "case": "NoPassive_begin37",
+          "api": "begin",
+          "incoming": 37,
+          "shield": 0,
+          "NoPassive_before": 5,
+          "gate_before": true,
+          "before_HP": 3400,
+          "immediate_HP": 3400,
+          "after_HP": 3289,
+          "selected_HP_debit": 111,
+          "raw_W0": 0,
+          "semantic_return": 0,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [
+            {
+              "entry_sequence": 11,
+              "return_sequence": 12,
+              "SkillID": 7040,
+              "incoming_W1": 37,
+              "returned_W0": 111,
+              "owner": "up",
+              "parents": [
+                "beginMagic",
+                "duringMagic"
+              ]
+            }
+          ],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-packaged-native001/main-NoPassive_begin37.raw.json.gz",
+            "bytes": 2973,
+            "sha256": "caac1d5fffcef49763de01ee064c2871a9cf2601f75c73dc7db98157abf326e6"
+          }
+        },
+        {
+          "case": "directMagic37",
+          "api": "direct_magic",
+          "incoming": 37,
+          "shield": 0,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3363,
+          "after_HP": 3363,
+          "selected_HP_debit": 37,
+          "raw_W0": 0,
+          "semantic_return": null,
+          "return_policy": "raw_W0_only_semantic_Unknown",
+          "calc_pairs": [],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-packaged-native001/main-directMagic37.raw.json.gz",
+            "bytes": 2049,
+            "sha256": "b5821d90f564eaf5cee936ab854d21351e6597425d27acaca492ae5862e2dda1"
+          }
+        },
+        {
+          "case": "divine37",
+          "api": "divine",
+          "incoming": 37,
+          "shield": 0,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3363,
+          "after_HP": 3363,
+          "selected_HP_debit": 37,
+          "raw_W0": 37,
+          "semantic_return": 37,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-packaged-native001/main-divine37.raw.json.gz",
+            "bytes": 1995,
+            "sha256": "3ba542541b65312ce29498b06139543be73443606737696604745f16ab06700d"
+          }
+        },
+        {
+          "case": "normal37",
+          "api": "normal",
+          "incoming": 37,
+          "shield": 0,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3363,
+          "after_HP": 3363,
+          "selected_HP_debit": 37,
+          "raw_W0": 37,
+          "semantic_return": 37,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-packaged-native001/main-normal37.raw.json.gz",
+            "bytes": 2007,
+            "sha256": "5aa7b0b86765008b185451af08d6c07e47da1618df65d8b7f177d5081e548660"
+          }
+        },
+        {
+          "case": "stacked37",
+          "api": "during",
+          "incoming": 37,
+          "shield": 0,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3400,
+          "after_HP": 3067,
+          "selected_HP_debit": 333,
+          "raw_W0": 0,
+          "semantic_return": 0,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [
+            {
+              "entry_sequence": 4,
+              "return_sequence": 5,
+              "SkillID": 7040,
+              "incoming_W1": 37,
+              "returned_W0": 111,
+              "owner": "up",
+              "parents": [
+                "duringMagic"
+              ]
+            },
+            {
+              "entry_sequence": 8,
+              "return_sequence": 9,
+              "SkillID": 7030,
+              "incoming_W1": 111,
+              "returned_W0": 333,
+              "owner": "up",
+              "parents": [
+                "duringMagic"
+              ]
+            }
+          ],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-packaged-native001/main-stacked37.raw.json.gz",
+            "bytes": 3034,
+            "sha256": "eca7a3f67f9346744c5fab70e1958d3d1c60a0e6964fea77e1d6c923470cd775"
+          }
+        },
+        {
+          "case": "zero0",
+          "api": "during",
+          "incoming": 0,
+          "shield": 0,
+          "NoPassive_before": null,
+          "gate_before": null,
+          "before_HP": 3400,
+          "immediate_HP": 3400,
+          "after_HP": 3400,
+          "selected_HP_debit": 0,
+          "raw_W0": 0,
+          "semantic_return": 0,
+          "return_policy": "source_defined_signed32_return",
+          "calc_pairs": [
+            {
+              "entry_sequence": 4,
+              "return_sequence": 5,
+              "SkillID": 7040,
+              "incoming_W1": 0,
+              "returned_W0": 0,
+              "owner": "up",
+              "parents": [
+                "duringMagic"
+              ]
+            }
+          ],
+          "queues_empty_after": true,
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-packaged-native001/main-zero0.raw.json.gz",
+            "bytes": 2710,
+            "sha256": "f04ba3daa411019c2e1194a6a7a9b70b191554133aa6a957e28bcacd29ea2eea"
+          }
+        },
+        {
+          "case": "autonomous",
+          "full_raw_ref": {
+            "file": "outputs/boss-prototype235-root-20261101/probe-packaged-native001/main-autonomous.raw.json.gz",
+            "bytes": 11463,
+            "sha256": "3c0d4f0d6e5d1857e747904ddf9dbd47ad087da667f522c5c8f6b825ee4210bf"
+          },
+          "snapshot_count": 39,
+          "calc_pairs": [
+            {
+              "entry_sequence": 12,
+              "return_sequence": 13,
+              "SkillID": 7040,
+              "incoming_W1": 384,
+              "returned_W0": 1152,
+              "owner": "up",
+              "parents": [
+                "beginMagic",
+                "duringMagic"
+              ]
+            },
+            {
+              "entry_sequence": 33,
+              "return_sequence": 34,
+              "SkillID": 7040,
+              "incoming_W1": 1200,
+              "returned_W0": 3600,
+              "owner": "up",
+              "parents": [
+                "P60.exec",
+                "beginMagic",
+                "duringMagic"
+              ]
+            },
+            {
+              "entry_sequence": 89,
+              "return_sequence": 90,
+              "SkillID": 7040,
+              "incoming_W1": 300,
+              "returned_W0": 900,
+              "owner": "up",
+              "parents": [
+                "beginMagic",
+                "duringMagic"
+              ]
+            }
+          ],
+          "limitation": "Local calc/temp amounts are not certified HP damage. Original false-death correction and later HP restoration remain in raw and independent precision receipt."
+        }
+      ],
+      "original_terminal_main": 1,
+      "original_terminal_cold_CP": 1,
+      "whole_batch_CP_equal": true,
+      "full_raw_saved_in_Git": false
+    }
+  ],
+  "scope": "Synthetic original factory/API controls; observed scalars only; full original inputs/events remain locally available.",
+  "certified_server_gross": null,
+  "server_score_formula": null
+}

@@ -1,3 +1,4 @@
+# Current C11 application rebind; original C10/older models and result receipts are unchanged.
 """Formal-purpose Query10 tests; run only after root copies exact formal assets."""
 from copy import deepcopy
 from contextlib import redirect_stdout
@@ -24,10 +25,10 @@ class Query10Tests(unittest.TestCase):
   cls.peer=json.loads((R/'evidence/native-prototype95-full-selected-review-20261101.json').read_bytes())
   cls.policy=json.loads((R/'evidence/native-prototype95-portable-source-graph-20261101.json').read_bytes())
   cls.binding=json.loads((R/'models/native-readable-query-bindings-20261101-v9.json').read_bytes())
-  cls.ledger=json.loads((R/'models/prototype-readable-acceptance-20261101-v10.json').read_bytes())
   cls.groups=cls.spec['scope']['manifests'];cls.manifests=[group['manifest']for group in cls.groups]
   cls.catalogs=[GameCatalog(value['file'],repo_root=R)for value in cls.manifests]
-  cls.queries=[ApplicationQuery(catalog,R,'models/observed-player-inputs-bindings-20261101-v5.json')for catalog in cls.catalogs]
+  cls.queries=[ApplicationQuery(catalog,R,'models/observed-player-inputs-bindings-20261101-v6.json')for catalog in cls.catalogs]
+  cls.ledger=deepcopy(cls.queries[0].base.readable.ledger)  # Exact current C11 registry-negative input.
   cls.original=[HistoricalReadableQuery(catalog,R,'models/native-readable-query-bindings-20261101-v8.json')for catalog in cls.catalogs]
   cls.provider=HistoricalProvider(R,json.loads((R/'models/observed-player-inputs-bindings-20261101-v4.json').read_bytes()))
 
@@ -39,12 +40,12 @@ class Query10Tests(unittest.TestCase):
   return {'schema_version':'1.1-readable-per-manifest','kind':'per_manifest_selected_definition_descriptor',
    **deepcopy(next(row for row in self.binding['additional_families']if row['prototype']==95))}
 
- def test_counts303_305_union306_tenfamilies_and_native9(self):
-  for query,count in zip(self.queries,(303,305)):
+ def test_current_C11_counts307_310_union311_elevenfamilies_and_native9(self):
+  for query,count in zip(self.queries,(307,310)):
    value=query.query('prototype',95)
-   self.assertEqual(value['source_resolution']['accepted_readable_family_count'],10)
+   self.assertEqual(value['source_resolution']['accepted_readable_family_count'],11)
    self.assertEqual(value['source_resolution']['applicable_accepted_readable_SkillID_count'],count)
-   self.assertEqual(value['source_resolution']['accepted_readable_SkillID_union_count'],306)
+   self.assertEqual(value['source_resolution']['accepted_readable_SkillID_union_count'],311)
    self.assertEqual(value['source_resolution']['native_subclause_count_unchanged'],9)
 
  def test_full_spec_all44_enriched_rawrows_and_metadata_preserved(self):
@@ -76,13 +77,13 @@ class Query10Tests(unittest.TestCase):
     self.assertEqual(row['native_binding']['class'],'ActiveSkillAttackIgnoreShieldEx')
    self.assertEqual([identifier for identifier,row in current['rows'].items()if row['hidden_text_fields']],[1142,3510])
 
- def test_original_nine_family_payloads_exact_and_other115_Unknown(self):
+ def test_original_nine_family_payloads_exact_and_other114_Unknown(self):
   for current,old in zip(self.queries,self.original):
    for prototype in(40,55,62,64,203,206,207,240,334):
     self.assertEqual(current.query('prototype',prototype)['result'],old.query('prototype',prototype)['result'])
    result=current.query('prototype',200)['result']
    self.assertEqual(result['status'],'Unknown');self.assertIsNone(result['value'])
-   self.assertEqual(len(current.base.readable.families)-len(current.base.readable.accepted),115)
+   self.assertEqual(len(current.base.readable.families)-len(current.base.readable.accepted),114)
 
  def test338_cost_owned327_acquisitionv8_ruleUnknown_axes_unchanged(self):
   for current,old,catalog in zip(self.queries,self.original,self.catalogs):
@@ -93,7 +94,7 @@ class Query10Tests(unittest.TestCase):
    self.assertEqual(current.query('rule','rule:victory')['result'],old.query('rule','rule:victory')['result'])
 
  def test_old_whole_outer_v4_rejects_new_source_without_fakeApp(self):
-  with self.assertRaisesRegex(ValueError,'fingerprint|hash|[Ss]ource'):
+  with self.assertRaisesRegex(ValueError,'^observed_application_implementation_pin_set$'):
    ApplicationQuery(self.catalogs[0],R,'models/observed-player-inputs-bindings-20261101-v4.json')
 
  def test6300_pack203_cache93_755Unknown_and_shadow900(self):

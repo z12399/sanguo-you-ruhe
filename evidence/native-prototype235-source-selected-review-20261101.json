@@ -1,0 +1,441 @@
+{
+  "kind": "P235_independent_full_source_scope_review_not_full_family_acceptance",
+  "created_at_utc": "2026-11-01T14:09:57.711844+00:00",
+  "source_main": "a512c54ff8c6731914d7609cf8e2eaf6b506a54c",
+  "status": "PASS_SOURCE_SCOPE_NATIVE_ACCEPTANCE_BLOCKED",
+  "independence": "Not author of P235 candidate. Prior HP actual and Prototype coverage/publication reviewer; no contribution to P235 source/spec authoring before this review.",
+  "source_scope_semantic_blockers_found": [],
+  "full_family_acceptance_blocked": true,
+  "full_family_numerator_increment": 0,
+  "checks_count": 345,
+  "failures": [],
+  "criteria12": [
+    {
+      "criterion": "version_and_selected_ID_scope",
+      "candidate_status": "Sourced_static",
+      "independent_status": "SOURCE_SUPPORTED_NOT_FULL_ACCEPTED",
+      "accepted_full_scope": false,
+      "remaining": [
+        "完整族仍需本規格的動態及獨立語義驗收。"
+      ]
+    },
+    {
+      "criterion": "constructor_and_initialization",
+      "candidate_status": "Sourced_static",
+      "independent_status": "SOURCE_SUPPORTED_NOT_FULL_ACCEPTED",
+      "accepted_full_scope": false,
+      "remaining": []
+    },
+    {
+      "criterion": "trigger_and_queue_order",
+      "candidate_status": "Sourced_static",
+      "independent_status": "SOURCE_SUPPORTED_NOT_FULL_ACCEPTED",
+      "accepted_full_scope": false,
+      "remaining": []
+    },
+    {
+      "criterion": "conditions_and_ConditionStar",
+      "candidate_status": "Sourced_static",
+      "independent_status": "SOURCE_SUPPORTED_NOT_FULL_ACCEPTED",
+      "accepted_full_scope": false,
+      "remaining": []
+    },
+    {
+      "criterion": "targets_and_source_identity",
+      "candidate_status": "Sourced_static",
+      "independent_status": "SOURCE_SUPPORTED_NOT_FULL_ACCEPTED",
+      "accepted_full_scope": false,
+      "remaining": []
+    },
+    {
+      "criterion": "all_selected_params_and_numeric_policy",
+      "candidate_status": "Sourced_static",
+      "independent_status": "SOURCE_SUPPORTED_NOT_FULL_ACCEPTED",
+      "accepted_full_scope": false,
+      "remaining": [
+        "原F32差分與selected p1三種值仍未專用native端點驗證。"
+      ]
+    },
+    {
+      "criterion": "duration_expiry_reentry_and_stacking",
+      "candidate_status": "Sourced_static",
+      "independent_status": "SOURCE_SUPPORTED_NOT_FULL_ACCEPTED",
+      "accepted_full_scope": false,
+      "remaining": [
+        "死亡/重建/多次重入排程與混合同priority實際端點未補成完整族。"
+      ]
+    },
+    {
+      "criterion": "resistance_bypass_dispel_and_cross_effects",
+      "candidate_status": "Sourced_static",
+      "independent_status": "SOURCE_SUPPORTED_NOT_FULL_ACCEPTED",
+      "accepted_full_scope": false,
+      "remaining": [
+        "正NoPassive、shield及其他type12交互尚無235專用native對照；不得外推所有上游caller可達。"
+      ]
+    },
+    {
+      "criterion": "randomness_and_candidate_order",
+      "candidate_status": "Sourced_static",
+      "independent_status": "SOURCE_SUPPORTED_NOT_FULL_ACCEPTED",
+      "accepted_full_scope": false,
+      "remaining": [
+        "混合同priority順序的專用對照待定；不以host排序重寫原順序。"
+      ]
+    },
+    {
+      "criterion": "native_differential_branch_cases",
+      "candidate_status": "Unknown",
+      "independent_status": "Unknown_NOT_SATISFIED",
+      "accepted_full_scope": false,
+      "remaining": [
+        "見native-probe-proposal001：先小型原API、真calc入參/回傳、NULL/NP與bypass；source-only不得升完整接受。"
+      ]
+    },
+    {
+      "criterion": "complete_battle_and_checkpoint_regression",
+      "candidate_status": "Unknown",
+      "independent_status": "Unknown_NOT_SATISFIED",
+      "accepted_full_scope": false,
+      "remaining": [
+        "最少一組真魔法caller→235的正鏈、完整原生終局與coldCP，並綁本規格source版本；另manifest與其selected ID範圍分列。"
+      ]
+    },
+    {
+      "criterion": "independent_full_scope_review",
+      "candidate_status": "Unknown",
+      "independent_status": "Unknown_NOT_SATISFIED",
+      "accepted_full_scope": false,
+      "remaining": [
+        "待獨立審者審source/全部selected分支與新實際差分後才能提議C11；此稿不改C10。"
+      ]
+    }
+  ],
+  "concrete_native_acceptance_gaps": [
+    {
+      "id": "N1",
+      "criterion": "native_differential_branch_cases",
+      "required": "Both declared manifests: original factory selected4/5 ID -> class/owner/config/params readback; shared method contraction allowed only after no ID-dependent effects are proved. p1=100/200/300 positive calc; p200 incoming5592407 disambiguates f32 from integer rational."
+    },
+    {
+      "id": "N2",
+      "criterion": "native_differential_branch_cases",
+      "required": "Pair original nonNULL versusNULL on same quiet full CP, sync active/calc LR+SP and type1 temp/base HP; target positive NoPassive actual setter/API proof, source NP distinguished, a4 gate before NP. Direct during alone does not test begin immunity."
+    },
+    {
+      "id": "N3",
+      "criterion": "resistance_bypass_dispel_and_cross_effects",
+      "required": "Reachable full/partial shield and mixed233/235 or multiple235 with actual vector readback; positive,zero,negative after type12; downstream source14 modifiers and target13/208 kept separate. At least prove source branches or explicit not-applicable selected scope, not arbitrary exhaustive cross-product."
+    },
+    {
+      "id": "N4",
+      "criterion": "duration_expiry_reentry_and_stacking",
+      "required": "Original reset/reentry/removal or actual death/reconstruction sufficient to show persistent ordinary235/newowner and queued state. Saved complete removeTriggeredPassiveSkill/execCardDamageTemp paths not in29-function set; obtain source/readback before claiming full queue lifecycle."
+    },
+    {
+      "id": "N5",
+      "criterion": "complete_battle_and_checkpoint_regression",
+      "required": "Configured real magic caller carrying original source -> begin gate ->235 onTrigger/calc ->temp ->base positive chain, complete natural terminal+whole coldCP on every claimed profile or explicit version-limited acceptance. Existing1100/1015 zero235 hooks cannot meet this."
+    },
+    {
+      "id": "N6",
+      "criterion": "independent_full_scope_review",
+      "required": "After frozen worker/predictions/native raw, independent actual branch and full12-criterion judgment. This source review is not that final full-scope acceptance; do not turn all criteria Accepted or incrementC11."
+    }
+  ],
+  "reference_precision_note": "Candidate constructor criterion only names full C1/factory text. d0 constant pool and jump table bytes are not in those text snippets; small source index explicitly supplements the existing formal constant_fields/factory_routes pin. No semantic contradiction found.",
+  "counterexamples_rejected": [
+    "exec observed is not damage amplification",
+    "shield-full zero is not235 inactive proof",
+    "target NoPassive suppresses235 is unsupported",
+    "a4 may be bypassed by NP is false",
+    "NULL and original source are interchangeable is false",
+    "p200 means2x is false",
+    "small37 proves F32 is false",
+    "multiply final battle/net HP by3 is false",
+    "same priority alone fixes233/235 order is unsupported",
+    "two closed backgroundCPs validate235 is false"
+  ],
+  "finite_numeric_policy_limit": "Host source examples assume ordinary round-to-nearest-even F32; no new FPCR/native observation. Nonfinite and FCVTZS out-of-range results remain unspecified by this selected finite-domain draft.",
+  "source_clauses_index": {
+    "file": "outputs/boss-prototype235-full-source-independent-20261101/source-clauses-index001.public.json",
+    "bytes": 41357,
+    "sha256": "e58839e80797b5bbb270f888af22cf6f13a996e7a89f1055aa4922701c2feb12"
+  },
+  "source_pins": [
+    {
+      "file": "evidence/client-resources/game-google-0.43.3/assets/config/Skin.xml",
+      "bytes": 1192,
+      "sha256": "4a8be10781317090bb0a56fc8c70c443aac65608d3fe1bd3ff67594935f630f8"
+    },
+    {
+      "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+      "bytes": 19777,
+      "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+      "bytes": 487862,
+      "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+      "bytes": 1584964,
+      "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Inscription.xml",
+      "bytes": 17251,
+      "sha256": "7989d4885fbf58a16c59cc0739c328a5bbad19f6e67cf26f85f89c4c253b1df2"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Rune.xml",
+      "bytes": 1836,
+      "sha256": "8c018d798bc06ad0c64fe0ae878382108caf26db639a2bc1c0f1d60e69198162"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Skin.xml",
+      "bytes": 1238,
+      "sha256": "9bed798ce8aa06958bce2bac39f7b2393b5862140a30ee6ceba508b9d1ce1f8a"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    {
+      "file": "evidence/client-resources/taptap-0.43.3/assets/config/CardBaseInfo.xml",
+      "bytes": 480347,
+      "sha256": "6e053aff02325456abddbefd30bf4e9aa51907b4da6e86d42ee828c5b7b14491"
+    },
+    {
+      "file": "evidence/client-resources/taptap-0.43.3/assets/config/CardSkill.xml",
+      "bytes": 1557543,
+      "sha256": "4c5ca0b9d341bee58aedd6920dafa81fc94d67087bab1f9efe7d2940cc1fc060"
+    },
+    {
+      "file": "evidence/client-resources/taptap-0.43.3/assets/config/Inscription.xml",
+      "bytes": 16728,
+      "sha256": "7bb90a297081c634d097fbeaeefd98ed44a4ba14742c6a2e363c4813f174ac83"
+    },
+    {
+      "file": "evidence/client-resources/taptap-0.43.3/assets/config/Rune.xml",
+      "bytes": 1677,
+      "sha256": "5eadcfcac701b11a860062a5e17825d7a9c18b9230acfa80e019ff0289f53d42"
+    },
+    {
+      "file": "evidence/native-mechanics-complete-0433-20261031.json",
+      "bytes": 423697,
+      "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+    },
+    {
+      "file": "models/prototype-readable-spec.schema.json",
+      "bytes": 25583,
+      "sha256": "8aed08670ea5000326bcf3235ae6b02e863ad3efdccc345ea16765021c887890"
+    },
+    {
+      "file": "models/prototype203-readable-spec-0433-v1.json",
+      "bytes": 204914,
+      "sha256": "6be9306caa02bbcbc2e1da08c014fa4eb0a06ce96093cfdaa0ea87d23c606265"
+    },
+    {
+      "file": "models/prototype95-readable-spec-0433-v1.json",
+      "bytes": 117531,
+      "sha256": "1325f861c6ebc863e935a655c7b1a118c1c4e87eec5eee36e8713b15eb998f4b"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/README.md",
+      "bytes": 8719,
+      "sha256": "b62874725c735d440009325c3f071f450cdbaa5e5d5ed450aaf2f9cd11c6f539"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/definitions001.public.json",
+      "bytes": 184475,
+      "sha256": "5450ec526d618e4b2724b62624c3fa07b0a67f4ff861de3ce95f0aff720b60af"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9d3574.txt",
+      "bytes": 3574,
+      "sha256": "72330b559dcad492b7f5985aed5da944bf841a9ffd53751093a52a527ed1f6a6"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9d3814.txt",
+      "bytes": 11411,
+      "sha256": "72603910b6fcce811843811e9b2ff1526eff35cc33a39c75c22f8d7c941506aa"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9d7424.txt",
+      "bytes": 5477,
+      "sha256": "38b4cc184bd8b005437087a544bdc626fe4bf728b95d0ca95e576f9c2eb22cd5"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9d76a8.txt",
+      "bytes": 4251,
+      "sha256": "1d05d47fad0f8a553f4824a57751515d4bc9c190f79044e10d465aa5e3c1d442"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9d8aec.txt",
+      "bytes": 1522,
+      "sha256": "cc19ad9d802799ed2434aa9197c3fe689b61889e1918a031282cc9eb5f804be2"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9da80c.txt",
+      "bytes": 9904,
+      "sha256": "48fc69873d97a1b73271785605d7cc5b4b753855ecac565ecfb4245fc8070b66"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9daba8.txt",
+      "bytes": 6671,
+      "sha256": "c07c23c3604de5a6f0b5332aad5bce8e729f0fa6d4de46d73deb884b8b0ba37c"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9db0c8.txt",
+      "bytes": 2509,
+      "sha256": "b9444236d8eaae7e396f3eb25c84a57e3b9bf9dcde8c81b750d93a20983c35e7"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9db4d4.txt",
+      "bytes": 101,
+      "sha256": "94b72400cd7f1c9ee00b4a1cf697ccb9da975fbad72564fb67e9271a55b09ffc"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9db958.txt",
+      "bytes": 2408,
+      "sha256": "36092499c76be8b9a24c5013c5a8c1e31725028ccc6a82906158a34f2c45de37"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dbe8c.txt",
+      "bytes": 4035,
+      "sha256": "71bf9bb32da262c9a574b4ab85058d8daddc9e5139db3cdc65a4cbd8b87cbae1"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dd05c.txt",
+      "bytes": 3916,
+      "sha256": "9303f1950f547fcfb28406a9b62214688ff565a321d1cbaeec1572e7f063dc2f"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dd2b0.txt",
+      "bytes": 2471,
+      "sha256": "3d6baf4e87f383193c197ead14aa9d80ad93a5b6729a20fd2c532a40bc7361de"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dd454.txt",
+      "bytes": 6750,
+      "sha256": "1098f024fc48dbc1be3ce032737bee99a3ed60bfe8dd4654153ef4d582c354e2"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dd7b4.txt",
+      "bytes": 1047,
+      "sha256": "e1321c40bb823f56229908d1093ed95823efd483aa7d77031e3d4719590efda8"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dd810.txt",
+      "bytes": 6399,
+      "sha256": "d89e53a7a866224b5f9763a1e66e99305cb30cc39ae4ace3f914bedcb5fc76fa"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dda2c.txt",
+      "bytes": 4068,
+      "sha256": "388e3b7a7cf7aae7298e7281679af17c1c190d6ea5f1f4eddc2d2cfcd23ac44b"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9ddc20.txt",
+      "bytes": 6977,
+      "sha256": "40a7695c0a1ef0fcfc4016a2fc09ca276c6ccdde4a732a45fb47074bb3293ee8"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9deda4.txt",
+      "bytes": 2507,
+      "sha256": "f40e757eb8cf78cbe23cb778a2fa3c4b20cb6ba818a95d2da47b0955136f04d0"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9dee84.txt",
+      "bytes": 2524,
+      "sha256": "7905b19dab7b505baa69c3300f0292848775c32d95b40043b3bb8e63affdb833"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9e4444.txt",
+      "bytes": 166,
+      "sha256": "f3d7c039fcf753d2091c474a1436c68ae4fbe0293ca0e3d1ee721aee5cf8803a"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9e44bc.txt",
+      "bytes": 194,
+      "sha256": "f0b0edcc794effc87df64cc575889ce4c247accfa8801718c46285c3cac57faf"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9edd48.txt",
+      "bytes": 15931,
+      "sha256": "a4ad6e2b8dda1bbafd892e0195d39ef9f7e8994785bdfbe022b8a78fdfb4240c"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fc8d4.txt",
+      "bytes": 12283,
+      "sha256": "3e62ecf80213e788865aed034b92e6ce5a9308ade0aaeb5aba50fd7cb505ebb8"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd380.txt",
+      "bytes": 1360,
+      "sha256": "8bd12e8fc51069fda644372c959fade71a64d8168b433d916be15d7ba624a69f"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd400.txt",
+      "bytes": 180,
+      "sha256": "feb6c20cace48e5301bebc40f127839c20fcfdd78229b6836258077e42e8c54a"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd40c.txt",
+      "bytes": 3234,
+      "sha256": "dd5daaae9c2cfcb77a306f15e23be5cf1701c9d381f6bf32f0e96aadec437fd8"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0x9fd514.txt",
+      "bytes": 572,
+      "sha256": "53010d143787c263707cdb7065154008f44a2ac4b12e1baba519839f359b8169"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/local-source/0xa3a214.txt",
+      "bytes": 54267,
+      "sha256": "e6576f8aac01b8c1a0a96a9f96be7108d4de941acb2e7045e9e9eea3bb9c7224"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/numeric-source-predictions001.public.json",
+      "bytes": 2299,
+      "sha256": "9fbd8f3ea9472f3f3748d0c1493013061c2827ccfd36567512d5997c6076f7e7"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/source-index001.public.json",
+      "bytes": 9507,
+      "sha256": "a84815ae7dc4f9a6aa9cae28b1a834c10b903df4256125248576d602f8c43cb9"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/source-index002.public.json",
+      "bytes": 5010,
+      "sha256": "204ef49ca34f66d5c2977a9ef971f9a5273437dba80f84f30ece782a6fdf1940"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/source-index003.public.json",
+      "bytes": 1703,
+      "sha256": "a89563391d357ba39ba276033b5cbae424f58adc7f044920b9ab143dcbcadb1f"
+    },
+    {
+      "file": "outputs/boss-prototype235-spec-candidate-20261101/spec001.public.json",
+      "bytes": 22257,
+      "sha256": "007ea2840e07407ef5ae105faf3957e17ae1aabd42350d7c7437634935127cc9"
+    },
+    {
+      "file": "outputs/encounter-native-20261031/library.disassembly.txt",
+      "bytes": 112753150,
+      "sha256": "99eb29c59ac8a70b4ed25d4831f71424bd734311397b0be367794dc2e2f35ccd"
+    }
+  ],
+  "operations": {
+    "VM": 0,
+    "ELF": 0,
+    "new_native": 0,
+    "live": 0,
+    "CU": 0,
+    "formal_writes": 0,
+    "Git_writes": 0
+  }
+}

@@ -18,7 +18,7 @@ class ApplicationQuery:
   parent=strict_json(verified_bytes(self.root,binding['readable_query_binding']))
   require(parent.get('kind')=='per_manifest_readable_query_extension_bindings','observed_application_requires_one_formal_readable_parent')
   required={'src/sanguo/manifest_domains.py','src/sanguo/manifest_readable_query.py','src/sanguo/readable_query.py',
-   'src/sanguo/query_facade.py','src/sanguo/native_evidence.py',
+   'src/sanguo/query_facade.py','src/sanguo/native_evidence.py','src/sanguo/readable_ledger.py',
    Path(__file__).resolve().relative_to(self.root).as_posix(),
    Path(__file__).with_name('observed_player_inputs.py').resolve().relative_to(self.root).as_posix()}
   pins=binding['implementation_sources']

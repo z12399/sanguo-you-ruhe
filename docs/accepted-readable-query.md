@@ -1,3 +1,24 @@
+# 當前Query11已接受（2026-11-01）
+
+正式入口使用[readable-v10](../models/native-readable-query-bindings-20261101-v10.json)、[immutable-v11 delta](../models/prototype-readable-acceptance-20261101-v11.json)及[玩家輸入v6](../models/observed-player-inputs-bindings-20261101-v6.json)。11族為40／55／62／64／95／203／206／207／235／240／334；原包307／快取310、跨版聯集311個精確SkillID，其他114族保持Unknown。235的6017／7006／7030／7040為兩版選定定義，7071只存在快取；7040原始Name／Description空字串照存。
+
+新增[懼魔完整規格](native-prototype235-magic-vulnerability.md)有真正12項完整獨審、選定scope與原draft lineage；不是把未驗欄位改成N/A。原生兩版main＋完整coldCP及機制探針已凍結，查詢整合不重跑戰鬥。不可變v11只保存235 delta及父v10的精確ref，materialize時核父hash、舊row hash、新row hash、完整結果hash、嚴格整數計數和已接受族原資料不變，不重複提交1.7MB底帳。Query的實作核驗加入共用readable_ledger.py；原C10 Domains的99357B前綴與632份完整結果保持。
+
+35 active／105 external來源pin合計140；新[正常魔王CLI binding-v6](../models/boss-rotation-cli-binding-v6.json)只接目前查詢實作來源，原生效果／scenario不改。[獨立整合審核](../evidence/readable-query-C11-integration-review-20261101.json)記錄175項模型檢查、34項正常測試、13個反例均拒及632份fresh舊結果比較。當前正式host回歸另見[根代理收據](../evidence/full-model-prototype235-query11-integration-20261101.json)，不把候選測試回標為正式。
+
+```powershell
+$env:PYTHONPATH = 'src'
+$env:PYTHONIOENCODING = 'utf-8'
+python -m sanguo.query prototype 235
+python -m sanguo.query skill 7071
+python -m sanguo.query skill 7071 --manifest evidence/client-resources/game-google-0.43.3/manifest.json
+python -m unittest discover -s tests -p test_readable_ledger_query.py -v
+```
+
+9項native_confirmed、29項正式Unknown、338成本／來源時窗與取得v8均不變；execution.uncompiled與accepted_readable是不同軸。完整A–H0／8、焦點正式輸入0／14、server積分Unknown保持。下文完整保留Query10及更早時期。
+
+---
+
 # 當前Query10已接受（2026-11-01）
 
 正式入口已使用readable-v9／immutable-v10／最外玩家輸入v5，十族為40／55／62／64／95／203／206／207／240／334；兩配置303／305個選定SkillID，聯集306。實際98項正式回歸、兩fresh共16問及13 CLI（10答、3指定拒絕）通過；unit的skip／expected failure為0、unit／fresh的forbidden為0，13CLI是真module且未注入audit。新增95只接受每版22個精確定義，其他115族與29項正式Unknown保持。

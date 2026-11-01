@@ -1,5 +1,11 @@
 # 資料來源索引
 
+## 懼魔完整規格與法正機制鏈（2026-11-01）
+
+[完整規格](native-prototype235-magic-vulnerability.md)接受凍結Google國際0.43.3／102兩份manifest的普通P235選定域；原包4／快取5筆完整定義、12項獨立語義判定均Accepted_full_scope，源opcode與有限差分／真caller／同owner再觸發分列。數值37→111、部分盾27→81不外推所有極值；3600為calc／temp傷害，經假死後不能當最終HP實扣。小型[獨審](../evidence/native-prototype235-full-selected-review-20261101.json)、[C11查詢整合](../evidence/readable-query-C11-integration-review-20261101.json)及[完整本機保存索引](../evidence/boss-prototype235-local-preservation-20261101.json)可逐ref核對；raw／journal／失敗原件留本機。
+
+[法正整卡機制對照](guild-boss1100-fazheng-mechanism-chain.md)預固定同六卡情境單槽替換，成本123→121，王體已知34347→46893，P236實療8634／請求21372；UI7首次群療全溢出且孫尚香已離場。2243複製偷攻、滿場延龐德與不同亂數消耗明列，不能當單技能或穩定循環收益。boss-v6／readable-v10／observed-v6／immutable-v11只更新當前查詢來源，凍結原生效果不變；C11／125，條件3／14、正式0／14及A–H0／8不變。全離線、0登入／ADB／CU／實戰／裝備修改／真金。
+
 ## 軍團1100與週六1015共用離線入口（2026-11-01）
 
 [說明](boss-rotation-offline.md)、[精確來源v5](../models/boss-rotation-cli-binding-v5.json)、[本機完整raw／小結果索引](../evidence/boss-rotation-preservation-20261101.json)各自記錄兩個固定情境，原生main與coldCP逐bytes同。原route來源77、v5 gate191獨審與actual審核分列；王已知34347／8082，後者含曹操原HP上限光環+1400，net6682不同。這些只增加條件可模擬至3／14，正式0／14與server積分Unknown不變；沒有登入／ADB／CU／實戰。原338與敵方族的[111列compact](../models/boss-focus-prototype-coverage-20261101-v1.json)保留37sourcepins及完整本機原件雜湊；完整10族與selected條款不混算。往後每批Git內容≤2MiB／單份evidence≤256KiB，完整raw留本機，不改寫舊歷史。

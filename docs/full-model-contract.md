@@ -1,5 +1,7 @@
 # 完整卡牌／效果模型驗收契約
 
+最新指定版本的[懼魔P235完整選定規格](native-prototype235-magic-vulnerability.md)已通過12項獨立語義審核，C11／125；[整卡機制對照](guild-boss1100-fazheng-mechanism-chain.md)另供條件分析。僅更新子域計數，完整A–H0／8、正式敵輸入0／14與server公式Unknown不變；以下原驗收契約及歷史證據不降低門檻。
+
 使用者最新分析要求以王本體累積傷害為主目標；先探索資源轉換、成長循環與乘法組件，再以最小對照及逐回合曲線驗證長戰／生存邊界／短戰爆發。停止以盲目排列作主線，見[機制搜尋契約](../models/boss-mechanism-search-contract-20261101-v1.json)與[具體候選](boss-mechanism-engines.md)。先前曾限定只做離線；使用者後續已允許登入，現行採原生離線與ADB唯讀，新增挑戰仍待另行同意，見[有效排序v4](../models/active-research-priority-20261101-v4.json)。這些研究優先序不降低以下語義與輸入驗收門檻。
 
 ## 目前有效範圍：魔王與軍團邪神（使用者2026-11-01 11:55指示）

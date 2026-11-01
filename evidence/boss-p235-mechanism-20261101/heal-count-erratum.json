@@ -1,0 +1,571 @@
+{
+  "kind": "FaZheng_A_P236_heal_count_erratum_saved_raw_frame_review",
+  "status": "PASS_COUNT_CORRECTION_19_TO_17",
+  "original_human": {
+    "file": "outputs/boss-p235-owned-chain-actual-independent-20261101/review001.md",
+    "bytes": 6102,
+    "sha256": "d1dba244daec9401663cb419e428e0d70e101c3afbf1b00bef7318013243940c"
+  },
+  "original_human_claim": "19次heal請求21372",
+  "corrected_P236_count": 17,
+  "correction_basis": "All five original P2363289 exec entry-return ranges; each heal's exact caller and parent_skill_stack original pointer/owner match. No amount-based selection.",
+  "main_raw": {
+    "file": "outputs/boss-prototype235-root-20261101/owned-fazheng-native001/native/main.raw.json.gz",
+    "bytes": 164844,
+    "sha256": "db9220e2ea4d32896ed87356a72656cd471eb00b5690bd1011a0aaf88dc5be9d"
+  },
+  "CP_raw": {
+    "file": "outputs/boss-prototype235-root-20261101/owned-fazheng-native001/native/CP.raw.json.gz",
+    "bytes": 164844,
+    "sha256": "db9220e2ea4d32896ed87356a72656cd471eb00b5690bd1011a0aaf88dc5be9d"
+  },
+  "groups": [
+    {
+      "UI_round": 7,
+      "P236_exec_entry": 330,
+      "P236_exec_return": 339,
+      "exec_pointer": "/readonly_observer/events/329",
+      "return_pointer": "/readonly_observer/events/338",
+      "count": 4,
+      "heal_calls": [
+        {
+          "entry_id": 331,
+          "return_id": 332,
+          "entry_pointer": "/readonly_observer/events/330",
+          "return_pointer": "/readonly_observer/events/331",
+          "request": 982,
+          "actual_HP_increase": 0,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        },
+        {
+          "entry_id": 333,
+          "return_id": 334,
+          "entry_pointer": "/readonly_observer/events/332",
+          "return_pointer": "/readonly_observer/events/333",
+          "request": 982,
+          "actual_HP_increase": 0,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        },
+        {
+          "entry_id": 335,
+          "return_id": 336,
+          "entry_pointer": "/readonly_observer/events/334",
+          "return_pointer": "/readonly_observer/events/335",
+          "request": 982,
+          "actual_HP_increase": 0,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        },
+        {
+          "entry_id": 337,
+          "return_id": 338,
+          "entry_pointer": "/readonly_observer/events/336",
+          "return_pointer": "/readonly_observer/events/337",
+          "request": 982,
+          "actual_HP_increase": 0,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        }
+      ]
+    },
+    {
+      "UI_round": 8,
+      "P236_exec_entry": 545,
+      "P236_exec_return": 557,
+      "exec_pointer": "/readonly_observer/events/544",
+      "return_pointer": "/readonly_observer/events/556",
+      "count": 4,
+      "heal_calls": [
+        {
+          "entry_id": 546,
+          "return_id": 548,
+          "entry_pointer": "/readonly_observer/events/545",
+          "return_pointer": "/readonly_observer/events/547",
+          "request": 1090,
+          "actual_HP_increase": 1090,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        },
+        {
+          "entry_id": 549,
+          "return_id": 551,
+          "entry_pointer": "/readonly_observer/events/548",
+          "return_pointer": "/readonly_observer/events/550",
+          "request": 1090,
+          "actual_HP_increase": 1090,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        },
+        {
+          "entry_id": 552,
+          "return_id": 554,
+          "entry_pointer": "/readonly_observer/events/551",
+          "return_pointer": "/readonly_observer/events/553",
+          "request": 1090,
+          "actual_HP_increase": 1090,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        },
+        {
+          "entry_id": 555,
+          "return_id": 556,
+          "entry_pointer": "/readonly_observer/events/554",
+          "return_pointer": "/readonly_observer/events/555",
+          "request": 1090,
+          "actual_HP_increase": 0,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        }
+      ]
+    },
+    {
+      "UI_round": 9,
+      "P236_exec_entry": 727,
+      "P236_exec_return": 739,
+      "exec_pointer": "/readonly_observer/events/726",
+      "return_pointer": "/readonly_observer/events/738",
+      "count": 4,
+      "heal_calls": [
+        {
+          "entry_id": 728,
+          "return_id": 730,
+          "entry_pointer": "/readonly_observer/events/727",
+          "return_pointer": "/readonly_observer/events/729",
+          "request": 1090,
+          "actual_HP_increase": 1090,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        },
+        {
+          "entry_id": 731,
+          "return_id": 733,
+          "entry_pointer": "/readonly_observer/events/730",
+          "return_pointer": "/readonly_observer/events/732",
+          "request": 1090,
+          "actual_HP_increase": 160,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        },
+        {
+          "entry_id": 734,
+          "return_id": 736,
+          "entry_pointer": "/readonly_observer/events/733",
+          "return_pointer": "/readonly_observer/events/735",
+          "request": 1090,
+          "actual_HP_increase": 160,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        },
+        {
+          "entry_id": 737,
+          "return_id": 738,
+          "entry_pointer": "/readonly_observer/events/736",
+          "return_pointer": "/readonly_observer/events/737",
+          "request": 1090,
+          "actual_HP_increase": 0,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        }
+      ]
+    },
+    {
+      "UI_round": 10,
+      "P236_exec_entry": 888,
+      "P236_exec_return": 896,
+      "exec_pointer": "/readonly_observer/events/887",
+      "return_pointer": "/readonly_observer/events/895",
+      "count": 3,
+      "heal_calls": [
+        {
+          "entry_id": 889,
+          "return_id": 891,
+          "entry_pointer": "/readonly_observer/events/888",
+          "return_pointer": "/readonly_observer/events/890",
+          "request": 1454,
+          "actual_HP_increase": 1454,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        },
+        {
+          "entry_id": 892,
+          "return_id": 893,
+          "entry_pointer": "/readonly_observer/events/891",
+          "return_pointer": "/readonly_observer/events/892",
+          "request": 1454,
+          "actual_HP_increase": 0,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        },
+        {
+          "entry_id": 894,
+          "return_id": 895,
+          "entry_pointer": "/readonly_observer/events/893",
+          "return_pointer": "/readonly_observer/events/894",
+          "request": 1454,
+          "actual_HP_increase": 0,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        }
+      ]
+    },
+    {
+      "UI_round": 11,
+      "P236_exec_entry": 1016,
+      "P236_exec_return": 1023,
+      "exec_pointer": "/readonly_observer/events/1015",
+      "return_pointer": "/readonly_observer/events/1022",
+      "count": 2,
+      "heal_calls": [
+        {
+          "entry_id": 1017,
+          "return_id": 1019,
+          "entry_pointer": "/readonly_observer/events/1016",
+          "return_pointer": "/readonly_observer/events/1018",
+          "request": 2181,
+          "actual_HP_increase": 1250,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        },
+        {
+          "entry_id": 1020,
+          "return_id": 1022,
+          "entry_pointer": "/readonly_observer/events/1019",
+          "return_pointer": "/readonly_observer/events/1021",
+          "request": 2181,
+          "actual_HP_increase": 1250,
+          "source_skill_pointer": "0x20d03870",
+          "source_owner": "guest-card-0005",
+          "caller_method": "PassiveSkillMagicDrainHP::exec(BattleLogic*)",
+          "parent_pointer_exact": true
+        }
+      ]
+    }
+  ],
+  "other_heals_not_P236": [
+    {
+      "entry_id": 488,
+      "prototype": 261,
+      "skill_id": 337,
+      "caller_method": "PassiveSkillHealAfterAttack::exec(BattleLogic*)"
+    },
+    {
+      "entry_id": 670,
+      "prototype": 261,
+      "skill_id": 337,
+      "caller_method": "PassiveSkillHealAfterAttack::exec(BattleLogic*)"
+    },
+    {
+      "entry_id": 1121,
+      "prototype": 261,
+      "skill_id": 3446,
+      "caller_method": "PassiveSkillHealAfterAttack::exec(BattleLogic*)"
+    }
+  ],
+  "request_sum_unchanged": 21372,
+  "actual_HP_increase_unchanged": 8634,
+  "overheal_unchanged": 12738,
+  "checks_count": 64,
+  "checks": [
+    {
+      "name": "complete_main_CP_gzip_bytes_equal",
+      "passed": true
+    },
+    {
+      "name": "original_FaZheng_owner:330",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:331",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:331",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:331",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:333",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:333",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:333",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:335",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:335",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:335",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:337",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:337",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:337",
+      "passed": true
+    },
+    {
+      "name": "original_FaZheng_owner:545",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:546",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:546",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:546",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:549",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:549",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:549",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:552",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:552",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:552",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:555",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:555",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:555",
+      "passed": true
+    },
+    {
+      "name": "original_FaZheng_owner:727",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:728",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:728",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:728",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:731",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:731",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:731",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:734",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:734",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:734",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:737",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:737",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:737",
+      "passed": true
+    },
+    {
+      "name": "original_FaZheng_owner:888",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:889",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:889",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:889",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:892",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:892",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:892",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:894",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:894",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:894",
+      "passed": true
+    },
+    {
+      "name": "original_FaZheng_owner:1016",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:1017",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:1017",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:1017",
+      "passed": true
+    },
+    {
+      "name": "same_original_P236_pointer_parent:1020",
+      "passed": true
+    },
+    {
+      "name": "exact_original_P236_method_caller:1020",
+      "passed": true
+    },
+    {
+      "name": "return_HP_delta_identity:1020",
+      "passed": true
+    },
+    {
+      "name": "five_P236_exec_frames",
+      "passed": true
+    },
+    {
+      "name": "per_frame_4_4_4_3_2",
+      "passed": true
+    },
+    {
+      "name": "P236_count17_unique",
+      "passed": true
+    },
+    {
+      "name": "request21372",
+      "passed": true
+    },
+    {
+      "name": "actual8634",
+      "passed": true
+    },
+    {
+      "name": "overheal12738",
+      "passed": true
+    },
+    {
+      "name": "whole_scene_has20_heals_but3_P261_not_group_heal",
+      "passed": true
+    }
+  ],
+  "failed": [],
+  "old_raw_receipts_and_human_unchanged": true,
+  "disclosure": "Document/source/native harness contributor; independent of A native execution, narrow saved-raw count audit only, not a new full actual/family review.",
+  "operations": {
+    "native": 0,
+    "VM": 0,
+    "ELF": 0,
+    "account": 0,
+    "Git": 0,
+    "formal_write": 0
+  }
+}

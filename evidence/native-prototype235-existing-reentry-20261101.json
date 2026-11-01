@@ -1,0 +1,603 @@
+{
+  "kind": "P235_N4_existing_natural_same_owner_done1_reentry",
+  "source": {
+    "file": "outputs/boss-prototype235-lifecycle-followup-candidate-20261101/source-index001.public.json",
+    "bytes": 10487,
+    "sha256": "690bb7e87fbb8516767aa73c9037dc1bb5511831528236e1fa9ffd1f3968f1d9"
+  },
+  "cases": [
+    {
+      "profile": "runtime",
+      "main_raw": {
+        "file": "outputs/boss-prototype235-root-20261101/probe-runtime-native001/main-autonomous.raw.json.gz",
+        "bytes": 11862,
+        "sha256": "a928532144a83e7c5d84c937af7191d0b4b37c4fce8e6518ce029d4d645d2a33"
+      },
+      "CP_raw": {
+        "file": "outputs/boss-prototype235-root-20261101/probe-runtime-native001/CP-autonomous.raw.json.gz",
+        "bytes": 11862,
+        "sha256": "a928532144a83e7c5d84c937af7191d0b4b37c4fce8e6518ce029d4d645d2a33"
+      },
+      "main_CP_gzip_equal": true,
+      "witness_pointer_index": {
+        "first_764_calc_entry": "/events/32",
+        "first_764_calc_return": "/events/33",
+        "prior_exec_done1_return": "/events/41",
+        "later_same_pointer_onTrigger_entry": "/events/86",
+        "later_same_pointer_onTrigger_return": "/events/87",
+        "later_same_pointer_calc_entry": "/events/88",
+        "later_same_pointer_calc_return": "/events/89"
+      },
+      "witnesses": {
+        "first_764_calc_entry": {
+          "sequence": 33,
+          "kind": "entry",
+          "stage": "autonomous_original_764_full_battle",
+          "step": 7,
+          "frame": 17,
+          "name": "P235.calcDamage",
+          "PC": "0x9fd514",
+          "LR": "0x9ddb14",
+          "SP": "0x400ffd10",
+          "args_X": [
+            "0x20ceb480",
+            "0x4b0",
+            "0x20ce8b40",
+            "0x20ceb480",
+            "0x1"
+          ],
+          "args_W": [
+            550417536,
+            1200,
+            550406976,
+            550417536,
+            1
+          ],
+          "skill": {
+            "pointer": "0x20ceb480",
+            "SkillID": 7040,
+            "Prototype": 235,
+            "owner": "up",
+            "params": [
+              200,
+              2
+            ],
+            "active88": 1,
+            "done89": 1
+          },
+          "parents": [
+            {
+              "frame": 12,
+              "name": "P60.exec",
+              "skill": {
+                "pointer": "0x20ce8f90",
+                "SkillID": 764,
+                "Prototype": 60,
+                "owner": "down",
+                "params": [
+                  1200,
+                  5,
+                  100,
+                  0,
+                  0,
+                  0
+                ],
+                "active88": null,
+                "done89": null
+              }
+            },
+            {
+              "frame": 13,
+              "name": "beginMagic",
+              "skill": null
+            },
+            {
+              "frame": 15,
+              "name": "duringMagic",
+              "skill": null
+            }
+          ],
+          "target": "unregistered:0x20ceb480",
+          "source": "unregistered:0x4b0"
+        },
+        "first_764_calc_return": {
+          "sequence": 34,
+          "kind": "return",
+          "stage": "autonomous_original_764_full_battle",
+          "step": 7,
+          "frame": 17,
+          "name": "P235.calcDamage",
+          "W0": 3600,
+          "X0": "0xe10",
+          "skill_after": {
+            "pointer": "0x20ceb480",
+            "SkillID": 7040,
+            "Prototype": 235,
+            "owner": "up",
+            "params": [
+              200,
+              2
+            ],
+            "active88": 1,
+            "done89": 1
+          }
+        },
+        "prior_exec_done1_return": {
+          "sequence": 42,
+          "kind": "return",
+          "stage": "autonomous_original_764_full_battle",
+          "step": 8,
+          "frame": 19,
+          "name": "P235.exec",
+          "W0": 550417536,
+          "X0": "0x20ceb480",
+          "skill_after": {
+            "pointer": "0x20ceb480",
+            "SkillID": 7040,
+            "Prototype": 235,
+            "owner": "up",
+            "params": [
+              200,
+              2
+            ],
+            "active88": 1,
+            "done89": 1
+          }
+        },
+        "later_same_pointer_onTrigger_entry": {
+          "sequence": 87,
+          "kind": "entry",
+          "stage": "autonomous_original_764_full_battle",
+          "step": 28,
+          "frame": 38,
+          "name": "P235.onTrigger",
+          "PC": "0x9fd40c",
+          "LR": "0x9d8b1c",
+          "SP": "0x400ffce0",
+          "args_X": [
+            "0x20ceb480",
+            "0x20ce8b40",
+            "0x20ce8b40",
+            "0x20ceb480",
+            "0x1"
+          ],
+          "args_W": [
+            550417536,
+            550406976,
+            550406976,
+            550417536,
+            1
+          ],
+          "skill": {
+            "pointer": "0x20ceb480",
+            "SkillID": 7040,
+            "Prototype": 235,
+            "owner": "up",
+            "params": [
+              200,
+              2
+            ],
+            "active88": 1,
+            "done89": 1
+          },
+          "parents": [
+            {
+              "frame": 35,
+              "name": "beginMagic",
+              "skill": null
+            },
+            {
+              "frame": 37,
+              "name": "duringMagic",
+              "skill": null
+            }
+          ],
+          "target": "unregistered:0x20ceb480",
+          "source": "down"
+        },
+        "later_same_pointer_onTrigger_return": {
+          "sequence": 88,
+          "kind": "return",
+          "stage": "autonomous_original_764_full_battle",
+          "step": 28,
+          "frame": 38,
+          "name": "P235.onTrigger",
+          "W0": 550429088,
+          "X0": "0x20cee1a0",
+          "skill_after": {
+            "pointer": "0x20ceb480",
+            "SkillID": 7040,
+            "Prototype": 235,
+            "owner": "up",
+            "params": [
+              200,
+              2
+            ],
+            "active88": 1,
+            "done89": 1
+          }
+        },
+        "later_same_pointer_calc_entry": {
+          "sequence": 89,
+          "kind": "entry",
+          "stage": "autonomous_original_764_full_battle",
+          "step": 28,
+          "frame": 39,
+          "name": "P235.calcDamage",
+          "PC": "0x9fd514",
+          "LR": "0x9ddb14",
+          "SP": "0x400ffd10",
+          "args_X": [
+            "0x20ceb480",
+            "0x12c",
+            "0x20ce8b40",
+            "0x20ceb480",
+            "0x1"
+          ],
+          "args_W": [
+            550417536,
+            300,
+            550406976,
+            550417536,
+            1
+          ],
+          "skill": {
+            "pointer": "0x20ceb480",
+            "SkillID": 7040,
+            "Prototype": 235,
+            "owner": "up",
+            "params": [
+              200,
+              2
+            ],
+            "active88": 1,
+            "done89": 1
+          },
+          "parents": [
+            {
+              "frame": 35,
+              "name": "beginMagic",
+              "skill": null
+            },
+            {
+              "frame": 37,
+              "name": "duringMagic",
+              "skill": null
+            }
+          ],
+          "target": "unregistered:0x20ceb480",
+          "source": "unregistered:0x12c"
+        },
+        "later_same_pointer_calc_return": {
+          "sequence": 90,
+          "kind": "return",
+          "stage": "autonomous_original_764_full_battle",
+          "step": 28,
+          "frame": 39,
+          "name": "P235.calcDamage",
+          "W0": 900,
+          "X0": "0x384",
+          "skill_after": {
+            "pointer": "0x20ceb480",
+            "SkillID": 7040,
+            "Prototype": 235,
+            "owner": "up",
+            "params": [
+              200,
+              2
+            ],
+            "active88": 1,
+            "done89": 1
+          }
+        }
+      },
+      "one_pass_skill_pointer": "0x20ceb480",
+      "owner_alias": "up",
+      "selected_SkillID": 7040,
+      "conclusion": "同一完整自然對局、同P235指標/owner/params：原父frame764之calc1200→3600，queued exec回done1；後在done1下原onTrigger再次active1、calc300→900。這證selected同owner重入，不是reset已實測。",
+      "scope_limits": [
+        "VM模擬地址是本次公開合成原生對局識別；不對應真帳號地址。",
+        "既有Tap未讀counter/+16/+18，也未hook reset/removeQueued；這些是完整source縮約，不冒新native觀測。",
+        "3600為calc/temp階段量，原base2248/假死修正與後續900分開，不稱3600最終實扣。"
+      ]
+    },
+    {
+      "profile": "packaged",
+      "main_raw": {
+        "file": "outputs/boss-prototype235-root-20261101/probe-packaged-native001/main-autonomous.raw.json.gz",
+        "bytes": 11463,
+        "sha256": "3c0d4f0d6e5d1857e747904ddf9dbd47ad087da667f522c5c8f6b825ee4210bf"
+      },
+      "CP_raw": {
+        "file": "outputs/boss-prototype235-root-20261101/probe-packaged-native001/CP-autonomous.raw.json.gz",
+        "bytes": 11463,
+        "sha256": "3c0d4f0d6e5d1857e747904ddf9dbd47ad087da667f522c5c8f6b825ee4210bf"
+      },
+      "main_CP_gzip_equal": true,
+      "witness_pointer_index": {
+        "first_764_calc_entry": "/events/32",
+        "first_764_calc_return": "/events/33",
+        "prior_exec_done1_return": "/events/41",
+        "later_same_pointer_onTrigger_entry": "/events/86",
+        "later_same_pointer_onTrigger_return": "/events/87",
+        "later_same_pointer_calc_entry": "/events/88",
+        "later_same_pointer_calc_return": "/events/89"
+      },
+      "witnesses": {
+        "first_764_calc_entry": {
+          "sequence": 33,
+          "kind": "entry",
+          "stage": "autonomous_original_764_full_battle",
+          "step": 7,
+          "frame": 17,
+          "name": "P235.calcDamage",
+          "PC": "0x9fd514",
+          "LR": "0x9ddb14",
+          "SP": "0x400ffd10",
+          "args_X": [
+            "0x20cb2eb0",
+            "0x4b0",
+            "0x20cb0570",
+            "0x20cb2eb0",
+            "0x1"
+          ],
+          "args_W": [
+            550186672,
+            1200,
+            550176112,
+            550186672,
+            1
+          ],
+          "skill": {
+            "pointer": "0x20cb2eb0",
+            "SkillID": 7040,
+            "Prototype": 235,
+            "owner": "up",
+            "params": [
+              200,
+              2
+            ],
+            "active88": 1,
+            "done89": 1
+          },
+          "parents": [
+            {
+              "frame": 12,
+              "name": "P60.exec",
+              "skill": {
+                "pointer": "0x20cb09c0",
+                "SkillID": 764,
+                "Prototype": 60,
+                "owner": "down",
+                "params": [
+                  1200,
+                  5,
+                  100,
+                  0,
+                  0,
+                  0
+                ],
+                "active88": null,
+                "done89": null
+              }
+            },
+            {
+              "frame": 13,
+              "name": "beginMagic",
+              "skill": null
+            },
+            {
+              "frame": 15,
+              "name": "duringMagic",
+              "skill": null
+            }
+          ],
+          "target": "unregistered:0x20cb2eb0",
+          "source": "unregistered:0x4b0"
+        },
+        "first_764_calc_return": {
+          "sequence": 34,
+          "kind": "return",
+          "stage": "autonomous_original_764_full_battle",
+          "step": 7,
+          "frame": 17,
+          "name": "P235.calcDamage",
+          "W0": 3600,
+          "X0": "0xe10",
+          "skill_after": {
+            "pointer": "0x20cb2eb0",
+            "SkillID": 7040,
+            "Prototype": 235,
+            "owner": "up",
+            "params": [
+              200,
+              2
+            ],
+            "active88": 1,
+            "done89": 1
+          }
+        },
+        "prior_exec_done1_return": {
+          "sequence": 42,
+          "kind": "return",
+          "stage": "autonomous_original_764_full_battle",
+          "step": 8,
+          "frame": 19,
+          "name": "P235.exec",
+          "W0": 550186672,
+          "X0": "0x20cb2eb0",
+          "skill_after": {
+            "pointer": "0x20cb2eb0",
+            "SkillID": 7040,
+            "Prototype": 235,
+            "owner": "up",
+            "params": [
+              200,
+              2
+            ],
+            "active88": 1,
+            "done89": 1
+          }
+        },
+        "later_same_pointer_onTrigger_entry": {
+          "sequence": 87,
+          "kind": "entry",
+          "stage": "autonomous_original_764_full_battle",
+          "step": 28,
+          "frame": 38,
+          "name": "P235.onTrigger",
+          "PC": "0x9fd40c",
+          "LR": "0x9d8b1c",
+          "SP": "0x400ffce0",
+          "args_X": [
+            "0x20cb2eb0",
+            "0x20cb0570",
+            "0x20cb0570",
+            "0x20cb2eb0",
+            "0x1"
+          ],
+          "args_W": [
+            550186672,
+            550176112,
+            550176112,
+            550186672,
+            1
+          ],
+          "skill": {
+            "pointer": "0x20cb2eb0",
+            "SkillID": 7040,
+            "Prototype": 235,
+            "owner": "up",
+            "params": [
+              200,
+              2
+            ],
+            "active88": 1,
+            "done89": 1
+          },
+          "parents": [
+            {
+              "frame": 35,
+              "name": "beginMagic",
+              "skill": null
+            },
+            {
+              "frame": 37,
+              "name": "duringMagic",
+              "skill": null
+            }
+          ],
+          "target": "unregistered:0x20cb2eb0",
+          "source": "down"
+        },
+        "later_same_pointer_onTrigger_return": {
+          "sequence": 88,
+          "kind": "return",
+          "stage": "autonomous_original_764_full_battle",
+          "step": 28,
+          "frame": 38,
+          "name": "P235.onTrigger",
+          "W0": 550198224,
+          "X0": "0x20cb5bd0",
+          "skill_after": {
+            "pointer": "0x20cb2eb0",
+            "SkillID": 7040,
+            "Prototype": 235,
+            "owner": "up",
+            "params": [
+              200,
+              2
+            ],
+            "active88": 1,
+            "done89": 1
+          }
+        },
+        "later_same_pointer_calc_entry": {
+          "sequence": 89,
+          "kind": "entry",
+          "stage": "autonomous_original_764_full_battle",
+          "step": 28,
+          "frame": 39,
+          "name": "P235.calcDamage",
+          "PC": "0x9fd514",
+          "LR": "0x9ddb14",
+          "SP": "0x400ffd10",
+          "args_X": [
+            "0x20cb2eb0",
+            "0x12c",
+            "0x20cb0570",
+            "0x20cb2eb0",
+            "0x1"
+          ],
+          "args_W": [
+            550186672,
+            300,
+            550176112,
+            550186672,
+            1
+          ],
+          "skill": {
+            "pointer": "0x20cb2eb0",
+            "SkillID": 7040,
+            "Prototype": 235,
+            "owner": "up",
+            "params": [
+              200,
+              2
+            ],
+            "active88": 1,
+            "done89": 1
+          },
+          "parents": [
+            {
+              "frame": 35,
+              "name": "beginMagic",
+              "skill": null
+            },
+            {
+              "frame": 37,
+              "name": "duringMagic",
+              "skill": null
+            }
+          ],
+          "target": "unregistered:0x20cb2eb0",
+          "source": "unregistered:0x12c"
+        },
+        "later_same_pointer_calc_return": {
+          "sequence": 90,
+          "kind": "return",
+          "stage": "autonomous_original_764_full_battle",
+          "step": 28,
+          "frame": 39,
+          "name": "P235.calcDamage",
+          "W0": 900,
+          "X0": "0x384",
+          "skill_after": {
+            "pointer": "0x20cb2eb0",
+            "SkillID": 7040,
+            "Prototype": 235,
+            "owner": "up",
+            "params": [
+              200,
+              2
+            ],
+            "active88": 1,
+            "done89": 1
+          }
+        }
+      },
+      "one_pass_skill_pointer": "0x20cb2eb0",
+      "owner_alias": "up",
+      "selected_SkillID": 7040,
+      "conclusion": "同一完整自然對局、同P235指標/owner/params：原父frame764之calc1200→3600，queued exec回done1；後在done1下原onTrigger再次active1、calc300→900。這證selected同owner重入，不是reset已實測。",
+      "scope_limits": [
+        "VM模擬地址是本次公開合成原生對局識別；不對應真帳號地址。",
+        "既有Tap未讀counter/+16/+18，也未hook reset/removeQueued；這些是完整source縮約，不冒新native觀測。",
+        "3600為calc/temp階段量，原base2248/假死修正與後續900分開，不稱3600最終實扣。"
+      ]
+    }
+  ],
+  "native_new": 0,
+  "VM": 0,
+  "ELF": 0
+}

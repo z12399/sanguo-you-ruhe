@@ -5,6 +5,7 @@ from pathlib import Path
 from sanguo.native_evidence import NativeEvidenceError,strict_json,verified_bytes,local_path,unknown
 from sanguo.readable_query import ReadableGameQuery
 from . import manifest_domains as domains
+from .readable_ledger import load_acceptance_ledger,canonical,IMMUTABLE,DELTA
 
 SOURCE_SHA256=sha256(Path(__file__).read_bytes()).hexdigest()
 PARENT_FILE='src/sanguo/readable_query.py'
@@ -14,7 +15,7 @@ def require(ok,why):
 
 class CombinedReadableIndex:
  """A shared addition registry; do not create another facade layer per family."""
- def __init__(self,base,ledger,additions,catalog):
+ def __init__(self,base,ledger,additions,catalog,*,allow_unaccepted_metadata=False):
   require(isinstance(ledger,dict),'typed_additional_family_ledger_required')
   require(ledger.get('kind')=='selected125_Prototype_human_readable_acceptance_ledger','wrong_additional_family_ledger')
   rows=ledger.get('families');require(isinstance(rows,list)and len(rows)==125,'additional_ledger_denominator_changed')
@@ -24,7 +25,11 @@ class CombinedReadableIndex:
   require(set(self.families)==set(base.families),'additional_ledger_family_IDs_changed')
   require(len(additions)==len(set(additions))and not set(additions)&set(base.accepted),'additional_family_replaces_parent')
   for identifier in self.families:
-   if identifier not in additions:require(self.families[identifier]==base.families[identifier],'unrelated_ledger_family_changed')
+   if identifier not in additions and canonical(self.families[identifier])!=canonical(base.families[identifier]):
+    old=base.families[identifier];new=self.families[identifier]
+    require(allow_unaccepted_metadata is True and old.get('full_spec_accepted')is False and new.get('full_spec_accepted')is False
+     and all(key in old and key in new for key in IMMUTABLE)
+     and canonical({key:old[key]for key in IMMUTABLE})==canonical({key:new[key]for key in IMMUTABLE}),'unrelated_ledger_family_changed')
   self.base=base;self.ledger=deepcopy(ledger);self.catalog=catalog
   self.additions=additions;self.accepted=dict(base.accepted);self.skills=dict(base.skills);self.known_skill_ids=set(base.skills)
   scope=ledger.get('scope');ledger_manifest=scope.get('manifest')if isinstance(scope,dict)else None
@@ -69,7 +74,9 @@ class CombinedReadableIndex:
   require(type(identifier)is int and 0<identifier<1<<31,'positive_integer_Prototype_required')
   if identifier not in self.additions:
    result=self.base.prototype(identifier)
-   if result.get('status')=='Unknown'and 'accepted_full_family_count'in result:result['accepted_full_family_count']=len(self.accepted)
+   if result.get('status')=='Unknown'and 'accepted_full_family_count'in result:
+    result['accepted_full_family_count']=len(self.accepted)
+    if identifier in self.families:result['ledger_status']=self.families[identifier]['spec_status']
    return result
   entry=self.additions[identifier];domain=entry['domain'];view=domain.prototype(self.catalog.provenance['manifest_sha256'],self.catalog.native['source']['lib_sha256'])
   if view.get('status')=='Unknown':return view
@@ -108,7 +115,8 @@ class ManifestReadableGameQuery(ReadableGameQuery):
   for pin in pins:verified_bytes(root,pin)
   super().__init__(catalog,root,binding['parent_query_bindings']['file'])
   self.parent_readable=self.readable;self.parent_extension_source=deepcopy(self.extension_source)
-  ledger=strict_json(verified_bytes(root,binding['ledger']))
+  ledger_input=strict_json(verified_bytes(root,binding['ledger']))
+  ledger=load_acceptance_ledger(root,binding['ledger'])
   additional=binding['additional_families'];require(isinstance(additional,list)and len(additional)>0,'typed_additional_families_required')
   additions={}
   for item in additional:
@@ -122,9 +130,9 @@ class ManifestReadableGameQuery(ReadableGameQuery):
    descriptor={'schema_version':'1.1-readable-per-manifest','kind':'per_manifest_selected_definition_descriptor',**deepcopy(item)}
    domain=domains.DOMAIN_HANDLERS[selector](root,descriptor);domain.validate_catalog(catalog)
    additions[prototype]={'binding':deepcopy(item),'domain':domain}
-  self.readable=CombinedReadableIndex(self.parent_readable,ledger,additions,catalog)
+  self.readable=CombinedReadableIndex(self.parent_readable,ledger,additions,catalog,allow_unaccepted_metadata=ledger_input.get('kind')==DELTA)
   self.manifest_extension_bindings=deepcopy(binding);self.manifest_extension_source={'file':bindings_path,'bytes':len(raw),'sha256':sha256(raw).hexdigest()}
-  self.implementation_sources.extend([{'file':Path(domains.__file__).resolve().relative_to(root).as_posix(),'bytes':len(Path(domains.__file__).read_bytes()),'sha256':sha256(Path(domains.__file__).read_bytes()).hexdigest()},{'file':Path(__file__).resolve().relative_to(root).as_posix(),'bytes':len(Path(__file__).read_bytes()),'sha256':SOURCE_SHA256}])
+  self.implementation_sources.extend([{'file':Path(__file__).with_name('readable_ledger.py').resolve().relative_to(root).as_posix(),'bytes':len(Path(__file__).with_name('readable_ledger.py').read_bytes()),'sha256':sha256(Path(__file__).with_name('readable_ledger.py').read_bytes()).hexdigest()},{'file':Path(domains.__file__).resolve().relative_to(root).as_posix(),'bytes':len(Path(domains.__file__).read_bytes()),'sha256':sha256(Path(domains.__file__).read_bytes()).hexdigest()},{'file':Path(__file__).resolve().relative_to(root).as_posix(),'bytes':len(Path(__file__).read_bytes()),'sha256':SOURCE_SHA256}])
 
  def _envelope(self,payload):
   answer=super()._envelope(payload)
