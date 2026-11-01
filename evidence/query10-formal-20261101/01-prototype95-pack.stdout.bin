@@ -1,0 +1,3311 @@
+{
+  "configuration": {
+    "scope": {
+      "platform": "android",
+      "package": "org.longs.cardgame.google",
+      "release": "0.43.3",
+      "version_code": "102",
+      "server": null,
+      "hot_update_included": false
+    },
+    "manifest": {
+      "manifest": "evidence/client-resources/game-google-0.43.3/manifest.json",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "evidence/native-mechanics-0433-20261031.json": {
+        "bytes": 120100,
+        "sha256": "92476f61d034f326534e3435e12daa63262f8da7574735ededd2e5f31aff94fb"
+      },
+      "evidence/native-skill-order-0433-20261031.json": {
+        "bytes": 10593,
+        "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+      }
+    }
+  },
+  "query_bindings": {
+    "file": "models/native-query-bindings-20261101-v1.json",
+    "bytes": 867,
+    "sha256": "87e6ba54962d763b603cecb861b26b3a41a64def925cbba6e8371c6801cd86ea"
+  },
+  "result": {
+    "status": "accepted_readable",
+    "prototype": 95,
+    "acceptance_unit": "exact_selected_definition_family_per_manifest",
+    "scope": {
+      "status": "accepted_manifest_definition_scope",
+      "prototype": 95,
+      "manifest": {
+        "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+        "bytes": 19777,
+        "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+      },
+      "configuration_manifest": {
+        "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+        "bytes": 19777,
+        "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+      },
+      "native_ELF_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+      "selected_skill_count": 22,
+      "selected_skill_ids": [
+        212,
+        213,
+        214,
+        215,
+        216,
+        397,
+        1079,
+        1142,
+        2202,
+        2267,
+        2523,
+        3191,
+        3192,
+        3193,
+        3194,
+        3195,
+        3374,
+        3375,
+        3376,
+        3377,
+        3510,
+        6763
+      ],
+      "family_index_union_count": 22,
+      "server_equivalence_verified": false,
+      "effective_runtime_skill_vector_verified": false,
+      "ledger_checked": true
+    },
+    "source": {
+      "file": "models/prototype95-readable-spec-0433-v1.json",
+      "bytes": 117531,
+      "sha256": "1325f861c6ebc863e935a655c7b1a118c1c4e87eec5eee36e8713b15eb998f4b"
+    },
+    "independent_review": {
+      "file": "evidence/native-prototype95-full-selected-review-20261101.json",
+      "bytes": 13672,
+      "sha256": "f2487ff6cc587bc20c1e96512e521cf0bdad806110c43b6b9f7d6432fec14178"
+    },
+    "source_policy_evidence": {
+      "file": "evidence/native-prototype95-portable-source-graph-20261101.json",
+      "bytes": 111925,
+      "sha256": "afbc02d3222990e2cd2598c9c8464369af1d12a04d1c65322e92bb3c193e9fd6"
+    },
+    "specification": {
+      "schema_version": "1.0",
+      "kind": "Prototype95_complete_readable_accepted_two_manifest_selected_scope",
+      "prototype": 95,
+      "spec_status": "accepted_complete_selected_scope_by_independent_twelve_criteria_review",
+      "full_spec_accepted": true,
+      "scope": {
+        "native_ELF_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+        "manifests": [
+          {
+            "profile": "packaged",
+            "manifest": {
+              "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+              "bytes": 19777,
+              "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+            },
+            "selected_skill_ids": [
+              212,
+              213,
+              214,
+              215,
+              216,
+              397,
+              1079,
+              1142,
+              2202,
+              2267,
+              2523,
+              3191,
+              3192,
+              3193,
+              3194,
+              3195,
+              3374,
+              3375,
+              3376,
+              3377,
+              3510,
+              6763
+            ],
+            "selected_count": 22,
+            "raw_selected_rows_unchanged": [
+              {
+                "id": "212",
+                "attributes": {
+                  "ID": "212",
+                  "Name": "傲剑1",
+                  "Description": "[ {cg color='073213012'}主动{/cg} ]袁绍专属技，忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}80%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "傲剑",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "80"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[212]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "80",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "213",
+                "attributes": {
+                  "ID": "213",
+                  "Name": "傲剑2",
+                  "Description": "[ {cg color='073213012'}主动{/cg} ]袁绍专属技，忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}90%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "傲剑",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "90"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[213]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "90",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "214",
+                "attributes": {
+                  "ID": "214",
+                  "Name": "傲剑3",
+                  "Description": "[ {cg color='073213012'}主动{/cg} ]袁绍专属技，忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}100%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "傲剑",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[214]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "100",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "215",
+                "attributes": {
+                  "ID": "215",
+                  "Name": "傲剑4",
+                  "Description": "[ {cg color='073213012'}主动{/cg} ]袁绍专属技，忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}110%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "傲剑",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "110"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[215]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "110",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "216",
+                "attributes": {
+                  "ID": "216",
+                  "Name": "傲剑5",
+                  "Description": "[ {cg color='073213012'}主动{/cg} ]袁绍专属技，忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}120%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "傲剑",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "120"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[216]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "120",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "397",
+                "attributes": {
+                  "ID": "397",
+                  "Name": "剑心",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}40%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "剑心",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[397]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "40",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "1079",
+                "attributes": {
+                  "ID": "1079",
+                  "Name": "剑心",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}40%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "剑心",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[1079]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "40",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "1142",
+                "attributes": {
+                  "ID": "1142",
+                  "Name": "",
+                  "Description": "",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[1142]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "0",
+                  "param2": "0"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": true,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "2202",
+                "attributes": {
+                  "ID": "2202",
+                  "Name": "剑心",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}40%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "剑心",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[2777]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "40",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "2267",
+                "attributes": {
+                  "ID": "2267",
+                  "Name": "剑魂!",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}100%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "剑魂!",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[2842]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "100",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "2523",
+                "attributes": {
+                  "ID": "2523",
+                  "Name": "剑心",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}100%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "剑心",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[2898]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "100",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3191",
+                "attributes": {
+                  "ID": "3191",
+                  "Name": "凰哕1",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}20%{/cg}；自身生命上限提高{cg color='253237012'}70%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "凰哕",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "20"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3056]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "20",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3192",
+                "attributes": {
+                  "ID": "3192",
+                  "Name": "凰哕2",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}40%{/cg}；自身生命上限提高{cg color='253237012'}90%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "凰哕",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3057]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "40",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3193",
+                "attributes": {
+                  "ID": "3193",
+                  "Name": "凰哕3",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}60%{/cg}；自身生命上限提高{cg color='253237012'}110%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "凰哕",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "60"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3058]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "60",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3194",
+                "attributes": {
+                  "ID": "3194",
+                  "Name": "凰哕4",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}80%{/cg}；自身生命上限提高{cg color='253237012'}130%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "凰哕",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "80"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3059]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "80",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3195",
+                "attributes": {
+                  "ID": "3195",
+                  "Name": "凰哕5",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}100%{/cg}；自身生命上限提高{cg color='253237012'}150%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "凰哕",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3060]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "100",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3374",
+                "attributes": {
+                  "ID": "3374",
+                  "Name": "斩马1",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}10%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "斩马",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "10"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3239]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "10",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3375",
+                "attributes": {
+                  "ID": "3375",
+                  "Name": "斩马2",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}20%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "斩马",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "20"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3240]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "20",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3376",
+                "attributes": {
+                  "ID": "3376",
+                  "Name": "斩马3",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}40%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "斩马",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3241]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "40",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3377",
+                "attributes": {
+                  "ID": "3377",
+                  "Name": "斩马4",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}60%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "斩马",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "60"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3242]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "60",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3510",
+                "attributes": {
+                  "ID": "3510",
+                  "Name": "",
+                  "Description": "",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3375]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "40",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": true,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "6763",
+                "attributes": {
+                  "ID": "6763",
+                  "Name": "剑魂",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}100%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "剑魂",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[4165]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "100",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              }
+            ]
+          },
+          {
+            "profile": "cache",
+            "manifest": {
+              "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+              "bytes": 31908,
+              "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+            },
+            "selected_skill_ids": [
+              212,
+              213,
+              214,
+              215,
+              216,
+              397,
+              1079,
+              1142,
+              2202,
+              2267,
+              2523,
+              3191,
+              3192,
+              3193,
+              3194,
+              3195,
+              3374,
+              3375,
+              3376,
+              3377,
+              3510,
+              6763
+            ],
+            "selected_count": 22,
+            "raw_selected_rows_unchanged": [
+              {
+                "id": "212",
+                "attributes": {
+                  "ID": "212",
+                  "Name": "傲剑1",
+                  "Description": "[ {cg color='073213012'}主动{/cg} ]袁绍专属技，忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}80%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "傲剑",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "80"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[212]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "80",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "213",
+                "attributes": {
+                  "ID": "213",
+                  "Name": "傲剑2",
+                  "Description": "[ {cg color='073213012'}主动{/cg} ]袁绍专属技，忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}90%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "傲剑",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "90"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[213]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "90",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "214",
+                "attributes": {
+                  "ID": "214",
+                  "Name": "傲剑3",
+                  "Description": "[ {cg color='073213012'}主动{/cg} ]袁绍专属技，忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}100%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "傲剑",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[214]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "100",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "215",
+                "attributes": {
+                  "ID": "215",
+                  "Name": "傲剑4",
+                  "Description": "[ {cg color='073213012'}主动{/cg} ]袁绍专属技，忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}110%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "傲剑",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "110"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[215]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "110",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "216",
+                "attributes": {
+                  "ID": "216",
+                  "Name": "傲剑5",
+                  "Description": "[ {cg color='073213012'}主动{/cg} ]袁绍专属技，忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}120%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "傲剑",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "120"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[216]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "120",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "397",
+                "attributes": {
+                  "ID": "397",
+                  "Name": "剑心",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}40%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "剑心",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[397]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "40",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "1079",
+                "attributes": {
+                  "ID": "1079",
+                  "Name": "剑心",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}40%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "剑心",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[1079]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "40",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "1142",
+                "attributes": {
+                  "ID": "1142",
+                  "Name": "",
+                  "Description": "",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[1142]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "0",
+                  "param2": "0"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": true,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "2202",
+                "attributes": {
+                  "ID": "2202",
+                  "Name": "剑心",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}40%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "剑心",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[2777]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "40",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "2267",
+                "attributes": {
+                  "ID": "2267",
+                  "Name": "剑魂!",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}100%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "剑魂!",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[2842]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "100",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "2523",
+                "attributes": {
+                  "ID": "2523",
+                  "Name": "剑心",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}100%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "剑心",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[2904]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "100",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3191",
+                "attributes": {
+                  "ID": "3191",
+                  "Name": "凰哕1",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}20%{/cg}；自身生命上限提高{cg color='253237012'}70%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "凰哕",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "20"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3062]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "20",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3192",
+                "attributes": {
+                  "ID": "3192",
+                  "Name": "凰哕2",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}40%{/cg}；自身生命上限提高{cg color='253237012'}90%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "凰哕",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3063]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "40",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3193",
+                "attributes": {
+                  "ID": "3193",
+                  "Name": "凰哕3",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}60%{/cg}；自身生命上限提高{cg color='253237012'}110%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "凰哕",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "60"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3064]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "60",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3194",
+                "attributes": {
+                  "ID": "3194",
+                  "Name": "凰哕4",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}80%{/cg}；自身生命上限提高{cg color='253237012'}130%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "凰哕",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "80"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3065]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "80",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3195",
+                "attributes": {
+                  "ID": "3195",
+                  "Name": "凰哕5",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}100%{/cg}；自身生命上限提高{cg color='253237012'}150%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "凰哕",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3066]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "100",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3374",
+                "attributes": {
+                  "ID": "3374",
+                  "Name": "斩马1",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}10%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "斩马",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "10"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3245]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "10",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3375",
+                "attributes": {
+                  "ID": "3375",
+                  "Name": "斩马2",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}20%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "斩马",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "20"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3246]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "20",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3376",
+                "attributes": {
+                  "ID": "3376",
+                  "Name": "斩马3",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}40%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "斩马",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3247]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "40",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3377",
+                "attributes": {
+                  "ID": "3377",
+                  "Name": "斩马4",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}60%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "斩马",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "60"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3248]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "60",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "3510",
+                "attributes": {
+                  "ID": "3510",
+                  "Name": "",
+                  "Description": "",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[3381]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "40",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": true,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              },
+              {
+                "id": "6763",
+                "attributes": {
+                  "ID": "6763",
+                  "Name": "剑魂",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}100%{/cg}",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "剑魂",
+                  "Prototype": "95"
+                },
+                "children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ],
+                "source": {
+                  "member": "assets/config/CardSkill.xml",
+                  "node_path": "/SkillRoot[1]/Skill[4208]"
+                },
+                "prototype": "95",
+                "params": {
+                  "param1": "100",
+                  "param2": "1"
+                },
+                "native_binding": {
+                  "status": "native_constructor_identified",
+                  "scope": "packaged_not_live",
+                  "class": "ActiveSkillAttackIgnoreShieldEx",
+                  "family": "active_class",
+                  "priority": 0,
+                  "constructor_address": "0x9f59a8",
+                  "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+                  "source_id": "evidence:native-mechanics-google-0433-20261031"
+                },
+                "hidden_text_fields": false,
+                "execution": {
+                  "status": "uncompiled",
+                  "effect": null,
+                  "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+                },
+                "priority": 0
+              }
+            ]
+          }
+        ],
+        "source_counts": {
+          "primary_whole_functions": 34,
+          "inherited_D2_supplement": 1,
+          "original77_supplement": 1,
+          "primary_anchors": 12,
+          "primary_typed_BL_PLT_GOT": 6
+        }
+      },
+      "definition_domain": {
+        "ordered_pair_literals": [
+          [
+            0,
+            0
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            80,
+            1
+          ],
+          [
+            90,
+            1
+          ],
+          [
+            100,
+            1
+          ],
+          [
+            110,
+            1
+          ],
+          [
+            120,
+            1
+          ]
+        ],
+        "all_three_conditions_blank": true,
+        "all22_values_equal_between_profiles": true,
+        "typed_Card_references_per_profile": 48,
+        "typed_Skin_references_per_profile": 0,
+        "Ins_registry_only": [
+          2202,
+          2267
+        ],
+        "Rune_registry_only": [
+          6763
+        ]
+      },
+      "algorithm": {
+        "ctor": {
+          "va": "0x9f59a8",
+          "owner_Card21_22": "unconditional uint16 0x0101 before late config binding",
+          "skill_flags": {
+            "priority": 0,
+            "counter": 99999,
+            "magic": false,
+            "Summon": false,
+            "copy_eligible": true
+          }
+        },
+        "ordinary_caller": {
+          "exec_call": "0x9dbf8c",
+          "LR": "0x9dbf90",
+          "nonmagic_shared_gates": "a4(non77), NoPassive8 positive, b1; NoMagic4 does not guard this branch",
+          "NoAttack_own95_check": false,
+          "actual_order": "Card.getSkills source vector then original native priority sort; saved actual post-sort order governs execution."
+        },
+        "exec": {
+          "va": "0x9f5a00",
+          "required_params": 2,
+          "target": "owner current opposite Card",
+          "qualifier": "Any raw target skill Prototype in200/203/206/207; no enabled/status/condition check here",
+          "sequence": [
+            "nonnull config/owner and params",
+            "findOppositeCard",
+            "raw target getSkills exact order",
+            "fourProto presence",
+            "checkSkillCondition",
+            "playNameEffect",
+            "currentAT percentage or flat",
+            "addAttackBonusOneTurn(owner)"
+          ],
+          "p2_one": "SCVTF/FDIVf32/FMULf32/FCVTZS signed32 toward0",
+          "p2_other_selected_only": "Skill1142 flat0",
+          "local_rng_calls": 0
+        },
+        "temporary_add": "Native32bit add/wrap then signed total>=0 store else temp=-permanent; exact shared primitive source included.",
+        "expiry": "Card80 temp phase2 clear only if actually reached; owner21/22 flags separate from Skill reset and temp.",
+        "copy": "65 source-unreachable magicfalse; genuine missingp4 346->2886/100 rebuild can make fresh owner/new95, not wholeCard14 inheritance.",
+        "shield": "Owner flags affect203/200/206/207 consumers; native shield+a8 prefix remains separately consumed beforetype2.",
+        "effects_UI_boundary": "Qualified exec allocates its original effect/name path. Existing fixed cases completed with original host dependency policy; no fake effect or omitted callback. Does not prove rendered Cocos UI."
+      },
+      "existing_native_reuse": {
+        "inventory": {
+          "file": "outputs/prototype95-existing-native-inventory-peer-20261101/existing-native-inventory001.public.json",
+          "bytes": 53539,
+          "sha256": "90ca0027783b10c94b7644de536c5482de01cc3309ff8d321f45d1a55a3d01c8"
+        },
+        "cache_autonomous_battles": 6,
+        "95_exec_entry_counts": 16,
+        "effect_positive_oracle": false,
+        "dedicated_LR": false,
+        "guide_Card56_secondary_route_not_closed": true
+      },
+      "criteria": {
+        "version_and_selected_ID_scope": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "Two exact manifests/ELF; complete22 rows each, raw attrs/ordered children retained. Per-row source contraction distinguishes direct observations from shared-source operands.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "依兩份固定manifest真XML重取95全集各22；完整attrs、有序param1/2、空Condition/ConditionStar/Summon與node_path逐項相等，覆蓋表和spec原rows也相等。兩版48張Card記錄／207個群內出現位置、Ins2202/2267、Rune6763、Skin0另完整掃回，不把registry當持有／裝備合法。第三manifest不繼承。",
+            "remaining": []
+          }
+        },
+        "constructor_and_initialization": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "All original skills survive native priority sorting; original Card14 parsed or explicit six-field makeInfo read back.14 C1/factory returns across main cases show owner21/22=1, independent from helper/bonus.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "完整C1 9f59a8/88B、factory晚綁config、Card.getSkills/initSkills皆經ELF/dynsym核。Ctor在讀配置之前寫owner21/22半字0x0101，priority0/counter99999/magicfalse與Skill enable分開。主格14次C1保存flags11與新old owner關係，22份原Card14來源解析或明示六欄makeInfo回查、原技能經真正priority排序後保留；未把constructor存在當成exec通過。",
+            "remaining": []
+          }
+        },
+        "trigger_and_queue_order": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "34 actual ordinary windows have LR9dbf90 and complete returns. Qualified path shows opposite->condition->name->getAttack(optional)->add; no queued95 replacement or direct effect API.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "真正普通虛擬call9dbf8c／LR9dbf90的主格34個95 enter/return已逐saved事件核；qualified22按對位→raw四類資格→Condition helper→技能名／原效果→getAttack(百分比)→addBonus，unqualified12在helper前退。共同a4、NoPassive8及b1是dispatcher前置，NoMagic只在magic分支；原技能未刪、沒有直接exec取代自然caller。真346/100鏈由完整來源與原LR/state見證分層，不冒逐PC trace。",
+            "remaining": []
+          }
+        },
+        "conditions_and_ConditionStar": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "All selected fields blank.22 qualified local windows call genuine helper, return true and reset counter0;12 unqualified local windows do not call helper/name/add. Shared nonselected conditions are not invented.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "22列三條件欄均真空，故本selected域無未閉合的非空分支。成功窗口仍呼原helper真回true／counter0，未合格對位不呼helper／name／add；Card21/22旗標與Skill21的ConditionStar是不同物件。沒有把描述或原配置空欄補成條件。",
+            "remaining": []
+          }
+        },
+        "targets_and_source_identity": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "Raw opposite vector presence of200/203/206/207 is checked; native212 vs4 qualifies, same212 vs220 does not.95 receives no own target selector/RNG parameter.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "完整findOppositeCard及exec raw vector循環證當前對位為唯一資格來源；200..207的0xc9 mask精確為200/203/206/207，不依對手enable/status判定。原Card4具資格和Card220不具資格的真caller對照成立。owner/donor/caster/新Card與Skill alias在原raw分開，UID0或同CardID不合併實例；空對位／空vector由完整早退源縮約，不要求額外捏輸入。",
+            "remaining": []
+          }
+        },
+        "all_selected_params_and_numeric_policy": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "Selected0 flat branch actual1142 yields0 with all original842/77 retained; percentage80/120/40 direct, all other exact p1 literals source-equivalent. Actual getter3355404->add4026485 and7381889->2952755; original signed32 temp clamp source retained.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "完整exec沒有SkillID/p1 literal分支，22列只涵蓋21個p2=1百分比與1142[0,0]平坦零；p1十literal逐XML保留，其餘可由同源數值操作縮約，非只靠factory。原SCVTF/FDIVf32/FMULf32/FCVTZS明確，saved3355404×120%→4026485，後續7381889×40%→2952755獨立f32重算；整數比例會錯一。addBonus原W addwrap及永久+temp signed負值下限0已源核；不泛化任意overflow/NaN/player合法值。",
+            "remaining": []
+          }
+        },
+        "duration_expiry_reentry_and_stacking": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "Observed phase2 zero stores; actual216 then2202 share original currentAT without intermediate clear. Original API die/revive preserves same skill instance and later qualified exec; not natural lethal. Fresh100 creates distinct owner/95; no new-owner95 effect claim.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "同一原動作216先於2202，第二getter含前次temp，保存無中間clear；phase2 temp80清零見證與完整cleanup源相符。原die/revive API在temp0後同Card／同212實例重入、後續qualified再exec，明示非自然死亡producer。reset/移除/D2精確來源將counter、temp與owner flags分開；D2是PrototypeSkill40B只釋自身buffer，沒有ownerflag撤回。本族無獨立可驅散狀態。真100新owner95出生已見，後來只有unqualified95，不外推新ownerqualifiedbonus。",
+            "remaining": []
+          }
+        },
+        "resistance_bypass_dispel_and_cross_effects": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "Positive NoPassive8 blocks ordinary95 exec while ctor flags remain1. Positive NoMagic4 allows true nonmagic95. Exact95/334 same owner flags and accepted203/206/207 plus200 source consumers reused; +a8 shield prefix remains. No separate dispellable95 affliction invented.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "正NoPassive8會阻普通95 exec但不撤Ctor flags；正NoMagic4仍允非magic95，均真API狀態控制／真caller見證。旗標21/22和已接受334同源，既有203/200/206/207 consumer與正a8 shield-prefix契約可依精確來源重用，不能把95百分比資格或盾池bypass混進334。65真selector要求magic，而95 magicfalse，故該copy不可達；真100重建與普通復活分開。未造不存在的95 affliction或全遊戲抗性笛卡兒積。",
+            "remaining": []
+          }
+        },
+        "randomness_and_candidate_order": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "No95 own random calls in source; every34 local entry/return RNG position equal. Full tape can advance from coexisting skills. Native priority order is saved, not sorted by assembler.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "95完整本體無自己的RNG調用，34個局部窗口位置enter/return相等；其他原技能可在全trace耗tape，未把整場RNG宣稱不動。對位及raw vector先後按原函數，原Card源順序後仍由真正priority排序，所有原技能multiset保留；不自行按ID排列或以tape挑命中。",
+            "remaining": []
+          }
+        },
+        "native_differential_branch_cases": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "Ten registered main ends, same5 fixtures per exact profile; no old guide/C334/203 controls rerun. Source shrink covers22 selected rows, without treating factory as effect coverage.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "兩版各5個固定主格，合10main全終局，含自然212 qualified/unqualified、正NoPassive gate、原1142零、216/2202 f32與NoMagic、同instance死復及真346→2886/100新owner出生。直接效果涵蓋四ID及全部兩種selected p2控制分支；其餘p1按完整無分支源縮約。原舊6場16入口缺qualified/LR證據只沿舊scope重用，不冒新positive。001/002被阻先驗和sourcefirst838誤推、host maxconcurrency誤期待均保留。",
+            "remaining": []
+          }
+        },
+        "complete_battle_and_checkpoint_regression": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "All ten main end with full trace/terminal; two additional saved complete CP results structurally exact and raw gzip bytes exact. Raw precedes oracle; summaries check deadline after serialization.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "已獨立逐saved主raw-before-oracle／candidate／完整trace／terminal及原pure oracle核10main，不只信summary。另兩完整CP first/second/main全結構相等且gzip raw bytes相等，主格34windows/22adds/14ctors不加CP；CP另4/4/4，實際12ends合38/26/18。原180s從每格初始化開始後含main/CP/oracle/serialization，冷8表config另計；root全profile41.25/41.61s，原deadline晚接受check在source，不假OS硬即時。無此次VM重跑。",
+            "remaining": []
+          }
+        },
+        "independent_full_scope_review": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "Pending an independent 12-criterion full-selected verdict; this author candidate remains fullFalse/+0. Source readiness peers are not full acceptance.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "本審核者不是95作者，先完成真正saved raw/CP獨立審，再逐ELF36完整函數／13anchors／6BL-PLT-GOT／4vtableRELA和兩版原XML、126原refs及12項可讀語義審核。判定此精確selected22/22域完整，非僅來源READY或factory計數；允許後繼接受派生+1，但不修改原pending004或正式底帳，不升整體C/A-H、server/live或29Unknown。",
+            "remaining": []
+          }
+        }
+      },
+      "acceptance": {
+        "full_selected_family_accepted": true,
+        "full_family_numerator_increment": 1,
+        "criteria_count": 12,
+        "independent_full_scope_review": {
+          "file": "outputs/prototype95-full-runtime-peer-20261101/independent-full-selected001.public.json",
+          "bytes": 13672,
+          "sha256": "f2487ff6cc587bc20c1e96512e521cf0bdad806110c43b6b9f7d6432fec14178"
+        },
+        "author_cannot_self_accept": true,
+        "acceptance_authority": "Exact independent peer f248 on pending004; this metadata is a derivative, never a rewrite of that subject."
+      },
+      "human": {
+        "file": "outputs/prototype95-readable-spec-20261101/accepted005/readable005.md",
+        "bytes": 11456,
+        "sha256": "4d1467cdf23817318188c5b502ff9d1392527863c4f4b26e56fdc77bc1daa0c9"
+      },
+      "prereg_proposal": {
+        "file": "outputs/prototype95-readable-spec-20261101/prereg-proposal001.public.json",
+        "bytes": 12001,
+        "sha256": "2d2bfbd451194d71a056cc2db481775d30d52fdf1ce0ff3166507f99bee98162"
+      },
+      "unknowns": [
+        "Dynamic D0/D2 not newly hooked; exact inherited D2 source and full reset/remove/reentry source contraction are declared, not new destructor observations.",
+        "New95 owner is observed at birth from genuine346->2886/100; this case does not assert its later qualified attack bonus.",
+        "Actual player ownership/equipment legality, server/live equivalence, rendered effects, third manifests and unselected params/conditions remain outside this spec.",
+        "No arbitrary overflow/NaN/Inf player-input claims. Selected parameters are finite signed literals; tested arithmetic states and original signed32/f32 instructions are explicit.",
+        "Initial nonempty extra skills remain blocked; no iterator or flags workaround. Unbound possession remains Unknown.",
+        "Full-selected acceptance is exactly these two manifests/ELF; formal/current/query publication is separate and not performed here."
+      ],
+      "source_refs": [
+        {
+          "file": "outputs/prototype95-readable-spec-20261101/selected-source001.public.json",
+          "bytes": 1448936,
+          "sha256": "aad1b2b35796c1fd4ab792c24594a727d7987e14847a7e5e7cd9408460164af2"
+        },
+        {
+          "file": "outputs/prototype95-readable-spec-20261101/native-source001.public.json",
+          "bytes": 57554,
+          "sha256": "7d16f4bf01cb726cf21382feb5aa59b8c9c52333cc5111db9c4ff448573a0e60"
+        },
+        {
+          "file": "outputs/prototype95-readable-spec-20261101/native-lifecycle-supplement002.public.json",
+          "bytes": 5458,
+          "sha256": "8fc7489ac6a430954975c5fcd2bcd8098761af9c4b0e0e6d1d9b542d1802305c"
+        },
+        {
+          "file": "outputs/prototype95-readable-spec-20261101/numeric-definition001.public.json",
+          "bytes": 1134,
+          "sha256": "9b804f3eeaf0560e7666ef41db60417a3cf786efb4ef8193771fd792afdf3412"
+        },
+        {
+          "file": "outputs/prototype95-existing-native-inventory-peer-20261101/existing-native-inventory001.public.json",
+          "bytes": 53539,
+          "sha256": "90ca0027783b10c94b7644de536c5482de01cc3309ff8d321f45d1a55a3d01c8"
+        },
+        {
+          "file": "outputs/prototype95-existing-native-inventory-peer-20261101/D2-source002.public.json",
+          "bytes": 5411,
+          "sha256": "b8ba75836f7805221e29318e4ff595e70e85e4d4f69f2ac6557dd30f5fd0ca0b"
+        },
+        {
+          "file": "evidence/native-guide-runtime-check-20261031.json",
+          "bytes": 191652,
+          "sha256": "794d10c2fa643dc0b3bfe73b3acceba5d0a2d8f3b7e54e109ce61c033c833f16"
+        },
+        {
+          "file": "models/prototype40-readable-spec-0433-v1.json",
+          "bytes": 448150,
+          "sha256": "6b0f190cb47a939dec8bf7acf58e0be251bac7e8b7b593e44f040eb334f6a9d8"
+        },
+        {
+          "file": "outputs/prototype203-readable-spec-20261101/accepted011/spec011.public.json",
+          "bytes": 204914,
+          "sha256": "6be9306caa02bbcbc2e1da08c014fa4eb0a06ce96093cfdaa0ea87d23c606265"
+        },
+        {
+          "file": "models/prototype206-readable-spec-0433-v1.json",
+          "bytes": 72368,
+          "sha256": "624f69336d31700ce145aa88c5b235dc2f5922487244ce43912fc8eaf1ad7746"
+        },
+        {
+          "file": "models/prototype207-readable-spec-0433-v1.json",
+          "bytes": 232182,
+          "sha256": "5a5c19512d815186fa9316c0c27c659ecc6282b1ca2d7df99fd38d9c4c57c70c"
+        },
+        {
+          "file": "models/prototype334-readable-spec-0433-v1.json",
+          "bytes": 92797,
+          "sha256": "7b96bbd736f3b9694ec45da0463baee7021d5ff7794166b576e63f60867a0f82"
+        },
+        {
+          "file": "outputs/prototype334-readable-spec-20261101/continuation005/source-routes005.public.json",
+          "bytes": 131442,
+          "sha256": "bc60863b0aa1c61bb3e1b9dd604b6341f244b54964f515673e47b164dbdb978e"
+        },
+        {
+          "file": "evidence/native-prototype334-full-selected-review-20261101.json",
+          "bytes": 10125,
+          "sha256": "c58ece3b5542cf5218c7e03ca25b8e98de5871050d82fab28dae60380e0dc5a2"
+        },
+        {
+          "file": "outputs/prototype95-readable-spec-20261101/native-lifecycle-supplement002.public.json",
+          "bytes": 5458,
+          "sha256": "8fc7489ac6a430954975c5fcd2bcd8098761af9c4b0e0e6d1d9b542d1802305c"
+        },
+        {
+          "file": "outputs/prototype95-readable-spec-20261101/execution002/observer-source001.public.json",
+          "bytes": 29683,
+          "sha256": "11433d40d8a9626c46a8fdc7091e1eaba7010a5e3c5ac268980e971aa94c3ecf"
+        },
+        {
+          "file": "outputs/prototype95-existing-native-inventory-peer-20261101/source-plan003.public.json",
+          "bytes": 29283,
+          "sha256": "498474acc326df787c29d205144fc5b43bac1911acfbfc297785bc0907ef80f4"
+        },
+        {
+          "file": "outputs/prototype95-readable-spec-20261101/full-candidate004/saved-case-matrix004.public.json",
+          "bytes": 136556,
+          "sha256": "1bc0895281783a014f885bc919ee5084520c60c2bf715c549e389c5330d9a5c6"
+        },
+        {
+          "file": "outputs/prototype95-readable-spec-20261101/full-candidate004/saved-window-checks004.public.json",
+          "bytes": 355044,
+          "sha256": "cfa31bce129f9baaaa2b7baaf6fdf5b6b9146920e2991b572828dc5ab9f49a4e"
+        },
+        {
+          "file": "outputs/prototype95-readable-spec-20261101/full-candidate004/selected-definition-coverage004.public.json",
+          "bytes": 111549,
+          "sha256": "fd50f25d864744782eec15ceec4267ee9c14de8dfc0ebdf86277976003a84561"
+        },
+        {
+          "file": "outputs/prototype95-readable-spec-20261101/full-candidate004/source-epochs004.public.json",
+          "bytes": 5427,
+          "sha256": "e036b92fd5dff901d8ca79bffea3e0cf041bb9744262dc5b3816e3bb37fde7b4"
+        },
+        {
+          "file": "outputs/prototype95-readable-spec-20261101/execution002/root-native-packaged001/summary.public.json",
+          "bytes": 3252,
+          "sha256": "cef99860d6797f0bd3ca839009256ed07ed0283bdc510342083b382873870ac0"
+        },
+        {
+          "file": "outputs/prototype95-root-execution-20261101/packaged-actual001.public.json",
+          "bytes": 1094,
+          "sha256": "e01298c26a5d69918990d28d2aea73292af02da67bd3b7ac8154443dfa753531"
+        },
+        {
+          "file": "outputs/prototype95-root-execution-20261101/packaged-authorization001.public.json",
+          "bytes": 6380,
+          "sha256": "45f659b73d97b8906128eb9ae2d39cbdd3090056d8d5d2761a5c35b001279773"
+        },
+        {
+          "file": "outputs/prototype95-readable-spec-20261101/execution002/root-native-cache001/summary.public.json",
+          "bytes": 3201,
+          "sha256": "eead4957e4d796ab3a63aeb4e32d76b6fbe30dae53e951d4ae54b1e080065d44"
+        },
+        {
+          "file": "outputs/prototype95-root-execution-20261101/cache-actual001.public.json",
+          "bytes": 1094,
+          "sha256": "be91c1aae9709e5c474e31e3e896252330499c7983102280623feb284ccc5b1b"
+        },
+        {
+          "file": "outputs/prototype95-root-execution-20261101/cache-authorization001.public.json",
+          "bytes": 6377,
+          "sha256": "487be27e43dca5d7328ad9102f1f9a55f251f4eab37b1f1826c608354d20a62b"
+        }
+      ],
+      "new_native_VM_UI_ADB_Git_formal": {
+        "assembler": 0,
+        "root_saved_native_ends_this_batch": 12,
+        "new_UI_ADB_Git_formal": 0
+      },
+      "native_observation_summary": {
+        "profiles": 2,
+        "preregistered_main_native_ends": 10,
+        "additional_whole_CP_native_ends": 2,
+        "new_native_ends_in_this_root_batch": 12,
+        "posthoc_changed_native_oracles": 0,
+        "95_true_ordinary_windows_main_only": 34,
+        "qualified_add_windows_main_only": 22,
+        "event_counts_main_only": {
+          "factory95_enter": 14,
+          "ctor95_enter": 14,
+          "ctor95_return": 14,
+          "factory95_return": 14,
+          "onGotoField": 18,
+          "temp_clear_enter": 82,
+          "95_nonmagic_gate": 36,
+          "95_enter": 34,
+          "95_opposite": 34,
+          "95_condition": 22,
+          "95_name_call": 22,
+          "95_getAttack_W0": 16,
+          "95_add_enter": 22,
+          "95_add_return": 22,
+          "95_return": 34,
+          "temp_zero_store": 20,
+          "dieCard_enter": 14,
+          "100_enter": 2,
+          "100_missing_p4_donor": 2,
+          "100_child": 2,
+          "100_return": 2,
+          "onGotoFieldWithoutSummon": 2
+        },
+        "CP_observations_not_added_to_main_event_totals": true
+      },
+      "native_matrix": {
+        "file": "outputs/prototype95-readable-spec-20261101/full-candidate004/saved-case-matrix004.public.json",
+        "bytes": 136556,
+        "sha256": "1bc0895281783a014f885bc919ee5084520c60c2bf715c549e389c5330d9a5c6"
+      },
+      "saved_local_checks": {
+        "file": "outputs/prototype95-readable-spec-20261101/full-candidate004/saved-window-checks004.public.json",
+        "bytes": 355044,
+        "sha256": "cfa31bce129f9baaaa2b7baaf6fdf5b6b9146920e2991b572828dc5ab9f49a4e"
+      },
+      "selected_definition_coverage": {
+        "file": "outputs/prototype95-readable-spec-20261101/full-candidate004/selected-definition-coverage004.public.json",
+        "bytes": 111549,
+        "sha256": "fd50f25d864744782eec15ceec4267ee9c14de8dfc0ebdf86277976003a84561"
+      },
+      "source_epochs": {
+        "file": "outputs/prototype95-readable-spec-20261101/full-candidate004/source-epochs004.public.json",
+        "bytes": 5427,
+        "sha256": "e036b92fd5dff901d8ca79bffea3e0cf041bb9744262dc5b3816e3bb37fde7b4"
+      },
+      "prereg_actual": {
+        "file": "outputs/prototype95-readable-spec-20261101/execution002/prereg003.public.json",
+        "bytes": 23624,
+        "sha256": "61858492240b81a37418065173ec9198f649ddfe12cd4fa46aea637c1d2ee884"
+      },
+      "prior_source_plan": {
+        "file": "outputs/prototype95-readable-spec-20261101/spec-source-plan001.public.json",
+        "bytes": 99262,
+        "sha256": "e9139913c43cae1ba0dedcd94960a171e6ffe71ac87edd4004815b8c7648881c"
+      },
+      "accepted_derivation": {
+        "prior_pending_spec": {
+          "file": "outputs/prototype95-readable-spec-20261101/full-candidate004/spec004.public.json",
+          "bytes": 107275,
+          "sha256": "7e0fe5b78fda3e4a3444e18f52e9d7b701df44cd108e575b9c3412712a1f98b8"
+        },
+        "peer_subject_spec_not_relabelled": {
+          "file": "outputs/prototype95-readable-spec-20261101/full-candidate004/spec004.public.json",
+          "bytes": 107275,
+          "sha256": "7e0fe5b78fda3e4a3444e18f52e9d7b701df44cd108e575b9c3412712a1f98b8"
+        },
+        "peer_subject_human_not_relabelled": {
+          "file": "outputs/prototype95-readable-spec-20261101/full-candidate004/readable004.md",
+          "bytes": 11217,
+          "sha256": "b0518f51abacd40aea6b52612d27620f1fef30d0cf760b2e8a0d9c2629ac775f"
+        },
+        "independent_peer": {
+          "file": "outputs/prototype95-full-runtime-peer-20261101/independent-full-selected001.public.json",
+          "bytes": 13672,
+          "sha256": "f2487ff6cc587bc20c1e96512e521cf0bdad806110c43b6b9f7d6432fec14178"
+        },
+        "pending_original_fullFalse_plus0_preserved": true,
+        "source_rows_scope_algorithm_matrix_and_native_values_unchanged": true,
+        "human_changes_explicit": [
+          {
+            "old": "**完整族仍待獨立12項審核，full=false、分子+0**",
+            "new": "**完整selected域已由真正獨立12項審核接受，派生full=true／+1；正式C9底帳尚未由本稿修改**"
+          },
+          {
+            "old": "兩版各48筆真正 Card 技能群引用",
+            "new": "兩版各48張Card記錄、207個選定技能群內出現位置"
+          },
+          {
+            "old": "CP事件不重複加進這些數字。",
+            "new": "另兩CP合計增加4個窗口／4次加值／4次C1；全部12end合計38／26／18，與主格口徑分開。"
+          },
+          {
+            "old": "本稿按既定12項逐條提供作者證據，申請獨立完整selected審核；未自行accepted。",
+            "new": "原004按既定12項提供的證據，已由獨立peer `f2487ff6…14178`完整接受此selected域；本稿只依真peer作outputs接受派生，正式提升與發布仍由root另處理。"
+          }
+        ],
+        "no_native_runs_or_query_or_formal_writes": true
+      },
+      "accepted_source_closure": {
+        "file": "outputs/prototype95-readable-spec-20261101/accepted005/source-closure005.public.json",
+        "bytes": 11316,
+        "sha256": "6718b0a8780d7ab3deda5718dbb6c495633ab3819f0a7414b018cf85aa2632a7"
+      },
+      "accepted_native_epochs": {
+        "file": "outputs/prototype95-readable-spec-20261101/accepted005/source-epochs005.public.json",
+        "bytes": 8109,
+        "sha256": "748871a0757ce5d81f9479a8745be4679af06f92d6947aaabce8e0505811292e"
+      },
+      "native_count_scope005": {
+        "main": 10,
+        "CP_additional": 2,
+        "main_only": {
+          "windows": 34,
+          "adds": 22,
+          "C1": 14
+        },
+        "CP_only": {
+          "windows": 4,
+          "adds": 4,
+          "C1": 4
+        },
+        "all_ends": {
+          "windows": 38,
+          "adds": 26,
+          "C1": 18
+        }
+      },
+      "typed_reference_precision005": {
+        "per_manifest_Card_records": 48,
+        "per_manifest_selected_group_occurrences": 207,
+        "prior004_48wording_not_rewritten": true
+      }
+    },
+    "applicable_selected_scope": {
+      "status": "accepted_manifest_definition_scope",
+      "prototype": 95,
+      "manifest": {
+        "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+        "bytes": 19777,
+        "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+      },
+      "configuration_manifest": {
+        "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+        "bytes": 19777,
+        "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+      },
+      "native_ELF_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+      "selected_skill_count": 22,
+      "selected_skill_ids": [
+        212,
+        213,
+        214,
+        215,
+        216,
+        397,
+        1079,
+        1142,
+        2202,
+        2267,
+        2523,
+        3191,
+        3192,
+        3193,
+        3194,
+        3195,
+        3374,
+        3375,
+        3376,
+        3377,
+        3510,
+        6763
+      ],
+      "family_index_union_count": 22,
+      "server_equivalence_verified": false,
+      "effective_runtime_skill_vector_verified": false,
+      "ledger_checked": true
+    },
+    "whole_game_verified": false,
+    "formal_rule_status_modified": false
+  },
+  "implementation_sources_at_import": [
+    {
+      "file": "src/sanguo/query_facade.py",
+      "bytes": 13547,
+      "sha256": "b73758464f609a66918eef0a26ca9919b4c12a5f69b5ea7e36278a491372c54d"
+    },
+    {
+      "file": "src/sanguo/native_evidence.py",
+      "bytes": 10232,
+      "sha256": "dfeda2ecbe2184b591ecfd31ebac99bb0dea490c7475575c5b2b4fc76b90a2dc"
+    },
+    {
+      "file": "src/sanguo/readable_query.py",
+      "bytes": 14574,
+      "sha256": "abea9d8726e94f7d7b9dc37e8dc59d5c3536ee79cd5d9ce669b16dea2d2be984"
+    },
+    {
+      "file": "src/sanguo/manifest_domains.py",
+      "bytes": 99357,
+      "sha256": "da8279d291fb299bb3273313cd2e553359a53b0b60a18f39ea1d0574b79bc3b2"
+    },
+    {
+      "file": "src/sanguo/manifest_readable_query.py",
+      "bytes": 12322,
+      "sha256": "d3b31b08dc94ed420a4f03b73903a2fba917a01ba84ef291ca2115b98bb322a6"
+    }
+  ],
+  "whole_game_verified": false,
+  "formal_status_modified": false,
+  "readable_extension_bindings": {
+    "file": "models/native-readable-query-bindings-20261101-v9.json",
+    "bytes": 12412,
+    "sha256": "03b1bb5a7169b1c296bd446fcc1b50b07e61e3d7e3355268bc329775c5fb6ea7"
+  },
+  "source_resolution": {
+    "base_query_bindings": {
+      "file": "models/native-query-bindings-20261101-v1.json",
+      "bytes": 867,
+      "sha256": "87e6ba54962d763b603cecb861b26b3a41a64def925cbba6e8371c6801cd86ea"
+    },
+    "acquisition_override": {
+      "file": "models/saturday-boss-acquisition-20261101-v8.json",
+      "bytes": 1119127,
+      "sha256": "6206354d931dea355858db9fce212add6c3144de8cf4f145ea8f5706594cf3fc"
+    },
+    "accepted_readable_family_count": 10,
+    "total_selected_families": 125,
+    "native_subclause_count_unchanged": 9,
+    "parent_accepted_readable_family_count": 3,
+    "readable_acceptance_ledger": {
+      "file": "models/prototype-readable-acceptance-20261101-v10.json",
+      "bytes": 1710583,
+      "sha256": "898aa80c3ff40c5cc6a6a6151fa3aa384722a49a064549a5df6c4feb2cb95d88"
+    },
+    "accepted_readable_SkillID_union_count": 306,
+    "applicable_accepted_readable_SkillID_count": 303,
+    "selection_policy": "exact manifest-specific selected rows; family index union is not a cross-version applicability claim"
+  },
+  "parent_readable_extension_bindings": {
+    "file": "models/native-readable-query-bindings-20261101-v2.json",
+    "bytes": 4523,
+    "sha256": "9ef9cfa86a320f30e4f516b71de830e848b9d54562056fa650d35e7a957a2022"
+  },
+  "observed_player_inputs_binding": {
+    "file": "models/observed-player-inputs-bindings-20261101-v5.json",
+    "bytes": 4371,
+    "sha256": "33d4c7b5b3886d7971c10ac95b129767c7982004e07438878b6bc92c2cda4f17"
+  },
+  "observed_player_inputs_implementation_sources": [
+    {
+      "file": "src/sanguo/manifest_domains.py",
+      "bytes": 99357,
+      "sha256": "da8279d291fb299bb3273313cd2e553359a53b0b60a18f39ea1d0574b79bc3b2"
+    },
+    {
+      "file": "src/sanguo/manifest_readable_query.py",
+      "bytes": 12322,
+      "sha256": "d3b31b08dc94ed420a4f03b73903a2fba917a01ba84ef291ca2115b98bb322a6"
+    },
+    {
+      "file": "src/sanguo/readable_query.py",
+      "bytes": 14574,
+      "sha256": "abea9d8726e94f7d7b9dc37e8dc59d5c3536ee79cd5d9ce669b16dea2d2be984"
+    },
+    {
+      "file": "src/sanguo/query_facade.py",
+      "bytes": 13547,
+      "sha256": "b73758464f609a66918eef0a26ca9919b4c12a5f69b5ea7e36278a491372c54d"
+    },
+    {
+      "file": "src/sanguo/native_evidence.py",
+      "bytes": 10232,
+      "sha256": "dfeda2ecbe2184b591ecfd31ebac99bb0dea490c7475575c5b2b4fc76b90a2dc"
+    },
+    {
+      "file": "src/sanguo/application_query.py",
+      "bytes": 2535,
+      "sha256": "405e63edbdad17135197ba9255817438d4c3bc5dc3b76cd079fcd5719d53b3bd"
+    },
+    {
+      "file": "src/sanguo/observed_player_inputs.py",
+      "bytes": 22944,
+      "sha256": "9f03fbfbeb515d3b2ad9dc04ea07ece6370f4fa2b7ba7bfb99730c784f36ac78"
+    }
+  ]
+}

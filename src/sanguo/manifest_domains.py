@@ -830,3 +830,183 @@ def c203_domains_from_descriptor(root,descriptor):
 
 
 DOMAIN_HANDLERS={**DOMAIN_HANDLERS,(203,MODE203):c203_domains_from_descriptor}
+
+# C95 appends to the fixed complete C9 prefix. No predecessor definitions change.
+MODE95='raw_selected_C95_conditional_attack_owner_flags_two_profiles_v1'
+CRITERIA95={'version_and_selected_ID_scope','constructor_and_initialization','trigger_and_queue_order','conditions_and_ConditionStar','targets_and_source_identity','all_selected_params_and_numeric_policy','duration_expiry_reentry_and_stacking','resistance_bypass_dispel_and_cross_effects','randomness_and_candidate_order','native_differential_branch_cases','complete_battle_and_checkpoint_regression','independent_full_scope_review'}
+C95_PROFILE={'dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149':'packaged','ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf':'cache'}
+C95_IDS=[212,213,214,215,216,397,1079,1142,2202,2267,2523,3191,3192,3193,3194,3195,3374,3375,3376,3377,3510,6763]
+C95_PAIRS={212:[80,1],213:[90,1],214:[100,1],215:[110,1],216:[120,1],397:[40,1],1079:[40,1],1142:[0,0],2202:[40,1],2267:[100,1],2523:[100,1],3191:[20,1],3192:[40,1],3193:[60,1],3194:[80,1],3195:[100,1],3374:[10,1],3375:[20,1],3376:[40,1],3377:[60,1],3510:[40,1],6763:[100,1]}
+C95_PENDING_REF={'file':'outputs/prototype95-readable-spec-20261101/full-candidate004/spec004.public.json','bytes':107275,'sha256':'7e0fe5b78fda3e4a3444e18f52e9d7b701df44cd108e575b9c3412712a1f98b8'}
+C95_PENDING_HUMAN_REF={'file':'outputs/prototype95-readable-spec-20261101/full-candidate004/readable004.md','bytes':11217,'sha256':'b0518f51abacd40aea6b52612d27620f1fef30d0cf760b2e8a0d9c2629ac775f'}
+C95_ORIGINAL_SPEC_REF={'file':'outputs/prototype95-readable-spec-20261101/accepted005/spec005.public.json','bytes':117531,'sha256':'1325f861c6ebc863e935a655c7b1a118c1c4e87eec5eee36e8713b15eb998f4b'}
+C95_SPEC_REF={**C95_ORIGINAL_SPEC_REF,'file':'models/prototype95-readable-spec-0433-v1.json'}
+C95_ORIGINAL_PEER_REF={'file':'outputs/prototype95-full-runtime-peer-20261101/independent-full-selected001.public.json','bytes':13672,'sha256':'f2487ff6cc587bc20c1e96512e521cf0bdad806110c43b6b9f7d6432fec14178'}
+C95_PEER_REF={**C95_ORIGINAL_PEER_REF,'file':'evidence/native-prototype95-full-selected-review-20261101.json'}
+C95_POLICY_REF={'file':'evidence/native-prototype95-portable-source-graph-20261101.json','bytes':111925,'sha256':'afbc02d3222990e2cd2598c9c8464369af1d12a04d1c65322e92bb3c193e9fd6'}
+C95_LEDGER_REF={'file':'models/prototype-readable-acceptance-20261101-v10.json','bytes':1710583,'sha256':'898aa80c3ff40c5cc6a6a6151fa3aa384722a49a064549a5df6c4feb2cb95d88'}
+C95_ROW_KEYS={'id','attributes','children','source','prototype','params','native_binding','hidden_text_fields','execution','priority'}
+
+def c95_typed_ref(value):
+ return(isinstance(value,dict)and set(value)=={'file','bytes','sha256'}and type(value.get('file'))is str and bool(value['file'])
+  and type(value.get('bytes'))is int and value['bytes']>0 and type(value.get('sha256'))is str
+  and re.fullmatch('[0-9a-f]{64}',value['sha256'])is not None)
+
+def c95_pending_lineage(metadata,peer):
+ if not isinstance(metadata,dict)or not isinstance(peer,dict):return False
+ values=[metadata.get('prior_pending_spec'),metadata.get('peer_subject_spec_not_relabelled'),peer.get('subject_spec')]
+ return(all(c95_typed_ref(value)and value==C95_PENDING_REF for value in values)
+  and c95_typed_ref(metadata.get('peer_subject_human_not_relabelled'))
+  and metadata['peer_subject_human_not_relabelled']==peer.get('subject_human')==C95_PENDING_HUMAN_REF)
+
+def c95_policy_alias(policy,original,canonical):
+ if not isinstance(policy,dict)or not c95_typed_ref(original)or not c95_typed_ref(canonical):return False
+ nodes=policy.get('nodes')
+ if not isinstance(nodes,list):return False
+ rows=[node for node in nodes if isinstance(node,dict)and node.get('original')==original]
+ return(len(rows)==1 and rows[0].get('availability')=='planned_formal_exact_source_alias'
+  and c95_typed_ref(rows[0].get('formal'))and rows[0]['formal']==canonical
+  and original['bytes']==canonical['bytes']and original['sha256']==canonical['sha256'])
+
+def c95_review_accepted(spec,peer):
+ if not isinstance(spec,dict)or not isinstance(peer,dict):return False
+ rows=peer.get('criteria_assessments')
+ return(peer.get('kind')=='independent_full_selected_Prototype95_readable_specification_review'
+  and peer.get('verdict')=='PASS_COMPLETE_SELECTED_FAMILY_12CRITERIA'
+  and type(peer.get('prototype'))is int and peer['prototype']==95
+  and peer.get('full_spec_accepted_by_this_independent_review')is True
+  and peer.get('profiles')==['packaged','cache']and peer.get('library_sha256')==LIBRARY
+  and isinstance(peer.get('exact_selected_IDs_each_profile'),list)and all(type(value)is int for value in peer['exact_selected_IDs_each_profile'])and peer['exact_selected_IDs_each_profile']==C95_IDS
+  and peer.get('blocking_findings')==[]and peer.get('remaining_selected_scope_blockers')==[]
+  and c95_pending_lineage(spec.get('accepted_derivation'),peer)
+  and isinstance(rows,dict)and set(rows)==CRITERIA95
+  and all(isinstance(value,dict)and value.get('accepted_for_declared_selected_scope')is True
+   and value.get('status')=='Accepted_full_scope'and type(value.get('assessment'))is str and bool(value['assessment'])
+   and value.get('remaining')==[]for value in rows.values()))
+
+class C95DefinitionDomains:
+ """Keep the complete original enriched95 row; add aliases without rewriting it."""
+ def __init__(self,spec,peer,policy,manifest_refs):
+  require(isinstance(spec,dict)and isinstance(peer,dict)and isinstance(policy,dict),'C95_typed_source_objects_required')
+  require(type(spec.get('prototype'))is int and spec['prototype']==95 and spec.get('schema_version')=='1.0'
+   and spec.get('kind')=='Prototype95_complete_readable_accepted_two_manifest_selected_scope','C95_exact_accepted_spec_schema_required')
+  require(spec.get('full_spec_accepted')is True and spec.get('spec_status')=='accepted_complete_selected_scope_by_independent_twelve_criteria_review','C95_full_selected_spec_required')
+  require(c95_review_accepted(spec,peer),'C95_exact_full_peer_and_nonmissing004_lineage_required')
+  acceptance=spec.get('acceptance');metadata=spec.get('accepted_derivation');criteria=spec.get('criteria')
+  require(isinstance(acceptance,dict)and acceptance.get('full_selected_family_accepted')is True
+   and type(acceptance.get('criteria_count'))is int and acceptance['criteria_count']==12
+   and type(acceptance.get('full_family_numerator_increment'))is int and acceptance['full_family_numerator_increment']==1
+   and acceptance.get('independent_full_scope_review')==C95_ORIGINAL_PEER_REF,'C95_exact_accepted_metadata_required')
+  require(metadata.get('independent_peer')==C95_ORIGINAL_PEER_REF and metadata.get('pending_original_fullFalse_plus0_preserved')is True
+   and metadata.get('source_rows_scope_algorithm_matrix_and_native_values_unchanged')is True
+   and metadata.get('no_native_runs_or_query_or_formal_writes')is True,'C95_exact_accepted_epoch_required')
+  require(isinstance(criteria,dict)and set(criteria)==CRITERIA95 and all(isinstance(value,dict)and value.get('status')=='Accepted_full_scope'
+   and value.get('independent_accepted')is True and value.get('independent_assessment')==peer['criteria_assessments'][key]for key,value in criteria.items()),'C95_twelve_exact_spec_assessments_required')
+  require(policy.get('kind')=='C95_current_source_proof_alias_graph_with_explicit_sealed_history','C95_explicit_portable_source_policy_required')
+  require(c95_policy_alias(policy,C95_ORIGINAL_SPEC_REF,C95_SPEC_REF)and c95_policy_alias(policy,C95_ORIGINAL_PEER_REF,C95_PEER_REF),'C95_complete_original_to_canonical_ref_alias_required')
+  ledger_nodes=[node for node in policy['nodes']if isinstance(node,dict)and node.get('formal')==C95_LEDGER_REF]
+  require(len(ledger_nodes)==1 and ledger_nodes[0].get('availability')=='planned_formal_exact_source_alias','C95_canonical_immutable_v10_policy_required')
+  scope=spec.get('scope');require(isinstance(scope,dict)and scope.get('native_ELF_sha256')==LIBRARY,'C95_explicit_accepted_ELF_required')
+  require(isinstance(manifest_refs,list)and len(manifest_refs)==2 and all(c95_typed_ref(value)for value in manifest_refs),'C95_two_typed_manifest_refs_required')
+  refs={value['sha256']:deepcopy(value)for value in manifest_refs};require(len(refs)==2 and set(refs)==set(C95_PROFILE),'C95_exact_two_manifest_refs_required')
+  peer_groups=peer.get('per_manifest_scope');require(isinstance(peer_groups,list)and len(peer_groups)==2,'C95_two_peer_manifest_groups_required')
+  peer_domains={}
+  for group in peer_groups:
+   require(isinstance(group,dict)and set(group)=={'profile','manifest','selected_skill_ids','selected_count'},'C95_exact_peer_manifest_schema_required')
+   origin=group['manifest'];require(c95_typed_ref(origin),'C95_typed_peer_manifest_ref_required');digest=origin['sha256']
+   require(digest in refs and digest not in peer_domains and origin==refs[digest]and group['profile']==C95_PROFILE[digest],'C95_peer_full_manifest_ref_mismatch')
+   require(ids(group['selected_skill_ids'],'C95_invalid_peer_selected_IDs')==C95_IDS and type(group['selected_count'])is int and group['selected_count']==22,'C95_peer_exact22_required')
+   peer_domains[digest]=group
+  require(set(peer_domains)==set(refs),'C95_peer_manifest_set_mismatch')
+  groups=scope.get('manifests');require(isinstance(groups,list)and len(groups)==2,'C95_two_complete_raw_manifest_groups_required')
+  domains={}
+  for group in groups:
+   require(isinstance(group,dict)and set(group)=={'profile','manifest','selected_skill_ids','selected_count','raw_selected_rows_unchanged'},'C95_original_scope_group_shape_required')
+   origin=group['manifest'];require(c95_typed_ref(origin),'C95_typed_raw_manifest_ref_required');digest=origin['sha256']
+   require(digest in refs and digest not in domains and origin==refs[digest]and group['profile']==C95_PROFILE[digest],'C95_spec_full_manifest_ref_mismatch')
+   require({key:group[key]for key in('profile','manifest','selected_skill_ids','selected_count')}==peer_domains[digest],'C95_spec_scope_differs_from_peer')
+   selected=ids(group['selected_skill_ids'],'C95_invalid_selected_IDs');require(selected==C95_IDS,'C95_exact_selected_ID_order_required')
+   require(type(group['selected_count'])is int and group['selected_count']==22,'C95_exact_integer_selected_count_required')
+   raw=group['raw_selected_rows_unchanged'];require(isinstance(raw,list)and len(raw)==22,'C95_complete22_original_rows_required')
+   rows={}
+   for source in raw:
+    require(isinstance(source,dict)and set(source)==C95_ROW_KEYS,'C95_complete_original_enriched_row_schema_required')
+    raw_id=source['id'];require(type(raw_id)is str and re.fullmatch(r'[1-9][0-9]*',raw_id,flags=re.ASCII)is not None,'C95_canonical_source_ID_required')
+    identifier=int(raw_id);require(identifier in C95_PAIRS and identifier not in rows,'C95_unselected_or_duplicate_row_ID')
+    attrs,children,origin=source['attributes'],source['children'],source['source']
+    require(isinstance(attrs,dict)and all(type(k)is str and type(v)is str for k,v in attrs.items())and attrs.get('ID')==raw_id and attrs.get('Prototype')=='95','C95_raw_ID_Prototype_mismatch')
+    require(all(attrs.get(key)==''for key in('Condition','ConditionStar','Summon')),'C95_selected_blank_condition_domain_required')
+    require(isinstance(children,list)and len(children)==2 and all(isinstance(child,dict)and set(child)=={'tag','attributes'}for child in children)
+     and [child['tag']for child in children]==['param1','param2'],'C95_exact_ordered_param1_param2_required')
+    values=[]
+    for child in children:
+     value=child['attributes'];require(isinstance(value,dict)and set(value)=={'Value'}and type(value['Value'])is str and re.fullmatch(r'0|[1-9][0-9]*',value['Value'],flags=re.ASCII)is not None,'C95_canonical_integer_param_required');values.append(int(value['Value']))
+    require(values==C95_PAIRS[identifier],'C95_exact_selected_parameter_pair_required')
+    require(source['params']=={child['tag']:child['attributes']['Value']for child in children}and source['prototype']=='95','C95_original_derived_params_or_Prototype_mismatch')
+    require(type(source['priority'])is int and source['priority']==0 and type(source['hidden_text_fields'])is bool
+     and all(key in attrs for key in('Name','Description'))
+     and source['hidden_text_fields']==(not attrs['Name']or not attrs['Description'])
+     and isinstance(source['native_binding'],dict)and isinstance(source['execution'],dict),'C95_original_metadata_shape_required')
+    require(isinstance(origin,dict)and set(origin)=={'member','node_path'}and origin['member']=='assets/config/CardSkill.xml'
+     and all(type(value)is str and bool(value)for value in origin.values()),'C95_original_XML_source_required')
+    row=deepcopy(source);row['skill_id']=identifier;row['raw_children']=deepcopy(children);row['ordered_param_nodes']=deepcopy(children);rows[identifier]=row
+   require(list(rows)==selected,'C95_original_selected_row_order_mismatch')
+   domains[digest]={'manifest':deepcopy(refs[digest]),'profile':group['profile'],'selected_ids':selected,'rows':rows}
+  require(set(domains)==set(refs),'C95_raw_manifest_set_mismatch')
+  self.index_ids=list(C95_IDS);self.spec=deepcopy(spec);self.domains=domains;self.manifest_refs=refs;self.library_sha256=scope['native_ELF_sha256']
+
+ def applicability(self,manifest_sha256,library_sha256):
+  if manifest_sha256 not in self.domains:return unknown('此manifest不在C95兩份精確定義域，不能沿族號或近似版本繼承',prototype=95)
+  if library_sha256!=self.library_sha256:return unknown('原生ELF不同，不能沿用C95可讀規格',prototype=95)
+  domain=self.domains[manifest_sha256]
+  return {'status':'definition_scope_validated_not_ledger_acceptance','prototype':95,'manifest':deepcopy(domain['manifest']),'configuration_manifest':deepcopy(domain['manifest']),'native_ELF_sha256':self.library_sha256,'selected_skill_count':22,'selected_skill_ids':list(domain['selected_ids']),'family_index_union_count':22,'server_equivalence_verified':False,'effective_runtime_skill_vector_verified':False,'ledger_checked':False}
+
+ def skill(self,identifier,manifest_sha256,library_sha256):
+  require(type(identifier)is int and 0<identifier<1<<31,'positive_integer_SkillID_required')
+  scope=self.applicability(manifest_sha256,library_sha256)
+  if scope.get('status')=='Unknown':return {**scope,'skill_id':identifier}
+  domain=self.domains[manifest_sha256]
+  if identifier not in domain['rows']:return unknown('此SkillID不在本manifest已接受C95 selected索引',skill_id=identifier,prototype=95,known_in_other_manifest=False,applicable_manifest=deepcopy(domain['manifest']))
+  return {'status':'definition_scope_validated_not_ledger_acceptance','skill_id':identifier,'prototype':95,'selected_definition':deepcopy(domain['rows'][identifier]),'scope':scope,'ledger_checked':False}
+
+ def prototype(self,manifest_sha256,library_sha256):
+  scope=self.applicability(manifest_sha256,library_sha256)
+  if scope.get('status')=='Unknown':return scope
+  return {'status':'definition_scope_validated_not_ledger_acceptance','prototype':95,'applicable_scope':scope,'full_specification':deepcopy(self.spec),'full_specification_not_trimmed':True,'ledger_checked':False}
+
+ def validate_catalog(self,catalog):
+  digest=catalog.provenance['manifest_sha256'];scope=self.applicability(digest,catalog.native['source']['lib_sha256'])
+  if scope.get('status')=='Unknown':return scope
+  domain=self.domains[digest]
+  actual={int(identifier)for identifier,row in catalog.skills.items()if row['attributes'].get('Prototype')=='95'}
+  require(actual==set(domain['selected_ids']),'C95_catalog_family_domain_mismatch')
+  for identifier,row in domain['rows'].items():
+   current=catalog.skill(identifier)
+   require(all(current.get(key)==row[key]for key in C95_ROW_KEYS),'C95_catalog_full_original_row_or_metadata_mismatch')
+  return {'status':'definition_scope_validated_not_ledger_acceptance','manifest_sha256':digest,'validated_rows':22,'ledger_checked':False}
+
+def c95_domains_from_descriptor(root,descriptor):
+ root=Path(root).resolve()
+ require(isinstance(descriptor,dict)and set(descriptor)=={'schema_version','kind','prototype','selection_mode','source','independent_review','source_policy_evidence','configuration_manifests'},'unsupported_C95_descriptor_fields')
+ require(descriptor['schema_version']=='1.1-readable-per-manifest'and descriptor['kind']=='per_manifest_selected_definition_descriptor'
+  and type(descriptor['prototype'])is int and descriptor['prototype']==95 and descriptor['selection_mode']==MODE95,'unsupported_C95_descriptor')
+ require(descriptor['source']==C95_SPEC_REF and descriptor['independent_review']==C95_PEER_REF
+  and descriptor['source_policy_evidence']==C95_POLICY_REF,'C95_exact_canonical_source_peer_policy_refs_required')
+ spec=strict_json(verified_bytes(root,descriptor['source']));peer=strict_json(verified_bytes(root,descriptor['independent_review']));policy=strict_json(verified_bytes(root,descriptor['source_policy_evidence']))
+ acceptance=spec.get('acceptance');require(isinstance(acceptance,dict)and acceptance.get('full_selected_family_accepted')is True
+  and type(acceptance.get('criteria_count'))is int and acceptance['criteria_count']==12
+  and type(acceptance.get('full_family_numerator_increment'))is int and acceptance['full_family_numerator_increment']==1,'C95_single_family_twelve_criteria_metadata_required')
+ require(acceptance.get('independent_full_scope_review')==C95_ORIGINAL_PEER_REF,'C95_original_full_peer_ref_required')
+ metadata=spec.get('accepted_derivation');require(c95_pending_lineage(metadata,peer),'C95_exact_nonmissing004_lineage_required')
+ require(metadata.get('independent_peer')==C95_ORIGINAL_PEER_REF and metadata.get('pending_original_fullFalse_plus0_preserved')is True
+  and metadata.get('source_rows_scope_algorithm_matrix_and_native_values_unchanged')is True
+  and metadata.get('no_native_runs_or_query_or_formal_writes')is True,'C95_accepted_original_epoch_or_peer_changed')
+ criteria=spec.get('criteria');require(isinstance(criteria,dict)and set(criteria)==CRITERIA95,'C95_twelve_spec_criteria_required')
+ for name,row in criteria.items():
+  require(isinstance(row,dict)and row.get('status')=='Accepted_full_scope'and row.get('independent_accepted')is True
+   and row.get('independent_assessment')==peer.get('criteria_assessments',{}).get(name),'C95_full_peer_assessment_not_exact')
+ require(isinstance(descriptor['configuration_manifests'],list),'C95_typed_configuration_manifest_refs_required')
+ for item in descriptor['configuration_manifests']:verified_bytes(root,item)
+ return C95DefinitionDomains(spec,peer,policy,descriptor['configuration_manifests'])
+
+DOMAIN_HANDLERS={**DOMAIN_HANDLERS,(95,MODE95):c95_domains_from_descriptor}

@@ -1,0 +1,1049 @@
+{
+  "kind": "root_actual_exact_publication_copy_after_independent_review",
+  "at_utc": "2026-11-01T04:33:16.735414+00:00",
+  "plan": {
+    "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012.public.json",
+    "bytes": 83684,
+    "sha256": "d4a81e9ffe8c6e165cd8dbbe64b094b37312fcd62fbf1415f87f54670dfa07c3"
+  },
+  "peer": {
+    "file": "outputs/query10-independent-source-peer-20261101/independent-publication-readiness009.public.json",
+    "bytes": 222897,
+    "sha256": "77ae6dc03411acc3f80270d6792c4d8133611c30e96436e68796dfb5b88c4569"
+  },
+  "original_overwritten_epochs": [
+    {
+      "original": {
+        "file": "docs/full-game-model.md",
+        "bytes": 73787,
+        "sha256": "9248237f362face50c46292df21e9df73cdad2940329aff8529308fe6c3bfe28"
+      },
+      "utf8": "# 全遊戲模型：目前實作與接續工作\n\n更新：2026-11-01（Asia/Taipei）。使用者交付的是完整戰鬥與卡牌模型，完成後才研究搭配；工作由代理持續推進及審核，不需要使用者逐項操作或驗收。**目前已接通原生客戶端戰鬥核心及全部圖鑑卡的運算；關卡輸入、合法性與實服校準仍有缺口，尚未宣稱全遊戲建模結束。**\n\n## 完成門檻儀表（2026-11-01）\n\n依[完整模型契約](full-model-contract.md)逐門檻驗收，目前完整通過 **0／8**。下表的「0／1」是該門檻整體尚未驗收；不是把已完成子域當成零進度，也不是工作量百分比。未建立完整測試清單的子域不猜分母。卡、技能列、Prototype族、原生入口、差分案例及實服校準各用自己的計數單位，不相加。\n\n| 門檻 | 整體已過／總數 | 已完成的可核對子域 | 還差什麼才能通過 |\n| --- | ---: | --- | --- |\n| A：來源與目錄 | 0／1 | 兩份52表已索引；快取477張Card、4333原始Skill列／4332唯一ID；已載Card／Skill選定欄位全量吻合 | 完整引用閉包、非戰鬥／占位分類、跨表及伺服器來源範圍仍須總驗收；原始目錄數不是語義完成數 |\n| B：玩家與敵方實例 | 0／1 | [當次338卡](player-current-input-model.md)共同12欄固定profile出生來源綁定（327同輸入沿用＋11新增／CP），原327缺基礎AT／HP欄位不補；338成本原API＋338整份CP全等；同窗Common48B／cost166、8槽、繼續升階UI閾7及111正ID銘文記錄分域；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通；Story0訓練7卡39技能／CP全等；Story1 raw25項事前預測全等，原一步初始化失敗；依原UI入場循環的2次exec／10卡48技能／CP僅作事後校準；Story2原UI循環5exec／13卡61技能／CP已接受；Story3／4各1exec／8卡42技能／整CP已各獨立接受 | **黑箱逐關驗收3／972、0／20；群規則推廣另為0／972、0／20，接受群規則0／25**。原server內部軸0／972、0／20與給定response的client context6／20分列；完整模式覆寫、持有／裝備／布陣合法性未閉合 |\n| C：明文與隱藏效果 | 0／1 | 243／243圖鑑Card各有一次原生終局；Python IR為1034 supported原始列；完整可讀規格獨立接受40／55／62／64／203／206／207／240／334，原包281／快取283個選定SkillID | **完整人類可讀規格審核通過9／125個選定Prototype族**；逐族覆蓋觸發、條件、目標、數值／取整、到期及互動；oracle可執行不代替理解 |\n| D：基礎流程 | 0／1 | 已有抽牌／等待／入場佇列、死亡／復活／複製、勝負與UI回合映射的指定版本證據 | 尚無覆蓋契約全部流程分支的封閉清單及整體驗收；個別時序回歸保持各自範圍 |\n| E：抗性與互動 | 0／1 | 豪氣、異常、神速、物理／法術傷害、治療／吸血、反彈、復活／複製與304／311附加光環已有指定案例 | 每種效果的允許／免疫／bypass／驅散／到期／重入／疊加矩陣未齊；任意initial extra入口仍阻擋 |\n| F：隨機與取整 | 0／1 | byte亂數帶、選取分支、部分float32及有號取整鏈已有原生差分 | 初始化隨機與戰鬥亂數來源須完整分開；全部算法的零、負、邊界、大值及分支域尚未封閉 |\n| G：實服與持續回歸 | 0／1 | 魔王及地牢已有真來源的有限場面／終局對照，保留事前預測與事後補測之別 | 缺逐事件、跨模式及未參與調整的完整保留驗收；中途切Auto、未實讀回合上限等限制不取消 |\n| H：分析輸出 | 0／1 | 既有runner保存輸入、版本、tape、預算、終局與Unknown；週六魔王有界比較及幻境當期來源v8已交付 | 全合法來源池、完整覆蓋、機制與實服校準尚未齊；條件性比較不得升格為最優陣容、勝率或伺服器積分 |\n\nB採用[可觀測黑箱終點](native-encounter-blackbox.md)：固定來源／規則對實收最終combat投影逐欄驗證，保留外生RNG／UID等來源；不要求取得server原始碼，也不把回餵response的自洽當來源預測。逐關與群推廣各自計數，原server軸及[20項接收端對照](native-encounter-producer-closure.md)另留。主分母是runtime候選972＋20；原包939＋20及33缺列分開，FirstBattle／19個Vip不加入。25來源語法群仍須數值、缺省及覆寫分支審核後才能經驗性推廣；既有Boss／Story／Rog資料只作training，不回標未見驗收。\n\n125是指定選取結果的Prototype族分母；快取原始節點的126種Prototype另含被遮蔽定義，兩者不混用。「完整規格9／125」只計依清單及獨立語義審核接受的整族，目前40／55／62／64／203／206／207／240／334；其他116族的既有子域不歸零。C40兩版各71，C62原包45／快取46、C64原包52／快取54，C240兩版各4；C203原包28／快取27；完整SkillID合計281／283，聯集284不能當兩版通用。機器[底帳](../models/prototype-readable-acceptance-20261101.json)保存12項狀態，[不可變v9](../models/prototype-readable-acceptance-20261101-v9.json)供查詢精確綁定。\n\n目前排序：週六魔王四卡條件整理、V6／2888身分及幻境商店／實際寶庫當期來源已交付；使用者2026-11-01已確認「寶庫」即幻境寶庫，完整未來池仍待確認。主推B的producer及必要server輸入，C的逐族可讀規格並行，將已有成果接入正式統一查詢。正式版本化證據層及搜尋吞吐初測已完成指定子域。每批在下方變更紀錄指明推動的門檻、增加的子域與未變的整體狀態；未推動門檻的延伸工作降優先。\n\n本次儀表批只建立A–H總覽及C的主驗收口徑，**不新增任何通過門檻、native運行或實服驗證**。已另完成304／311光環四檔的正式提升，見[光環生命週期](native-extra-aura.md)；那批增加E的指定子域，未解除任意initial extra阻擋。\n\n### 2026-11-01暴擊／無劍與七族查詢：推進C至7／125，整體0／8不變\n\n[40族完整規格](native-prototype40-critical.md)接受兩manifest各71列，保留觸發、條件、對位、控制、counter、float32數值及清除順序；12條語義經獨立完整審核。34個接受main加2個config CP與一個原錯oracle失敗分開，未因接查詢重跑。101是counter門檻，不是101%機率；40只增暫時AT，334忽略旗標另作族規格，不把無劍冒稱真傷。原100缺p4的清Rune校正、失敗缺trace／terminal與原014全文均保留。\n\n統一registry只追加40，原六族37551B前綴不變；readable-v6／immutable-v7及最外玩家輸入v2固定完整來源。原六族、338成本／限制、取得v8、9原生子條款及29正式Unknown保持來源時期。正式純回歸、CLI／fresh與原生矩陣分別記在[整合收據](../evidence/full-model-prototype40-query7-integration-20261101.json)。本批只加C完整族分子，B逐關／群推廣／原server與G、A–H整體不增加。\n\n### 2026-11-01週六魔王批：推進B／H子域，整體0／8不變\n\n新增[週六條件評級](saturday-boss-evaluation.md)、[取得來源v6](saturday-boss-acquisition.md)、[四卡機制](saturday-four-cards.md)及[算力實測](native-boss-performance.md)。2個真源基準加44個規格化替換條件完成；18次性能重播是同一條件重複，不另增加遊戲覆蓋。三次穩定商城快取把勢力包139個整卡與40個共用卡魂分域，V6／2888相對差集為王越65、于吉69、王平79、諸葛恪154；反向29卡也保留，不當成超集或保證獎勵。2888當次無顯示商品列；過窗為採集日曆推導，不能當作立即可買。四卡另在金券卡池，只能排除V6獨占，免費可得與真金付費專屬性仍未知。\n\n這批增加B的取得候選來源與H的可重現條件評級／搜尋算力子域；沒有閉合972個legacy及20個boss／mode producer，也未增加完整Prototype族驗收。寶庫／幻境寶庫typed商品來源仍待補，正式29項Unknown不升格。原始失敗、source版本、私有媒體及完整trace留本機，正式模型提供欄位與雜湊；沒有將ignored原始檔冒稱新clone已附帶。\n\n### 2026-11-01原生子條款與查詢批：推進B／D／H子域，整體0／8不變\n\n新增[正式查詢](evidence-query.md)與9項版本化`native_confirmed`子條款，直接回答牌空、end-phase覆寫順序、立即playerDie、獨立結果flag、半回合與UI換算、回合上限、抽牌等待及2201神速的已證子域。查詢同時保留29項正式Unknown／null，不提升整項規則或同Prototype其他技能；13項純測試及7次正式module實問、輸出拒覆寫與來源篡改驗證通過，沒有新增VM或實服對局。\n\n單一facade已串卡、原配置星組技能、匿名持有時點、敵方raw覆寫及取得來源v6；未綁的狀態／抗性、effective技能向量與最終敵方producer保持具體Unknown。這是將已有原生證據接入正式可查資料的進度，不增加完整Prototype族分子；C仍0／125，972＋20個producer阻擋及G整體驗收均不變。\n\n### 2026-11-01首族完整可讀規格：推進C主指標至1／125，整體0／8不變\n\n[Prototype55修復城牆](native-prototype55-wall-repair.md)的18個選定定義完成12項獨立完整範圍審核。累計80個接受case／profile紀錄及5次CP精確重播，共85次原生終局；6項shared helper API另計。規格寫出signed32牆治療／上限、普通與降臨caller、正值控制與到期、實際65暫時新技能owner／刪除，以及100重建保留Summon卻不派發的反例。未選p2=1、其他族全分支、合法養成與實服不升格；失敗oracle與舊pending版本保留。\n\n正式提升[機器規格](../models/prototype55-readable-spec-0433-v1.json)、[125族底帳](../models/prototype-readable-acceptance-20261101.json)、[schema](../models/prototype-readable-spec.schema.json)及[獨立接受收據](../evidence/native-prototype55-full-selected-review-20261101.json)。底帳只將schema及本族當前規格位置重綁正式檔，另124族逐值不變；新clone可讀完整語義，原始trace／CP／runner仍依收據留在本機ignored，不能冒稱已附帶完整VM重播包。提升只做來源、結構與95個唯一雜湊引用核對，沒有重跑已通矩陣。見[整合收據](../evidence/full-model-prototype55-acceptance-20261101.json)。\n\n本批只增加C的完整可讀族分子1；A–H整體仍0／8，972個legacy與20個boss／mode producer及實服校準阻擋保持。前面各批0／125為各自歷史截點，不回寫升格。\n\n### 2026-11-01第二族完整可讀規格：推進C主指標至2／125，整體0／8不變\n\n[Prototype206格擋](native-prototype206-block.md)的11個選定定義完成12項獨立完整範圍審核。6個固定減量全部有原生數值鏈；同參數／同flags及無SkillID分支的重複列採有源等價接受，沒有把11列都冒稱新跑。新增23個case／profile與3次CP共26次接受終局，42個calc helper另計；8個既有206／334／207→206案例沿原來源重讀，兩個已完成但oracle失敗副本保留且不加接受數。\n\n可讀規格寫出signed32減法溢位、active門檻、同priority順序、正值NoPassive與真正複製／死復重入；真2664盾全吸收的一擊不進206、receiver或受擊回呼，而206減至0仍走延後回呼。由原生程式與原API形成前提，沒有手改技能、priority或盾值。原0回呼錯oracle及event欄位錯讀全部保留。見[整合收據](../evidence/full-model-prototype206-acceptance-20261101.json)。\n\n正式底帳以提交8c87f639的原檔為base，只換206、計數與接受metadata，再重綁206兩個當前規格locator；另124族及55的正式bindings／schema不變。舊base來源雜湊在該Git提交解讀，不能拿它比後來同路徑的新底帳。提升沒有重跑已通native矩陣；29項正式Unknown、972＋20 producer及實服阻擋保持。\n\n### 2026-11-01幻境真來源v8：推進B／H子域，整體0／8、C2／125不變\n\n[取得來源v8](saturday-phantom-vault.md)以原生唯讀型別連結普通mode0與真正入庫後mode1兩份當期12格商品。普通商店為整卡7／100／121（Lv1、★1）及卡魂64／80；此次寶庫只有卡魂65王越×10、70宋朝×10、75南華×6、166程昱×6，整卡[]只限該快照。type15的7個正ID另由真正getSkillConfig／Name loader連完整配置，raw0仍混沌／固定SkillID null；這是名稱與配置接點，不增加技能效果驗收。\n\n根代理依既有元寶授權，先在20次／gross3000處停止、財富66%，再登錄最多12次／1800的第二批；實際續10次到100%，總30次／gross4500。正常UI入庫後進度0且餘額未再扣減；沒有寶庫抽取／刷新、真金付款、卡牌分解或改動既有裝備銘文。4500只是一輪實際成本，不能當固定／期望成本或指定卡保證。原torn來源與逐次UI觀測保留，原始識別媒體／私有記憶體不提交。見[採集收據](../evidence/full-model-phantom-source-collection-20261101.json)及[整合收據](../evidence/full-model-acquisition-v8-integration-20261101.json)。\n\nv6勢力139整卡／40共用卡魂、VIP差集及原活動日期均原樣保留；獨立「寶庫」、未來完整池、type1／14／18未讀payload、伺服器抽樣與免費資源收入仍Unknown。v7／v8與提升皆有獨立peer，沒有重跑native矩陣或把取得來源升為實服效果Verified。\n\n### 2026-11-01兩類有源producer正式實作：推進B／D子域，整體0／8、C2／125不變\n\n新增[FirstBattle](native-firstbattle-source.md)及[軍團副本context](native-guild-instance.md)正式typed入口。前者以固定兩manifest的原XML走原Card建構／六欄makeInfo；原XML缺ListStr，load回0但真正Login caller不檢返回值，因此保留0及已讀狀態，不假補節點或強制成功。原parser與兩版CP、明示false-stats／max80／原空命令的初始化另分來源時期；0步／0終局，實際Login／Dialog／Auto政策未完成。\n\n軍團副本ID1100–1105按真正config getter回查兩版共12列，request原codec完整往返12組、40拒絕例；1個新人工response刻意不同於XML，67微步及1CP共2終局精確。最終Card／BP／RNG／tuple仍必填，只有回包當時選中config的正limitTurn×2供應上限80；request與callback-time ID分開。實跑來源adapter002／runner003，current004僅host token及雙時間selector純delta，未回標舊native執行。ASCII限定strcasecmp依賴另有原callsite與真XML輸入域，不替換遊戲效果。\n\n新增可在新clone執行的FirstBattle5項與Guild12項純回歸，guard禁止ignored來源、外部ELF／VM建構等；移位及metadata調整未重跑已通native。13個正式程式／模型／合成fixture／測試subject和140份來源引用由root核對，並有來源、正式提升及新測試的獨立peer。Guild保留一份宣告的人工對局／CP壓縮證據，原始實機媒體與完整FirstBattle本機raw不提交。見[整合收據](../evidence/full-model-source-producers-integration-20261101.json)。\n\n本批不是把972或20個server生成器判完成，也沒有新增完整Prototype族、玩家合法性或實服通過；正式29Unknown及既有core不改。\n\n### 2026-11-01完整規格接入統一查詢：推進B／C／H可查子域，整體0／8、C2／125不變\n\n[新的查詢層](accepted-readable-query.md)直接接正式55／206規格、接受底帳與取得來源v8。`prototype 55/206`回完整規格；Skill僅精確18＋11個選定ID，在兩份指定manifest／ELF及全部attrs／有序param相同時才回`accepted_readable`。其他123族、未選同族ID、900被遮蔽定義、第三版或不同ELF不繼承接受。這個29個SkillID與29項正式Unknown規則是不同計數單位，不能互換。\n\n正式16項純測試及10個CLI實問通過，fresh composition禁止ignored來源／外部ELF／VM建構仍可查。原native_evidence、query_facade、basebindings、data及readiness不改，9子條款與29Unknown保持；取得v8的卡魂／名稱binding不等於已抽得、持有、合法、免費或付費獨占。舊CLI及改動前的evidence-query文件來源在原Git提交精確解讀，舊doc時期另保留，草稿16／13.834秒與正式16／12.298秒不混。首次整合漏標舊doc時期的失敗收據保留，未忽略hash。見[整合收據v2](../evidence/full-model-readable-query-integration-v2-20261101.json)。\n\n另只澄清206文件一句：減傷請求、raw HP欄變化、receiver回傳／callback傷害要分開，避免「截斷致死」被誤解為raw HP必夾0；其公式／機器規格／原案例及接受數不變，未重跑VM。\n\n### 2026-11-01升階真來源codec：推進B子域，整體0／8、C2／125不變\n\n[升階238／239](native-card-evolve.md)以原writer／parser完整往返32／84B；response順序為3個i32 header、Card60B、Pill8B，最後opaque scalar。兩版各2組人工來源，保留UID1→1／evolve5與UID1→2／evolve7，原getMaxLevel回70／90。client發原UID，server回完整Card；原callback不比較兩UID、不自行加evolve。Card stride64與payload60B分開，含`+3a`，尾4B未被parser寫入／不由wire重建，沒有假命名padding。\n\n4個主exchange加1次CP重解碼，20負例與失敗後20次拒續用有源；0battle初始化／終局、0Cocos callback／庫存更新，不能加為5場戰鬥。原前置4pure、事後5saved及正式9pure分時期保存；正式fixture內只有人工UID1／2，fresh guard禁止ignored／ELF／VM建構仍通。移位未新跑native，原24函數／source與獨立peer保留，見[整合收據](../evidence/full-model-card-evolve-integration-20261101.json)。\n\n這個入口只接受明示synthetic離線來源；server持有／價格／消耗／實際升階值、完整登入cap、Common全載入、Pill所有權及裝備合法性仍Unknown。它增加有源資料轉換，不增加完整Prototype族或29項正式規則的Verified狀態。\n\n### 2026-11-01第三族與查詢v3：推進C至3／125及H可查子域，整體0／8不變\n\n[207物理傷害上限](native-prototype207-physical-cap.md)的48個選定定義完成12項獨立完整審核。新增23個case／profile與3次CP共26次接受終局，64個207 calc事件；147組helper包含7組既有重疊，新增數值對為140。自然owner7／13／79、13同alias死復、100新owner、65法術selector排除、priority0先於206及同priority先後均有具體來源；舊18主案例加1CP保留原時期，不加成這批新跑。signed8 replaybyte不被RNG參數夾值，門檻算法也不證伺服器均勻機率。\n\n兩個錯oracle／表述留原件：接收350可以使raw HP由1到−349，receiver回傳／回呼卻為1，兩者分開；沒有一般incoming>0閘，只有正盾把剩餘吸收至非正時跳過type2。完整來源及兩次metadata差分peer見[原子整合收據](../evidence/full-model-prototype207-query3-integration-20261101.json)，沒有為修文件重跑VM。\n\n正式查詢本批16pure／11次CLI與兩版fresh guard通過，精確77個ID接受、其他122族Unknown；原始C207結構只用兩個明示typed adapter投影，不改列／參數。不可變v3、current鏡像及新binding／default同批更新；歷史v1仍綁舊hash，當鏡像不符即拒答，不會默認繼承3族。55／206、其他124族原紀錄及schema逐值不變，9項native子條款／29正式Unknown、972＋20 producer與實服校準阻擋不變。\n\n### 2026-11-01監工事實更正與B主分子：推進B來源可追溯性，整體0／8、C3／125不變\n\n[地牢實際銘文賦予](live-rog-inscription-choice.md)補上11月1日00:18操作後觀察，完整保留原候選時點尚未賦予的舊文。事前固定2063／模式Card49，模式8卡唯一已解析卡欄變化為49.inscription0→2063；賦予前後主帳327卡按私有真UID配對，完整64B均相同，110筆銘文ID／數量0變動（109正ID＋raw0）。這是兩穩定窗的client不變量，未證server永久隔離／完整合法性；沒有新效果或模式通過結論。\n\n幻境30次抽取後另一次只讀捕捉為338卡／112筆（111正ID＋raw0），新增11卡／2正ID，原327卡完整64B及原109正ID數量仍全等；raw0數量33302→33332。不同時點分開，不能把後續新獎勵說成庫存完全不變，也不能把新的338當成舊統一查詢已更新持有來源。原比較及原始識別輸入留本機，正式只存去識別來源／彙總／限制。\n\n本批在B儀表新增嚴格主分子0／972、0／20及分開的6／20接收端子計量，兩版40列對照經獨立source peer；沒有新VM或為計數降低標準。監工要求下一批至少動一個主分子，目前不能據實達成：已閉合的是給定server response的client轉換，真正server規模／抽樣／裝備／當前HP／tape生成仍缺證據，FirstBattle又在原分母之外。接續限定manager／時鐘實驗及可取得的真來源，不預先宣稱server閉合。\n\n### 2026-11-01第四族與版本域查詢：推進C至4／125及H，整體0／8不變\n\n[64屬性參照覆寫](native-prototype64-attribute-copy.md)完成原包52／更新快取54個定義的12項完整語義接受；新增6623／7063只屬快取。算法區分永久AT setter與暫時AT、直接HP setter／MaxHP只升、base不變、cap可降低已超限值，以及p2=2真正選最高HP的分支。真正65暫時新技能／刪除、100新owner、同alias死復及202死亡回呼重入均核；舊40API／40CP／6終局與新5主案例＋2CP、77entries／28setter保持各自時期，失敗fixture／posthoc不刪除。\n\n新查詢只加一層可擴充registry，原三族實作／v2binding／immutable-v3逐bytes不變。每manifest核精確selected原rows、attrs與有序children，整份雙域spec不裁切；原包6623／7063回具體Unknown，不補卡牌或技能配置。四族總數原包129／快取131、聯集131及C族4／125各自計，其他121族仍Unknown。歷史partial來源只供有源ELF policy，不把其舊狀態升為full。\n\nroot終審重現一份只改accepted_full_spec SHA並重pin的矛盾底帳原先仍會接受；新增完整file／bytes／SHA ref一致性守門後，同輸入拒答。原正式17pure／12CLI及反例保留，新18pure與兩版6相關CLI／fresh全部通；17舊方法AST不改，不為metadata修正重跑原生。current鏡像、immutable-v4與binding／default同批提升，B主0／972、0／20及9子條款／29正式Unknown不動。見[整合收據](../evidence/full-model-prototype64-query4-integration-20261101.json)。\n\n### 2026-11-01玩家三欄限制：推進B有源實例約束，整體0／8、C4／125不變\n\n[玩家普通牌組限制](player-ui-limits.md)原生來源與新實讀分開：Login RoleBase+50／+54經Role+58／+5c assignment到Client，標準布陣取cost上限及signed min(raw,8)牌組槽；Common+17c由MaxEvolveTimes載入，只有繼續升階母卡選擇UI gate，不能代Rolelevel、場上單位數或所有既有卡合法性。根代理這次24reads／21412B、12region二讀相等、helperclosed，三raw值為166／8／7。\n\n正式source／capture exactcopy，callback只換SOURCE locator，原11test methods與Memory AST保留，另11項正式fresh pure禁止ignored／ELF／VM／process／network仍通。原observer hash指原採集時期，不回標成新formal模組；完整raw callback journal只留私有本機。源、資料與正式提升都有獨立peer，見[整合收據](../evidence/full-model-player-ui-limits-integration-20261101.json)。\n\n這批增加三個有源玩家UI限制欄，不閉合登入session、CommonLoad／有效manifest、持有／裝備成本／衝突／全模式合法性，player_legal保持null。現有統一查詢的持有／binding不偷偷更新，後續需明示資料provider接入；B主0／972、0／20及給定response6／20、C4／125、9子條款／29正式Unknown保持。\n\n### 2026-11-01第五族豪氣與查詢：推進C至5／125及H，整體0／8不變\n\n[240豪氣](native-prototype240-hao-qi.md)兩固定manifest各4個原始定義176／2200／3221／6756已通過12項完整語義接受。同步type11 onTrigger先重建owner目標、共用條件重設counter0並設active88，當下gate已會抵抗；稍後簡短exec只更新89／顯示，不是noop。stealth、正NoPassive、非負incoming、negative的240／230序列及只略240的bypass各有原碼與有界caller。原包／快取吸攻4126、吞噬4191參數差異不可合併為一張免疫表。\n\n18合格主案例＋4個config checkpoint完整結果重播與6個前置反例分域；舊180API／8終局保持原時期。65非magic排除、100真正新owner、同alias死復／再入場與真正送還兩gate／NoPassive清除均有來源。原NoPassive1000前置失效、4191己方target未到位、counter99999錯checker等保原稿／raw，修oracle不重VM。空Name／Description的3221不補空效果，附身等其他狀態不繼承。\n\n同一registry增加typed240並綁自己已接受spec的ELF來源，不借64的partial policy或串wrapper；五族原包133／快取135、聯集135及其他120 Unknown分開。原64完整11755B前綴、全族完整accepted_full_spec ref守門、親代三族／v2binding／舊tests／v8／9／29不變。15項新formal純測、11個CLI及兩版fresh通，無新VM／UI／帳號操作；current鏡像與不可變v5／新binding default同批發布，見[整合收據](../evidence/full-model-prototype240-query5-integration-20261101.json)。B主0／972、0／20與給定response6／20不變，166／8／7玩家UI來源仍不等於全合法。\n\n## 模型如何執行\n\n主要後端現在是 [native_battle.py](../src/sanguo/native_battle.py)：在隔離的AArch64 CPU模擬器內執行已凍結 `libMyGame.so` 的原始戰鬥函數。卡牌、技能、狀態、目標選擇、數值、出場、死亡／墓地、召喚、複製、復活、兵法及判勝由原生程式處理，沒有把未翻譯的Python效果替換為空效果。\n\n[native_oracle.py](../src/sanguo/native_oracle.py)載入ELF與重定位，只注入已列明的檔案、有限libc及單執行緒ABI邊界；未知函數／資料import、錯誤輸入與超預算會失敗，不產生可用戰果。原生碼與素材不在真實遊戲程序內執行，這些運算不會消耗帳號資源。\n\n每次戰鬥先經八表完整回查：CardBaseInfo、CardSkill、Skin、NumberConfig、Strategy、StrategyExpConfig、CardPool、Inscription。卡池缺失會影響召從、不可複製及排除卡；銘文表缺失會漏掉跨Prototype衝突；NumberConfig缺失會把兵法數值讀成0。因此僅有「程式能跑」不足以通過啟動門檻。依據見[依賴審核](native-dependencies.md)及[原生整合證據](../evidence/native-battle-bootstrap-0433-20261031.json)。\n\n卡牌、雙方城牆、額外技能／預置卡、兵法、內部turn上限與亂數帶均在start前回讀原生狀態。六欄人工入口的SpecialInfo接受凍結XML節點；新完整Replay入口另外經原始JSON parser讀取完整Card及SpecialInfo。兩者均使用原生條件，未知欄位不補值。\n\n## 全量資料及兩種範圍\n\n| 快照 | 卡牌配置 | 原始技能節點 | 唯一SkillID | Prototype | 圖鑑列名 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| Google APK0.43.3／102 | 472 | 4261 | 4261 | 125 | 241 |\n| 2026-10-31更新快取候選 | 477 | 4333 | 4332 | 126 | 243 |\n\n安裝包52份config XML已完整索引；快取候選以28份從研究模擬器app資源目錄唯讀取得的XML覆寫，另外24份引用原包。登入UI版本0.43.3.18是範圍上下文，不是XML內嵌版本。最新唯讀實機對照已確認實際載入477張Card與4332個唯一Skill的全部選定運算欄位，和原生讀取候選XML的結果零差異，見[全量對照](../evidence/live-active-config-match-20261031.json)。這不等於已驗證全部52表的FileUtils搜尋優先序或伺服器等價；舊候選manifest不回寫升格。\n\n快取Skill900有兩筆不同定義。原生載入器及實際lookup證明採第一筆Proto58，第二筆Proto66保留為shadowed，沒有無聲覆寫或丟棄。見[鍵選擇證據](../evidence/native-config-key-resolution-0433-20261031.json)。\n\n| 模型／資料 | 入口 |\n| --- | --- |\n| 所有CardID、各星技能、level成長、造型、銘文／符文及參數向量 | [GameCatalog](../src/sanguo/game_catalog.py)、[原包底帳](../models/game-catalog-0433.json)、[快取底帳](../models/game-catalog-runtime-20261031.json) |\n| 逐SkillID可解釋Python IR | [SkillRegistry](../src/sanguo/skill_registry.py)、[快取覆蓋](../models/skill-coverage-runtime-20261031.json) |\n| 原生任意明示卡牌／兵法／特殊條件場景 | [NativeRunner](../src/sanguo/native_runner.py)、[可運行範例](../models/native-core-example-v1.json) |\n| 敵方關卡身份、卡位與覆寫 | [EncounterModel](../src/sanguo/encounter_model.py)、[關卡覆蓋](../models/encounter-coverage-runtime-20261031.json) |\n| 原生條件、亂數帶及選取邏輯的獨立模型 | [native_conditions.py](../src/sanguo/native_conditions.py)、[native_random.py](../src/sanguo/native_random.py) |\n\nPython IR目前只完整表達特定參數子case：34族有明確分支；快取4333原始列中1034 supported、626 partial、2673 unsupported。這是**Python翻譯層**的覆蓋，不是把其餘原生效果判成不存在；原生後端執行原始實作。兩種後端均保留 `domain=hypothesis`，不冒稱現行遊戲已校準。\n\n## 基礎機制已補到的具體規格\n\n- 既有手牌先減等待，再抽新卡；新抽卡不同次減等待。就緒卡同批放完，之後才依優先佇列處理入場效果。\n- 每張卡依序完成技能、普攻及收尾；新召喚、被動、傷害、移動／死亡與入場技有各自的佇列優先權。\n- 原生復活helper回手牌，滿則回牌庫前；另有固定回牌庫helper。不能把復活、重生、模板召喚與複製合成同一操作。\n- 豪氣、天罡、被動封鎖與各種控制的門檻不同；Proto65建立臨時技能、執行、刪除，並非永久偷學。Proto100重建Card，並非複製敵人當下受傷／增益狀態。\n- 將緣條件包含自身，還有額外勢力／性別及有序萬用見證規則；不能用名稱相似或簡單AND代替。\n- 戰鬥亂數是可回繞byte帶；選卡有「全選不耗值」及「過濾後逐張耗值」等分支，輸出按位置排序。Python seed不等於原生同seed；關卡初始化的 `std::rand` 是另一個來源。\n- 牌庫、手牌、場上全空可觸發結束，墓地不計；不必先把城牆打到0。結算中超時、牌空、HP有先後與覆寫，`timeOver`及`downWin`可同真，不能把單一flag擅自換成勝率或平手。\n- 已從實際UI更新函數確認 `ceil(nativeTurn/2)`；原生預設80對應UI40回合，180為setter上限。魔王等三條開戰路徑將配置limitTurn乘二。\n\n完整函數位址、雜湊與適用邊界見[原生機制](native-mechanics-complete.md)、[勝負／回合](native-victory.md)；已確認的是指定原包程式，未把所有大類正式規則升為實服Verified。\n\n## 已做的運行與審核\n\n[全圖鑑測試](../evidence/native-guide-runtime-check-20261031.json)對243個不同CardID各建立一場明示人工對局：**243／243原生終局，0執行失敗，觀測到103種exec入口**。每場都從同一已驗八表checkpoint復原，完整原始trace以gzip留本機並逐檔核對雜湊。\n\n另有7組較完整原生整合案例，包含兵法、更新快取新卡、曹植卡池召從、VIP敵方陣容、五張預置卡與特殊勝利條件；各例checkpoint重播的完整狀態及觀測一致。這些均是指定輸入的軟體測試，不是實服同條件戰報。\n\n獨立審核已找到並促成修正：有號HP解碼、資料import靜默0、strtod不支援格式假成功、最後一步誤判超限、半初始化失敗後繼續執行、零指令預算取消上限，以及未載卡池／銘文／兵法數值表的缺口。原生函數未被Python效果override；所有IO／ABI邊界和不支援範圍留在收據。\n\n前批完整軟體測試333項通過、0跳過；CLI範例也由該批最終程式完成205個microstep並保留runner指紋。資料驗證及SQLite重建通過。檔案雜湊、測試原始記錄與後續阻擋見[整合收據](../evidence/full-model-integration-20261031.json)。\n\n「建構成功」「進入exec」「效果成功」「分支覆蓋」「實服校準」分開統計。243張各一種人工對手／星級／等級／亂數帶不等於全組合、全合法養成或所有分支已驗證。模型不輸出配隊推薦或遊戲積分推算。\n\n新增[豪氣與異常互動回歸](native-interactions-affliction.md)：兩配置各90個獨立原生API路由格，另8次完整自動對局（含2次checkpoint重播），7個新測試全部通過。實際鬼球caller對裸卡可落昏迷、對豪氣未落地；真正妖刃／鎮魂caller則能在豪氣卡上產生重傷／鎮魂。checked入口、unchecked入口與direct介入分開，沒有把低層API可通當一般技能可穿免疫。重施、0／負小值、封被動與選擇清除也有指定差分；神速、附身、死亡／復活繼承及整體E／F仍未驗收。詳見[本批整合收據](../evidence/full-model-interactions-integration-20261031.json)。\n\n全量能力探查另發現非空`extra_skills`入口有原生current-iterator生命週期阻擋，真正producer仍未閉合；公開runner現於啟動VM前明確拒絕非空`extra_skill_ids`。沒有用手寫迭代器或偽技能補通。這與已驗證的ExtraCard預置、銘文／符文槽及本批互動案例是不同入口，不將它們混算完整支援。見[靜態原因](native-extra-skill-block.md)與[preflight回歸](../evidence/full-model-extra-skill-block-20261031.json)。\n\n補充[兩個Prototype499的用途審計](native-null-skill-499.md)：原生銘文候選載入器明確排除ID1145／1146，兩份52表卻都缺相應Inscription條目；工廠null與候選排除已證，真正producer仍Unknown，沒有補noop或宣告契約C通過。這批只有靜態來源審核，沒有新增VM／實場效果覆蓋。\n\n新增[第二場地牢條件預測](live-rog-stage002-conditional.md)：預測先推送後，實際UI12勝利、城牆16843／2130、四場位AT／HP與四次兵法序列吻合。遊戲自然停在首個兵法點後才按Auto，字面不中斷政策未成立；max80未成功實讀、完整G仍未通過。成功後觀察到進度0→1及下一關銘文popup，尚未選取銘文。\n\n新增[一般關卡context綁定](ordinary-context.md)：以真正開戰的Story ID與Difficulty零基索引，嚴格對回兩份配置各552個既有encounter來源及原XML片段。10項純測試與1104個來源身分回查通過；這只閉合來源身分，XML到最終敵Card、rune、初始化抽樣及server response關聯仍未知，972個legacy關卡未因此解除阻擋。\n\n新增[地牢銘文候選模型](live-rog-inscription-choice.md)：唯讀取得五個Inscription ID並由原生consumer接回名稱與技能配置；首份torn保留、第二份穩定。第一項修葺4顯示1040，尚未確認或賦予，未操作主帳既有銘文；1618／1620／1621的候選與模式池路徑仍與server產生器及實際效果驗收分開。\n\n## 敵方關卡模型仍在完成\n\n快取共1012筆encounter、7340主要卡位、575預置特殊卡、449勝利條件。每張敵卡保留encounter／slot身份、原XML位置與覆寫，不回寫成玩家通用卡。\n\n212個表面無id的卡位其實有RandomCard候選，另有271個隨機銘文卡位；已解析候選，並識別出獨立的初始化RNG，尚未接入其完整原生生成流程。40筆direct-producer關卡的203主要卡位、全部575特殊卡已綁原生六欄；其中20關能在補齊顯式玩家／tape／回合輸入後啟動。其餘972個legacy關卡的CardLevelInfo到runtime Card／server payload，以及20個boss／mode關卡的覆寫tuple仍未閉合。196個rune欄未被該legacy loader讀取，不能套另一條路徑的規則。\n\n449條勝利條件可交原生SpecialInfo解析，但它們全部位於legacy關卡；不能因此把整關標為可執行。來源與逐項阻擋見[producer證據](../evidence/encounter-producers-0433-20261031.json)及覆蓋底帳。\n\n## 執行與重建\n\n一般資料檢查仍只需Python3.12標準函式庫。原生後端另外使用固定版本 `unicorn==2.1.4`、`pyelftools==0.32`，可安裝專案的 `native` optional dependencies。本機已將這兩個依賴安裝在 `outputs/native-oracle-deps/`；原生二進位只留外部，必須符合凍結SHA。\n\n```powershell\n$env:PYTHONPATH = 'src;outputs/native-oracle-deps'\n$env:PYTHONIOENCODING = 'utf-8'\n# SANGUO_NATIVE_LIBRARY 指向本機已凍結的libMyGame.so；憑證不用作原生運算輸入。\npython -m sanguo native-run --scenario models/native-core-example-v1.json --output outputs/native-example.json\npython -m sanguo.game_catalog --manifest evidence/client-resources/runtime-cache-google-20261031/manifest.json summary\n```\n\n輸出拒絕覆寫，完整結果保存後CLI只顯示摘要。原生後端缺依賴、表未初始化、輸入回查不符或未達終局均不回報完成。舊 `model-run/search/compare` 繼續作Python IR局部研究；[六卡舊版](executable-model.md)與720牌序排名屬歷史候選，不應作目前遊戲推薦。\n\n## 持續工作與完成門檻\n\n### 2026-10-31接續：魔王覆寫與玩家限制\n\n新增[原生關卡生成](native-encounters.md)與`NativeEncounter`：972個legacy關卡、7137個descriptor均由真正`BattleInfo.load/getCard`完成回查，含212個RandomCard與271個隨機銘文卡位，有限libc返回值與戰鬥亂數帶分離。四類明示實驗bridge已完成原生對局及重播，含真正達成特殊勝利條件。這仍不是已找到client/server最終Card producer；972關的正式完整對局狀態保持blocked。\n\n進一步找到154個RandomCard候選另帶rune，而此legacy loader不讀。新wrapper將其74個卡位，連同196個外層rune卡位，共270個卡位／34關保留阻擋，不能自動補成rune0。大型LevelInfo XML清理曾超出2M指令預算，原失敗保留；只對具固定雜湊的XML刪除解構子提供20M有限預算，原始戰鬥函數與原core未改。\n\n新增[魔王初始化](native-boss-initialization.md)及`NativeBossBattle`，將三條原生response producer的欄位明示綁定到原始`initPlayers`。原包／快取候選共8個完整人工對局，從配置checkpoint重建後trace及觀測一致。這使有來源的tuple可以運算；20筆XML配置仍缺真正response欄位，不能把`baseHP`當當前血量。新證據也更正舊producer文字：覆寫的是currentHP及HPBase，maxHP保持原卡值。\n\n新增[玩家養成／裝備約束](native-loadout-legality.md)及[LoadoutModel](../src/sanguo/loadout_model.py)，檢查明示evolve的等級上限、配置養成／星數上限、造型對卡與滿星、銘文／符文分類及各自門檻，並提供兩個有方向的原生衝突查詢。未知evolve不借六欄makeInfo的0；JSON `bless`不等同銘文技能槽。檢查通過也維持持有與實服合法性Unknown。\n\n快取新增rare9銘文與rare3符文依凍結UI都需evolve8，但同一快照MaxEvolveTimes仍為7。保留此候選版本衝突，不能為讓新項目通過就放寬上限，也不能外推伺服器永遠不可用。\n\n前批未閉合的完整Card初始化已由下節新增管線補上；六欄makeInfo仍保留原本人工案例範圍，不把兩者混為相同輸入。\n\n本次三個新模組的29項針對性測試全部通過、0跳過，含真正原生整合；原core與既有關卡底帳未改。獨立審核指出的造型滿星漏檢已補入回歸。版本、來源／測試雜湊、人工限制算例及仍缺的完整驗收見[接續整合收據](../evidence/full-model-continuation-20261031.json)。本次沒有重跑未變更的前批333項，不將兩批數字冒稱一次新的完整suite。\n\n使用者已取消半小時排程；automation-8已刪除，改成本對話的active goal持續執行完整建模及審核，無固定排程間隔。歷史收據保留建立當時狀態。完成仍以[完整模型契約](full-model-contract.md)及最新實證為準，不因單批變更提交或全圖鑑單例跑通就停止其餘建模。\n\n### 2026-10-31接續：完整帳號實例、真Replay與首場校準\n\n[NativePlayerBattle](native-player-initialization.md)經原始RapidJSON／Card parser保留14欄及64B原生Card，evolve、exp、獨立銘文／符文不再由六欄0取代。實機持有327張卡、171個模板ID，兩次完整私有讀取一致；匿名模型全部通過原生完整欄位回查、evolve上限及普通出生AT／HP對照。這不是327場完整對局，持有與已知裝備限制通過也不自動代表各模式伺服器合法性。詳見[持有實例](owned-roster.md)。\n\n[NativeResponseBattle](native-response-producer.md)把七條原始Message writer／SocketPackage parser接到runtime Card；22個完整人工對局與checkpoint重播通過，另12個NaN／Inf負例明確拒絕。它閉合client對response的消費，伺服器如何產生一般關卡response仍未知。[NativeReplayBattle](native-replay.md)另外接完整雙側初始Replay、SpecialInfo及原生兵法command setter；11個測試方法、6場人工終局及重播通過。BP+0x60、Card+0x3a、Dialog、初始RNG位置不能由JSON表達的非零來源保持阻擋。\n\n[牌組成本與限制](native-deck-constraints.md)已以實機上限及原始getter檢查。目前選中普通牌組6卡、8槽、cost133／cap166，兵法ID11／Lv60；不套成所有模式固定限制。實機追查還更正一項原假設：CommonConfig loader只讀銘文L1至L8，L9位置來自BSS的0，XML中的L9=4未被該loader讀取；29個舊成本輸入加rare9案例共30個重新回查通過，保留原錯誤fixture及差異。\n\n[唯讀快照](live-battle-snapshot.md)與[初始Replay來源](live-replay-snapshot.md)透過受限[本機ADB通道](read-only-memory.md)取得；雙讀一致才有state，torn／場景失效不使用。首次實場為魔*曹植免費試打：使用真實9卡、256B亂數帶、兵法指令及具來源的魔王覆寫，離線515個microstep終局。初期turn5／phase2所有已解碼欄位完全相等；結束前後UI回合12、雙方城牆538／9960329、敵方5卡AT／HP和手牌符合模型，分屬未遮擋卡值及結算畫面，沒有合稱同時取得完整終局。魔王大HP顯示經f32，不能直接拿UI整數當底層int32。詳見[試打校準](live-boss-calibration.md)。\n\nUI分別顯示基礎832、倍率1.83與總分1524，與原生淨HP差83355分開保存；三個可見標籤不能當精確乘法，server damage→pts公式尚未知。只有一個實場和可見終局約束，尚未取得終局全部內存欄位／逐事件完整對照、保留對局及所有分支驗收，正式29項規則不因此自動升格。本批原始記錄與來源版本均保留，原生core未修改。\n\n此批消耗一次試打：確認窗0元寶，元寶8075及正式挑戰10前後不變，試打20→19。程式版本、各批測試與獨立審核集中於[完整輸入接續收據](../evidence/full-model-live-inputs-20261031.json)。研究模擬器保持運行。優先閉合各模式輸入、裝備／養成邊界、未測互動、保留實戰及計分，再完成最終獨立審核；卡牌分解／熔煉、既有銘文改動及真金付款持續禁止。\n\n### 2026-10-31接續：全配置建立、Def與保留對局\n\n[全配置能力查詢](native-capabilities.md)完成477模板／2134個配置星域、4332次factory（4330非空、2個499 null）、365個裝備／造型、31組Proto98完整召喚候選及245個wrapper目標／型別閘回查。固定引用閉包3890→4119，剩213個ID仍保持未分類，不能稱unused。這批零戰鬥microstep，沒有把建構成功升格效果驗證；非空初始extra的失敗仍使`construction_complete=false`。\n\n獨立審核另修正能力輸出的ABI解碼：原`getArbitrarily`的W0值4294967295其實是signed32的-1，否則會把普通卡誤當萬用條件。v2保留原native來源，只從舊報告派生2500個getter profile，2495個此類sentinel改為-1，反投影W0後與原物件全等。新8項純測試通過、5項native明確跳過，沒有冒稱以新source重跑原矩陣。\n\n[獨立Def Replay](native-def-replay.md)依兩個原始selector欄選擇真正`initPlayersDef`，兩側constructor均false-stats；完整Card64B、BP、SpecialInfo及command保留。6項測試通過，兩場65／59步人工對局及checkpoint重播吻合；普通路由的66個暴露快照對照僅限該fixture。Compete response的HP前處理未套入這條保存後Replay路由；Expedition另有下節的新Replay入口，Extends及未接的response前處理仍待閉合。\n\n[第二場保留對局](../evidence/live-boss-trial002-validation-20261031.json)在取得初始Card／tape後、恢復Auto之前固定完整預測，且`df51168`於終局前同步GitHub。原模型1074個microstep，預測UI19、城牆0／9960329、6次兵法及可見雙方卡AT／HP全部吻合。這是指定相同牌組／魔王的新亂數帶條件預測，沒有把UI當全部terminal VM；原預測不修改，積分4312／1.83／7892另記為伺服器顯示資料。\n\n新[站位解碼](live-battle-snapshot.md)補上原生`Card.position`，和deque索引分開。死亡可先erase列表，回合末才重編position；phase4城牆歸零提前結束時，畫面保留空位。事後用原第二場輸入重跑，1074步完整原trace逐項相等，新增observer讀到呂布deque index0／position1，符合畫面第2格。此欄是事後觀測補充，不回填成原先已預測的站位。\n\n本次第二場再用一次0元寶試打，試打19→18；累計兩次、元寶8075及正式挑戰10不變。新批的版本、獨立審核及驗收界線見[整合收據](../evidence/full-model-coverage-holdout-20261031.json)。全目標仍在持續，未進入推薦。\n\n### 2026-10-31接續：true-stats、神速及數值鏈\n\n[Expedition Replay](native-expedition-replay.md)接真selector4／11及`initPlayersExpedition`，兩側constructor實際W3=1。raw float32 AT／HP向0截為current值，base及maxHP保留原生對照；birth、start及首次draw的`resetAttribute(false)`前後均回查。兩場65／68步及checkpoint重播、6個constructor邊界探查、來源拒絕域通過，共6項測試。負值只限人工來源；不重套原response的carryover前處理，也不稱整個模式已實服驗收。\n\n[神速](native-haste.md)精確綁Skill2201／Prototype62／params `[100,3,1]`。3項測試覆蓋兩配置共16個原生方法情境與各自checkpoint重播，另4次完整原生運行。最慢／最快與首個平手、空手牌仍耗機率亂數、機率失敗、滿5場時wait0留手牌，均保留來源。完整時序例先放完ready batch的220與4，再於phase2讓58等待3→0、同microstep specialSummon入場。等待由原draw形成，未手改。\n\n「附身」及近字面詞在兩份52表、原生symbols查詢均未綁到明確技能；附命7005／Proto64及傀儡背景文字沒有alias證據，保持Unknown，沒有拿化身／複製替代。62族45／46列與6302版本參數差異也保留，不能因都叫加速就合併。\n\n[傷害／吸血／治療](native-damage-heal.md)的5項測試包含14個自動案例及4次額外checkpoint基準／重播，共18次原生終局，另有直接heal及f32／signed32邊界。原AT332、減105後實扣227，吸血按實際event得到90，再受重傷37%得到56；合併一次取整57的候選被排除。格擋700至0、上限200至80及所測334 bypass都有實扣／返回event／FIFO／heal鏈回查；同步與遞延caller分開。人工API的INTMAX加法wrap另存，不當正常可達技能或全算法結論。\n\n本批原生core、既有配置及帳號均未變更。各組測試分開驗收，未重跑原333或243單例，也未新增配隊建議。版本、失敗沿革與獨立審核見[整合收據](../evidence/full-model-expedition-haste-numeric-20261031.json)。\n\n### 2026-10-31接續：復活身分、地牢狀態與時間來源更正\n\n[復活／複製](native-revive-copy.md)新增5項原生回歸。兩配置各一場完整自動重生案例及checkpoint重播，共4次終局，均保留同一BattleCard及永久技能物件；另18個原方法情境分開核回手牌／滿手回牌庫、鎮魂值0與正值、原模板複製。所測100配置建立新實例，保留ID／level／star／skin／第一裝備，exp／evolve／第二裝備為0；受傷與增益不照搬。人工移墓API、真致死caller及全自動流程明確分開，未外推所有復活或召喚清理分支。\n\n[地牢原生狀態](native-rog-state.md)補Get／Reset／Refresh／Restart／EventPay／End六種成功response，兩配置共12次原writer／parser往返與12對assignment重播、2個狀態置換及10個負例，5項測試通過。完整Card池、六份保存Deck與目前編隊依原getter查詢；六Deck不是六部署槽。此批零戰鬥，不自行推進樓層或扣命。CommonConfig真Load因未支援pthread_mutex_lock而阻擋，原錯誤保留；模式level／牆HP／cost保持null，未借普通帳號值或假mutex結果補通。\n\nReplay來源另有[八short時間更正](live-replay-snapshot.md)：weekday與year_day是原生DateTime欄位，並非padding；原JSON parser／writer只表達前六欄，沒有自動推導另外兩欄。18項人工記憶體測試及獨立重跑通過。root稍後的[唯讀實機採集](../evidence/live-replay-datetime-later-check-20261031.json)讀到八欄，舊六值及明列的遊戲來源欄吻合；這是後採集證據，沒有回填原預測或聲稱歷史兩欄相等。Card+0x3a是真wire欄位，尾+0x3c僅未序列化，亦不再統稱全域無用padding。\n\n三批來源、原失敗、審核及驗收界線見[整合收據](../evidence/full-model-rog-lifecycle-datetime-20261031.json)。正式129／226／29Unknown／6觀測計數不變；地牢實服與完整模式、全部互動及最終審核仍在進行。\n\n### 2026-10-31接續：地牢初選來源、條件context與裸wire\n\n新增[地牢來源投影](live-rog-calibration.md)：`initial001/002`與`choice001`仍是空pool；另沿有根RogCardPopupLayer讀到20個候選／7已選／required8，完成初選後`drafted001`才有8張Card14。八張的來源AT／HP、等級／星級已由獨立圖像審核對上，保存Deck仍空，045畫面為0張／8可見槽／統率0/124。本批截止於此，沒有地牢戰鬥、終局、跨層或策略結論；卡包8張不等於已部署8張，兩個未知RogInfo向量也不是popup候選。\n\n[LiveRog cache](live-rog-snapshot.md)有15項純記憶體測試，[popup](live-rog-card-choice.md)有7項；之後實機來源另留transport與採集時間，不能把工具mocks說成實機驗收。公開投影不含未知scalar／日期／Card尾欄的值或個別hash，也不含原UID／名字／地址。空或非空cache均沒有被當成功server response的旗標。\n\n[NativeRogContext](native-rog-context.md)補一條可執行的條件投影：從明示Common50／5與raw進度0，真正載入兩配置的RoleExp並執行原三getter，得到level50、牆HP18800、統率124。5項測試涵蓋兩配置共180列／900個數值、24個人工查詢、4個有源cache投影及checkpoint／未投影讀取拒絕。這不重標先前Common Load失敗或null輸出；完整Load仍未成功，live RoleExp與server等價、部署上限及扣費保持各自未知。此124與045可見cap一致，18800還沒有本批戰鬥HP實測。\n\n新[裸wire Replay](native-wire-replay.md)保留原JSON未表達的Card3a、BP60、Dialog及八時間欄。v1 run003兩場ordinary人工對局及CP仍綁舊source；v2只補純converter匿名域門檻並另跑4pure，原4檔bytes與收據保留定位。稍後第二場真Replay另產990B匿名derived body，獨立byte解碼完整吻合6+3卡／8short／256B tape；該次沒有initialize或run，沒有真server packet或boss終局校準宣稱，原預測不改。\n\n新[匿名初選模型](../models/rog-initial-draft-observed-20261031.json)只保存有源公開欄位，`complete_mode=false`且不是完整RogInfo fixture。整合收據見[地牢／wire接續](../evidence/full-model-rog-live-wire-20261031.json)。正式129／226／29Unknown／6觀測保持不變，完整模式與A至H驗收門檻未降低。\n\n### 2026-10-31接續：地牢空槽修正與前戰bridge\n\nUI056顯示「陣容保存成功」、無兵法及119/124。原v1在`deck001`因合法空槽0回傳`deck_identifier_outside_proven_domain`，沒有state；此失敗及已正式保存的v1原檔／收據保留。原生Rog編輯器會保留八格向量中的0，只有全0才縮成空向量；[快照v2](live-rog-snapshot-v2.md)因此新增有源0域及位置投影，負數／large64仍拒。19項mock通過，原17加新增10個函數bytes皆在雙讀fence內。\n\n根代理以v2重新取得`deckv2001`，152次／48638B唯讀、helper已驗且關閉；pool仍為八張，current Deck原值為`[49,4,41,106,52,206,7,0]`、strategy0／turn0。[NativeRogStateV2](native-rog-state-v2.md)保留原卡位，原getter回傳壓縮後的七張Card；兩配置四種卡位格共八次原RogGet往返及八對query checkpoint通過，沒有重標v1六種response原測試。\n\n另以這份已保存來源完成[匿名衍生fixture bridge](../evidence/rog-deckv2-real-bridge-20261031.json)：完整必要unknown只在私有outputs中傳入原writer／parser、assignment與getter；成本直接取已assignment狀態的原生七卡vector，得到119，與該次UI約束吻合。沒有把衍生body說成攔截server封包，沒有公開unknown值／個別hash，wire60也不冒稱live64尾部全等。原生context的v1 sourcebinding與條件範圍不自動擴到v2。\n\n本批[整合收據](../evidence/full-model-rog-zero-slot-20261031.json)只到保存編隊與前戰bridge；不含本次地牢戰鬥、scene診斷或posthoc，不建立manual holdout或完整模式通過結論。正式129／226／29Unknown／6觀測、`complete_mode=false`及server等價未知均不變。\n\n### 2026-10-31接續：第一場地牢事後校準\n\n[第一場實服地牢](live-rog-stage001-posthoc.md)已取得7張玩家／8張敵卡、256B亂數帶及原始兵法來源。原定先切手動再固定預測的計畫未能執行：未裝兵法的畫面僅有x2／跳過，場面快照另以scene graph的`invalid_pointer`拒絕。預註冊保持原樣，沒有完整輸入gate或forecast產物，預熱worker後來依原15分鐘上限失敗；不把這次當保留驗證成功。\n\n後續明示事後運算，保留玩家無兵法、敵方兵法1／Lv60／gate4，未改Card、tape或command。原生582步終局及checkpoint重播的完整暴露trace／四組觀測／離線終局decoder一致；錄影原幀顯示UI13、玩家「失敗」、城牆0／7584，以及六張場上卡的12個AT／HP數字和位置，均吻合。這是有限可見約束；沒有live完整terminal、逐事件、RNG／狀態／佇列或maxHP驗證。max80僅依該ELF成功Rog路徑的新Logic constructor，實機上限未讀成功，保持條件限制。\n\n[結算路由](native-rog-end-route.md)另證正常Rog敗北仍可送End，非零aux路由另有跳過分支。後採原值15／0、回頁及重新進場的相等公開cache均不證明第一戰當時路由、封包或server未改；跨層、命數與結算更新保持Unknown。此批原生與影像由不同代理審核，錄影完整解碼退出0但有DTS警告，原失敗、時間與媒體均保留。完整版本見[整合收據](../evidence/full-model-rog-stage001-calibration-integration-20261031.json)，正式data計數及全模型未完成狀態不變。\n\n### 2026-10-31接續：法術免疫、零傷與反彈\n\n[法術機制回歸](native-magic-damage.md)補上真配置Skill764／Prototype60的1200法傷、574／230免疫、513與595／233固定減傷，以及701／232百分比反彈。兩配置各5場真技能caller對局，加原包1組checkpoint，共12次完整原生終點；另6次同額1200直接API分層，4項測試通過。觀測器只讀，Card220原恐襲／假死／自爆完整保留，沒有把低層入口可通替代真caller成功。\n\n免疫在gate擋下後沒有232受法傷callback；減至0仍排入type1暫存、接收0並進入232.exec，但不產生反彈傷害。減800後實扣400，再由原生float32百分比路徑反彈divine180。配置1019的divine1500對實裝230／232跳過法傷入口與callback；本批沒有1019對233的配置案例，233繞過只有原始分流的靜態支持，兩種caller傷害也不同。\n\n首輪事件窗口誤包含保留恐襲的其它法傷，原失敗及十份raw完整保留；通過的run002仍綁原測試來源。現測試檔只更正一則技能名註解，AST含常數全等，沒有重標為新source跑過原生。公開first-chain只省一種控制marker，generic incoming對233不是傷害入參，原始觀測及欄位語義分開保存。\n\n[本批整合收據](../evidence/full-model-magic-integration-20261031.json)保留四份機制檔原hash、兩次peer文字／schema澄清及凍結來源。230非空清單、231閃避、331吸收、240／340／334交互、致死／假死／反彈迴圈、機率及全部取整域仍未驗；完整E／F及實服校準不因此通過。正式129來源／226斷言／29Unknown／6觀測不變，未進入配隊推薦。\n\n### 2026-11-01第六族神速與查詢：推進C至6／125及H，整體0／8不變\n\n[62神速](native-prototype62-haste.md)原包45／快取46個選定SkillID經12條完整獨立審核接受；24新主對局＋2完整config checkpoint與舊16API／16CP／4自然終局分期。101嚴格counter>1、202只減一次99998後嚴格>2，與空手牌提前返回分開；不能把初始99999說成一定首次施放。65真臨時owner及刪除、100依來源模板原生重建與Summon不重播均保留來源；「附身」仍無精確ID，不猜別名。修正空手牌的錯oracle只重驗保存結果，沒有重跑原矩陣。\n\n同一registry追加typed62，保留原五族24087B完整前綴及未改通用facade；binding-v5精確綁不可變v6，current鏡像同批更新。6303在原包是實際Proto60，該版不接受成62；6302兩版原參數亦不混。原包178／快取181、119個其他Unknown與29正式Unknown／9原生子條款／取得v8／舊327持有來源分域。新正式18pure、6答3拒CLI、兩版各3 fresh入口通；007只是limits兩文字的後繼，00618pure／13CLI／20fresh保留原時期。見[原子整合收據](../evidence/full-model-prototype62-query6-integration-v2-20261101.json)。B主0／972、0／20及給定response的client6／20不變，本批無新實服、UI或帳號動作。\n\n### 2026-11-01當次玩家輸入與查詢：推進B與H，主producer仍0／972、0／20\n\n[338輸入模型](player-current-input-model.md)將當次完整匿名Card14依真UID／64B對應到原327出生來源，加上11新增原14JSON／normal false出生及整份11 CP。共同12欄、完整14及getMaxLevel的338是來源綁定、混合時期，沒有重跑327；ATBase／HPBase及本批出生CP只新11，缺欄不以其他數值補。原327模型及其原生結果原樣保存。另公開同窗338Card14／111正ID InscriptionInfo／raw0一筆的匿名庫存字典，不等於111件或可裝技能。\n\n真成本函數逐338張＋整份338 CP與先凍期望完全相等，必要171 Card.cost／94銘文rare與所選XML及native欄逐值吻合；Common48B及初始化guard是實收匯入，沒有呼Common ctor／fullLoad、套XML L9或以BSS0充來源。樣本187張帶銘文只rare1–6、零Rune，沒有新增rare7–9／Rune／507原API覆蓋。早期末筆超時接受缺口在實跑前修正，原反例及v1／v2保留。\n\n[統一查詢](observed-player-input-query.md)以單一應用composition加入純provider，六族完整ref／37551B Domain／83e2 facade與舊327來源維持。新增player_constraints standard及卡牌旁列observed_current_cost，每instance依manifest必要欄判定；原API只執行快取profile，原包只匹配必要欄不冒新實跑。23 formal pure／6答5拒CLI／兩版共6 fresh入口通，私有父目錄read前與矛盾proof／327全14對應守門均經獨立反例修正，0重原生矩陣。見[整合收據](../evidence/full-model-current-player-input-integration-20261101.json)。來源／原API／CP／純衍生／查詢分期，player_legal=null；六族6／125、9原生子條款、29正式Unknown、A–H0／8、B主0／972與0／20、client6／20不升。下一優先回到具體關卡／魔王producer輸入，避免以玩家或C子域替代主缺口。\n\n\n### 2026-11-01 B黑箱契約批：推進B的可驗收終點，未增加通過分子\n\n依監工#4修訂先前需要server內部來源的單一計量。新增[可達終點與採集順序](native-encounter-blackbox.md)及正式[契約v1](../models/encounter-blackbox-contract-20261101-v1.json)，將逐關事前來源預測、群規則推廣、給定response接收端及server內部來源分列。直接XML獨立審核1951個適用variant，確認runtime972＋20與原包939＋20；25個runtime群及72提出樣本是來源分層，沒有72次開戰授權。Story0 training／1、2 producer保留先固定；舊UI／leveling暴露及3AP當次報價明示，尚無實付或新對局。\n\n原跨版48群草稿、兩個來源假設失敗及精確來源epochs保留；supervisor內容與原識別媒體不發布。這批使B有可達測試標準，不以更名增加通過數：逐關0／972、0／20，群推廣0／972、0／20，接受群0／25，原server0／972、0／20與client6／20；完整族6／125、A–H0／8、9項原生子條款及29正式Unknown維持。下一步先單次training0真來源，再凍結保留關預測；C40新原生結果另批審核。\n\n### 2026-11-01 Story訓練與預測凍結批：推進B驗收前置，通過分子未增加\n\n[正式規則及完整期待](native-story-pilot-rule.md)只接受兩manifest的Story0／1／2、difficulty ordinal0、route0及外生opaque2；XML來源欄與訓練學得缺省假說分開。Story1、2已在新Start之前固定，原222927B期待及11014B規則exact，沒有看到新response後改值。Story2光環後有效phase0仍null，不能用進場前base取代；其舊UI／leveling曝光不冒完整G未見域。\n\nStory0實收來源經原生ordinary false路徑，main與完整config CP各init＋恰1step；唯一tuple(1,0,1)的全部已解state、7卡39有序技能與raw currentcountry全等，與完整技能內部狀態／isSameCountry不同。002缺identifiers_anonymized歸屬flag在writer前拒絕，003只更正metadata，原失敗及readiness保留。root完成單次訓練後回圖UI剩9／10、報價3AP，淨體力110→108含被動恢復不能推實扣2；未錄完整terminal或explicit勝利面板，不增加G。\n\n正式source／觀測／原結果／獨立peer與程式epochs可查，真正formal-only fresh完成12項純回歸，沒有重跑native。訓練屬in-sample，B逐關0／972、0／20，群推廣0／972、0／20，接受群0／25、原server軸與client6／20不變。C7／125、A–H0／8與9原生子條款／29正式Unknown不升。下一步才採固定保留1／2並逐欄驗收；群推廣仍須覆蓋來源、數值、缺省及覆寫分支。\n\n### 2026-11-01保留關算法補充：固定B驗收流程，尚未新增對局\n\n[來源epochs及獨立readiness](../evidence/native-story-heldout-prestart-algorithm-20261101.json)在Story1／2新Start之前固定：NPC/BP/兵法/Special均取f3da／310645，actual只白名單外生；raw比較後才原init＋1step和整CP。原Story2 phase0 null不改，條件算法不是literal事前全數值預測。真preStart baseline已見context1與舊Replay0同存，新增enemy-material freshness守門；晚期／torn／缺視圖不填值或搜尋phase。B／cohort／G／server未加，C7／125與A–H0／8保持。\n\n### 2026-11-01 Story1來源與UI初始化：保留原失敗，增加B／D校準子域\n\n[原UI入場流程](native-story-ui-initialization.md)把Story1的兩項結論分開：25項raw來源預測事前全等，原固定init＋1step卻停(0,0,0)而失敗、未進CP。新源證onWebBattleStart在showDialog之前循環原execTurn直到isExtraCardStarted；v3每pass第2次firstTrue即停，全state／10卡48有序技能／925B body與wholeCP相等。這是源證導出的事後校準，原失敗與其公開狀態衍生／兩份resultpeer同時保留，不回標保留成功。v3的Story2 publicationproof在新Start前必須另證exactmanifest／commit／全文回讀及UTC順序。\n\n原f3da規則／310645 literal與phase0 null不改，未拿實收敵方機制餵回模型或搜尋phase。Story1後續Auto與回圖不當完整G；AP淨0不能當免耗，次數10→9與報價3分開。B逐關／群推廣／接受群／server所有完整分子保持0，C7／125、A–H0／8與9／29不升。\n\n### 2026-11-01 桃園結義逐關來源驗收：B主分子1／972，整體0／8不變\n\n[Story2正式接受](native-story2-source-acceptance.md)在規則／原UI算法發布及GitHub全文回讀後單次Start。12項raw預測、初始13卡61槽／rawcountry與完整已解state、原getter第5次firstTrue及整份CP全等；獨立peer依黑箱契約8條接受。新增[接受底帳](../models/encounter-blackbox-acceptance-20261101-v1.json)，僅runtime這一關逐關分子0→1；原result的false／0與Story1事後校準／一步失敗不改。玩家、UID、RNG、時間等來源分開，光環後算法條件性結果不冒literal全部預算。\n\nboss／mode0／20、群推廣0、接受群0／25、server軸0、C7／125、G與A–H0／8不變。實際次數10→9，AP淨−1不冒實扣；UI勝利而terminal聯合fence未建立，不能補G。沒有新增付費、裝備或破壞帳號動作。\n\n### 2026-11-01 忽略防禦完整族及八族查詢：C8／125，整體0／8不變\n\n[334族可讀規格](native-prototype334-ignore-defenses.md)接受兩manifest各4列，原constructor先寫兩個ignore旗標、被動exec另有狀態寫入；203讀+21，200／206／207讀+22，真2664盾先扣，不能把它說成全面穿盾或所有傷害皆真傷。12個nativeends保留9先驗main、1原錯oracle失敗同raw事後校準與2整CP。NoPassive對ctor／handler、copy65／100／4與原致命type9→346→2886caller分別成文，原2868錯期待及真source前後時期不改。\n\n正式schema與其他124族保持，immutable-v8及mutable逐bytes相同，總253／256、聯集256、其他117仍未提升。統一Domain只追加334，舊C7完整50961B前綴、App／facade／成本provider不變；readable-v7／outer-player-v3綁正式來源。真正formal18＋23回歸已通，原新測試錯把Unknown當缺key的兩失敗保留後修正；fresh舊同錯期待也保留，後繼只重用已通41，再完成兩fresh／各6問與13CLI（10答3拒），0VM／ignored讀取。原outer-v2須拒新Domain完整hash，歷史C7比較依readable-v6及原成本DATAprovider。\n\n本批C完整族+1，原生矩陣不重跑；B仍逐關1／972、boss0／20、群0／25，G、A–H0／8、9原生子條款及29正式Unknown不升。見[整合收據](../evidence/full-model-prototype334-query8-integration-20261101.json)。\n\n### 2026-11-01 使用者取得範圍與卡魂：B／H來源定義收斂，整體0／8不變\n\n使用者直接確認寶庫即幻境寶庫，取消另尋獨立入口；[卡包與卡魂](saturday-card-souls.md)將指定免費來源（幻境＋勢力）、一般450對照、勢力500十連及V6活動2888分列，金券排除本次支出但歷史非獨占證不刪。一般／勢力同40魂，V6另14魂且無交集；整卡相對普通差25／21、相對勢力差四／反向29另列。卡魂不是整卡／滿星，未填server概率、合成需求或10個未比較目標強度；原四卡條件評級、量化v8與目前Query8來源不改。新研究範圍層尚未綁查詢，沒有新遊戲／native／query／購買。C8／125、B逐關1／972／boss0／20／群0及G、A–H0／8均不增加。\n\n### 2026-11-01 Story3／4規範事前發布：B保留採集準備，主分子保持1／972\n\n[人公將軍／地公將軍](native-story34-source-plan.md)固定新3／4 ordinal0及完整雙manifest期待；發布獨立source rule與原firstTrue循環／180秒含CP守門。16pure與真正readiness通，未開新Start／實際VM。root只讀Story3當頁3AP／10次及context0/3/0/2，舊Replay仍Story2；Story4 cost／opaque仍Unknown。各自須新manifest發布全文回讀先於單Start，保producerheldout與舊UI曝光之別。兩case不可推成472群通過，原B1／972、boss0／20／群0、C8／125、G與A–H0／8保持。\n\n### 2026-11-01 閃避完整族與九族查詢：C9／125\n\n[203閃避](native-prototype203-dodge.md)在incoming同步onTrigger先決定擋下，稍後12B exec只補顯示旗標。signed RNG比較與NoPassive、攻擊者+21、真正護盾／callback順序分開；兩版28／27列完整語義經獨立接受。14ends分11先驗main、1原oracle失敗同raw事後校準、2整CP；原334控制另計，不重標或補無效空效果。\n\n新immutable-v9僅203/counts/update203改變，其他124族及schema不動。統一Domain追加203、完整C8的64565B前綴保持；真正發現共用facade把runtime ledger27與跨版union28誤比的bug，依manifest核ledger scope、同版碰撞與當版dispatch。6300原包203接受／快取93 Unknown，聯集284與281／283分開，並加3個真registry反例。App／成本provider與338、v8取得來源保持。\n\n實際80項current測試為formal002的18＋18＋21與formal003的23，原六個constructor失敗及cost舊hash一敗保留；只補當期hash fixture後重23。兩fresh各6問有動態禁VM／ignored讀取守門；13個真module CLI無注入file-open audit，10答3拒逐raw經另一代理核完整bytes。CLI最末host相對__file__路徑ValueError保留，採用獨立saved彙整，不冒原runner成功或重13。見[整合](../evidence/full-model-prototype203-query9-integration-20261101.json)。B正式仍1／972、boss0／20、群0與G／A–H0／8，9子條款／29Unknown不升。\n\n### 2026-11-01 Story3／4兩個事前來源接受：B逐關3／972\n\n[新兩關接受](native-story34-source-acceptance.md)依5c59e13發布與GitHub全文回讀後才各單Start，事前固定38raw比較、兩版source與原UI firstTrue循環。兩關各8卡42有序技能槽、每pass1exec、910B匿名body回查與整configCP全等；真正actual來源／結果及可攜提升由不同審核保存。只計runtime指定Story3／4 ordinal0，原Story2不重跑，Story1原失敗／事後校準不改。\n\n新[接受底帳v2](../models/encounter-blackbox-acceptance-20261101-v2.json)為3／972、boss0／20；原v1及Story3-only未發布候選保時期。Story4 preStart Battle observer超節點預算仍保失敗，只有原frozen binder要求的Replay/context pair完整；root漏state的host錯誤在任何save/ADB/Start前，修key後唯一Start，沒有調source預算或重baseline。兩關報價3AP、次數10→9、各XP+282；AP淨+1／−2含恢復，實扣null。原false/0、peer誤label與純metadata更正保留，不把root看圖紀錄當審者直接看媒體。\n\n此批0新VM／戰鬥／UI／query；採用原已保存1main1CP各一關。C9／125及281／283／聯284、server0／972與0／20、client6／20、群0／25、G與A–H0／8、9子條款／29Unknown不變；472同shape群的Victory／兵法／裝備等分支仍不足以整群推廣。下一步轉boss／mode來源覆寫與有限95機制，見[整合收據](../evidence/full-model-story34-source-acceptance-integration-20261101.json)。\n\n### 2026-11-01 魔王當頁快取與normal回合限制\n\n[一次唯讀來源](native-daily-boss-cache-source.md)已找到活動離屏的魔王入侵tab，實讀唯一有根DailyBossLayer cached ID1000／limit40與normal12有序ID逐列40。4016次／58066B、754節點、全部data二讀及code前後hash相同，helper關閉；獨立saved審核沒有重capture或直接看私人圖。\n\n當頁活動尚未開始、試打／挑戰灰，未開新戰或支出。cached可能是next，active／callback-time／server selector仍Unknown；80僅原callback正常取所觀察normal列時的條件推導，非liveLogic讀值，也不消除mode／兵法gate／敵方finalCard與tuple需求。本批只補B的必要來源字段，逐關3／972、boss0／20、群0／25、C9／125及G／A–H0／8保持，後續另查軍團頁，見[整合](../evidence/full-model-daily-boss-cache-source-integration-20261101.json)。\n\n### 2026-11-01 軍團邪神當頁快取與guild兩列\n\n[Guild一次唯讀來源](native-guild-boss-cache-source.md)取得cached1101／40及guild第二vector的1100／1101逐40，719節點、3820讀／55698B、雙讀與code前後一致，helper閉合。獨立來源READY、實際saved及提升metadata審核分期；原作者16pure及獨立16pure各留原時期，這批不重跑。\n\n真GuildLayer／GOT／cache偏移另有完整來源，不沿Daily猜；UI走GuildConfig選取／guild表，原戰鬥callback另有normal來源，故不從UI cache推active／callback／server ID或80。只補必要欄位；當頁未開放挑戰／試打，無新戰或支出。B逐關3／972、boss0／20、群0／25、C9／125、G／A–H0／8及query不變，後續真開戰仍須mode／tuple／BP／Card／兵法／RNG等投影，見[整合](../evidence/full-model-guild-boss-cache-source-integration-20261101.json)。\n"
+    },
+    {
+      "original": {
+        "file": "docs/full-model-contract.md",
+        "bytes": 21176,
+        "sha256": "f718c7de99523190d25177d0d13dcc9b4c7b3e190f629e6becc8d27f54a4ac17"
+      },
+      "utf8": "# 完整卡牌／效果模型驗收契約\n\n## 本輪實作進度補充\n\n本頁下列數字及逐族矩陣是本輪開始時的0.43.3基底差距審計，凍結原始JSON不改寫。後續已加入全表catalog、嚴格IR binder、原生條件／亂數，以及直接執行原始AArch64戰鬥的後端。最新快取候選為477卡、4333原始技能節點／4332唯一ID、243圖鑑列名；[全遊戲模型](full-game-model.md)分開記錄版本與證據。\n\n原生後端使未翻譯的效果也能由原程式執行；243張人工單例全部終局，不等於所有分支都已解釋、所有卡均玩家可用或實服校準完成。Python IR只計明確支援的參數域。原有完整輸入、引用閉包、狀態／數值、敵方覆寫、合法性、實戰與獨立審核門檻仍適用，不能用「建構成功／進入exec／軟體測試通過」代替整體驗收。\n\n最新接續已補完整原生Card／Message／Replay輸入，327張實際持有卡完成匿名實例與出生數值回查；首場魔王試打的初期完整解碼state及終局可見約束吻合。見[實例](owned-roster.md)、[校準](live-boss-calibration.md)與[最新進度](full-game-model.md)。仍未滿足所有模式、所有互動及獨立保留實場驗收，不能據此將本契約A至H整體標為通過；下面歷史矩陣保持原基線口徑。\n\n再接續已加入全配置建立／引用能力表、Def路由及豪氣異常差分，第二場則在Auto恢復前固定預測並以新亂數帶對照通過所列可見約束。站位欄位由事後observer補上，不算原先預測成功；逐事件、跨模式與完整E／F／G門檻仍未整體通過。各批來源版本與已知阻擋保持分開，不回寫本頁凍結歷史矩陣。\n\n後續[復活／複製](native-revive-copy.md)完成指定實例繼承及鎮魂差分；[地牢狀態](native-rog-state.md)完成六種response解析、置換與編隊查詢，沒有推定server初始抽樣、命數、跨層HP或費用。Replay時間亦更正為八個原生short，原JSON仍只有六鍵；這些是新增子域與來源修正，均不使A至H整體通過。\n\n第一場地牢另有[事後可見約束校準](live-rog-stage001-posthoc.md)：13回合敗北、城牆及六張場上卡值／位置吻合，原定手動保留計畫未成立，scene快照失敗與max80條件限制保留。它沒有通過完整G，也未使本頁歷史矩陣或跨層server規則升格。\n\n再新增[地牢有源初選／context](live-rog-calibration.md)及[裸wire codec](native-wire-replay.md)。前者只到八張卡包與045空布陣，原三getter的50／18800／124仍有Common投影、RoleExp版本及server未知條件；後者只使更多wire欄位可表達，實來源990B沒有初始化或run。公開cache缺私有必要欄，不能當完整RogInfo來源；UI槽位／cap也不能替代全部模式合法性。新來源及軟體子域不使A至H整體通過，正式29Unknown不變。\n\n接續[地牢零槽批](../evidence/full-model-rog-zero-slot-20261031.json)補正v1的合法空槽0支援域，另以v2保存八格原值並接原生七卡getter／前戰成本119。B層必須區分raw slot vector與壓縮Card vector，保留無兵法0，不能將未證負數或large64截成CardID。真來源bridge完整必要私有欄留本機，公開cache仍不是可獨立啟動的完整fixture；wire60不能代替live64尾部。原context的v1 sourcebinding不自動接受v2，這個子域也沒有使G／manual holdout、完整地牢或A至H整體通過。\n\n補充[兩個Prototype499的用途審計](native-null-skill-499.md)：原生銘文候選載入器明確排除ID1145／1146，兩份52表卻都缺相應Inscription條目；工廠null與候選排除已證，真正producer仍Unknown，沒有補noop或宣告契約C通過。這批只有靜態來源審核，沒有新增VM／實場效果覆蓋。\n\n新增[第二場地牢條件預測](live-rog-stage002-conditional.md)：預測先推送後，實際UI12勝利、城牆16843／2130、四場位AT／HP與四次兵法序列吻合。遊戲自然停在首個兵法點後才按Auto，字面不中斷政策未成立；max80未成功實讀、完整G仍未通過。成功後觀察到進度0→1及下一關銘文popup，尚未選取銘文。\n\n新增[一般關卡context綁定](ordinary-context.md)：以真正開戰的Story ID與Difficulty零基索引，嚴格對回兩份配置各552個既有encounter來源及原XML片段。10項純測試與1104個來源身分回查通過；這只閉合來源身分，XML到最終敵Card、rune、初始化抽樣及server response關聯仍未知，972個legacy關卡未因此解除阻擋。\n\n新增[地牢銘文候選模型](live-rog-inscription-choice.md)：唯讀取得五個Inscription ID並由原生consumer接回名稱與技能配置；首份torn保留、第二份穩定。第一項修葺4顯示1040，尚未確認或賦予，未操作主帳既有銘文；1618／1620／1621的候選與模式池路徑仍與server產生器及實際效果驗收分開。\n\n2026-11-01更正後續實況：上述兩段「尚未選取／賦予」是原候選採集截點；00:18已賦予2063到地牢模式Card49。原文不回寫，當時主帳327卡完整64B及110筆銘文記錄0變動的範圍、raw0分類與未證server長期隔離，見[實際賦予](live-rog-inscription-choice.md)。[B主分子](native-encounter-producer-closure.md)目前為0／972 legacy、0／20 boss／mode；6／20給定response的client context另外計，FirstBattle不屬這兩分母。來源及軟體子域不代替完整B驗收。\n\n審計日期：2026-10-31。範圍是凍結0.43.3／102 XML與現有程式，不代表0.43.3.18熱更新或伺服器完整規則。機器可讀矩陣見[全域差距審計](../evidence/full-model-gap-audit-20261031.json)；既有可運算案例見[可執行模型](executable-model.md)，原生依據見[機制證據](native-battle-mechanics.md)。\n\n本契約涵蓋全快照的472筆卡牌模板、4,261筆技能及125個Prototype族。472含同名、敵方、召喚及特殊記錄，不能當作472名玩家可用武將。原始type代碼0／2／3分別有194／32／246筆，角色分類仍須來源綁定。\n\n## 最重要的五個實作切口\n\n1. **建立全域Prototype參數binder。** 既有15模板、65模型技能列只綁定47族、70個XML skill ID；這是固定案例映射，不是70項完整通用技能。先把每族參數序號、型別、單位、條件分支及支援域變成registry，再處理所有ID，不能用技能名稱、Description中的第幾個百分比或op名稱代替binder。\n2. **封閉技能引用與條件語法。** 全表380筆有非空Condition，共59種完整字串；另有ConditionStar、Summon標記。346／347共224個param2子技能候選都能找到XML，但觸發、複製、限制與狀態繼承仍須語義綁定。hidden companions、skin替換、祝福、glyph／銘文、符文、兵法及召喚池都納入引用閉包。\n3. **把卡牌實例初始化獨立成管線。** 原Unit主要承接attack／hp／wait及skills。需要用明確的level、star、skin、養成、附加技能與模式override建出effective stats及有序技能向量，逐項保存來源；玩家卡、關卡敵人及魔王特製值分別套用，不能按同名卡合併或統一套玩家公式。\n4. **建立有行為的狀態與抗性registry。** op在OPS、status字串能保存或strict schema能接受，只是入口條件。每個狀態還須有tick／抑制／到期／疊加／驅散及bypass行為；原生抗性呼叫者與傷害路徑分開建模。未知欄位、條件、數值物件或狀態必須拒絕，不能成為True、0或空效果。\n5. **逐算法實作數值、抽樣與回歸。** native有float32中間值、有號int32、向零取整、101..199冷卻子域與1..100模數抽樣。單一全域rounding或Python RNG不能宣稱原生等價。先為一個完整族建參數邊界、目標、抗性及隊列互動案例，再用相同contract擴展。\n\n## 覆蓋率的口徑\n\n| 指標 | 本次初始基線 | 不能推出的結論 |\n| --- | ---: | --- |\n| 全表索引 | 472卡／4,261技能／125族 | 不等於可執行全遊戲 |\n| 至少有原生機制子域直接支持 | 16族，合計786筆所屬技能 | 不是786筆全部參數或整族已還原 |\n| 只有明文描述可供語義候選 | 102族，合計3,459筆所屬技能 | 同族也含無描述隱藏列，不能全部按文字覆蓋 |\n| 無明文且未有直接效果還原 | 7族，16筆技能 | 建構名稱／priority不能補成效果規格 |\n| 固定案例綁定 | 47族／70個XML ID／65模型列 | 不是47個完整全域binder |\n| 無案例綁定 | 78族／4,191個XML ID | 需要通用binder或明確unsupported |\n| 完整全族參數binder通過驗收 | 初始基線0族 | 新strict schema不自動增加此數字 |\n\n全表有3,226筆非空Description、1,035筆空Description。卡牌Skills_N以literal原始ID直接引用3,487個唯一技能，共9,469次；其餘774筆可能由包裝技能或其他配置引用，不能視為死資料。Card70有5個空ID；Card720有5個前空白的` 1837`，trim候選引用數為9,474次。審計保留原bytes、literal關係與trim候選，不假定清理即等於原生解析。\n\n分類分兩軸：證據為N（native_direct_partial）、T（text_explicit_only）、U（unrecovered）；執行為固定案例部分轉譯／無轉譯／完整binder通過驗收。`noop`、明示消融、未支援、建構priority、只有文字、僅有op候選，均不計完整效果覆蓋。Prototype499的2筆不在原生133個非null factory case清單，需確認其用途，不能自動補noop。\n\n本輪開始後root加入`model_ir.py`及strict preflight；審計JSON保留修正前3個synthetic probe與修正後結果。公開scenario入口拒絕未知語義是必要修復，與全域參數綁定是不同進度。任何動態生成／複製／追加的IR也須走同一驗證邊界。\n\n## 分層資料與API契約\n\n| 層次 | 最小輸入／輸出 | 必須保存的資訊 |\n| --- | --- | --- |\n| `RawCatalog` | 原始XML節點、屬性與有序children | manifest、來源bytes／hash、平台版本、raw ID及解析差異；不把Effect／EffectA欄名直接認定為戰鬥語義 |\n| `PrototypeSpec` | Prototype、ordered_params、raw Condition／ConditionStar／Summon → typed parameter binding | 每一參數的序號、型別、單位、倍率、預設值依據及分支域；無根據不得設預設0 |\n| `SkillDefinition` | 原始skill ID與環境 → trigger／condition／target／effect IR | 原始ID、所有hidden／wrapper components、數值來源、native clause或文字假設與未解項 |\n| `CardInstanceSpec` | card ID、level／star／skin／培養、附加技能及模式 | 玩家／敵方／召喚／特殊分類依據、實例來源、未知欄位、override優先序 |\n| `ResolvedCard` | 實例 → effective stats及有序完整技能向量 | 每一步公式／取整／替換／追加的可追溯過程，與卡面顯示投影分開 |\n| `BattleScenario` | 兩側實例、牌序、兵法、模式、上下方／先手與規則profile | 完整初始狀態、機制及假設版本、scope，不由面板current值偷偷代替base |\n| `CapabilityReport` | scenario或整快照 → supported／blocked清單 | 原因定位到card→skill→Prototype→param／condition／status，閉包包含所有可能隨機結果 |\n| `BattleResult` | 已通過preflight的scenario、seed或rng state → events／states／metrics | 輸入與程式hash、數值及抽樣策略、因果、觸發／未觸發理由、結束原因及unsupported |\n\n建議入口以純函數分開：`resolve_card(instance, catalog, mode)`、`bind_skill(raw_skill, context, registry)`、`compile_scenario(spec)`、`capabilities(compiled)`、`simulate(compiled, seed)`。名稱可配合現有模組，但各層不能靠UI名稱猜ID，也不能跳過完整性檢查。\n\n`bind_skill`必須產出有型別的成功結果或帶路徑的Blocked結果；相同Prototype在未支援參數域時仍應Blocked。346／347等複合族不得只保留可執行的子效果。引用閉包要檢查循環、重複實例、隨機池、複製來源及動態extra；尚未能列舉的輸入明示範圍限制。\n\n數值IR須標記原生計算路徑：`int32`／`float32`／精確比例、每步轉型與溢位策略。例：60的p3=101不能按101%機率clamp，340正param1是替換百分比基數而非最後damage cap，338正param1是恢復目標HP而非固定加血。未還原域不得套相鄰技能的猜測。\n\n狀態／抗性IR須用規範ID並拒絕未註冊別名；`seal`／`sealed`不能僅因文字相近就混用。每個抗性測試指出請求者、負mode／正damage路徑、魔法／物理／真實／execute分類與ignore旗標。新增kind若只有duration容器而沒有行為，不能算支援。\n\n2026-11-01新增[B可觀測驗收契約](native-encounter-blackbox.md)：以事前來源規則對實收combat投影驗證，逐關與群規則推廣分列，原server內部來源另作歷史軸；不把取得server原始碼加成B必要條件。原B的完整實例、覆寫優先序、未知拒絕及合法性要求維持。Story1／2保留僅限未參與本次producer輸出fitting，已揭露舊UI／leveling暴露，不冒G全未見。這項補充不修改下列歷史基線或宣布任何整體門檻通過。\n\n## 完整模型的驗收門檻\n\n| 門檻 | 必須通過的可機器驗證條件 |\n| --- | --- |\n| A：來源與目錄 | 指定manifest所有卡、技能、skin、glyph／銘文／符文、兵法、卡池及關卡／模式配置都有索引；raw節點可回讀，ID、空引用、重名、循環及跨版本關係都有報告 |\n| B：玩家與敵方實例 | 同ID不同level／star／skin／培養生成正確的stats與技能向量；敵方關卡及魔王的特殊override明確有優先序，未知不可當0；玩家可用性／禁用卡／成本限制與敵方模板分開 |\n| C：明文及隱藏效果 | 逐ID綁定所有目標scope必要技能，含每個有序param、Condition、wrapper與hidden；顯示文字和原生不一致時並存，不擇有利值；全表每筆屬可執行或有證據的非戰鬥／placeholder分類，沒有沉默遺漏 |\n| D：基礎流程 | 抽牌／洗牌、等待、同批入場、先手、技能priority與tie、五層微佇列、普攻、位置空隙、死亡／召喚／複製／復活、回合上限及UI回合映射都有可重播案例 |\n| E：抗性與互動 | 每種傷害／控制／復活類型至少有允許、免疫、bypass、驅散、到期、重上場及疊加情況；加入多來源光環、連擊、反傷、吸血、假死、吞噬失敗、鎮魂與來源死亡等交互回歸 |\n| F：隨機及取整 | 每個已用隨機呼叫的分布、候選集合、次數／放回與順序明確；native RNG未證時保持候選。每個數值算法測0／邊界／負值／大值、分支切換、f32轉型及int32策略；不只測正常數字 |\n| G：實戰與持續回歸 | 以來源案例逐事件／場面約束校準，再以未參與調整的保留戰鬥驗收；隨機分布標準事先確定。每次registry／算法／資料變動更新capability與回歸差異，凍結失敗案例，不用挑seed或刪技能通過 |\n| H：分析輸出 | 每次搜尋附合法卡池／養成／模式、完整coverage與未知、種子、預算、目標定義及結果hash；將總damage、boss_damage及UI積分分開，不以壓力測試綜合榜冒充遊戲最優 |\n\n「全快照候選可執行」要求A–F在指定資料版本的閉包內完整；「已校準策略預測」再要求G與H。正式29項Unknown規則的狀態變更仍依正式資料與驗證流程，不能由程式通過或目錄收錄率自動升格。\n\n現有720牌序×3seed×2設定的4,320次完成結果可作舊版本回歸基準。`skill_tie_reverse`是adversarial ordering stress；小N原生排序已支持同priority保序，剩餘為實卡完整輸入向量綁定。64seed終止範圍包含30回合，但沒有一例符合正式D全部可見約束，故不得把選中同回合seed作規則驗證。\n\n## 建議實作順序與交接\n\n1. 固定全目錄與引用圖，先交付可計數的RawCatalog；保留空／前空白ID，不動原XML。\n2. 建strict IR與registry骨架，將既有65列當相容案例；保持舊數值回歸與原證據，不把嚴格驗證當新增效果覆蓋。\n3. 以原生已有詳細子域的60／62／68／94／96／98／338／340為第一批，逐參數及Condition/Target branch綁定，再擴至文字候選族。\n4. 同步建立實例解析，接skin替換、祝福槽、glyph／extra順序與敵方override；wrapper需與其子族一起驗收。\n5. 依實際使用的互動矩陣擴展，補最早實戰差異及保留案例；每次回歸報告明列舊支持、新支持、仍Blocked與數值變化。\n\n本文件是驗收與API切分建議，不修改現有程式或正式資料，也不宣稱上述新層已全部實作。機器審計記錄同時開發中的strict修復快照；後續全域registry須另以其實際程式hash及capability更新審計。\n\n## 全部125族的實際計數\n\n下表「卡」為literal原始Skills_N直接連結的唯一Card數；「trim卡」保留前後空白清理候選。「案例ID」為舊15模板模型保留的XML component ID數，只表示候選綁定。所有族的完整binder驗收在本次初始基線均為0；完整ID、參數形狀／值域樣本及來源見JSON。\n\n| Prototype | 技能筆數 | 卡 | trim卡 | 證據 | 案例ID |\n| ---: | ---: | ---: | ---: | :---: | ---: |\n| 1 | 27 | 7 | 7 | T | 0 |\n| 2 | 58 | 18 | 18 | T | 1 |\n| 3 | 56 | 17 | 17 | T | 0 |\n| 4 | 35 | 14 | 14 | T | 1 |\n| 5 | 34 | 21 | 21 | T | 0 |\n| 7 | 84 | 16 | 16 | T | 0 |\n| 8 | 6 | 4 | 4 | T | 0 |\n| 9 | 67 | 29 | 29 | T | 0 |\n| 10 | 49 | 11 | 11 | T | 1 |\n| 11 | 15 | 4 | 4 | T | 0 |\n| 12 | 50 | 14 | 14 | T | 0 |\n| 13 | 36 | 10 | 10 | T | 0 |\n| 14 | 45 | 10 | 10 | T | 0 |\n| 15 | 60 | 21 | 21 | T | 1 |\n| 16 | 5 | 0 | 0 | U | 0 |\n| 17 | 19 | 6 | 6 | T | 0 |\n| 40 | 71 | 14 | 14 | T | 4 |\n| 41 | 21 | 4 | 4 | T | 0 |\n| 42 | 45 | 14 | 14 | T | 0 |\n| 43 | 277 | 75 | 75 | T | 2 |\n| 50 | 21 | 11 | 11 | T | 0 |\n| 51 | 35 | 12 | 12 | T | 0 |\n| 52 | 73 | 20 | 20 | T | 3 |\n| 53 | 28 | 10 | 10 | T | 1 |\n| 54 | 30 | 15 | 15 | T | 0 |\n| 55 | 18 | 3 | 3 | T | 0 |\n| 56 | 39 | 11 | 11 | T | 0 |\n| 57 | 24 | 10 | 10 | T | 1 |\n| 58 | 23 | 7 | 7 | T | 0 |\n| 59 | 19 | 4 | 4 | T | 0 |\n| 60 | 133 | 66 | 66 | N | 3 |\n| 61 | 79 | 21 | 21 | T | 0 |\n| 62 | 45 | 17 | 17 | N | 1 |\n| 63 | 24 | 14 | 14 | T | 0 |\n| 64 | 52 | 22 | 22 | T | 1 |\n| 65 | 33 | 7 | 7 | T | 2 |\n| 68 | 34 | 13 | 13 | N | 1 |\n| 69 | 46 | 20 | 20 | T | 0 |\n| 71 | 48 | 15 | 15 | N | 1 |\n| 73 | 34 | 6 | 6 | T | 0 |\n| 74 | 32 | 12 | 12 | T | 0 |\n| 75 | 43 | 13 | 13 | T | 0 |\n| 76 | 10 | 3 | 3 | T | 0 |\n| 77 | 36 | 6 | 6 | T | 0 |\n| 79 | 61 | 14 | 14 | T | 0 |\n| 80 | 50 | 13 | 13 | T | 0 |\n| 81 | 41 | 15 | 15 | T | 0 |\n| 84 | 6 | 2 | 2 | T | 0 |\n| 85 | 55 | 16 | 16 | T | 0 |\n| 91 | 7 | 2 | 2 | T | 1 |\n| 92 | 31 | 14 | 14 | T | 0 |\n| 93 | 78 | 22 | 22 | T | 0 |\n| 94 | 89 | 35 | 35 | N | 2 |\n| 95 | 22 | 48 | 48 | N | 1 |\n| 96 | 81 | 20 | 20 | N | 2 |\n| 97 | 47 | 11 | 11 | T | 0 |\n| 98 | 117 | 37 | 37 | N | 1 |\n| 99 | 8 | 3 | 3 | T | 0 |\n| 100 | 7 | 7 | 7 | T | 1 |\n| 104 | 5 | 3 | 3 | T | 0 |\n| 105 | 5 | 1 | 1 | U | 0 |\n| 200 | 45 | 15 | 15 | T | 0 |\n| 202 | 34 | 15 | 15 | T | 1 |\n| 203 | 28 | 39 | 39 | T | 1 |\n| 204 | 30 | 13 | 13 | T | 0 |\n| 205 | 55 | 25 | 25 | T | 1 |\n| 206 | 11 | 3 | 3 | T | 1 |\n| 207 | 48 | 16 | 16 | T | 2 |\n| 208 | 24 | 35 | 35 | T | 0 |\n| 220 | 14 | 6 | 6 | T | 0 |\n| 221 | 29 | 39 | 39 | T | 0 |\n| 230 | 13 | 28 | 28 | N | 1 |\n| 231 | 21 | 5 | 5 | T | 0 |\n| 232 | 52 | 12 | 12 | T | 0 |\n| 233 | 18 | 5 | 5 | T | 1 |\n| 234 | 3 | 7 | 7 | T | 0 |\n| 235 | 4 | 13 | 13 | T | 1 |\n| 236 | 7 | 1 | 1 | T | 0 |\n| 237 | 8 | 0 | 0 | T | 0 |\n| 238 | 1 | 0 | 0 | U | 0 |\n| 240 | 4 | 44 | 44 | N | 1 |\n| 241 | 7 | 5 | 5 | T | 1 |\n| 250 | 65 | 32 | 32 | T | 1 |\n| 251 | 16 | 3 | 3 | T | 0 |\n| 252 | 43 | 21 | 21 | T | 1 |\n| 253 | 10 | 1 | 1 | T | 0 |\n| 260 | 26 | 8 | 8 | N | 2 |\n| 261 | 13 | 4 | 4 | T | 2 |\n| 262 | 8 | 5 | 5 | T | 0 |\n| 270 | 50 | 32 | 32 | T | 1 |\n| 300 | 60 | 28 | 28 | T | 1 |\n| 301 | 66 | 31 | 31 | N | 3 |\n| 302 | 89 | 45 | 45 | T | 0 |\n| 303 | 5 | 1 | 1 | T | 0 |\n| 304 | 30 | 6 | 6 | T | 0 |\n| 310 | 15 | 6 | 6 | T | 0 |\n| 311 | 5 | 1 | 1 | T | 0 |\n| 330 | 47 | 28 | 28 | T | 0 |\n| 331 | 38 | 10 | 10 | T | 0 |\n| 332 | 8 | 1 | 1 | T | 0 |\n| 334 | 4 | 22 | 22 | N | 1 |\n| 336 | 2 | 2 | 2 | T | 1 |\n| 337 | 26 | 10 | 10 | T | 1 |\n| 338 | 30 | 12 | 12 | N | 2 |\n| 340 | 17 | 135 | 135 | N | 2 |\n| 341 | 57 | 24 | 24 | N | 4 |\n| 342 | 17 | 83 | 83 | T | 1 |\n| 343 | 8 | 0 | 0 | T | 0 |\n| 344 | 19 | 9 | 9 | T | 0 |\n| 345 | 24 | 10 | 10 | T | 0 |\n| 346 | 147 | 29 | 29 | T | 2 |\n| 347 | 77 | 14 | 14 | T | 2 |\n| 348 | 15 | 3 | 3 | T | 0 |\n| 349 | 1 | 3 | 3 | U | 0 |\n| 350 | 1 | 3 | 3 | U | 0 |\n| 351 | 1 | 0 | 0 | U | 0 |\n| 499 | 2 | 0 | 0 | T | 0 |\n| 500 | 9 | 3 | 3 | T | 0 |\n| 501 | 4 | 0 | 0 | T | 0 |\n| 502 | 2 | 1 | 1 | U | 0 |\n| 503 | 4 | 0 | 0 | T | 0 |\n| 504 | 2 | 0 | 0 | T | 0 |\n| 505 | 2 | 0 | 0 | T | 0 |\n| 506 | 9 | 0 | 0 | T | 0 |\n| 507 | 2 | 0 | 0 | T | 0 |\n"
+    },
+    {
+      "original": {
+        "file": "README.md",
+        "bytes": 21880,
+        "sha256": "4455d82a5776b28c1df324104d998a1325cfffb52e33e53d6b315cc8bc67a631"
+      },
+      "utf8": "# 三國又如何：戰鬥與卡牌模型\n\n以可追溯資料、可重播運算和獨立審核，建立完整遊戲模型，再研究卡牌組合。私人儲存庫：[z12399/sanguo-you-ruhe](https://github.com/z12399/sanguo-you-ruhe)，主分支 `main`。更新：2026-11-01（Asia/Taipei）。\n\n## 目前進度\n\n**已接通原生戰鬥核心，243張圖鑑卡均完成一場原生運算，尚未完成全遊戲建模。** 目前主要後端在隔離的AArch64 CPU模擬器內執行凍結客戶端的原始戰鬥程式，涵蓋卡牌初始化、出場、攻擊、技能與狀態、目標、召喚、複製、死亡／墓地、復活、兵法和判勝。尚待閉合關卡生成、魔王覆寫、帳號實卡合法性與實服校準。詳見[完整模型進度與使用入口](docs/full-game-model.md)。\n\n[一般關卡來源驗收](docs/native-story34-source-acceptance.md)已完成三個指定runtime關卡：Story2／3／4，逐關3／972；魔王0／20、群推廣0及完整A–H0／8保持。新兩關各8卡42技能槽與整份配置重播吻合，完整戰鬥與G另計。\n\n2026-11-01新增使用者指定的[週六魔王條件整理](docs/saturday-boss-evaluation.md)：44個單槽替換條件加2個原始回歸，識別V6／2888快取方案相對勢力卡池的四張差集卡，並依固定隊伍評級。兩勢力包139個整卡ID與40個共用卡魂已分域列出；2888當次無顯示商品列，日期過窗是依採集日曆推導；四卡另有金券卡池，只能排除V6獨占，免費可得與真金付費專屬性仍未知。[幻境當期來源v8](docs/saturday-phantom-vault.md)已正常入庫採到：王越65／宋朝70各10魂、南華75／程昱166各6魂，與普通商店整卡分開。使用者2026-11-01後續已確認「寶庫」就是幻境寶庫，完整未來池仍Unknown；這份有界比較不等於全遊戲最佳配隊。A–H完整門檻目前0／8，逐族完整可讀規格驗收9／125，詳見全模型開頭儀表。\n\n完整選定族現有[40暴擊／無劍](docs/native-prototype40-critical.md)、[55修復城牆](docs/native-prototype55-wall-repair.md)、[62神速](docs/native-prototype62-haste.md)、[64屬性複製](docs/native-prototype64-attribute-copy.md)、[206格擋](docs/native-prototype206-block.md)、[207物理傷害上限](docs/native-prototype207-physical-cap.md)、[240豪氣](docs/native-prototype240-hao-qi.md)、[334忽略防禦](docs/native-prototype334-ignore-defenses.md)及[203閃避](docs/native-prototype203-dodge.md)，各經12項獨立完整語義審核。豪氣的抵抗在同步onTrigger即生效，簡短延後exec更新顯示；NoPassive、非負傷害、明示bypass及不同版本原caller分開。這個9／125不等於全遊戲C或實服完成；[底帳](models/prototype-readable-acceptance-20261101.json)保留其他116族的整體驗收缺口。\n\n[FirstBattle來源](docs/native-firstbattle-source.md)已接通固定原XML的真正Card producer與明示條件出生，保留原load回0；[軍團副本六個context](docs/native-guild-instance.md)已接通request／callback兩時間ID、config回合上限與必填完整response。新增可攜5＋12項純回歸，沒有為移位重跑native。這些只閉合指定來源／接收端，972個legacy及20個boss／mode的server生成、合法性與完整實服仍未完成。\n\n[升階238／239來源](docs/native-card-evolve.md)已接通原生body codec、收到Card的evolve／MaxLevel與60B含`+3a`邊界；client不自行算evolve+1，也不要求request／response UID相等。兩版4組人工來源、1次CP與20負例通過，正式9項可攜純測試通過；沒有實際升階、庫存更新或server合法性結論。\n\n[統一查詢已接入九族完整可讀規格](docs/evidence-query.md)：`prototype 40/55/62/64/203/206/207/240/334`與精確SkillID可查原包281／快取283、聯集284個已接受定義，其他116族不自動升格。203原包28／快取27；6300原包為已接受203，快取為未接受93，保留Unknown／null。readable binding-v8綁immutable-v9，最外玩家輸入binding-v4保持338成本來源；共用registry依manifest核驗完整ID域及分流，同版本重複歸屬仍拒絕。取得v8／9項原生子條款／29正式Unknown保持，查詢整合不新增原生對局或帳號操作。\n\n新增[統一查詢入口](docs/evidence-query.md)：`python -m sanguo.query`可連查精確CardID、各星技能、匿名持有快照、敵方raw覆寫與Card／CardPiece取得來源。正式29項規則保持Unknown，旁列9個版本化`native_confirmed`子條款；例如內部turn11→UI6、牌空與判勝順序已有有界證據，不再只留下未知問題。未綁狀態、同族其他技能及整體規則仍不自動升格。\n\n先前已取得327張持有卡的完整匿名實例，全部通過原生14欄解析及普通出生數值回查；477張Card／4332個唯一Skill的已載入選定欄位也與候選配置全量吻合。兩場受控魔王試打已完成條件對照，第二場在恢復自動戰鬥前固定預測並同步GitHub：第19回合、雙方城牆0／9960329、六次兵法與可見卡牌AT／HP吻合。這仍不是所有模式、逐事件或伺服端積分公式的整體驗收。見[實例模型](docs/owned-roster.md)及[試打校準](docs/live-boss-calibration.md)。\n\n新增[當次338卡輸入模型](docs/player-current-input-model.md)：共同12欄的固定profile出生結果來源綁定338，含327原完整14欄相同輸入沿用與11新原生出生／CP；舊327未保存的ATBase／HPBase不補。338成本原API及整份338 CP全等，同窗48B成本／166、8、7普通UI限制與111非零ID銘文記錄分域。`python -m sanguo.query player_constraints standard`可查限制，卡牌查詢旁列`observed_current_cost`，原327來源與既有規格不重標；完整合法性仍未閉合。\n\n- 243／243圖鑑卡跑到原生終局，0執行失敗，觀測到103種技能exec入口。每張只有明示人工測試條件，不等於所有技能分支、合法養成及實服結果均已驗證。\n- 八份必要配置逐列回查；未知import、錯誤輸入、未初始化或超預算均失敗，不回傳可用戰果。7組整合案例的完整狀態與觀測可由checkpoint一致重播。\n- 勝負包括牌庫／手牌／場上全空、城牆生命、超時及特殊條件；墓地不計牌空。UI回合為 `ceil(nativeTurn/2)`，原生預設80對應UI40回合。\n- 敵方1012個encounter保持關卡及卡位身分；575張預置特殊卡已綁定，20關可在顯式補齊玩家等輸入後啟動。972個legacy關卡與20個boss／mode輸入仍有阻擋，不能按同名套玩家卡數值。\n- 獨立程式審核已促成原生依賴、數值、失敗恢復及執行邊界修正；軟體測試和實服校準分開判定。目前不提供最佳配隊、勝率或積分結論。\n- 新增[豪氣／異常互動差分](docs/native-interactions-affliction.md)：兩配置共180個路由格、8次完整原生運行及7項測試通過；直接API介入與真正技能caller分開，未外推所有抗性或E／F整體驗收。\n- [神速入場](docs/native-haste.md)與[物理傷害／吸血／治療](docs/native-damage-heal.md)已有獨立時序及數值回歸；包含等待歸零即入場、滿場與機率分支，以及227→90→56的兩階段取整，沒有改寫原生效果。\n- [法術／免疫／反彈](docs/native-magic-damage.md)新增4項測試、12次原生終局及6次分層API差分：免疫擋下與減至零的callback不同，400法傷可產生180反彈。真配置divine只對實裝230／232驗過，233繞過僅有靜態路徑支持；指定分支通過不等於完整抗性或E／F驗收。\n- [復活／複製](docs/native-revive-copy.md)補上同一實例回手／牌庫與新模板重建的差異；[地牢狀態](docs/native-rog-state.md)可原生接收、保存、置換及查詢六種response，探索轉移、模式HP／統率與實服跨層仍待驗。Replay時間另已[更正為八個原生short](docs/live-replay-snapshot.md)，原JSON只表達其中六欄，舊證據未回填。\n- [第一場地牢事後校準](docs/live-rog-stage001-posthoc.md)取得實際7對8的初始Replay，582步原生結果與UI13敗北、城牆0／7584及六張場上卡值／位置吻合。原定手動保留流程未成立，沒有事前預測；場面讀取失敗、回合上限與結算後探索狀態仍分開處理。\n\n新一批[地牢實服來源](docs/live-rog-calibration.md)已接到二十候選、八張初選卡包及七卡保存編隊。原生空槽0補證後，獨立[快照v2](docs/live-rog-snapshot-v2.md)保留八格原向量，原getter解析成七張卡、無兵法；真來源離線bridge的原生成本119與UI119/124吻合。這批截止於前戰輸入，沒有地牢對局或跨層驗收，完整模式仍未完成。模式level／HP／統率的[原生context](docs/native-rog-context.md)仍屬綁定v1來源的條件子域，不自動接受v2；完整Common Load、實機RoleExp等價及server轉移未驗。另以稍後第二場Replay完成990B[裸wire codec](docs/native-wire-replay.md)往返，只有編解碼，沒有初始化／run或改寫舊預測。\n\n舊版15模板／65技能的Python模型與720牌序結果保留為[歷史局部實驗](docs/executable-model.md)。它的城牆判勝不足以代表完整原生規則，排名不能作現在的推薦。\n\n接續已增加[魔王response覆寫](docs/native-boss-initialization.md)與[玩家養成／裝備限制](docs/native-loadout-legality.md)。前者完成8個原生人工案例及重播，XML缺失的response值仍阻擋；後者保留evolve、滿星、裝備類別／稀有度及兩個不同的衝突getter，沒有把結構通過當玩家持有或實服可用。\n\n[原生關卡生成helper](docs/native-encounters.md)也已完成972關／7137個descriptor回查及4類明示實驗對局。真正client/server最終Card producer與未被legacy loader讀取的rune仍有缺口，972關不因此自動標為完整可執行。\n\n[全配置能力查詢](docs/native-capabilities.md)再覆蓋477模板的2134個配置星域、4332次factory、365個裝備／造型及31組召喚候選；建立與引用閉包和效果覆蓋分開，2個499 null及213個閉包外ID不補noop。新[Def Replay](docs/native-def-replay.md)與[Expedition Replay](docs/native-expedition-replay.md)分別保留false／true原生出生路由及完整Card；後者已核current AT／HP從birth到首次draw保留，maxHP不套raw HP。非空初始extra技能仍有[明確阻擋](docs/native-extra-skill-block.md)。\n\n補充[兩個Prototype499的用途審計](docs/native-null-skill-499.md)：原生銘文候選載入器明確排除ID1145／1146，兩份52表卻都缺相應Inscription條目；工廠null與候選排除已證，真正producer仍Unknown，沒有補noop或宣告契約C通過。這批只有靜態來源審核，沒有新增VM／實場效果覆蓋。\n\n新增[第二場地牢條件預測](docs/live-rog-stage002-conditional.md)：預測先推送後，實際UI12勝利、城牆16843／2130、四場位AT／HP與四次兵法序列吻合。遊戲自然停在首個兵法點後才按Auto，字面不中斷政策未成立；max80未成功實讀、完整G仍未通過。成功後觀察到進度0→1及下一關銘文popup，尚未選取銘文。\n\n新增[一般關卡context綁定](docs/ordinary-context.md)：以真正開戰的Story ID與Difficulty零基索引，嚴格對回兩份配置各552個既有encounter來源及原XML片段。10項純測試與1104個來源身分回查通過；這只閉合來源身分，XML到最終敵Card、rune、初始化抽樣及server response關聯仍未知，972個legacy關卡未因此解除阻擋。\n\n新增[地牢銘文候選模型](docs/live-rog-inscription-choice.md)：唯讀取得五個Inscription ID並由原生consumer接回名稱與技能配置；首份torn保留、第二份穩定。第一項修葺4顯示1040，尚未確認或賦予，未操作主帳既有銘文；1618／1620／1621的候選與模式池路徑仍與server產生器及實際效果驗收分開。\n\n2026-11-01已補[地牢2063實際賦予](docs/live-rog-inscription-choice.md)：模式卡49銘文0→2063，當時主帳327卡／110筆銘文庫存0變動；舊候選原文保留歷史時點。後續幻境抽取增至338卡另計，原327卡完整64B及既有正ID銘文數量未改，不代表server永久隔離。[B閉合總表](docs/native-encounter-producer-closure.md)保留當時server軸0／972、0／20，給定response的6／20接收端與FirstBattle另分域；統一查詢持有來源仍是其明示舊快照。\n\n[玩家普通牌組限制](docs/player-ui-limits.md)已有單次唯讀來源：cost166、解鎖8個牌組槽、繼續升階UI閾值7。三欄分清用途，12region全部二讀，正式callback與11項可攜純回歸已保存；初始化不代替登入／有效配置／所有權／裝備或server合法性，`player_legal`維持null。該B批未改當時四族查詢或29正式Unknown；後續五族查詢另記來源時期。\n\n## 資料範圍\n\n| 快照 | Card配置 | 原始Skill節點／唯一ID | Prototype | 圖鑑列名 |\n| --- | ---: | ---: | ---: | ---: |\n| Google APK0.43.3／102，52表 | 472 | 4261／4261 | 125 | 241 |\n| 2026-10-31本機更新快取候選：28表覆蓋＋24份基底引用 | 477 | 4333／4332 | 126 | 243 |\n\n卡牌配置包括敵方、召喚、同名變體與占位，不是玩家可用武將數。快取有重複SkillID900，原生載入器採第一筆，保留被遮蔽原節點；不靜默去重。已對照實際載入的Card／Skill運算欄位，全部一致；未擴稱全部52表搜尋路徑或伺服器等價。來源、雜湊及限制見[來源索引](docs/sources.md)、[全模型文件](docs/full-game-model.md)。\n\n可解釋的Python IR另有34族的部分參數域：快取1034 supported、626 partial、2673 unsupported（按原始節點計）。這是轉譯覆蓋率；未轉譯族仍可由原生後端執行，不能把兩者混成效果驗證率。\n\n正式人工整理的資料仍為129來源、226欄位斷言（196 Reported、30 Unknown）、29項Unknown規則及6項戰鬥觀測；原始配置／原生證據另存，不把新收據自動升為實服Verified。觀測為2份完整普通劇情、1份完整魔王正式挑戰與3份部分試打。\n\n## 本機執行\n\n資料檢查需要Python3.12以上標準函式庫。原生後端另需固定版本 `unicorn==2.1.4`、`pyelftools==0.32`（`native` optional dependencies）及符合凍結SHA的本機 `libMyGame.so`；二進位不提交Git。\n\n```powershell\n$env:PYTHONPATH = 'src;outputs/native-oracle-deps'\n$env:PYTHONIOENCODING = 'utf-8'\n# SANGUO_NATIVE_LIBRARY 指向本機凍結的libMyGame.so。\npython -m sanguo native-run --scenario models/native-core-example-v1.json --output outputs/native-example.json\npython -m sanguo.game_catalog --manifest evidence/client-resources/runtime-cache-google-20261031/manifest.json summary\npython -m sanguo validate\npython -m sanguo readiness\npython -m sanguo build-db --output outputs/game.sqlite\npython -m unittest discover -s tests -v\n```\n\n輸出路徑須尚未存在；每次結果保留輸入、來源、程式指紋、原生狀態及失敗原因。例子是人工假設對局，沒有宣稱帳號已持有或養成合法。舊 `model-run`／`model-search`／`model-compare` 保留作局部IR研究；正式 `simulate` 仍受實服Verified適配器門檻阻擋。\n\n## 文件入口\n\n| 目的 | 文件 |\n| --- | --- |\n| 目前模型、缺口與運行證據 | [全遊戲模型](docs/full-game-model.md)、[驗收契約](docs/full-model-contract.md) |\n| 原生執行、必要依賴與機制 | [核心接口](docs/engine.md)、[機制](docs/native-mechanics-complete.md)、[依賴審核](docs/native-dependencies.md)、[判勝／回合](docs/native-victory.md) |\n| 版本、來源與正式資料 | [來源](docs/sources.md)、[規則](docs/rules.md)、[資料模型](docs/data-model.md) |\n| 魔王與帳號資料 | [魔王總覽](docs/boss.md)、[案例模型](docs/boss-model.md)、[研究授權界線](docs/account-research-scope.md) |\n| 完整玩家輸入與實服校準 | [持有實例](docs/owned-roster.md)、[玩家JSON](docs/native-player-initialization.md)、[response producer](docs/native-response-producer.md)、[完整Replay](docs/native-replay.md)、[牌組限制](docs/native-deck-constraints.md)、[魔王對照](docs/live-boss-calibration.md) |\n| 地牢來源、條件context與初選 | [RogInfo](docs/native-rog-state.md)、[唯讀cache](docs/live-rog-snapshot.md)、[初選popup](docs/live-rog-card-choice.md)、[條件context](docs/native-rog-context.md)、[實服投影](docs/live-rog-calibration.md) |\n| 歷史與採集 | [舊局部模型](docs/executable-model.md)、[國際服採集](docs/international-session-20261031.md)、[圖鑑查核](evidence/catalog-model-check-20261031.json)、[本機採集](docs/local-capture.md) |\n| 下一步與完成標準 | [roadmap](docs/roadmap.md) |\n\n卡牌資料優先由「首頁→菜單→卡牌圖鑑」及可追溯配置取得；國際服免姓名／身分號驗證。本機更新快取已另行凍結，不能再以早期「未提取熱更新」描述目前進度。中國渠道、來源未知22級角色及舊快照的歷史證據均保留，不歸入目前帳號。\n\n## 持續接續\n\n依使用者最新指示，已刪除每30分鐘的heartbeat，改成本對話的持續執行目標，連續實作、驗證及獨立審核。完整模型尚未驗收，不因完成單批工作或全圖鑑單例運算就停止，也不提前轉入配隊推薦。歷史收據中的automation-8狀態只記錄建立當時，不代表排程仍存在。\n\n此前兩場魔王試打使用國際28區，兩個確認窗均0元寶；前後元寶8075、正式次數10不變，試打標籤20→18。研究模擬器目前保持運行供接續驗證。卡牌分解／熔煉、既有銘文改動及真金付款仍禁止。憑證、帳號識別、完整APK／ELF與原始媒體留本機，成果集中提交GitHub並回讀確認。\n\n每次接續先讀最新 `main`、[AGENTS.md](AGENTS.md)、[規則](docs/rules.md)、[來源](docs/sources.md)及[全模型進度](docs/full-game-model.md)。\n\n\n新增[B可觀測關卡驗收](docs/native-encounter-blackbox.md)：逐關來源預測、群規則推廣、原server內部軸與接收端分開，不再把缺server原始碼作唯一終點。runtime972＋20與原包939＋20分版本，25來源語法群尚無群規則通過；Story0訓練及1／2 producer保留已事前固定，舊UI／leveling暴露明列。72個提出樣本不是開戰授權，本契約快照在開戰前只查到training0的3AP／10次報價，後續實際採集另批記錄。各新驗收分子仍0，C6／125及A–H0／8維持。\n\n新增[Story訓練來源與凍結規則](docs/native-story-pilot-rule.md)：Story0真實Replay／context／初始場面已實讀，原生初始化恰一步及整份config CP的已解state、7卡39個有序技能與raw勢力吻合。先前缺匿名歸屬flag的原失敗另留，沒有重寫規則／期待。Story1、2完整期待先正式固定，尚未新增保留開戰；訓練擬合不算B逐關通過或G，所有B分子仍0、C7／125及A–H0／8保持。\n\n[Story1來源與原UI初始化](docs/native-story-ui-initialization.md)新增25項事前raw預測全等與保留的原一步失敗；原UI會先循環處理入場直到Extra旗標成立。依原caller補充的v3在兩次exec後，全state／10卡48技能與整CP吻合，但只列事後校準、不回標原保留成功。Story2尚未Start，必須先發布v3再採；B各完整主分子仍0、C7／125與A–H0／8不升。\n\n[首個逐關來源驗收：桃園結義](docs/native-story2-source-acceptance.md)已由獨立審核接受，B黑箱逐關1／972、boss／mode0／20。預先發布規則及原UI入場循環對上12項raw、13卡61技能與整份CP；群推廣與完整G尚未通過。機器[接受底帳](models/encounter-blackbox-acceptance-20261101-v1.json)保留外生輸入範圍及舊失敗，不把一關成功推成全遊戲完成。\n\n[忽略防禦334完整規格](docs/native-prototype334-ignore-defenses.md)與正式八族查詢已整合：C8／125、原包253／快取256個選定SkillID。真盾仍先吸收，不把無劍當全面真傷。41正式回歸、兩fresh及13CLI通過；測試曾錯期待缺Unknown欄的失敗保留，修測試而未改原API。整體建模仍0／8，B逐關1／972，未進全局最優配隊。\n\n[卡包與卡魂比較範圍](docs/saturday-card-souls.md)已依使用者補充合併「寶庫＝幻境寶庫」；一般450與勢力500共用40魂目標，V6活動2888為另一組14種。指定免費來源、金券排除、整卡四張差集與卡魂效用缺口分開，原四卡條件評級及v8量化來源不改。\n\n[203物理閃避完整規格](docs/native-prototype203-dodge.md)及九族查詢已整合：C9／125、281／283與聯集284分版。已修共用registry的跨版本ID域判別，6300原包203／快取93分開；80項current回歸、兩fresh及13CLI保存結果通過獨立審核，原host彙整錯誤與失敗時期保留。這批不增加B或完整0／8。\n\n[Story3／4兩個新接受案例](docs/native-story34-source-acceptance.md)已按事前發布算法完成38raw、原UI初始化／8卡42技能與整CP；逐關底帳v2為3／972，未推廣整群或完整G。兩場實際次數各耗1；體力淨值含被動恢復，實扣保持未知。\n\n[魔王當頁來源](docs/native-daily-boss-cache-source.md)補到cached1000／40與normal12列各40；當頁未開放試打／挑戰，沒有新戰或支出。cache可能是下一期，未升active／callback／server，80只作條件推導；B3／972、boss0／20及完整0／8保持。\n\n[軍團邪神當頁來源](docs/native-guild-boss-cache-source.md)另取得cached1101／40與guild1100／1101各40。它的UI設定來源與戰鬥callback的normal來源分開；沒有由cache推active／callback／server或80，boss主分子仍0／20。\n"
+    },
+    {
+      "original": {
+        "file": "docs/saturday-card-souls.md",
+        "bytes": 4348,
+        "sha256": "1770748b35e33f24953938e87ebb0a5bf8d0e1f923f9e742a699b0988b6c4b4e"
+      },
+      "utf8": "# 週六魔王：卡包與卡魂比較範圍\n\n2026-11-01更新。**使用者已確認「寶庫」就是「幻境寶庫」**；指定免費來源合併為幻境寶庫與勢力包，不再尋找另一個獨立入口。一般450元寶包列對照基準，V6活動2888列條件比較，10／30金券包排除本次支出。原四卡[條件評級](saturday-boss-evaluation.md)維持，這次不新增強度或最佳陣容結論。\n\n## 卡包與卡魂是兩種比較\n\n|已採cached方案|十連價格／VIP|整卡候選|卡魂目標候選|日期與可得限制|\n|---|---|---:|---:|---|\n|一般元寶包（offer1）|450／0|110|40|舊快照有display row，不是此刻server現貨保證|\n|魏蜀勢力包（offer5）|500／1|69|40|與吳群整卡聯集139；兩包魂集合相同|\n|吳群勢力包（offer6）|500／1|70|40|魂不因勢力名稱裁成對應勢力|\n|V6活動包（offer2）|2888／6|114|14|舊快照無display row，配置活動期已依採集日曆派生過窗；沒有本次購買|\n\n一般包與兩個勢力包的40個卡魂目標完全相同；V6另有14個目標，與這40個**交集為0**。它們是不同目標池，不能只用14對40的數量判斷強弱或中獎率。\n\n整卡比較的「四張」仍精確指V6減去兩勢力包139整卡聯集的65王越、69于吉、79王平、154諸葛恪；反向另29卡。若對照一般450包，V6多25個候選、一般反向多21個，並非450包原樣加四張。卡魂14種、整卡四張及普通包相對差集25種分開使用。\n\n## V6的14種卡魂目標\n\n|CardID|配置名|當期幻境typed快照也見到的魂|現有條件強度證據|\n|---:|---|---|---|\n|35|甄姬|本快照未見，非永久缺席|未加入該固定隊比較|\n|64|左慈|普通商店1魂|未加入該固定隊比較|\n|65|王越|寶庫10魂|既有四卡條件評估|\n|69|于吉|本快照未見，非永久缺席|既有四卡條件評估|\n|70|宋朝|寶庫10魂|未加入該固定隊比較|\n|75|南华|寶庫6魂|未加入該固定隊比較|\n|79|王平|本快照未見，非永久缺席|既有四卡條件評估|\n|154|诸葛恪|本快照未見，非永久缺席|既有四卡條件評估|\n|156|辛宪英|本快照未見，非永久缺席|未加入該固定隊比較|\n|157|庞德|本快照未見，非永久缺席|未加入該固定隊比較|\n|163|朱然|本快照未見，非永久缺席|未加入該固定隊比較|\n|166|程昱|寶庫6魂|未加入該固定隊比較|\n|168|郝昭|本快照未見，非永久缺席|未加入該固定隊比較|\n|173|张温|本快照未見，非永久缺席|未加入該固定隊比較|\n\n魂目標的配置身分、稀有度原碼、最高星與兩版來源已精確連結在[機器來源](../evidence/saturday-card-soul-relative-source-20261101.json)。這些是卡模板資料，不是抽得星級、每魂收益或升滿保證。V6說明宣稱十張A–S、至少兩張S並送五個卡魂，仍屬client描述；逐目標機率、實際每次數量與保底沒有實抽驗收。\n\n例如當期寶庫王越10魂可連到既有滿星條件評級，不能把10魂直接當作已取得該Lv70／升階5／滿星條件。卡魂價值還要接合成或升星需求、玩家缺額、重複收益與同條件戰鬥效用。其餘10個V6魂目標尚未加入原固定隊比較，保留待建模，不填空效果或臆測級別。\n\n「V6相對一般／勢力魂池特有」不等於V6或真金付費獨占；其中五種已在這一次幻境typed快照出現。歷史金券池仍可作排除V6獨占的來源證據，本次支出政策則排除金券。未來完整池、免費資源收入及指定卡期望總成本仍Unknown。\n\n## 來源與時期\n\n名詞與預算來自2026-11-01使用者直接補充；價格／VIP／候選名單來自已採v8中的cached offer與分版配置，當期幻境商品另有原type16數量。語音開頭另提4888／VE，後段明示2888且吻合既有offer2；不據此新增商品或變更已採VIP門檻。幻境普通150／轉、入庫後600／轉及刷新2000屬另一流程，不能與450十連混用。\n\n[研究範圍層](../models/acquisition-research-scope-20261101-v1.json)獨立保存新澄清。原v6／v8及Query8來源時期與Unknown原樣保留，最新政策尚未附加到查詢payload；沒有以新名詞回寫舊採集結果。這批沒有新抽取、購買、原生對局或帳號操作，卡牌與既有銘文限制不變。\n"
+    },
+    {
+      "original": {
+        "file": "docs/sources.md",
+        "bytes": 49854,
+        "sha256": "d674fac4cc40ade9a89718d5f184ff2fbef7628038ada661e961aa3b246464ae"
+      },
+      "utf8": "# 資料來源索引\n\n取得日期：2026-10-31（Asia/Taipei）。來源按批次保存在 `data/sources/`，支持的欄位斷言在 `data/claims/`；下表為初始公開調查來源，後續快照批次列於文末。\n\n初始調查9個來源、10項Reported資訊；加入新將、地牢、客戶端快照、國際服UI與普通戰報及魔王批次後，總計129個來源、226項欄位斷言（196 Reported、30 Unknown），另有29項Unknown規則與6項戰鬥觀測（2份完整普通劇情、1份完整魔王正式挑戰、3份部分試打）。來源被收錄不代表文中每一項資訊已驗證；官方商店、包內描述與實戰結算證據分開處理。\n\n目前主要運算入口已擴為[原生全遊戲模型](full-game-model.md)。Google完整52表、更新快取候選與全圖鑑離線運算證據列於[本頁新增批次](#2026-10-31google全量配置與原生全圖鑑運算)，另存`evidence/`及`models/`；沒有藉此增加上述正式data計數或升格實戰Verified。\n\n2026-11-01新增首份[完整選定Prototype可讀規格](native-prototype55-wall-repair.md)：55族18個定義已經獨立逐條審核，當批主底帳為1／125。原生來源、80個接受案例／5次CP與保留失敗的界線見[整合收據](../evidence/full-model-prototype55-acceptance-20261101.json)。後續206及[207物理上限](native-prototype207-physical-cap.md)各通過12項獨立完整審核，當時為3／125；[207與查詢整合收據](../evidence/full-model-prototype207-query3-integration-20261101.json)記錄該版77個精確查詢ID。後續[64族](native-prototype64-attribute-copy.md)曾增至4／125、129／131個ID；當時再加[240豪氣](native-prototype240-hao-qi.md)至5／125、133／135；後接[62神速](native-prototype62-haste.md)至6／125、178／181，再接[40暴擊／無劍](native-prototype40-critical.md)至7／125、249／252，見下方各時期批次。其餘族、實服與全遊戲門檻不隨之升格，正式data計數不變。\n\n後續[幻境當期來源v8](saturday-phantom-vault.md)補普通商店與實際入庫的兩份typed商品向量，以及非零銘文ID的真正Name／SkillConfig consumer。30次普通抽取／gross4500到100%只是一輪有界實測；沒有寶庫抽取／刷新，不推未來完整池、指定卡機率或免費資源收入。獨立寶庫入口仍Unknown，正式data計數與Verified狀態不變。\n\n另新增[FirstBattle原XML來源](native-firstbattle-source.md)與[GuildInstance六個context](native-guild-instance.md)正式實作、13個subject與可攜5＋12項純回歸。原生解析／有條件初始化／人工終局、host-only修補及移位測試各用自己的來源時期，詳見[來源整合](../evidence/full-model-source-producers-integration-20261101.json)。server生成及實服未升格，原始formal data計數不變。\n\n再補[升階238／239真來源](native-card-evolve.md)，保留原32／84B body、60B Card含`+3a`、Pill／opaque scalar及收到evolve的getter。4組人工exchange／1次CP／20負例與正式9pure均有獨立審核；沒有battle、Cocos、真庫存或帳號動作，server合法性與完整Common仍未知。詳見[整合](../evidence/full-model-card-evolve-integration-20261101.json)，不增加上述正式data計數或Verified。\n\n接續已加入[327張完整持有實例](owned-roster.md)、[實際已載入Card／Skill欄位全量對照](../evidence/live-active-config-match-20261031.json)、[全配置建立／引用能力](native-capabilities.md)、[Def Replay](native-def-replay.md)、[豪氣互動](native-interactions-affliction.md)及[兩場真實魔王條件對照](live-boss-calibration.md)，第二場先固定預測再恢復Auto。資料版本、原始私有媒體位置／雜湊、匿名方式、拒絕結果及尚未驗收範圍均另有收據；本頁129來源、226斷言、29規則與6觀測的正式data計數未因此改寫。\n\n後續[Expedition Replay](native-expedition-replay.md)、[神速／附身詞查核](native-haste.md)與[傷害／吸血／治療](native-damage-heal.md)另補原始函數、真原生回查、完整人工對局及重播。附身未找到可綁技能、非空初始extra未閉合等缺口保持明示；詳見[本批整合收據](../evidence/full-model-expedition-haste-numeric-20261031.json)，不把局部回歸增加為正式data的Verified。\n\n| 來源 ID | 連結 | 類型 |\n| --- | --- | --- |\n| `source:official-home-20261030` | [上海珑思网络官方主站](https://www.longsgame.com/) | official_website |\n| `source:google-play-20261030` | [Google Play：三國又如何－最燒腦卡牌策略遊戲](https://play.google.com/store/apps/details?hl=zh_TW&id=org.longs.cardgame.google) | official_store |\n| `source:apple-tw-20261030` | [台灣 App Store：三國又如何－十二年經典硬核搭配卡牌](https://apps.apple.com/tw/app/id1189069195) | official_store |\n| `source:taptap-android-20261030` | [TapTap 官方 Android 商店頁及遊戲資訊](https://www.taptap.cn/app/15537/all-info) | official_store |\n| `source:taptap-server-20261031` | [longsgame：2026年10月31日新服預告](https://www.taptap.cn/moment/864962175582601497) | official_announcement |\n| `source:taptap-moderators-20261030` | [TapTap 三國又如何官方論壇人員資訊](https://www.taptap.cn/group/28178/info) | platform_metadata |\n| `source:taptap-guide-event-20251003` | [longsgame：2025國慶攻略徵集公告](https://www.taptap.cn/moment/723180795597949761?group_id=28178) | official_announcement |\n| `source:taptap-inscriptions-20190819` | [銘文攻略（一）普通銘文：官方帳號轉載玩家文章](https://www.taptap.cn/moment/15214065047570063) | official_repost_player_guide |\n| `source:official-guide-undated` | [官方域名上的開局、卡組與技能文章（待複核）](https://www.longsgame.com/guide-start.html) | official_domain_undated_guide |\n\n商店版本只是渠道展示資訊，不代表玩家的伺服端規則配置。主站與 Google Play 的搜尋／開啟結果有日期及頁面快取差異；舊銘文攻略屬玩家文章轉載，另有無日期文章含異常文字，均已在來源 notes 中記錄。沒有把它們的未核實數值導入正式規則。\n\n新增來源須附網址或可持續取得的檔案位置、取得日期、發布日期（未知留 null）、適用範圍及限制。原始遊戲錄影或圖片另存，索引記錄來源位置與可選 SHA-256；不把大型媒體無限制提交 Git。引用轉述應保持精簡，避免整篇文章轉存。\n\n詳見 [公開資料初查](public-research.md) 與 [資料模型](data-model.md)。\n\n## 本輪新增證據批次\n\n| 資料檔 | 內容 |\n| --- | --- |\n| `data/sources/general-release-candidates-20261030.json` | 沮授官方公告與新卡描述的歷史版主攻略 |\n| `data/sources/jushou-panel-20261030.json` | 沮授技能面板原圖、SHA-256與截斷限制；小圖已保存於evidence |\n| `data/sources/dungeon-20261030.json` | 官方版本史、卡池報告、闖關回顧及排行榜／獎勵截圖索引 |\n| `data/sources/client-resources-20261030.json` | 官網直裝0.42.0 APK與包內Rog說明，2個來源 |\n| `data/sources/client-0433-20261030.json` | TapTap 0.43.3 APK、CardBaseInfo、CardSkill及Rog說明，4個來源 |\n\n兩批APK均為 `org.longs.cardgame.longs`，與Google Play渠道套件不同。每批九份 XML 保留原始 bytes、ZIP CRC與SHA-256，查詢前會比對凍結manifest：\n\n| 包內快照 | 取得入口 | 凍結清單 | 配置記錄 |\n| --- | --- | --- | --- |\n| 0.42.0（96） | [官網直裝APK](https://cdn.longsgame.com/download/sgyrh_420.apk) | [official-0.42.0/manifest.json](../evidence/client-resources/official-0.42.0/manifest.json) | 466 Card、4,135 Skill；舊包未找到沮授 |\n| 0.43.3（102） | [TapTap正式商品頁](https://www.taptap.cn/app/15537) | [taptap-0.43.3/manifest.json](../evidence/client-resources/taptap-0.43.3/manifest.json) | 472 Card、4,261 Skill；含沮授Card 182完整技能記錄 |\n\nSkill筆數含等級／變體，Card筆數也不是可用武將數。完整APK來源的 `content_hash` 指APK本身，XML來源的hash指對應原檔；manifest另外保存逐檔雜湊，不能混用。新版4個來源依序為 `source:client-0433-apk-20261030`、`source:client-0433-cards-20261030`、`source:client-0433-skills-20261030`、`source:client-0433-help-20261030`。詳見[0.43.3快照](client-snapshot-0433.md)與[查詢限制](client-catalog.md)。\n\n本次 `org.longs.cardgame.longs` 中國渠道／混服流程啟動後，另完成畫面標示4.53M的熱更新，登入畫面顯示 `Version 0.43.3.18`；未提取、雜湊或比對該熱更新資源，因此正式包內來源的 release 保持 `0.43.3`。該流程的註冊與進服尚未完成，姓名／身分號彈窗只記為該渠道觀測，沒有把登入／註冊畫面當作遊戲機制或實戰觀測。上述快照均標示 `packaged_not_live`，不能取代現行面板或伺服器規則。\n\n使用者更正研究目標為國際服，原先提供的免姓名／身分號實名資訊已獲本輪流程觀測補充：五個APK正常安裝，OS確認套件 `org.longs.cardgame.google`、0.43.3／102、minSdk 23／targetSdk 35；本輪註冊表只有帳號、密碼與確認密碼。明確重填研究憑證登入後，已建立新角色並進入董卓新手序章。登入頁預設116區「擒孟達」，公告國際117區「失街亭」將開；2026-10-30該日尚未驗證普通實戰、地牢或完整登入持續性；2026-10-31後續已取得普通戰報及再次重啟結果，見下節。\n\n實際安裝檔來自APKFab鏡像，並非Google Play直接下載。五個APK簽章驗證成功且使用同一證書，但該證書與longs參照不同，官方Google渠道公鑰尚未核對，是否由Google Play App Signing造成差異仍未知。九份XML與既有TapTap 0.43.3逐bytes相同，因此不重複凍結或改寫既有longs來源身分。靜態結果見[國際客戶端收據](../evidence/international-client-0433-20261030.json)，後續本機結果見[國際服實機收據](../evidence/international-runtime-20261030.json)與[完整界線說明](international-client-20261030.md)。\n\n註冊期間曾短暫出現來源／關聯未知的22級角色，未在該畫面戰鬥或消耗資源；該畫面隔離，不視為研究帳號持有卡或策略資料。本機啟動與新手進入不將來源簽章升格為官方公鑰認證，也不使正式規則或實戰觀測自動變更；2026-10-30該輪未新增正式sources／claims；2026-10-31後續批次另列如下。\n\n新來源的版本與可信度限制分別見 [新將候選](new-generals.md)、[沮授技能](jushou-skills.md) 與 [探地牢](dungeon.md)。公開來源存在不等於最新十張名單完整，歷史模式條文也不自動視為現行設定。\n\n## 2026-10-31國際服UI與普通戰報\n\n- `data/sources/international-ui-20261031.json`：14來源、18項Reported斷言，含本輪登入版本上下文、四個圖示標籤、程遠志教學面板、等待／目標／勝利說明、沮授兩組圖鑑三技能全文，以及地牢50級入口提示。\n- `data/sources/campaign-baselines-20261031.json`：7來源，支持`data/observations/campaign-baselines-20261031.json`的2場獨立普通劇情重打。B錄到開戰至結算，C另含升級及返圖；角色等級／生命不同，不當同條件控制實驗。登入截圖被兩批分別作上下文引用，來源記錄數不是唯一原檔數。\n\n圖鑑文字與教學說明維持Reported，戰報只記可見事件及保守偏序；沒有規則升為Verified。原始媒體含識別只留本機，Git來源記錄位置與SHA；未把後拍截圖拼進影片。候選A只錄到戰前，不計實戰。逐項取得時間、限制與雜湊見JSON，採集流程及缺口見[本輪紀錄](international-session-20261031.md)和[收據](../evidence/international-session-20261031.json)。\n\n## 2026-10-31魔王資料\n\n- `data/sources/boss-packaged-20261031.json`：8來源，支持24項Reported斷言及10個候選實體。四份新凍結XML為CommonConfig、SpecialBossLevelInfo、GuildBossLevelInfo與GuildConfig，另引用既有CardBaseInfo、CardSkill、help與TextStrings。六類魔王共12個BossInfo變體；另存兩類邪神，不混用模式。10筆主卡記錄及44個唯一技能引用保留原節點；[八個魔王主卡ID的36筆Skills_5文字](boss-skills-0433.md)另供閱讀。\n- `data/sources/boss-ui-20261031.json`：現行國際客戶端登入／入口上下文、Lv10魔*曹植頁、周總與本輪獎表、各灰色按鈕嘗試及軍團邪神入口提示；另引用同日早一批活動說明七條。來源記錄數含不同批次對同一原圖的上下文引用，不等於唯一原檔數。\n\n新XML取自Google鏡像base APK0.43.3／102，與TapTap指定member逐bytes相同；原兩批九份XML與manifest未改。新目錄透過`.gitattributes`停用XML換行轉換，完整來源與信任界線見[包內說明](boss-packaged-0433.md)及[manifest](../evidence/client-resources/boss-google-0.43.3/manifest.json)。它們不代表0.43.3.18熱更新或現行伺服端配置。\n\n該116區批次的UI說明與獎勵表只記Reported，未開戰。外門顯示10級開放，Lv10能進入內頁，開戰提示卻停在未填值的「%d」；不以包內boss=30填補實測缺口。特殊卡區域被提示遮擋，部分獎勵道具只有圖示，未自行補名字或ID。[魔王總覽](boss.md)與[採集收據](../evidence/boss-collection-20261031.json)記錄該批80張新畫面、免費升級及所有限制；原圖含識別，只保留本機。\n\n## 2026-10-31：28區既有帳號魔王實戰\n\n使用者授權的既有角色Lv76，伺服器28區排眾議，登入畫面0.43.3.18；APK來源與熱更新信任界線沿用上文。帳號識別與登入憑證未納入Git。\n\n| 批次 | 已收錄內容 |\n| --- | --- |\n| `boss-owned-enemy-20261031` | 12來源、26斷言；當輪狀態、特效卡、敵方魔*曹植／曹操／曹真完整面板與雷暴Lv45 |\n| `boss-owned-player-20261031` | 18來源、38斷言；六張目前持有卡的培養面板與技能、淨化Lv60，13實體區分一般卡與持有實例 |\n| `boss-owned-summons-20261031` | 9來源、24斷言；試打C中虎豹騎、典韋、青州兵完整詳情與曹植當下HP顯示 |\n| `boss-owned-inspections-e-20261031` | 6來源、19斷言；試打E的友方夏侯霸、敵方張郃當下詳情與技能；來源、基底及唯一實例對應另留Unknown |\n| `boss-owned-trials-20261031` | 4來源、4觀測；A／B／C為部分試打，D為開戰至結算的正式挑戰；087原片混合段落依時間區間分開 |\n\n來源記錄數包含上下文的重複引用，不等於唯一媒體數。當前面板、技能文字與初始培養狀態分開保存；召喚初始值、實例對應與因果尚未確認時保持null。三次試打A／B／C的原片均未錄到結算，完整技術解碼不能改變其partial分類。長片087包含C尾段、D正式挑戰及E補錄開頭，D觀測只使用自己的時間區間；E沒有完整連續戰報，不另計正式觀測。\n\n原片、幀圖與工具命令日誌在本機`outputs/boss-owned-20261031/`，含識別不提交。小型來源、欄位斷言、事件觀測與[採集收據](../evidence/boss-owned-collection-20261031.json)納入Git；完整結果及限制見[魔王採集](boss.md)，資料分層與待驗證機制見[案例模型](boss-model.md)。\n\n## 2026-10-31：早期Python候選與校準證據\n\n早期`battle_model`、`roster_model`及`model_analysis`以15個卡牌模板、65列技能完成曹植局部候選與搜尋。這不是目前原生主後端的全量範圍；720種牌序結果保留為歷史未校準研究。工具及下列收據另記於`models/`、`evidence/`，本頁開頭的129個來源、226項欄位斷言、29項Unknown規則及6項戰鬥觀測計數維持不變。\n\n| 證據 | 適用範圍與用途 |\n| --- | --- |\n| [原生機制靜態證據](../evidence/native-mechanics-0433-20261031.json) | Google國際包0.43.3／102的arm64程式與包內配置；記錄來源雜湊及局部機制還原，範圍為 `packaged_not_live`，不代表0.43.3.18熱更新或伺服器完整規則 |\n| [原生技能排序補證](../evidence/native-skill-order-0433-20261031.json) | 補足非null、長度N≤30技能向量的同priority保序證據；保留前份凍結證據，另記XML、skin、祝福槽與extra技能的輸入順序及未知部分 |\n| [圖鑑與模型對照稽核](../evidence/catalog-model-check-20261031.json) | 對照圖鑑預覽、包內候選與模型輸入，區分出生基底及戰鬥中受傷／光環後的當下值；圖鑑預覽本身不證明敵方實際召喚等價 |\n| [徐庶八門轉錄修正](../evidence/model-transcription-correction-20261031.json) | 重讀本機044原圖，將先前10%誤錄更正為100%，保留前後文字、原圖位置及雜湊；屬Reported文字修正，不是實測機率或規則Verified |\n| [可執行模型與全枚舉收據](../evidence/executable-model-run-20261031.json) | 保留輸入／程式雜湊、720種六卡牌序×3個共同seed×2個profile的4,320次完成結果摘要、64seed結束回合範圍及實戰差異；完整結果留本機，不視為校準通過 |\n\n排序補證已支持上述包內小向量範圍的穩定排序：一般卡先依XML `Skills_N` 子節點順序，再接祝福槽1、槽2；skin可能替換主列表，extra依供給向量追加。`skill_tie_reverse` 因此改分類為 **adversarial ordering stress（對抗排序壓力測試）**，不是另一套同等可能的原生規則。原 `declared-model` 仍是候選，因為模型技能列與實卡的skin、glyph／銘文及extra技能向量尚未完全綁定；初始化證據也不涵蓋所有動態複製／增刪技能的狀態。\n\n來源可追溯、模型可執行與規則已驗證分開處理。正式`simulate`的Verified門檻仍受限制；`model-run/search/compare`保留為Python IR局部研究，新證據沒有把既有Unknown規則自動升格。歷史操作及校準界線見[早期可執行模型](executable-model.md)，目前主要入口見下節及[引擎](engine.md)。\n\n## 2026-10-31：Google全量配置與原生全圖鑑運算\n\n本批完整索引同一Google國際包0.43.3／102的52份`assets/config/*.xml`，原始bytes逐份列manifest，已有相同快照以引用保留；大型APK／ELF仍只存外部。簽章身分界線沿用前述Google鏡像收據，並未改稱官方Google公鑰已核實。\n\n| 配置範圍 | 原始來源與清單 | 配置數量與界線 |\n| --- | --- | --- |\n| Google APK0.43.3基底 | [52表manifest](../evidence/client-resources/game-google-0.43.3/manifest.json) | 472個Card配置、4261個Skill節點／唯一ID、125種Prototype、241個圖鑑列名；`packaged_not_live` |\n| 2026-10-31 app資源快取候選 | [唯讀採集收據](../evidence/runtime-config-collection-20261031.json)、[overlay manifest](../evidence/client-resources/runtime-cache-google-20261031/manifest.json) | 28份快取覆蓋加24份原包引用，共52表；477個Card、4333原始Skill節點／4332個唯一SkillID、126種原始Prototype、243個圖鑑列名 |\n\n登入UI的0.43.3.18只是候選版本上下文，不是XML內嵌標籤。快取狀態為`observed_cache_candidate`；**實際FileUtils搜尋路徑／快取優先順序與伺服器等價仍未知**。477個Card配置包含敵方、召從及特殊卡，不能當可用武將數；243個圖鑑列名也不證明所有養成／裝備組合合法。\n\n候選快取Skill900出現兩筆不同定義；[原生鍵選擇證據](../evidence/native-config-key-resolution-0433-20261031.json)以載入器及實際lookup確認第一筆Proto58被選用，後筆Proto66保留為shadowed。這解決該表的重複鍵選擇，不代表整份overlay已證實在實服生效。全量可查模板及原參數見[原包底帳](../models/game-catalog-0433.json)、[快取底帳](../models/game-catalog-runtime-20261031.json)與[全遊戲模型](full-game-model.md)。\n\n| 新證據 | 支持的成果與限制 |\n| --- | --- |\n| [完整原生技能機制](../evidence/native-mechanics-complete-0433-20261031.json) | 指定ELF的factory／類別／函數依據；效果可交原始客戶端函數執行，程式依據不等於live Verified |\n| [原生依賴審核](../evidence/native-dependency-audit-20261031.json) | 核對已知共用運算設定依賴；八表缺載時拒絕開戰，有界呼叫掃描不冒稱所有虛擬回呼已完備 |\n| [原生整合收據](../evidence/native-battle-bootstrap-0433-20261031.json) | 八表回查、21項測試、7組完整離線案例及checkpoint精確重播，涵蓋兵法、召從、VIP敵陣、預置卡與特殊勝利條件 |\n| [全部圖鑑ID原生運行](../evidence/native-guide-runtime-check-20261031.json) | 243／243個不同圖鑑CardID各一場指定人工對局終局，0執行失敗，觀測103種exec入口；完整gzip trace留本機並逐檔hash，不代表全部效果成功、分支／搭配覆蓋或實服校準 |\n| [原生基礎勝負／回合](../evidence/native-victory-0433-20261031.json) | 牌庫／手牌／場上全空可結束，墓地不計，城牆HP非唯一條件；保存超時、牌空、HP覆寫先後與獨立flags。UI直接支持ceil(nativeTurn/2)，預設80內部turn＝UI40 |\n| [敵方producer證據](../evidence/encounter-producers-0433-20261031.json)、[關卡覆蓋底帳](../models/encounter-coverage-runtime-20261031.json) | 1012個encounter、7340主要卡位、575預置卡、449特殊勝利條件；保留敵方instance身分與raw覆寫。972個legacy及20個boss／mode關卡尚有初始化缺口，不因可執行特殊條件就宣稱整關可執行 |\n\n目前以`native-run`執行明示輸入；使用方式見[全遊戲模型](full-game-model.md#執行與重建)。所有原生scenario保留`domain=hypothesis`，包內程式與候選cache範圍分開記錄。建構成功、exec入口、效果成功、分支覆蓋、完整終局及實服校準是不同層次；本批沒有新增正式戰報或改變129／226／29Unknown／6觀測的data計數，也未產生配隊推薦。\n\n## 2026-10-31：原生輸入與玩家約束接續\n\n- [魔王response初始化證據](../evidence/native-boss-initialization-0433-20261031.json)：三條實際producer欄位、原始initPlayers、8個原包／快取候選人工對局及配置checkpoint重播；保留20筆XML-only缺失response。此證據更正[舊producer](../evidence/encounter-producers-0433-20261031.json)對HP欄的文字誤標：currentHP／HPBase被覆寫，maxHP不被該tuple覆寫；舊原檔保留。\n- [玩家養成／裝備合法性審計](../evidence/native-loadout-legality-0433-20261031.json)：evolve輸入、等級／星數／養成上限、造型及銘文／符文UI門檻、兩個有方向的衝突getter、原生窄查詢與函數雜湊。配置相容、玩家持有、實服接受保持分開。快取新裝備需evolve8但客戶端養成上限7的衝突另存，沒有自動放寬。\n- [原生legacy關卡生成](../evidence/native-legacy-encounter-0433-20261031.json)：972關／7137個descriptor的真正load/getCard回查、483個顯式初始化libc返回值，以及固定卡／隨機卡／隨機銘文／特殊勝利條件的4類完整實驗對局與重播。154個nested RandomCard.rune候選、74個卡位在新wrapper保留阻擋；加上196個外層rune卡位共270個卡位／34關。最終runtime Card producer未證，沒有把972關升格為已校準對局。\n\n以上為離線來源／模型證據，沒有新增帳號操作、正式戰報或data層Verified規則。\n\n## 2026-10-31：地牢狀態、復活身分與Replay時間更正\n\n- [地牢原生狀態收據](../evidence/native-rog-state-0433-20261031.json)：凍結Google國際ELF及原包／快取候選的六種成功response，完整RogInfo／Card池、六個保存Deck、原getter及assignment；12次往返與12對checkpoint、2個置換及10個負例，零戰鬥。CommonConfig Load原始失敗保留，模式level／HP／統率仍阻擋；付費閘及結束狀態consumer不當server費率／剩餘命數。\n- [死亡／復活／複製收據](../evidence/native-revive-copy-0433-20261031.json)：兩配置、18個原方法情境及4次完整自動原生運行，分開同一實例復活與100重建新模板、鎮魂閘及所測繼承欄。原假死準備失敗、API移墓與真正致死caller不混算。\n- [額外欄位布局](../evidence/native-replay-extra-fields-layout-0433-20261031.json)及[解碼更正](../evidence/live-replay-datetime-eight-short-20261031.json)：DateTime16B有八個signed16，原JSON僅六鍵；Card+0x3a、BP+0x60、Dialog與RNG初始reset各有獨立依據。18項mock通過及獨立重跑，不回填舊採集。\n- [稍後實機唯讀核對](../evidence/live-replay-datetime-later-check-20261031.json)：取得當時八欄時間，舊六值及明列遊戲來源欄一致。這不是原預測的新來源或全terminal快照；受限ADB通道已驗helper、完成104次／12690B唯讀後關閉，未修改帳號。\n\n各批來源版本、原始失敗、獨立審核與界線集中於[接續整合收據](../evidence/full-model-rog-lifecycle-datetime-20261031.json)。這些證據沒有新增正式data戰報或把Unknown自動升為Verified。\n\n## 2026-10-31：地牢初選實來源、有源context與裸Replay wire\n\n本批[整合收據](../evidence/full-model-rog-live-wire-20261031.json)連結已審核的程式／測試及根代理保存的public來源；[地牢來源說明](live-rog-calibration.md)截止於`drafted001`與045空布陣，沒有地牢戰鬥或跨層結果。新[匿名初選模型](../models/rog-initial-draft-observed-20261031.json)保留二十候選、初選後八張Card14、十二個Common raw值及有限UI約束，沒有私有未知欄位的值／個別hash，也不是完整RogInfo輸入。\n\n| 證據／入口 | 支持的範圍 |\n| --- | --- |\n| [LiveRog布局](../evidence/native-live-rog-layout-0433-20261031.json)、[15項mock QA](../evidence/native-live-rog-check-20261031.json) | 有界唯讀cache、GOT／guard／17函式指紋與雙讀；工具自身沒有帳號操作，後續實機capture另保留時間與transport |\n| [初選popup布局](../evidence/native-live-rog-card-choice-layout-0433-20261031.json)、[7項mock QA](../evidence/live-rog-card-choice-decoder-20261031.json) | 原GetCard response→popup候選與required count、已選callback→request欄位；實讀20／7／8有獨立public來源，未將RogInfo兩個opaque向量改叫候選 |\n| [有源原生context](../evidence/native-rog-context-0433-20261031.json) | 原三getter、兩配置RoleExp全表及有界Common投影；有源初始cache算出50／18800／124，未宣稱完整Common Load、live RoleExp／server等價或實服DerivedVerified |\n| [裸wire v1原生運行](../evidence/native-wire-replay-20261031.json)、[v2匿名域更正](../evidence/native-wire-replay-anonymous-converter-v2-20261031.json) | 真writer／parser、額外metadata與單一ordinary入口；run003兩場及CP綁ccf52舊source，v2 ee2bcf只補converter檢查、4pure，原source／tests／doc bytes在v2保存清單定位 |\n| [新地牢整合與實來源稽核](../evidence/full-model-rog-live-wire-20261031.json) | initial001/002、choice001、20候選popup、drafted001及九圖有限投影審核；另有稍後第二場Replay990B derived codec獨立解碼，沒有初始化／run、真server packet或改寫原預測 |\n\n活動說明八段有獨立轉錄審核，保留50／100邊界文字重疊、100關後頻率未明及排名嚴格高於50層。文字、原生client程式、cache觀測、條件運算及server規則分層；新證據不自動改變正式129來源／226斷言／29Unknown／6觀測計數。\n\n## 2026-10-31：地牢空槽v2、保存編隊與前戰bridge\n\n本批[整合收據](../evidence/full-model-rog-zero-slot-20261031.json)截止於`deckv2001`及其前戰bridge，原v1／前批收據已正式保存且不重標。056圖只取「陣容保存成功」、無兵法與119/124的有限UI約束，原圖含識別只留本機；沒有合併本次地牢戰鬥、scene error或後續posthoc。\n\n| 證據／來源 | 支持的範圍 |\n| --- | --- |\n| `deck001/cache.public.json` | v1的60次／34786B唯讀後在decks階段拒絕空槽，沒有state；helper已驗、連線關閉，原失敗保留 |\n| [v2布局](../evidence/native-live-rog-layout-v2-0433-20261031.json)、[19項mock QA](../evidence/live-rog-snapshot-v2-check-20261031.json) | 原生Rog編輯／保存／getter證明空槽0；raw signed64位置向量完整保留，27函數指紋與雙讀，未證負數／large64仍拒 |\n| `deckv2001/cache.public.json` | 根代理152次／48638B實讀，helper已驗並關閉；pool八張不變，八格`49,4,41,106,52,206,7,0`，strategy0／turn0；安穩client cache仍不是server received旗標 |\n| [原生狀態v2](../evidence/native-rog-state-v2-zero-slot-20261031.json) | 只重跑兩配置的四種RogGet空槽案例、八次往返及八對query CP；沒有冒稱重跑v1六kind套件 |\n| [真來源離線bridge](../evidence/rog-deckv2-real-bridge-20261031.json) | 已保存cache→匿名derived fixture→原writer／parser／assignment／七卡getter；原生成本119對單一UI約束，Common成本域實際讀0次，不是完整Common Load或serverbody |\n\n未知scalar／兩日期／opaque／Card3a與尾欄只保私有輸入結果，不公開值或個別hash。原context綁v1來源，未因v2出現而自動放寬；正式129／226／29Unknown／6觀測、完整模式未完成及server等價未知均維持。\n\n## 2026-10-31：第一場地牢事後校準及結算路由\n\n[實戰校準收據](../evidence/live-rog-stage001-posthoc-calibration-20261031.json)保留實際7對8初始Replay、256B tape、原兵法、582步及checkpoint重播，與原影片的UI13、敗北、0／7584及六張場上卡值／位置吻合。原生與視讀分別獨立審核；max80僅靜態條件，完整terminal／逐事件／RNG／狀態／佇列未驗。原[預註冊](../evidence/live-rog-stage001-preregistration-20261031.json)不修改，[計畫偏差](../evidence/live-rog-stage001-policy-deviation-20261031.json)明列手動流程未成立與scene快照錯誤，不將事後吻合當forecast。\n\n[RogEnd路由證據](../evidence/native-rog-end-route-0433-20261031.json)分開正常mode15敗北send、aux非零跳過及回頁Get流程；後採15／0並不證明首戰當時路由或server是否接受End。原媒體／失敗／時間均留本機，DTS警告未清除或掩蓋；版本及界線集中於[本批整合](../evidence/full-model-rog-stage001-calibration-integration-20261031.json)。正式data計數不變，完整遊戲與地牢模式仍未完成。\n\n## 2026-10-31：法術免疫、零傷與反彈的局部回歸\n\n新[機制說明](native-magic-damage.md)及[原生證據](../evidence/native-magic-damage-0433-20261031.json)對Google國際ELF `0.43.3/102`、原包與快取候選分別建場。真配置764／60、574／230、513與595／233、701／232補上免疫與零傷的不同callback、遞延400與反彈180；1019／60的divine格只實裝230／232，對233僅有靜態分流依據，沒有配置實驗。人工blessing組合不宣稱玩家可合法裝備。\n\n[固定輸入](../models/native-magic-damage-0433-v1.json)與[4項測試](../tests/test_native_magic_damage.py)保存12次完整原生終點、6次獨立API差分及1組checkpoint精確觀測重播。首輪錯窗失敗、run002實跑test來源與現comment-only AST相等界線，以及兩次peer的範圍／觀測欄位澄清，均保存在[整合收據](../evidence/full-model-magic-integration-20261031.json)。原始65份引用、23個完整函數與12段指令已獨立窄審；本次文件整合不重跑VM或該整批核對。\n\n只覆蓋所列SkillID、空條件、單目標、固定成功亂數帶及非致死首次施放；未將低層繞入口、exec入口或同一終局HP當完整效果證明。原生core、兩份配置及正式129來源／226斷言／29Unknown／6觀測不變，E／F整體、實服及server等價仍未驗收。\n\n\n## Prototype499兩ID的靜態用途審計（2026-10-31）\n\n補充[兩個Prototype499的用途審計](native-null-skill-499.md)：原生銘文候選載入器明確排除ID1145／1146，兩份52表卻都缺相應Inscription條目；工廠null與候選排除已證，真正producer仍Unknown，沒有補noop或宣告契約C通過。這批只有靜態來源審核，沒有新增VM／實場效果覆蓋。來源為[原生／XML收據](../evidence/native-null-skill-499-0433-20261031.json)及[整合審核](../evidence/full-model-null-skill-499-integration-20261031.json)，使用原包與快取候選兩份52表，各版本分開保留。正式129來源／226斷言／29Unknown／6觀測不變。\n\n\n## 第二場地牢條件預測（2026-10-31）\n\n新增[第二場地牢條件預測](live-rog-stage002-conditional.md)：預測先推送後，實際UI12勝利、城牆16843／2130、四場位AT／HP與四次兵法序列吻合。遊戲自然停在首個兵法點後才按Auto，字面不中斷政策未成立；max80未成功實讀、完整G仍未通過。成功後觀察到進度0→1及下一關銘文popup，尚未選取銘文。完整[來源、失敗與獨立審核](../evidence/live-rog-stage002-calibration-20261031.json)另批保存，不回寫前戰或第一場posthoc的截止點。\n\n\n## 一般request的來源身分綁定（2026-10-31）\n\n新增[一般關卡context綁定](ordinary-context.md)：以真正開戰的Story ID與Difficulty零基索引，嚴格對回兩份配置各552個既有encounter來源及原XML片段。10項純測試與1104個來源身分回查通過；這只閉合來源身分，XML到最終敵Card、rune、初始化抽樣及server response關聯仍未知，972個legacy關卡未因此解除阻擋。完整[來源與正式API收據](../evidence/native-ordinary-context-0433-20261031.json)與[整合審核](../evidence/full-model-ordinary-context-integration-20261031.json)分開保存；沒有新增原生對局、實讀或配隊結論。\n\n\n## 地牢銘文候選有源模型（2026-10-31）\n\n新增[地牢銘文候選模型](live-rog-inscription-choice.md)：唯讀取得五個Inscription ID並由原生consumer接回名稱與技能配置；首份torn保留、第二份穩定。第一項修葺4顯示1040，尚未確認或賦予，未操作主帳既有銘文；1618／1620／1621的候選與模式池路徑仍與server產生器及實際效果驗收分開。[來源與整合](../evidence/full-model-rog-inscription-choice-integration-20261031.json)保留失敗、靜態／純測試與實讀各自截止點。\n\n## 2026-11-01：實際地牢賦予及B閉合計數\n\n[實際2063／模式Card49](live-rog-inscription-choice.md)將事前計畫、原模式快照與去識別主帳不變量提升為正式證據，保留候選歷史全文及不同時點庫存差異；[獎勵收據](../evidence/full-model-rog-reward-actual-20261101.json)明示來源窗、私有配對及server限制。[B對照](native-encounter-producer-closure.md)按原20身分與兩版XML核對，主0／972、0／20及接收端6／20分層，FirstBattle在兩分母外。此批0新遊戲操作／VM，不增加正式129／226／29Unknown／6觀測或完整C／A–H通過數。\n\n## 2026-11-01：64完整族與每manifest可讀查詢\n\n[64完整規格](native-prototype64-attribute-copy.md)完成52／54精確域與12項獨立接受，C主指標4／125；[整合收據](../evidence/full-model-prototype64-query4-integration-20261101.json)保存full peer、metadata delta及原生時期／失敗。新查詢原包129／快取131，不裁spec或外推cache-only，18新pure／6相關CLI與原17／12分時期；完整ref矛盾反例修正後拒答。0新VM／UI／帳號操作，B的0／972、0／20及正式129／226／29Unknown／6觀測不變。\n\n## 2026-11-01：玩家三欄UI限制與實讀\n\n[玩家限制](player-ui-limits.md)保存9原函數／11anchors／4GOT／2literal及唯讀公開capture：cost166、牌組8槽、繼續升階UI7；12region二讀／helperclosed。原source與capture exact，formal callback只有locator變更、11pure/fresh另記新時期；[整合收據](../evidence/full-model-player-ui-limits-integration-20261101.json)索引源／callback／promotion獨立peer與41refs。私有frames／地址／UID不附Git；所有權、配置載入、session、裝備成本及server合法性未升格，正式129／226／29Unknown／6觀測與C4／125／A–H0／8保持。\n\n## 2026-11-01：豪氣完整族與五族查詢\n\n[240豪氣](native-prototype240-hao-qi.md)每版4個原始定義、12條語義驗收經獨立full peer接受；原18主／4configCP／6前置反例與舊180API／8終局分期保存，3221空文字不轉noop。新查詢五族133／135、聯集135、C5／125及其他120Unknown分開，原64與parent3／v8／9／29不變，15formal pure／11CLI／兩版fresh另記，0新原生／UI。見[整合收據](../evidence/full-model-prototype240-query5-integration-20261101.json)，B主0／972、0／20及正式129／226／29Unknown／6觀測不升。\n\n## 2026-11-01：神速完整族與六族查詢\n\n[62神速](native-prototype62-haste.md)原包45／快取46個raw選定定義、12條語義經獨立full peer接受；24主／2configCP與舊16API／16CP／4自然終局分期，空手牌錯oracle及202校正不抹除。新六族178／181、聯集181及119個其他Unknown分開；6303原包60／cache62保留，63xx不是跨版本一律套用。原五族24087B前綴及通用完整ref守門未改，18formal pure／6答3拒CLI／兩版共6 fresh入口另記，0新原生／UI。見[整合收據](../evidence/full-model-prototype62-query6-integration-v2-20261101.json)，B主0／972、0／20、client6／20與正式129／226／29Unknown／6觀測不升。\n\n## 2026-11-01：當次338卡、銘文記錄與成本查詢\n\n[玩家輸入子域](player-current-input-model.md)新增同窗338Card14／實收Common48B／三cap、原UID與64B的匿名跨窗對應及其獨立peer、338原getCost＋整份338 CP、11新增Card原14JSON與normal false出生＋11 CP及各自結果peer。當次338模型是327相同輸入舊結果沿用＋11新結果；共同12欄338與base／本批出生CP僅11分開，不重標舊結果或補缺欄。完整匿名庫存另列111正ID/count與raw0，不宣稱可裝類別或完整Rune庫存。\n\n[成本／限制查詢](observed-player-input-query.md)新增兩個純資料模組、獨立binding與單一應用composition；六族／原327保持，23新formal pure／6答5拒CLI／6fresh入口有獨立審核及來源移位AST對照，0新native矩陣。私有父目錄、真原API／身分proof矛盾和同64B對應欄位均保留原反例及修正。原碼／預註冊以UTF8 exact archive保存、private journal仍本機；候選／proposed等原字句保留生成時點，正式存放與審核見[整合收據](../evidence/full-model-current-player-input-integration-20261101.json)。正式129來源／226斷言／29Unknown／6觀測、B主0／972與0／20、client6／20、A–H0／8不變。\n\n\n## 2026-11-01 B可觀測來源契約與分群\n\n新增[黑箱驗收說明](native-encounter-blackbox.md)及[機器契約v1](../models/encounter-blackbox-contract-20261101-v1.json)：逐列來源表含runtime992與原包959個適用variant，直接按manifest成員實際path與XML獨立回查1951筆；33個原包缺列不補快取。當次來源分25群，25train／47heldout位置只是提出清單。Story0／1／2先固定，舊UI／leveling暴露及training0當次3AP／10次報價另存，實付未知。原48群／110位置草稿、兩個來源假設失敗、root獨立審核及原公共來源text epochs均保留精確bytes；監工inbox／replies內容及原識別媒體留本機。沒有新增VM或遊戲戰鬥，各新黑箱分子0、client6／20及正式data計數不變。\n\n## 暴擊／無劍40與七族查詢（2026-11-01）\n\n[40完整規格](native-prototype40-critical.md)由真正[完整語義peer](../evidence/native-prototype40-full-selected-review-20261101.json)接受，原包／快取各71列。34接受main／2 config CP與一個原錯oracle失敗分開，原014全文、71列原始來源、100清Rune校正與取整／生命周期來源均正式存檔；未因查詢提升重跑native。\n\n[查詢語義peer](../evidence/native-query7-C40-semantic-review-20261101.json)核245refs與18pure，保存的CLI／fresh另由[結果peer](../evidence/native-query7-C40-saved-query-review-20261101.json)回查。正式提升的測試衍生、zeroignored fresh及中央一致性見[整合收據](../evidence/full-model-prototype40-query7-integration-20261101.json)；歷史候選QA不是正式路徑新測。C完整族為7／125，兩manifest精確ID249／252、聯集252；其他118族、B／G及29正式Unknown不升格。\n\n## Story0實收來源、原初始化與保留期待凍結（2026-11-01）\n\n[入口與限制](native-story-pilot-rule.md)、[機器binding](../models/story-pilot-rule-0433-v1.json)及[完整期待](../models/story-pilot-heldout-expectations-20261101-v1.json)分開原始來源時期與正式locator。初始Replay／context／Battle與7卡39技能rawcountry補讀均保存匿名projection；不是raw server packet或原live64完整相等。原生003 main／整份config CP各init＋1step的保存結果經[實際結果獨立審核](../evidence/story-pilot-20261101/independent-native-training-result003-review.json)，不是拿readiness代替結果peer。\n\n002原flag失敗、003metadata歸屬修正與全部原程式／預註冊／舊pending文字以[歷史epochs](../evidence/story-pilot-20261101/program-sources-original-epochs.json)保留，不回寫或換數值。root回圖只觀察attempt10→9、XP+222及含被動恢復的體力淨-2；報價3與實扣分開，未見完整terminal不升G。training不計sourceprediction通過，B所有主分子仍0，正式129／226／29Unknown／6觀測不變。\n\n## Story1原始來源預測與原UI初始化（2026-11-01）\n\n[Story1實收](native-story-ui-initialization.md)的25項raw預測全等，由[sourcepeer](../evidence/story1-ui-initialization-20261101/independent-source-review.json)獨立核；原固定一步的兩modelview同為(0,0,0)，由[failurepeer](../evidence/story1-ui-initialization-20261101/independent-fixed-step-failure-review.json)核未進CP。原私人journal留本機，只發布有歸屬的public state／metadata衍生，不出口private hash／pointer。\n\n原onWebBattleStart→processStartExtraCard的[完整source／v3規範](../evidence/native-story-original-UI-loop-source-20261101.json)與[readiness](../evidence/native-story-original-UI-loop-readiness-20261101.json)分域；原getter第2次firstTrue即停的兩整run、925B body與10卡48槽全等actual，由[posthoc結果peer](../evidence/story1-ui-initialization-20261101/independent-posthoc-result-review.json)另核。原失敗／期待不改，不把source預測成功與事後初始化校準相加成完整保留驗收；Story2新Start前另須發布此v3與GitHub全文回讀。正式129／226／29Unknown／6觀測不變。\n\n## Story2規則事前發布與逐關接受（2026-11-01）\n\n[Story2完整證據](native-story2-source-acceptance.md)將2b2da0c原規則／literal期待、32d6403原UI算法全文回讀及其後單Start分開；[獨立peer](../evidence/story2-source-acceptance-20261101/independent-source-result-review.json)核65refs、全部source／state／13卡61槽／965B body／整CP與條件來源。新增[接受底帳](../models/encounter-blackbox-acceptance-20261101-v1.json)，僅此runtime逐關1／972，原件false／0不改。來源及exact aliases保存於[archive](../evidence/native-story2-source-acceptance-archive-20261101.json)；terminal後窗聯合fence未建立及AP淨值混恢復均保Unknown，沒有完整G結論。\n\n## 334完整規格與八族正式查詢（2026-11-01）\n\n[334完整規格](native-prototype334-ignore-defenses.md)的c58e獨立全族接受、999f metadata派生與兩版4列／46原fn／12ends時期均保留；正式[immutable-v8](../models/prototype-readable-acceptance-20261101-v8.json)只改334/counts/update，其他124族及schema逐值不變。sourcegraph/archive包含原caller及失敗訂正，原生大trace／CP／ELF仍本機。\n\n[Query8來源archive](../evidence/native-readable-query8-source-20261101.json)保存原None-lineage blocker、typed nonmissing修正、兩個錯測試期待與兩個真formal失敗時期；18＋23已通後不重跑，原41來源精確重用，再完成fresh／CLI。來源語義及正式API未用空值或缺key遮掉Unknown。C8／125、253／256，B1／972、群0與G／A–H不增；完整[整合](../evidence/full-model-prototype334-query8-integration-20261101.json)另核正式bytebindings。\n\n## 使用者取得範圍及卡魂目標（2026-11-01）\n\n使用者直接確認「寶庫＝幻境寶庫」，要求比較一般450／勢力500／V6活動2888並排除金券支出；[研究範圍層](../models/acquisition-research-scope-20261101-v1.json)標明使用者提供與原cached證據。普通／兩勢力同40魂、V6另14且零交集，134個有序row與268份分版模板沿v8 exact；整卡相對普通差25／21、相對勢力四卡／反向29另列於[來源](../evidence/saturday-card-soul-relative-source-20261101.json)。沒有由raw float推概率、由魂數推整卡／滿星或由VIP池推真金獨占；本批0新遊戲／native／query。\n\n## Story3／4預註冊source與原UI循環（2026-11-01）\n\n[完整sourcearchive](../evidence/native-story34-prestart-source-archive-20261101.json)、[manifest](../evidence/native-story34-prestart-manifest-20261101.json)、[prereg](../evidence/native-story34-prestart-prereg-20261101.json)及[獨立readiness](../evidence/native-story34-prestart-readiness-20261101.json)固定兩新Story3／4、原XML/訓練hypothesis/外生白名單與rawfirst／整CP／firstTrue邊界。root正式拷貝的rule／期待為exact副本，不冒新執行；當頁Story3的報價與staleReplay基線另存。未Start、未VM、未加逐關／群／G，詳細範圍見[採集規範](native-story34-source-plan.md)。\n\n## 203完整規格與九族查詢（2026-11-01）\n\n[203來源圖](../evidence/native-prototype203-portable-source-graph-20261101.json)與[full peer](../evidence/native-prototype203-full-selected-review-20261101.json)接受兩manifest28／27列；[immutable-v9](../models/prototype-readable-acceptance-20261101-v9.json)只改203/counts/update203，其他124族及schema不改。原14ends分11先驗main＋1原失敗同rawposthoc＋2整CP，原C334控制另計。\n\n[Query9 archive](../evidence/native-readable-query9-source-20261101.json)保存完整原C8測試來源、共用facade27／28域錯誤及原零測試失敗、manifest scope／碰撞／dispatch修正、cost舊hash失敗與current fixture、80current／fresh12／13CLI的原始stdout／stderr／verdict。host最末ValueError與未執行runner002分清，獨立saved結果接受不冒原host成功。來源審核、metadata及實際結果審核分軸；[整合](../evidence/full-model-prototype203-query9-integration-20261101.json)列正式byte refs與不升格項。\n\n## Story3／4兩個事前來源接受（2026-11-01）\n\n[兩關說明](native-story34-source-acceptance.md)與[接受v2](../models/encounter-blackbox-acceptance-20261101-v2.json)保存原Story2、Story3／4各實際source／overlay／38raw／8card42skills／firstTrue1及整CP；Story3／4真正獨立actualpeer與另一提升portablepeer分工。31算法subject／期待在5c59e13全文回讀後未改，才各單Start，不是事後調值。\n\nStory4 baseline的scene_node_budget_exceeded、root漏state host失敗、原resultfalse／0與peer status誤標更正全保；sourcearchives的完整原文與51exactaliases可核。兩場當頁3AP／10次，後窗各9次／XP+282；AP淨+1／−2含恢復而實扣null，私人媒體／hash不出口。B3／972、boss0／20、群0／25與server/G/完整B分軸；C9／125／Query9、正式29Unknown及A–H0／8不變，見[整合](../evidence/full-model-story34-source-acceptance-integration-20261101.json)。\n\n## DailyBoss當頁一次唯讀來源（2026-11-01）\n\n[原snapshot](../evidence/live-daily-boss-cache-and-normal-limits-20261101.json)與[獨立savedpeer](../evidence/native-daily-boss-cache-saved-review-20261101.json)保存cached1000／40及normal12列各40、754nodes／4016reads58066B／closed9.719754秒。reader的9fn／3GOT／6anchors、原14pure與source-build失敗全文以[白名單archive](../evidence/native-daily-boss-cache-sourcearchive-20261101.json)保存；舊readiness與授權明示projection，不冒exactalias或直接看私圖。\n\n當頁未開始／剩10／40限制／灰色trialchallenge由root UI摘要提供；不把倒數當已驗clock，也不把cached1000當active。80屬原callback正常normal路徑條件推導，B/G/C不加；[整合](../evidence/full-model-daily-boss-cache-source-integration-20261101.json)列正式存放與未閉合模式輸入。\n\n## GuildBoss當頁一次唯讀來源（2026-11-01）\n\n[原snapshot](../evidence/live-guild-boss-cache-and-guild-limits-20261101.json)與[獨立savedpeer](../evidence/native-guild-boss-cache-saved-review-20261101.json)保存cached1101／40、guild兩列1100／1101各40、719nodes／3820reads55698B及closed9.099556秒。[sourcearchive](../evidence/native-guild-boss-cache-sourcearchive-20261101.json)以40個exactUTF8來源保真vptr／selector／第二vector、reader／prereg、原16作者與16獨立pure和準備失敗時期；rootauth安全projection明示非原私圖。\n\nUI GuildConfig與原battle normalcallback不混一，沒有從表40推80或active／callback-time／server來源；[提升peer](../evidence/native-guild-boss-cache-promotion-review-20261101.json)只查4asset／40RT／分期及metadata，不冒重審自身舊readiness。B3／972／boss0／20／群0及C9／125與G不升，見[整合](../evidence/full-model-guild-boss-cache-source-integration-20261101.json)。\n"
+    },
+    {
+      "original": {
+        "file": "docs/accepted-readable-query.md",
+        "bytes": 26888,
+        "sha256": "0277c1b8ca82348c9089029a4ac0a359f9bdb464a8ae3a6a07fa2dbda94e3ff8"
+      },
+      "utf8": "# Query10：95族查詢來源候選\n\n這是尚未正式提升、尚未執行 query／測試／CLI／fresh 的來源準備稿。95族完整語義接受來自 `f2487ff6…` 獨立12項審核；本稿只把已接受來源接入同一 registry，不新增原生對局、帳號操作或全遊戲驗收。\n\n完整 C9 Domain 前80600 bytes逐位元組保留，既有九族定義與共用 `manifest_readable_query.py`（d3b31b08…）不改。新增 Typed95 原型95；App405e、facade b737、provider9f03、338成本、327持有、取得v8、9個原生子條款與29項正式Unknown都沿原來源。每版95各22列，十族總數為原包303、快取305，真正聯集306，其他115族未完整審核。6300原包是已接受203，快取是未接受93；pack-only6300與cache-only6303／6623／7063分開。\n\n95每列完整保留原始 `id/attributes/children/source/prototype/params/native_binding/hidden_text_fields/execution/priority`，另加內部技能ID與原順序param別名。`execution.uncompiled`仍是原配置模型的獨立軸，沒有把factory或族號當效果接受。1142的flat0保留constructor寫owner flags0x0101的獨立語義，不能當noop。\n\nTyped95只接受兩份完整manifest ref及固定ELF SHA，不讀ELF。spec005保留長status與原004完整subject ref；真正full peer仍指pending004，沒有回標新accepted spec。canonical正式spec／peer與它們的original outputs ref，由graph008中兩端完整typed ref固定，包含file／bytes／SHA；執行時只讀formal canonical，不把歷史locator當runtime依賴。第四份正式來源是不可變v10 ledger。graph本身由binding與程式固定完整ref，沒有自hash循環。\n\n008只將底帳95族的 `spec_status` 改為共用facade既有標準 `accepted_full_scope`；原spec、自身12項評估、native與其他124族不動。這是查詢相容性更正，不是原語義審核失敗；原007長字串、d053與新20d798相容性審核都有各自時期。\n\n主原生來源是10 main與2次整份CP。main34個95窗口／22次add／14次C1；含CP則38／26／18。真346新owner只有後續unqualified exec，不冒稱qualified bonus。原NoMagic人工控制、3355404原setter邊界、1142真正Card21完整技能、003 runtime pin修補、001／002 blockers及root0VM host前置都仍由95 source promotion008保存，本查詢不重做或改寫這些結果。\n\n`source-delta001.public.json`記錄四份現有測試的最小literal rebind。舊C9測試與程式完整UTF8在 `test-source-epochs001.public.json`；immutable-v9以現有formal完整ref保留，不複製1.7MB ledger。新95有18個方法，連同40的18、334的18、203的21與成本23，正式用途共98個方法，全部仍待root exactcopy後執行。舊測試名稱與歷史baseline原封保留，current binding與計數另屬新時期；不能把舊結果當成Query10已通。\n\n新負例涵蓋兩manifest／ELF／未選ID、原004 nonmissing lineage、十二項評估、canonical alias的file／bytes／SHA完整性、原始attrs與param值／順序、metadata對catalog逐值、完整accepted_full_spec矛盾、真registry拒非標準95 family status、舊outer-v4拒新Domain，以及Unknown物件／null。測試使用真ApplicationQuery與CombinedReadableIndex；不製造fakeApp或virtual source接受。\n\nroot後續先做95的13個來源exactcopy，再依 `formal-mapping001.public.json` 提升九個程式／binding／test目的地。本篇可作新doc來源，中央說明與current ledger鏡像由root決定。`fresh_formal001.py`與unit guard只準備來源；新fresh每版8問，拒所有outputs／private／ELF／寫入／optional VM／process／network。其自身Python程式碼由host啟動載入後才裝audit，不把載入腳本當讀取ignored資料。CLI與輸出拒絕仍須root獨占實跑，應保留stdout、stderr、原exit與失敗，不自動重試。\n\n本稿沒有宣稱完整C、A–H、server、實服、玩家合法性或其他115族完成；沒有修改formal、mutable底帳、中央文件或Git。來源QA只做讀檔／hash／JSON／AST及既有GameCatalog的資料回查，不import候選程式，也沒有跑98個測試。\n\n---\n\n# 歷史C7：七族與精確來源查詢\n\n目前九族來源與使用入口見[統一查詢](evidence-query.md)。本頁保留C7時期的來源／測試；舊outer-v2不適用目前完整Domain指紋。\n\n該C7時期 default [readable bindings-v6](../models/native-readable-query-bindings-20261101-v6.json)固定綁[immutable ledger-v7](../models/prototype-readable-acceptance-20261101-v7.json)，最外[玩家輸入bindings-v2](../models/observed-player-inputs-bindings-20261101-v2.json)保留原338成本及限制來源。完整接受族為 **7／125**：40／55／62／64／206／207／240；其他118族保持Unknown，A–H整體仍0／8。\n\n| 來源適用定義 | 原包manifest | 快取候選manifest |\n| --- | ---: | ---: |\n| 原六族 | 178 | 181 |\n| 新40暴擊／無劍 | 71 | 71 |\n| 七族適用SkillID | 249 | 252 |\n| 跨manifest distinct ID聯集 | 252 | 252 |\n\n252是聯集，不是兩版共用數。40的71列雖attributes／ordered children相同，來源node仍各自保存；62的45／46與6302、6303差異、64的52／54仍分域。900保留真選取Prototype58，不將遮蔽定義或同名技能補成已接受。\n\n同一typed registry追加40，原六族37551B前綴exact；composition／ApplicationQuery／ObservedPlayerInputs原bytes維持。新族核真正peer schema、12criteria、完整spec／ledger ref、ELF、canonical ID及每版原row／有序參數，不替peer造欄位。最外binding只更新readable ref與實際code refs；CLI只改一個binding字串，player_constraints仍可查。舊outer-v1釘住舊Domain完整hash，不能宣稱在新程式仍通；舊六族readable資料及玩家成本provider可分開作有界比較。\n\n[40的人類規格](native-prototype40-critical.md)明示101為counter門檻、成功後暫時AT的float32鏈與phase2清除；334忽略旗標另計，不以無劍名義聲稱真傷或穿全部盾。接受可讀規格不是實服／合法裝備／最優陣容驗收。9項native_confirmed子條款、29正式Unknown、取得v8與匿名持有各時點保持。\n\n```powershell\n$env:PYTHONPATH = 'src'\n$env:PYTHONIOENCODING = 'utf-8'\npython -m sanguo.query prototype 40\npython -m sanguo.query skill 2898\npython -m sanguo.query player_constraints standard\npython -m unittest discover -s tests -p test_manifest_readable_query40.py -v\npython -m unittest discover -s tests -p test_observed_player_inputs.py -v\n```\n\n正式提升的純測試、實際CLI及兩版zeroignored fresh由[整合收據](../evidence/full-model-prototype40-query7-integration-20261101.json)逐項記錄；候選18pure／10答3拒／兩版各6 fresh是不同來源時期。沒有新增native或遊戲對局。下方完整保留query6原文bytes（含更早歷史），各期分子與預設binding不回標為現在。\n\n<details>\n<summary>query6完整歷史：六族／原包178快取181</summary>\n\n# 完整selected規格：六族與每版本精確來源查詢\n\n目前default [bindings-v5](../models/native-readable-query-bindings-20261101-v5.json)固定綁[immutable ledger-v6](../models/prototype-readable-acceptance-20261101-v6.json)。完整選定族為 **6／125**：55／62／64／206／207／240；整體C與A–H仍未驗收。新增[神速／加速62](native-prototype62-haste.md)由獨立完整語義peer接受，不把「附身」或同名字技能補成相同效果。\n\n| 目前適用定義 | 原包manifest | 快取候選manifest |\n| --- | ---: | ---: |\n| 原五族55／64／206／207／240 | 133 | 135 |\n| 新62 | 45 | 46 |\n| 六族適用ID | 178 | 181 |\n| 跨manifest distinct ID聯集 | 181 | 181 |\n\n181是聯集，不是兩版通用數。6303原包確有Prototype60及6參數配置，62的accepted_readable回Unknown；快取才是Prototype62及3參數。6302原包[100,3,1]、快取[100,2,0]逐值保留。原64的52／54與兩個cache-only ID仍分域；其他119族Unknown。\n\n同一registry新增typed62，完整24087B五族程式前綴保留，composition facade原bytes不變，不加新wrapper。62核自己的完整peer schema與12criteria、明示ELF、scope.name與peer.profile、原字串id／Prototype／attributes／params字典／有序children與來源node。每個新增族仍要求ledger.accepted_full_spec完整ref與binding.source一致；manifest／row／param順序／ELF或來源不符均拒絕。\n\n9個native_confirmed子條款、29個正式Unknown/null、取得v8與匿名持有舊快照不變。738現在可在這兩個精確版本的62完整選定域查可讀規格，但不因此另加native_confirmed子條款；2201舊有子條款仍為自己的範圍。900依原選取結果為58，不將遮蔽66升格。查詢接受不等於server／玩家合法性、有效runtime技能向量或全遊戲驗證。\n\n```powershell\n$env:PYTHONPATH = 'src'\n$env:PYTHONIOENCODING = 'utf-8'\npython -m sanguo.query prototype 62\npython -m sanguo.query skill 2201\npython -m sanguo.query skill 6303 --manifest evidence/client-resources/game-google-0.43.3/manifest.json\npython -m sanguo.query skill 6302\npython -m unittest discover -s tests -p test_manifest_readable_query62.py -v\n```\n\n草稿binding002的18pure／13CLI／20fresh保持原來源時期；007只更正limits兩句並各版1fresh，沒有重標或重跑整套。這次正式locator提升的純QA／CLI／fresh另由promotion收據記錄；沒有新native執行、沒有以正式路徑冒充重新驗過整個遊戲。下方保留query5原17200B全文，其五族數字及再早歷史只屬各自截點。\n\n<details>\n<summary>query5歷史：五族／原包133快取135（完整17200B）</summary>\n\n# 完整 selected 規格與每版本來源查詢\n\n目前 `python -m sanguo.query` 使用 [bindings-v4](../models/native-readable-query-bindings-20261101-v4.json)，固定綁定 [immutable ledger-v5](../models/prototype-readable-acceptance-20261101-v5.json)。完整 selected-family 為 **5／125**：55、64、206、207、240；完整 C 與 A–H 仍未驗收。\n\n| 目前適用範圍 | 原包 manifest | 快取候選 manifest |\n| --- | ---: | ---: |\n| 原三族55／206／207 | 77 IDs | 77 IDs |\n| C64 | 52 IDs | 54 IDs |\n| C240 | 4 IDs | 4 IDs |\n| 五族當版本適用 | 133 IDs | 135 IDs |\n| 五族 distinct ID 聯集 | 135 | 135 |\n\n135是跨兩份 manifest 的索引聯集。6623、7063僅在快取候選有 C64 配置；原包回具體 Unknown 且不補 configuration。其他120族仍 Unknown。完整 spec 原樣保留兩版 rows，另外列目前 manifest 適用 IDs，不刪列求交集或用聯集補另一版本。\n\n## 豪氣240的有型別接點\n\n[240 descriptor](../models/prototype240-manifest-selection-0433-v1.json)只連接兩版的176、2200、3221、6756及已接受的[完整規格](../models/prototype240-readable-spec-0433-v1.json)／[獨立完整 peer](../evidence/native-prototype240-full-selected-review-20261101.json)。原始字串 id／prototype、attributes、children、params={}與來源 node 都保留，只附內部 identity／children 別名。3221的 Name與Description仍空；NE「豪气」沒有被補成可見名稱。\n\n豪氣的簡短 exec 並非 noop，抵抗判斷在同步 onTrigger；查詢呈現的是完整機制規格與精確來源範圍。240的 ELF 由其接受 spec 的明示 scope 讀取，policy ref 就是該 exact spec；C64沿用它已接受的[歷史來源 policy](../evidence/native-prototype64-prior-partial-source-20261101.json)。缺少欄位時不以另一族或常數補值。\n\n兩族仍在同一 [typed-domain registry](../src/sanguo/manifest_domains.py)，由一層 [composition](../src/sanguo/manifest_readable_query.py)直接使用固定 query3／[v2 parent](../models/native-readable-query-bindings-20261101-v2.json)。原64 handler完整 bytes 保留；沒有將 query4 再串成父 wrapper。每個新增族均核 ledger.accepted_full_spec 與 binding.source 的完整 file／bytes／SHA 等值，並核 exact peer schema、12條件、manifest、原始有序參數及 ELF；不支援的 mode／family、recursive parent或範圍矛盾會拒答。\n\n```powershell\n$env:PYTHONPATH = 'src'\n$env:PYTHONIOENCODING = 'utf-8'\npython -m sanguo.query prototype 240\npython -m sanguo.query skill 2200\npython -m sanguo.query skill 3221 --manifest evidence/client-resources/game-google-0.43.3/manifest.json\npython -m sanguo.query prototype 64\npython -m unittest discover -s tests -p test_manifest_readable_query240.py -v\n```\n\n正式新測試15項全通（13.781秒），新時期真正 `python -m sanguo.query` 完成兩manifest的11次 child CLI（8答案／3拒絕）。另以兩個 fresh child 每版查10個入口，ignored讀取、ELF、optional VM、VM constructor、process／network及檔案寫入嘗試均0。原生案例沒有重跑；草稿15項、草稿peer及13次fresh CLI仍屬自己的來源時期，不回標成正式執行。\n\n原 `readable_query.py`、v2／v3 bindings與舊測試 bytes 不改；原77 IDs、取得來源v8、9項native_confirmed子條款與29項正式Unknown/null保持原證據單位。本文與新查詢不驗證server等價、玩家持有／合法養成、有效runtime技能向量或所有互動組合。\n\n下方完整保留 query4 文件的原13418B時點，內含其 query3／query2 歷史、舊預設binding與計數。這些歷史數字不作目前五族的執行結果。\n\n<details>\n<summary>query4原文：4族／原包129／快取131，完整13418B時期</summary>\n\n# 完整selected規格與每版本來源查詢\n\n目前`python -m sanguo.query`使用[bindings-v3](../models/native-readable-query-bindings-20261101-v3.json)，在固定[query3 parent](../models/native-readable-query-bindings-20261101-v2.json)之上，只增加已獨立接受的[C64](../models/prototype64-readable-spec-0433-v1.json)與[immutable ledger-v4](../models/prototype-readable-acceptance-20261101-v4.json)。完整selected-family為4／125；完整C與A–H仍未驗收。\n\n| 目前適用範圍 | 原包manifest | 快取候選manifest |\n| --- | ---: | ---: |\n| 原三族55／206／207 | 77 IDs | 77 IDs |\n| C64 | 52 IDs | 54 IDs |\n| 四族當版本適用 | 129 IDs | 131 IDs |\n| 四族distinct ID聯集 | 131 | 131 |\n\n6623、7063只在快取候選中；原包查它們回具體Unknown且不造configuration。`prototype 64`回整份兩profile原規格，另列目前manifest的適用IDs／數量，既不刪兩列求交集，也不補原包成54。131聯集不能當兩版通用已驗數量；其他121族不自動升格。\n\n[typed descriptor](../models/prototype64-manifest-selection-0433-v1.json)核對完整peer、每manifest原row／attributes／有序children及原ELF。C64完整spec沒有頂層ELF欄，因此由已在其source closure中的[歷史partial來源](../evidence/native-prototype64-prior-partial-source-20261101.json)讀明示library範圍；這不把舊partial時期改成full，也不以常量代填缺少的來源。兩版ID、attrs、param值／順序或來源hash不符均拒答。新增族也要求ledger的`accepted_full_spec`完整file／bytes／SHA與binding.source逐欄相等；不能只核spec_file路徑而接受矛盾底帳。\n\n這是一個額外typed-domain registry與一層composition；未支援mode／family、recursive parent或替換已接受原三族均拒絕。原`readable_query.py`／其tests、v2 binding與immutable-v3原bytes保留，新的實作為[manifest_domains.py](../src/sanguo/manifest_domains.py)及[manifest_readable_query.py](../src/sanguo/manifest_readable_query.py)。原77 IDs、取得來源v8、9個native_confirmed子條款與29項正式Unknown/null不變；只有Card65等原卡的C64接受註解新增，其raw配置／持有／取得資料不重寫。\n\n```powershell\n$env:PYTHONPATH = 'src'\n$env:PYTHONIOENCODING = 'utf-8'\npython -m sanguo.query prototype 64\npython -m sanguo.query skill 6623\npython -m sanguo.query skill 6623 --manifest evidence/client-resources/game-google-0.43.3/manifest.json\npython -m sanguo.query skill 7063\npython -m sanguo.query prototype 207\npython -m unittest discover -s tests -p test_manifest_readable_query.py -v\n```\n\nquery4草稿的17項純測試、12次child CLI與fresh-portability屬自己的時期；正式路徑的測試／CLI／fresh來源另記提升QA，不把草稿執行回標。此入口不執行原生戰鬥、不讀帳號／網路，也不因查詢接受而宣告server等價、有效技能向量、合法養成或全遊戲驗收。下列query3／query2原文保留其當時預設binding、計數與執行數字，不能當目前四族結果。\n\nquery4首次正式路徑、完整ref守門修正前的執行時期：17項純測試全通（unittest 7.793秒；外層monotonic量測7.781秒另存，不將不同計時器數值合併），真正`python -m sanguo.query`完成兩manifest的12次child CLI（9答案／3拒絕）。新fresh只使用正式module／bindings，ignored、ELF、optionalVM、VM constructor、process／network的讀取或嘗試均0；原包129／快取131、C64 52／54及global union131各自核對。沒有新native／UI／帳號操作；原C64機制與draft查詢時期沒有重跑或回標。\n\n接續的來源一致性稽核保留了修正前7個正式檔原bytes：人工重pin一份只改64.accepted_full_spec SHA的矛盾ledger，舊facade仍接受；這不是原081c底帳有誤。新增完整ref等值守門後，同一份人工輸入明確拒絕，另測file／bytes／SHA、缺失、額外欄與錯型別。修正後18項純測試全通（27.357秒），兩manifest的64／6623／7063共6次真正CLI及fresh零ignored／ELF／VM／process／network另屬新時期。原17項、12CLI與其source／反例全部保留，沒有重跑任何原生對局或回寫舊QA。\n\n<details>\n<summary>query3原文：3族／77IDs及其更早query2歷史，保持原9080B內容</summary>\n\n# 完整selected規格與當期來源查詢\n\n目前`python -m sanguo.query`使用[bindings-v2](../models/native-readable-query-bindings-20261101-v2.json)，固定綁定[immutable ledger-v3](../models/prototype-readable-acceptance-20261101-v3.json)、[C55](../models/prototype55-readable-spec-0433-v1.json)、[C206](../models/prototype206-readable-spec-0433-v1.json)、[C207](../models/prototype207-readable-spec-0433-v1.json)及原[取得來源v8](../models/saturday-boss-acquisition-20261101-v8.json)。C層是3／125個完整selected-family；精確SkillID為18＋11＋48＝77。這不改[9項native_confirmed子條款](evidence-query.md)，亦不改29項正式Unknown/null；三者是不同證據單位。\n\n## query3的精確來源範圍\n\n兩固定manifest各77個selected ID可查`accepted_readable`：原包`dabf62…b149`、快取候選`ab0012…bfaf`，原生ELF固定`31ee9c…1e4a`。每個ID必須同時匹配完整attributes與原順序param子節點；相同Prototype的新ID、第三manifest、錯ELF均不繼承。其他122族仍Unknown，包括本入口尚未綁定的C64；不能將其原包52／快取54的範圍硬湊成相同。\n\nC207的獨立peer原格式沒有`verdict`，loader只對精確207 kind／status／int207／true fullflag與同名12項criteria逐項接受，要求mechanism_evidence_sufficient=true、accepted_complete_selected_scope及無blocker，原proof SHA仍須吻合。其source rows保留GameCatalog的id／children；只做canonical ASCII十進位ID、attributes.ID／Prototype／raw prototype與children型別核對，再附內部identity alias以供原有逐值比對。原source與全部raw欄不改，Python effect的uncompiled欄也不被重新命名為已編譯。55／206原分支不變。\n\n```powershell\n$env:PYTHONPATH = 'src'\n$env:PYTHONIOENCODING = 'utf-8'\npython -m sanguo.query prototype 207\npython -m sanguo.query skill 91\npython -m sanguo.query skill 7033 --manifest evidence/client-resources/game-google-0.43.3/manifest.json\npython -m sanguo.query prototype 64\npython -m sanguo.query skill 900\npython -m sanguo.query card 65\npython -m unittest discover -s tests -p test_readable_query.py -v\n```\n\n900仍是選中Proto58，不是影子66或已接受族；2200可顯示有源名字／配置，不升效果。Card65的寶庫CardPiece×10仍是當時typed描述，不是整卡、已獲得、免費或下次保證；Card與CardPiece、兩個採集窗及價格來源保持分開。\n\n## query3的正式執行時期\n\n草稿test005的16項為7.977秒，獨立peer另核7.823秒；正式提升另跑16項，**9.187秒**，並以真正`python -m sanguo.query`完成11次child CLI（8答案、3個拒絕），包含兩版prototype207、精確91／7033、未知64、900影子、2200、Card65，以及拒覆寫／拒寫data／拒不用的star。正式16項逐查兩版各77 IDs及全部122 Unknown族，並涵蓋id／attrs／非canonical／錯family shape／param改值與順序、peer flag／status／criteria／blocker、source／review置換與第三版本守門。\n\n新fresh composition使用正式module／bindings，兩版各查prototype207、91、900、2200、Card65；ignored讀取、ELF、optionalVM、VM constructor、process／network嘗試全0。正式parent／basebindings／native_evidence／query_facade／v8／9子條款／data／主CLI與readiness均不動，沒有新VM或native矩陣重跑。\n\n兩次0-test schema preflight、一次較早拒絕點的錯測試預期，以及草稿CLI相對import／被擋下的optional cache probe均保留，沒有回標成功。正式module是已審draft003 exact bytes；CLI只把default binding v1改v2，tests只衍生必要formal locator。文件在正式功能測試後加入本段，再做來源／編碼／link QA，不把文件組裝時間當功能執行時間。\n\n## query2歷史與鏡像檔名\n\nv1 binding及query2舊module／CLI／tests／本頁原文與72ed ledger逐bytes保留。舊版的2／125、29 selected IDs、16pure／12.298秒與10 CLI屬原時期，不是本次77 IDs的驗收。query2的精確版本為`1c8285359b1520a10e59ff1d536a4e2437d08845`；其ledger hash是`72ed3ca9…459555`。下列原文中的current-ledger連結只是當時locator，未來該鏡像改成3族時不能讓v1忽略hash，應以該舊commit／hash還原歷史。新v2另綁immutable `392874ad…925cc`，不受current鏡像後續改動影響。\n\n<details>\n<summary>query2原文，保持當時內容與執行數字</summary>\n\n# 完整selected規格與當期來源查詢\n\n正式純查詢入口為 `python -m sanguo.query`，API是 `sanguo.readable_query.ReadableGameQuery`；[來源bindings](../models/native-readable-query-bindings-20261101-v1.json)另外綁定[兩族驗收ledger](../models/prototype-readable-acceptance-20261101.json)、[C55規格](../models/prototype55-readable-spec-0433-v1.json)、[C206規格](../models/prototype206-readable-spec-0433-v1.json)與[取得來源v8](../models/saturday-boss-acquisition-20261101-v8.json)。原[九項規則子條款](evidence-query.md)仍是獨立證據軸，沒有修改正式29項Unknown/null。\n\n實作從已審草稿逐byte提升；bindings只改正式提升說明，tests改正式import／ROOT／bindings定位。本包草稿的001／002實作、第一個CLI答案與14項純測試時期保持原樣；草稿003的16項純測試及9個實問亦不回標成正式路徑新執行。正式提升另有新的純測試與CLI驗收時期；沒有原生VM、網路、UI、帳號或Git操作。\n\n```powershell\n$env:PYTHONPATH = 'src'\n$env:PYTHONIOENCODING = 'utf-8'\npython -m sanguo.query prototype 55\npython -m sanguo.query prototype 206\npython -m sanguo.query skill 2063\npython -m sanguo.query skill 900\npython -m sanguo.query card 65\npython -m sanguo.query skill 2200\npython -m unittest discover -s tests -p test_readable_query.py -v\n```\n\n## 兩個完整selected-family\n\n`prototype 55`及`prototype 206`返回正式來源模型的完整內容，status為`accepted_readable`。這是C層的兩個精確selected-family驗收，分母125，並非整個遊戲或所有runtime組合通過。Skill查詢只對55的18個ID、206的11個ID列相同標記；完整attrs與有序param子節點亦須吻合，不因同Prototype、factory或exec存在而泛化。\n\n兩份固定配置manifest均可查：原包`dabf62…b149`與更新快取候選`ab0012…bfaf`，原生ELF固定`31ee9c…1e4a`。兩份獨立完整審核明示這兩個來源，loader亦逐筆核對各版本全部29列，保留原model的primary manifest和額外review來源，不回寫歷史模型。第三份manifest／不同ELF不繼承；不在selected表內的同族ID仍Unknown。Skill900沿原生first-key選取為Prototype58；不把raw第二列的Prototype66當selected，更不能取得55／206的驗收。\n\n其他123族明示未完整驗收。`prototype 207`保留Unknown，即使已有局部實驗。`skill 2200`可以查到有源銘文顯示名稱與配置，完整可讀效果仍Unknown。原9項native_confirmed規則子條款與29正式Unknown/null保持獨立，未被這個新標記覆蓋。\n\n## 當期來源與銘文名字\n\nbindings接正式v8來源模型`models/saturday-boss-acquisition-20261101-v8.json`，原v6仍作base query歷史來源，envelope明列extension override。Card65回報本次寶庫的CardPiece×10；不是整卡、已獲得、免費或可保證下次抽到。Card7回報較早普通商店Card6的Lv1★1 descriptor，不當作取得實例。每列帶來源快照／採集窗／mode／價格；當下是否仍有貨、server抽樣、完整未來池、概率與具體取得總成本仍Unknown。\n\nv8的7個正銘文ID只因真正`GeneralRewardInfo+90 → getSkillConfig`consumer而可接回配置Name／Description／參數。查詢帶原consumer收據，並不因此將Description文字升為原生效果驗收。ID0沒有固定SkillID；本入口也不把0當一般SkillID去查。正式v8內部的歷史locator保持原樣，正式promotion映射另由來源收據保留。\n\n## 純測試與正式提升\n\n最終16項純測試涵蓋兩manifest完整規格／精確SkillID、未選同族、900影子、第三版本／錯ELF、配置attrs／params改變、source hash與獨立review錯配、部分族及ledger漏綁、9子條款／29Unknown不變、Card與CardPiece、名字接點不升效果、返回值不污染來源、拒未使用選項、CLI拒覆寫／正式data路徑，以及空parent來源清單不能繞過指紋。草稿003的16項純測試全通，13.834秒；正式提升另跑16項，12.298秒，並完成10個正式CLI實問／拒絕案例。兩個執行時期各自保留來源及收據，沒有回標或為文字修正重跑。查詢實例只讀本機來源，不需libMyGame.so或Unicorn。\n\n正式提升新增`src/sanguo/readable_query.py`、獨立bindings、正式16項純測試與本頁；既有`query.py`只換新class import、加入prototype整數選項及選用新bindings。舊`query_facade.GameQuery`保留v1父類，`native_evidence.py`、base bindings、data、主CLI與readiness原樣。正式來源／路徑／CLI與bindings時期另存收據，未將草稿答案回標為正式新版執行。\n\n</details>\n\n</details>\n\n</details>\n\n</details>\n\n</details>\n"
+    },
+    {
+      "original": {
+        "file": "docs/evidence-query.md",
+        "bytes": 7442,
+        "sha256": "6ecf5d35993a44590aa7c97714223ef936d7ecb35d142c7d71ad09425ce3b150"
+      },
+      "utf8": "# 原生證據子條款與統一查詢\n\n日期：2026-11-01。本入口可查有來源的規則子條款、卡牌與技能、匿名持有快照及取得候選，不執行對局或讀取帳號。正式29項規則仍為`Unknown`、value仍為`null`；九項`native_confirmed`只是一個獨立、受版本與範圍限制的證據軸，沒有將整項問題改為Verified。\n\n後續[完整可讀規格查詢](accepted-readable-query.md)已接入55／206兩族、精確29個選定SkillID與取得來源v8，新增`prototype`入口。預設CLI改用獨立extension bindings，原basebindings／九子條款及本頁原來源版本保留；`accepted_readable`是另一個範圍標記，不能當整項正式規則Verified。以下原生子條款與輸出限制仍適用。\n\n## 直接使用\n\n在專案根目錄執行，只需Python標準函式庫與專案已有JSON／XML；不需unicorn或本機ELF：\n\n```powershell\n$env:PYTHONPATH = 'src'\n$env:PYTHONIOENCODING = 'utf-8'\npython -m sanguo.query ui_round 11\npython -m sanguo.query rule rule:victory\npython -m sanguo.query card 38 --star 5\npython -m sanguo.query skill 2201\npython -m sanguo.query name 左慈\npython -m sanguo.query status 附身\npython -m unittest discover -s tests -p test_evidence_query.py -v\n```\n\n`--output`只接受本專案`outputs/`下已有父目錄中的新檔；已有結果與正式data都不能覆寫。`--manifest`可切換指定配置版本。API為`NativeEvidenceLayer.rule(rule_id)`及`GameQuery.query(kind, identifier)`，kind包含card／skill／rule／enemy／name／status／ui_round。\n\n## 九項有界子條款\n\n|父規則|本版已接內容|\n|---|---|\n|victory|deck／field／hand三區同空且不計墓地；end-phase判定覆寫順序；立即playerDie；五個獨立結果旗標|\n|round_boundaries|phase跳表與單方半回合；UI回合`ceil(nativeTurn/2)`；既有hand等待先遞減再抽新卡|\n|round_limit|預設80內部turn；原生setter接受0..180、超界忽略；不混成host的1..180允許域|\n|entry_timing／skill_trigger|Skill2201神速的已測等待／選取／立即入場子域，不擴成Prototype62全族或所有抑制／重入場互動|\n\n完整內容在[九條模型](../models/native-rule-subclauses-0433-20261101-v1.json)，來源綁定在[查詢bindings](../models/native-query-bindings-20261101-v1.json)。原始證據為[判勝／回合](native-victory.md)與[神速](native-haste.md)。每條保留父規則ID、方法類別、平台／版本、ELF SHA、配置manifest、原收據SHA、JSON pointer或唯一原文摘錄、完整函數VA／bytes hash，以及未驗範圍。\n\nvalue直接取來源子物件，不自行補數值或公式；讀取時核對來源bytes/hash、所選值與函數紀錄。靜態原生、UI consumer與有界原生回歸分開。程式scope是Google Android0.43.3／102凍結原生碼；更新快取另綁manifest，不代表目前server或熱更新程式等價。\n\n## 查詢能回答什麼\n\nUI內部turn11回6，80回40；此計算入口只開放0..180，避免外推signed32溢位。判勝查詢同時返回正式Unknown原記錄與四個原生子條款，`whole_rule_native_confirmed`仍為false。\n\n卡牌查詢串連精確CardID、指定星組原SkillID與配置、已綁原生子條款、匿名持有及取得來源。Card38在2026-10-31快照有兩個匿名實例，不代表此刻仍持有。原包配置不能直接套用快取持有快照，會回版本不符的Unknown。Skills_N只是原配置星組，不冒充含hidden constructor、skin、裝備及動態複製的完整effective技能向量。\n\n取得來源使用[已審v6](../models/saturday-boss-acquisition-20261101-v6.json)。Card與CardPiece分域，raw float32及bits保留而不轉server掉率；提示、cached候選、顯示row、免費取得及當下可買性分開。例如Card65王越可查到cached整卡offer2／3／4；2888活動窗過期只是原client filter與採集日曆上下文的派生，沒有實測guest時鐘、時區或server拒絕，也不推付費獨占。\n\n名稱查詢只列候選。左慈回64／732／736／737／738五個配置，不自動挑ID；即使只有一個同名，實物綁定仍需typed來源。一般敵方查詢使用既有`encounter:LevelInfo:...`等身分，保留raw overrides，不以同名玩家卡生成敵卡，也不取代原生producer能力檢查。\n\n未綁的狀態與效果返回具體Unknown；「附身」不以化身、複製或相近名稱代替。2201已有本版有界神速證據，738即使同Prototype也不自動取得它的驗收。完整狀態／抗性索引、effective技能向量、各模式敵Card producer及server抽樣仍未齊備。\n\n## 驗證與界線\n\n正式`tests/test_evidence_query.py`包含13項純測試：來源值／SHA／函數紀錄及scope篡改、重複JSON與非有限值、ID型別與星級、同族不升格、不同版本、重名不選ID、Card／CardPiece分域、CLI拒覆寫及正式資料前後hash不變。正式-module實問與新執行指紋另存本機收據，未回標ignored v2／v3的歷史答案。\n\n獨立loader沒有加入既有`data.py`的status或catalog種類；九條模型存`models/`，不混進`load_dataset`遞迴範圍。主CLI、readiness、simulate gate、正式29Unknown與完整A–H驗收均不變。後續只能對有來源的精確子域新增版本，不能因handler存在、constructor成功或部分配置跑完而提升整族。\n\n## 八族歷史時期：334與不可變v8（2026-11-01）\n\n該時期預設使用`observed-player-inputs-bindings-20261101-v3.json`，串`native-readable-query-bindings-20261101-v7.json`及不可變接受底帳v8；接受40／55／62／64／206／207／240／334，253原包／256快取、聯集256。新增334兩版各725／757／2826／2929；名稱／空描述不合併其他Skill。6300原包203／快取93在本時期仍回原C7的Unknown／null，不能因同字描述偷提升。\n\n實際formal18＋23、兩個沒有ignored／ELF／optional VM來源的fresh各6問、13個真正module CLI通過。原18錯oracle及fresh錯oracle的失敗／完整來源保留，僅修測試期待Unknown物件，原Domain以外舊API／成本provider保持。後繼resume只執行尚未通的fresh／CLI，不重41或native。舊outer-v2在新完整Domain下應fingerprint拒絕，C7歷史baseline用readable-v6與原成本DATAprovider。詳見[整合收據](../evidence/full-model-prototype334-query8-integration-20261101.json)。\n\n## 九族目前來源：203與不可變v9（2026-11-01）\n\n目前預設outer-player-v4串readable-v8與immutable-v9；40／55／62／64／203／206／207／240／334共九族。原包281／快取283、聯集284；203的6300僅原包接受，快取實際屬93，會回Unknown物件且value=null。ledger的selected域按自己的完整manifest ref核對，再按當版row分流；跨版本同ID合法，同版本歸兩接受族仍拒絕，不以union偷補當版。\n\nDomain保留C8完整64565B前綴；facade的manifest域檢查／碰撞／分流修正經獨立source審核。80項正式current測試分18＋18＋21及成本23，兩fresh各6問；13個真正`python -m sanguo.query`完成10答3拒。原runner末尾僅host相對路徑ValueError未寫result，獨立逐raw確認答案完整後以saved彙整採用，沒有偽改原退出或重跑13。CLI未注入syscall audit，不把先前fresh的0forbidden冒成本次CLItelemetry。詳細來源／失敗／審核見[整合](../evidence/full-model-prototype203-query9-integration-20261101.json)。\n"
+    },
+    {
+      "original": {
+        "file": ".gitattributes",
+        "bytes": 5991,
+        "sha256": "3ed248dd47ca040d7417f72a1870a6a73e70d142ec4cc7abc952c264766bcf51"
+      },
+      "utf8": "evidence/client-resources/boss-google-0.43.3/**/*.xml -text\n\n# Keep this batch reproducible under Windows core.autocrlf.\n.gitattributes text eol=lf\nREADME.md text eol=lf\ndata/**/boss-owned-*.json text eol=lf\ndata/entities/boss-20261031.json text eol=lf\nevidence/boss-case-*.json text eol=lf\nevidence/boss-owned-collection-*.json text eol=lf\ndocs/account-research-scope.md text eol=lf\ndocs/boss-model.md text eol=lf\ndocs/boss.md text eol=lf\ndocs/local-capture-scrcpy.md text eol=lf\ndocs/roadmap.md text eol=lf\ndocs/rules.md text eol=lf\ndocs/sources.md text eol=lf\nsrc/sanguo/capture_scrcpy.py text eol=lf\ntests/test_capture_scrcpy.py text eol=lf\n\n# Executable model and its frozen evidence use stable Git bytes.\nmodels/*.json text eol=lf\nsrc/sanguo/battle_model.py text eol=lf\nsrc/sanguo/roster_model.py text eol=lf\nsrc/sanguo/model_analysis.py text eol=lf\nsrc/sanguo/cli.py text eol=lf\ntests/test_battle_model.py text eol=lf\ntests/test_roster_model.py text eol=lf\ntests/test_model_analysis.py text eol=lf\ndocs/executable-model.md text eol=lf\ndocs/engine.md text eol=lf\nevidence/executable-model-run-*.json text eol=lf\nevidence/model-transcription-correction-*.json text eol=lf\n# Preserve original CRLF bytes already bound by the native receipts.\ndocs/native-battle-mechanics.md -text whitespace=cr-at-eol\nevidence/native-mechanics-*.json -text whitespace=cr-at-eol\nevidence/native-skill-order-*.json -text whitespace=cr-at-eol\nevidence/catalog-model-check-*.json text eol=lf\nevidence/executable-model-integration-*.json text eol=lf\n\n# Complete configuration snapshots and native receipts retain their bound bytes.\nevidence/client-resources/**/*.xml -text\nevidence/client-resources/game-google-0.43.3/manifest.json -text whitespace=cr-at-eol\nevidence/client-resources/runtime-cache-google-20261031/manifest.json -text whitespace=cr-at-eol\nevidence/native-*.json -text whitespace=cr-at-eol\nevidence/encounter-producers-*.json -text whitespace=cr-at-eol\nevidence/runtime-config-collection-*.json -text whitespace=cr-at-eol\nevidence/full-model-*.json -text whitespace=cr-at-eol\nevidence/rog-*.json -text whitespace=cr-at-eol\ndocs/native-*.md -text whitespace=cr-at-eol\ndocs/full-game-model.md text eol=lf\ndocs/full-model-contract.md text eol=lf\nsrc/sanguo/*.py text eol=lf\ntests/test_*.py text eol=lf\npyproject.toml text eol=lf\n\n# Live acquisition receipts and local helper sources retain reviewed bytes.\nevidence/live-*.json -text whitespace=cr-at-eol\nevidence/owned-*.json -text whitespace=cr-at-eol\nevidence/read-only-*.json -text whitespace=cr-at-eol\ndocs/live-*.md text eol=lf\ndocs/owned-*.md text eol=lf\ndocs/read-only-*.md text eol=lf\ntools/android-readonly-memory/* text eol=lf\n# Earlier Replay decoder receipts bind these original CRLF bytes.\nsrc/sanguo/live_replay_snapshot.py -text whitespace=cr-at-eol\ndocs/live-replay-snapshot.md -text whitespace=cr-at-eol\n# Preserve the numeric fixture bytes already bound by its native captures.\nmodels/native-damage-heal-0433-v1.json -text whitespace=cr-at-eol\nmodels/native-revive-copy-0433-v1.json -text whitespace=cr-at-eol\ndocs/ordinary-context.md text eol=lf\ndocs/saturday-*.md text eol=lf\n# Preserve original CRLF bytes pinned by the four-card source receipts.\ndocs/saturday-four-cards.md -text whitespace=cr-at-eol\nmodels/saturday-four-cards-20261101.json -text whitespace=cr-at-eol\nmodels/saturday-four-skill-closure-20261101.json -text whitespace=cr-at-eol\ndocs/evidence-query.md text eol=lf\ndocs/accepted-readable-query.md text eol=lf\ndocs/player-ui-limits.md text eol=lf\ndocs/observed-player-input-query.md text eol=lf\ndocs/player-current-input-model.md text eol=lf\n# Preserve the reviewed readable-spec source bytes; the ledger is a declared metadata derivative.\nmodels/prototype55-readable-spec-0433-v1.json -text whitespace=cr-at-eol\nmodels/prototype-readable-acceptance-20261101.json -text whitespace=cr-at-eol\nmodels/prototype-readable-spec.schema.json -text whitespace=cr-at-eol\nmodels/prototype206-readable-spec-0433-v1.json -text whitespace=cr-at-eol\n# Retained synthetic native evidence must survive checkout byte-for-byte.\nevidence/native-guild-instance-fixtures/* -text whitespace=cr-at-eol\nevidence/saturday-acquisition-*-20261101.json -text\n\n# Preserve exact reviewed source-plan JSON and declared model bytes.\nmodels/encounter-blackbox-*.json -text\nevidence/b-blackbox-20261101/* -text\ndocs/native-encounter-blackbox.md text eol=lf\ndocs/native-encounter-producer-closure.md text eol=lf\n\n# Frozen human-readable source archives retain exact bytes on Windows checkout.\nevidence/native-*.txt -text whitespace=cr-at-eol\n\n# Keep frozen Story pilot original source/result bytes on every checkout.\nevidence/story-pilot-20261101/* -text whitespace=cr-at-eol\n\n# Preserve anonymous Story1 source and failed/native comparison epochs.\nevidence/story1-ui-initialization-20261101/* -text whitespace=cr-at-eol\n\n# Preserve accepted Story2 public source/result epochs.\nevidence/story2-source-acceptance-20261101/* -text whitespace=cr-at-eol\n\n# Preserve actual query child stdout and failed epochs byte-for-byte.\nevidence/query8-formal-20261101/* -text whitespace=cr-at-eol\n\n# Preserve Saturday acquisition source/ref hashes across Windows checkout.\nevidence/saturday-*.json -text whitespace=cr-at-eol\n\n# Preserve accepted Story3 and Story4 public source/result bytes on Windows checkout.\nevidence/story3-source-acceptance-20261101/* -text whitespace=cr-at-eol\nevidence/story4-source-acceptance-20261101/* -text whitespace=cr-at-eol\ndocs/native-story34-source-acceptance.md text eol=lf\n\n# Preserve observed DailyBoss source bytes and the human scope on Windows checkout.\nevidence/live-daily-boss-cache-and-normal-limits-20261101.json -text whitespace=cr-at-eol\ndocs/native-daily-boss-cache-source.md text eol=lf\n\n# Preserve the separately observed GuildBoss cache source bytes on Windows checkout.\nevidence/live-guild-boss-cache-and-guild-limits-20261101.json -text whitespace=cr-at-eol\ndocs/native-guild-boss-cache-source.md text eol=lf\n"
+    }
+  ],
+  "exact_copies": [
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/models/acquisition-research-scope-20261101-v2.json",
+        "bytes": 3676,
+        "sha256": "3aa67170e7e23011634673d7f8a00db2224b18df88dc298b572c68e8a6e16ef1"
+      },
+      "target": {
+        "file": "models/acquisition-research-scope-20261101-v2.json",
+        "bytes": 3676,
+        "sha256": "3aa67170e7e23011634673d7f8a00db2224b18df88dc298b572c68e8a6e16ef1"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/models/active-boss-research-scope-20261101-v1.json",
+        "bytes": 4013,
+        "sha256": "e111b33b29004847b486b77371a24ff1fe893c9fba9b0fff8fc2ab07b1acbbfe"
+      },
+      "target": {
+        "file": "models/active-boss-research-scope-20261101-v1.json",
+        "bytes": 4013,
+        "sha256": "e111b33b29004847b486b77371a24ff1fe893c9fba9b0fff8fc2ab07b1acbbfe"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/docs/full-game-model.md",
+        "bytes": 77616,
+        "sha256": "a7625cd14ead41743b4ec6cc0d37c5b5724edf720d515cad3d8afff52904c289"
+      },
+      "target": {
+        "file": "docs/full-game-model.md",
+        "bytes": 77616,
+        "sha256": "a7625cd14ead41743b4ec6cc0d37c5b5724edf720d515cad3d8afff52904c289"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/docs/full-model-contract.md",
+        "bytes": 22545,
+        "sha256": "7d2f99f599988d88a71dcfff38999d3e14a267428ada94cff4d3d81669cfe5f0"
+      },
+      "target": {
+        "file": "docs/full-model-contract.md",
+        "bytes": 22545,
+        "sha256": "7d2f99f599988d88a71dcfff38999d3e14a267428ada94cff4d3d81669cfe5f0"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/README.md",
+        "bytes": 22645,
+        "sha256": "6d1c6be25362b0181dfb3b2d4bcab249cd7d0cb381269e18f0f5b9edd490c3ba"
+      },
+      "target": {
+        "file": "README.md",
+        "bytes": 22645,
+        "sha256": "6d1c6be25362b0181dfb3b2d4bcab249cd7d0cb381269e18f0f5b9edd490c3ba"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/docs/saturday-card-souls.md",
+        "bytes": 4484,
+        "sha256": "ded2933d1eb8170482d861103c17a9d29204fe2512d3599b23fd192fda532fa1"
+      },
+      "target": {
+        "file": "docs/saturday-card-souls.md",
+        "bytes": 4484,
+        "sha256": "ded2933d1eb8170482d861103c17a9d29204fe2512d3599b23fd192fda532fa1"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/docs/sources.md",
+        "bytes": 50911,
+        "sha256": "1a56b154c6fd0c3eb06a0b79e73d50e15f0f61f45f1df69d570cc65719f771a1"
+      },
+      "target": {
+        "file": "docs/sources.md",
+        "bytes": 50911,
+        "sha256": "1a56b154c6fd0c3eb06a0b79e73d50e15f0f61f45f1df69d570cc65719f771a1"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/user-boss-focus-and-VIP6-price-confirmation-20261101.json",
+        "bytes": 880,
+        "sha256": "c4b8f0508c50f14709fb350f84f77fd05ba64f6df7d1b341099964b3351bbf7b"
+      },
+      "target": {
+        "file": "evidence/user-boss-focus-and-VIP6-price-confirmation-20261101.json",
+        "bytes": 880,
+        "sha256": "c4b8f0508c50f14709fb350f84f77fd05ba64f6df7d1b341099964b3351bbf7b"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/models/boss-focus-cohorts-20261101-v1.json",
+        "bytes": 60875,
+        "sha256": "48873ead6bf74eed52df0ec6f6d999a0ad80dd67b9db452451565f97a29d9bc0"
+      },
+      "target": {
+        "file": "models/boss-focus-cohorts-20261101-v1.json",
+        "bytes": 60875,
+        "sha256": "48873ead6bf74eed52df0ec6f6d999a0ad80dd67b9db452451565f97a29d9bc0"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/models/boss-owned-priority-families-20261101-v1.json",
+        "bytes": 186697,
+        "sha256": "60af4da511d7bfdc909981799f9845b04cd03b6785b7b24600fd67d5bbb766e3"
+      },
+      "target": {
+        "file": "models/boss-owned-priority-families-20261101-v1.json",
+        "bytes": 186697,
+        "sha256": "60af4da511d7bfdc909981799f9845b04cd03b6785b7b24600fd67d5bbb766e3"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/models/boss-xml-candidate-closure-20261101-v1.json",
+        "bytes": 4454099,
+        "sha256": "d6a8eedbb27a231fa44cfde1620616044b08961228cbea3eb41f55eb65af0ef8"
+      },
+      "target": {
+        "file": "models/boss-xml-candidate-closure-20261101-v1.json",
+        "bytes": 4454099,
+        "sha256": "d6a8eedbb27a231fa44cfde1620616044b08961228cbea3eb41f55eb65af0ef8"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/models/boss-owned-birth-vectors-20261101-v1.json",
+        "bytes": 248207,
+        "sha256": "e231e57b3377f19e93b97b2d404bec7167caee0e884a670ee8fd726867f7deb4"
+      },
+      "target": {
+        "file": "models/boss-owned-birth-vectors-20261101-v1.json",
+        "bytes": 248207,
+        "sha256": "e231e57b3377f19e93b97b2d404bec7167caee0e884a670ee8fd726867f7deb4"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/models/boss-owned-priority-families-full-20261101-v1.json",
+        "bytes": 1029710,
+        "sha256": "8858c24fa515b22a39dab4d73b38619477fcdcbebdbbdde655e7848b999daad9"
+      },
+      "target": {
+        "file": "models/boss-owned-priority-families-full-20261101-v1.json",
+        "bytes": 1029710,
+        "sha256": "8858c24fa515b22a39dab4d73b38619477fcdcbebdbbdde655e7848b999daad9"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/native-boss-focus-inventory-portable-QA-20261101.json",
+        "bytes": 876,
+        "sha256": "039ea8ad04851173ce58bb1bf6fec5fc888e67ba03731fbc81c7824b07fadef2"
+      },
+      "target": {
+        "file": "evidence/native-boss-focus-inventory-portable-QA-20261101.json",
+        "bytes": 876,
+        "sha256": "039ea8ad04851173ce58bb1bf6fec5fc888e67ba03731fbc81c7824b07fadef2"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/native-boss-focus-inventory-author-verification-20261101.json",
+        "bytes": 1742,
+        "sha256": "78118347e6194cd67f02b892d602ca7f0c83740cb74e7f2fea64e522453547b1"
+      },
+      "target": {
+        "file": "evidence/native-boss-focus-inventory-author-verification-20261101.json",
+        "bytes": 1742,
+        "sha256": "78118347e6194cd67f02b892d602ca7f0c83740cb74e7f2fea64e522453547b1"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/native-boss-focus-inventory-sourcearchive-20261101.json",
+        "bytes": 94058,
+        "sha256": "e752bfb8cdb1496ea9015fa106d5c9962dc559e6a2fb977b5ea66653a99c10e9"
+      },
+      "target": {
+        "file": "evidence/native-boss-focus-inventory-sourcearchive-20261101.json",
+        "bytes": 94058,
+        "sha256": "e752bfb8cdb1496ea9015fa106d5c9962dc559e6a2fb977b5ea66653a99c10e9"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/models/boss-focus-canonical-source-aliases-20261101-v1.json",
+        "bytes": 4730,
+        "sha256": "3d6d896c3cd57dab260933a031b814aea0a0ad83a1b3fa6dea65691e2ead9f73"
+      },
+      "target": {
+        "file": "models/boss-focus-canonical-source-aliases-20261101-v1.json",
+        "bytes": 4730,
+        "sha256": "3d6d896c3cd57dab260933a031b814aea0a0ad83a1b3fa6dea65691e2ead9f73"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/live-guild-boss-score-rule-client-reported-20261101.json",
+        "bytes": 1896,
+        "sha256": "6b3445f76e748cf4e582ee2942422449b064c444a16dfef3f709b1bbb10fd068"
+      },
+      "target": {
+        "file": "evidence/live-guild-boss-score-rule-client-reported-20261101.json",
+        "bytes": 1896,
+        "sha256": "6b3445f76e748cf4e582ee2942422449b064c444a16dfef3f709b1bbb10fd068"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/live-guild-boss-active-UI-20261101.json",
+        "bytes": 1085,
+        "sha256": "831763334f77cf92d2948cc03d54d4afc4e87dc33fda5b655b5ede35f6da903c"
+      },
+      "target": {
+        "file": "evidence/live-guild-boss-active-UI-20261101.json",
+        "bytes": 1085,
+        "sha256": "831763334f77cf92d2948cc03d54d4afc4e87dc33fda5b655b5ede35f6da903c"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/docs/accepted-readable-query.md",
+        "bytes": 28004,
+        "sha256": "930a31e3f048558f9eed11136f0631d644f222f0d9d12cd72c695b4f5a3d8e68"
+      },
+      "target": {
+        "file": "docs/accepted-readable-query.md",
+        "bytes": 28004,
+        "sha256": "930a31e3f048558f9eed11136f0631d644f222f0d9d12cd72c695b4f5a3d8e68"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/docs/evidence-query.md",
+        "bytes": 7854,
+        "sha256": "5f5d73154ced21169121d6bc73eadd448f3024c9453576e362102bf709b1d459"
+      },
+      "target": {
+        "file": "docs/evidence-query.md",
+        "bytes": 7854,
+        "sha256": "5f5d73154ced21169121d6bc73eadd448f3024c9453576e362102bf709b1d459"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/docs/boss-focus.md",
+        "bytes": 2446,
+        "sha256": "0ca7eca1cad912de3f496099616a495e875bc2029e65f2f8f6e5334d064dadd4"
+      },
+      "target": {
+        "file": "docs/boss-focus.md",
+        "bytes": 2446,
+        "sha256": "0ca7eca1cad912de3f496099616a495e875bc2029e65f2f8f6e5334d064dadd4"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/.gitattributes",
+        "bytes": 6259,
+        "sha256": "6ad97fe48b614546f06b51526b9adb165b4eb4366978a1f9d562f597d6a1148c"
+      },
+      "target": {
+        "file": ".gitattributes",
+        "bytes": 6259,
+        "sha256": "6ad97fe48b614546f06b51526b9adb165b4eb4366978a1f9d562f597d6a1148c"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/01-prototype95-pack.begin.public.json",
+        "bytes": 767,
+        "sha256": "06ce395a5c193cbf23bdb6cc9b9500538a25543729d253c14032a041fb3ed6a4"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/01-prototype95-pack.begin.public.json",
+        "bytes": 767,
+        "sha256": "06ce395a5c193cbf23bdb6cc9b9500538a25543729d253c14032a041fb3ed6a4"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/01-prototype95-pack.stage.public.json",
+        "bytes": 819,
+        "sha256": "d24aed920ff8fbe487250a3080c3d79d9ee2b07eebd50d735324291427903e3e"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/01-prototype95-pack.stage.public.json",
+        "bytes": 819,
+        "sha256": "d24aed920ff8fbe487250a3080c3d79d9ee2b07eebd50d735324291427903e3e"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/01-prototype95-pack.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/01-prototype95-pack.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/01-prototype95-pack.stdout.bin",
+        "bytes": 141217,
+        "sha256": "accb553950a531030b7e4e126b721cd3e8b7cf81d7b516977862507a3d43b464"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/01-prototype95-pack.stdout.bin",
+        "bytes": 141217,
+        "sha256": "accb553950a531030b7e4e126b721cd3e8b7cf81d7b516977862507a3d43b464"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/02-prototype95-cache.begin.public.json",
+        "bytes": 778,
+        "sha256": "d90e7ba4ef01f8f3e80c3e44184603c8c0304f88883ecb237e2867b7ab0fdd4a"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/02-prototype95-cache.begin.public.json",
+        "bytes": 778,
+        "sha256": "d90e7ba4ef01f8f3e80c3e44184603c8c0304f88883ecb237e2867b7ab0fdd4a"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/02-prototype95-cache.stage.public.json",
+        "bytes": 818,
+        "sha256": "fe08e4384b127cff710bec0e5765514d4ce4e8e82a02375223b8c08b508459b1"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/02-prototype95-cache.stage.public.json",
+        "bytes": 818,
+        "sha256": "fe08e4384b127cff710bec0e5765514d4ce4e8e82a02375223b8c08b508459b1"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/02-prototype95-cache.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/02-prototype95-cache.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/02-prototype95-cache.stdout.bin",
+        "bytes": 142129,
+        "sha256": "3a767081e651934532ba24a1ca5d386d65786900f73482ad1b162081c988a20f"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/02-prototype95-cache.stdout.bin",
+        "bytes": 142129,
+        "sha256": "3a767081e651934532ba24a1ca5d386d65786900f73482ad1b162081c988a20f"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/03-skill1142-pack.begin.public.json",
+        "bytes": 765,
+        "sha256": "fd1d76cab160842f45b36b6e87b1c899c0eb13ae3bcb3312fc2eb704ddc65b1b"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/03-skill1142-pack.begin.public.json",
+        "bytes": 765,
+        "sha256": "fd1d76cab160842f45b36b6e87b1c899c0eb13ae3bcb3312fc2eb704ddc65b1b"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/03-skill1142-pack.stage.public.json",
+        "bytes": 808,
+        "sha256": "d85f599d6aaf91337f68077989c2eecd9e6caceba07d1b5b380bc454485bc2db"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/03-skill1142-pack.stage.public.json",
+        "bytes": 808,
+        "sha256": "d85f599d6aaf91337f68077989c2eecd9e6caceba07d1b5b380bc454485bc2db"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/03-skill1142-pack.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/03-skill1142-pack.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/03-skill1142-pack.stdout.bin",
+        "bytes": 23924,
+        "sha256": "7fdf177fc94561a2d9aba09a125432e7d324f146fc4d321ee5169c7f3b6d2503"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/03-skill1142-pack.stdout.bin",
+        "bytes": 23924,
+        "sha256": "7fdf177fc94561a2d9aba09a125432e7d324f146fc4d321ee5169c7f3b6d2503"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/04-skill1142-cache.begin.public.json",
+        "bytes": 776,
+        "sha256": "79c160f2f0a36a9cfc02dbeaf5ce33754c04d2981309ce3148c8761159efbe8e"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/04-skill1142-cache.begin.public.json",
+        "bytes": 776,
+        "sha256": "79c160f2f0a36a9cfc02dbeaf5ce33754c04d2981309ce3148c8761159efbe8e"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/04-skill1142-cache.stage.public.json",
+        "bytes": 809,
+        "sha256": "a9529dae3e88707b8b68a02797af68b6e9fec1e5a8e005e9b3b37850bb13ec05"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/04-skill1142-cache.stage.public.json",
+        "bytes": 809,
+        "sha256": "a9529dae3e88707b8b68a02797af68b6e9fec1e5a8e005e9b3b37850bb13ec05"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/04-skill1142-cache.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/04-skill1142-cache.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/04-skill1142-cache.stdout.bin",
+        "bytes": 24930,
+        "sha256": "813fe2070e07fca389136b1c61070d2d6f25940d145b5913f77c8b7ad49b2bad"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/04-skill1142-cache.stdout.bin",
+        "bytes": 24930,
+        "sha256": "813fe2070e07fca389136b1c61070d2d6f25940d145b5913f77c8b7ad49b2bad"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/05-skill6300-pack.begin.public.json",
+        "bytes": 765,
+        "sha256": "aa46be6cdfb0501d8d34d5cd6128ea02e65dbb010e8b82fa7d78e12719613cb5"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/05-skill6300-pack.begin.public.json",
+        "bytes": 765,
+        "sha256": "aa46be6cdfb0501d8d34d5cd6128ea02e65dbb010e8b82fa7d78e12719613cb5"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/05-skill6300-pack.stage.public.json",
+        "bytes": 809,
+        "sha256": "81078665a8e095be73d4d93f39aff1b80298c428a67789dbe1757f8adbe8e980"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/05-skill6300-pack.stage.public.json",
+        "bytes": 809,
+        "sha256": "81078665a8e095be73d4d93f39aff1b80298c428a67789dbe1757f8adbe8e980"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/05-skill6300-pack.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/05-skill6300-pack.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/05-skill6300-pack.stdout.bin",
+        "bytes": 80803,
+        "sha256": "0b77614a7ceff0fcc8a1bff241a09e1769d2efed98fc9cfc0750ea695d4ef393"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/05-skill6300-pack.stdout.bin",
+        "bytes": 80803,
+        "sha256": "0b77614a7ceff0fcc8a1bff241a09e1769d2efed98fc9cfc0750ea695d4ef393"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/06-skill6300-cache.begin.public.json",
+        "bytes": 776,
+        "sha256": "366deec853e22e92228721e4af0bb409f0ad6f608e09973de36167aea1818304"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/06-skill6300-cache.begin.public.json",
+        "bytes": 776,
+        "sha256": "366deec853e22e92228721e4af0bb409f0ad6f608e09973de36167aea1818304"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/06-skill6300-cache.stage.public.json",
+        "bytes": 798,
+        "sha256": "7d6dcf72285e864e184ec70aa6db1eff963426c8a488ddeae5119b162b825cb5"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/06-skill6300-cache.stage.public.json",
+        "bytes": 798,
+        "sha256": "7d6dcf72285e864e184ec70aa6db1eff963426c8a488ddeae5119b162b825cb5"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/06-skill6300-cache.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/06-skill6300-cache.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/06-skill6300-cache.stdout.bin",
+        "bytes": 9369,
+        "sha256": "b492b701f08480265943422cb8fd2bc15368ae699107fec156abf15f66305dfe"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/06-skill6300-cache.stdout.bin",
+        "bytes": 9369,
+        "sha256": "b492b701f08480265943422cb8fd2bc15368ae699107fec156abf15f66305dfe"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/07-skill755-cache.begin.public.json",
+        "bytes": 775,
+        "sha256": "67a8f7cb1a2662be55e64cccf7d55dce92ba9b02bd3f58d1c816ff9bf512d23e"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/07-skill755-cache.begin.public.json",
+        "bytes": 775,
+        "sha256": "67a8f7cb1a2662be55e64cccf7d55dce92ba9b02bd3f58d1c816ff9bf512d23e"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/07-skill755-cache.stage.public.json",
+        "bytes": 794,
+        "sha256": "62b7c88fd729c7a1868a4d6559e87259c8708d2f78b382701f88e81210cae82f"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/07-skill755-cache.stage.public.json",
+        "bytes": 794,
+        "sha256": "62b7c88fd729c7a1868a4d6559e87259c8708d2f78b382701f88e81210cae82f"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/07-skill755-cache.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/07-skill755-cache.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/07-skill755-cache.stdout.bin",
+        "bytes": 8671,
+        "sha256": "df7a33c00c62a2824301776834bea60e829fc193f4e3048ef7aa98ae5fa786ff"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/07-skill755-cache.stdout.bin",
+        "bytes": 8671,
+        "sha256": "df7a33c00c62a2824301776834bea60e829fc193f4e3048ef7aa98ae5fa786ff"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/08-card30-answer.json",
+        "bytes": 103631,
+        "sha256": "315fa0f919f73f5b5baf2269df91e1ec09744d86ba5642be6fc8e4bfdc89cbdd"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/08-card30-answer.json",
+        "bytes": 103631,
+        "sha256": "315fa0f919f73f5b5baf2269df91e1ec09744d86ba5642be6fc8e4bfdc89cbdd"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/08-card30-star5-cache.begin.public.json",
+        "bytes": 922,
+        "sha256": "2d6f6e780fade5b470d7c3eedc127215cd05e95f234493974377c4cf319f3b86"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/08-card30-star5-cache.begin.public.json",
+        "bytes": 922,
+        "sha256": "2d6f6e780fade5b470d7c3eedc127215cd05e95f234493974377c4cf319f3b86"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/08-card30-star5-cache.stage.public.json",
+        "bytes": 1018,
+        "sha256": "5fdd904015faebe9d448edbc513994717945d430b3737b3f548734a7912271db"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/08-card30-star5-cache.stage.public.json",
+        "bytes": 1018,
+        "sha256": "5fdd904015faebe9d448edbc513994717945d430b3737b3f548734a7912271db"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/08-card30-star5-cache.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/08-card30-star5-cache.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/08-card30-star5-cache.stdout.bin",
+        "bytes": 126,
+        "sha256": "6316d9ac67896086ed7db3872812e1029756234fa0176d493fba2e61bed141da"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/08-card30-star5-cache.stdout.bin",
+        "bytes": 126,
+        "sha256": "6316d9ac67896086ed7db3872812e1029756234fa0176d493fba2e61bed141da"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/09-constraints-cache.begin.public.json",
+        "bytes": 793,
+        "sha256": "531642250fb86946ceb1392630b7f538a7fefb8708f8952a16e59bd28eba6e51"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/09-constraints-cache.begin.public.json",
+        "bytes": 793,
+        "sha256": "531642250fb86946ceb1392630b7f538a7fefb8708f8952a16e59bd28eba6e51"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/09-constraints-cache.stage.public.json",
+        "bytes": 843,
+        "sha256": "c5d792cb66b7e63cc5d75bd7961329032b366a0e3ff5709eb3c188d9ea969708"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/09-constraints-cache.stage.public.json",
+        "bytes": 843,
+        "sha256": "c5d792cb66b7e63cc5d75bd7961329032b366a0e3ff5709eb3c188d9ea969708"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/09-constraints-cache.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/09-constraints-cache.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/09-constraints-cache.stdout.bin",
+        "bytes": 8284,
+        "sha256": "ae607261db8c5c57c21686679e221c3a454d7b91c51ae7da69e481ef7b44a4ef"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/09-constraints-cache.stdout.bin",
+        "bytes": 8284,
+        "sha256": "ae607261db8c5c57c21686679e221c3a454d7b91c51ae7da69e481ef7b44a4ef"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/10-prototype200-cache.begin.public.json",
+        "bytes": 779,
+        "sha256": "6758e08c42511b257a74db6bb9169ef9a3d249969977edd09b933ca2c66f3db5"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/10-prototype200-cache.begin.public.json",
+        "bytes": 779,
+        "sha256": "6758e08c42511b257a74db6bb9169ef9a3d249969977edd09b933ca2c66f3db5"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/10-prototype200-cache.stage.public.json",
+        "bytes": 811,
+        "sha256": "3fb13df170f979b248b3260244a6088a4c29fb6ce6dca9030f8f68c1562c1741"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/10-prototype200-cache.stage.public.json",
+        "bytes": 811,
+        "sha256": "3fb13df170f979b248b3260244a6088a4c29fb6ce6dca9030f8f68c1562c1741"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/10-prototype200-cache.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/10-prototype200-cache.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/10-prototype200-cache.stdout.bin",
+        "bytes": 6175,
+        "sha256": "f8b8bced4d6a25ed8acefc41291d128fb578c4554a77f9282f7b29e841c843fb"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/10-prototype200-cache.stdout.bin",
+        "bytes": 6175,
+        "sha256": "f8b8bced4d6a25ed8acefc41291d128fb578c4554a77f9282f7b29e841c843fb"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/11-reject-existing-output.begin.public.json",
+        "bytes": 910,
+        "sha256": "3cfdf05330cf0bf93c09d0e11aa95d680915b40a61cb3d4755db967106fa7c30"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/11-reject-existing-output.begin.public.json",
+        "bytes": 910,
+        "sha256": "3cfdf05330cf0bf93c09d0e11aa95d680915b40a61cb3d4755db967106fa7c30"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/11-reject-existing-output.stage.public.json",
+        "bytes": 771,
+        "sha256": "20659abaa54c4f716001147b44708591d5b9250dfc6dbf5ff62869a0f4882ab0"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/11-reject-existing-output.stage.public.json",
+        "bytes": 771,
+        "sha256": "20659abaa54c4f716001147b44708591d5b9250dfc6dbf5ff62869a0f4882ab0"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/11-reject-existing-output.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/11-reject-existing-output.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/11-reject-existing-output.stdout.bin",
+        "bytes": 216,
+        "sha256": "538cb3cde78d7675f536167bafa24a6f39a84bb79c8a7a8c8ad0f12947c48837"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/11-reject-existing-output.stdout.bin",
+        "bytes": 216,
+        "sha256": "538cb3cde78d7675f536167bafa24a6f39a84bb79c8a7a8c8ad0f12947c48837"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/12-reject-data-output.begin.public.json",
+        "bytes": 860,
+        "sha256": "3d5b4a65afc8641362ce5de1dcc789e0f4c4ab67cf7d57db630dd163c6831506"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/12-reject-data-output.begin.public.json",
+        "bytes": 860,
+        "sha256": "3d5b4a65afc8641362ce5de1dcc789e0f4c4ab67cf7d57db630dd163c6831506"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/12-reject-data-output.stage.public.json",
+        "bytes": 654,
+        "sha256": "941eae81b7f40c7f90e100a11f3e9d3a82cf59966c1c6487a1ef674787923eab"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/12-reject-data-output.stage.public.json",
+        "bytes": 654,
+        "sha256": "941eae81b7f40c7f90e100a11f3e9d3a82cf59966c1c6487a1ef674787923eab"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/12-reject-data-output.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/12-reject-data-output.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/12-reject-data-output.stdout.bin",
+        "bytes": 111,
+        "sha256": "850a956df6751963e80b432fd780105113563eb71e5ee1c555e1e041494c5c63"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/12-reject-data-output.stdout.bin",
+        "bytes": 111,
+        "sha256": "850a956df6751963e80b432fd780105113563eb71e5ee1c555e1e041494c5c63"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/13-reject-noncanonical-ID.begin.public.json",
+        "bytes": 779,
+        "sha256": "6e54c2b17f0e291d237135565308fc9b50d5aa26435b36ee8786ded3c10b6513"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/13-reject-noncanonical-ID.begin.public.json",
+        "bytes": 779,
+        "sha256": "6e54c2b17f0e291d237135565308fc9b50d5aa26435b36ee8786ded3c10b6513"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/13-reject-noncanonical-ID.stage.public.json",
+        "bytes": 671,
+        "sha256": "d69d2a64131a8097da86426b527c4b544bf45d6fa1bc2252110c604c3ca49d5f"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/13-reject-noncanonical-ID.stage.public.json",
+        "bytes": 671,
+        "sha256": "d69d2a64131a8097da86426b527c4b544bf45d6fa1bc2252110c604c3ca49d5f"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/13-reject-noncanonical-ID.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/13-reject-noncanonical-ID.stderr.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/13-reject-noncanonical-ID.stdout.bin",
+        "bytes": 115,
+        "sha256": "3f6461642bf13f84d006d95907cc81a1d665c62e8e2f5039d2dd629c6aa971d8"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/13-reject-noncanonical-ID.stdout.bin",
+        "bytes": 115,
+        "sha256": "3f6461642bf13f84d006d95907cc81a1d665c62e8e2f5039d2dd629c6aa971d8"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/retained-existing-output.json",
+        "bytes": 51,
+        "sha256": "5cd1383dd5da57769ac6e6944d21ddc4fa3af3fc8d6d7b8982183ba551906104"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/retained-existing-output.json",
+        "bytes": 51,
+        "sha256": "5cd1383dd5da57769ac6e6944d21ddc4fa3af3fc8d6d7b8982183ba551906104"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/query10-formal-20261101/summary.public.json",
+        "bytes": 18741,
+        "sha256": "1e721eab96704b7424b3d62416a14556f78c2e0560ec6405f9f966cb9602876d"
+      },
+      "target": {
+        "file": "evidence/query10-formal-20261101/summary.public.json",
+        "bytes": 18741,
+        "sha256": "1e721eab96704b7424b3d62416a14556f78c2e0560ec6405f9f966cb9602876d"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/native-query10-formal-sourcearchive-20261101.json",
+        "bytes": 2467188,
+        "sha256": "65ee4e42f2722ded395394cbe19852cd17aac90507d709ce4fa7914eba08a5fe"
+      },
+      "target": {
+        "file": "evidence/native-query10-formal-sourcearchive-20261101.json",
+        "bytes": 2467188,
+        "sha256": "65ee4e42f2722ded395394cbe19852cd17aac90507d709ce4fa7914eba08a5fe"
+      }
+    },
+    {
+      "source": {
+        "file": "outputs/C95-root-formal-promotion-20261101/publication-candidate012/evidence/full-model-prototype95-query10-focus-integration-20261101.json",
+        "bytes": 49471,
+        "sha256": "7039652d806f4a63921449b0577aebbcb247bf901edda0fa061ce3141bc8a640"
+      },
+      "target": {
+        "file": "evidence/full-model-prototype95-query10-focus-integration-20261101.json",
+        "bytes": 49471,
+        "sha256": "7039652d806f4a63921449b0577aebbcb247bf901edda0fa061ce3141bc8a640"
+      }
+    }
+  ],
+  "original_tested_doc_epoch": {
+    "file": "docs/accepted-readable-query.md",
+    "bytes": 26888,
+    "sha256": "0277c1b8ca82348c9089029a4ac0a359f9bdb464a8ae3a6a07fa2dbda94e3ff8"
+  },
+  "post_test_edit_scope": "One guard-pinned explanatory querydoc has new current prelude; all33 other tested source refs and13 accepted C95assets remain exact. Central scope/count documentation and new portable inventory are explicit separate metadata.",
+  "new_native_queries_UI_tests_from_copy": 0
+}

@@ -1,0 +1,1191 @@
+{
+  "schema_version": "1.0",
+  "created_at_utc": "2026-11-01T04:02:23.262580+00:00",
+  "platform": "Google international Android 0.43.3/102; runtime cache candidate release label 0.43.3.18",
+  "source_acquisition_date": "2026-10-31 and 2026-11-01; exact epochs retained in referenced formal files",
+  "inventory_status": "已確認的檔案分類；不是新戰鬥、效果驗收或server生成規則",
+  "operations": {
+    "new_VM": 0,
+    "ADB": 0,
+    "UI": 0,
+    "ELF_read": 0,
+    "private_file_read": 0,
+    "Git_write": 0
+  },
+  "kind": "boss_focus_scope_and_historical_cohort_classification",
+  "instruction_epoch": "user focus instruction 2026-11-01 11:55 Asia/Taipei as relayed by root; scope change, not a historical evidence rewrite",
+  "focus": [
+    "normal魔王含週六12來源",
+    "UI軍團邪神2來源",
+    "338張匿名持有實例的來源綁定出生技能"
+  ],
+  "deferred": [
+    "新的legacy/Story採集",
+    "地牢",
+    "GuildInstance六來源；另類且未綁至UI軍團邪神"
+  ],
+  "source_identity_key": [
+    "profile manifest SHA256",
+    "resource",
+    "XML SHA256",
+    "node_path",
+    "selected_XML_parent_ID",
+    "response_kind"
+  ],
+  "not_identity_key": "名稱或數字ID單獨不足；GuildBoss1100/1101不能合併GuildInstance1100/1101",
+  "source_chain": {
+    "evidence": {
+      "archive": {
+        "file": "evidence/native-guild-boss-cache-sourcearchive-20261101.json",
+        "bytes": 744071,
+        "sha256": "7a183431858ed7240e3bd6aa8e0a5b107b811c198e9b202e058c6363ec33aa4e"
+      },
+      "pointer": "/source_epochs/35",
+      "original": {
+        "file": "outputs/boss-mode-producers14-20261101/manager-lifecycle-source004.public.json",
+        "bytes": 99126,
+        "sha256": "48779d69c629d1936dcb3132085addfac15040986b65cbdd4a289596a014ac02"
+      }
+    },
+    "confirmed_saved_source_chain": [
+      "Only direct B/BL caller found for ConfigManager.loadConfig is StartScene.startLogo, passing the literal empty prefix. Actual FileUtils resource/search-path resolution is a separate versioned IO source, not derived here.",
+      "ConfigManager.loadConfig constructs prefix+SpecialBossLevelInfo.xml for both BossShowInfoManager.load(normal vector) and BossConfigManager.Load. It constructs prefix+GuildBossLevelInfo.xml for loadGuild(second vector) and GuildBossConfigManager.load. The named direct-call initialization route does not switch BossConfigManager.Load to the Guild file.",
+      "BossShowInfoManager has two separate24B vectors, both initialized to zero by its original once-only inline block. BossConfigManager and GuildBossConfigManager have distinct singleton pointers/guards and original8B constructors. Loading a table before later lazy initialization could be erased, so an adapter cannot silently treat an uninitialized singleton as ready.",
+      "Both Boss and GuildBoss battle callbacks use BossConfigManager.getNowBoss then normal getBossShowInfo and limitTurn*2 when positive. This static observation is not a claim of client bug, server policy or an active live manager snapshot.",
+      "DateTime.now is a ClientInfoManager.getServerTime tailcall, not an independent host wall-clock call. setServerTime receives DateTime from successful login/registration source and stores its getTime_t at+1b10 plus system_clock.to_time_t(now) at+1b18.",
+      "getServerTime computes storedServerSeconds + currentSystemSeconds - systemSecondsAtSync, then original DateTime(time_t) converts via localtime. DateTime.getTime_t uses mktime with tm_isdst=-1. Thus source synchronization and guest time-zone/localtime context matter.",
+      "getNowBoss uses signed DateTime weekday/hour, ordered interval start<=slot<end and last matching row wins. Original DateTime(time_t) derives weekday=(tm_wday+6)%7 for normal tm_wday0..6, so its native weekday0 is Monday. No current host clock is sampled by this static analysis."
+    ],
+    "UI_Guild_and_battle_callback_distinct": true,
+    "actual_UI_cache_is_not_battle_selector_or_server_identity": true
+  },
+  "cache_source_records": {
+    "daily": {
+      "file": "evidence/live-daily-boss-cache-and-normal-limits-20261101.json",
+      "bytes": 3637,
+      "sha256": "4dfbf8730bb4b08f978d91a3553e1f230e0dc3389c56bb6fc8532e1071ee05b5"
+    },
+    "guild": {
+      "file": "evidence/live-guild-boss-cache-and-guild-limits-20261101.json",
+      "bytes": 2604,
+      "sha256": "86256fc596593be5883ca8eb011a222f150c70f37f506095445b1d1102e58f47"
+    },
+    "daily_archive": {
+      "file": "evidence/native-daily-boss-cache-sourcearchive-20261101.json",
+      "bytes": 149571,
+      "sha256": "282a30bc3609c61f1b6f28bf283f8df40ea19cb27886a85a6e534050a9639457"
+    },
+    "guild_archive": {
+      "file": "evidence/native-guild-boss-cache-sourcearchive-20261101.json",
+      "bytes": 744071,
+      "sha256": "7a183431858ed7240e3bd6aa8e0a5b107b811c198e9b202e058c6363ec33aa4e"
+    }
+  },
+  "saved_cache_only_safe_projection": {
+    "daily": {
+      "started_at_utc": "2026-11-01T02:58:21.015659+00:00",
+      "finished_at_utc": "2026-11-01T02:58:30.735413+00:00",
+      "state": {
+        "cached_UI_BossShowInfo": {
+          "id": 1000,
+          "limitTurn": 40
+        },
+        "normal_manager_ID_limit_rows": [
+          {
+            "id": 1000,
+            "limitTurn": 40
+          },
+          {
+            "id": 1010,
+            "limitTurn": 40
+          },
+          {
+            "id": 1001,
+            "limitTurn": 40
+          },
+          {
+            "id": 1011,
+            "limitTurn": 40
+          },
+          {
+            "id": 1002,
+            "limitTurn": 40
+          },
+          {
+            "id": 1012,
+            "limitTurn": 40
+          },
+          {
+            "id": 1003,
+            "limitTurn": 40
+          },
+          {
+            "id": 1013,
+            "limitTurn": 40
+          },
+          {
+            "id": 1004,
+            "limitTurn": 40
+          },
+          {
+            "id": 1014,
+            "limitTurn": 40
+          },
+          {
+            "id": 1005,
+            "limitTurn": 40
+          },
+          {
+            "id": 1015,
+            "limitTurn": 40
+          }
+        ],
+        "normal_row_count": 12,
+        "cached_source_may_be_now_or_next": true,
+        "cached_entry_time_unknown": true,
+        "active_boss_ID_verified": null,
+        "callback_time_selector_ID_verified": null,
+        "server_selected_ID_verified": null,
+        "whole_XML_profile_or_effective_searchpath_verified": false,
+        "conditional_source_maxTurn_derivation": {
+          "value": 80,
+          "basis": "observed supported normal limits40 plus audited callback and original ctor80",
+          "preconditions": "successful callback/normal getter return and no unrelated later maxTurn changes",
+          "actual_runtime_maxTurn_observed_here": false,
+          "clock_or_getNowBoss_executed_by_reader": false
+        },
+        "strategy_gate_mode_request_and_full_response_bound": false
+      }
+    },
+    "guild": {
+      "started_at_utc": "2026-11-01T03:10:52.640205+00:00",
+      "finished_at_utc": "2026-11-01T03:11:01.739761+00:00",
+      "state": {
+        "cached_UI_BossShowInfo": {
+          "id": 1101,
+          "limitTurn": 40
+        },
+        "guild_manager_ID_limit_rows": [
+          {
+            "id": 1100,
+            "limitTurn": 40
+          },
+          {
+            "id": 1101,
+            "limitTurn": 40
+          }
+        ],
+        "guild_row_count": 2,
+        "cached_source_may_be_now_or_next": true,
+        "cached_entry_time_unknown": true,
+        "active_boss_ID_verified": null,
+        "callback_time_selector_ID_verified": null,
+        "server_selected_ID_verified": null,
+        "whole_XML_profile_or_effective_searchpath_verified": false,
+        "battle_callback_normal_selector_not_bound": true,
+        "strategy_gate_mode_request_and_full_response_bound": false
+      }
+    }
+  },
+  "profiles": [
+    {
+      "profile": "packaged",
+      "manifest": {
+        "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+        "bytes": 19777,
+        "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+      },
+      "historical_rows": 20,
+      "classification_counts": {
+        "focus_UI_guild_evil_boss2": 2,
+        "deferred_distinct_guild_instance6": 6,
+        "focus_normal_daily_boss12": 12
+      },
+      "focus_denominator": 14,
+      "identities": [
+        {
+          "historical_encounter_identity": "encounter:GuildBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]",
+          "resource": "GuildBossLevelInfo",
+          "selected_XML_parent_ID": 1100,
+          "classification": "focus_UI_guild_evil_boss2",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/boss-google-0.43.3/assets/config/GuildBossLevelInfo.xml",
+            "bytes": 4552,
+            "sha256": "ff249a6094849f2caa064804b84c8ade26d01249a97d9be4a2340623f9d37a22"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "guild_boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "GuildBossLayer/GuildBossConfigManager/getGuildBossShowInfo second vector; loader GuildBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:GuildBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]",
+          "resource": "GuildBossLevelInfo",
+          "selected_XML_parent_ID": 1101,
+          "classification": "focus_UI_guild_evil_boss2",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/boss-google-0.43.3/assets/config/GuildBossLevelInfo.xml",
+            "bytes": 4552,
+            "sha256": "ff249a6094849f2caa064804b84c8ade26d01249a97d9be4a2340623f9d37a22"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "guild_boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "GuildBossLayer/GuildBossConfigManager/getGuildBossShowInfo second vector; loader GuildBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[1]/Battle[1]",
+          "resource": "GuildInstanceLevelInfo",
+          "selected_XML_parent_ID": 1100,
+          "classification": "deferred_distinct_guild_instance6",
+          "in_focus": false,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/game-google-0.43.3/assets/config/GuildInstanceLevelInfo.xml",
+            "bytes": 8513,
+            "sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc"
+          },
+          "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[1]/Battle[1]",
+          "XML_runtime_producer": "GuildInstanceDetailConfig::load",
+          "response_kind": "guild_instance_start",
+          "historical_client_given_response_context_closed": true,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "GuildInstanceDetailConfig/GuildInstanceLevelInfo.xml; UI GuildBossLayer binding not established and not assumed"
+        },
+        {
+          "historical_encounter_identity": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[2]/Battle[1]",
+          "resource": "GuildInstanceLevelInfo",
+          "selected_XML_parent_ID": 1101,
+          "classification": "deferred_distinct_guild_instance6",
+          "in_focus": false,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/game-google-0.43.3/assets/config/GuildInstanceLevelInfo.xml",
+            "bytes": 8513,
+            "sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc"
+          },
+          "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[2]/Battle[1]",
+          "XML_runtime_producer": "GuildInstanceDetailConfig::load",
+          "response_kind": "guild_instance_start",
+          "historical_client_given_response_context_closed": true,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "GuildInstanceDetailConfig/GuildInstanceLevelInfo.xml; UI GuildBossLayer binding not established and not assumed"
+        },
+        {
+          "historical_encounter_identity": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[3]/Battle[1]",
+          "resource": "GuildInstanceLevelInfo",
+          "selected_XML_parent_ID": 1102,
+          "classification": "deferred_distinct_guild_instance6",
+          "in_focus": false,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/game-google-0.43.3/assets/config/GuildInstanceLevelInfo.xml",
+            "bytes": 8513,
+            "sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc"
+          },
+          "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[3]/Battle[1]",
+          "XML_runtime_producer": "GuildInstanceDetailConfig::load",
+          "response_kind": "guild_instance_start",
+          "historical_client_given_response_context_closed": true,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "GuildInstanceDetailConfig/GuildInstanceLevelInfo.xml; UI GuildBossLayer binding not established and not assumed"
+        },
+        {
+          "historical_encounter_identity": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[4]/Battle[1]",
+          "resource": "GuildInstanceLevelInfo",
+          "selected_XML_parent_ID": 1103,
+          "classification": "deferred_distinct_guild_instance6",
+          "in_focus": false,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/game-google-0.43.3/assets/config/GuildInstanceLevelInfo.xml",
+            "bytes": 8513,
+            "sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc"
+          },
+          "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[4]/Battle[1]",
+          "XML_runtime_producer": "GuildInstanceDetailConfig::load",
+          "response_kind": "guild_instance_start",
+          "historical_client_given_response_context_closed": true,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "GuildInstanceDetailConfig/GuildInstanceLevelInfo.xml; UI GuildBossLayer binding not established and not assumed"
+        },
+        {
+          "historical_encounter_identity": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[5]/Battle[1]",
+          "resource": "GuildInstanceLevelInfo",
+          "selected_XML_parent_ID": 1104,
+          "classification": "deferred_distinct_guild_instance6",
+          "in_focus": false,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/game-google-0.43.3/assets/config/GuildInstanceLevelInfo.xml",
+            "bytes": 8513,
+            "sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc"
+          },
+          "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[5]/Battle[1]",
+          "XML_runtime_producer": "GuildInstanceDetailConfig::load",
+          "response_kind": "guild_instance_start",
+          "historical_client_given_response_context_closed": true,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "GuildInstanceDetailConfig/GuildInstanceLevelInfo.xml; UI GuildBossLayer binding not established and not assumed"
+        },
+        {
+          "historical_encounter_identity": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[6]/Battle[1]",
+          "resource": "GuildInstanceLevelInfo",
+          "selected_XML_parent_ID": 1105,
+          "classification": "deferred_distinct_guild_instance6",
+          "in_focus": false,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/game-google-0.43.3/assets/config/GuildInstanceLevelInfo.xml",
+            "bytes": 8513,
+            "sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc"
+          },
+          "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[6]/Battle[1]",
+          "XML_runtime_producer": "GuildInstanceDetailConfig::load",
+          "response_kind": "guild_instance_start",
+          "historical_client_given_response_context_closed": true,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "GuildInstanceDetailConfig/GuildInstanceLevelInfo.xml; UI GuildBossLayer binding not established and not assumed"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1000,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/boss-google-0.43.3/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 20188,
+            "sha256": "3471c9ae13a066f88d77d9ac30f65eb20b8cc740c69282cca9dfac228e20756e"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1010,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/boss-google-0.43.3/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 20188,
+            "sha256": "3471c9ae13a066f88d77d9ac30f65eb20b8cc740c69282cca9dfac228e20756e"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[3]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1001,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/boss-google-0.43.3/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 20188,
+            "sha256": "3471c9ae13a066f88d77d9ac30f65eb20b8cc740c69282cca9dfac228e20756e"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[3]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[4]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1011,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/boss-google-0.43.3/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 20188,
+            "sha256": "3471c9ae13a066f88d77d9ac30f65eb20b8cc740c69282cca9dfac228e20756e"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[4]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[5]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1002,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/boss-google-0.43.3/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 20188,
+            "sha256": "3471c9ae13a066f88d77d9ac30f65eb20b8cc740c69282cca9dfac228e20756e"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[5]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[6]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1012,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/boss-google-0.43.3/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 20188,
+            "sha256": "3471c9ae13a066f88d77d9ac30f65eb20b8cc740c69282cca9dfac228e20756e"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[6]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[7]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1003,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/boss-google-0.43.3/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 20188,
+            "sha256": "3471c9ae13a066f88d77d9ac30f65eb20b8cc740c69282cca9dfac228e20756e"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[7]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[8]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1013,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/boss-google-0.43.3/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 20188,
+            "sha256": "3471c9ae13a066f88d77d9ac30f65eb20b8cc740c69282cca9dfac228e20756e"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[8]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[9]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1004,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/boss-google-0.43.3/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 20188,
+            "sha256": "3471c9ae13a066f88d77d9ac30f65eb20b8cc740c69282cca9dfac228e20756e"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[9]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[10]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1014,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/boss-google-0.43.3/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 20188,
+            "sha256": "3471c9ae13a066f88d77d9ac30f65eb20b8cc740c69282cca9dfac228e20756e"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[10]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[11]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1005,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/boss-google-0.43.3/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 20188,
+            "sha256": "3471c9ae13a066f88d77d9ac30f65eb20b8cc740c69282cca9dfac228e20756e"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[11]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[12]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1015,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+            "bytes": 19777,
+            "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+          },
+          "XML": {
+            "file": "evidence/client-resources/boss-google-0.43.3/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 20188,
+            "sha256": "3471c9ae13a066f88d77d9ac30f65eb20b8cc740c69282cca9dfac228e20756e"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[12]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        }
+      ]
+    },
+    {
+      "profile": "runtime_candidate",
+      "manifest": {
+        "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+        "bytes": 31908,
+        "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+      },
+      "historical_rows": 20,
+      "classification_counts": {
+        "focus_UI_guild_evil_boss2": 2,
+        "deferred_distinct_guild_instance6": 6,
+        "focus_normal_daily_boss12": 12
+      },
+      "focus_denominator": 14,
+      "identities": [
+        {
+          "historical_encounter_identity": "encounter:GuildBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]",
+          "resource": "GuildBossLevelInfo",
+          "selected_XML_parent_ID": 1100,
+          "classification": "focus_UI_guild_evil_boss2",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/boss-google-0.43.3/assets/config/GuildBossLevelInfo.xml",
+            "bytes": 4552,
+            "sha256": "ff249a6094849f2caa064804b84c8ade26d01249a97d9be4a2340623f9d37a22"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "guild_boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "GuildBossLayer/GuildBossConfigManager/getGuildBossShowInfo second vector; loader GuildBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:GuildBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]",
+          "resource": "GuildBossLevelInfo",
+          "selected_XML_parent_ID": 1101,
+          "classification": "focus_UI_guild_evil_boss2",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/boss-google-0.43.3/assets/config/GuildBossLevelInfo.xml",
+            "bytes": 4552,
+            "sha256": "ff249a6094849f2caa064804b84c8ade26d01249a97d9be4a2340623f9d37a22"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "guild_boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "GuildBossLayer/GuildBossConfigManager/getGuildBossShowInfo second vector; loader GuildBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[1]/Battle[1]",
+          "resource": "GuildInstanceLevelInfo",
+          "selected_XML_parent_ID": 1100,
+          "classification": "deferred_distinct_guild_instance6",
+          "in_focus": false,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/game-google-0.43.3/assets/config/GuildInstanceLevelInfo.xml",
+            "bytes": 8513,
+            "sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc"
+          },
+          "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[1]/Battle[1]",
+          "XML_runtime_producer": "GuildInstanceDetailConfig::load",
+          "response_kind": "guild_instance_start",
+          "historical_client_given_response_context_closed": true,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "GuildInstanceDetailConfig/GuildInstanceLevelInfo.xml; UI GuildBossLayer binding not established and not assumed"
+        },
+        {
+          "historical_encounter_identity": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[2]/Battle[1]",
+          "resource": "GuildInstanceLevelInfo",
+          "selected_XML_parent_ID": 1101,
+          "classification": "deferred_distinct_guild_instance6",
+          "in_focus": false,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/game-google-0.43.3/assets/config/GuildInstanceLevelInfo.xml",
+            "bytes": 8513,
+            "sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc"
+          },
+          "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[2]/Battle[1]",
+          "XML_runtime_producer": "GuildInstanceDetailConfig::load",
+          "response_kind": "guild_instance_start",
+          "historical_client_given_response_context_closed": true,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "GuildInstanceDetailConfig/GuildInstanceLevelInfo.xml; UI GuildBossLayer binding not established and not assumed"
+        },
+        {
+          "historical_encounter_identity": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[3]/Battle[1]",
+          "resource": "GuildInstanceLevelInfo",
+          "selected_XML_parent_ID": 1102,
+          "classification": "deferred_distinct_guild_instance6",
+          "in_focus": false,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/game-google-0.43.3/assets/config/GuildInstanceLevelInfo.xml",
+            "bytes": 8513,
+            "sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc"
+          },
+          "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[3]/Battle[1]",
+          "XML_runtime_producer": "GuildInstanceDetailConfig::load",
+          "response_kind": "guild_instance_start",
+          "historical_client_given_response_context_closed": true,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "GuildInstanceDetailConfig/GuildInstanceLevelInfo.xml; UI GuildBossLayer binding not established and not assumed"
+        },
+        {
+          "historical_encounter_identity": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[4]/Battle[1]",
+          "resource": "GuildInstanceLevelInfo",
+          "selected_XML_parent_ID": 1103,
+          "classification": "deferred_distinct_guild_instance6",
+          "in_focus": false,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/game-google-0.43.3/assets/config/GuildInstanceLevelInfo.xml",
+            "bytes": 8513,
+            "sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc"
+          },
+          "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[4]/Battle[1]",
+          "XML_runtime_producer": "GuildInstanceDetailConfig::load",
+          "response_kind": "guild_instance_start",
+          "historical_client_given_response_context_closed": true,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "GuildInstanceDetailConfig/GuildInstanceLevelInfo.xml; UI GuildBossLayer binding not established and not assumed"
+        },
+        {
+          "historical_encounter_identity": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[5]/Battle[1]",
+          "resource": "GuildInstanceLevelInfo",
+          "selected_XML_parent_ID": 1104,
+          "classification": "deferred_distinct_guild_instance6",
+          "in_focus": false,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/game-google-0.43.3/assets/config/GuildInstanceLevelInfo.xml",
+            "bytes": 8513,
+            "sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc"
+          },
+          "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[5]/Battle[1]",
+          "XML_runtime_producer": "GuildInstanceDetailConfig::load",
+          "response_kind": "guild_instance_start",
+          "historical_client_given_response_context_closed": true,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "GuildInstanceDetailConfig/GuildInstanceLevelInfo.xml; UI GuildBossLayer binding not established and not assumed"
+        },
+        {
+          "historical_encounter_identity": "encounter:GuildInstanceLevelInfo:/GuildInstanceLevelInfo[1]/LevelInfo[6]/Battle[1]",
+          "resource": "GuildInstanceLevelInfo",
+          "selected_XML_parent_ID": 1105,
+          "classification": "deferred_distinct_guild_instance6",
+          "in_focus": false,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/game-google-0.43.3/assets/config/GuildInstanceLevelInfo.xml",
+            "bytes": 8513,
+            "sha256": "ad9e3c86f5cac42a11a97c0709dc11f456cb63e0c90a10ed4109413d57b85efc"
+          },
+          "node_path": "/GuildInstanceLevelInfo[1]/LevelInfo[6]/Battle[1]",
+          "XML_runtime_producer": "GuildInstanceDetailConfig::load",
+          "response_kind": "guild_instance_start",
+          "historical_client_given_response_context_closed": true,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "GuildInstanceDetailConfig/GuildInstanceLevelInfo.xml; UI GuildBossLayer binding not established and not assumed"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1000,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 18949,
+            "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[1]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1010,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 18949,
+            "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[2]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[3]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1001,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 18949,
+            "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[3]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[4]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1011,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 18949,
+            "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[4]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[5]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1002,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 18949,
+            "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[5]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[6]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1012,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 18949,
+            "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[6]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[7]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1003,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 18949,
+            "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[7]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[8]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1013,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 18949,
+            "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[8]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[9]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1004,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 18949,
+            "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[9]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[10]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1014,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 18949,
+            "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[10]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[11]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1005,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 18949,
+            "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[11]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        },
+        {
+          "historical_encounter_identity": "encounter:SpecialBossLevelInfo:/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[12]/Battle[1]",
+          "resource": "SpecialBossLevelInfo",
+          "selected_XML_parent_ID": 1015,
+          "classification": "focus_normal_daily_boss12",
+          "in_focus": true,
+          "manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "XML": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+            "bytes": 18949,
+            "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+          },
+          "node_path": "/SpecialBossLevelInfo[1]/BossInfoList[1]/BossInfo[12]/Battle[1]",
+          "XML_runtime_producer": "BossShowInfo::load",
+          "response_kind": "boss_start",
+          "historical_client_given_response_context_closed": false,
+          "boss_input_projection_accepted": false,
+          "UI_table_binding": "DailyBossLayer/getBossShowInfo normal first vector; loader SpecialBossLevelInfo.xml"
+        }
+      ]
+    }
+  ],
+  "scoreboard": {
+    "focus_boss_input_blackbox_accepted": 0,
+    "focus_boss_input_denominator": 14,
+    "focus_direct_normal": [
+      0,
+      12
+    ],
+    "focus_direct_UI_guild": [
+      0,
+      2
+    ],
+    "focus_group_rule_promotion": [
+      0,
+      14
+    ],
+    "server_internal_historical": [
+      0,
+      20
+    ],
+    "historical_boss_modes": [
+      0,
+      20
+    ],
+    "historical_legacy_direct": [
+      3,
+      972
+    ],
+    "historical_legacy_status": "保留接受結果；暫緩新採集不代表失敗",
+    "new_cache_or_XML_closure_acceptances": 0,
+    "damage_to_score_formula_closed": false,
+    "score_formula_status": "Unknown",
+    "score_formula_denominator": null,
+    "conditional_team_comparison_may_continue_before_125_or_972_complete": true,
+    "whole_A_H_accepted": [
+      0,
+      8
+    ]
+  },
+  "unknowns": [
+    "有效完整XML/searchpath與server版本",
+    "active/now-next/callback-time/server選擇",
+    "真request/response與最終Card/BP/兵法/RNG/tuple",
+    "完整玩家及裝備／模式合法性",
+    "damage→server積分"
+  ]
+}

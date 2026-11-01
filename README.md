@@ -1,22 +1,24 @@
 # 三國又如何：戰鬥與卡牌模型
 
-以可追溯資料、可重播運算和獨立審核，建立完整遊戲模型，再研究卡牌組合。私人儲存庫：[z12399/sanguo-you-ruhe](https://github.com/z12399/sanguo-you-ruhe)，主分支 `main`。更新：2026-11-01（Asia/Taipei）。
+以可追溯資料、可重播運算和獨立審核建立模型。使用者2026-11-01將主線收斂為魔王與軍團邪神，量測足夠即可進行持有卡條件配隊。私人儲存庫：[z12399/sanguo-you-ruhe](https://github.com/z12399/sanguo-you-ruhe)，主分支 `main`。更新：2026-11-01（Asia/Taipei）。
 
 ## 目前進度
+
+**現行焦點：魔王12來源＋UI軍團邪神2來源，輸入接受0／14；傷害→積分公式Unknown。** 一般Story／legacy新採集、群推廣及地牢新工依使用者指示暫緩，原3／972保留。338持有卡與敵方相關技能優先，全部125族／972關不再是條件分析的前置。詳見[有效範圍](models/active-boss-research-scope-20261101-v1.json)與[目前儀表](docs/full-game-model.md)。V6活動包為**2888元寶（使用者提供）**；先前4888已確認誤記，即時活動供貨另待實查。
 
 **已接通原生戰鬥核心，243張圖鑑卡均完成一場原生運算，尚未完成全遊戲建模。** 目前主要後端在隔離的AArch64 CPU模擬器內執行凍結客戶端的原始戰鬥程式，涵蓋卡牌初始化、出場、攻擊、技能與狀態、目標、召喚、複製、死亡／墓地、復活、兵法和判勝。尚待閉合關卡生成、魔王覆寫、帳號實卡合法性與實服校準。詳見[完整模型進度與使用入口](docs/full-game-model.md)。
 
 [一般關卡來源驗收](docs/native-story34-source-acceptance.md)已完成三個指定runtime關卡：Story2／3／4，逐關3／972；魔王0／20、群推廣0及完整A–H0／8保持。新兩關各8卡42技能槽與整份配置重播吻合，完整戰鬥與G另計。
 
-2026-11-01新增使用者指定的[週六魔王條件整理](docs/saturday-boss-evaluation.md)：44個單槽替換條件加2個原始回歸，識別V6／2888快取方案相對勢力卡池的四張差集卡，並依固定隊伍評級。兩勢力包139個整卡ID與40個共用卡魂已分域列出；2888當次無顯示商品列，日期過窗是依採集日曆推導；四卡另有金券卡池，只能排除V6獨占，免費可得與真金付費專屬性仍未知。[幻境當期來源v8](docs/saturday-phantom-vault.md)已正常入庫採到：王越65／宋朝70各10魂、南華75／程昱166各6魂，與普通商店整卡分開。使用者2026-11-01後續已確認「寶庫」就是幻境寶庫，完整未來池仍Unknown；這份有界比較不等於全遊戲最佳配隊。A–H完整門檻目前0／8，逐族完整可讀規格驗收9／125，詳見全模型開頭儀表。
+2026-11-01新增使用者指定的[週六魔王條件整理](docs/saturday-boss-evaluation.md)：44個單槽替換條件加2個原始回歸，識別V6／2888快取方案相對勢力卡池的四張差集卡，並依固定隊伍評級。兩勢力包139個整卡ID與40個共用卡魂已分域列出；2888當次無顯示商品列，日期過窗是依採集日曆推導；四卡另有金券卡池，只能排除V6獨占，免費可得與真金付費專屬性仍未知。[幻境當期來源v8](docs/saturday-phantom-vault.md)已正常入庫採到：王越65／宋朝70各10魂、南華75／程昱166各6魂，與普通商店整卡分開。使用者2026-11-01後續已確認「寶庫」就是幻境寶庫，完整未來池仍Unknown；這份有界比較不等於全遊戲最佳配隊。A–H完整門檻目前0／8，逐族完整可讀規格驗收10／125，詳見全模型開頭儀表。
 
-完整選定族現有[40暴擊／無劍](docs/native-prototype40-critical.md)、[55修復城牆](docs/native-prototype55-wall-repair.md)、[62神速](docs/native-prototype62-haste.md)、[64屬性複製](docs/native-prototype64-attribute-copy.md)、[206格擋](docs/native-prototype206-block.md)、[207物理傷害上限](docs/native-prototype207-physical-cap.md)、[240豪氣](docs/native-prototype240-hao-qi.md)、[334忽略防禦](docs/native-prototype334-ignore-defenses.md)及[203閃避](docs/native-prototype203-dodge.md)，各經12項獨立完整語義審核。豪氣的抵抗在同步onTrigger即生效，簡短延後exec更新顯示；NoPassive、非負傷害、明示bypass及不同版本原caller分開。這個9／125不等於全遊戲C或實服完成；[底帳](models/prototype-readable-acceptance-20261101.json)保留其他116族的整體驗收缺口。
+完整選定族現有[40暴擊／無劍](docs/native-prototype40-critical.md)、[55修復城牆](docs/native-prototype55-wall-repair.md)、[62神速](docs/native-prototype62-haste.md)、[64屬性複製](docs/native-prototype64-attribute-copy.md)、[206格擋](docs/native-prototype206-block.md)、[207物理傷害上限](docs/native-prototype207-physical-cap.md)、[240豪氣](docs/native-prototype240-hao-qi.md)、[334忽略防禦](docs/native-prototype334-ignore-defenses.md)、[95忽略防禦與條件攻擊加值](docs/native-prototype95-ignore-defense-bonus.md)及[203閃避](docs/native-prototype203-dodge.md)，各經12項獨立完整語義審核。豪氣的抵抗在同步onTrigger即生效，簡短延後exec更新顯示；NoPassive、非負傷害、明示bypass及不同版本原caller分開。這個10／125不等於全遊戲C或實服完成；[底帳](models/prototype-readable-acceptance-20261101.json)保留其他115族的整體驗收缺口。
 
 [FirstBattle來源](docs/native-firstbattle-source.md)已接通固定原XML的真正Card producer與明示條件出生，保留原load回0；[軍團副本六個context](docs/native-guild-instance.md)已接通request／callback兩時間ID、config回合上限與必填完整response。新增可攜5＋12項純回歸，沒有為移位重跑native。這些只閉合指定來源／接收端，972個legacy及20個boss／mode的server生成、合法性與完整實服仍未完成。
 
 [升階238／239來源](docs/native-card-evolve.md)已接通原生body codec、收到Card的evolve／MaxLevel與60B含`+3a`邊界；client不自行算evolve+1，也不要求request／response UID相等。兩版4組人工來源、1次CP與20負例通過，正式9項可攜純測試通過；沒有實際升階、庫存更新或server合法性結論。
 
-[統一查詢已接入九族完整可讀規格](docs/evidence-query.md)：`prototype 40/55/62/64/203/206/207/240/334`與精確SkillID可查原包281／快取283、聯集284個已接受定義，其他116族不自動升格。203原包28／快取27；6300原包為已接受203，快取為未接受93，保留Unknown／null。readable binding-v8綁immutable-v9，最外玩家輸入binding-v4保持338成本來源；共用registry依manifest核驗完整ID域及分流，同版本重複歸屬仍拒絕。取得v8／9項原生子條款／29正式Unknown保持，查詢整合不新增原生對局或帳號操作。
+[統一查詢已接入十族完整可讀規格](docs/evidence-query.md)：`prototype 40/55/62/64/95/203/206/207/240/334`與精確SkillID可查原包303／快取305、聯集306個已接受定義，其他115族不自動升格。203原包28／快取27；6300原包為已接受203，快取為未接受93，保留Unknown／null。readable binding-v9綁immutable-v10，最外玩家輸入binding-v5保持338成本來源；共用registry依manifest核驗完整ID域及分流，同版本重複歸屬仍拒絕。取得v8／9項原生子條款／29正式Unknown保持，查詢整合不新增原生對局或帳號操作。
 
 新增[統一查詢入口](docs/evidence-query.md)：`python -m sanguo.query`可連查精確CardID、各星技能、匿名持有快照、敵方raw覆寫與Card／CardPiece取得來源。正式29項規則保持Unknown，旁列9個版本化`native_confirmed`子條款；例如內部turn11→UI6、牌空與判勝順序已有有界證據，不再只留下未知問題。未綁狀態、同族其他技能及整體規則仍不自動升格。
 
@@ -28,7 +30,7 @@
 - 八份必要配置逐列回查；未知import、錯誤輸入、未初始化或超預算均失敗，不回傳可用戰果。7組整合案例的完整狀態與觀測可由checkpoint一致重播。
 - 勝負包括牌庫／手牌／場上全空、城牆生命、超時及特殊條件；墓地不計牌空。UI回合為 `ceil(nativeTurn/2)`，原生預設80對應UI40回合。
 - 敵方1012個encounter保持關卡及卡位身分；575張預置特殊卡已綁定，20關可在顯式補齊玩家等輸入後啟動。972個legacy關卡與20個boss／mode輸入仍有阻擋，不能按同名套玩家卡數值。
-- 獨立程式審核已促成原生依賴、數值、失敗恢復及執行邊界修正；軟體測試和實服校準分開判定。目前不提供最佳配隊、勝率或積分結論。
+- 獨立程式審核已促成原生依賴、數值、失敗恢復及執行邊界修正；軟體測試和實服校準分開判定。條件分析逐項附輸入與未知，尚不提供全域最佳配隊、勝率或未校準的伺服器積分。
 - 新增[豪氣／異常互動差分](docs/native-interactions-affliction.md)：兩配置共180個路由格、8次完整原生運行及7項測試通過；直接API介入與真正技能caller分開，未外推所有抗性或E／F整體驗收。
 - [神速入場](docs/native-haste.md)與[物理傷害／吸血／治療](docs/native-damage-heal.md)已有獨立時序及數值回歸；包含等待歸零即入場、滿場與機率分支，以及227→90→56的兩階段取整，沒有改寫原生效果。
 - [法術／免疫／反彈](docs/native-magic-damage.md)新增4項測試、12次原生終局及6次分層API差分：免疫擋下與減至零的callback不同，400法傷可產生180反彈。真配置divine只對實裝230／232驗過，233繞過僅有靜態路徑支持；指定分支通過不等於完整抗性或E／F驗收。

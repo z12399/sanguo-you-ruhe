@@ -1,0 +1,494 @@
+{
+  "configuration": {
+    "scope": {
+      "platform": "android",
+      "package": "org.longs.cardgame.google",
+      "release": "0.43.3",
+      "version_code": "102",
+      "server": null,
+      "hot_update_included": false
+    },
+    "manifest": {
+      "manifest": "evidence/client-resources/game-google-0.43.3/manifest.json",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "evidence/native-mechanics-0433-20261031.json": {
+        "bytes": 120100,
+        "sha256": "92476f61d034f326534e3435e12daa63262f8da7574735ededd2e5f31aff94fb"
+      },
+      "evidence/native-skill-order-0433-20261031.json": {
+        "bytes": 10593,
+        "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+      }
+    }
+  },
+  "query_bindings": {
+    "file": "models/native-query-bindings-20261101-v1.json",
+    "bytes": 867,
+    "sha256": "87e6ba54962d763b603cecb861b26b3a41a64def925cbba6e8371c6801cd86ea"
+  },
+  "result": {
+    "skill_id": 1142,
+    "configuration": {
+      "id": "1142",
+      "attributes": {
+        "ID": "1142",
+        "Name": "",
+        "Description": "",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "",
+        "Prototype": "95"
+      },
+      "children": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "0"
+          }
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "0"
+          }
+        }
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[1142]"
+      },
+      "prototype": "95",
+      "params": {
+        "param1": "0",
+        "param2": "0"
+      },
+      "native_binding": {
+        "status": "native_constructor_identified",
+        "scope": "packaged_not_live",
+        "class": "ActiveSkillAttackIgnoreShieldEx",
+        "family": "active_class",
+        "priority": 0,
+        "constructor_address": "0x9f59a8",
+        "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+        "source_id": "evidence:native-mechanics-google-0433-20261031"
+      },
+      "hidden_text_fields": true,
+      "execution": {
+        "status": "uncompiled",
+        "effect": null,
+        "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+      },
+      "priority": 0
+    },
+    "configuration_source": {
+      "path": "evidence/client-resources/taptap-0.43.3/assets/config/CardSkill.xml",
+      "bytes": 1557543,
+      "sha256": "4c5ca0b9d341bee58aedd6920dafa81fc94d67087bab1f9efe7d2940cc1fc060",
+      "member": "assets/config/CardSkill.xml",
+      "node_path": "/SkillRoot[1]/Skill[1142]"
+    },
+    "native_subclauses": [],
+    "status_effect_mapping": {
+      "status": "Unknown",
+      "value": null,
+      "reason": "尚無完整且逐效果綁定的技能→異常狀態索引；Prototype 名稱不等於所有狀態語義"
+    },
+    "all_effect_branches_validated": false,
+    "accepted_readable": {
+      "status": "accepted_readable",
+      "skill_id": 1142,
+      "prototype": 95,
+      "scope": {
+        "status": "accepted_manifest_definition_scope",
+        "prototype": 95,
+        "manifest": {
+          "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+          "bytes": 19777,
+          "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+        },
+        "configuration_manifest": {
+          "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+          "bytes": 19777,
+          "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+        },
+        "native_ELF_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+        "selected_skill_count": 22,
+        "selected_skill_ids": [
+          212,
+          213,
+          214,
+          215,
+          216,
+          397,
+          1079,
+          1142,
+          2202,
+          2267,
+          2523,
+          3191,
+          3192,
+          3193,
+          3194,
+          3195,
+          3374,
+          3375,
+          3376,
+          3377,
+          3510,
+          6763
+        ],
+        "family_index_union_count": 22,
+        "server_equivalence_verified": false,
+        "effective_runtime_skill_vector_verified": false,
+        "ledger_checked": true
+      },
+      "selected_definition": {
+        "id": "1142",
+        "attributes": {
+          "ID": "1142",
+          "Name": "",
+          "Description": "",
+          "Summon": "",
+          "Condition": "",
+          "ConditionStar": "",
+          "Effect": "",
+          "EffectA": "",
+          "NE": "",
+          "Prototype": "95"
+        },
+        "children": [
+          {
+            "tag": "param1",
+            "attributes": {
+              "Value": "0"
+            }
+          },
+          {
+            "tag": "param2",
+            "attributes": {
+              "Value": "0"
+            }
+          }
+        ],
+        "source": {
+          "member": "assets/config/CardSkill.xml",
+          "node_path": "/SkillRoot[1]/Skill[1142]"
+        },
+        "prototype": "95",
+        "params": {
+          "param1": "0",
+          "param2": "0"
+        },
+        "native_binding": {
+          "status": "native_constructor_identified",
+          "scope": "packaged_not_live",
+          "class": "ActiveSkillAttackIgnoreShieldEx",
+          "family": "active_class",
+          "priority": 0,
+          "constructor_address": "0x9f59a8",
+          "constructor_sha256": "efa45206cfc30ad275cc0f0a9be1efcc6366f5c1ce58139b65369f63836e1a12",
+          "source_id": "evidence:native-mechanics-google-0433-20261031"
+        },
+        "hidden_text_fields": true,
+        "execution": {
+          "status": "uncompiled",
+          "effect": null,
+          "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+        },
+        "priority": 0,
+        "skill_id": 1142,
+        "raw_children": [
+          {
+            "tag": "param1",
+            "attributes": {
+              "Value": "0"
+            }
+          },
+          {
+            "tag": "param2",
+            "attributes": {
+              "Value": "0"
+            }
+          }
+        ],
+        "ordered_param_nodes": [
+          {
+            "tag": "param1",
+            "attributes": {
+              "Value": "0"
+            }
+          },
+          {
+            "tag": "param2",
+            "attributes": {
+              "Value": "0"
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "models/prototype95-readable-spec-0433-v1.json",
+        "bytes": 117531,
+        "sha256": "1325f861c6ebc863e935a655c7b1a118c1c4e87eec5eee36e8713b15eb998f4b"
+      },
+      "independent_review": {
+        "file": "evidence/native-prototype95-full-selected-review-20261101.json",
+        "bytes": 13672,
+        "sha256": "f2487ff6cc587bc20c1e96512e521cf0bdad806110c43b6b9f7d6432fec14178"
+      },
+      "source_policy_evidence": {
+        "file": "evidence/native-prototype95-portable-source-graph-20261101.json",
+        "bytes": 111925,
+        "sha256": "afbc02d3222990e2cd2598c9c8464369af1d12a04d1c65322e92bb3c193e9fd6"
+      },
+      "criteria": {
+        "version_and_selected_ID_scope": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "Two exact manifests/ELF; complete22 rows each, raw attrs/ordered children retained. Per-row source contraction distinguishes direct observations from shared-source operands.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "依兩份固定manifest真XML重取95全集各22；完整attrs、有序param1/2、空Condition/ConditionStar/Summon與node_path逐項相等，覆蓋表和spec原rows也相等。兩版48張Card記錄／207個群內出現位置、Ins2202/2267、Rune6763、Skin0另完整掃回，不把registry當持有／裝備合法。第三manifest不繼承。",
+            "remaining": []
+          }
+        },
+        "constructor_and_initialization": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "All original skills survive native priority sorting; original Card14 parsed or explicit six-field makeInfo read back.14 C1/factory returns across main cases show owner21/22=1, independent from helper/bonus.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "完整C1 9f59a8/88B、factory晚綁config、Card.getSkills/initSkills皆經ELF/dynsym核。Ctor在讀配置之前寫owner21/22半字0x0101，priority0/counter99999/magicfalse與Skill enable分開。主格14次C1保存flags11與新old owner關係，22份原Card14來源解析或明示六欄makeInfo回查、原技能經真正priority排序後保留；未把constructor存在當成exec通過。",
+            "remaining": []
+          }
+        },
+        "trigger_and_queue_order": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "34 actual ordinary windows have LR9dbf90 and complete returns. Qualified path shows opposite->condition->name->getAttack(optional)->add; no queued95 replacement or direct effect API.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "真正普通虛擬call9dbf8c／LR9dbf90的主格34個95 enter/return已逐saved事件核；qualified22按對位→raw四類資格→Condition helper→技能名／原效果→getAttack(百分比)→addBonus，unqualified12在helper前退。共同a4、NoPassive8及b1是dispatcher前置，NoMagic只在magic分支；原技能未刪、沒有直接exec取代自然caller。真346/100鏈由完整來源與原LR/state見證分層，不冒逐PC trace。",
+            "remaining": []
+          }
+        },
+        "conditions_and_ConditionStar": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "All selected fields blank.22 qualified local windows call genuine helper, return true and reset counter0;12 unqualified local windows do not call helper/name/add. Shared nonselected conditions are not invented.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "22列三條件欄均真空，故本selected域無未閉合的非空分支。成功窗口仍呼原helper真回true／counter0，未合格對位不呼helper／name／add；Card21/22旗標與Skill21的ConditionStar是不同物件。沒有把描述或原配置空欄補成條件。",
+            "remaining": []
+          }
+        },
+        "targets_and_source_identity": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "Raw opposite vector presence of200/203/206/207 is checked; native212 vs4 qualifies, same212 vs220 does not.95 receives no own target selector/RNG parameter.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "完整findOppositeCard及exec raw vector循環證當前對位為唯一資格來源；200..207的0xc9 mask精確為200/203/206/207，不依對手enable/status判定。原Card4具資格和Card220不具資格的真caller對照成立。owner/donor/caster/新Card與Skill alias在原raw分開，UID0或同CardID不合併實例；空對位／空vector由完整早退源縮約，不要求額外捏輸入。",
+            "remaining": []
+          }
+        },
+        "all_selected_params_and_numeric_policy": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "Selected0 flat branch actual1142 yields0 with all original842/77 retained; percentage80/120/40 direct, all other exact p1 literals source-equivalent. Actual getter3355404->add4026485 and7381889->2952755; original signed32 temp clamp source retained.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "完整exec沒有SkillID/p1 literal分支，22列只涵蓋21個p2=1百分比與1142[0,0]平坦零；p1十literal逐XML保留，其餘可由同源數值操作縮約，非只靠factory。原SCVTF/FDIVf32/FMULf32/FCVTZS明確，saved3355404×120%→4026485，後續7381889×40%→2952755獨立f32重算；整數比例會錯一。addBonus原W addwrap及永久+temp signed負值下限0已源核；不泛化任意overflow/NaN/player合法值。",
+            "remaining": []
+          }
+        },
+        "duration_expiry_reentry_and_stacking": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "Observed phase2 zero stores; actual216 then2202 share original currentAT without intermediate clear. Original API die/revive preserves same skill instance and later qualified exec; not natural lethal. Fresh100 creates distinct owner/95; no new-owner95 effect claim.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "同一原動作216先於2202，第二getter含前次temp，保存無中間clear；phase2 temp80清零見證與完整cleanup源相符。原die/revive API在temp0後同Card／同212實例重入、後續qualified再exec，明示非自然死亡producer。reset/移除/D2精確來源將counter、temp與owner flags分開；D2是PrototypeSkill40B只釋自身buffer，沒有ownerflag撤回。本族無獨立可驅散狀態。真100新owner95出生已見，後來只有unqualified95，不外推新ownerqualifiedbonus。",
+            "remaining": []
+          }
+        },
+        "resistance_bypass_dispel_and_cross_effects": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "Positive NoPassive8 blocks ordinary95 exec while ctor flags remain1. Positive NoMagic4 allows true nonmagic95. Exact95/334 same owner flags and accepted203/206/207 plus200 source consumers reused; +a8 shield prefix remains. No separate dispellable95 affliction invented.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "正NoPassive8會阻普通95 exec但不撤Ctor flags；正NoMagic4仍允非magic95，均真API狀態控制／真caller見證。旗標21/22和已接受334同源，既有203/200/206/207 consumer與正a8 shield-prefix契約可依精確來源重用，不能把95百分比資格或盾池bypass混進334。65真selector要求magic，而95 magicfalse，故該copy不可達；真100重建與普通復活分開。未造不存在的95 affliction或全遊戲抗性笛卡兒積。",
+            "remaining": []
+          }
+        },
+        "randomness_and_candidate_order": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "No95 own random calls in source; every34 local entry/return RNG position equal. Full tape can advance from coexisting skills. Native priority order is saved, not sorted by assembler.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "95完整本體無自己的RNG調用，34個局部窗口位置enter/return相等；其他原技能可在全trace耗tape，未把整場RNG宣稱不動。對位及raw vector先後按原函數，原Card源順序後仍由真正priority排序，所有原技能multiset保留；不自行按ID排列或以tape挑命中。",
+            "remaining": []
+          }
+        },
+        "native_differential_branch_cases": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "Ten registered main ends, same5 fixtures per exact profile; no old guide/C334/203 controls rerun. Source shrink covers22 selected rows, without treating factory as effect coverage.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "兩版各5個固定主格，合10main全終局，含自然212 qualified/unqualified、正NoPassive gate、原1142零、216/2202 f32與NoMagic、同instance死復及真346→2886/100新owner出生。直接效果涵蓋四ID及全部兩種selected p2控制分支；其餘p1按完整無分支源縮約。原舊6場16入口缺qualified/LR證據只沿舊scope重用，不冒新positive。001/002被阻先驗和sourcefirst838誤推、host maxconcurrency誤期待均保留。",
+            "remaining": []
+          }
+        },
+        "complete_battle_and_checkpoint_regression": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "All ten main end with full trace/terminal; two additional saved complete CP results structurally exact and raw gzip bytes exact. Raw precedes oracle; summaries check deadline after serialization.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "已獨立逐saved主raw-before-oracle／candidate／完整trace／terminal及原pure oracle核10main，不只信summary。另兩完整CP first/second/main全結構相等且gzip raw bytes相等，主格34windows/22adds/14ctors不加CP；CP另4/4/4，實際12ends合38/26/18。原180s從每格初始化開始後含main/CP/oracle/serialization，冷8表config另計；root全profile41.25/41.61s，原deadline晚接受check在source，不假OS硬即時。無此次VM重跑。",
+            "remaining": []
+          }
+        },
+        "independent_full_scope_review": {
+          "status": "Accepted_full_scope",
+          "author_rationale": "Pending an independent 12-criterion full-selected verdict; this author candidate remains fullFalse/+0. Source readiness peers are not full acceptance.",
+          "independent_accepted": true,
+          "independent_assessment": {
+            "accepted_for_declared_selected_scope": true,
+            "status": "Accepted_full_scope",
+            "assessment": "本審核者不是95作者，先完成真正saved raw/CP獨立審，再逐ELF36完整函數／13anchors／6BL-PLT-GOT／4vtableRELA和兩版原XML、126原refs及12項可讀語義審核。判定此精確selected22/22域完整，非僅來源READY或factory計數；允許後繼接受派生+1，但不修改原pending004或正式底帳，不升整體C/A-H、server/live或29Unknown。",
+            "remaining": []
+          }
+        }
+      },
+      "complete_family_spec_query": {
+        "kind": "prototype",
+        "identifier": 95
+      },
+      "all_runtime_combinations_verified": false,
+      "server_or_live_effect_validation": false
+    }
+  },
+  "implementation_sources_at_import": [
+    {
+      "file": "src/sanguo/query_facade.py",
+      "bytes": 13547,
+      "sha256": "b73758464f609a66918eef0a26ca9919b4c12a5f69b5ea7e36278a491372c54d"
+    },
+    {
+      "file": "src/sanguo/native_evidence.py",
+      "bytes": 10232,
+      "sha256": "dfeda2ecbe2184b591ecfd31ebac99bb0dea490c7475575c5b2b4fc76b90a2dc"
+    },
+    {
+      "file": "src/sanguo/readable_query.py",
+      "bytes": 14574,
+      "sha256": "abea9d8726e94f7d7b9dc37e8dc59d5c3536ee79cd5d9ce669b16dea2d2be984"
+    },
+    {
+      "file": "src/sanguo/manifest_domains.py",
+      "bytes": 99357,
+      "sha256": "da8279d291fb299bb3273313cd2e553359a53b0b60a18f39ea1d0574b79bc3b2"
+    },
+    {
+      "file": "src/sanguo/manifest_readable_query.py",
+      "bytes": 12322,
+      "sha256": "d3b31b08dc94ed420a4f03b73903a2fba917a01ba84ef291ca2115b98bb322a6"
+    }
+  ],
+  "whole_game_verified": false,
+  "formal_status_modified": false,
+  "readable_extension_bindings": {
+    "file": "models/native-readable-query-bindings-20261101-v9.json",
+    "bytes": 12412,
+    "sha256": "03b1bb5a7169b1c296bd446fcc1b50b07e61e3d7e3355268bc329775c5fb6ea7"
+  },
+  "source_resolution": {
+    "base_query_bindings": {
+      "file": "models/native-query-bindings-20261101-v1.json",
+      "bytes": 867,
+      "sha256": "87e6ba54962d763b603cecb861b26b3a41a64def925cbba6e8371c6801cd86ea"
+    },
+    "acquisition_override": {
+      "file": "models/saturday-boss-acquisition-20261101-v8.json",
+      "bytes": 1119127,
+      "sha256": "6206354d931dea355858db9fce212add6c3144de8cf4f145ea8f5706594cf3fc"
+    },
+    "accepted_readable_family_count": 10,
+    "total_selected_families": 125,
+    "native_subclause_count_unchanged": 9,
+    "parent_accepted_readable_family_count": 3,
+    "readable_acceptance_ledger": {
+      "file": "models/prototype-readable-acceptance-20261101-v10.json",
+      "bytes": 1710583,
+      "sha256": "898aa80c3ff40c5cc6a6a6151fa3aa384722a49a064549a5df6c4feb2cb95d88"
+    },
+    "accepted_readable_SkillID_union_count": 306,
+    "applicable_accepted_readable_SkillID_count": 303,
+    "selection_policy": "exact manifest-specific selected rows; family index union is not a cross-version applicability claim"
+  },
+  "parent_readable_extension_bindings": {
+    "file": "models/native-readable-query-bindings-20261101-v2.json",
+    "bytes": 4523,
+    "sha256": "9ef9cfa86a320f30e4f516b71de830e848b9d54562056fa650d35e7a957a2022"
+  },
+  "observed_player_inputs_binding": {
+    "file": "models/observed-player-inputs-bindings-20261101-v5.json",
+    "bytes": 4371,
+    "sha256": "33d4c7b5b3886d7971c10ac95b129767c7982004e07438878b6bc92c2cda4f17"
+  },
+  "observed_player_inputs_implementation_sources": [
+    {
+      "file": "src/sanguo/manifest_domains.py",
+      "bytes": 99357,
+      "sha256": "da8279d291fb299bb3273313cd2e553359a53b0b60a18f39ea1d0574b79bc3b2"
+    },
+    {
+      "file": "src/sanguo/manifest_readable_query.py",
+      "bytes": 12322,
+      "sha256": "d3b31b08dc94ed420a4f03b73903a2fba917a01ba84ef291ca2115b98bb322a6"
+    },
+    {
+      "file": "src/sanguo/readable_query.py",
+      "bytes": 14574,
+      "sha256": "abea9d8726e94f7d7b9dc37e8dc59d5c3536ee79cd5d9ce669b16dea2d2be984"
+    },
+    {
+      "file": "src/sanguo/query_facade.py",
+      "bytes": 13547,
+      "sha256": "b73758464f609a66918eef0a26ca9919b4c12a5f69b5ea7e36278a491372c54d"
+    },
+    {
+      "file": "src/sanguo/native_evidence.py",
+      "bytes": 10232,
+      "sha256": "dfeda2ecbe2184b591ecfd31ebac99bb0dea490c7475575c5b2b4fc76b90a2dc"
+    },
+    {
+      "file": "src/sanguo/application_query.py",
+      "bytes": 2535,
+      "sha256": "405e63edbdad17135197ba9255817438d4c3bc5dc3b76cd079fcd5719d53b3bd"
+    },
+    {
+      "file": "src/sanguo/observed_player_inputs.py",
+      "bytes": 22944,
+      "sha256": "9f03fbfbeb515d3b2ad9dc04ea07ece6370f4fa2b7ba7bfb99730c784f36ac78"
+    }
+  ]
+}

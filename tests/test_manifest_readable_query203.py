@@ -1,3 +1,4 @@
+# Current Query10 source-only rebind. No result from a prior source epoch is relabelled.
 """Formal-purpose C9 source tests. Do not execute before root's exact formal copy."""
 from copy import deepcopy
 from contextlib import redirect_stdout
@@ -22,11 +23,11 @@ class Query9Tests(unittest.TestCase):
  def setUpClass(cls):
   cls.spec=json.loads((R/'models/prototype203-readable-spec-0433-v1.json').read_bytes())
   cls.peer=json.loads((R/'evidence/native-prototype203-full-selected-review-20261101.json').read_bytes())
-  cls.ledger=json.loads((R/'models/prototype-readable-acceptance-20261101-v9.json').read_bytes())
-  cls.binding=json.loads((R/'models/native-readable-query-bindings-20261101-v8.json').read_bytes())
+  cls.ledger=json.loads((R/'models/prototype-readable-acceptance-20261101-v10.json').read_bytes())
+  cls.binding=json.loads((R/'models/native-readable-query-bindings-20261101-v9.json').read_bytes())
   cls.groups=cls.spec['scope']['manifests'];cls.manifests=[g['manifest']for g in cls.groups]
   cls.catalogs=[GameCatalog(p['file'],repo_root=R)for p in cls.manifests]
-  cls.queries=[ApplicationQuery(c,R,'models/observed-player-inputs-bindings-20261101-v4.json')for c in cls.catalogs]
+  cls.queries=[ApplicationQuery(c,R,'models/observed-player-inputs-bindings-20261101-v5.json')for c in cls.catalogs]
   cls.original=[HistoricalReadableQuery(c,R,'models/native-readable-query-bindings-20261101-v7.json')for c in cls.catalogs]
   cls.provider=HistoricalProvider(R,json.loads((R/'models/observed-player-inputs-bindings-20261101-v3.json').read_bytes()))
 
@@ -43,11 +44,11 @@ class Query9Tests(unittest.TestCase):
   spec['rows']=deepcopy(spec['scope']['manifests'][0]['raw_selected_rows_unchanged']);return spec
 
  def test_counts281_283_true_union284_and_nine_families(self):
-  for query,count in zip(self.queries,(281,283)):
+  for query,count in zip(self.queries,(303,305)):
    answer=query.query('prototype',203)
-   self.assertEqual(answer['source_resolution']['accepted_readable_family_count'],9)
+   self.assertEqual(answer['source_resolution']['accepted_readable_family_count'],10)
    self.assertEqual(answer['source_resolution']['applicable_accepted_readable_SkillID_count'],count)
-   self.assertEqual(answer['source_resolution']['accepted_readable_SkillID_union_count'],284)
+   self.assertEqual(answer['source_resolution']['accepted_readable_SkillID_union_count'],306)
    self.assertEqual(answer['source_resolution']['native_subclause_count_unchanged'],9)
 
  def test_full_source_and_all55_ordered_original_definitions(self):
@@ -90,7 +91,7 @@ class Query9Tests(unittest.TestCase):
    self.assertEqual(unknown['status'],'Unknown');self.assertIsNone(unknown['value'])
    self.assertEqual(catalog.skill(900)['attributes']['Prototype'],'58')
    self.assertEqual(current.query('prototype',93)['result']['status'],'Unknown')
-   self.assertEqual(len(current.base.readable.families)-len(current.base.readable.accepted),116)
+   self.assertEqual(len(current.base.readable.families)-len(current.base.readable.accepted),115)
 
  def test_original_eight_accepted_prototype_payloads_are_equal(self):
   for current,old in zip(self.queries,self.original):
@@ -217,7 +218,7 @@ class Query9Tests(unittest.TestCase):
   # Real initialized registry objects; only the listed malformed ledger inputs vary.
   combined=self.queries[0].base.readable
   fresh=CombinedReadableIndex(combined.base,deepcopy(combined.ledger),combined.additions,self.catalogs[0])
-  self.assertEqual(len(fresh.skills),281)
+  self.assertEqual(len(fresh.skills),303)
   self.assertEqual(len(next(x for x in fresh.ledger['families']if x['prototype']==203)['selected_skill_ids']),27)
   for mode in('missing','wrongfile','wrongbytes','boolbytes','badsha','union28'):
    ledger=deepcopy(combined.ledger)

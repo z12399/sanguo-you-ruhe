@@ -1,0 +1,238 @@
+{
+  "configuration": {
+    "scope": {
+      "platform": "android",
+      "package": "org.longs.cardgame.google",
+      "release": "0.43.3.18",
+      "base_release": "0.43.3",
+      "version_code": "102",
+      "server": null,
+      "hot_update_included": true,
+      "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+      "effective_search_path_verified": false,
+      "server_equivalence_verified": false
+    },
+    "manifest": {
+      "manifest": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+      "overlay_base_manifest": {
+        "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+        "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+      },
+      "overlay_source_receipt": {
+        "file": "evidence/runtime-config-collection-20261031.json",
+        "bytes": 19344,
+        "sha256": "3ecd5dce71624517d37446ef3299472fdbd58b9d41959eb888f4fc4b47b5e7e2"
+      },
+      "evidence/native-mechanics-0433-20261031.json": {
+        "bytes": 120100,
+        "sha256": "92476f61d034f326534e3435e12daa63262f8da7574735ededd2e5f31aff94fb"
+      },
+      "evidence/native-skill-order-0433-20261031.json": {
+        "bytes": 10593,
+        "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+      },
+      "evidence/native-config-key-resolution-0433-20261031.json": {
+        "bytes": 2421,
+        "sha256": "9aa14b3a6330657b3264933b19f06269ccef419397d4d87772d9d66080241db1"
+      }
+    }
+  },
+  "query_bindings": {
+    "file": "models/native-query-bindings-20261101-v1.json",
+    "bytes": 867,
+    "sha256": "87e6ba54962d763b603cecb861b26b3a41a64def925cbba6e8371c6801cd86ea"
+  },
+  "result": {
+    "skill_id": 755,
+    "configuration": {
+      "id": "755",
+      "attributes": {
+        "ID": "755",
+        "Name": "写轮",
+        "Description": "[ {cg color='073213012'}主动{/cg} ]剧情技，每回合复制并释放正对武将的1个主动技能（将缘、降临技除外）",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "写轮",
+        "Prototype": "65"
+      },
+      "children": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "100"
+          }
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "0"
+          }
+        },
+        {
+          "tag": "param3",
+          "attributes": {
+            "Value": "0"
+          }
+        }
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[755]"
+      },
+      "prototype": "65",
+      "params": {
+        "param1": "100",
+        "param2": "0",
+        "param3": "0"
+      },
+      "native_binding": {
+        "status": "native_constructor_identified",
+        "scope": "packaged_not_live",
+        "class": "ActiveSkillCopySkill",
+        "family": "active_class",
+        "priority": 0,
+        "constructor_address": "0x9ef7bc",
+        "constructor_sha256": "2adadd46030dc4807ad19e412fbb5a20906097e19a70f921410dc2a59d2eea7a",
+        "source_id": "evidence:native-mechanics-google-0433-20261031"
+      },
+      "hidden_text_fields": false,
+      "execution": {
+        "status": "uncompiled",
+        "effect": null,
+        "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+      },
+      "priority": 0
+    },
+    "configuration_source": {
+      "path": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+      "bytes": 1584964,
+      "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9",
+      "origin": "observed_app_resource_cache",
+      "storage": "new_original_runtime_cache_xml",
+      "member": "assets/config/CardSkill.xml",
+      "node_path": "/SkillRoot[1]/Skill[755]"
+    },
+    "native_subclauses": [],
+    "status_effect_mapping": {
+      "status": "Unknown",
+      "value": null,
+      "reason": "尚無完整且逐效果綁定的技能→異常狀態索引；Prototype 名稱不等於所有狀態語義"
+    },
+    "all_effect_branches_validated": false,
+    "accepted_readable": {
+      "status": "Unknown",
+      "value": null,
+      "reason": "此精確SkillID未包含於已接受selected rows；不依同Prototype自動升格",
+      "skill_id": 755
+    }
+  },
+  "implementation_sources_at_import": [
+    {
+      "file": "src/sanguo/query_facade.py",
+      "bytes": 13547,
+      "sha256": "b73758464f609a66918eef0a26ca9919b4c12a5f69b5ea7e36278a491372c54d"
+    },
+    {
+      "file": "src/sanguo/native_evidence.py",
+      "bytes": 10232,
+      "sha256": "dfeda2ecbe2184b591ecfd31ebac99bb0dea490c7475575c5b2b4fc76b90a2dc"
+    },
+    {
+      "file": "src/sanguo/readable_query.py",
+      "bytes": 14574,
+      "sha256": "abea9d8726e94f7d7b9dc37e8dc59d5c3536ee79cd5d9ce669b16dea2d2be984"
+    },
+    {
+      "file": "src/sanguo/manifest_domains.py",
+      "bytes": 99357,
+      "sha256": "da8279d291fb299bb3273313cd2e553359a53b0b60a18f39ea1d0574b79bc3b2"
+    },
+    {
+      "file": "src/sanguo/manifest_readable_query.py",
+      "bytes": 12322,
+      "sha256": "d3b31b08dc94ed420a4f03b73903a2fba917a01ba84ef291ca2115b98bb322a6"
+    }
+  ],
+  "whole_game_verified": false,
+  "formal_status_modified": false,
+  "readable_extension_bindings": {
+    "file": "models/native-readable-query-bindings-20261101-v9.json",
+    "bytes": 12412,
+    "sha256": "03b1bb5a7169b1c296bd446fcc1b50b07e61e3d7e3355268bc329775c5fb6ea7"
+  },
+  "source_resolution": {
+    "base_query_bindings": {
+      "file": "models/native-query-bindings-20261101-v1.json",
+      "bytes": 867,
+      "sha256": "87e6ba54962d763b603cecb861b26b3a41a64def925cbba6e8371c6801cd86ea"
+    },
+    "acquisition_override": {
+      "file": "models/saturday-boss-acquisition-20261101-v8.json",
+      "bytes": 1119127,
+      "sha256": "6206354d931dea355858db9fce212add6c3144de8cf4f145ea8f5706594cf3fc"
+    },
+    "accepted_readable_family_count": 10,
+    "total_selected_families": 125,
+    "native_subclause_count_unchanged": 9,
+    "parent_accepted_readable_family_count": 3,
+    "readable_acceptance_ledger": {
+      "file": "models/prototype-readable-acceptance-20261101-v10.json",
+      "bytes": 1710583,
+      "sha256": "898aa80c3ff40c5cc6a6a6151fa3aa384722a49a064549a5df6c4feb2cb95d88"
+    },
+    "accepted_readable_SkillID_union_count": 306,
+    "applicable_accepted_readable_SkillID_count": 305,
+    "selection_policy": "exact manifest-specific selected rows; family index union is not a cross-version applicability claim"
+  },
+  "parent_readable_extension_bindings": {
+    "file": "models/native-readable-query-bindings-20261101-v2.json",
+    "bytes": 4523,
+    "sha256": "9ef9cfa86a320f30e4f516b71de830e848b9d54562056fa650d35e7a957a2022"
+  },
+  "observed_player_inputs_binding": {
+    "file": "models/observed-player-inputs-bindings-20261101-v5.json",
+    "bytes": 4371,
+    "sha256": "33d4c7b5b3886d7971c10ac95b129767c7982004e07438878b6bc92c2cda4f17"
+  },
+  "observed_player_inputs_implementation_sources": [
+    {
+      "file": "src/sanguo/manifest_domains.py",
+      "bytes": 99357,
+      "sha256": "da8279d291fb299bb3273313cd2e553359a53b0b60a18f39ea1d0574b79bc3b2"
+    },
+    {
+      "file": "src/sanguo/manifest_readable_query.py",
+      "bytes": 12322,
+      "sha256": "d3b31b08dc94ed420a4f03b73903a2fba917a01ba84ef291ca2115b98bb322a6"
+    },
+    {
+      "file": "src/sanguo/readable_query.py",
+      "bytes": 14574,
+      "sha256": "abea9d8726e94f7d7b9dc37e8dc59d5c3536ee79cd5d9ce669b16dea2d2be984"
+    },
+    {
+      "file": "src/sanguo/query_facade.py",
+      "bytes": 13547,
+      "sha256": "b73758464f609a66918eef0a26ca9919b4c12a5f69b5ea7e36278a491372c54d"
+    },
+    {
+      "file": "src/sanguo/native_evidence.py",
+      "bytes": 10232,
+      "sha256": "dfeda2ecbe2184b591ecfd31ebac99bb0dea490c7475575c5b2b4fc76b90a2dc"
+    },
+    {
+      "file": "src/sanguo/application_query.py",
+      "bytes": 2535,
+      "sha256": "405e63edbdad17135197ba9255817438d4c3bc5dc3b76cd079fcd5719d53b3bd"
+    },
+    {
+      "file": "src/sanguo/observed_player_inputs.py",
+      "bytes": 22944,
+      "sha256": "9f03fbfbeb515d3b2ad9dc04ea07ece6370f4fa2b7ba7bfb99730c784f36ac78"
+    }
+  ]
+}

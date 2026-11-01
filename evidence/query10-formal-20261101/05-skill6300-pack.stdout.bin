@@ -1,0 +1,1641 @@
+{
+  "configuration": {
+    "scope": {
+      "platform": "android",
+      "package": "org.longs.cardgame.google",
+      "release": "0.43.3",
+      "version_code": "102",
+      "server": null,
+      "hot_update_included": false
+    },
+    "manifest": {
+      "manifest": "evidence/client-resources/game-google-0.43.3/manifest.json",
+      "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+      "evidence/native-mechanics-0433-20261031.json": {
+        "bytes": 120100,
+        "sha256": "92476f61d034f326534e3435e12daa63262f8da7574735ededd2e5f31aff94fb"
+      },
+      "evidence/native-skill-order-0433-20261031.json": {
+        "bytes": 10593,
+        "sha256": "1769ffc5f769a3ce5cd90471e512b8852e5ba57307f82d9d5e62f5c2072a2fef"
+      }
+    }
+  },
+  "query_bindings": {
+    "file": "models/native-query-bindings-20261101-v1.json",
+    "bytes": 867,
+    "sha256": "87e6ba54962d763b603cecb861b26b3a41a64def925cbba6e8371c6801cd86ea"
+  },
+  "result": {
+    "skill_id": 6300,
+    "configuration": {
+      "id": "6300",
+      "attributes": {
+        "ID": "6300",
+        "Name": "借命",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]自身有{cg color='253237012'}100%{/cg}几率躲避物理攻击。吸收敌人的法术伤害，并将吸收值的{cg color='253237012'}50%{/cg}转化为攻击力（对真实伤害无效）",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "借命",
+        "Prototype": "203"
+      },
+      "children": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "100"
+          }
+        }
+      ],
+      "source": {
+        "member": "assets/config/CardSkill.xml",
+        "node_path": "/SkillRoot[1]/Skill[4132]"
+      },
+      "prototype": "203",
+      "params": {
+        "param1": "100"
+      },
+      "native_binding": {
+        "status": "native_constructor_identified",
+        "scope": "packaged_not_live",
+        "class": "PassiveSkillDodge",
+        "family": "passive_class",
+        "priority": -100,
+        "constructor_address": "0x9f9df4",
+        "constructor_sha256": "10a0697bf0a28580af5381b180fcf90aab8357c9f9970f65720acd1124d6044c",
+        "source_id": "evidence:native-mechanics-google-0433-20261031"
+      },
+      "hidden_text_fields": false,
+      "execution": {
+        "status": "uncompiled",
+        "effect": null,
+        "reason": "SkillID/Prototype/params是參數配置，不等於可執行語義；描述文字沒有自動轉effect。"
+      },
+      "priority": -100
+    },
+    "configuration_source": {
+      "path": "evidence/client-resources/taptap-0.43.3/assets/config/CardSkill.xml",
+      "bytes": 1557543,
+      "sha256": "4c5ca0b9d341bee58aedd6920dafa81fc94d67087bab1f9efe7d2940cc1fc060",
+      "member": "assets/config/CardSkill.xml",
+      "node_path": "/SkillRoot[1]/Skill[4132]"
+    },
+    "native_subclauses": [],
+    "status_effect_mapping": {
+      "status": "Unknown",
+      "value": null,
+      "reason": "尚無完整且逐效果綁定的技能→異常狀態索引；Prototype 名稱不等於所有狀態語義"
+    },
+    "all_effect_branches_validated": false,
+    "accepted_readable": {
+      "status": "accepted_readable",
+      "skill_id": 6300,
+      "prototype": 203,
+      "scope": {
+        "status": "accepted_manifest_definition_scope",
+        "prototype": 203,
+        "manifest": {
+          "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+          "bytes": 19777,
+          "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+        },
+        "configuration_manifest": {
+          "file": "evidence/client-resources/game-google-0.43.3/manifest.json",
+          "bytes": 19777,
+          "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+        },
+        "native_ELF_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+        "selected_skill_count": 28,
+        "selected_skill_ids": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          650,
+          651,
+          652,
+          1177,
+          2689,
+          2690,
+          2691,
+          2692,
+          2693,
+          2934,
+          2451,
+          2065,
+          2066,
+          2067,
+          2068,
+          2069,
+          2261,
+          3916,
+          3917,
+          3918,
+          3919,
+          3920,
+          6300
+        ],
+        "family_index_union_count": 28,
+        "server_equivalence_verified": false,
+        "effective_runtime_skill_vector_verified": false,
+        "ledger_checked": true
+      },
+      "selected_definition": {
+        "id": "6300",
+        "attributes": {
+          "ID": "6300",
+          "Name": "借命",
+          "Description": "[ {cg color='108233255'}被动{/cg} ]自身有{cg color='253237012'}100%{/cg}几率躲避物理攻击。吸收敌人的法术伤害，并将吸收值的{cg color='253237012'}50%{/cg}转化为攻击力（对真实伤害无效）",
+          "Summon": "",
+          "Condition": "",
+          "ConditionStar": "",
+          "Effect": "",
+          "EffectA": "",
+          "NE": "借命",
+          "Prototype": "203"
+        },
+        "children": [
+          {
+            "tag": "param1",
+            "attributes": {
+              "Value": "100"
+            }
+          }
+        ],
+        "source": {
+          "member": "assets/config/CardSkill.xml",
+          "node_path": "/SkillRoot[1]/Skill[4132]"
+        },
+        "skill_id": 6300,
+        "raw_children": [
+          {
+            "tag": "param1",
+            "attributes": {
+              "Value": "100"
+            }
+          }
+        ],
+        "ordered_param_nodes": [
+          {
+            "tag": "param1",
+            "attributes": {
+              "Value": "100"
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "models/prototype203-readable-spec-0433-v1.json",
+        "bytes": 204914,
+        "sha256": "6be9306caa02bbcbc2e1da08c014fa4eb0a06ce96093cfdaa0ea87d23c606265"
+      },
+      "independent_review": {
+        "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+        "bytes": 14460,
+        "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+      },
+      "source_policy_evidence": {
+        "file": "models/prototype203-readable-spec-0433-v1.json",
+        "bytes": 204914,
+        "sha256": "6be9306caa02bbcbc2e1da08c014fa4eb0a06ce96093cfdaa0ea87d23c606265"
+      },
+      "criteria": {
+        "version_and_selected_ID_scope": {
+          "status": "Accepted_full_scope",
+          "claims": [
+            "完整兩manifest28/27 rawattrs/orderedchildren、55列與14個p1；6300僅原包203，cache93原定義保留。",
+            "source002逐列單param1/空條件與typed引用；不按同Proto外推未選ID。"
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/selected-source002.public.json",
+              "bytes": 1196228,
+              "sha256": "f93ec27f56b68e8dd2192121c584cbb6b29181eaded0a8b330e90316d14e64ed"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/reused-native005.public.json",
+              "bytes": 23211,
+              "sha256": "80807c55df8aaba52c13c974efd568a09e5f0edf4308b997050a95417dcceff5"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/native-source004.public.json",
+              "bytes": 49026,
+              "sha256": "da6fdacb3b08cc88e99f8a92164efc4b7cef86fcc885e34a93be59a6e8ebc3cc"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/terror15-shield-source007.public.json",
+              "bytes": 9952,
+              "sha256": "e31a18825eaf45541358600aa1bb42347ea72ed49c804b3b06b2b6bcdce25435"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/native-source001.public.json",
+              "bytes": 48843,
+              "sha256": "0ca3c252795d1764c51e3fddc5cba9b8bf3f8f9ff01b113da317a3d5f3fb03f2"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/execution005/observer-source006.public.json",
+              "bytes": 14047,
+              "sha256": "bb7c7dd9cb9a0845fcc5ea34dff8bb39ebcb1b86c5fedbea1c09ae7608407c79"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/typed-calls004.public.json",
+              "bytes": 1638,
+              "sha256": "9bb7aeb99e3d97ed95bb3bad437ae1594353df4ed40a592461421faa73ef699e"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/posthoc-shield-invariant007.public.json",
+              "bytes": 93457,
+              "sha256": "c25cf77606ede18316407c3b5dcf53fd800d454258749cd54b7c603ab7fee1d9"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/continuation-plan007.public.json",
+              "bytes": 3278,
+              "sha256": "9cf17b3349d38d6ea9edf911d9da3703bc9b13f1c3dbda486250119e028bdafb"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/continuation005/source-routes005.public.json",
+              "bytes": 131442,
+              "sha256": "bc60863b0aa1c61bb3e1b9dd604b6341f244b54964f515673e47b164dbdb978e"
+            },
+            {
+              "file": "outputs/prototype334-runtime-mechanics-peer-20261101/independent-full-selected006.public.json",
+              "bytes": 10125,
+              "sha256": "c58ece3b5542cf5218c7e03ca25b8e98de5871050d82fab28dae60380e0dc5a2"
+            },
+            {
+              "file": "outputs/prototype203-readiness-peer-20261101/independent-source-method008.public.json",
+              "bytes": 41775,
+              "sha256": "1861fb8299d1c305693b2cb5a707857d5a74e73e4a5a0c860f588967514d4613"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/case-matrix009.public.json",
+              "bytes": 338684,
+              "sha256": "e216082cbba958771d07d3e0db5c4b8cb22e75c01b321e2ad84669232638136b"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-closure009.public.json",
+              "bytes": 65272,
+              "sha256": "ca518e354bed7802ae9643edd8181e34686a77e2ba50991264ec69e64f3558f6"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-epochs009.public.json",
+              "bytes": 5561,
+              "sha256": "ea0d3c7ff4b66700f908d1e873a0150be8755166d7ef55928c33bcd1f9a9c234"
+            },
+            {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            }
+          ],
+          "remaining": [],
+          "author_not_independent_verdict": true,
+          "independent_assessment": {
+            "source": {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            },
+            "criterion": "version_and_selected_ID_scope",
+            "assessment": {
+              "accepted_for_declared_selected_scope": true,
+              "status": "Accepted_full_scope",
+              "reason": "兩固定manifest逐列重算28／27個原XML定義、全部原attrs／orderedchildren／唯一p1及三空條件；6300只原包屬203，cache93不繼承。原28列specrows與scope exact保留，union28不是兩版都28。",
+              "evidence_pointer_labels": [
+                "selected-source002",
+                "independent-source-method008",
+                "complete-selected009-checks"
+              ],
+              "remaining": []
+            }
+          }
+        },
+        "constructor_and_initialization": {
+          "status": "Accepted_full_scope",
+          "claims": [
+            "原ctor priority-100/counter99999/magicfalse/type1/enable88false/exec89false；factory latebind僅給精確原配置。",
+            "各native初始化all_original_skills及input_readback保存；自然counter可增100000，非ctor覆寫。"
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/selected-source002.public.json",
+              "bytes": 1196228,
+              "sha256": "f93ec27f56b68e8dd2192121c584cbb6b29181eaded0a8b330e90316d14e64ed"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/reused-native005.public.json",
+              "bytes": 23211,
+              "sha256": "80807c55df8aaba52c13c974efd568a09e5f0edf4308b997050a95417dcceff5"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/native-source004.public.json",
+              "bytes": 49026,
+              "sha256": "da6fdacb3b08cc88e99f8a92164efc4b7cef86fcc885e34a93be59a6e8ebc3cc"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/terror15-shield-source007.public.json",
+              "bytes": 9952,
+              "sha256": "e31a18825eaf45541358600aa1bb42347ea72ed49c804b3b06b2b6bcdce25435"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/native-source001.public.json",
+              "bytes": 48843,
+              "sha256": "0ca3c252795d1764c51e3fddc5cba9b8bf3f8f9ff01b113da317a3d5f3fb03f2"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/execution005/observer-source006.public.json",
+              "bytes": 14047,
+              "sha256": "bb7c7dd9cb9a0845fcc5ea34dff8bb39ebcb1b86c5fedbea1c09ae7608407c79"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/typed-calls004.public.json",
+              "bytes": 1638,
+              "sha256": "9bb7aeb99e3d97ed95bb3bad437ae1594353df4ed40a592461421faa73ef699e"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/posthoc-shield-invariant007.public.json",
+              "bytes": 93457,
+              "sha256": "c25cf77606ede18316407c3b5dcf53fd800d454258749cd54b7c603ab7fee1d9"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/continuation-plan007.public.json",
+              "bytes": 3278,
+              "sha256": "9cf17b3349d38d6ea9edf911d9da3703bc9b13f1c3dbda486250119e028bdafb"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/continuation005/source-routes005.public.json",
+              "bytes": 131442,
+              "sha256": "bc60863b0aa1c61bb3e1b9dd604b6341f244b54964f515673e47b164dbdb978e"
+            },
+            {
+              "file": "outputs/prototype334-runtime-mechanics-peer-20261101/independent-full-selected006.public.json",
+              "bytes": 10125,
+              "sha256": "c58ece3b5542cf5218c7e03ca25b8e98de5871050d82fab28dae60380e0dc5a2"
+            },
+            {
+              "file": "outputs/prototype203-readiness-peer-20261101/independent-source-method008.public.json",
+              "bytes": 41775,
+              "sha256": "1861fb8299d1c305693b2cb5a707857d5a74e73e4a5a0c860f588967514d4613"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/case-matrix009.public.json",
+              "bytes": 338684,
+              "sha256": "e216082cbba958771d07d3e0db5c4b8cb22e75c01b321e2ad84669232638136b"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-closure009.public.json",
+              "bytes": 65272,
+              "sha256": "ca518e354bed7802ae9643edd8181e34686a77e2ba50991264ec69e64f3558f6"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-epochs009.public.json",
+              "bytes": 5561,
+              "sha256": "ea0d3c7ff4b66700f908d1e873a0150be8755166d7ef55928c33bcd1f9a9c234"
+            },
+            {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            }
+          ],
+          "remaining": [],
+          "author_not_independent_verdict": true,
+          "independent_assessment": {
+            "source": {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            },
+            "criterion": "constructor_and_initialization",
+            "assessment": {
+              "accepted_for_declared_selected_scope": true,
+              "status": "Accepted_full_scope",
+              "reason": "真factory／C1完整原碼和dynsym核對Proto203、priority−100、counter99999、magicfalse/type1、88/89初false；12main原六欄producer與全部原技能multiset核對，不以constructor成功替代效果。自然首回合counter可增長，沒有以觀測100000回改ctor。",
+              "evidence_pointer_labels": [
+                "native-source004:C1/factory/initSkills",
+                "case-matrix009:all12initialization",
+                "reused-native005:clone55birth"
+              ],
+              "remaining": []
+            }
+          }
+        },
+        "trigger_and_queue_order": {
+          "status": "Accepted_full_scope",
+          "claims": [
+            "真正ordinaryincoming→type1全迴圈→同步enable決策→queue另exec；失敗尾呼在匹配duringRET才完成。",
+            "samepriority52success後51fail仍aggregateblock；第二270直接caller有whole-source但未冒新dynamic。"
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/selected-source002.public.json",
+              "bytes": 1196228,
+              "sha256": "f93ec27f56b68e8dd2192121c584cbb6b29181eaded0a8b330e90316d14e64ed"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/reused-native005.public.json",
+              "bytes": 23211,
+              "sha256": "80807c55df8aaba52c13c974efd568a09e5f0edf4308b997050a95417dcceff5"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/native-source004.public.json",
+              "bytes": 49026,
+              "sha256": "da6fdacb3b08cc88e99f8a92164efc4b7cef86fcc885e34a93be59a6e8ebc3cc"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/terror15-shield-source007.public.json",
+              "bytes": 9952,
+              "sha256": "e31a18825eaf45541358600aa1bb42347ea72ed49c804b3b06b2b6bcdce25435"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/native-source001.public.json",
+              "bytes": 48843,
+              "sha256": "0ca3c252795d1764c51e3fddc5cba9b8bf3f8f9ff01b113da317a3d5f3fb03f2"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/execution005/observer-source006.public.json",
+              "bytes": 14047,
+              "sha256": "bb7c7dd9cb9a0845fcc5ea34dff8bb39ebcb1b86c5fedbea1c09ae7608407c79"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/typed-calls004.public.json",
+              "bytes": 1638,
+              "sha256": "9bb7aeb99e3d97ed95bb3bad437ae1594353df4ed40a592461421faa73ef699e"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/posthoc-shield-invariant007.public.json",
+              "bytes": 93457,
+              "sha256": "c25cf77606ede18316407c3b5dcf53fd800d454258749cd54b7c603ab7fee1d9"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/continuation-plan007.public.json",
+              "bytes": 3278,
+              "sha256": "9cf17b3349d38d6ea9edf911d9da3703bc9b13f1c3dbda486250119e028bdafb"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/continuation005/source-routes005.public.json",
+              "bytes": 131442,
+              "sha256": "bc60863b0aa1c61bb3e1b9dd604b6341f244b54964f515673e47b164dbdb978e"
+            },
+            {
+              "file": "outputs/prototype334-runtime-mechanics-peer-20261101/independent-full-selected006.public.json",
+              "bytes": 10125,
+              "sha256": "c58ece3b5542cf5218c7e03ca25b8e98de5871050d82fab28dae60380e0dc5a2"
+            },
+            {
+              "file": "outputs/prototype203-readiness-peer-20261101/independent-source-method008.public.json",
+              "bytes": 41775,
+              "sha256": "1861fb8299d1c305693b2cb5a707857d5a74e73e4a5a0c860f588967514d4613"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/case-matrix009.public.json",
+              "bytes": 338684,
+              "sha256": "e216082cbba958771d07d3e0db5c4b8cb22e75c01b321e2ad84669232638136b"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-closure009.public.json",
+              "bytes": 65272,
+              "sha256": "ca518e354bed7802ae9643edd8181e34686a77e2ba50991264ec69e64f3558f6"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-epochs009.public.json",
+              "bytes": 5561,
+              "sha256": "ea0d3c7ff4b66700f908d1e873a0150be8755166d7ef55928c33bcd1f9a9c234"
+            },
+            {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            }
+          ],
+          "remaining": [],
+          "author_not_independent_verdict": true,
+          "independent_assessment": {
+            "source": {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            },
+            "criterion": "trigger_and_queue_order",
+            "assessment": {
+              "accepted_for_declared_selected_scope": true,
+              "status": "Accepted_full_scope",
+              "reason": "原begin/type1迴圈同步呼onTrigger並讀88，any-enable聚合不因後續false取消，queued12Bexec只設89。兩版真52→51皆局部r21／r25、true／false且begin仍−1/dodge；原tail B不提前假回傳，真duringRET與匹配owner/attacker/LR才完成logicalbegin。",
+              "evidence_pointer_labels": [
+                "native-source004:begin/trigger/queue/exec",
+                "observer-source006",
+                "two_same_priority_cases_and_CP"
+              ],
+              "remaining": []
+            }
+          }
+        },
+        "conditions_and_ConditionStar": {
+          "status": "Accepted_full_scope",
+          "claims": [
+            "全部selected Condition/ConditionStar/Summon空；原helper成功counter0。",
+            "未選nonempty條件／staleenable失敗branch保持外部限制，不造假fixture。"
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/selected-source002.public.json",
+              "bytes": 1196228,
+              "sha256": "f93ec27f56b68e8dd2192121c584cbb6b29181eaded0a8b330e90316d14e64ed"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/reused-native005.public.json",
+              "bytes": 23211,
+              "sha256": "80807c55df8aaba52c13c974efd568a09e5f0edf4308b997050a95417dcceff5"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/native-source004.public.json",
+              "bytes": 49026,
+              "sha256": "da6fdacb3b08cc88e99f8a92164efc4b7cef86fcc885e34a93be59a6e8ebc3cc"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/terror15-shield-source007.public.json",
+              "bytes": 9952,
+              "sha256": "e31a18825eaf45541358600aa1bb42347ea72ed49c804b3b06b2b6bcdce25435"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/native-source001.public.json",
+              "bytes": 48843,
+              "sha256": "0ca3c252795d1764c51e3fddc5cba9b8bf3f8f9ff01b113da317a3d5f3fb03f2"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/execution005/observer-source006.public.json",
+              "bytes": 14047,
+              "sha256": "bb7c7dd9cb9a0845fcc5ea34dff8bb39ebcb1b86c5fedbea1c09ae7608407c79"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/typed-calls004.public.json",
+              "bytes": 1638,
+              "sha256": "9bb7aeb99e3d97ed95bb3bad437ae1594353df4ed40a592461421faa73ef699e"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/posthoc-shield-invariant007.public.json",
+              "bytes": 93457,
+              "sha256": "c25cf77606ede18316407c3b5dcf53fd800d454258749cd54b7c603ab7fee1d9"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/continuation-plan007.public.json",
+              "bytes": 3278,
+              "sha256": "9cf17b3349d38d6ea9edf911d9da3703bc9b13f1c3dbda486250119e028bdafb"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/continuation005/source-routes005.public.json",
+              "bytes": 131442,
+              "sha256": "bc60863b0aa1c61bb3e1b9dd604b6341f244b54964f515673e47b164dbdb978e"
+            },
+            {
+              "file": "outputs/prototype334-runtime-mechanics-peer-20261101/independent-full-selected006.public.json",
+              "bytes": 10125,
+              "sha256": "c58ece3b5542cf5218c7e03ca25b8e98de5871050d82fab28dae60380e0dc5a2"
+            },
+            {
+              "file": "outputs/prototype203-readiness-peer-20261101/independent-source-method008.public.json",
+              "bytes": 41775,
+              "sha256": "1861fb8299d1c305693b2cb5a707857d5a74e73e4a5a0c860f588967514d4613"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/case-matrix009.public.json",
+              "bytes": 338684,
+              "sha256": "e216082cbba958771d07d3e0db5c4b8cb22e75c01b321e2ad84669232638136b"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-closure009.public.json",
+              "bytes": 65272,
+              "sha256": "ca518e354bed7802ae9643edd8181e34686a77e2ba50991264ec69e64f3558f6"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-epochs009.public.json",
+              "bytes": 5561,
+              "sha256": "ea0d3c7ff4b66700f908d1e873a0150be8755166d7ef55928c33bcd1f9a9c234"
+            },
+            {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            }
+          ],
+          "remaining": [],
+          "author_not_independent_verdict": true,
+          "independent_assessment": {
+            "source": {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            },
+            "criterion": "conditions_and_ConditionStar",
+            "assessment": {
+              "accepted_for_declared_selected_scope": true,
+              "status": "Accepted_full_scope",
+              "reason": "兩版選定Condition／ConditionStar／Summon全部原文空。每次chance通過仍真呼common helper，返回counter0／enabletrue有保存；不把未選nonemptyCondition的stale88 branch擴成已驗，也不造新條件列。所需空條件域已閉合。",
+              "evidence_pointer_labels": [
+                "all55rawrows",
+                "checkSkillCondition_full1228B",
+                "36saved_local203roll_returns"
+              ],
+              "remaining": []
+            }
+          }
+        },
+        "targets_and_source_identity": {
+          "status": "Accepted_full_scope",
+          "claims": [
+            "owner為防禦卡，參數attacker為攻擊卡；+21來自攻擊卡，95與334writer顯式source。",
+            "新100只重用真新Card4/Skill55出生；不稱新owner後續roll；65magicfalse不可達。"
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/selected-source002.public.json",
+              "bytes": 1196228,
+              "sha256": "f93ec27f56b68e8dd2192121c584cbb6b29181eaded0a8b330e90316d14e64ed"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/reused-native005.public.json",
+              "bytes": 23211,
+              "sha256": "80807c55df8aaba52c13c974efd568a09e5f0edf4308b997050a95417dcceff5"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/native-source004.public.json",
+              "bytes": 49026,
+              "sha256": "da6fdacb3b08cc88e99f8a92164efc4b7cef86fcc885e34a93be59a6e8ebc3cc"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/terror15-shield-source007.public.json",
+              "bytes": 9952,
+              "sha256": "e31a18825eaf45541358600aa1bb42347ea72ed49c804b3b06b2b6bcdce25435"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/native-source001.public.json",
+              "bytes": 48843,
+              "sha256": "0ca3c252795d1764c51e3fddc5cba9b8bf3f8f9ff01b113da317a3d5f3fb03f2"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/execution005/observer-source006.public.json",
+              "bytes": 14047,
+              "sha256": "bb7c7dd9cb9a0845fcc5ea34dff8bb39ebcb1b86c5fedbea1c09ae7608407c79"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/typed-calls004.public.json",
+              "bytes": 1638,
+              "sha256": "9bb7aeb99e3d97ed95bb3bad437ae1594353df4ed40a592461421faa73ef699e"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/posthoc-shield-invariant007.public.json",
+              "bytes": 93457,
+              "sha256": "c25cf77606ede18316407c3b5dcf53fd800d454258749cd54b7c603ab7fee1d9"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/continuation-plan007.public.json",
+              "bytes": 3278,
+              "sha256": "9cf17b3349d38d6ea9edf911d9da3703bc9b13f1c3dbda486250119e028bdafb"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/continuation005/source-routes005.public.json",
+              "bytes": 131442,
+              "sha256": "bc60863b0aa1c61bb3e1b9dd604b6341f244b54964f515673e47b164dbdb978e"
+            },
+            {
+              "file": "outputs/prototype334-runtime-mechanics-peer-20261101/independent-full-selected006.public.json",
+              "bytes": 10125,
+              "sha256": "c58ece3b5542cf5218c7e03ca25b8e98de5871050d82fab28dae60380e0dc5a2"
+            },
+            {
+              "file": "outputs/prototype203-readiness-peer-20261101/independent-source-method008.public.json",
+              "bytes": 41775,
+              "sha256": "1861fb8299d1c305693b2cb5a707857d5a74e73e4a5a0c860f588967514d4613"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/case-matrix009.public.json",
+              "bytes": 338684,
+              "sha256": "e216082cbba958771d07d3e0db5c4b8cb22e75c01b321e2ad84669232638136b"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-closure009.public.json",
+              "bytes": 65272,
+              "sha256": "ca518e354bed7802ae9643edd8181e34686a77e2ba50991264ec69e64f3558f6"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-epochs009.public.json",
+              "bytes": 5561,
+              "sha256": "ea0d3c7ff4b66700f908d1e873a0150be8755166d7ef55928c33bcd1f9a9c234"
+            },
+            {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            }
+          ],
+          "remaining": [],
+          "author_not_independent_verdict": true,
+          "independent_assessment": {
+            "source": {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            },
+            "criterion": "targets_and_source_identity",
+            "assessment": {
+              "accepted_for_declared_selected_scope": true,
+              "status": "Accepted_full_scope",
+              "reason": "owner是防禦卡，source／targetlist記攻擊者，讀的Card21不是skillConditionStar。原doAttackCard caller有真LR；270另一directcaller完整源只縮約共用入口，不冒新270實跑。vtable只D2/D0/exec/onTrigger，無獨立getRange或選定range參數。65magicfalse不可選；100由真2869→2886重建新Card4／fresh55 owner和skill，僅接受出生不捏後續roll或整Card14繼承。",
+              "evidence_pointer_labels": [
+                "51wholefn_and_five_typed_calls",
+                "C334_two_original_copy_birth_results",
+                "source-routes005"
+              ],
+              "remaining": []
+            }
+          }
+        },
+        "all_selected_params_and_numeric_policy": {
+          "status": "Accepted_full_scope",
+          "claims": [
+            "14個p1皆同signedbyte<=signedp1；無f32／除100／傷害cap／額外參數。",
+            "min1相等、20大於、max100相等、25/20序列實際差分；其它值依無ID分支縮約，非全列逐native。"
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/selected-source002.public.json",
+              "bytes": 1196228,
+              "sha256": "f93ec27f56b68e8dd2192121c584cbb6b29181eaded0a8b330e90316d14e64ed"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/reused-native005.public.json",
+              "bytes": 23211,
+              "sha256": "80807c55df8aaba52c13c974efd568a09e5f0edf4308b997050a95417dcceff5"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/native-source004.public.json",
+              "bytes": 49026,
+              "sha256": "da6fdacb3b08cc88e99f8a92164efc4b7cef86fcc885e34a93be59a6e8ebc3cc"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/terror15-shield-source007.public.json",
+              "bytes": 9952,
+              "sha256": "e31a18825eaf45541358600aa1bb42347ea72ed49c804b3b06b2b6bcdce25435"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/native-source001.public.json",
+              "bytes": 48843,
+              "sha256": "0ca3c252795d1764c51e3fddc5cba9b8bf3f8f9ff01b113da317a3d5f3fb03f2"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/execution005/observer-source006.public.json",
+              "bytes": 14047,
+              "sha256": "bb7c7dd9cb9a0845fcc5ea34dff8bb39ebcb1b86c5fedbea1c09ae7608407c79"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/typed-calls004.public.json",
+              "bytes": 1638,
+              "sha256": "9bb7aeb99e3d97ed95bb3bad437ae1594353df4ed40a592461421faa73ef699e"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/posthoc-shield-invariant007.public.json",
+              "bytes": 93457,
+              "sha256": "c25cf77606ede18316407c3b5dcf53fd800d454258749cd54b7c603ab7fee1d9"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/continuation-plan007.public.json",
+              "bytes": 3278,
+              "sha256": "9cf17b3349d38d6ea9edf911d9da3703bc9b13f1c3dbda486250119e028bdafb"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/continuation005/source-routes005.public.json",
+              "bytes": 131442,
+              "sha256": "bc60863b0aa1c61bb3e1b9dd604b6341f244b54964f515673e47b164dbdb978e"
+            },
+            {
+              "file": "outputs/prototype334-runtime-mechanics-peer-20261101/independent-full-selected006.public.json",
+              "bytes": 10125,
+              "sha256": "c58ece3b5542cf5218c7e03ca25b8e98de5871050d82fab28dae60380e0dc5a2"
+            },
+            {
+              "file": "outputs/prototype203-readiness-peer-20261101/independent-source-method008.public.json",
+              "bytes": 41775,
+              "sha256": "1861fb8299d1c305693b2cb5a707857d5a74e73e4a5a0c860f588967514d4613"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/case-matrix009.public.json",
+              "bytes": 338684,
+              "sha256": "e216082cbba958771d07d3e0db5c4b8cb22e75c01b321e2ad84669232638136b"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-closure009.public.json",
+              "bytes": 65272,
+              "sha256": "ca518e354bed7802ae9643edd8181e34686a77e2ba50991264ec69e64f3558f6"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-epochs009.public.json",
+              "bytes": 5561,
+              "sha256": "ea0d3c7ff4b66700f908d1e873a0150be8755166d7ef55928c33bcd1f9a9c234"
+            },
+            {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            }
+          ],
+          "remaining": [],
+          "author_not_independent_verdict": true,
+          "independent_assessment": {
+            "source": {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            },
+            "criterion": "all_selected_params_and_numeric_policy",
+            "assessment": {
+              "accepted_for_declared_selected_scope": true,
+              "status": "Accepted_full_scope",
+              "reason": "全14個p1為1..100整數，原onTrigger機制無SkillID數值分支，唯一signedr<=p1；不除100、不加1、不f32/傷害減量。動態1==1、20低值pass／21fail、25對21/25pass、100==100且仍抽byte，並獨立重算36個真局部r/p/enable/counter；其它literal以同原函式及原row等價縮約。並非28ID全跑或估計uniform概率。",
+              "evidence_pointer_labels": [
+                "both_profile_rawrows_and14parameters",
+                "onTrigger360B",
+                "36local_rolls_from12raw"
+              ],
+              "remaining": []
+            }
+          }
+        },
+        "duration_expiry_reentry_and_stacking": {
+          "status": "Accepted_full_scope",
+          "claims": [
+            "無duration，reset僅counter99999，不保證清enable88；全type1累積與nativeorder。",
+            "同Card/2934 alias經原die/revive後state2→3→1，再自主incoming；API介入非自然致死／玩家producer。"
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/selected-source002.public.json",
+              "bytes": 1196228,
+              "sha256": "f93ec27f56b68e8dd2192121c584cbb6b29181eaded0a8b330e90316d14e64ed"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/reused-native005.public.json",
+              "bytes": 23211,
+              "sha256": "80807c55df8aaba52c13c974efd568a09e5f0edf4308b997050a95417dcceff5"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/native-source004.public.json",
+              "bytes": 49026,
+              "sha256": "da6fdacb3b08cc88e99f8a92164efc4b7cef86fcc885e34a93be59a6e8ebc3cc"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/terror15-shield-source007.public.json",
+              "bytes": 9952,
+              "sha256": "e31a18825eaf45541358600aa1bb42347ea72ed49c804b3b06b2b6bcdce25435"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/native-source001.public.json",
+              "bytes": 48843,
+              "sha256": "0ca3c252795d1764c51e3fddc5cba9b8bf3f8f9ff01b113da317a3d5f3fb03f2"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/execution005/observer-source006.public.json",
+              "bytes": 14047,
+              "sha256": "bb7c7dd9cb9a0845fcc5ea34dff8bb39ebcb1b86c5fedbea1c09ae7608407c79"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/typed-calls004.public.json",
+              "bytes": 1638,
+              "sha256": "9bb7aeb99e3d97ed95bb3bad437ae1594353df4ed40a592461421faa73ef699e"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/posthoc-shield-invariant007.public.json",
+              "bytes": 93457,
+              "sha256": "c25cf77606ede18316407c3b5dcf53fd800d454258749cd54b7c603ab7fee1d9"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/continuation-plan007.public.json",
+              "bytes": 3278,
+              "sha256": "9cf17b3349d38d6ea9edf911d9da3703bc9b13f1c3dbda486250119e028bdafb"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/continuation005/source-routes005.public.json",
+              "bytes": 131442,
+              "sha256": "bc60863b0aa1c61bb3e1b9dd604b6341f244b54964f515673e47b164dbdb978e"
+            },
+            {
+              "file": "outputs/prototype334-runtime-mechanics-peer-20261101/independent-full-selected006.public.json",
+              "bytes": 10125,
+              "sha256": "c58ece3b5542cf5218c7e03ca25b8e98de5871050d82fab28dae60380e0dc5a2"
+            },
+            {
+              "file": "outputs/prototype203-readiness-peer-20261101/independent-source-method008.public.json",
+              "bytes": 41775,
+              "sha256": "1861fb8299d1c305693b2cb5a707857d5a74e73e4a5a0c860f588967514d4613"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/case-matrix009.public.json",
+              "bytes": 338684,
+              "sha256": "e216082cbba958771d07d3e0db5c4b8cb22e75c01b321e2ad84669232638136b"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-closure009.public.json",
+              "bytes": 65272,
+              "sha256": "ca518e354bed7802ae9643edd8181e34686a77e2ba50991264ec69e64f3558f6"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-epochs009.public.json",
+              "bytes": 5561,
+              "sha256": "ea0d3c7ff4b66700f908d1e873a0150be8755166d7ef55928c33bcd1f9a9c234"
+            },
+            {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            }
+          ],
+          "remaining": [],
+          "author_not_independent_verdict": true,
+          "independent_assessment": {
+            "source": {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            },
+            "criterion": "duration_expiry_reentry_and_stacking",
+            "assessment": {
+              "accepted_for_declared_selected_scope": true,
+              "status": "Accepted_full_scope",
+              "reason": "無選定duration／每場一次flag；reset只counter99999不清88，counter0不擋後續onTrigger。兩版同Card/2934skill alias真API die/revive2→3→1／reset99999後，自主回場state2、再次真incoming/r100/−1/true；同priority堆疊有雙roll見證。D0/removeOnce/Aura/Strategy完整源列生命週期界線，未冒動態D0或自然致死producer。",
+              "evidence_pointer_labels": [
+                "two_lifecycle_cases",
+                "reset_die_revive_fullfunctions",
+                "two_same_priority_cases"
+              ],
+              "remaining": []
+            }
+          }
+        },
+        "resistance_bypass_dispel_and_cross_effects": {
+          "status": "Accepted_full_scope",
+          "claims": [
+            "NoPassive8 positive本次確阻全部203/局部byte；NoMagic4在精確source無該gate。",
+            "334/95先RNG欄、原a4前置分支source、shield在後；1500原FAIL與302posthoc分期，不冒1198入參hook。"
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/selected-source002.public.json",
+              "bytes": 1196228,
+              "sha256": "f93ec27f56b68e8dd2192121c584cbb6b29181eaded0a8b330e90316d14e64ed"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/reused-native005.public.json",
+              "bytes": 23211,
+              "sha256": "80807c55df8aaba52c13c974efd568a09e5f0edf4308b997050a95417dcceff5"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/native-source004.public.json",
+              "bytes": 49026,
+              "sha256": "da6fdacb3b08cc88e99f8a92164efc4b7cef86fcc885e34a93be59a6e8ebc3cc"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/terror15-shield-source007.public.json",
+              "bytes": 9952,
+              "sha256": "e31a18825eaf45541358600aa1bb42347ea72ed49c804b3b06b2b6bcdce25435"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/native-source001.public.json",
+              "bytes": 48843,
+              "sha256": "0ca3c252795d1764c51e3fddc5cba9b8bf3f8f9ff01b113da317a3d5f3fb03f2"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/execution005/observer-source006.public.json",
+              "bytes": 14047,
+              "sha256": "bb7c7dd9cb9a0845fcc5ea34dff8bb39ebcb1b86c5fedbea1c09ae7608407c79"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/typed-calls004.public.json",
+              "bytes": 1638,
+              "sha256": "9bb7aeb99e3d97ed95bb3bad437ae1594353df4ed40a592461421faa73ef699e"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/posthoc-shield-invariant007.public.json",
+              "bytes": 93457,
+              "sha256": "c25cf77606ede18316407c3b5dcf53fd800d454258749cd54b7c603ab7fee1d9"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/continuation-plan007.public.json",
+              "bytes": 3278,
+              "sha256": "9cf17b3349d38d6ea9edf911d9da3703bc9b13f1c3dbda486250119e028bdafb"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/continuation005/source-routes005.public.json",
+              "bytes": 131442,
+              "sha256": "bc60863b0aa1c61bb3e1b9dd604b6341f244b54964f515673e47b164dbdb978e"
+            },
+            {
+              "file": "outputs/prototype334-runtime-mechanics-peer-20261101/independent-full-selected006.public.json",
+              "bytes": 10125,
+              "sha256": "c58ece3b5542cf5218c7e03ca25b8e98de5871050d82fab28dae60380e0dc5a2"
+            },
+            {
+              "file": "outputs/prototype203-readiness-peer-20261101/independent-source-method008.public.json",
+              "bytes": 41775,
+              "sha256": "1861fb8299d1c305693b2cb5a707857d5a74e73e4a5a0c860f588967514d4613"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/case-matrix009.public.json",
+              "bytes": 338684,
+              "sha256": "e216082cbba958771d07d3e0db5c4b8cb22e75c01b321e2ad84669232638136b"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-closure009.public.json",
+              "bytes": 65272,
+              "sha256": "ca518e354bed7802ae9643edd8181e34686a77e2ba50991264ec69e64f3558f6"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-epochs009.public.json",
+              "bytes": 5561,
+              "sha256": "ea0d3c7ff4b66700f908d1e873a0150be8755166d7ef55928c33bcd1f9a9c234"
+            },
+            {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            }
+          ],
+          "remaining": [],
+          "author_not_independent_verdict": true,
+          "independent_assessment": {
+            "source": {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            },
+            "criterion": "resistance_bypass_dispel_and_cross_effects",
+            "assessment": {
+              "accepted_for_declared_selected_scope": true,
+              "status": "Accepted_full_scope",
+              "reason": "成功歸因先排raw+a4，正NoPassive8是前層跳type1；兩版state2真API value1窗口0次203/0本地byte、原332 normal／tail完成均核。原334ignore兩版進203後清88／0byte；95與334同Card21 writer源明列，不唯一歸因334。NoMagic4只作精確incoming源不讀的縮約，不宣稱全game無效。正盾在閃避後的during層；原1500oracle仍FAIL，同raw posthoc盾302→302及cache事前新predicate只證本次未耗盾，1198magic入參仍未hook。",
+              "evidence_pointer_labels": [
+                "two_NoPassive_positive_windows",
+                "C334_four_control_ignore_records",
+                "native334-source001:95writer",
+                "original_failed_shield_and_diagnosis007"
+              ],
+              "remaining": []
+            }
+          }
+        },
+        "randomness_and_candidate_order": {
+          "status": "Accepted_full_scope",
+          "claims": [
+            "原signed byte、selected1..100；100仍抽byte，ignore/NoPassive不抽本次203byte。",
+            "同priority原兩byte與CP；真tape有限域，不宣稱server種子或成功率分布。"
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/selected-source002.public.json",
+              "bytes": 1196228,
+              "sha256": "f93ec27f56b68e8dd2192121c584cbb6b29181eaded0a8b330e90316d14e64ed"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/reused-native005.public.json",
+              "bytes": 23211,
+              "sha256": "80807c55df8aaba52c13c974efd568a09e5f0edf4308b997050a95417dcceff5"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/native-source004.public.json",
+              "bytes": 49026,
+              "sha256": "da6fdacb3b08cc88e99f8a92164efc4b7cef86fcc885e34a93be59a6e8ebc3cc"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/terror15-shield-source007.public.json",
+              "bytes": 9952,
+              "sha256": "e31a18825eaf45541358600aa1bb42347ea72ed49c804b3b06b2b6bcdce25435"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/native-source001.public.json",
+              "bytes": 48843,
+              "sha256": "0ca3c252795d1764c51e3fddc5cba9b8bf3f8f9ff01b113da317a3d5f3fb03f2"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/execution005/observer-source006.public.json",
+              "bytes": 14047,
+              "sha256": "bb7c7dd9cb9a0845fcc5ea34dff8bb39ebcb1b86c5fedbea1c09ae7608407c79"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/typed-calls004.public.json",
+              "bytes": 1638,
+              "sha256": "9bb7aeb99e3d97ed95bb3bad437ae1594353df4ed40a592461421faa73ef699e"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/posthoc-shield-invariant007.public.json",
+              "bytes": 93457,
+              "sha256": "c25cf77606ede18316407c3b5dcf53fd800d454258749cd54b7c603ab7fee1d9"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/continuation-plan007.public.json",
+              "bytes": 3278,
+              "sha256": "9cf17b3349d38d6ea9edf911d9da3703bc9b13f1c3dbda486250119e028bdafb"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/continuation005/source-routes005.public.json",
+              "bytes": 131442,
+              "sha256": "bc60863b0aa1c61bb3e1b9dd604b6341f244b54964f515673e47b164dbdb978e"
+            },
+            {
+              "file": "outputs/prototype334-runtime-mechanics-peer-20261101/independent-full-selected006.public.json",
+              "bytes": 10125,
+              "sha256": "c58ece3b5542cf5218c7e03ca25b8e98de5871050d82fab28dae60380e0dc5a2"
+            },
+            {
+              "file": "outputs/prototype203-readiness-peer-20261101/independent-source-method008.public.json",
+              "bytes": 41775,
+              "sha256": "1861fb8299d1c305693b2cb5a707857d5a74e73e4a5a0c860f588967514d4613"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/case-matrix009.public.json",
+              "bytes": 338684,
+              "sha256": "e216082cbba958771d07d3e0db5c4b8cb22e75c01b321e2ad84669232638136b"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-closure009.public.json",
+              "bytes": 65272,
+              "sha256": "ca518e354bed7802ae9643edd8181e34686a77e2ba50991264ec69e64f3558f6"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-epochs009.public.json",
+              "bytes": 5561,
+              "sha256": "ea0d3c7ff4b66700f908d1e873a0150be8755166d7ef55928c33bcd1f9a9c234"
+            },
+            {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            }
+          ],
+          "remaining": [],
+          "author_not_independent_verdict": true,
+          "independent_assessment": {
+            "source": {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            },
+            "criterion": "randomness_and_candidate_order",
+            "assessment": {
+              "accepted_for_declared_selected_scope": true,
+              "status": "Accepted_full_scope",
+              "reason": "RNG來源是原signedbyte／每次chance一讀，ignore零讀，NoPassive可不進。全36次C203局部value按原tape位置獨立重算、cursor一次推進、owner/serial精確；mixed21/25前綴未改，同priority按原vector序。未用全局pos或exec數代替局部證據，亦不升server分布／任意負空tape。",
+              "evidence_pointer_labels": [
+                "BattleRandInfo_full64B",
+                "all36local_rolls",
+                "same_priority_two_profiles"
+              ],
+              "remaining": []
+            }
+          }
+        },
+        "native_differential_branch_cases": {
+          "status": "Accepted_full_scope",
+          "claims": [
+            "12新main完整raw，其中11原preregpass+1保FAIL同rawposthoc；6種fixture每版均保。",
+            "另舊C3344control/ignore main+2CP及2freshbirth分域，不充新增或重跑舊206207矩陣。"
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/selected-source002.public.json",
+              "bytes": 1196228,
+              "sha256": "f93ec27f56b68e8dd2192121c584cbb6b29181eaded0a8b330e90316d14e64ed"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/reused-native005.public.json",
+              "bytes": 23211,
+              "sha256": "80807c55df8aaba52c13c974efd568a09e5f0edf4308b997050a95417dcceff5"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/native-source004.public.json",
+              "bytes": 49026,
+              "sha256": "da6fdacb3b08cc88e99f8a92164efc4b7cef86fcc885e34a93be59a6e8ebc3cc"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/terror15-shield-source007.public.json",
+              "bytes": 9952,
+              "sha256": "e31a18825eaf45541358600aa1bb42347ea72ed49c804b3b06b2b6bcdce25435"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/native-source001.public.json",
+              "bytes": 48843,
+              "sha256": "0ca3c252795d1764c51e3fddc5cba9b8bf3f8f9ff01b113da317a3d5f3fb03f2"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/execution005/observer-source006.public.json",
+              "bytes": 14047,
+              "sha256": "bb7c7dd9cb9a0845fcc5ea34dff8bb39ebcb1b86c5fedbea1c09ae7608407c79"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/typed-calls004.public.json",
+              "bytes": 1638,
+              "sha256": "9bb7aeb99e3d97ed95bb3bad437ae1594353df4ed40a592461421faa73ef699e"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/posthoc-shield-invariant007.public.json",
+              "bytes": 93457,
+              "sha256": "c25cf77606ede18316407c3b5dcf53fd800d454258749cd54b7c603ab7fee1d9"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/continuation-plan007.public.json",
+              "bytes": 3278,
+              "sha256": "9cf17b3349d38d6ea9edf911d9da3703bc9b13f1c3dbda486250119e028bdafb"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/continuation005/source-routes005.public.json",
+              "bytes": 131442,
+              "sha256": "bc60863b0aa1c61bb3e1b9dd604b6341f244b54964f515673e47b164dbdb978e"
+            },
+            {
+              "file": "outputs/prototype334-runtime-mechanics-peer-20261101/independent-full-selected006.public.json",
+              "bytes": 10125,
+              "sha256": "c58ece3b5542cf5218c7e03ca25b8e98de5871050d82fab28dae60380e0dc5a2"
+            },
+            {
+              "file": "outputs/prototype203-readiness-peer-20261101/independent-source-method008.public.json",
+              "bytes": 41775,
+              "sha256": "1861fb8299d1c305693b2cb5a707857d5a74e73e4a5a0c860f588967514d4613"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/case-matrix009.public.json",
+              "bytes": 338684,
+              "sha256": "e216082cbba958771d07d3e0db5c4b8cb22e75c01b321e2ad84669232638136b"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-closure009.public.json",
+              "bytes": 65272,
+              "sha256": "ca518e354bed7802ae9643edd8181e34686a77e2ba50991264ec69e64f3558f6"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-epochs009.public.json",
+              "bytes": 5561,
+              "sha256": "ea0d3c7ff4b66700f908d1e873a0150be8755166d7ef55928c33bcd1f9a9c234"
+            },
+            {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            }
+          ],
+          "remaining": [],
+          "author_not_independent_verdict": true,
+          "independent_assessment": {
+            "source": {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            },
+            "criterion": "native_differential_branch_cases",
+            "assessment": {
+              "accepted_for_declared_selected_scope": true,
+              "status": "Accepted_full_scope",
+              "reason": "12main分別覆蓋自然Card4/51、min1eq、max100eq含原盾prefix、NoPassive、同priority聚合與原API同實例死復；每格完整原技能/inputs不改，typedcaller回傳、enable、RNG和HP/盾層分清。11先驗成功、1原FAIL同raw後繼predicateposthoc精確分列，沒有為消除反例重跑首3格。已有95共享flag、65排除及100出生源可合理縮約，不任加全遊戲Cartesian門檻。",
+              "evidence_pointer_labels": [
+                "case-matrix009_all12raw",
+                "original006_and_continuation008_prereg",
+                "reused-native005"
+              ],
+              "remaining": []
+            }
+          }
+        },
+        "complete_battle_and_checkpoint_regression": {
+          "status": "Accepted_full_scope",
+          "claims": [
+            "新14終局=12main+2whole-configCP；兩版CPfirst/second/main整結果相等。",
+            "deadline/早raw/所有原失敗時期保留；原3格不重跑，續跑只9main+2CP。"
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/selected-source002.public.json",
+              "bytes": 1196228,
+              "sha256": "f93ec27f56b68e8dd2192121c584cbb6b29181eaded0a8b330e90316d14e64ed"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/reused-native005.public.json",
+              "bytes": 23211,
+              "sha256": "80807c55df8aaba52c13c974efd568a09e5f0edf4308b997050a95417dcceff5"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/native-source004.public.json",
+              "bytes": 49026,
+              "sha256": "da6fdacb3b08cc88e99f8a92164efc4b7cef86fcc885e34a93be59a6e8ebc3cc"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/terror15-shield-source007.public.json",
+              "bytes": 9952,
+              "sha256": "e31a18825eaf45541358600aa1bb42347ea72ed49c804b3b06b2b6bcdce25435"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/native-source001.public.json",
+              "bytes": 48843,
+              "sha256": "0ca3c252795d1764c51e3fddc5cba9b8bf3f8f9ff01b113da317a3d5f3fb03f2"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/execution005/observer-source006.public.json",
+              "bytes": 14047,
+              "sha256": "bb7c7dd9cb9a0845fcc5ea34dff8bb39ebcb1b86c5fedbea1c09ae7608407c79"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/typed-calls004.public.json",
+              "bytes": 1638,
+              "sha256": "9bb7aeb99e3d97ed95bb3bad437ae1594353df4ed40a592461421faa73ef699e"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/posthoc-shield-invariant007.public.json",
+              "bytes": 93457,
+              "sha256": "c25cf77606ede18316407c3b5dcf53fd800d454258749cd54b7c603ab7fee1d9"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/continuation-plan007.public.json",
+              "bytes": 3278,
+              "sha256": "9cf17b3349d38d6ea9edf911d9da3703bc9b13f1c3dbda486250119e028bdafb"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/continuation005/source-routes005.public.json",
+              "bytes": 131442,
+              "sha256": "bc60863b0aa1c61bb3e1b9dd604b6341f244b54964f515673e47b164dbdb978e"
+            },
+            {
+              "file": "outputs/prototype334-runtime-mechanics-peer-20261101/independent-full-selected006.public.json",
+              "bytes": 10125,
+              "sha256": "c58ece3b5542cf5218c7e03ca25b8e98de5871050d82fab28dae60380e0dc5a2"
+            },
+            {
+              "file": "outputs/prototype203-readiness-peer-20261101/independent-source-method008.public.json",
+              "bytes": 41775,
+              "sha256": "1861fb8299d1c305693b2cb5a707857d5a74e73e4a5a0c860f588967514d4613"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/case-matrix009.public.json",
+              "bytes": 338684,
+              "sha256": "e216082cbba958771d07d3e0db5c4b8cb22e75c01b321e2ad84669232638136b"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-closure009.public.json",
+              "bytes": 65272,
+              "sha256": "ca518e354bed7802ae9643edd8181e34686a77e2ba50991264ec69e64f3558f6"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-epochs009.public.json",
+              "bytes": 5561,
+              "sha256": "ea0d3c7ff4b66700f908d1e873a0150be8755166d7ef55928c33bcd1f9a9c234"
+            },
+            {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            }
+          ],
+          "remaining": [],
+          "author_not_independent_verdict": true,
+          "independent_assessment": {
+            "source": {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            },
+            "criterion": "complete_battle_and_checkpoint_regression",
+            "assessment": {
+              "accepted_for_declared_selected_scope": true,
+              "status": "Accepted_full_scope",
+              "reason": "12main均到原native終局且trace=steps+1、terminal及完整raw先保存；兩profile各整configCP的first/second/main所有欄逐值exact，含trace/events/interventions/readback/oracle。共14新C203終局=11先驗main+1原failedposthoc+2CP；舊334的4control/ignore+2CP及2birth另列不加新次數。原tail005拒絕、1500失敗、hostpreflight0VM歷史不回標。",
+              "evidence_pointer_labels": [
+                "all12native_terminal_raw",
+                "two_wholeconfig_CP",
+                "source-epochs009"
+              ],
+              "remaining": []
+            }
+          }
+        },
+        "independent_full_scope_review": {
+          "status": "Accepted_full_scope",
+          "claims": [
+            "等待真正另一代理完整selected/12criteria判定；作者不把source/執行成功當full。",
+            "本候選fullfalse、分子0、其它124/正式data/query不動。"
+          ],
+          "source_refs": [
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/selected-source002.public.json",
+              "bytes": 1196228,
+              "sha256": "f93ec27f56b68e8dd2192121c584cbb6b29181eaded0a8b330e90316d14e64ed"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/reused-native005.public.json",
+              "bytes": 23211,
+              "sha256": "80807c55df8aaba52c13c974efd568a09e5f0edf4308b997050a95417dcceff5"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/native-source004.public.json",
+              "bytes": 49026,
+              "sha256": "da6fdacb3b08cc88e99f8a92164efc4b7cef86fcc885e34a93be59a6e8ebc3cc"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/terror15-shield-source007.public.json",
+              "bytes": 9952,
+              "sha256": "e31a18825eaf45541358600aa1bb42347ea72ed49c804b3b06b2b6bcdce25435"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/native-source001.public.json",
+              "bytes": 48843,
+              "sha256": "0ca3c252795d1764c51e3fddc5cba9b8bf3f8f9ff01b113da317a3d5f3fb03f2"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/execution005/observer-source006.public.json",
+              "bytes": 14047,
+              "sha256": "bb7c7dd9cb9a0845fcc5ea34dff8bb39ebcb1b86c5fedbea1c09ae7608407c79"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/typed-calls004.public.json",
+              "bytes": 1638,
+              "sha256": "9bb7aeb99e3d97ed95bb3bad437ae1594353df4ed40a592461421faa73ef699e"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/posthoc-shield-invariant007.public.json",
+              "bytes": 93457,
+              "sha256": "c25cf77606ede18316407c3b5dcf53fd800d454258749cd54b7c603ab7fee1d9"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/diagnosis007/continuation-plan007.public.json",
+              "bytes": 3278,
+              "sha256": "9cf17b3349d38d6ea9edf911d9da3703bc9b13f1c3dbda486250119e028bdafb"
+            },
+            {
+              "file": "outputs/prototype334-readable-spec-20261101/continuation005/source-routes005.public.json",
+              "bytes": 131442,
+              "sha256": "bc60863b0aa1c61bb3e1b9dd604b6341f244b54964f515673e47b164dbdb978e"
+            },
+            {
+              "file": "outputs/prototype334-runtime-mechanics-peer-20261101/independent-full-selected006.public.json",
+              "bytes": 10125,
+              "sha256": "c58ece3b5542cf5218c7e03ca25b8e98de5871050d82fab28dae60380e0dc5a2"
+            },
+            {
+              "file": "outputs/prototype203-readiness-peer-20261101/independent-source-method008.public.json",
+              "bytes": 41775,
+              "sha256": "1861fb8299d1c305693b2cb5a707857d5a74e73e4a5a0c860f588967514d4613"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/case-matrix009.public.json",
+              "bytes": 338684,
+              "sha256": "e216082cbba958771d07d3e0db5c4b8cb22e75c01b321e2ad84669232638136b"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-closure009.public.json",
+              "bytes": 65272,
+              "sha256": "ca518e354bed7802ae9643edd8181e34686a77e2ba50991264ec69e64f3558f6"
+            },
+            {
+              "file": "outputs/prototype203-readable-spec-20261101/candidate009/source-epochs009.public.json",
+              "bytes": 5561,
+              "sha256": "ea0d3c7ff4b66700f908d1e873a0150be8755166d7ef55928c33bcd1f9a9c234"
+            },
+            {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            }
+          ],
+          "remaining": [],
+          "author_not_independent_verdict": true,
+          "independent_assessment": {
+            "source": {
+              "file": "evidence/native-prototype203-full-selected-review-20261101.json",
+              "bytes": 14460,
+              "sha256": "c6b07fe595e77137ce1a54902de0a85671d611e1f16700313af5a5e091573720"
+            },
+            "criterion": "independent_full_scope_review",
+            "assessment": {
+              "accepted_for_declared_selected_scope": true,
+              "status": "Accepted_full_scope",
+              "reason": "本次審核與作者／root執行分離，重新核51完整函數ELF/offset/SHA/dynsym、5typedcalls、原rows和全部保存main/CP，不只接受source準備或rowcount。依宣告選定28/27範圍12條均足，無剩餘選定機制阻擋；只批准203這一族，其他124條與整C/B/G/實服不升格。",
+              "evidence_pointer_labels": [
+                "complete-selected009-checks",
+                "this_independent_semantic_verdict"
+              ],
+              "remaining": []
+            }
+          }
+        }
+      },
+      "complete_family_spec_query": {
+        "kind": "prototype",
+        "identifier": 203
+      },
+      "all_runtime_combinations_verified": false,
+      "server_or_live_effect_validation": false
+    }
+  },
+  "implementation_sources_at_import": [
+    {
+      "file": "src/sanguo/query_facade.py",
+      "bytes": 13547,
+      "sha256": "b73758464f609a66918eef0a26ca9919b4c12a5f69b5ea7e36278a491372c54d"
+    },
+    {
+      "file": "src/sanguo/native_evidence.py",
+      "bytes": 10232,
+      "sha256": "dfeda2ecbe2184b591ecfd31ebac99bb0dea490c7475575c5b2b4fc76b90a2dc"
+    },
+    {
+      "file": "src/sanguo/readable_query.py",
+      "bytes": 14574,
+      "sha256": "abea9d8726e94f7d7b9dc37e8dc59d5c3536ee79cd5d9ce669b16dea2d2be984"
+    },
+    {
+      "file": "src/sanguo/manifest_domains.py",
+      "bytes": 99357,
+      "sha256": "da8279d291fb299bb3273313cd2e553359a53b0b60a18f39ea1d0574b79bc3b2"
+    },
+    {
+      "file": "src/sanguo/manifest_readable_query.py",
+      "bytes": 12322,
+      "sha256": "d3b31b08dc94ed420a4f03b73903a2fba917a01ba84ef291ca2115b98bb322a6"
+    }
+  ],
+  "whole_game_verified": false,
+  "formal_status_modified": false,
+  "readable_extension_bindings": {
+    "file": "models/native-readable-query-bindings-20261101-v9.json",
+    "bytes": 12412,
+    "sha256": "03b1bb5a7169b1c296bd446fcc1b50b07e61e3d7e3355268bc329775c5fb6ea7"
+  },
+  "source_resolution": {
+    "base_query_bindings": {
+      "file": "models/native-query-bindings-20261101-v1.json",
+      "bytes": 867,
+      "sha256": "87e6ba54962d763b603cecb861b26b3a41a64def925cbba6e8371c6801cd86ea"
+    },
+    "acquisition_override": {
+      "file": "models/saturday-boss-acquisition-20261101-v8.json",
+      "bytes": 1119127,
+      "sha256": "6206354d931dea355858db9fce212add6c3144de8cf4f145ea8f5706594cf3fc"
+    },
+    "accepted_readable_family_count": 10,
+    "total_selected_families": 125,
+    "native_subclause_count_unchanged": 9,
+    "parent_accepted_readable_family_count": 3,
+    "readable_acceptance_ledger": {
+      "file": "models/prototype-readable-acceptance-20261101-v10.json",
+      "bytes": 1710583,
+      "sha256": "898aa80c3ff40c5cc6a6a6151fa3aa384722a49a064549a5df6c4feb2cb95d88"
+    },
+    "accepted_readable_SkillID_union_count": 306,
+    "applicable_accepted_readable_SkillID_count": 303,
+    "selection_policy": "exact manifest-specific selected rows; family index union is not a cross-version applicability claim"
+  },
+  "parent_readable_extension_bindings": {
+    "file": "models/native-readable-query-bindings-20261101-v2.json",
+    "bytes": 4523,
+    "sha256": "9ef9cfa86a320f30e4f516b71de830e848b9d54562056fa650d35e7a957a2022"
+  },
+  "observed_player_inputs_binding": {
+    "file": "models/observed-player-inputs-bindings-20261101-v5.json",
+    "bytes": 4371,
+    "sha256": "33d4c7b5b3886d7971c10ac95b129767c7982004e07438878b6bc92c2cda4f17"
+  },
+  "observed_player_inputs_implementation_sources": [
+    {
+      "file": "src/sanguo/manifest_domains.py",
+      "bytes": 99357,
+      "sha256": "da8279d291fb299bb3273313cd2e553359a53b0b60a18f39ea1d0574b79bc3b2"
+    },
+    {
+      "file": "src/sanguo/manifest_readable_query.py",
+      "bytes": 12322,
+      "sha256": "d3b31b08dc94ed420a4f03b73903a2fba917a01ba84ef291ca2115b98bb322a6"
+    },
+    {
+      "file": "src/sanguo/readable_query.py",
+      "bytes": 14574,
+      "sha256": "abea9d8726e94f7d7b9dc37e8dc59d5c3536ee79cd5d9ce669b16dea2d2be984"
+    },
+    {
+      "file": "src/sanguo/query_facade.py",
+      "bytes": 13547,
+      "sha256": "b73758464f609a66918eef0a26ca9919b4c12a5f69b5ea7e36278a491372c54d"
+    },
+    {
+      "file": "src/sanguo/native_evidence.py",
+      "bytes": 10232,
+      "sha256": "dfeda2ecbe2184b591ecfd31ebac99bb0dea490c7475575c5b2b4fc76b90a2dc"
+    },
+    {
+      "file": "src/sanguo/application_query.py",
+      "bytes": 2535,
+      "sha256": "405e63edbdad17135197ba9255817438d4c3bc5dc3b76cd079fcd5719d53b3bd"
+    },
+    {
+      "file": "src/sanguo/observed_player_inputs.py",
+      "bytes": 22944,
+      "sha256": "9f03fbfbeb515d3b2ad9dc04ea07ece6370f4fa2b7ba7bfb99730c784f36ac78"
+    }
+  ]
+}

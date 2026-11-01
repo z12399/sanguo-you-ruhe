@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "kind": "user_directed_active_model_scope",
+  "at_utc": "2026-11-01T04:07:30.311147+00:00",
+  "source_classification": "使用者提供的優先序；來源分類與完成數另列已確認／未知",
+  "instruction": {
+    "date": "2026-11-01",
+    "effective_local_time": "11:55 Asia/Taipei",
+    "active_modes": [
+      "normal_daily_boss_including_Saturday",
+      "UI_GuildBoss"
+    ],
+    "new_work_deferred": [
+      "ordinary_Story_legacy_collection_and_heldouts",
+      "legacy_group_rule_expansion",
+      "Rog_dungeon",
+      "GuildInstance_six_contexts"
+    ],
+    "conditional_lineup_analysis_before_all_125_or_972_complete": true,
+    "live_attempt_requires_prediction_fixed_before_Start": true
+  },
+  "cohort_definition": {
+    "normal_SpecialBossLevelInfo_sources": 12,
+    "UI_GuildBossLevelInfo_sources": 2,
+    "focused_source_total": 14,
+    "separate_GuildInstanceLevelInfo_sources": 6,
+    "identity": "manifest SHA256 + resource + node_path + response_kind; numeric ID alone is insufficient",
+    "UI_GuildBoss_not_battle_callback_normal_selector": true
+  },
+  "acceptance": {
+    "focused_inputs_accepted": 0,
+    "focused_inputs_total": 14,
+    "direct_normal": [
+      0,
+      12
+    ],
+    "direct_UI_GuildBoss": [
+      0,
+      2
+    ],
+    "group_rule_promotion": [
+      0,
+      14
+    ],
+    "damage_to_score_formula_status": "Unknown",
+    "damage_to_score_denominator": null,
+    "historical_legacy_direct": [
+      3,
+      972
+    ],
+    "historical_legacy_status": "依使用者指示暫緩；既有接受成果保留，不算失敗",
+    "whole_A_H": [
+      0,
+      8
+    ],
+    "no_gate_increment_from_scope_change": true
+  },
+  "required_focused_inputs": [
+    "final_enemy_Card_and_ordered_skills",
+    "override_priority",
+    "actual_callback_round_limit",
+    "special_Card_and_summons",
+    "player_owned_source_and_loadout_constraints",
+    "RNG_and_initial_conditions"
+  ],
+  "analysis_outputs": [
+    "damage",
+    "points_when_calibrated_else_Unknown",
+    "explicit_assumptions",
+    "unverified_ranges",
+    "source_version"
+  ],
+  "skill_priority": {
+    "owned_snapshot_instances": 338,
+    "owned_birth_skill_slots": 1320,
+    "owned_unique_SkillID": 767,
+    "owned_birth_Prototype_families": 102,
+    "owned_plus_candidate_enemy_families": 111,
+    "birth_is_not_current_full_effective_skills_or_player_legal": true,
+    "shared_flow_target_status_resistance_damage_remain_required": true
+  },
+  "evidence_boundaries": [
+    "XML and UI caches are candidate/source evidence, not active server input closure",
+    "Given-response client reception is distinct from independent source prediction",
+    "Damage is not automatically server points",
+    "All 125 families and 972 legacy levels are not prerequisites for bounded focused analysis"
+  ],
+  "account_constraints": {
+    "no_card_dismantle_or_melt": true,
+    "no_existing_inscription_modify_or_melt": true,
+    "no_real_money": true,
+    "gold_ticket_spending_excluded": true
+  },
+  "new_game_actions": 0,
+  "formal_inventory": [
+    {
+      "file": "models/boss-focus-cohorts-20261101-v1.json",
+      "bytes": 60875,
+      "sha256": "48873ead6bf74eed52df0ec6f6d999a0ad80dd67b9db452451565f97a29d9bc0"
+    },
+    {
+      "file": "models/boss-owned-priority-families-20261101-v1.json",
+      "bytes": 186697,
+      "sha256": "60af4da511d7bfdc909981799f9845b04cd03b6785b7b24600fd67d5bbb766e3"
+    },
+    {
+      "file": "models/boss-focus-canonical-source-aliases-20261101-v1.json",
+      "bytes": 4730,
+      "sha256": "3d6d896c3cd57dab260933a031b814aea0a0ad83a1b3fa6dea65691e2ead9f73"
+    }
+  ],
+  "reported_score_policy_source": {
+    "file": "evidence/live-guild-boss-score-rule-client-reported-20261101.json",
+    "bytes": 1896,
+    "sha256": "6b3445f76e748cf4e582ee2942422449b064c444a16dfef3f709b1bbb10fd068"
+  },
+  "reported_score_policy_scope": "Client/UI reports100damage per1point; full rounding, aggregation, special bonus and server calibration Unknown."
+}

@@ -1,3 +1,4 @@
+# Current Query10 source-only rebind. No result from a prior source epoch is relabelled.
 """Current C9 rebind: unchanged338 source/profile/privacy DATA assertions, new outer binding only."""
 from copy import deepcopy
 from hashlib import sha256
@@ -18,11 +19,11 @@ from sanguo.application_query import ApplicationQuery
 class ProviderTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
-  cls.binding=json.loads((ROOT/'models/observed-player-inputs-bindings-20261101-v4.json').read_bytes())
+  cls.binding=json.loads((ROOT/'models/observed-player-inputs-bindings-20261101-v5.json').read_bytes())
   cls.pack=GameCatalog('evidence/client-resources/game-google-0.43.3/manifest.json',repo_root=ROOT)
   cls.cache=GameCatalog('evidence/client-resources/runtime-cache-google-20261031/manifest.json',repo_root=ROOT)
   cls.provider=ObservedPlayerInputs(ROOT,cls.binding)
-  cls.app=ApplicationQuery(cls.cache,ROOT,'models/observed-player-inputs-bindings-20261101-v4.json')
+  cls.app=ApplicationQuery(cls.cache,ROOT,'models/observed-player-inputs-bindings-20261101-v5.json')
 
  def altered(self):
   obj=object.__new__(ObservedPlayerInputs)
@@ -49,7 +50,7 @@ class ProviderTests(unittest.TestCase):
   current.pop('observed_player_inputs_binding');current.pop('observed_player_inputs_implementation_sources')
   self.assertEqual(current,old)
   self.assertEqual(len(self.app.base.owned['cards']),327)
-  self.assertEqual(len(self.app.base.readable.accepted),9)
+  self.assertEqual(len(self.app.base.readable.accepted),10)
 
  def test_one_shared_registry_and_reviewed_manifest_scoped_facade(self):
   self.assertNotIsInstance(self.app,self.app.base.__class__)

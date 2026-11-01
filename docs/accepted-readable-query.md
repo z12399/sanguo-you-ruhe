@@ -1,3 +1,35 @@
+# 當前Query10已接受（2026-11-01）
+
+正式入口已使用readable-v9／immutable-v10／最外玩家輸入v5，十族為40／55／62／64／95／203／206／207／240／334；兩配置303／305個選定SkillID，聯集306。實際98項正式回歸、兩fresh共16問及13 CLI（10答、3指定拒絕）通過；unit的skip／expected failure為0、unit／fresh的forbidden為0，13CLI是真module且未注入audit。新增95只接受每版22個精確定義，其他115族與29項正式Unknown保持。
+
+95原始1142／3510的hidden_text_fields=True由完整Name／Description原attrs派生，仍嚴格核bool；不把無顯示文字當無效果。fresh只為兩個已在正式manifest中的公開PrivatePolicy檔做完整file／bytes／SHA例外，其他private／outputs／ELF／寫入仍拒。原七次constructor／guard失敗、修正及CLI原oracle缺口保存；沒有重跑已接受native。下文是原作者準備與歷史C7各自的來源時期，待執行句子不代表現在仍未執行。當前狀態見[整合](../evidence/full-model-prototype95-query10-focus-integration-20261101.json)。
+
+---
+
+# Query10：95族查詢來源候選
+
+這是尚未正式提升、尚未執行 query／測試／CLI／fresh 的來源準備稿。95族完整語義接受來自 `f2487ff6…` 獨立12項審核；本稿只把已接受來源接入同一 registry，不新增原生對局、帳號操作或全遊戲驗收。
+
+完整 C9 Domain 前80600 bytes逐位元組保留，既有九族定義與共用 `manifest_readable_query.py`（d3b31b08…）不改。新增 Typed95 原型95；App405e、facade b737、provider9f03、338成本、327持有、取得v8、9個原生子條款與29項正式Unknown都沿原來源。每版95各22列，十族總數為原包303、快取305，真正聯集306，其他115族未完整審核。6300原包是已接受203，快取是未接受93；pack-only6300與cache-only6303／6623／7063分開。
+
+95每列完整保留原始 `id/attributes/children/source/prototype/params/native_binding/hidden_text_fields/execution/priority`，另加內部技能ID與原順序param別名。`execution.uncompiled`仍是原配置模型的獨立軸，沒有把factory或族號當效果接受。1142的flat0保留constructor寫owner flags0x0101的獨立語義，不能當noop。
+
+Typed95只接受兩份完整manifest ref及固定ELF SHA，不讀ELF。spec005保留長status與原004完整subject ref；真正full peer仍指pending004，沒有回標新accepted spec。canonical正式spec／peer與它們的original outputs ref，由graph008中兩端完整typed ref固定，包含file／bytes／SHA；執行時只讀formal canonical，不把歷史locator當runtime依賴。第四份正式來源是不可變v10 ledger。graph本身由binding與程式固定完整ref，沒有自hash循環。
+
+008只將底帳95族的 `spec_status` 改為共用facade既有標準 `accepted_full_scope`；原spec、自身12項評估、native與其他124族不動。這是查詢相容性更正，不是原語義審核失敗；原007長字串、d053與新20d798相容性審核都有各自時期。
+
+主原生來源是10 main與2次整份CP。main34個95窗口／22次add／14次C1；含CP則38／26／18。真346新owner只有後續unqualified exec，不冒稱qualified bonus。原NoMagic人工控制、3355404原setter邊界、1142真正Card21完整技能、003 runtime pin修補、001／002 blockers及root0VM host前置都仍由95 source promotion008保存，本查詢不重做或改寫這些結果。
+
+`source-delta001.public.json`記錄四份現有測試的最小literal rebind。舊C9測試與程式完整UTF8在 `test-source-epochs001.public.json`；immutable-v9以現有formal完整ref保留，不複製1.7MB ledger。新95有18個方法，連同40的18、334的18、203的21與成本23，正式用途共98個方法，全部仍待root exactcopy後執行。舊測試名稱與歷史baseline原封保留，current binding與計數另屬新時期；不能把舊結果當成Query10已通。
+
+新負例涵蓋兩manifest／ELF／未選ID、原004 nonmissing lineage、十二項評估、canonical alias的file／bytes／SHA完整性、原始attrs與param值／順序、metadata對catalog逐值、完整accepted_full_spec矛盾、真registry拒非標準95 family status、舊outer-v4拒新Domain，以及Unknown物件／null。測試使用真ApplicationQuery與CombinedReadableIndex；不製造fakeApp或virtual source接受。
+
+root後續先做95的13個來源exactcopy，再依 `formal-mapping001.public.json` 提升九個程式／binding／test目的地。本篇可作新doc來源，中央說明與current ledger鏡像由root決定。`fresh_formal001.py`與unit guard只準備來源；新fresh每版8問，拒所有outputs／private／ELF／寫入／optional VM／process／network。其自身Python程式碼由host啟動載入後才裝audit，不把載入腳本當讀取ignored資料。CLI與輸出拒絕仍須root獨占實跑，應保留stdout、stderr、原exit與失敗，不自動重試。
+
+本稿沒有宣稱完整C、A–H、server、實服、玩家合法性或其他115族完成；沒有修改formal、mutable底帳、中央文件或Git。來源QA只做讀檔／hash／JSON／AST及既有GameCatalog的資料回查，不import候選程式，也沒有跑98個測試。
+
+---
+
 # 歷史C7：七族與精確來源查詢
 
 目前九族來源與使用入口見[統一查詢](evidence-query.md)。本頁保留C7時期的來源／測試；舊outer-v2不適用目前完整Domain指紋。

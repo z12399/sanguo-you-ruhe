@@ -1,5 +1,9 @@
 # 資料來源索引
 
+本批[95完整規格／Query10／焦點整合](../evidence/full-model-prototype95-query10-focus-integration-20261101.json)接受C10／125與303／305精確SkillID；原10main＋2CP沿用，98正式回歸、16 fresh及13 CLI為新實際整合驗證。14來源盤點與338出生技能索引可攜保存，焦點輸入接受仍0／14。軍團邪神每100傷害1分只有[client/UI來源](../evidence/live-guild-boss-score-rule-client-reported-20261101.json)，server積分校準未完成；正式data／Verified計數不升格。
+
+2026-11-01最新使用者範圍：魔王與UI軍團邪神為主線；一般Story／legacy及地牢新工作暫緩。來源分類為12 SpecialBoss＋2 GuildBoss，另6 GuildInstance分開，焦點輸入接受0／14；分類不等於實戰校準。V6活動包**2888元寶為使用者提供的確認**，先前4888已更正。見[有效範圍](../models/active-boss-research-scope-20261101-v1.json)及[取得研究範圍v2](../models/acquisition-research-scope-20261101-v2.json)，歷史來源與量化快照保持各自時期。
+
 取得日期：2026-10-31（Asia/Taipei）。來源按批次保存在 `data/sources/`，支持的欄位斷言在 `data/claims/`；下表為初始公開調查來源，後續快照批次列於文末。
 
 初始調查9個來源、10項Reported資訊；加入新將、地牢、客戶端快照、國際服UI與普通戰報及魔王批次後，總計129個來源、226項欄位斷言（196 Reported、30 Unknown），另有29項Unknown規則與6項戰鬥觀測（2份完整普通劇情、1份完整魔王正式挑戰、3份部分試打）。來源被收錄不代表文中每一項資訊已驗證；官方商店、包內描述與實戰結算證據分開處理。

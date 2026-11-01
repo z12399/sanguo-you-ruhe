@@ -1,0 +1,48 @@
+{
+  "kind": "GuildBoss_score_rule_client_reported_not_server_calibrated",
+  "at_utc": "2026-11-01T04:09:59.615491+00:00",
+  "platform": "Google international Android 0.43.3/102",
+  "source_date": "2026-11-01",
+  "source_classification": "已確認的client原文與UI同義說明；server結算機制仍待驗證",
+  "XML_source": {
+    "file": "evidence/client-resources/boss-google-0.43.3/assets/config/GuildBossLevelInfo.xml",
+    "bytes": 4552,
+    "sha256": "ff249a6094849f2caa064804b84c8ade26d01249a97d9be4a2340623f9d37a22"
+  },
+  "XML_node": {
+    "tag": "SpecialLevel",
+    "attributes": {
+      "maxfight": "10",
+      "name": "军团邪神活动",
+      "type": "guildboss",
+      "starttime": "0",
+      "endtime": "166",
+      "eventdesc": "每轮军团成员有10次挑战机会，每对邪神造成100点伤害获得1分。根据军团所有成员积分总和计算排名，按名次对军团全体成员发放奖励！",
+      "weekdesc": "每天23点结算奖励！"
+    }
+  },
+  "UI_observation": {
+    "at_utc": "2026-11-01T04:08:33.843195+00:00",
+    "entry": "軍團邪神／比賽規則",
+    "page_title": "本輪獎勵",
+    "private_identifying_media_published": false,
+    "transcribed_rule": "每輪軍團成員有10次挑戰機會，每對邪神造成100點傷害獲得1分。根據軍團所有成員積分總和計算排名，按名次對軍團全體成員發放獎勵。"
+  },
+  "client_reported": {
+    "damage_per_point": 100,
+    "attempts_per_round": 10,
+    "guild_rank_basis": "all_members_total_points"
+  },
+  "server_verified": false,
+  "score_formula_status": "Unknown",
+  "unknowns": [
+    "取整位置與方向",
+    "逐擊或整場聚合",
+    "過量傷害與HP下限",
+    "治療／回復／自傷是否抵扣",
+    "effectParam與特殊卡加成及順序",
+    "實際傷害與UI/server積分同場對照"
+  ],
+  "new_Start": 0,
+  "new_native": 0
+}
