@@ -1,0 +1,72 @@
+{
+  "kind": "root_before_execution_conditional_causal_predictions_not_success_threshold",
+  "plan": {
+    "file": "models/hp-engine-startup4-native-plan-20261101-v1.json",
+    "bytes": 47944,
+    "sha256": "b9b70e3a5b452fe237fba7014b8042b0d00897af8d1772da921b084037cea9d4"
+  },
+  "inputs": {
+    "file": "models/hp-engine-startup4-native-inputs-20261101-v1.json",
+    "bytes": 52899,
+    "sha256": "106a598be49207ba295a5149fc8c5d808dd1f7709d5d183e1eecd6c2afe35797"
+  },
+  "readiness": {
+    "file": "evidence/hp-engine-startup4-prerun-independent-readiness-20261101.json",
+    "bytes": 85176,
+    "sha256": "5449dab1e216f2dd37d509347a4bc734fb441cd6603c9877a6659f42f3675240"
+  },
+  "one_main_plus_whole_CP": 2,
+  "order": [
+    "card48",
+    "card69",
+    "card47",
+    "card260"
+  ],
+  "cost75": true,
+  "birth_slots": 21,
+  "original_speed_expected": [
+    4,
+    3,
+    3,
+    3
+  ],
+  "all_three_runtime_preflight_raw_before_assert": true,
+  "preserve": "complete Card14, original gear/development/all skills/first tape0/enemy592/BP/Special/time/response/Auto/max80",
+  "control": "reuse saved original three-owned-tape0; no new control or tail permutation run",
+  "causal_clauses": [
+    "a12 requires actual friendly state2 Card12; deck/hand/name/faction alone insufficient",
+    "415 requires counter>1 and highest other currentHP above owner, currentAT>-1; donor need not12 and HP not spent",
+    "415 request=min(highest eligible donor HP,signed32(ownerHPBase*5)); hpChangeTo own current/max, base unchanged; success counter0",
+    "411 pre-damage C=FCVTZS(f32(.2)*f32(H)); A=min1000,FCVTZS(f32(.2)*f32(C)); recipients max2 exclude owner",
+    "344 zero latch may reset all original counters19999 and phase0, latch1 then next entry clears without recursive reset",
+    "possible second415 only if all original gates still hold; no activation or early death valid",
+    "C250 percent pool divided by actual execution n including owner/fullHP; new field member may dilute",
+    "2054 active heal/170 and3394 hpMaxChange are separate from250; no need to fit heal to physical drain"
+  ],
+  "conditional_numeric_examples": [
+    {
+      "HP": 6830,
+      "C": 1366,
+      "A": 273
+    },
+    {
+      "HP": 7520,
+      "C": 1504,
+      "A": 300
+    }
+  ],
+  "conditional_examples_are_not_battle_state_forecasts": true,
+  "timing": "if uninterrupted, fifth own draw phase may share field12/111; ordinary active/death/control may delay/prevent",
+  "unknowns": {
+    "activation": null,
+    "closed_cycle": null,
+    "survival": null,
+    "gross_main_boss_damage": null,
+    "damage_gain": null,
+    "server_points": null,
+    "player_server_legality": null
+  },
+  "accounting": "mainBoss/add/wall separate, nested receiveDamage/divine not added, HP growth/reset separated from gross; native requests/returns/HP stores/net fields separate",
+  "no_live_game_or_challenge_use": true,
+  "no_output_retuning_or_retry": true
+}
