@@ -1,0 +1,179 @@
+{
+  "kind": "Small_safe_H1_epoch4_main_wholeCP_independent_actual001",
+  "decision": "NEW_FIXED_BATCH_TWO_ENDS_FULL_SEMANTIC_REPLAY_ACCEPTED_WITHIN_OFFLINE_SCOPE",
+  "new_batch": {
+    "main_ends": 1,
+    "whole_started_CP_ends": 1,
+    "total": 2,
+    "retry": 0,
+    "worker": "worker005",
+    "oracle": "oracles004",
+    "source_pins": 209
+  },
+  "historical_failed_batch": {
+    "main_ends": 1,
+    "CP_ends": 0,
+    "accepted": false
+  },
+  "ends": [
+    {
+      "end": "main",
+      "microsteps": 456,
+      "new_events": 1026,
+      "curve_points": 14,
+      "journal_records": 458,
+      "API_pairs": 219,
+      "skill_pairs": 264,
+      "original_four_observer_counts": {
+        "effects": 187,
+        "skill_names": 82,
+        "damage": 81,
+        "strategy": 6
+      },
+      "combined_observations": 1396,
+      "native_terminal_turn": 24,
+      "UI_round": 12,
+      "terminal_RNG_position": 131,
+      "source_oracle_counts": {
+        "415_HP_writes": 2,
+        "411_budgets": 3,
+        "344_counter_resets": 1,
+        "drain_requests": 17,
+        "drain_groups": 4,
+        "411_recipient_requests": 4
+      }
+    },
+    {
+      "end": "wholeCP",
+      "microsteps": 456,
+      "new_events": 1026,
+      "curve_points": 14,
+      "journal_records": 458,
+      "API_pairs": 219,
+      "skill_pairs": 264,
+      "original_four_observer_counts": {
+        "effects": 187,
+        "skill_names": 82,
+        "damage": 81,
+        "strategy": 6
+      },
+      "combined_observations": 1396,
+      "native_terminal_turn": 24,
+      "UI_round": 12,
+      "terminal_RNG_position": 131,
+      "source_oracle_counts": {
+        "415_HP_writes": 2,
+        "411_budgets": 3,
+        "344_counter_resets": 1,
+        "drain_requests": 17,
+        "drain_groups": 4,
+        "411_recipient_requests": 4
+      }
+    }
+  ],
+  "accounting": [
+    {
+      "end": "main",
+      "original_boss_lowlevel_applied": 15717,
+      "original_boss_currentHP_income": 1400,
+      "original_boss_net": 14317,
+      "boss_ledger_residual": 0,
+      "boss_lowpair_count": 12,
+      "by_UI": {
+        "7": 2272,
+        "8": 1120,
+        "9": 2500,
+        "10": 3715,
+        "11": 4243,
+        "12": 1867
+      },
+      "supplier_HP_ledger": {
+        "initial": 5000,
+        "copy_income": 4876,
+        "paid": 4608,
+        "external": 6674,
+        "terminal": -1406
+      },
+      "supplier_death_UI": 6,
+      "first_fruit2054_UI": 7,
+      "supplier_receiveHeal_pairs": 0,
+      "finite_same_UI_reentry": true,
+      "stable_loop_confirmed": false,
+      "server_score": null
+    },
+    {
+      "end": "wholeCP",
+      "original_boss_lowlevel_applied": 15717,
+      "original_boss_currentHP_income": 1400,
+      "original_boss_net": 14317,
+      "boss_ledger_residual": 0,
+      "boss_lowpair_count": 12,
+      "by_UI": {
+        "7": 2272,
+        "8": 1120,
+        "9": 2500,
+        "10": 3715,
+        "11": 4243,
+        "12": 1867
+      },
+      "supplier_HP_ledger": {
+        "initial": 5000,
+        "copy_income": 4876,
+        "paid": 4608,
+        "external": 6674,
+        "terminal": -1406
+      },
+      "supplier_death_UI": 6,
+      "first_fruit2054_UI": 7,
+      "supplier_receiveHeal_pairs": 0,
+      "finite_same_UI_reentry": true,
+      "stable_loop_confirmed": false,
+      "server_score": null
+    }
+  ],
+  "CP_all_semantic_equal": true,
+  "prior_main_semantic_diff_paths": [
+    "/new_observer/case_deadline"
+  ],
+  "only_cross_batch_exclusion": "/new_observer/case_deadline",
+  "withinCP_deadline_equal": true,
+  "timing_receipt": {
+    "root_outer_seconds": 39.53100000001723,
+    "summary_samples": {
+      "batch_seconds_sampled_before_summary_encoding": 38.60899999999674,
+      "child_including_cold_config_seconds": 38.21899999998277,
+      "shared_cold_configuration_seconds": 34.42200000002049
+    },
+    "case_samples": {
+      "case_seconds_sampled_before_final_result_encoding": 3.6089999999967404,
+      "batch_seconds_sampled_before_final_result_encoding": 38.46799999999348
+    },
+    "root_batch_end_sample": 39.14000000001397
+  },
+  "source_tailcall": {
+    "count": 1,
+    "frame_entry": 38,
+    "reset_entry": 39,
+    "reset_return": 40,
+    "all4_counters": [
+      19999,
+      19999,
+      19999,
+      19999
+    ],
+    "original_direct_caller_still_unknown": true,
+    "LR_unchanged": true,
+    "source_supported_same_owner_exact_exec_restored_LR": true
+  },
+  "limits": [
+    "本新批次共2ends=main1+whole-startedCP1，通過全語義重播；歷史run001仍failed main1/CP0，不回標接受。",
+    "本次是已揭露資料的同輸入重建與驗證器回歸，不是未知對局的預測能力測試或新配隊搜尋。",
+    "跨run語義只排除new_observer.case_deadline一處；withinCP包含此期限常數全部逐值相同。時間樣本分域記錄，不要求跨批receipt或時間相同。",
+    "root外層39.531秒；cold34.422、child38.219、case樣本均為各自明示測量界線，樣本在最終編碼前，非硬實時磁碟整次上限證明。",
+    "刊登先於執行的證據是root保存的GitHub/Git回讀收據及精確授權；本獨立審核不自行連網或操作Git。",
+    "D15717、當前/上限HP收入1400與淨14317為固定原王592實例的分層觀測；未當作實服個人gross或積分公式。",
+    "UI5一次複製回補再祭舞成立；供血者UI6死亡、UI7才有2054，沒有heal回到供血者，指定跨輪回饋閉環未接通；不宣稱永動、收益隔離或全域最佳。",
+    "完整原14欄/21槽、原技能效果、tape0/順序/裝備/Auto/敵方保持；合法性、伺服端等價、完整遊戲機制規格及積分校準沒有升格。",
+    "本審核0VM/0CP新執行、0UI/ADB/私檔/Git/原始或正式檔寫入；只讀保存輸出與純Python後處理。"
+  ]
+}

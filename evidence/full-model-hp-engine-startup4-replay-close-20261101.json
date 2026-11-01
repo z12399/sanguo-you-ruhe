@@ -1,0 +1,117 @@
+{
+  "kind": "root_final_HP_same_input_replay_adoption_and_user_requested_line_stop",
+  "model": {
+    "file": "models/hp-engine-startup4-replayed-observations-20261101-v1.json",
+    "bytes": 5807,
+    "sha256": "bb4aa13dfb8167090e0901b9a0907060f89fc9c49a9a3930ebf58a681fbb7916"
+  },
+  "independent_review": {
+    "file": "evidence/hp-engine-startup4-replay-independent-review-20261101.json",
+    "bytes": 455602,
+    "sha256": "ded7566bdaee09956414476d0d6979fdd778cea7b974c80599d621c1d24b03a5"
+  },
+  "sourcearchive": {
+    "file": "evidence/hp-engine-startup4-replay-sourcearchive-20261101.json.gz",
+    "bytes": 58259,
+    "sha256": "a62d888c0d8f1e641ab3e9a8764656ce8704e732c7fe9ebe65a97fb38e0fc9b8"
+  },
+  "decoded_archive_bytes": 603797,
+  "decoded_archive_sha256": "4489f87b3bca2415682a20644a7fd6ed62ca638aa9d49c04ae472d0c9701985a",
+  "full_UTF8_epochs": 25,
+  "raw_aliases": {
+    "file": "evidence/hp-engine-startup4-replay-raw-aliases-20261101.json",
+    "bytes": 3527,
+    "sha256": "1101f83e12dc79d3a0cb2a483f51b9d06aca34309b7c55bd6ad07d542b0fba99"
+  },
+  "current_main_ends": 1,
+  "current_CP_ends": 1,
+  "prior_failed_main_ends": 1,
+  "prior_failed_CP_ends": 0,
+  "original_failure_not_relabelled": true,
+  "full_within_CP_semantic_equal": true,
+  "cross_prior_semantic_only_deadline_diff": true,
+  "root_actual_source_oracle": {
+    "status": "source_event_constraints_passed",
+    "counts": {
+      "415_HP_writes": 2,
+      "411_budgets": 3,
+      "344_counter_resets": 1,
+      "drain_requests": 17,
+      "drain_groups": 4,
+      "411_recipient_requests": 4
+    },
+    "first_observed_a12_field_gate": {
+      "event_id": 21,
+      "turn_internal": 9,
+      "ui_round": 5
+    },
+    "outside_registered_engine_drain_SkillIDs_not_numerically_validated": [],
+    "source_tailcall_resolution": [
+      {
+        "api_entry_id": 39,
+        "status": "source_supported_exact_C344_exec_tailcall",
+        "active_exec_entry_id": 38,
+        "active_frame_ids": [
+          38
+        ],
+        "checks": {
+          "exact_reset_API": true,
+          "only_one_active_skill_frame": true,
+          "exact_exec_method": true,
+          "exact_prototype344": true,
+          "same_nonnull_owner_target": true,
+          "same_nonnull_restored_LR": true,
+          "original_direct_caller_unresolved": true,
+          "same_unique_original_skill_now_latched1": true
+        },
+        "failed_checks": [],
+        "original_direct_caller_resolution": {
+          "caller_method": null,
+          "prototype": null,
+          "skill_id": null,
+          "reason": "exact_method_not_resolved; outer stack is context only"
+        },
+        "original_api_caller_lr": "0x109d77d0",
+        "original_exec_caller_lr": "0x109d77d0",
+        "owner_instance": "0x20d04a40",
+        "target_instance": "0x20d04a40",
+        "source": {
+          "exec_VA": "0xa04df4",
+          "exec_bytes": 280,
+          "unique_reset_tail_B": "0xa04f08",
+          "function_sha256": "846308781eca83814056ad0e27067be2cc0e87bcc1cb73e5c9b95ddc05c4b100"
+        },
+        "api_return_id": 40,
+        "all_original_after_counters": [
+          19999,
+          19999,
+          19999,
+          19999
+        ]
+      }
+    ],
+    "reset_attribution_scope": "Only fixed C344 exec unique restored-LR/same-owner tailcall; any unmatched reset is explicitly unsupported, not a no-op.",
+    "loop_started": null,
+    "stable_loop": null,
+    "survival_improved": null,
+    "boss_damage_improved": null,
+    "early_death_or_no_415_activation_is_valid_observed_outcome": true,
+    "server_score": null,
+    "kind": "post_raw_conditional_oracle_no_retuning"
+  },
+  "main_lowlevel_damage": 15717,
+  "HP_growth": 1400,
+  "net_HP_reduction": 14317,
+  "UI_end": 12,
+  "stable_cycle": false,
+  "server_score": null,
+  "measured_root_outer_seconds": 39.531,
+  "measured_shared_cold_configuration_seconds": 34.422,
+  "no_single_end_timing_claim": true,
+  "user_scope_change": "2026-11-01 15:35: stop HP line after this close; prioritize today1101Guild offline modeling, no game login or real challenge",
+  "next_HP_epoch_authorized": false,
+  "new_game_actions": 0,
+  "full_C_families": 10,
+  "focus_input_acceptance": 0,
+  "full_A_H_passed": 0
+}
