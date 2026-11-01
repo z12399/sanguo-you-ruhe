@@ -278,3 +278,7 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 ## 使用者取得範圍及卡魂目標（2026-11-01）
 
 使用者直接確認「寶庫＝幻境寶庫」，要求比較一般450／勢力500／V6活動2888並排除金券支出；[研究範圍層](../models/acquisition-research-scope-20261101-v1.json)標明使用者提供與原cached證據。普通／兩勢力同40魂、V6另14且零交集，134個有序row與268份分版模板沿v8 exact；整卡相對普通差25／21、相對勢力四卡／反向29另列於[來源](../evidence/saturday-card-soul-relative-source-20261101.json)。沒有由raw float推概率、由魂數推整卡／滿星或由VIP池推真金獨占；本批0新遊戲／native／query。
+
+## Story3／4預註冊source與原UI循環（2026-11-01）
+
+[完整sourcearchive](../evidence/native-story34-prestart-source-archive-20261101.json)、[manifest](../evidence/native-story34-prestart-manifest-20261101.json)、[prereg](../evidence/native-story34-prestart-prereg-20261101.json)及[獨立readiness](../evidence/native-story34-prestart-readiness-20261101.json)固定兩新Story3／4、原XML/訓練hypothesis/外生白名單與rawfirst／整CP／firstTrue邊界。root正式拷貝的rule／期待為exact副本，不冒新執行；當頁Story3的報價與staleReplay基線另存。未Start、未VM、未加逐關／群／G，詳細範圍見[採集規範](native-story34-source-plan.md)。

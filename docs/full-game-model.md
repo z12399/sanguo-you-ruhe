@@ -389,3 +389,7 @@ boss／mode0／20、群推廣0、接受群0／25、server軸0、C7／125、G與A
 ### 2026-11-01 使用者取得範圍與卡魂：B／H來源定義收斂，整體0／8不變
 
 使用者直接確認寶庫即幻境寶庫，取消另尋獨立入口；[卡包與卡魂](saturday-card-souls.md)將指定免費來源（幻境＋勢力）、一般450對照、勢力500十連及V6活動2888分列，金券排除本次支出但歷史非獨占證不刪。一般／勢力同40魂，V6另14魂且無交集；整卡相對普通差25／21、相對勢力差四／反向29另列。卡魂不是整卡／滿星，未填server概率、合成需求或10個未比較目標強度；原四卡條件評級、量化v8與目前Query8來源不改。新研究範圍層尚未綁查詢，沒有新遊戲／native／query／購買。C8／125、B逐關1／972／boss0／20／群0及G、A–H0／8均不增加。
+
+### 2026-11-01 Story3／4規範事前發布：B保留採集準備，主分子保持1／972
+
+[人公將軍／地公將軍](native-story34-source-plan.md)固定新3／4 ordinal0及完整雙manifest期待；發布獨立source rule與原firstTrue循環／180秒含CP守門。16pure與真正readiness通，未開新Start／實際VM。root只讀Story3當頁3AP／10次及context0/3/0/2，舊Replay仍Story2；Story4 cost／opaque仍Unknown。各自須新manifest發布全文回讀先於單Start，保producerheldout與舊UI曝光之別。兩case不可推成472群通過，原B1／972、boss0／20／群0、C8／125、G與A–H0／8保持。

@@ -1,0 +1,2854 @@
+{
+  "kind": "frozen_two_new_Story3_4_conditional_source_expectations",
+  "status": "PRE_COLLECTION_HYPOTHESES_NOT_OBSERVED_TARGET_RESPONSES",
+  "old_rule_and_0_1_2_expectation_refs": [
+    {
+      "file": "src/sanguo/story_pilot_rule.py",
+      "bytes": 11014,
+      "sha256": "f3da6a6f077d99c9742693e198be6199b543490f56ef22b56de37ab35f9bb95a"
+    },
+    {
+      "file": "models/story-pilot-heldout-expectations-20261101-v1.json",
+      "bytes": 222927,
+      "sha256": "310645f57106624b4a36ba82d4a138ad43fb4709df6e108f9e23cf479328d185"
+    }
+  ],
+  "new_rule": {
+    "file": "outputs/B-story34-heldout-preparation-20261101/story34_rule001.py",
+    "bytes": 11551,
+    "sha256": "6bc4aedbd59f34d313b8ef065195dc01534d458e85eaff6bfacf97d059c2d0d4"
+  },
+  "source_plan": {
+    "file": "outputs/B-next-cohort-plan-20261101/two-heldout-plan001.public.json",
+    "bytes": 14656,
+    "sha256": "c1f56b6a733d6aae7236e7d86f7e9005b5a7710c8521bbe0d3f72c4878318121"
+  },
+  "source_definition": {
+    "file": "outputs/B-next-cohort-plan-20261101/Story3-4-source-definition001.public.json",
+    "bytes": 97194,
+    "sha256": "af15bc9d299b61507a6d0d7397937e1e4abefa37264202e0cf2f4f4c2668f0a8"
+  },
+  "profiles": {
+    "packaged_0433": {
+      "3": {
+        "kind": "Story3_4_source_rule_prediction",
+        "snapshot": "packaged_0433",
+        "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+        "selector": {
+          "route": 0,
+          "StoryID": 3,
+          "DifficultyOrdinal": 0,
+          "opaque_u16_external_condition": 2
+        },
+        "source_identity": {
+          "story_id": 3,
+          "difficulty_index": 0,
+          "encounter_id": "encounter:LevelInfo:/Levels[1]/Story[4]/Difficulty[1]/Battle[1]",
+          "source": {
+            "member": "assets/config/LevelInfo.xml",
+            "node_path": "/Levels[1]/Story[4]/Difficulty[1]/Battle[1]"
+          },
+          "nodes": {
+            "story": {
+              "member": "assets/config/LevelInfo.xml",
+              "node_path": "/Levels[1]/Story[4]",
+              "position": {
+                "start_byte": 4520,
+                "start_tag_end_byte": 4632,
+                "line_1based": 114,
+                "column_0based": 1,
+                "end_byte_exclusive": 5221,
+                "fragment_sha256": "0be28d05b81b08017320356e579128fb9c0b9fd6906c14ed91affeb04c94fb74"
+              }
+            },
+            "difficulty": {
+              "member": "assets/config/LevelInfo.xml",
+              "node_path": "/Levels[1]/Story[4]/Difficulty[1]",
+              "position": {
+                "start_byte": 4654,
+                "start_tag_end_byte": 4736,
+                "line_1based": 116,
+                "column_0based": 2,
+                "end_byte_exclusive": 4993,
+                "fragment_sha256": "0fc0ae8274545a811330c824ee5c3840fb3b2027738d947bff512e8a28b74ea7"
+              }
+            },
+            "battle": {
+              "member": "assets/config/LevelInfo.xml",
+              "node_path": "/Levels[1]/Story[4]/Difficulty[1]/Battle[1]",
+              "position": {
+                "start_byte": 4741,
+                "start_tag_end_byte": 4749,
+                "line_1based": 117,
+                "column_0based": 3,
+                "end_byte_exclusive": 4845,
+                "fragment_sha256": "26ee094d5ac4fcfcaca5441ad27bbe4c3c762dbb501c851ee282ab20276debb1"
+              }
+            }
+          },
+          "raw": {
+            "root_attributes": {
+              "battletrade": "0",
+              "campaigntrade": "0"
+            },
+            "story_attributes": {
+              "id": "3",
+              "preid": "2",
+              "mode": "0",
+              "name": "人公将军",
+              "desc": "",
+              "warning": "通过开启",
+              "x": "540",
+              "y": "395",
+              "chance": "10"
+            },
+            "difficulty": {
+              "tag": "Difficulty",
+              "attributes": {
+                "value": "1",
+                "desc": "",
+                "ap": "3",
+                "name": "张梁",
+                "icon": "213",
+                "level": "3",
+                "HP": "1900"
+              },
+              "children": [
+                {
+                  "tag": "Battle",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "Card",
+                      "attributes": {
+                        "id": "213",
+                        "star": "1",
+                        "level": "1"
+                      }
+                    },
+                    {
+                      "tag": "Card",
+                      "attributes": {
+                        "id": "280",
+                        "star": "1",
+                        "level": "1"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "tag": "SpecialInfo",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "Dialog",
+                      "attributes": {
+                        "id": "20003"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "tag": "Reward",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "Card",
+                      "attributes": {
+                        "id": "300",
+                        "level": "1",
+                        "star": "1"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "battle": {
+              "tag": "Battle",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "Card",
+                  "attributes": {
+                    "id": "213",
+                    "star": "1",
+                    "level": "1"
+                  }
+                },
+                {
+                  "tag": "Card",
+                  "attributes": {
+                    "id": "280",
+                    "star": "1",
+                    "level": "1"
+                  }
+                }
+              ]
+            }
+          },
+          "kind": "ordinary_request_context_source_identity",
+          "status": "identity_bound_only",
+          "request_context": {
+            "route": 0,
+            "story_id": 3,
+            "difficulty_index": 0,
+            "opaque_u16": 2
+          },
+          "provenance": {
+            "snapshot": "packaged_0433",
+            "manifest": {
+              "path": "evidence/client-resources/game-google-0.43.3/manifest.json",
+              "bytes": 19777,
+              "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+            },
+            "original_xml": {
+              "member": "assets/config/LevelInfo.xml",
+              "path": "evidence/client-resources/game-google-0.43.3/assets/config/LevelInfo.xml",
+              "bytes": 500820,
+              "sha256": "d65875d92139d286201dc2b753cf1def068852108d4c55b9617d711a97c6fe8a"
+            },
+            "scope": {
+              "platform": "android",
+              "package": "org.longs.cardgame.google",
+              "release": "0.43.3",
+              "version_code": "102",
+              "server": null,
+              "hot_update_included": false
+            },
+            "game_catalog_source_sha256": "f735306c5804f2f34438b2a918fdd9c98ccac4e34a9eb9e63b05db230b6f3019",
+            "ordinary_context_source_sha256": "8de7a4272472a883c6d583386c625fcf741de6e15da34f59ace62c1ffcec4cd2",
+            "native_semantic_evidence": {
+              "path": "evidence/native-legacy-encounter-producer-static-0433-20261031.json",
+              "bytes": 43155,
+              "sha256": "a35268364b7ea1e2a2f6fdf0aef6344877fb89888b30075ad3d98e0d6735116e",
+              "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+            },
+            "source_capture": "verified original bytes captured at constructor; bind is not a live-file freshness check"
+          },
+          "runtime_cards_generated": false,
+          "execution_ready": false,
+          "server_producer_verified": false,
+          "unknowns": [
+            "request+20 semantic meaning",
+            "request/response same-session association",
+            "server or other actual XML-to-Card producer",
+            "runtime rune and other full Card fields",
+            "Card construction random-return sequence",
+            "authoritative response RNG tape/seed",
+            "mode/account legality and current server applicability"
+          ]
+        },
+        "primary_NPC_cards": [
+          {
+            "id": 213,
+            "level": 1,
+            "stars": 1,
+            "raw_Card_prediction_excluding_UID": {
+              "id": 213,
+              "level": 1,
+              "stars": 1,
+              "exp": 0,
+              "bless": 0,
+              "lucky": 0,
+              "evolve": 0,
+              "inscription": 0,
+              "rune": 0,
+              "skin": 0,
+              "locked": 0,
+              "attack": 175.0,
+              "hp": 755.0
+            },
+            "raw_float32_bits": {
+              "attack": "00002f43",
+              "hp": "00c03c44"
+            },
+            "UID": {
+              "role": "preserved_observed_external_identity",
+              "predicted_value": null,
+              "zero_is_not_replaced_with_positive_alias": true
+            },
+            "normal_false_pre_entry_birth_candidate": {
+              "attack": 175,
+              "attack_base": 175,
+              "hp": 755,
+              "hp_base": 755,
+              "max_hp": 755,
+              "remaining_wait": 3,
+              "faction": 3,
+              "evolve": 0
+            },
+            "input_star_skill_IDs": [
+              46,
+              690,
+              182
+            ],
+            "ordered_effective_skill_candidate": [
+              {
+                "id": 46,
+                "Prototype": 250,
+                "priority": 0,
+                "attributes": {
+                  "ID": "46",
+                  "Name": "吸血1",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时吸取{cg color='253237012'}40%{/cg}伤害值恢复生命",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "吸血",
+                  "Prototype": "250"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param3",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 690,
+                "Prototype": 43,
+                "priority": 0,
+                "attributes": {
+                  "ID": "690",
+                  "Name": "狂热1",
+                  "Description": "[ {cg color='167053247'}将缘-主动{/cg} ]己方{cg color='108233255'}张角、张宝{/cg}在场时触发，自身每回合攻击力增加{cg color='253237012'}200{/cg}点",
+                  "Summon": "",
+                  "Condition": "a28,a121",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "狂热",
+                  "Prototype": "43"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "200"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  },
+                  {
+                    "tag": "param3",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  },
+                  {
+                    "tag": "param4",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  },
+                  {
+                    "tag": "param5",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 182,
+                "Prototype": 270,
+                "priority": 0,
+                "attributes": {
+                  "ID": "182",
+                  "Name": "横扫1",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时{cg color='253237012'}20%{/cg}几率对其左右的武将也造成伤害",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "横扫",
+                  "Prototype": "270"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "20"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "CardConfig": {
+                "member": "assets/config/CardBaseInfo.xml",
+                "node_path": "/CardRoot[1]/Card[196]"
+              },
+              "Card_attrs": {
+                "ID": "213",
+                "picID": "",
+                "SpineId": "",
+                "Name": "张梁",
+                "shili": "3",
+                "Prefession": "2",
+                "Female": "",
+                "Rare": "2",
+                "maxstar": "3",
+                "AT": "175",
+                "HP": "755",
+                "APL": "6",
+                "HPL": "55",
+                "Pre": "3",
+                "cost": "8",
+                "exp": "3000",
+                "growexp": "3",
+                "gold": "1500",
+                "type": "0",
+                "desc": "张角三弟，四肢发达头脑简单，同样被试验电的不轻。现任张叫兽网瘾学校保安队长，专门殴打想要逃跑的学生。"
+              },
+              "skill_group": {
+                "mode": "base_star_group",
+                "group": "Skills_1",
+                "source": {
+                  "member": "assets/config/CardBaseInfo.xml",
+                  "node_path": "/CardRoot[1]/Card[196]"
+                }
+              },
+              "sort_evidence": "evidence/native-skill-order-0433-20261031.json"
+            },
+            "status": "XML_config_source_candidate_with_training_zero_defaults_not_native_execution",
+            "not_claimed": [
+              "server default recovered",
+              "NPC player level/ownership legality",
+              "field-entry auras or phase0 live effective state",
+              "live effective skills observed"
+            ]
+          },
+          {
+            "id": 280,
+            "level": 1,
+            "stars": 1,
+            "raw_Card_prediction_excluding_UID": {
+              "id": 280,
+              "level": 1,
+              "stars": 1,
+              "exp": 0,
+              "bless": 0,
+              "lucky": 0,
+              "evolve": 0,
+              "inscription": 0,
+              "rune": 0,
+              "skin": 0,
+              "locked": 0,
+              "attack": 70.0,
+              "hp": 390.0
+            },
+            "raw_float32_bits": {
+              "attack": "00008c42",
+              "hp": "0000c343"
+            },
+            "UID": {
+              "role": "preserved_observed_external_identity",
+              "predicted_value": null,
+              "zero_is_not_replaced_with_positive_alias": true
+            },
+            "normal_false_pre_entry_birth_candidate": {
+              "attack": 70,
+              "attack_base": 70,
+              "hp": 390,
+              "hp_base": 390,
+              "max_hp": 390,
+              "remaining_wait": 2,
+              "faction": 0,
+              "evolve": 0
+            },
+            "input_star_skill_IDs": [
+              737,
+              66,
+              437
+            ],
+            "ordered_effective_skill_candidate": [
+              {
+                "id": 737,
+                "Prototype": 4,
+                "priority": 0,
+                "attributes": {
+                  "ID": "737",
+                  "Name": "冲锋1",
+                  "Description": "[ {cg color='073213012'}降临{/cg} ]上场时对正对敌人造成{cg color='253237012'}100{/cg}点法术伤害，并{cg color='253237012'}40%{/cg}几率昏迷1回合",
+                  "Summon": "1",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "冲锋",
+                  "Prototype": "4"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  },
+                  {
+                    "tag": "param3",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  },
+                  {
+                    "tag": "param4",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param5",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 66,
+                "Prototype": 208,
+                "priority": 0,
+                "attributes": {
+                  "ID": "66",
+                  "Name": "愤怒1",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]受到物理和法术伤害时增加{cg color='253237012'}30{/cg}点攻击",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "愤怒",
+                  "Prototype": "208"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "30"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 437,
+                "Prototype": 204,
+                "priority": 100,
+                "attributes": {
+                  "ID": "437",
+                  "Name": "反击1",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]被物理攻击时{cg color='253237012'}75%{/cg}几率反击敌人，造成{cg color='253237012'}40%{/cg}自身攻击真实伤害（昏迷和缴械时无法触发）",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "反击",
+                  "Prototype": "204"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "75"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param3",
+                    "attributes": {
+                      "Value": "2"
+                    }
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "CardConfig": {
+                "member": "assets/config/CardBaseInfo.xml",
+                "node_path": "/CardRoot[1]/Card[216]"
+              },
+              "Card_attrs": {
+                "ID": "280",
+                "picID": "",
+                "SpineId": "",
+                "Name": "骑兵",
+                "shili": "0",
+                "Prefession": "2",
+                "Female": "",
+                "Rare": "0",
+                "maxstar": "1",
+                "AT": "70",
+                "HP": "390",
+                "APL": "5",
+                "HPL": "32",
+                "Pre": "2",
+                "cost": "2",
+                "exp": "300",
+                "growexp": "5",
+                "gold": "150",
+                "type": "0",
+                "desc": "原是城管队员，以殴打到处乱摆摊的黄巾屌丝为使命，遭曝光下岗后被曹土豪收编，作为战斗第一波炮灰使用。"
+              },
+              "skill_group": {
+                "mode": "base_star_group",
+                "group": "Skills_1",
+                "source": {
+                  "member": "assets/config/CardBaseInfo.xml",
+                  "node_path": "/CardRoot[1]/Card[216]"
+                }
+              },
+              "sort_evidence": "evidence/native-skill-order-0433-20261031.json"
+            },
+            "status": "XML_config_source_candidate_with_training_zero_defaults_not_native_execution",
+            "not_claimed": [
+              "server default recovered",
+              "NPC player level/ownership legality",
+              "field-entry auras or phase0 live effective state",
+              "live effective skills observed"
+            ]
+          }
+        ],
+        "enemy_BP_predicted_mechanism_fields": {
+          "level": 3,
+          "icon": 213,
+          "wall_HP": 1900,
+          "strategy_round_gate": 7,
+          "strategy": {
+            "id": 0,
+            "level": 0,
+            "exp": 0,
+            "locked": 0
+          }
+        },
+        "gate_hypothesis_source": {
+          "BattleField_attributes": {
+            "bfid": "0",
+            "prebfid": "-1",
+            "name": "天下大乱",
+            "x": "300",
+            "y": "300",
+            "BackGround": "1",
+            "AI": "7"
+          },
+          "rule": "unique StoryID BattleId membership -> parent AI",
+          "status": "source_informed_training_hypothesis_not_native_server_mapping"
+        },
+        "special_info": {
+          "dialog_id": 20003,
+          "extra_cards": [],
+          "victory_conditions": []
+        },
+        "initializer": {
+          "tuple": [
+            -1,
+            -1,
+            -1
+          ],
+          "stats_bool_both_sides": false,
+          "max_native_turns": 80,
+          "status": "original successful ordinary callback/ctor source; no arbitrary XML HP-to-tuple"
+        },
+        "legacy_live_observer_semantic_aliases": {
+          "BattleCard.blessing1": "inscription: original Card+24 -> BattleCard+54",
+          "BattleCard.blessing2": "rune: original Card+28 -> BattleCard+58",
+          "not_the_same_as": [
+            "Card14.bless",
+            "Card14.lucky"
+          ],
+          "original_public_observer_field_names_and_bytes_not_changed": true
+        },
+        "field_roles": {
+          "XML_direct": [
+            "primary ID/count/order/level/stars",
+            "BP level/icon/HP",
+            "Dialog/ordered ExtraCard sixfields"
+          ],
+          "training_learned_hypotheses": [
+            "absent NPC exp/bless/lucky/evolve/inscription/rune/skin/locked ->0",
+            "absent strategy -> id/level/exp/locked0",
+            "AI -> gate mapping"
+          ],
+          "native_client_source_candidates": [
+            "config birth base/growth",
+            "ordered base star skills/priority",
+            "ordinary tuple -1/false",
+            "normal ctor max80"
+          ],
+          "external_observed_not_predicted": [
+            "player BP/Card14/strategy and commands",
+            "UID relations/zeros",
+            "actual RNG tape/position",
+            "opaqueBP+60 and identity fields",
+            "raw Card+3a",
+            "DateTime8short",
+            "unknown request opaque meaning"
+          ],
+          "blocked_until_specific_native_or_live_evidence": [
+            "extra field-entry/aura-affected phase0 state",
+            "live complete effective skill vector/faction",
+            "full scope default/server formula generalization"
+          ]
+        },
+        "phase0_effective_state_prediction": null,
+        "training_fit_is_not_prospective_acceptance": true,
+        "B_or_G_counts_increased": false
+      },
+      "4": {
+        "kind": "Story3_4_source_rule_prediction",
+        "snapshot": "packaged_0433",
+        "manifest_sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149",
+        "selector": {
+          "route": 0,
+          "StoryID": 4,
+          "DifficultyOrdinal": 0,
+          "opaque_u16_external_condition": 2
+        },
+        "source_identity": {
+          "story_id": 4,
+          "difficulty_index": 0,
+          "encounter_id": "encounter:LevelInfo:/Levels[1]/Story[5]/Difficulty[1]/Battle[1]",
+          "source": {
+            "member": "assets/config/LevelInfo.xml",
+            "node_path": "/Levels[1]/Story[5]/Difficulty[1]/Battle[1]"
+          },
+          "nodes": {
+            "story": {
+              "member": "assets/config/LevelInfo.xml",
+              "node_path": "/Levels[1]/Story[5]",
+              "position": {
+                "start_byte": 5224,
+                "start_tag_end_byte": 5336,
+                "line_1based": 137,
+                "column_0based": 1,
+                "end_byte_exclusive": 5958,
+                "fragment_sha256": "621b6be61783e8a67785d5c584c532e6c6af95c019ca2a61f885b2bb1d4af07b"
+              }
+            },
+            "difficulty": {
+              "member": "assets/config/LevelInfo.xml",
+              "node_path": "/Levels[1]/Story[5]/Difficulty[1]",
+              "position": {
+                "start_byte": 5358,
+                "start_tag_end_byte": 5440,
+                "line_1based": 139,
+                "column_0based": 2,
+                "end_byte_exclusive": 5734,
+                "fragment_sha256": "99784c95e93ed1413fd6dd80f131e8758ebd12e4e664b0dcb3aad6d484f884ba"
+              }
+            },
+            "battle": {
+              "member": "assets/config/LevelInfo.xml",
+              "node_path": "/Levels[1]/Story[5]/Difficulty[1]/Battle[1]",
+              "position": {
+                "start_byte": 5445,
+                "start_tag_end_byte": 5453,
+                "line_1based": 140,
+                "column_0based": 3,
+                "end_byte_exclusive": 5549,
+                "fragment_sha256": "493f9d007a4507d0a44a255e4d39cb5004e3965d1eae3fbcc3e9c089d31bc5b9"
+              }
+            }
+          },
+          "raw": {
+            "root_attributes": {
+              "battletrade": "0",
+              "campaigntrade": "0"
+            },
+            "story_attributes": {
+              "id": "4",
+              "preid": "3",
+              "mode": "0",
+              "name": "地公将军",
+              "desc": "",
+              "warning": "通过开启",
+              "x": "405",
+              "y": "510",
+              "chance": "10"
+            },
+            "difficulty": {
+              "tag": "Difficulty",
+              "attributes": {
+                "value": "1",
+                "desc": "",
+                "ap": "3",
+                "name": "张宝",
+                "icon": "121",
+                "level": "3",
+                "HP": "1900"
+              },
+              "children": [
+                {
+                  "tag": "Battle",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "Card",
+                      "attributes": {
+                        "id": "283",
+                        "star": "1",
+                        "level": "1"
+                      }
+                    },
+                    {
+                      "tag": "Card",
+                      "attributes": {
+                        "id": "121",
+                        "star": "1",
+                        "level": "1"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "tag": "SpecialInfo",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "Dialog",
+                      "attributes": {
+                        "id": "20004"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "tag": "Reward",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "CardPiece",
+                      "attributes": {
+                        "id": "121",
+                        "value": "1"
+                      }
+                    },
+                    {
+                      "tag": "Card",
+                      "attributes": {
+                        "id": "300",
+                        "level": "1",
+                        "star": "1"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "battle": {
+              "tag": "Battle",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "Card",
+                  "attributes": {
+                    "id": "283",
+                    "star": "1",
+                    "level": "1"
+                  }
+                },
+                {
+                  "tag": "Card",
+                  "attributes": {
+                    "id": "121",
+                    "star": "1",
+                    "level": "1"
+                  }
+                }
+              ]
+            }
+          },
+          "kind": "ordinary_request_context_source_identity",
+          "status": "identity_bound_only",
+          "request_context": {
+            "route": 0,
+            "story_id": 4,
+            "difficulty_index": 0,
+            "opaque_u16": 2
+          },
+          "provenance": {
+            "snapshot": "packaged_0433",
+            "manifest": {
+              "path": "evidence/client-resources/game-google-0.43.3/manifest.json",
+              "bytes": 19777,
+              "sha256": "dabf62aba1d18d846e2fd044f6201a155f238201ec3d21fca8132def3032b149"
+            },
+            "original_xml": {
+              "member": "assets/config/LevelInfo.xml",
+              "path": "evidence/client-resources/game-google-0.43.3/assets/config/LevelInfo.xml",
+              "bytes": 500820,
+              "sha256": "d65875d92139d286201dc2b753cf1def068852108d4c55b9617d711a97c6fe8a"
+            },
+            "scope": {
+              "platform": "android",
+              "package": "org.longs.cardgame.google",
+              "release": "0.43.3",
+              "version_code": "102",
+              "server": null,
+              "hot_update_included": false
+            },
+            "game_catalog_source_sha256": "f735306c5804f2f34438b2a918fdd9c98ccac4e34a9eb9e63b05db230b6f3019",
+            "ordinary_context_source_sha256": "8de7a4272472a883c6d583386c625fcf741de6e15da34f59ace62c1ffcec4cd2",
+            "native_semantic_evidence": {
+              "path": "evidence/native-legacy-encounter-producer-static-0433-20261031.json",
+              "bytes": 43155,
+              "sha256": "a35268364b7ea1e2a2f6fdf0aef6344877fb89888b30075ad3d98e0d6735116e",
+              "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+            },
+            "source_capture": "verified original bytes captured at constructor; bind is not a live-file freshness check"
+          },
+          "runtime_cards_generated": false,
+          "execution_ready": false,
+          "server_producer_verified": false,
+          "unknowns": [
+            "request+20 semantic meaning",
+            "request/response same-session association",
+            "server or other actual XML-to-Card producer",
+            "runtime rune and other full Card fields",
+            "Card construction random-return sequence",
+            "authoritative response RNG tape/seed",
+            "mode/account legality and current server applicability"
+          ]
+        },
+        "primary_NPC_cards": [
+          {
+            "id": 283,
+            "level": 1,
+            "stars": 1,
+            "raw_Card_prediction_excluding_UID": {
+              "id": 283,
+              "level": 1,
+              "stars": 1,
+              "exp": 0,
+              "bless": 0,
+              "lucky": 0,
+              "evolve": 0,
+              "inscription": 0,
+              "rune": 0,
+              "skin": 0,
+              "locked": 0,
+              "attack": 50.0,
+              "hp": 220.0
+            },
+            "raw_float32_bits": {
+              "attack": "00004842",
+              "hp": "00005c43"
+            },
+            "UID": {
+              "role": "preserved_observed_external_identity",
+              "predicted_value": null,
+              "zero_is_not_replaced_with_positive_alias": true
+            },
+            "normal_false_pre_entry_birth_candidate": {
+              "attack": 50,
+              "attack_base": 50,
+              "hp": 220,
+              "hp_base": 220,
+              "max_hp": 220,
+              "remaining_wait": 1,
+              "faction": 3,
+              "evolve": 0
+            },
+            "input_star_skill_IDs": [
+              504,
+              722,
+              36
+            ],
+            "ordered_effective_skill_candidate": [
+              {
+                "id": 36,
+                "Prototype": 231,
+                "priority": -100,
+                "attributes": {
+                  "ID": "36",
+                  "Name": "看破1",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]自身{cg color='253237012'}30%{/cg}几率躲避法术",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "看破",
+                  "Prototype": "231"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "30"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 504,
+                "Prototype": 252,
+                "priority": 0,
+                "attributes": {
+                  "ID": "504",
+                  "Name": "勇气1",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时增加{cg color='253237012'}50{/cg}点攻击",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "勇气",
+                  "Prototype": "252"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "50"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 722,
+                "Prototype": 342,
+                "priority": 0,
+                "attributes": {
+                  "ID": "722",
+                  "Name": "炮灰",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]在场时代替城墙承受伤害，并使伤害降低30%",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "炮灰",
+                  "Prototype": "342"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "30"
+                    }
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "CardConfig": {
+                "member": "assets/config/CardBaseInfo.xml",
+                "node_path": "/CardRoot[1]/Card[219]"
+              },
+              "Card_attrs": {
+                "ID": "283",
+                "picID": "",
+                "SpineId": "",
+                "Name": "黄巾兵",
+                "shili": "3",
+                "Prefession": "2",
+                "Female": "",
+                "Rare": "0",
+                "maxstar": "1",
+                "AT": "50",
+                "HP": "220",
+                "APL": "4",
+                "HPL": "28",
+                "Pre": "1",
+                "cost": "2",
+                "exp": "300",
+                "growexp": "5",
+                "gold": "150",
+                "type": "0",
+                "desc": "从小不爱学习，长期逗留网吧，崇拜古惑仔和杀马特，长大后如愿以偿的成为了其中一员，经常进看守所捡肥皂。"
+              },
+              "skill_group": {
+                "mode": "base_star_group",
+                "group": "Skills_1",
+                "source": {
+                  "member": "assets/config/CardBaseInfo.xml",
+                  "node_path": "/CardRoot[1]/Card[219]"
+                }
+              },
+              "sort_evidence": "evidence/native-skill-order-0433-20261031.json"
+            },
+            "status": "XML_config_source_candidate_with_training_zero_defaults_not_native_execution",
+            "not_claimed": [
+              "server default recovered",
+              "NPC player level/ownership legality",
+              "field-entry auras or phase0 live effective state",
+              "live effective skills observed"
+            ]
+          },
+          {
+            "id": 121,
+            "level": 1,
+            "stars": 1,
+            "raw_Card_prediction_excluding_UID": {
+              "id": 121,
+              "level": 1,
+              "stars": 1,
+              "exp": 0,
+              "bless": 0,
+              "lucky": 0,
+              "evolve": 0,
+              "inscription": 0,
+              "rune": 0,
+              "skin": 0,
+              "locked": 0,
+              "attack": 150.0,
+              "hp": 770.0
+            },
+            "raw_float32_bits": {
+              "attack": "00001643",
+              "hp": "00804044"
+            },
+            "UID": {
+              "role": "preserved_observed_external_identity",
+              "predicted_value": null,
+              "zero_is_not_replaced_with_positive_alias": true
+            },
+            "normal_false_pre_entry_birth_candidate": {
+              "attack": 150,
+              "attack_base": 150,
+              "hp": 770,
+              "hp_base": 770,
+              "max_hp": 770,
+              "remaining_wait": 2,
+              "faction": 3,
+              "evolve": 0
+            },
+            "input_star_skill_IDs": [
+              575,
+              579,
+              583
+            ],
+            "ordered_effective_skill_candidate": [
+              {
+                "id": 575,
+                "Prototype": 13,
+                "priority": 0,
+                "attributes": {
+                  "ID": "575",
+                  "Name": "毒咒1",
+                  "Description": "[ {cg color='073213012'}主动{/cg} ]使2个敌人中毒，每回合受到{cg color='253237012'}250{/cg}点真实伤害",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "毒咒",
+                  "Prototype": "13"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  },
+                  {
+                    "tag": "param3",
+                    "attributes": {
+                      "Value": "2"
+                    }
+                  },
+                  {
+                    "tag": "param4",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param5",
+                    "attributes": {
+                      "Value": "250"
+                    }
+                  },
+                  {
+                    "tag": "param6",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 579,
+                "Prototype": 51,
+                "priority": 0,
+                "attributes": {
+                  "ID": "579",
+                  "Name": "共生1",
+                  "Description": "[ {cg color='167053247'}将缘-主动{/cg} ]己方{cg color='108233255'}张角、张梁{/cg}在场时触发，恢复全体队员{cg color='253237012'}300+15%攻击{/cg}点生命",
+                  "Summon": "",
+                  "Condition": "a28,a213",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "共生",
+                  "Prototype": "51"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "300"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "15"
+                    }
+                  },
+                  {
+                    "tag": "param3",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 583,
+                "Prototype": 76,
+                "priority": 0,
+                "attributes": {
+                  "ID": "583",
+                  "Name": "诅咒1",
+                  "Description": "[ {cg color='073213012'}主动{/cg} ]投掷1个厄运骰子，使2个敌人降低攻击={cg color='253237012'}10{/cg}*点数（无视豪气）",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "诅咒",
+                  "Prototype": "76"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "10"
+                    }
+                  },
+                  {
+                    "tag": "param3",
+                    "attributes": {
+                      "Value": "2"
+                    }
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "CardConfig": {
+                "member": "assets/config/CardBaseInfo.xml",
+                "node_path": "/CardRoot[1]/Card[163]"
+              },
+              "Card_attrs": {
+                "ID": "121",
+                "picID": "",
+                "SpineId": "",
+                "Name": "张宝",
+                "shili": "3",
+                "Prefession": "2",
+                "Female": "",
+                "Rare": "3",
+                "maxstar": "4",
+                "AT": "150",
+                "HP": "770",
+                "APL": "6",
+                "HPL": "48",
+                "Pre": "2",
+                "cost": "14",
+                "exp": "10000",
+                "growexp": "2",
+                "gold": "5000",
+                "type": "0",
+                "desc": "张角二弟，猥琐的萝莉控。张叫兽第一个电击试验对象，结果用电过度，导致其脑子时常不太清醒。"
+              },
+              "skill_group": {
+                "mode": "base_star_group",
+                "group": "Skills_1",
+                "source": {
+                  "member": "assets/config/CardBaseInfo.xml",
+                  "node_path": "/CardRoot[1]/Card[163]"
+                }
+              },
+              "sort_evidence": "evidence/native-skill-order-0433-20261031.json"
+            },
+            "status": "XML_config_source_candidate_with_training_zero_defaults_not_native_execution",
+            "not_claimed": [
+              "server default recovered",
+              "NPC player level/ownership legality",
+              "field-entry auras or phase0 live effective state",
+              "live effective skills observed"
+            ]
+          }
+        ],
+        "enemy_BP_predicted_mechanism_fields": {
+          "level": 3,
+          "icon": 121,
+          "wall_HP": 1900,
+          "strategy_round_gate": 7,
+          "strategy": {
+            "id": 0,
+            "level": 0,
+            "exp": 0,
+            "locked": 0
+          }
+        },
+        "gate_hypothesis_source": {
+          "BattleField_attributes": {
+            "bfid": "0",
+            "prebfid": "-1",
+            "name": "天下大乱",
+            "x": "300",
+            "y": "300",
+            "BackGround": "1",
+            "AI": "7"
+          },
+          "rule": "unique StoryID BattleId membership -> parent AI",
+          "status": "source_informed_training_hypothesis_not_native_server_mapping"
+        },
+        "special_info": {
+          "dialog_id": 20004,
+          "extra_cards": [],
+          "victory_conditions": []
+        },
+        "initializer": {
+          "tuple": [
+            -1,
+            -1,
+            -1
+          ],
+          "stats_bool_both_sides": false,
+          "max_native_turns": 80,
+          "status": "original successful ordinary callback/ctor source; no arbitrary XML HP-to-tuple"
+        },
+        "legacy_live_observer_semantic_aliases": {
+          "BattleCard.blessing1": "inscription: original Card+24 -> BattleCard+54",
+          "BattleCard.blessing2": "rune: original Card+28 -> BattleCard+58",
+          "not_the_same_as": [
+            "Card14.bless",
+            "Card14.lucky"
+          ],
+          "original_public_observer_field_names_and_bytes_not_changed": true
+        },
+        "field_roles": {
+          "XML_direct": [
+            "primary ID/count/order/level/stars",
+            "BP level/icon/HP",
+            "Dialog/ordered ExtraCard sixfields"
+          ],
+          "training_learned_hypotheses": [
+            "absent NPC exp/bless/lucky/evolve/inscription/rune/skin/locked ->0",
+            "absent strategy -> id/level/exp/locked0",
+            "AI -> gate mapping"
+          ],
+          "native_client_source_candidates": [
+            "config birth base/growth",
+            "ordered base star skills/priority",
+            "ordinary tuple -1/false",
+            "normal ctor max80"
+          ],
+          "external_observed_not_predicted": [
+            "player BP/Card14/strategy and commands",
+            "UID relations/zeros",
+            "actual RNG tape/position",
+            "opaqueBP+60 and identity fields",
+            "raw Card+3a",
+            "DateTime8short",
+            "unknown request opaque meaning"
+          ],
+          "blocked_until_specific_native_or_live_evidence": [
+            "extra field-entry/aura-affected phase0 state",
+            "live complete effective skill vector/faction",
+            "full scope default/server formula generalization"
+          ]
+        },
+        "phase0_effective_state_prediction": null,
+        "training_fit_is_not_prospective_acceptance": true,
+        "B_or_G_counts_increased": false
+      }
+    },
+    "runtime_cache_20261031": {
+      "3": {
+        "kind": "Story3_4_source_rule_prediction",
+        "snapshot": "runtime_cache_20261031",
+        "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+        "selector": {
+          "route": 0,
+          "StoryID": 3,
+          "DifficultyOrdinal": 0,
+          "opaque_u16_external_condition": 2
+        },
+        "source_identity": {
+          "story_id": 3,
+          "difficulty_index": 0,
+          "encounter_id": "encounter:LevelInfo:/Levels[1]/Story[4]/Difficulty[1]/Battle[1]",
+          "source": {
+            "member": "assets/config/LevelInfo.xml",
+            "node_path": "/Levels[1]/Story[4]/Difficulty[1]/Battle[1]"
+          },
+          "nodes": {
+            "story": {
+              "member": "assets/config/LevelInfo.xml",
+              "node_path": "/Levels[1]/Story[4]",
+              "position": {
+                "start_byte": 4520,
+                "start_tag_end_byte": 4632,
+                "line_1based": 114,
+                "column_0based": 1,
+                "end_byte_exclusive": 5221,
+                "fragment_sha256": "0be28d05b81b08017320356e579128fb9c0b9fd6906c14ed91affeb04c94fb74"
+              }
+            },
+            "difficulty": {
+              "member": "assets/config/LevelInfo.xml",
+              "node_path": "/Levels[1]/Story[4]/Difficulty[1]",
+              "position": {
+                "start_byte": 4654,
+                "start_tag_end_byte": 4736,
+                "line_1based": 116,
+                "column_0based": 2,
+                "end_byte_exclusive": 4993,
+                "fragment_sha256": "0fc0ae8274545a811330c824ee5c3840fb3b2027738d947bff512e8a28b74ea7"
+              }
+            },
+            "battle": {
+              "member": "assets/config/LevelInfo.xml",
+              "node_path": "/Levels[1]/Story[4]/Difficulty[1]/Battle[1]",
+              "position": {
+                "start_byte": 4741,
+                "start_tag_end_byte": 4749,
+                "line_1based": 117,
+                "column_0based": 3,
+                "end_byte_exclusive": 4845,
+                "fragment_sha256": "26ee094d5ac4fcfcaca5441ad27bbe4c3c762dbb501c851ee282ab20276debb1"
+              }
+            }
+          },
+          "raw": {
+            "root_attributes": {
+              "battletrade": "0",
+              "campaigntrade": "0"
+            },
+            "story_attributes": {
+              "id": "3",
+              "preid": "2",
+              "mode": "0",
+              "name": "人公将军",
+              "desc": "",
+              "warning": "通过开启",
+              "x": "540",
+              "y": "395",
+              "chance": "10"
+            },
+            "difficulty": {
+              "tag": "Difficulty",
+              "attributes": {
+                "value": "1",
+                "desc": "",
+                "ap": "3",
+                "name": "张梁",
+                "icon": "213",
+                "level": "3",
+                "HP": "1900"
+              },
+              "children": [
+                {
+                  "tag": "Battle",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "Card",
+                      "attributes": {
+                        "id": "213",
+                        "star": "1",
+                        "level": "1"
+                      }
+                    },
+                    {
+                      "tag": "Card",
+                      "attributes": {
+                        "id": "280",
+                        "star": "1",
+                        "level": "1"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "tag": "SpecialInfo",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "Dialog",
+                      "attributes": {
+                        "id": "20003"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "tag": "Reward",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "Card",
+                      "attributes": {
+                        "id": "300",
+                        "level": "1",
+                        "star": "1"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "battle": {
+              "tag": "Battle",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "Card",
+                  "attributes": {
+                    "id": "213",
+                    "star": "1",
+                    "level": "1"
+                  }
+                },
+                {
+                  "tag": "Card",
+                  "attributes": {
+                    "id": "280",
+                    "star": "1",
+                    "level": "1"
+                  }
+                }
+              ]
+            }
+          },
+          "kind": "ordinary_request_context_source_identity",
+          "status": "identity_bound_only",
+          "request_context": {
+            "route": 0,
+            "story_id": 3,
+            "difficulty_index": 0,
+            "opaque_u16": 2
+          },
+          "provenance": {
+            "snapshot": "runtime_cache_20261031",
+            "manifest": {
+              "path": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+              "bytes": 31908,
+              "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+            },
+            "original_xml": {
+              "member": "assets/config/LevelInfo.xml",
+              "path": "evidence/client-resources/runtime-cache-google-20261031/assets/config/LevelInfo.xml",
+              "bytes": 500844,
+              "sha256": "a69fc772b0ad10b3aebef586ba21eefb8d836e90efa1b343ffcdaaf3f63ad8a0"
+            },
+            "scope": {
+              "platform": "android",
+              "package": "org.longs.cardgame.google",
+              "release": "0.43.3.18",
+              "base_release": "0.43.3",
+              "version_code": "102",
+              "server": null,
+              "hot_update_included": true,
+              "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+              "effective_search_path_verified": false,
+              "server_equivalence_verified": false
+            },
+            "game_catalog_source_sha256": "f735306c5804f2f34438b2a918fdd9c98ccac4e34a9eb9e63b05db230b6f3019",
+            "ordinary_context_source_sha256": "8de7a4272472a883c6d583386c625fcf741de6e15da34f59ace62c1ffcec4cd2",
+            "native_semantic_evidence": {
+              "path": "evidence/native-legacy-encounter-producer-static-0433-20261031.json",
+              "bytes": 43155,
+              "sha256": "a35268364b7ea1e2a2f6fdf0aef6344877fb89888b30075ad3d98e0d6735116e",
+              "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+            },
+            "source_capture": "verified original bytes captured at constructor; bind is not a live-file freshness check"
+          },
+          "runtime_cards_generated": false,
+          "execution_ready": false,
+          "server_producer_verified": false,
+          "unknowns": [
+            "request+20 semantic meaning",
+            "request/response same-session association",
+            "server or other actual XML-to-Card producer",
+            "runtime rune and other full Card fields",
+            "Card construction random-return sequence",
+            "authoritative response RNG tape/seed",
+            "mode/account legality and current server applicability"
+          ]
+        },
+        "primary_NPC_cards": [
+          {
+            "id": 213,
+            "level": 1,
+            "stars": 1,
+            "raw_Card_prediction_excluding_UID": {
+              "id": 213,
+              "level": 1,
+              "stars": 1,
+              "exp": 0,
+              "bless": 0,
+              "lucky": 0,
+              "evolve": 0,
+              "inscription": 0,
+              "rune": 0,
+              "skin": 0,
+              "locked": 0,
+              "attack": 175.0,
+              "hp": 755.0
+            },
+            "raw_float32_bits": {
+              "attack": "00002f43",
+              "hp": "00c03c44"
+            },
+            "UID": {
+              "role": "preserved_observed_external_identity",
+              "predicted_value": null,
+              "zero_is_not_replaced_with_positive_alias": true
+            },
+            "normal_false_pre_entry_birth_candidate": {
+              "attack": 175,
+              "attack_base": 175,
+              "hp": 755,
+              "hp_base": 755,
+              "max_hp": 755,
+              "remaining_wait": 3,
+              "faction": 3,
+              "evolve": 0
+            },
+            "input_star_skill_IDs": [
+              46,
+              690,
+              182
+            ],
+            "ordered_effective_skill_candidate": [
+              {
+                "id": 46,
+                "Prototype": 250,
+                "priority": 0,
+                "attributes": {
+                  "ID": "46",
+                  "Name": "吸血1",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时吸取{cg color='253237012'}40%{/cg}伤害值恢复生命",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "吸血",
+                  "Prototype": "250"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param3",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 690,
+                "Prototype": 43,
+                "priority": 0,
+                "attributes": {
+                  "ID": "690",
+                  "Name": "狂热1",
+                  "Description": "[ {cg color='167053247'}将缘-主动{/cg} ]己方{cg color='108233255'}张角、张宝{/cg}在场时触发，自身每回合攻击力增加{cg color='253237012'}200{/cg}点",
+                  "Summon": "",
+                  "Condition": "a28,a121",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "狂热",
+                  "Prototype": "43"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "200"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  },
+                  {
+                    "tag": "param3",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  },
+                  {
+                    "tag": "param4",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  },
+                  {
+                    "tag": "param5",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 182,
+                "Prototype": 270,
+                "priority": 0,
+                "attributes": {
+                  "ID": "182",
+                  "Name": "横扫1",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时{cg color='253237012'}20%{/cg}几率对其左右的武将也造成伤害",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "横扫",
+                  "Prototype": "270"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "20"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "CardConfig": {
+                "member": "assets/config/CardBaseInfo.xml",
+                "node_path": "/CardRoot[1]/Card[198]"
+              },
+              "Card_attrs": {
+                "ID": "213",
+                "picID": "",
+                "SpineId": "",
+                "Name": "张梁",
+                "shili": "3",
+                "Prefession": "2",
+                "Female": "",
+                "Rare": "2",
+                "maxstar": "3",
+                "AT": "175",
+                "HP": "755",
+                "APL": "6",
+                "HPL": "55",
+                "Pre": "3",
+                "cost": "8",
+                "exp": "3000",
+                "growexp": "3",
+                "gold": "1500",
+                "type": "0",
+                "desc": "张角三弟，四肢发达头脑简单，同样被试验电的不轻。现任张叫兽网瘾学校保安队长，专门殴打想要逃跑的学生。"
+              },
+              "skill_group": {
+                "mode": "base_star_group",
+                "group": "Skills_1",
+                "source": {
+                  "member": "assets/config/CardBaseInfo.xml",
+                  "node_path": "/CardRoot[1]/Card[198]"
+                }
+              },
+              "sort_evidence": "evidence/native-skill-order-0433-20261031.json"
+            },
+            "status": "XML_config_source_candidate_with_training_zero_defaults_not_native_execution",
+            "not_claimed": [
+              "server default recovered",
+              "NPC player level/ownership legality",
+              "field-entry auras or phase0 live effective state",
+              "live effective skills observed"
+            ]
+          },
+          {
+            "id": 280,
+            "level": 1,
+            "stars": 1,
+            "raw_Card_prediction_excluding_UID": {
+              "id": 280,
+              "level": 1,
+              "stars": 1,
+              "exp": 0,
+              "bless": 0,
+              "lucky": 0,
+              "evolve": 0,
+              "inscription": 0,
+              "rune": 0,
+              "skin": 0,
+              "locked": 0,
+              "attack": 70.0,
+              "hp": 390.0
+            },
+            "raw_float32_bits": {
+              "attack": "00008c42",
+              "hp": "0000c343"
+            },
+            "UID": {
+              "role": "preserved_observed_external_identity",
+              "predicted_value": null,
+              "zero_is_not_replaced_with_positive_alias": true
+            },
+            "normal_false_pre_entry_birth_candidate": {
+              "attack": 70,
+              "attack_base": 70,
+              "hp": 390,
+              "hp_base": 390,
+              "max_hp": 390,
+              "remaining_wait": 2,
+              "faction": 0,
+              "evolve": 0
+            },
+            "input_star_skill_IDs": [
+              737,
+              66,
+              437
+            ],
+            "ordered_effective_skill_candidate": [
+              {
+                "id": 737,
+                "Prototype": 4,
+                "priority": 0,
+                "attributes": {
+                  "ID": "737",
+                  "Name": "冲锋1",
+                  "Description": "[ {cg color='073213012'}降临{/cg} ]上场时对正对敌人造成{cg color='253237012'}100{/cg}点法术伤害，并{cg color='253237012'}40%{/cg}几率昏迷1回合",
+                  "Summon": "1",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "冲锋",
+                  "Prototype": "4"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  },
+                  {
+                    "tag": "param3",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  },
+                  {
+                    "tag": "param4",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param5",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 66,
+                "Prototype": 208,
+                "priority": 0,
+                "attributes": {
+                  "ID": "66",
+                  "Name": "愤怒1",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]受到物理和法术伤害时增加{cg color='253237012'}30{/cg}点攻击",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "愤怒",
+                  "Prototype": "208"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "30"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 437,
+                "Prototype": 204,
+                "priority": 100,
+                "attributes": {
+                  "ID": "437",
+                  "Name": "反击1",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]被物理攻击时{cg color='253237012'}75%{/cg}几率反击敌人，造成{cg color='253237012'}40%{/cg}自身攻击真实伤害（昏迷和缴械时无法触发）",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "反击",
+                  "Prototype": "204"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "75"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "40"
+                    }
+                  },
+                  {
+                    "tag": "param3",
+                    "attributes": {
+                      "Value": "2"
+                    }
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "CardConfig": {
+                "member": "assets/config/CardBaseInfo.xml",
+                "node_path": "/CardRoot[1]/Card[218]"
+              },
+              "Card_attrs": {
+                "ID": "280",
+                "picID": "",
+                "SpineId": "",
+                "Name": "骑兵",
+                "shili": "0",
+                "Prefession": "2",
+                "Female": "",
+                "Rare": "0",
+                "maxstar": "1",
+                "AT": "70",
+                "HP": "390",
+                "APL": "5",
+                "HPL": "32",
+                "Pre": "2",
+                "cost": "2",
+                "exp": "300",
+                "growexp": "5",
+                "gold": "150",
+                "type": "0",
+                "desc": "原是城管队员，以殴打到处乱摆摊的黄巾屌丝为使命，遭曝光下岗后被曹土豪收编，作为战斗第一波炮灰使用。"
+              },
+              "skill_group": {
+                "mode": "base_star_group",
+                "group": "Skills_1",
+                "source": {
+                  "member": "assets/config/CardBaseInfo.xml",
+                  "node_path": "/CardRoot[1]/Card[218]"
+                }
+              },
+              "sort_evidence": "evidence/native-skill-order-0433-20261031.json"
+            },
+            "status": "XML_config_source_candidate_with_training_zero_defaults_not_native_execution",
+            "not_claimed": [
+              "server default recovered",
+              "NPC player level/ownership legality",
+              "field-entry auras or phase0 live effective state",
+              "live effective skills observed"
+            ]
+          }
+        ],
+        "enemy_BP_predicted_mechanism_fields": {
+          "level": 3,
+          "icon": 213,
+          "wall_HP": 1900,
+          "strategy_round_gate": 7,
+          "strategy": {
+            "id": 0,
+            "level": 0,
+            "exp": 0,
+            "locked": 0
+          }
+        },
+        "gate_hypothesis_source": {
+          "BattleField_attributes": {
+            "bfid": "0",
+            "prebfid": "-1",
+            "name": "天下大乱",
+            "x": "300",
+            "y": "300",
+            "BackGround": "1",
+            "AI": "7"
+          },
+          "rule": "unique StoryID BattleId membership -> parent AI",
+          "status": "source_informed_training_hypothesis_not_native_server_mapping"
+        },
+        "special_info": {
+          "dialog_id": 20003,
+          "extra_cards": [],
+          "victory_conditions": []
+        },
+        "initializer": {
+          "tuple": [
+            -1,
+            -1,
+            -1
+          ],
+          "stats_bool_both_sides": false,
+          "max_native_turns": 80,
+          "status": "original successful ordinary callback/ctor source; no arbitrary XML HP-to-tuple"
+        },
+        "legacy_live_observer_semantic_aliases": {
+          "BattleCard.blessing1": "inscription: original Card+24 -> BattleCard+54",
+          "BattleCard.blessing2": "rune: original Card+28 -> BattleCard+58",
+          "not_the_same_as": [
+            "Card14.bless",
+            "Card14.lucky"
+          ],
+          "original_public_observer_field_names_and_bytes_not_changed": true
+        },
+        "field_roles": {
+          "XML_direct": [
+            "primary ID/count/order/level/stars",
+            "BP level/icon/HP",
+            "Dialog/ordered ExtraCard sixfields"
+          ],
+          "training_learned_hypotheses": [
+            "absent NPC exp/bless/lucky/evolve/inscription/rune/skin/locked ->0",
+            "absent strategy -> id/level/exp/locked0",
+            "AI -> gate mapping"
+          ],
+          "native_client_source_candidates": [
+            "config birth base/growth",
+            "ordered base star skills/priority",
+            "ordinary tuple -1/false",
+            "normal ctor max80"
+          ],
+          "external_observed_not_predicted": [
+            "player BP/Card14/strategy and commands",
+            "UID relations/zeros",
+            "actual RNG tape/position",
+            "opaqueBP+60 and identity fields",
+            "raw Card+3a",
+            "DateTime8short",
+            "unknown request opaque meaning"
+          ],
+          "blocked_until_specific_native_or_live_evidence": [
+            "extra field-entry/aura-affected phase0 state",
+            "live complete effective skill vector/faction",
+            "full scope default/server formula generalization"
+          ]
+        },
+        "phase0_effective_state_prediction": null,
+        "training_fit_is_not_prospective_acceptance": true,
+        "B_or_G_counts_increased": false
+      },
+      "4": {
+        "kind": "Story3_4_source_rule_prediction",
+        "snapshot": "runtime_cache_20261031",
+        "manifest_sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+        "selector": {
+          "route": 0,
+          "StoryID": 4,
+          "DifficultyOrdinal": 0,
+          "opaque_u16_external_condition": 2
+        },
+        "source_identity": {
+          "story_id": 4,
+          "difficulty_index": 0,
+          "encounter_id": "encounter:LevelInfo:/Levels[1]/Story[5]/Difficulty[1]/Battle[1]",
+          "source": {
+            "member": "assets/config/LevelInfo.xml",
+            "node_path": "/Levels[1]/Story[5]/Difficulty[1]/Battle[1]"
+          },
+          "nodes": {
+            "story": {
+              "member": "assets/config/LevelInfo.xml",
+              "node_path": "/Levels[1]/Story[5]",
+              "position": {
+                "start_byte": 5224,
+                "start_tag_end_byte": 5336,
+                "line_1based": 137,
+                "column_0based": 1,
+                "end_byte_exclusive": 5958,
+                "fragment_sha256": "621b6be61783e8a67785d5c584c532e6c6af95c019ca2a61f885b2bb1d4af07b"
+              }
+            },
+            "difficulty": {
+              "member": "assets/config/LevelInfo.xml",
+              "node_path": "/Levels[1]/Story[5]/Difficulty[1]",
+              "position": {
+                "start_byte": 5358,
+                "start_tag_end_byte": 5440,
+                "line_1based": 139,
+                "column_0based": 2,
+                "end_byte_exclusive": 5734,
+                "fragment_sha256": "99784c95e93ed1413fd6dd80f131e8758ebd12e4e664b0dcb3aad6d484f884ba"
+              }
+            },
+            "battle": {
+              "member": "assets/config/LevelInfo.xml",
+              "node_path": "/Levels[1]/Story[5]/Difficulty[1]/Battle[1]",
+              "position": {
+                "start_byte": 5445,
+                "start_tag_end_byte": 5453,
+                "line_1based": 140,
+                "column_0based": 3,
+                "end_byte_exclusive": 5549,
+                "fragment_sha256": "493f9d007a4507d0a44a255e4d39cb5004e3965d1eae3fbcc3e9c089d31bc5b9"
+              }
+            }
+          },
+          "raw": {
+            "root_attributes": {
+              "battletrade": "0",
+              "campaigntrade": "0"
+            },
+            "story_attributes": {
+              "id": "4",
+              "preid": "3",
+              "mode": "0",
+              "name": "地公将军",
+              "desc": "",
+              "warning": "通过开启",
+              "x": "405",
+              "y": "510",
+              "chance": "10"
+            },
+            "difficulty": {
+              "tag": "Difficulty",
+              "attributes": {
+                "value": "1",
+                "desc": "",
+                "ap": "3",
+                "name": "张宝",
+                "icon": "121",
+                "level": "3",
+                "HP": "1900"
+              },
+              "children": [
+                {
+                  "tag": "Battle",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "Card",
+                      "attributes": {
+                        "id": "283",
+                        "star": "1",
+                        "level": "1"
+                      }
+                    },
+                    {
+                      "tag": "Card",
+                      "attributes": {
+                        "id": "121",
+                        "star": "1",
+                        "level": "1"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "tag": "SpecialInfo",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "Dialog",
+                      "attributes": {
+                        "id": "20004"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "tag": "Reward",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "CardPiece",
+                      "attributes": {
+                        "id": "121",
+                        "value": "1"
+                      }
+                    },
+                    {
+                      "tag": "Card",
+                      "attributes": {
+                        "id": "300",
+                        "level": "1",
+                        "star": "1"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "battle": {
+              "tag": "Battle",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "Card",
+                  "attributes": {
+                    "id": "283",
+                    "star": "1",
+                    "level": "1"
+                  }
+                },
+                {
+                  "tag": "Card",
+                  "attributes": {
+                    "id": "121",
+                    "star": "1",
+                    "level": "1"
+                  }
+                }
+              ]
+            }
+          },
+          "kind": "ordinary_request_context_source_identity",
+          "status": "identity_bound_only",
+          "request_context": {
+            "route": 0,
+            "story_id": 4,
+            "difficulty_index": 0,
+            "opaque_u16": 2
+          },
+          "provenance": {
+            "snapshot": "runtime_cache_20261031",
+            "manifest": {
+              "path": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+              "bytes": 31908,
+              "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+            },
+            "original_xml": {
+              "member": "assets/config/LevelInfo.xml",
+              "path": "evidence/client-resources/runtime-cache-google-20261031/assets/config/LevelInfo.xml",
+              "bytes": 500844,
+              "sha256": "a69fc772b0ad10b3aebef586ba21eefb8d836e90efa1b343ffcdaaf3f63ad8a0"
+            },
+            "scope": {
+              "platform": "android",
+              "package": "org.longs.cardgame.google",
+              "release": "0.43.3.18",
+              "base_release": "0.43.3",
+              "version_code": "102",
+              "server": null,
+              "hot_update_included": true,
+              "release_label_basis": "prior observed login UI, not a version label embedded in these XML files",
+              "effective_search_path_verified": false,
+              "server_equivalence_verified": false
+            },
+            "game_catalog_source_sha256": "f735306c5804f2f34438b2a918fdd9c98ccac4e34a9eb9e63b05db230b6f3019",
+            "ordinary_context_source_sha256": "8de7a4272472a883c6d583386c625fcf741de6e15da34f59ace62c1ffcec4cd2",
+            "native_semantic_evidence": {
+              "path": "evidence/native-legacy-encounter-producer-static-0433-20261031.json",
+              "bytes": 43155,
+              "sha256": "a35268364b7ea1e2a2f6fdf0aef6344877fb89888b30075ad3d98e0d6735116e",
+              "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+            },
+            "source_capture": "verified original bytes captured at constructor; bind is not a live-file freshness check"
+          },
+          "runtime_cards_generated": false,
+          "execution_ready": false,
+          "server_producer_verified": false,
+          "unknowns": [
+            "request+20 semantic meaning",
+            "request/response same-session association",
+            "server or other actual XML-to-Card producer",
+            "runtime rune and other full Card fields",
+            "Card construction random-return sequence",
+            "authoritative response RNG tape/seed",
+            "mode/account legality and current server applicability"
+          ]
+        },
+        "primary_NPC_cards": [
+          {
+            "id": 283,
+            "level": 1,
+            "stars": 1,
+            "raw_Card_prediction_excluding_UID": {
+              "id": 283,
+              "level": 1,
+              "stars": 1,
+              "exp": 0,
+              "bless": 0,
+              "lucky": 0,
+              "evolve": 0,
+              "inscription": 0,
+              "rune": 0,
+              "skin": 0,
+              "locked": 0,
+              "attack": 50.0,
+              "hp": 220.0
+            },
+            "raw_float32_bits": {
+              "attack": "00004842",
+              "hp": "00005c43"
+            },
+            "UID": {
+              "role": "preserved_observed_external_identity",
+              "predicted_value": null,
+              "zero_is_not_replaced_with_positive_alias": true
+            },
+            "normal_false_pre_entry_birth_candidate": {
+              "attack": 50,
+              "attack_base": 50,
+              "hp": 220,
+              "hp_base": 220,
+              "max_hp": 220,
+              "remaining_wait": 1,
+              "faction": 3,
+              "evolve": 0
+            },
+            "input_star_skill_IDs": [
+              504,
+              722,
+              36
+            ],
+            "ordered_effective_skill_candidate": [
+              {
+                "id": 36,
+                "Prototype": 231,
+                "priority": -100,
+                "attributes": {
+                  "ID": "36",
+                  "Name": "看破1",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]自身{cg color='253237012'}30%{/cg}几率躲避法术",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "看破",
+                  "Prototype": "231"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "30"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 504,
+                "Prototype": 252,
+                "priority": 0,
+                "attributes": {
+                  "ID": "504",
+                  "Name": "勇气1",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时增加{cg color='253237012'}50{/cg}点攻击",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "勇气",
+                  "Prototype": "252"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "50"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 722,
+                "Prototype": 342,
+                "priority": 0,
+                "attributes": {
+                  "ID": "722",
+                  "Name": "炮灰",
+                  "Description": "[ {cg color='108233255'}被动{/cg} ]在场时代替城墙承受伤害，并使伤害降低30%",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "炮灰",
+                  "Prototype": "342"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "30"
+                    }
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "CardConfig": {
+                "member": "assets/config/CardBaseInfo.xml",
+                "node_path": "/CardRoot[1]/Card[221]"
+              },
+              "Card_attrs": {
+                "ID": "283",
+                "picID": "",
+                "SpineId": "",
+                "Name": "黄巾兵",
+                "shili": "3",
+                "Prefession": "2",
+                "Female": "",
+                "Rare": "0",
+                "maxstar": "1",
+                "AT": "50",
+                "HP": "220",
+                "APL": "4",
+                "HPL": "28",
+                "Pre": "1",
+                "cost": "2",
+                "exp": "300",
+                "growexp": "5",
+                "gold": "150",
+                "type": "0",
+                "desc": "从小不爱学习，长期逗留网吧，崇拜古惑仔和杀马特，长大后如愿以偿的成为了其中一员，经常进看守所捡肥皂。"
+              },
+              "skill_group": {
+                "mode": "base_star_group",
+                "group": "Skills_1",
+                "source": {
+                  "member": "assets/config/CardBaseInfo.xml",
+                  "node_path": "/CardRoot[1]/Card[221]"
+                }
+              },
+              "sort_evidence": "evidence/native-skill-order-0433-20261031.json"
+            },
+            "status": "XML_config_source_candidate_with_training_zero_defaults_not_native_execution",
+            "not_claimed": [
+              "server default recovered",
+              "NPC player level/ownership legality",
+              "field-entry auras or phase0 live effective state",
+              "live effective skills observed"
+            ]
+          },
+          {
+            "id": 121,
+            "level": 1,
+            "stars": 1,
+            "raw_Card_prediction_excluding_UID": {
+              "id": 121,
+              "level": 1,
+              "stars": 1,
+              "exp": 0,
+              "bless": 0,
+              "lucky": 0,
+              "evolve": 0,
+              "inscription": 0,
+              "rune": 0,
+              "skin": 0,
+              "locked": 0,
+              "attack": 150.0,
+              "hp": 770.0
+            },
+            "raw_float32_bits": {
+              "attack": "00001643",
+              "hp": "00804044"
+            },
+            "UID": {
+              "role": "preserved_observed_external_identity",
+              "predicted_value": null,
+              "zero_is_not_replaced_with_positive_alias": true
+            },
+            "normal_false_pre_entry_birth_candidate": {
+              "attack": 150,
+              "attack_base": 150,
+              "hp": 770,
+              "hp_base": 770,
+              "max_hp": 770,
+              "remaining_wait": 2,
+              "faction": 3,
+              "evolve": 0
+            },
+            "input_star_skill_IDs": [
+              575,
+              579,
+              583
+            ],
+            "ordered_effective_skill_candidate": [
+              {
+                "id": 575,
+                "Prototype": 13,
+                "priority": 0,
+                "attributes": {
+                  "ID": "575",
+                  "Name": "毒咒1",
+                  "Description": "[ {cg color='073213012'}主动{/cg} ]使2个敌人中毒，每回合受到{cg color='253237012'}250{/cg}点真实伤害",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "毒咒",
+                  "Prototype": "13"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "0"
+                    }
+                  },
+                  {
+                    "tag": "param3",
+                    "attributes": {
+                      "Value": "2"
+                    }
+                  },
+                  {
+                    "tag": "param4",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param5",
+                    "attributes": {
+                      "Value": "250"
+                    }
+                  },
+                  {
+                    "tag": "param6",
+                    "attributes": {
+                      "Value": "1"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 579,
+                "Prototype": 51,
+                "priority": 0,
+                "attributes": {
+                  "ID": "579",
+                  "Name": "共生1",
+                  "Description": "[ {cg color='167053247'}将缘-主动{/cg} ]己方{cg color='108233255'}张角、张梁{/cg}在场时触发，恢复全体队员{cg color='253237012'}300+15%攻击{/cg}点生命",
+                  "Summon": "",
+                  "Condition": "a28,a213",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "共生",
+                  "Prototype": "51"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "300"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "15"
+                    }
+                  },
+                  {
+                    "tag": "param3",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 583,
+                "Prototype": 76,
+                "priority": 0,
+                "attributes": {
+                  "ID": "583",
+                  "Name": "诅咒1",
+                  "Description": "[ {cg color='073213012'}主动{/cg} ]投掷1个厄运骰子，使2个敌人降低攻击={cg color='253237012'}10{/cg}*点数（无视豪气）",
+                  "Summon": "",
+                  "Condition": "",
+                  "ConditionStar": "",
+                  "Effect": "",
+                  "EffectA": "",
+                  "NE": "诅咒",
+                  "Prototype": "76"
+                },
+                "ordered_children": [
+                  {
+                    "tag": "param1",
+                    "attributes": {
+                      "Value": "100"
+                    }
+                  },
+                  {
+                    "tag": "param2",
+                    "attributes": {
+                      "Value": "10"
+                    }
+                  },
+                  {
+                    "tag": "param3",
+                    "attributes": {
+                      "Value": "2"
+                    }
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "CardConfig": {
+                "member": "assets/config/CardBaseInfo.xml",
+                "node_path": "/CardRoot[1]/Card[165]"
+              },
+              "Card_attrs": {
+                "ID": "121",
+                "picID": "",
+                "SpineId": "",
+                "Name": "张宝",
+                "shili": "3",
+                "Prefession": "2",
+                "Female": "",
+                "Rare": "3",
+                "maxstar": "4",
+                "AT": "150",
+                "HP": "770",
+                "APL": "6",
+                "HPL": "48",
+                "Pre": "2",
+                "cost": "14",
+                "exp": "10000",
+                "growexp": "2",
+                "gold": "5000",
+                "type": "0",
+                "desc": "张角二弟，猥琐的萝莉控。张叫兽第一个电击试验对象，结果用电过度，导致其脑子时常不太清醒。"
+              },
+              "skill_group": {
+                "mode": "base_star_group",
+                "group": "Skills_1",
+                "source": {
+                  "member": "assets/config/CardBaseInfo.xml",
+                  "node_path": "/CardRoot[1]/Card[165]"
+                }
+              },
+              "sort_evidence": "evidence/native-skill-order-0433-20261031.json"
+            },
+            "status": "XML_config_source_candidate_with_training_zero_defaults_not_native_execution",
+            "not_claimed": [
+              "server default recovered",
+              "NPC player level/ownership legality",
+              "field-entry auras or phase0 live effective state",
+              "live effective skills observed"
+            ]
+          }
+        ],
+        "enemy_BP_predicted_mechanism_fields": {
+          "level": 3,
+          "icon": 121,
+          "wall_HP": 1900,
+          "strategy_round_gate": 7,
+          "strategy": {
+            "id": 0,
+            "level": 0,
+            "exp": 0,
+            "locked": 0
+          }
+        },
+        "gate_hypothesis_source": {
+          "BattleField_attributes": {
+            "bfid": "0",
+            "prebfid": "-1",
+            "name": "天下大乱",
+            "x": "300",
+            "y": "300",
+            "BackGround": "1",
+            "AI": "7"
+          },
+          "rule": "unique StoryID BattleId membership -> parent AI",
+          "status": "source_informed_training_hypothesis_not_native_server_mapping"
+        },
+        "special_info": {
+          "dialog_id": 20004,
+          "extra_cards": [],
+          "victory_conditions": []
+        },
+        "initializer": {
+          "tuple": [
+            -1,
+            -1,
+            -1
+          ],
+          "stats_bool_both_sides": false,
+          "max_native_turns": 80,
+          "status": "original successful ordinary callback/ctor source; no arbitrary XML HP-to-tuple"
+        },
+        "legacy_live_observer_semantic_aliases": {
+          "BattleCard.blessing1": "inscription: original Card+24 -> BattleCard+54",
+          "BattleCard.blessing2": "rune: original Card+28 -> BattleCard+58",
+          "not_the_same_as": [
+            "Card14.bless",
+            "Card14.lucky"
+          ],
+          "original_public_observer_field_names_and_bytes_not_changed": true
+        },
+        "field_roles": {
+          "XML_direct": [
+            "primary ID/count/order/level/stars",
+            "BP level/icon/HP",
+            "Dialog/ordered ExtraCard sixfields"
+          ],
+          "training_learned_hypotheses": [
+            "absent NPC exp/bless/lucky/evolve/inscription/rune/skin/locked ->0",
+            "absent strategy -> id/level/exp/locked0",
+            "AI -> gate mapping"
+          ],
+          "native_client_source_candidates": [
+            "config birth base/growth",
+            "ordered base star skills/priority",
+            "ordinary tuple -1/false",
+            "normal ctor max80"
+          ],
+          "external_observed_not_predicted": [
+            "player BP/Card14/strategy and commands",
+            "UID relations/zeros",
+            "actual RNG tape/position",
+            "opaqueBP+60 and identity fields",
+            "raw Card+3a",
+            "DateTime8short",
+            "unknown request opaque meaning"
+          ],
+          "blocked_until_specific_native_or_live_evidence": [
+            "extra field-entry/aura-affected phase0 state",
+            "live complete effective skill vector/faction",
+            "full scope default/server formula generalization"
+          ]
+        },
+        "phase0_effective_state_prediction": null,
+        "training_fit_is_not_prospective_acceptance": true,
+        "B_or_G_counts_increased": false
+      }
+    }
+  },
+  "runtime_native_execution_profile": "runtime_cache_20261031",
+  "planned_only_new_IDs": [
+    3,
+    4
+  ],
+  "DifficultyOrdinal": 0,
+  "route": 0,
+  "opaque2_is_conditional_not_an_observed_request": true,
+  "literal_phase0_prediction_remains_null": true,
+  "algorithm_conditioned_on_explicit_exogenous_inputs_is_separate": true,
+  "all_training_learned_defaults_and_AI7_remain_hypotheses": true,
+  "NPC_UIDs_not_predicted_or_merged": true,
+  "actual_request_unlock_quote_attempts_AP_debit_are_Unknown": true,
+  "group_39_shape_candidates_or_472_members_not_promoted": true,
+  "B_G_server_or_cohort_increment": 0
+}
