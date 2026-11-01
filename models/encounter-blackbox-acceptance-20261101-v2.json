@@ -1,0 +1,302 @@
+{
+  "schema_version": "1.0",
+  "kind": "versioned_observable_encounter_source_acceptance_ledger",
+  "adopted_at_utc": "2026-11-01T01:12:43.611249+00:00",
+  "contract": {
+    "file": "models/encounter-blackbox-contract-20261101-v1.json",
+    "bytes": 14789,
+    "sha256": "f9f8d3868548ac47d8a1146e02d5a6acada714271c91b4cf1d391337cf5e10df"
+  },
+  "counts": {
+    "complete_direct_source_legacy": [
+      3,
+      972
+    ],
+    "complete_direct_source_boss": [
+      0,
+      20
+    ],
+    "cohort_legacy": [
+      0,
+      972
+    ],
+    "cohort_boss": [
+      0,
+      20
+    ],
+    "accepted_cohort_rules": [
+      0,
+      25
+    ],
+    "original_server_legacy": [
+      0,
+      972
+    ],
+    "original_server_boss": [
+      0,
+      20
+    ],
+    "given_response_client": [
+      6,
+      20
+    ]
+  },
+  "frozen_contract_original_zero_counts_are_historical_not_mutated": true,
+  "cases": [
+    {
+      "encounter_id": "encounter:LevelInfo:/Levels[1]/Story[3]/Difficulty[1]/Battle[1]",
+      "cohort": "LevelInfo/00010",
+      "selector": {
+        "route": 0,
+        "StoryID": 2,
+        "DifficultyOrdinal": 0,
+        "opaque_u16": 2
+      },
+      "status": "independently_accepted_prospective_conditional_initial_projection",
+      "platform": "Google international 0.43.3",
+      "profile": "runtime_cache_20261031",
+      "rule": {
+        "file": "src/sanguo/story_pilot_rule.py",
+        "bytes": 11014,
+        "sha256": "f3da6a6f077d99c9742693e198be6199b543490f56ef22b56de37ab35f9bb95a"
+      },
+      "literal_expectations": {
+        "file": "models/story-pilot-heldout-expectations-20261101-v1.json",
+        "bytes": 222927,
+        "sha256": "310645f57106624b4a36ba82d4a138ad43fb4709df6e108f9e23cf479328d185"
+      },
+      "algorithm_archive": {
+        "file": "evidence/native-story-original-UI-loop-source-20261101.json",
+        "bytes": 187149,
+        "sha256": "5e1ad6f1d3c16a7005322b3ded3d86a4ab1f8d67c81d85e4ffef4be3daa5c046"
+      },
+      "result": {
+        "file": "evidence/story2-source-acceptance-20261101/native-prospective-result.json",
+        "bytes": 369812,
+        "sha256": "24d69b62eb0433b9fd756360509d41afc1a7f5806f937a04d113e8f5ce2acaf4"
+      },
+      "independent_review": {
+        "file": "evidence/story2-source-acceptance-20261101/independent-source-result-review.json",
+        "bytes": 30870,
+        "sha256": "56f553febb46af2400cc0d8faef6bc09891a40ed7c06246f4b63bc09e3318b9b"
+      },
+      "source_archive": {
+        "file": "evidence/native-story2-source-acceptance-archive-20261101.json",
+        "bytes": 24268,
+        "sha256": "94c0e28760bcb7023eebc144b7bed9ca6d8fd3300552ceeed6b1e7da9fa2a1c1"
+      },
+      "raw_comparison_items": 12,
+      "initialized_cards": 13,
+      "ordered_skill_slots": 61,
+      "main_initializations": 1,
+      "whole_config_CP": 1,
+      "original_execTurn_each": 5,
+      "predicted": "XML source NPC count/order/Card mechanism/BP/strategy/Special/limit; conditional original birth and complete initialized state and ordered skill metadata",
+      "exogenous": "Actual player input, anonymous UID relationships/zeros, source RNG tape and initial position, BP opaque values, Card3a, time and original strategy-command schedule; not predictions of server RNG/identity/calendar",
+      "limitations": [
+        "Bounded root action association and stable fences; not authenticated packet/atomicity/ABA",
+        "Original expectation phase0 null stays null; effective-state algorithm frozen before Start and conditioned on sourced exogenous values",
+        "Prior detail/leveling exposure disclosed; producer-heldout only, not full-G unseen battle",
+        "No complete VM/skillinternal/isSameCountry/Dialog UI or full event/fight verification",
+        "No group generalization; Story1 initialization consumed as calibration and original failure remains failed"
+      ],
+      "G_passed": false,
+      "full_B_gate_passed": false
+    },
+    {
+      "encounter_id": "encounter:LevelInfo:/Levels[1]/Story[4]/Difficulty[1]/Battle[1]",
+      "cohort": "LevelInfo/00010",
+      "selector": {
+        "route": 0,
+        "StoryID": 3,
+        "DifficultyOrdinal": 0,
+        "opaque_u16": 2
+      },
+      "status": "independently_accepted_prospective_conditional_initial_projection",
+      "platform": "Google international 0.43.3",
+      "profile": "runtime_cache_20261031",
+      "rule": {
+        "file": "src/sanguo/story34_rule.py",
+        "bytes": 11551,
+        "sha256": "6bc4aedbd59f34d313b8ef065195dc01534d458e85eaff6bfacf97d059c2d0d4"
+      },
+      "literal_expectations": {
+        "file": "models/story34-heldout-expectations-20261101-v1.json",
+        "bytes": 98499,
+        "sha256": "7322bc9b1011bb16e65e7b44a5ed038eab375c9bdd2731deece5a9845e56dbb0"
+      },
+      "algorithm_archive": {
+        "file": "evidence/native-story34-prestart-source-archive-20261101.json",
+        "bytes": 440338,
+        "sha256": "940f11e2954df9c2d4f3874f6062d30b02f469a1a48746bb8747ebee53c93b21"
+      },
+      "result": {
+        "file": "evidence/story3-source-acceptance-20261101/native-prospective-result.json",
+        "bytes": 106335,
+        "sha256": "446bf129a53ae89153b67b6bb42f88481b6b1476c2d8aba2f63651a6b874920f"
+      },
+      "independent_review": {
+        "file": "evidence/story3-source-acceptance-20261101/independent-source-result-review.json",
+        "bytes": 31007,
+        "sha256": "907b58f5b48d5b68d2edf0148088106547c4007d9ae5bd762442d71b676a8e5f"
+      },
+      "source_archive": {
+        "file": "evidence/native-story3-source-acceptance-archive-20261101.json",
+        "bytes": 25056,
+        "sha256": "6b79732cb4e0c2470f1ff238da49821fbf80c0e29dd52812cfa55e157229c1b4"
+      },
+      "raw_comparison_items": 38,
+      "initialized_cards": 8,
+      "ordered_skill_slots": 42,
+      "main_initializations": 1,
+      "whole_config_CP": 1,
+      "original_execTurn_each": 1,
+      "predicted": "Two ordered NPC Card13/BP/strategy/Special/max80 from frozen XML/rule; conditional original false-stats birth and entire initialized decoded state, ordered skills/rawcountry.",
+      "exogenous": "Actual playerCard14, anonymous identity relationships/zeros, sourceRNG256/position0, BP60/Card3a/time8/commands/opaque2; not server RNG/calendar/UID prediction.",
+      "limitations": [
+        "Bounded root action association and stable fences; not authenticated packet/atomicity/ABA",
+        "Original expectation phase0 null stays null; effective-state algorithm frozen before Start and conditioned on sourced exogenous values",
+        "Prior detail/leveling exposure disclosed; producer-heldout only, not full-G unseen battle",
+        "No complete VM/skillinternal/isSameCountry/Dialog UI or full event/fight verification",
+        "No group generalization; Story1 initialization consumed as calibration and original failure remains failed",
+        "NewStory3/4 algorithm published5c59e13 before oneStory3Start; oldStory2 accepted row retained exact.",
+        "This acceptance is Story3/d0/runtime only. Story4 has no accepted entry until its own frozen actualsource/result peer."
+      ],
+      "G_passed": false,
+      "full_B_gate_passed": false
+    },
+    {
+      "encounter_id": "encounter:LevelInfo:/Levels[1]/Story[5]/Difficulty[1]/Battle[1]",
+      "cohort": "LevelInfo/00010",
+      "selector": {
+        "route": 0,
+        "StoryID": 4,
+        "DifficultyOrdinal": 0,
+        "opaque_u16": 2
+      },
+      "status": "independently_accepted_prospective_conditional_initial_projection",
+      "platform": "Google international 0.43.3",
+      "profile": "runtime_cache_20261031",
+      "rule": {
+        "file": "src/sanguo/story34_rule.py",
+        "bytes": 11551,
+        "sha256": "6bc4aedbd59f34d313b8ef065195dc01534d458e85eaff6bfacf97d059c2d0d4"
+      },
+      "literal_expectations": {
+        "file": "models/story34-heldout-expectations-20261101-v1.json",
+        "bytes": 98499,
+        "sha256": "7322bc9b1011bb16e65e7b44a5ed038eab375c9bdd2731deece5a9845e56dbb0"
+      },
+      "algorithm_archive": {
+        "file": "evidence/native-story34-prestart-source-archive-20261101.json",
+        "bytes": 440338,
+        "sha256": "940f11e2954df9c2d4f3874f6062d30b02f469a1a48746bb8747ebee53c93b21"
+      },
+      "result": {
+        "file": "evidence/story4-source-acceptance-20261101/native-prospective-result.json",
+        "bytes": 106383,
+        "sha256": "76a9c1747f27d75f523c0affcd52ed013b6fcf9c371eead9fdce0792cc42f7da"
+      },
+      "independent_review": {
+        "file": "evidence/story4-source-acceptance-20261101/independent-source-result-review.json",
+        "bytes": 35346,
+        "sha256": "a538ce2923790483527c9542b6e925bb0d7da58a4969a841f4a326ed1ab397ca"
+      },
+      "source_archive": {
+        "file": "evidence/native-story4-source-acceptance-archive-20261101.json",
+        "bytes": 202350,
+        "sha256": "00c99b5d070760d4bd712ea5952432a1b1d9fe8a0028fec650302914ec43ac3f"
+      },
+      "raw_comparison_items": 38,
+      "initialized_cards": 8,
+      "ordered_skill_slots": 42,
+      "main_initializations": 1,
+      "whole_config_CP": 1,
+      "original_execTurn_each": 1,
+      "predicted": "Two ordered NPC cards with13 non-UID fields each, enemy BP/strategy/Special/max80 from frozen XML/rule and declared training hypotheses; conditional original false-stats birth and entire initialized decoded state, ordered skills/rawcountry.",
+      "exogenous": "Actual playerCard14, anonymous identity relationships/zeros, sourceRNG256/position0, BP60/Card3a/time8/commands/opaque2; not server RNG/calendar/UID prediction.",
+      "limitations": [
+        "Bounded root action association and stable fences; not authenticated packet/atomicity/ABA",
+        "Original expectation phase0 null stays null; effective-state algorithm frozen before Start and conditioned on sourced exogenous values",
+        "Prior detail/leveling exposure disclosed; producer-heldout only, not full-G unseen battle",
+        "No complete VM/skillinternal/isSameCountry/Dialog UI or full event/fight verification",
+        "No group generalization; Story1 initialization consumed as calibration and original failure remains failed",
+        "NewStory3/4 fixedalgorithmpublished5c59e13 before oneStory4Start; earlierStory2 andStory3 acceptedcases kept separate.",
+        "Baseline Battle scene_node_budget_exceeded and allviewsfalse are retained; only completeReplay/contextpair was required by original binder.",
+        "Root067 hostKeyError occurredbefore anysave/ADB/Start;068 only statekey correction, not a failed or retried gameStart.",
+        "Post-source UIattempt/XP/AP observations are separatelyrootreported; actualAPdebitunknown and no fullfight/G acceptance."
+      ],
+      "G_passed": false,
+      "full_B_gate_passed": false
+    }
+  ],
+  "original_server_axis_unavailable_without_server_source": true,
+  "full_B_gate_passed": false,
+  "no_C_G_or_whole_gate_increment": true,
+  "acceptance_update_Story34": {
+    "kind": "Story3_and4_only_direct_source_cases_added_over_immutable_v1",
+    "created_at_utc": "2026-11-01T02:42:55.650857+00:00",
+    "base": {
+      "file": "models/encounter-blackbox-acceptance-20261101-v1.json",
+      "bytes": 4081,
+      "sha256": "56e9f932ecd2c2a0ac422f21f4c380a9320cc896ea32b618e8d481bb390b7bb2"
+    },
+    "prior_Story3_stage1_candidate_not_published": {
+      "file": "outputs/B-story34-result-promotion-preparation-20261101/promotion-candidate001.public.json",
+      "bytes": 20748,
+      "sha256": "7a71226c9cfc2ca141dc9b97e836f4786df869e8bb6ca74e12f2463dc299720f"
+    },
+    "independent_accepted_peers": [
+      {
+        "file": "evidence/story3-source-acceptance-20261101/independent-source-result-review.json",
+        "bytes": 31007,
+        "sha256": "907b58f5b48d5b68d2edf0148088106547c4007d9ae5bd762442d71b676a8e5f"
+      },
+      {
+        "file": "evidence/story4-source-acceptance-20261101/independent-source-result-review.json",
+        "bytes": 35346,
+        "sha256": "a538ce2923790483527c9542b6e925bb0d7da58a4969a841f4a326ed1ab397ca"
+      }
+    ],
+    "count_progression": [
+      {
+        "epoch": "formalv1",
+        "direct_legacy": [
+          1,
+          972
+        ]
+      },
+      {
+        "epoch": "prior_outputs_candidate001_Story3_only",
+        "direct_legacy": [
+          2,
+          972
+        ]
+      },
+      {
+        "epoch": "combined_outputs_candidate002",
+        "direct_legacy": [
+          3,
+          972
+        ]
+      }
+    ],
+    "original_Story2_case_and_all_non_direct_axes_exact": true,
+    "original_provisional_false_zero_flags_not_relabelled": true,
+    "accepted_group_rules_increment": 0,
+    "server_G_or_whole_B_increment": 0
+  },
+  "post_source_UI_observations_root_reported_only": {
+    "Story3": {
+      "file": "evidence/story3-source-acceptance-20261101/post-UI-cost-observation.json",
+      "bytes": 580,
+      "sha256": "34b2c9bf71dbd519a5b1fd5d7b477fa3c1f5bef01d8684179f47ec0f7245f0bf"
+    },
+    "Story4": {
+      "file": "evidence/story4-source-acceptance-20261101/post-UI-cost-observation.json",
+      "bytes": 830,
+      "sha256": "79ce49c4871be41b3664cd0d75428203694a21c6ffff5ca7ad4f9fe34db2b2ae"
+    },
+    "scope": "Attempt10to9/XP+282each and APnet+1/-2 include passive recovery; actualAPdebitnull. Occurredafter initial source/native windows, not G or inputtuning."
+  }
+}

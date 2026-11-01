@@ -99,3 +99,5 @@
 [334完整可讀規格](native-prototype334-ignore-defenses.md)釐清ignore旗標與普通傷害各層，該C8時期完整族8／125；兩版4選定列不推廣至95或所有傷害。正式查詢18＋23、fresh／CLI驗收與原錯oracle失敗分開保存，既有29規則仍Unknown、9原生子條款不升。B逐關1／972及整體0／8保持。
 
 [203閃避完整規格](native-prototype203-dodge.md)接受28原包／27快取列，C9／125；incoming同步決策、signed RNG與後queue exec分開。原1500護盾期待失敗留存，13CLI末尾host失敗也不重標；語義及保存raw有各自獨立審核。6300分版為203／93，Unknown物件保留，29正式Unknown與9原生子條款不升。B1／972、0／20與A–H0／8保持。
+
+[Story3／4來源接受](native-story34-source-acceptance.md)使B黑箱逐關為3／972，僅指定runtime初始投影；固定38raw／8卡42技能／整CP的來源及外生白名單按原算法，NPC unknown缺省假說不推全server。無新native執行、query或C提升，原G／群規則／20boss與正式29Unknown保持。

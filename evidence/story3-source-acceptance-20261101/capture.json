@@ -1,0 +1,80 @@
+{
+  "kind": "root_invoked_Story_observed_input_projection_attempt",
+  "status": "attempts_preserved",
+  "started_at_utc": "2026-11-01T02:03:20.898583+00:00",
+  "boundary_label_supplied_by_root": "after_response_attempt",
+  "boundary_independently_verified": false,
+  "actual_replay_association_verified": false,
+  "retries": 0,
+  "all_views_are_one_atomic_snapshot": false,
+  "raw_response_or_server_generator_verified": false,
+  "UID_address_raw64_or_private_hash_public": false,
+  "game_function_calls_UI_VM_Git_or_memory_writes": false,
+  "collector_sha256": "274bd13902ac78aca327ecc1393c34c0bc77199107079b29d6e274db4a1eb4d9",
+  "observation": {
+    "component_statuses": {
+      "replay": "completed",
+      "context": "completed",
+      "battle": "completed"
+    },
+    "Replay_context_fence": "observed_stable",
+    "all_components_fence": "observed_stable",
+    "retries": 0,
+    "initial_RNG_position_filled_or_assumed_zero": false
+  },
+  "finished_at_utc": "2026-11-01T02:03:42.244667+00:00",
+  "views": {
+    "replay": {
+      "file": "outputs/story-battle-input-source-20261101/heldout3_after_response001/replay.public.json",
+      "bytes": 15644,
+      "sha256": "c08bbb7e1643dff9d8c41ff9c4cadbe79f544f0a17d51ea1d06da93849223e3d",
+      "status": "completed"
+    },
+    "context": {
+      "file": "outputs/story-battle-input-source-20261101/heldout3_after_response001/context.public.json",
+      "bytes": 832,
+      "sha256": "b2c384a5347ba0128a7a2ac3f1cd03d37da42a91f3218009a18f6bb1528bc54d",
+      "status": "completed"
+    },
+    "replay_context_fence": {
+      "file": "outputs/story-battle-input-source-20261101/heldout3_after_response001/replay_context_fence.public.json",
+      "bytes": 329,
+      "sha256": "56279c7c80d3513f5844471361252e196f5fa607632961ebdfff46cc7be5845c",
+      "status": "observed_stable"
+    },
+    "battle": {
+      "file": "outputs/story-battle-input-source-20261101/heldout3_after_response001/battle.public.json",
+      "bytes": 9026,
+      "sha256": "ae7df9d49792d134b1f21a2f8b4dcf8b5c2ba34e9b409d8669e1beea4cdc85d1",
+      "status": "completed"
+    },
+    "all_components_fence": {
+      "file": "outputs/story-battle-input-source-20261101/heldout3_after_response001/all_components_fence.public.json",
+      "bytes": 366,
+      "sha256": "f332a03e77fff047d701f6b48c4a98c45b1bb468cc3926e99d3408ec0d5c2105",
+      "status": "observed_stable"
+    }
+  },
+  "source_pins": {
+    "src/sanguo/live_replay_snapshot.py": "87f9536682f7042e732d11df90e2c85de5ee5c8f1a2edff8cecfef3b41154af2",
+    "src/sanguo/live_battle_snapshot.py": "03d4d20845f6200f3739810f21732f67d8449882e381ef0e0f28fff84858b313",
+    "src/sanguo/read_only_memory.py": "ab834ea7d27875f9be953e768722816a0bda1e3799b31ff1614ffecc28b45ac6",
+    "observer_v2.py": "df93619cf30c0f52a095e75fd3fa00b5a2a4c2e00df7afa0a46e7032a1ffa339",
+    "layout.public.json": "a6602e8592147af9a7536636679271d8c8dff4b7bc636f7a0707052e745c2d61"
+  },
+  "reads": {
+    "calls": 8003,
+    "bytes": 164844
+  },
+  "transport": {
+    "requests": 8003,
+    "requested_bytes": 164844,
+    "closed": true,
+    "transport": "fixed_local_ADB_server_raw_exec_SGR1",
+    "host_source_sha256": "ab834ea7d27875f9be953e768722816a0bda1e3799b31ff1614ffecc28b45ac6",
+    "remote_helper_verified_before_session": true,
+    "helper_sha256": "af71bcbd11d40d4d765a26524bef197c639657ed8126c46b9075715e23d321b1",
+    "per_request_deadline_seconds": 20.0
+  },
+  "helper_closed": true
+}

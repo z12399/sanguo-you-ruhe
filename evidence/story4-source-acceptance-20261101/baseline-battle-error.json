@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "read_only_live_battle_snapshot",
+  "locator": "cocos_scene_graph",
+  "scope": "audited_google_0.43.3_arm64_layout",
+  "source": {
+    "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+    "structure_evidence_sha256": "c98ebe3bb51f3a51885240740eaa682469fd1baca714c14954412824fdf6d28d",
+    "position_evidence_sha256": "5e68f73dc597af5ba8418c8d428c8a9e6eedfd739f4934894528993719f7d272",
+    "decoder_revision": 3,
+    "decoder_sha256": "03d4d20845f6200f3739810f21732f67d8449882e381ef0e0f28fff84858b313",
+    "library_check": "selected_original_function_bytes_not_whole_live_file"
+  },
+  "consistency": {
+    "atomic": false,
+    "method": "capture_then_reread_every_observed_region"
+  },
+  "coverage": {
+    "zones": [
+      "deck",
+      "hand",
+      "field",
+      "grave"
+    ],
+    "card_identity": "snapshot_local_alias",
+    "card_position": "signed32 BattleCard+0x10; distinct from deque index; may be stale until end-phase compaction",
+    "not_decoded": [
+      "account_UIDs",
+      "strategy",
+      "statuses",
+      "skills",
+      "pending_event_queue",
+      "full_replay_checkpoint"
+    ]
+  },
+  "status": "error",
+  "error": {
+    "code": "scene_node_budget_exceeded",
+    "stage": "scene_graph"
+  },
+  "attempts": 1,
+  "torn_attempts": [],
+  "reads": {
+    "calls": 2875,
+    "bytes": 43156,
+    "budgets": {
+      "max_scene_nodes": 2048,
+      "max_children_per_node": 512,
+      "max_deque_items": 512,
+      "max_cards": 1024,
+      "max_tape_bytes": 262144,
+      "max_read_calls": 24000,
+      "max_read_bytes": 4194304,
+      "max_retries": 2
+    }
+  },
+  "observation_started_at_utc": "2026-11-01T02:32:17.674050+00:00",
+  "observation_finished_at_utc": "2026-11-01T02:32:23.149664+00:00"
+}

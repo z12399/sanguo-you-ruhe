@@ -9,7 +9,7 @@
 | 門檻 | 整體已過／總數 | 已完成的可核對子域 | 還差什麼才能通過 |
 | --- | ---: | --- | --- |
 | A：來源與目錄 | 0／1 | 兩份52表已索引；快取477張Card、4333原始Skill列／4332唯一ID；已載Card／Skill選定欄位全量吻合 | 完整引用閉包、非戰鬥／占位分類、跨表及伺服器來源範圍仍須總驗收；原始目錄數不是語義完成數 |
-| B：玩家與敵方實例 | 0／1 | [當次338卡](player-current-input-model.md)共同12欄固定profile出生來源綁定（327同輸入沿用＋11新增／CP），原327缺基礎AT／HP欄位不補；338成本原API＋338整份CP全等；同窗Common48B／cost166、8槽、繼續升階UI閾7及111正ID銘文記錄分域；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通；Story0訓練7卡39技能／CP全等；Story1 raw25項事前預測全等，原一步初始化失敗；依原UI入場循環的2次exec／10卡48技能／CP僅作事後校準；Story2原UI循環5exec／13卡61技能／CP已獨立接受為首個逐關來源投影 | **黑箱逐關驗收1／972、0／20；群規則推廣另為0／972、0／20，接受群規則0／25**。原server內部軸0／972、0／20與給定response的client context6／20分列；完整模式覆寫、持有／裝備／布陣合法性未閉合 |
+| B：玩家與敵方實例 | 0／1 | [當次338卡](player-current-input-model.md)共同12欄固定profile出生來源綁定（327同輸入沿用＋11新增／CP），原327缺基礎AT／HP欄位不補；338成本原API＋338整份CP全等；同窗Common48B／cost166、8槽、繼續升階UI閾7及111正ID銘文記錄分域；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通；Story0訓練7卡39技能／CP全等；Story1 raw25項事前預測全等，原一步初始化失敗；依原UI入場循環的2次exec／10卡48技能／CP僅作事後校準；Story2原UI循環5exec／13卡61技能／CP已接受；Story3／4各1exec／8卡42技能／整CP已各獨立接受 | **黑箱逐關驗收3／972、0／20；群規則推廣另為0／972、0／20，接受群規則0／25**。原server內部軸0／972、0／20與給定response的client context6／20分列；完整模式覆寫、持有／裝備／布陣合法性未閉合 |
 | C：明文與隱藏效果 | 0／1 | 243／243圖鑑Card各有一次原生終局；Python IR為1034 supported原始列；完整可讀規格獨立接受40／55／62／64／203／206／207／240／334，原包281／快取283個選定SkillID | **完整人類可讀規格審核通過9／125個選定Prototype族**；逐族覆蓋觸發、條件、目標、數值／取整、到期及互動；oracle可執行不代替理解 |
 | D：基礎流程 | 0／1 | 已有抽牌／等待／入場佇列、死亡／復活／複製、勝負與UI回合映射的指定版本證據 | 尚無覆蓋契約全部流程分支的封閉清單及整體驗收；個別時序回歸保持各自範圍 |
 | E：抗性與互動 | 0／1 | 豪氣、異常、神速、物理／法術傷害、治療／吸血、反彈、復活／複製與304／311附加光環已有指定案例 | 每種效果的允許／免疫／bypass／驅散／到期／重入／疊加矩陣未齊；任意initial extra入口仍阻擋 |
@@ -401,3 +401,11 @@ boss／mode0／20、群推廣0、接受群0／25、server軸0、C7／125、G與A
 新immutable-v9僅203/counts/update203改變，其他124族及schema不動。統一Domain追加203、完整C8的64565B前綴保持；真正發現共用facade把runtime ledger27與跨版union28誤比的bug，依manifest核ledger scope、同版碰撞與當版dispatch。6300原包203接受／快取93 Unknown，聯集284與281／283分開，並加3個真registry反例。App／成本provider與338、v8取得來源保持。
 
 實際80項current測試為formal002的18＋18＋21與formal003的23，原六個constructor失敗及cost舊hash一敗保留；只補當期hash fixture後重23。兩fresh各6問有動態禁VM／ignored讀取守門；13個真module CLI無注入file-open audit，10答3拒逐raw經另一代理核完整bytes。CLI最末host相對__file__路徑ValueError保留，採用獨立saved彙整，不冒原runner成功或重13。見[整合](../evidence/full-model-prototype203-query9-integration-20261101.json)。B正式仍1／972、boss0／20、群0與G／A–H0／8，9子條款／29Unknown不升。
+
+### 2026-11-01 Story3／4兩個事前來源接受：B逐關3／972
+
+[新兩關接受](native-story34-source-acceptance.md)依5c59e13發布與GitHub全文回讀後才各單Start，事前固定38raw比較、兩版source與原UI firstTrue循環。兩關各8卡42有序技能槽、每pass1exec、910B匿名body回查與整configCP全等；真正actual來源／結果及可攜提升由不同審核保存。只計runtime指定Story3／4 ordinal0，原Story2不重跑，Story1原失敗／事後校準不改。
+
+新[接受底帳v2](../models/encounter-blackbox-acceptance-20261101-v2.json)為3／972、boss0／20；原v1及Story3-only未發布候選保時期。Story4 preStart Battle observer超節點預算仍保失敗，只有原frozen binder要求的Replay/context pair完整；root漏state的host錯誤在任何save/ADB/Start前，修key後唯一Start，沒有調source預算或重baseline。兩關報價3AP、次數10→9、各XP+282；AP淨+1／−2含恢復，實扣null。原false/0、peer誤label與純metadata更正保留，不把root看圖紀錄當審者直接看媒體。
+
+此批0新VM／戰鬥／UI／query；採用原已保存1main1CP各一關。C9／125及281／283／聯284、server0／972與0／20、client6／20、群0／25、G與A–H0／8、9子條款／29Unknown不變；472同shape群的Victory／兵法／裝備等分支仍不足以整群推廣。下一步轉boss／mode來源覆寫與有限95機制，見[整合收據](../evidence/full-model-story34-source-acceptance-integration-20261101.json)。

@@ -56,4 +56,8 @@
 
 ## 後繼時期：Story2事前算法逐關接受（2026-11-01）
 
-前段尚未Start／完整分子0是該時期狀態；最新[桃園結義接受](native-story2-source-acceptance.md)已完成發布、單Start、採集及獨立完整審核，黑箱逐關現為1／972、0／20；接受群0／25及群推廣0。Story1原一步失敗／事後校準不改，原result provisional false／0由新接受底帳另立判定。模型條件性初始投影與完整G／server來源分開；C7／125、A–H0／8、9原生子條款及29正式Unknown不變。
+前段尚未Start／完整分子0是該時期狀態；該批[桃園結義接受](native-story2-source-acceptance.md)已完成發布、單Start、採集及獨立完整審核，黑箱逐關於該批為1／972、0／20；接受群0／25及群推廣0。Story1原一步失敗／事後校準不改，原result provisional false／0由新接受底帳另立判定。模型條件性初始投影與完整G／server來源分開；C7／125、A–H0／8、9原生子條款及29正式Unknown不變。
+
+## 最新後繼：Story3／4逐關3／972
+
+[兩關新接受](native-story34-source-acceptance.md)按事先發布的新manifest／雙版期待及原UI循環，在單Start後各完成source／初始化／整CP，採用[底帳v2](../models/encounter-blackbox-acceptance-20261101-v2.json)的3／972。不是將兩個簡單案例推成472關：群0／25、群推廣0、boss0／20、server軸及G不升；原source失敗、單位成本Unknown與事後UI分開。

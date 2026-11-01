@@ -1,6 +1,6 @@
 # B層：歷史server軸與接收端子計量
 
-2026-11-01起，B的可觀測驗收另依[黑箱契約](native-encounter-blackbox.md)分開逐關與群規則推廣，不要求server原始碼。兩者目前各0／972、0／20；接受群規則0／25。本頁保存原20項來源及**歷史server內部軸0／972 legacy、0／20 boss／mode**，目前沒有該server來源，不再將它作唯一的B終點。給定完整response的client context另為**6／20**；六筆均屬原20，不能算作server產生器完成。FirstBattle的本地XML producer另列，既不在972亦不在20。
+2026-11-01起，B的可觀測驗收另依[黑箱契約](native-encounter-blackbox.md)分開逐關與群規則推廣，不要求server原始碼。逐關目前3／972、0／20，群規則推廣仍0／972、0／20；接受群規則0／25。本頁保存原20項來源及**歷史server內部軸0／972 legacy、0／20 boss／mode**，目前沒有該server來源，不再將它作唯一的B終點。給定完整response的client context另為**6／20**；六筆均屬原20，不能算作server產生器完成。FirstBattle的本地XML producer另列，既不在972亦不在20。
 
 | 原20來源 | 真XML ID | 指定callback／必要server輸入 | client context | server producer |
 | --- | --- | --- | --- | --- |
@@ -32,3 +32,7 @@
 此檔只做純檔案來源對照，沒有新VM、UI、ADB、帳號或Git操作。
 
 原清單身分、兩版XML及主分子定義的[獨立來源審核](../evidence/native-encounter-producer-closure-review-20261101.json)已通。原表只作來源盤點，沒有將未完成的manager／時鐘實驗提前納入；後續各批按其版本另記。
+
+## 最新逐關軸：Story2／3／4
+
+[底帳v2](../models/encounter-blackbox-acceptance-20261101-v2.json)保存三個指定runtime selector的來源／初始投影接受。新3／4各38raw、8卡42技能、原firstTrue1exec與整CP經真正actualpeer接受；算法5c59e13全文回讀早於單Start。只閉合所列初始投影，群規則、server內部軸、完整B／G與20個boss/mode不升，來源限制見[說明](native-story34-source-acceptance.md)。

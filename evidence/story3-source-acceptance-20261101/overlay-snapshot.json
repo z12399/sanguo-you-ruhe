@@ -1,0 +1,938 @@
+{
+  "schema_version": 1,
+  "kind": "scene_rooted_observed_ordered_skills_and_currentcountry_overlay",
+  "status": "completed",
+  "base_snapshot": {
+    "schema_version": 1,
+    "kind": "read_only_live_battle_snapshot",
+    "locator": "cocos_scene_graph",
+    "scope": "audited_google_0.43.3_arm64_layout",
+    "source": {
+      "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+      "structure_evidence_sha256": "c98ebe3bb51f3a51885240740eaa682469fd1baca714c14954412824fdf6d28d",
+      "position_evidence_sha256": "5e68f73dc597af5ba8418c8d428c8a9e6eedfd739f4934894528993719f7d272",
+      "decoder_revision": 3,
+      "decoder_sha256": "03d4d20845f6200f3739810f21732f67d8449882e381ef0e0f28fff84858b313",
+      "library_check": "selected_original_function_bytes_not_whole_live_file"
+    },
+    "consistency": {
+      "atomic": false,
+      "method": "capture_then_reread_every_observed_region",
+      "observed_regions_stable": true
+    },
+    "coverage": {
+      "zones": [
+        "deck",
+        "hand",
+        "field",
+        "grave"
+      ],
+      "card_identity": "snapshot_local_alias",
+      "card_position": "signed32 BattleCard+0x10; distinct from deque index; may be stale until end-phase compaction",
+      "not_decoded": [
+        "account_UIDs",
+        "strategy",
+        "statuses",
+        "skills",
+        "pending_event_queue",
+        "full_replay_checkpoint"
+      ]
+    },
+    "status": "completed",
+    "state": {
+      "turn_internal": 1,
+      "phase": 0,
+      "next_phase": 1,
+      "max_native_turns": 80,
+      "current_side": "down",
+      "battle_end": false,
+      "player_down_win": false,
+      "condition_success": false,
+      "time_over": false,
+      "player_died": false,
+      "extra_card_started": true,
+      "random": {
+        "position": 0,
+        "tape": [
+          60,
+          19,
+          71,
+          76,
+          51,
+          50,
+          17,
+          20,
+          25,
+          76,
+          75,
+          13,
+          78,
+          53,
+          20,
+          76,
+          2,
+          26,
+          47,
+          47,
+          31,
+          75,
+          25,
+          8,
+          4,
+          31,
+          51,
+          13,
+          57,
+          69,
+          10,
+          50,
+          100,
+          16,
+          9,
+          80,
+          60,
+          59,
+          11,
+          82,
+          10,
+          69,
+          95,
+          10,
+          35,
+          51,
+          58,
+          33,
+          12,
+          36,
+          26,
+          48,
+          45,
+          85,
+          55,
+          89,
+          75,
+          4,
+          25,
+          61,
+          38,
+          97,
+          2,
+          85,
+          72,
+          98,
+          88,
+          89,
+          65,
+          89,
+          14,
+          71,
+          18,
+          3,
+          66,
+          96,
+          77,
+          47,
+          71,
+          83,
+          75,
+          95,
+          43,
+          70,
+          67,
+          70,
+          19,
+          48,
+          47,
+          16,
+          35,
+          5,
+          69,
+          9,
+          21,
+          26,
+          72,
+          86,
+          85,
+          88,
+          91,
+          10,
+          36,
+          28,
+          53,
+          46,
+          15,
+          75,
+          12,
+          8,
+          30,
+          55,
+          48,
+          78,
+          11,
+          99,
+          26,
+          48,
+          86,
+          34,
+          98,
+          37,
+          82,
+          74,
+          28,
+          79,
+          47,
+          1,
+          24,
+          86,
+          40,
+          75,
+          96,
+          63,
+          12,
+          56,
+          34,
+          5,
+          82,
+          22,
+          73,
+          56,
+          9,
+          61,
+          45,
+          65,
+          79,
+          90,
+          70,
+          3,
+          77,
+          59,
+          7,
+          2,
+          17,
+          82,
+          60,
+          92,
+          49,
+          66,
+          79,
+          54,
+          94,
+          10,
+          26,
+          5,
+          23,
+          9,
+          25,
+          4,
+          54,
+          28,
+          66,
+          23,
+          29,
+          30,
+          97,
+          34,
+          25,
+          12,
+          44,
+          85,
+          89,
+          67,
+          34,
+          85,
+          54,
+          51,
+          64,
+          43,
+          93,
+          39,
+          17,
+          19,
+          78,
+          87,
+          3,
+          55,
+          6,
+          90,
+          27,
+          88,
+          49,
+          17,
+          53,
+          60,
+          86,
+          78,
+          39,
+          40,
+          30,
+          93,
+          43,
+          79,
+          4,
+          67,
+          95,
+          54,
+          64,
+          15,
+          37,
+          5,
+          58,
+          98,
+          43,
+          59,
+          91,
+          35,
+          22,
+          35,
+          20,
+          95,
+          30,
+          18,
+          97,
+          8,
+          53,
+          92,
+          51,
+          25,
+          42,
+          71,
+          76,
+          87,
+          45,
+          89,
+          91,
+          41,
+          50,
+          81,
+          54,
+          3,
+          28,
+          29,
+          4,
+          6
+        ],
+        "length": 256,
+        "bytes_sha256": "701c04536785e9c2008958d59af8a4d931f0f32e8c16eaa0774a81ef5597f630",
+        "position_within_tape": true,
+        "normal_generated_domain": true
+      },
+      "players": {
+        "down": {
+          "wall_hp": 45000,
+          "wall_max_hp": 45000,
+          "zones": {
+            "deck": [
+              "card-0001",
+              "card-0002",
+              "card-0003",
+              "card-0004",
+              "card-0005"
+            ],
+            "hand": [
+              "card-0006"
+            ],
+            "field": [],
+            "grave": []
+          }
+        },
+        "up": {
+          "wall_hp": 1900,
+          "wall_max_hp": 1900,
+          "zones": {
+            "deck": [
+              "card-0007",
+              "card-0008"
+            ],
+            "hand": [],
+            "field": [],
+            "grave": []
+          }
+        }
+      },
+      "cards": {
+        "card-0001": {
+          "position": -1,
+          "card_id": 25,
+          "level": 70,
+          "stars": 1,
+          "blessing1": 2241,
+          "blessing2": 0,
+          "skin": 0,
+          "remaining_wait": 3,
+          "evolve": 5,
+          "attack": 1950,
+          "attack_base": 1950,
+          "hp": 8550,
+          "hp_base": 8550,
+          "max_hp": 8550,
+          "state": 0
+        },
+        "card-0002": {
+          "position": -1,
+          "card_id": 157,
+          "level": 80,
+          "stars": 1,
+          "blessing1": 2241,
+          "blessing2": 0,
+          "skin": 0,
+          "remaining_wait": 1,
+          "evolve": 6,
+          "attack": 3265,
+          "attack_base": 3265,
+          "hp": 10585,
+          "hp_base": 10585,
+          "max_hp": 10585,
+          "state": 0
+        },
+        "card-0003": {
+          "position": -1,
+          "card_id": 61,
+          "level": 70,
+          "stars": 5,
+          "blessing1": 2201,
+          "blessing2": 0,
+          "skin": 0,
+          "remaining_wait": 1,
+          "evolve": 5,
+          "attack": 810,
+          "attack_base": 810,
+          "hp": 5590,
+          "hp_base": 5590,
+          "max_hp": 5590,
+          "state": 0
+        },
+        "card-0004": {
+          "position": -1,
+          "card_id": 64,
+          "level": 70,
+          "stars": 3,
+          "blessing1": 2241,
+          "blessing2": 0,
+          "skin": 0,
+          "remaining_wait": 2,
+          "evolve": 5,
+          "attack": 1500,
+          "attack_base": 1500,
+          "hp": 3000,
+          "hp_base": 3000,
+          "max_hp": 3000,
+          "state": 0
+        },
+        "card-0005": {
+          "position": -1,
+          "card_id": 38,
+          "level": 70,
+          "stars": 5,
+          "blessing1": 2245,
+          "blessing2": 0,
+          "skin": 0,
+          "remaining_wait": 4,
+          "evolve": 5,
+          "attack": 920,
+          "attack_base": 920,
+          "hp": 3950,
+          "hp_base": 3950,
+          "max_hp": 3950,
+          "state": 0
+        },
+        "card-0006": {
+          "position": -1,
+          "card_id": 62,
+          "level": 80,
+          "stars": 5,
+          "blessing1": 2246,
+          "blessing2": 0,
+          "skin": 0,
+          "remaining_wait": 3,
+          "evolve": 6,
+          "attack": 1189,
+          "attack_base": 1189,
+          "hp": 7775,
+          "hp_base": 7775,
+          "max_hp": 7775,
+          "state": 1
+        },
+        "card-0007": {
+          "position": -1,
+          "card_id": 213,
+          "level": 1,
+          "stars": 1,
+          "blessing1": 0,
+          "blessing2": 0,
+          "skin": 0,
+          "remaining_wait": 3,
+          "evolve": 0,
+          "attack": 175,
+          "attack_base": 175,
+          "hp": 755,
+          "hp_base": 755,
+          "max_hp": 755,
+          "state": 0
+        },
+        "card-0008": {
+          "position": -1,
+          "card_id": 280,
+          "level": 1,
+          "stars": 1,
+          "blessing1": 0,
+          "blessing2": 0,
+          "skin": 0,
+          "remaining_wait": 2,
+          "evolve": 0,
+          "attack": 70,
+          "attack_base": 70,
+          "hp": 390,
+          "hp_base": 390,
+          "max_hp": 390,
+          "state": 0
+        }
+      }
+    },
+    "attempts": 1,
+    "torn_attempts": [],
+    "reads": {
+      "calls": 5506,
+      "bytes": 88710,
+      "budgets": {
+        "max_scene_nodes": 2048,
+        "max_children_per_node": 512,
+        "max_deque_items": 512,
+        "max_cards": 1024,
+        "max_tape_bytes": 262144,
+        "max_read_calls": 24000,
+        "max_read_bytes": 4194304,
+        "max_retries": 0,
+        "max_skills_per_card": 512,
+        "max_skills_total": 4096
+      }
+    }
+  },
+  "source": {
+    "layout_sha256": "6c783b54e19f00e5a09135bd1096ef3fad96f0a8a4c7cbdd219e76759dcfc4a9",
+    "reader_sha256": "93f37f6ff31773a7b9f1d08385bbe180f07c4fbfe4789fb7004454df870973b5",
+    "frozen_base_decoder_sha256": "03d4d20845f6200f3739810f21732f67d8449882e381ef0e0f28fff84858b313",
+    "process_native_calls": 0,
+    "root": "unique_Cocos_CardBattleLayer",
+    "explicit_old_pointer_used": false
+  },
+  "scope": {
+    "only_stable_selected_client_view": true,
+    "atomic_or_ABA_proof": false,
+    "same_event_as_other_capture_verified": false,
+    "skills_equivalent_to_XML_verified": false,
+    "server_or_B_gate_accepted": false,
+    "base_blessing_names_retained": true,
+    "full_country_predicate_evaluated": false,
+    "UID_names_statuses_counters_params_decoded": false
+  },
+  "overlay": {
+    "cards": {
+      "card-0001": {
+        "card_id": 25,
+        "position": -1,
+        "runtime_current_country_raw": 3,
+        "country_projection": "signed32_BattleCard_0x64_not_full_isSameCountry_or_base_faction",
+        "typed_equipment_slots": {
+          "inscription": 2241,
+          "rune": 0,
+          "skin": 0
+        },
+        "skill_vector_slot_count": 6,
+        "ordered_skills": [
+          {
+            "ordinal": 0,
+            "instance_alias": "skill-0001",
+            "skill_id": 337,
+            "prototype": 261,
+            "priority": -100
+          },
+          {
+            "ordinal": 1,
+            "instance_alias": "skill-0002",
+            "skill_id": 332,
+            "prototype": 60,
+            "priority": 0
+          },
+          {
+            "ordinal": 2,
+            "instance_alias": "skill-0003",
+            "skill_id": 1721,
+            "prototype": 341,
+            "priority": 0
+          },
+          {
+            "ordinal": 3,
+            "instance_alias": "skill-0004",
+            "skill_id": 3256,
+            "prototype": 43,
+            "priority": 0
+          },
+          {
+            "ordinal": 4,
+            "instance_alias": "skill-0005",
+            "skill_id": 2241,
+            "prototype": 64,
+            "priority": 0
+          },
+          {
+            "ordinal": 5,
+            "instance_alias": "skill-0006",
+            "skill_id": 327,
+            "prototype": 40,
+            "priority": 100
+          }
+        ]
+      },
+      "card-0002": {
+        "card_id": 157,
+        "position": -1,
+        "runtime_current_country_raw": 3,
+        "country_projection": "signed32_BattleCard_0x64_not_full_isSameCountry_or_base_faction",
+        "typed_equipment_slots": {
+          "inscription": 2241,
+          "rune": 0,
+          "skin": 0
+        },
+        "skill_vector_slot_count": 4,
+        "ordered_skills": [
+          {
+            "ordinal": 0,
+            "instance_alias": "skill-0007",
+            "skill_id": 3446,
+            "prototype": 261,
+            "priority": -100
+          },
+          {
+            "ordinal": 1,
+            "instance_alias": "skill-0008",
+            "skill_id": 3296,
+            "prototype": 301,
+            "priority": 0
+          },
+          {
+            "ordinal": 2,
+            "instance_alias": "skill-0009",
+            "skill_id": 2241,
+            "prototype": 64,
+            "priority": 0
+          },
+          {
+            "ordinal": 3,
+            "instance_alias": "skill-0010",
+            "skill_id": 3451,
+            "prototype": 57,
+            "priority": 100
+          }
+        ]
+      },
+      "card-0003": {
+        "card_id": 61,
+        "position": -1,
+        "runtime_current_country_raw": 1,
+        "country_projection": "signed32_BattleCard_0x64_not_full_isSameCountry_or_base_faction",
+        "typed_equipment_slots": {
+          "inscription": 2201,
+          "rune": 0,
+          "skin": 0
+        },
+        "skill_vector_slot_count": 6,
+        "ordered_skills": [
+          {
+            "ordinal": 0,
+            "instance_alias": "skill-0011",
+            "skill_id": 2784,
+            "prototype": 94,
+            "priority": 0
+          },
+          {
+            "ordinal": 1,
+            "instance_alias": "skill-0012",
+            "skill_id": 2800,
+            "prototype": 65,
+            "priority": 0
+          },
+          {
+            "ordinal": 2,
+            "instance_alias": "skill-0013",
+            "skill_id": 2805,
+            "prototype": 65,
+            "priority": 0
+          },
+          {
+            "ordinal": 3,
+            "instance_alias": "skill-0014",
+            "skill_id": 2789,
+            "prototype": 53,
+            "priority": 0
+          },
+          {
+            "ordinal": 4,
+            "instance_alias": "skill-0015",
+            "skill_id": 2794,
+            "prototype": 346,
+            "priority": 0
+          },
+          {
+            "ordinal": 5,
+            "instance_alias": "skill-0016",
+            "skill_id": 2201,
+            "prototype": 62,
+            "priority": 0
+          }
+        ]
+      },
+      "card-0004": {
+        "card_id": 64,
+        "position": -1,
+        "runtime_current_country_raw": 0,
+        "country_projection": "signed32_BattleCard_0x64_not_full_isSameCountry_or_base_faction",
+        "typed_equipment_slots": {
+          "inscription": 2241,
+          "rune": 0,
+          "skin": 0
+        },
+        "skill_vector_slot_count": 8,
+        "ordered_skills": [
+          {
+            "ordinal": 0,
+            "instance_alias": "skill-0017",
+            "skill_id": 2868,
+            "prototype": 100,
+            "priority": 0
+          },
+          {
+            "ordinal": 1,
+            "instance_alias": "skill-0018",
+            "skill_id": 2869,
+            "prototype": 346,
+            "priority": 0
+          },
+          {
+            "ordinal": 2,
+            "instance_alias": "skill-0019",
+            "skill_id": 2872,
+            "prototype": 71,
+            "priority": 0
+          },
+          {
+            "ordinal": 3,
+            "instance_alias": "skill-0020",
+            "skill_id": 2877,
+            "prototype": 207,
+            "priority": 0
+          },
+          {
+            "ordinal": 4,
+            "instance_alias": "skill-0021",
+            "skill_id": 2882,
+            "prototype": 202,
+            "priority": 0
+          },
+          {
+            "ordinal": 5,
+            "instance_alias": "skill-0022",
+            "skill_id": 2241,
+            "prototype": 64,
+            "priority": 0
+          },
+          {
+            "ordinal": 6,
+            "instance_alias": "skill-0023",
+            "skill_id": 3221,
+            "prototype": 240,
+            "priority": 200
+          },
+          {
+            "ordinal": 7,
+            "instance_alias": "skill-0024",
+            "skill_id": 6034,
+            "prototype": 233,
+            "priority": 200
+          }
+        ]
+      },
+      "card-0005": {
+        "card_id": 38,
+        "position": -1,
+        "runtime_current_country_raw": 0,
+        "country_projection": "signed32_BattleCard_0x64_not_full_isSameCountry_or_base_faction",
+        "typed_equipment_slots": {
+          "inscription": 2245,
+          "rune": 0,
+          "skin": 0
+        },
+        "skill_vector_slot_count": 4,
+        "ordered_skills": [
+          {
+            "ordinal": 0,
+            "instance_alias": "skill-0025",
+            "skill_id": 50,
+            "prototype": 250,
+            "priority": 0
+          },
+          {
+            "ordinal": 1,
+            "instance_alias": "skill-0026",
+            "skill_id": 186,
+            "prototype": 270,
+            "priority": 0
+          },
+          {
+            "ordinal": 2,
+            "instance_alias": "skill-0027",
+            "skill_id": 1246,
+            "prototype": 96,
+            "priority": 0
+          },
+          {
+            "ordinal": 3,
+            "instance_alias": "skill-0028",
+            "skill_id": 2245,
+            "prototype": 91,
+            "priority": 0
+          }
+        ]
+      },
+      "card-0006": {
+        "card_id": 62,
+        "position": -1,
+        "runtime_current_country_raw": 3,
+        "country_projection": "signed32_BattleCard_0x64_not_full_isSameCountry_or_base_faction",
+        "typed_equipment_slots": {
+          "inscription": 2246,
+          "rune": 0,
+          "skin": 0
+        },
+        "skill_vector_slot_count": 8,
+        "ordered_skills": [
+          {
+            "ordinal": 0,
+            "instance_alias": "skill-0029",
+            "skill_id": 2831,
+            "prototype": 260,
+            "priority": 0
+          },
+          {
+            "ordinal": 1,
+            "instance_alias": "skill-0030",
+            "skill_id": 2825,
+            "prototype": 252,
+            "priority": 0
+          },
+          {
+            "ordinal": 2,
+            "instance_alias": "skill-0031",
+            "skill_id": 2836,
+            "prototype": 347,
+            "priority": 0
+          },
+          {
+            "ordinal": 3,
+            "instance_alias": "skill-0032",
+            "skill_id": 2815,
+            "prototype": 347,
+            "priority": 0
+          },
+          {
+            "ordinal": 4,
+            "instance_alias": "skill-0033",
+            "skill_id": 2826,
+            "prototype": 334,
+            "priority": 0
+          },
+          {
+            "ordinal": 5,
+            "instance_alias": "skill-0034",
+            "skill_id": 2246,
+            "prototype": 96,
+            "priority": 0
+          },
+          {
+            "ordinal": 6,
+            "instance_alias": "skill-0035",
+            "skill_id": 2893,
+            "prototype": 40,
+            "priority": 100
+          },
+          {
+            "ordinal": 7,
+            "instance_alias": "skill-0036",
+            "skill_id": 3221,
+            "prototype": 240,
+            "priority": 200
+          }
+        ]
+      },
+      "card-0007": {
+        "card_id": 213,
+        "position": -1,
+        "runtime_current_country_raw": 3,
+        "country_projection": "signed32_BattleCard_0x64_not_full_isSameCountry_or_base_faction",
+        "typed_equipment_slots": {
+          "inscription": 0,
+          "rune": 0,
+          "skin": 0
+        },
+        "skill_vector_slot_count": 3,
+        "ordered_skills": [
+          {
+            "ordinal": 0,
+            "instance_alias": "skill-0037",
+            "skill_id": 46,
+            "prototype": 250,
+            "priority": 0
+          },
+          {
+            "ordinal": 1,
+            "instance_alias": "skill-0038",
+            "skill_id": 690,
+            "prototype": 43,
+            "priority": 0
+          },
+          {
+            "ordinal": 2,
+            "instance_alias": "skill-0039",
+            "skill_id": 182,
+            "prototype": 270,
+            "priority": 0
+          }
+        ]
+      },
+      "card-0008": {
+        "card_id": 280,
+        "position": -1,
+        "runtime_current_country_raw": 0,
+        "country_projection": "signed32_BattleCard_0x64_not_full_isSameCountry_or_base_faction",
+        "typed_equipment_slots": {
+          "inscription": 0,
+          "rune": 0,
+          "skin": 0
+        },
+        "skill_vector_slot_count": 3,
+        "ordered_skills": [
+          {
+            "ordinal": 0,
+            "instance_alias": "skill-0040",
+            "skill_id": 737,
+            "prototype": 4,
+            "priority": 0
+          },
+          {
+            "ordinal": 1,
+            "instance_alias": "skill-0041",
+            "skill_id": 66,
+            "prototype": 208,
+            "priority": 0
+          },
+          {
+            "ordinal": 2,
+            "instance_alias": "skill-0042",
+            "skill_id": 437,
+            "prototype": 204,
+            "priority": 100
+          }
+        ]
+      }
+    }
+  }
+}
