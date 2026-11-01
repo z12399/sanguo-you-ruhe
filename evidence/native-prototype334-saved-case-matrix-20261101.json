@@ -1,0 +1,3175 @@
+{
+  "kind": "C334_saved_native_end_author_matrix_not_independent_acceptance",
+  "main": [
+    {
+      "profile": "packaged",
+      "case": "203_first_attempt_control",
+      "native_end_number": 1,
+      "microsteps": 57,
+      "status": "registered_source_oracle_pass",
+      "source_epoch": "execution003_original_wrong100_filter",
+      "prereg": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/prereg003.public.json",
+        "bytes": 14212,
+        "sha256": "5047b3edc11d18fce67c6b6e5f0b435490306e7bdb3fc5695afeed589c4efd64"
+      },
+      "worker": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/worker334_003.py",
+        "bytes": 12526,
+        "sha256": "4092bb7e543b36d59dea300cab3df4a048c62bb2fca14208190809a011f377d1"
+      },
+      "raw_before_oracle": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/root-native-run001/packaged-203_first_attempt_control-raw-before-oracle.json.gz",
+        "bytes": 9721,
+        "sha256": "d07b284f90f5f8f6392e5726c0625cb87369ebaa091abb665e4bf6a64e933495"
+      },
+      "input": {
+        "id": "203_first_attempt_control",
+        "placement": "preplaced_original_extra_cards",
+        "down_primary": [],
+        "up_primary": [],
+        "down_extra": [
+          {
+            "card_id": 220,
+            "level": 70,
+            "stars": 1,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "up_extra": [
+          {
+            "card_id": 220,
+            "level": 70,
+            "stars": 1,
+            "inscription": 51,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "tape_byte": 1,
+        "max_native_turns": 8,
+        "oracle": {
+          "focal_source": "down220",
+          "focal_defense_skill": 51,
+          "attacker_flags21_22": [
+            0,
+            0
+          ],
+          "203_gate_reached": true,
+          "local203_rng_consumed": 1,
+          "203_enable88": 1,
+          "input_scope": "first actual203 onTrigger with original source/target; doesnotinferallrandomness or requireexecabsence"
+        }
+      },
+      "saved_result": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/root-native-run001/packaged-203_first_attempt_control.json.gz",
+        "bytes": 10797,
+        "sha256": "2e6236e333b43b20abb2893348dc44e69aa636575eb436f1c4fd2f43c56b38ff"
+      },
+      "original_failure": null,
+      "posthoc_derivation": null,
+      "trace_entries": 58,
+      "events": 17,
+      "evidence": {
+        "constructor_returns": 0,
+        "factory334_config_bound_returns": 0,
+        "actual334_IDs": [],
+        "event_kind_counts": {
+          "203_enter": 3,
+          "defense_local_rng_read": 3,
+          "203_return": 3,
+          "during_enter": 2,
+          "normal_receiver": 2,
+          "during_return": 2,
+          "on_attacked_damage": 2
+        },
+        "focal203": {
+          "skill_id": 51,
+          "attacker": {
+            "instance": "card-1",
+            "card_id": 220,
+            "side": "down",
+            "state": 2,
+            "position": 0,
+            "attack": 332,
+            "HP": 1700,
+            "maxHP": 3400,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0,
+            "shield": 0,
+            "raw_21": 0,
+            "raw_22": 0
+          },
+          "local_rng_reads": 1,
+          "enable88_after": true,
+          "rng_position_before": 0,
+          "rng_position_after": 1
+        }
+      },
+      "terminal_value_projection": {
+        "turn_internal": 6,
+        "phase": 5,
+        "next_phase": 0,
+        "current_side": "down",
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "random_position": 5,
+        "players": {
+          "down": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [],
+              "grave": [
+                {
+                  "card_id": 220,
+                  "state": 3,
+                  "attack": 332,
+                  "hp": -50,
+                  "max_hp": 3400,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 876,
+                      "prototype": 338,
+                      "priority": -500
+                    },
+                    {
+                      "skill_id": 953,
+                      "prototype": 337,
+                      "priority": -100
+                    },
+                    {
+                      "skill_id": 950,
+                      "prototype": 15,
+                      "priority": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "up": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [],
+              "grave": [
+                {
+                  "card_id": 220,
+                  "state": 3,
+                  "attack": 332,
+                  "hp": -550,
+                  "max_hp": 3400,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 876,
+                      "prototype": 338,
+                      "priority": -500
+                    },
+                    {
+                      "skill_id": 953,
+                      "prototype": 337,
+                      "priority": -100
+                    },
+                    {
+                      "skill_id": 51,
+                      "prototype": 203,
+                      "priority": -100
+                    },
+                    {
+                      "skill_id": 950,
+                      "prototype": 15,
+                      "priority": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile": "packaged",
+      "case": "203_first_attempt_ignore334",
+      "native_end_number": 2,
+      "microsteps": 50,
+      "status": "registered_source_oracle_pass",
+      "source_epoch": "execution003_original_wrong100_filter",
+      "prereg": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/prereg003.public.json",
+        "bytes": 14212,
+        "sha256": "5047b3edc11d18fce67c6b6e5f0b435490306e7bdb3fc5695afeed589c4efd64"
+      },
+      "worker": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/worker334_003.py",
+        "bytes": 12526,
+        "sha256": "4092bb7e543b36d59dea300cab3df4a048c62bb2fca14208190809a011f377d1"
+      },
+      "raw_before_oracle": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/root-native-run001/packaged-203_first_attempt_ignore334-raw-before-oracle.json.gz",
+        "bytes": 10007,
+        "sha256": "a84ee4db2506e189813d5f629b6710fe0139f7b53517c8b10fb4e9c26c935f75"
+      },
+      "input": {
+        "id": "203_first_attempt_ignore334",
+        "placement": "preplaced_original_extra_cards",
+        "down_primary": [],
+        "up_primary": [],
+        "down_extra": [
+          {
+            "card_id": 220,
+            "level": 70,
+            "stars": 1,
+            "inscription": 0,
+            "rune": 725,
+            "skin": 0
+          }
+        ],
+        "up_extra": [
+          {
+            "card_id": 220,
+            "level": 70,
+            "stars": 1,
+            "inscription": 51,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "tape_byte": 1,
+        "max_native_turns": 8,
+        "oracle": {
+          "focal_source": "down220",
+          "focal_defense_skill": 51,
+          "attacker_flags21_22": [
+            1,
+            1
+          ],
+          "203_gate_reached": true,
+          "local203_rng_consumed": 0,
+          "203_enable88": 0,
+          "only_input_delta_vs_control": "downRune0to725; all originalskills retained; native slotfixture not claimed legalRune"
+        }
+      },
+      "saved_result": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/root-native-run001/packaged-203_first_attempt_ignore334.json.gz",
+        "bytes": 11505,
+        "sha256": "219c085dd2609fcb746bb08226b113e52467f6554a93a079249e5c3c84b46792"
+      },
+      "original_failure": null,
+      "posthoc_derivation": null,
+      "trace_entries": 51,
+      "events": 24,
+      "evidence": {
+        "constructor_returns": 1,
+        "factory334_config_bound_returns": 1,
+        "actual334_IDs": [
+          725
+        ],
+        "event_kind_counts": {
+          "factory334_enter": 1,
+          "ctor334_enter": 1,
+          "ctor334_return": 1,
+          "factory334_return": 1,
+          "203_enter": 2,
+          "203_return": 2,
+          "during_enter": 4,
+          "normal_receiver": 4,
+          "during_return": 4,
+          "on_attacked_damage": 4
+        },
+        "focal203": {
+          "skill_id": 51,
+          "attacker": {
+            "instance": "card-1",
+            "card_id": 220,
+            "side": "down",
+            "state": 2,
+            "position": 0,
+            "attack": 332,
+            "HP": 1700,
+            "maxHP": 3400,
+            "inscription": 0,
+            "rune": 725,
+            "skin": 0,
+            "shield": 0,
+            "raw_21": 1,
+            "raw_22": 1
+          },
+          "local_rng_reads": 0,
+          "enable88_after": false,
+          "rng_position_before": 0,
+          "rng_position_after": 0
+        }
+      },
+      "terminal_value_projection": {
+        "turn_internal": 5,
+        "phase": 5,
+        "next_phase": 0,
+        "current_side": "up",
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false,
+        "random_position": 2,
+        "players": {
+          "down": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [],
+              "grave": [
+                {
+                  "card_id": 220,
+                  "state": 3,
+                  "attack": 332,
+                  "hp": -550,
+                  "max_hp": 3400,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 876,
+                      "prototype": 338,
+                      "priority": -500
+                    },
+                    {
+                      "skill_id": 953,
+                      "prototype": 337,
+                      "priority": -100
+                    },
+                    {
+                      "skill_id": 950,
+                      "prototype": 15,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 725,
+                      "prototype": 334,
+                      "priority": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "up": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [],
+              "grave": [
+                {
+                  "card_id": 220,
+                  "state": 3,
+                  "attack": 332,
+                  "hp": -50,
+                  "max_hp": 3400,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 876,
+                      "prototype": 338,
+                      "priority": -500
+                    },
+                    {
+                      "skill_id": 953,
+                      "prototype": 337,
+                      "priority": -100
+                    },
+                    {
+                      "skill_id": 51,
+                      "prototype": 203,
+                      "priority": -100
+                    },
+                    {
+                      "skill_id": 950,
+                      "prototype": 15,
+                      "priority": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile": "packaged",
+      "case": "334_does_not_bypass_real2664_shield",
+      "native_end_number": 3,
+      "microsteps": 109,
+      "status": "registered_source_oracle_pass",
+      "source_epoch": "execution003_original_wrong100_filter",
+      "prereg": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/prereg003.public.json",
+        "bytes": 14212,
+        "sha256": "5047b3edc11d18fce67c6b6e5f0b435490306e7bdb3fc5695afeed589c4efd64"
+      },
+      "worker": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/worker334_003.py",
+        "bytes": 12526,
+        "sha256": "4092bb7e543b36d59dea300cab3df4a048c62bb2fca14208190809a011f377d1"
+      },
+      "raw_before_oracle": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/root-native-run001/packaged-334_does_not_bypass_real2664_shield-raw-before-oracle.json.gz",
+        "bytes": 19751,
+        "sha256": "9922749e06e0b802702124975d42f948031e4feea5f268922490e74e46c8d0a2"
+      },
+      "input": {
+        "id": "334_does_not_bypass_real2664_shield",
+        "placement": "ordinary_draw_original_entry_producer",
+        "down_primary": [
+          {
+            "card_id": 4,
+            "level": 70,
+            "stars": 5,
+            "inscription": 0,
+            "rune": 725,
+            "skin": 0
+          }
+        ],
+        "up_primary": [
+          {
+            "card_id": 109,
+            "level": 70,
+            "stars": 1,
+            "inscription": 2664,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "down_extra": [],
+        "up_extra": [],
+        "tape_byte": 100,
+        "max_native_turns": 12,
+        "prior_exact_base_fixture": {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-shield-prereg005.public.json",
+          "bytes": 4739,
+          "sha256": "cff13ead6a26c7990247cfe820fc507320a4c9ca9ef41d71a6c2c45c316f2f1c"
+        },
+        "oracle": {
+          "334_source_owner_flags21_22": [
+            1,
+            1
+          ],
+          "original80_skill": 2664,
+          "source_entry_LR": "0x9d7500",
+          "original_setShield_LR": "0x9f36e0",
+          "shield_written_by_true_producer": 1500,
+          "original_attack_each": 1493,
+          "first_shield_after": 7,
+          "first_normal_receiver": false,
+          "first_on_attacked_damage_callback": null,
+          "second_input_after_shield": 1486,
+          "second_206_calc": false,
+          "second_normal_request": 1486,
+          "second_receiver_caller": "0x9dd588",
+          "not_declared": "full80expiry/stacking orallshieldkinds"
+        }
+      },
+      "saved_result": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/root-native-run001/packaged-334_does_not_bypass_real2664_shield.json.gz",
+        "bytes": 22397,
+        "sha256": "100ce2eed6e8e3da300353d50b5f8e6ca3dc0d4b1a654c71bcf2b4de451fb120"
+      },
+      "original_failure": null,
+      "posthoc_derivation": null,
+      "trace_entries": 110,
+      "events": 55,
+      "evidence": {
+        "constructor_returns": 1,
+        "factory334_config_bound_returns": 1,
+        "actual334_IDs": [
+          725
+        ],
+        "event_kind_counts": {
+          "factory334_enter": 1,
+          "ctor334_enter": 1,
+          "ctor334_return": 1,
+          "factory334_return": 1,
+          "80_enter": 1,
+          "setShield_enter": 1,
+          "setShield_return": 1,
+          "80_return": 1,
+          "203_enter": 3,
+          "defense_local_rng_read": 3,
+          "203_return": 3,
+          "during_enter": 8,
+          "normal_receiver": 7,
+          "during_return": 8,
+          "on_attacked_damage": 7,
+          "206_enter": 4,
+          "206_return": 4
+        },
+        "focal_shield": {
+          "configured_skill": 2664,
+          "prototype": 80,
+          "active_caller": "0x9d7500",
+          "setShield_caller": "0x9f36e0",
+          "setShield": 1500,
+          "first_attack": 1493,
+          "first_shield": 1500,
+          "first_shield_after": 7,
+          "first_result": 0,
+          "second_attack": 1493,
+          "second_shield": 7,
+          "second_received": 1486,
+          "second_callback": 1486
+        }
+      },
+      "terminal_value_projection": {
+        "turn_internal": 11,
+        "phase": 5,
+        "next_phase": 0,
+        "current_side": "up",
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false,
+        "random_position": 10,
+        "players": {
+          "down": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [
+                {
+                  "card_id": 4,
+                  "state": 2,
+                  "attack": 1493,
+                  "hp": 4498,
+                  "max_hp": 5800,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 55,
+                      "prototype": 203,
+                      "priority": -100
+                    },
+                    {
+                      "skill_id": 50,
+                      "prototype": 250,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 60,
+                      "prototype": 260,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 976,
+                      "prototype": 336,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 725,
+                      "prototype": 334,
+                      "priority": 0
+                    }
+                  ]
+                }
+              ],
+              "grave": []
+            }
+          },
+          "up": {
+            "wall_hp": 997014,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [],
+              "grave": [
+                {
+                  "card_id": 109,
+                  "state": 3,
+                  "attack": 905,
+                  "hp": -265,
+                  "max_hp": 5700,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 2145,
+                      "prototype": 302,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 890,
+                      "prototype": 92,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2664,
+                      "prototype": 80,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 514,
+                      "prototype": 206,
+                      "priority": 200
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile": "packaged",
+      "case": "true100_new_owner_contains_native334",
+      "native_end_number": 4,
+      "microsteps": 64,
+      "status": "original_prereg_oracle_failed_complete_native_end_posthoc_source_and_birth_verified",
+      "source_epoch": "execution003_original_wrong100_filter",
+      "prereg": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/prereg003.public.json",
+        "bytes": 14212,
+        "sha256": "5047b3edc11d18fce67c6b6e5f0b435490306e7bdb3fc5695afeed589c4efd64"
+      },
+      "worker": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/worker334_003.py",
+        "bytes": 12526,
+        "sha256": "4092bb7e543b36d59dea300cab3df4a048c62bb2fca14208190809a011f377d1"
+      },
+      "raw_before_oracle": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/root-native-run001/packaged-true100_new_owner_contains_native334-raw-before-oracle.json.gz",
+        "bytes": 23650,
+        "sha256": "a3013fa6ad38861e9ad6e7a8469556a4f05ee701f00dcb0416ef994b073f98f1"
+      },
+      "input": {
+        "id": "true100_new_owner_contains_native334",
+        "placement": "ordinary_rebuilt_template_from_actual100",
+        "down_primary": [
+          {
+            "card_id": 13,
+            "level": 6,
+            "stars": 1,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "up_primary": [],
+        "down_extra": [
+          {
+            "card_id": 65,
+            "level": 70,
+            "stars": 1,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "up_extra": [
+          {
+            "card_id": 64,
+            "level": 70,
+            "stars": 1,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "tape_byte": 100,
+        "max_native_turns": 32,
+        "oracle": {
+          "actual100_skill": 2868,
+          "actual100_params": [
+            100,
+            1,
+            1
+          ],
+          "condition": "unique enemyfield65 donor, normal original100 cast mustoccur; no directcreate_child fixture",
+          "new_owner_card_id": 65,
+          "new_owner_different_from_donor_and_caster": true,
+          "334_skill_id_on_new_owner": 2826,
+          "fresh_334_skill_pointer_not_original": true,
+          "new_owner_flags21_22": [
+            1,
+            1
+          ],
+          "no_full_Card14_inheritance_claim": true,
+          "no_requirement_child_survives_to_arbitrary_nextaction": true
+        }
+      },
+      "saved_result": null,
+      "original_failure": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/root-native-run001/packaged-true100_new_owner_contains_native334-failure.json.gz",
+        "bytes": 28730,
+        "sha256": "2570a2ff1b785a23817a56fcdcc08f9ad7328461a090d5b264112e2f04ccb207"
+      },
+      "posthoc_derivation": {
+        "file": "outputs/prototype334-readable-spec-20261101/diagnosis004/posthoc-source-check004.public.json",
+        "bytes": 44127,
+        "sha256": "1112816eae209381810f622afe32787b125a58908b6b7fa082cafc4dce7fb64d"
+      },
+      "trace_entries": 65,
+      "events": 32,
+      "evidence": {
+        "constructor_returns": 2,
+        "factory334_config_bound_returns": 2,
+        "actual334_IDs": [
+          2826
+        ],
+        "event_kind_counts": {
+          "factory334_enter": 2,
+          "ctor334_enter": 2,
+          "ctor334_return": 2,
+          "factory334_return": 2,
+          "during_enter": 5,
+          "normal_receiver": 5,
+          "during_return": 5,
+          "on_attacked_damage": 5,
+          "100_enter": 1,
+          "100_missing_p4_donor": 1,
+          "100_child_returned": 1,
+          "100_return": 1
+        },
+        "true100_birth": {
+          "initial_direct100": 2868,
+          "actual_wrapper": 2869,
+          "actual100": 2886,
+          "caller_va": "0xa05698",
+          "owner_state": 3,
+          "counter": 19999,
+          "step": 30,
+          "caster": {
+            "instance": "card-3",
+            "card_id": 64,
+            "side": "up",
+            "state": 3,
+            "position": -1,
+            "attack": 1500,
+            "HP": -750,
+            "maxHP": 3000,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0,
+            "shield": 0,
+            "raw_21": 0,
+            "raw_22": 0
+          },
+          "donor": {
+            "instance": "card-1",
+            "card_id": 65,
+            "side": "down",
+            "state": 2,
+            "position": 0,
+            "attack": 1500,
+            "HP": 3320,
+            "maxHP": 6320,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0,
+            "shield": 0,
+            "raw_21": 1,
+            "raw_22": 1,
+            "ordered_skills": [
+              {
+                "instance": "skill-6",
+                "skill_id": 2899,
+                "prototype": 347,
+                "priority": 0,
+                "counter": 100000,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  100,
+                  2904
+                ]
+              },
+              {
+                "instance": "skill-7",
+                "skill_id": 2909,
+                "prototype": 347,
+                "priority": 0,
+                "counter": 100000,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  100,
+                  2914
+                ]
+              },
+              {
+                "instance": "skill-8",
+                "skill_id": 2919,
+                "prototype": 64,
+                "priority": 0,
+                "counter": 100000,
+                "magic": true,
+                "Summon": false,
+                "params": [
+                  100,
+                  0,
+                  9999,
+                  2
+                ]
+              },
+              {
+                "instance": "skill-9",
+                "skill_id": 2920,
+                "prototype": 64,
+                "priority": 0,
+                "counter": 1,
+                "magic": true,
+                "Summon": false,
+                "params": [
+                  100,
+                  0,
+                  9999,
+                  3
+                ]
+              },
+              {
+                "instance": "skill-10",
+                "skill_id": 2921,
+                "prototype": 250,
+                "priority": 0,
+                "counter": 1,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  50,
+                  100,
+                  0
+                ]
+              },
+              {
+                "instance": "skill-1",
+                "skill_id": 2826,
+                "prototype": 334,
+                "priority": 0,
+                "counter": 100000,
+                "magic": false,
+                "Summon": false,
+                "params": []
+              },
+              {
+                "instance": "skill-11",
+                "skill_id": 2894,
+                "prototype": 40,
+                "priority": 100,
+                "counter": 1,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  101,
+                  50
+                ]
+              }
+            ]
+          },
+          "child": {
+            "instance": "card-4",
+            "card_id": 65,
+            "side": "up",
+            "state": 2,
+            "position": 0,
+            "attack": 1,
+            "HP": 1,
+            "maxHP": 6020,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0,
+            "shield": 0,
+            "raw_21": 1,
+            "raw_22": 1,
+            "ordered_skills": [
+              {
+                "instance": "skill-21",
+                "skill_id": 2899,
+                "prototype": 347,
+                "priority": 0,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  100,
+                  2904
+                ]
+              },
+              {
+                "instance": "skill-22",
+                "skill_id": 2909,
+                "prototype": 347,
+                "priority": 0,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  100,
+                  2914
+                ]
+              },
+              {
+                "instance": "skill-23",
+                "skill_id": 2919,
+                "prototype": 64,
+                "priority": 0,
+                "counter": 99999,
+                "magic": true,
+                "Summon": false,
+                "params": [
+                  100,
+                  0,
+                  9999,
+                  2
+                ]
+              },
+              {
+                "instance": "skill-24",
+                "skill_id": 2920,
+                "prototype": 64,
+                "priority": 0,
+                "counter": 99999,
+                "magic": true,
+                "Summon": false,
+                "params": [
+                  100,
+                  0,
+                  9999,
+                  3
+                ]
+              },
+              {
+                "instance": "skill-25",
+                "skill_id": 2921,
+                "prototype": 250,
+                "priority": 0,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  50,
+                  100,
+                  0
+                ]
+              },
+              {
+                "instance": "skill-20",
+                "skill_id": 2826,
+                "prototype": 334,
+                "priority": 0,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": []
+              },
+              {
+                "instance": "skill-26",
+                "skill_id": 2894,
+                "prototype": 40,
+                "priority": 100,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  101,
+                  50
+                ]
+              }
+            ]
+          },
+          "original_declared2868_source_expectation_fulfilled": false,
+          "new_guard_was_pre_registered_for_this_run": false
+        }
+      },
+      "terminal_value_projection": {
+        "turn_internal": 5,
+        "phase": 5,
+        "next_phase": 0,
+        "current_side": "up",
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false,
+        "random_position": 25,
+        "players": {
+          "down": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [
+                {
+                  "card_id": 13,
+                  "state": 1,
+                  "attack": 292,
+                  "hp": 1548,
+                  "max_hp": 1548,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 171,
+                      "prototype": 260,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 177,
+                      "prototype": 252,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 1671,
+                      "prototype": 207,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 176,
+                      "prototype": 240,
+                      "priority": 200
+                    }
+                  ]
+                }
+              ],
+              "field": [
+                {
+                  "card_id": 65,
+                  "state": 2,
+                  "attack": 1500,
+                  "hp": 2308,
+                  "max_hp": 6620,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 2899,
+                      "prototype": 347,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2909,
+                      "prototype": 347,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2919,
+                      "prototype": 64,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2920,
+                      "prototype": 64,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2921,
+                      "prototype": 250,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2826,
+                      "prototype": 334,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2894,
+                      "prototype": 40,
+                      "priority": 100
+                    }
+                  ]
+                }
+              ],
+              "grave": []
+            }
+          },
+          "up": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [],
+              "grave": [
+                {
+                  "card_id": 64,
+                  "state": 3,
+                  "attack": 1500,
+                  "hp": -750,
+                  "max_hp": 3000,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 2868,
+                      "prototype": 100,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2869,
+                      "prototype": 346,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2870,
+                      "prototype": 71,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2875,
+                      "prototype": 207,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2880,
+                      "prototype": 202,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 3221,
+                      "prototype": 240,
+                      "priority": 200
+                    },
+                    {
+                      "skill_id": 6034,
+                      "prototype": 233,
+                      "priority": 200
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile": "packaged",
+      "case": "true100_cleared_rune_does_not_copy_old_flags",
+      "native_end_number": 5,
+      "microsteps": 45,
+      "status": "registered_source_oracle_pass",
+      "source_epoch": "continuation007_correct_346_to2886_source",
+      "prereg": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/prereg007.public.json",
+        "bytes": 18879,
+        "sha256": "a5689252a2ee33d59920a072fe15a1dc81869f26e3ca06364420b537fac7ccbd"
+      },
+      "worker": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/worker334_007.py",
+        "bytes": 13383,
+        "sha256": "5dfc140fc8b0017a0791021de5bb9515a4a574e025e323e9fe2d1193bbaa332b"
+      },
+      "raw_before_oracle": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/root-native-run001/packaged-true100_cleared_rune_does_not_copy_old_flags-raw-before-oracle.json.gz",
+        "bytes": 19434,
+        "sha256": "0a432574b06dc5c1d620d2fefcfa79a971dd684c3fe2913c9b3521f070d3fc7d"
+      },
+      "input": {
+        "id": "true100_cleared_rune_does_not_copy_old_flags",
+        "placement": "ordinary_rebuilt_template_from_actual100",
+        "down_primary": [
+          {
+            "card_id": 13,
+            "level": 6,
+            "stars": 1,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "up_primary": [],
+        "down_extra": [
+          {
+            "card_id": 4,
+            "level": 70,
+            "stars": 5,
+            "inscription": 0,
+            "rune": 725,
+            "skin": 0
+          }
+        ],
+        "up_extra": [
+          {
+            "card_id": 64,
+            "level": 70,
+            "stars": 1,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "tape_byte": 100,
+        "max_native_turns": 32,
+        "oracle": {
+          "actual100_skill": 2868,
+          "actual100_params": [
+            100,
+            1,
+            1
+          ],
+          "donor_flags21_22": [
+            1,
+            1
+          ],
+          "new_owner_card_id": 4,
+          "new_owner_rune": 0,
+          "new_owner334_skill_IDs": [],
+          "new_owner_flags21_22": [
+            0,
+            0
+          ],
+          "source_reason": "missingp4 retainsIns/clearsRune/retainsSkin; ordinaryCard4rawgroup hasneither334nor95; original ownerflags are nottemplate fields",
+          "no_null_object_or_raw_flag_write": true
+        }
+      },
+      "saved_result": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/root-native-run001/packaged-true100_cleared_rune_does_not_copy_old_flags.json.gz",
+        "bytes": 21762,
+        "sha256": "86958c7ac7a2e203060d91a6ff9c5216cfd4ff75c89e3c83026455f0df20b11e"
+      },
+      "original_failure": null,
+      "posthoc_derivation": null,
+      "trace_entries": 46,
+      "events": 33,
+      "evidence": {
+        "constructor_returns": 1,
+        "factory334_config_bound_returns": 1,
+        "actual334_IDs": [
+          725
+        ],
+        "event_kind_counts": {
+          "factory334_enter": 1,
+          "ctor334_enter": 1,
+          "ctor334_return": 1,
+          "factory334_return": 1,
+          "during_enter": 5,
+          "normal_receiver": 5,
+          "during_return": 5,
+          "on_attacked_damage": 5,
+          "203_enter": 2,
+          "defense_local_rng_read": 1,
+          "203_return": 2,
+          "100_enter": 1,
+          "100_missing_p4_donor": 1,
+          "100_child_returned": 1,
+          "100_return": 1
+        },
+        "true100_birth": {
+          "initial_direct100": 2868,
+          "actual_wrapper": 2869,
+          "actual100": 2886,
+          "caller_va": "0xa05698",
+          "owner_state": 3,
+          "counter": 19999,
+          "step": 30,
+          "caster": {
+            "instance": "card-3",
+            "card_id": 64,
+            "side": "up",
+            "state": 3,
+            "position": -1,
+            "attack": 1500,
+            "HP": -1479,
+            "maxHP": 3000,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0,
+            "shield": 0,
+            "raw_21": 0,
+            "raw_22": 0
+          },
+          "donor": {
+            "instance": "card-1",
+            "card_id": 4,
+            "side": "down",
+            "state": 2,
+            "position": 0,
+            "attack": 1493,
+            "HP": 2800,
+            "maxHP": 5800,
+            "inscription": 0,
+            "rune": 725,
+            "skin": 0,
+            "shield": 0,
+            "raw_21": 1,
+            "raw_22": 1,
+            "ordered_skills": [
+              {
+                "instance": "skill-6",
+                "skill_id": 55,
+                "prototype": 203,
+                "priority": -100,
+                "counter": 100000,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  50
+                ]
+              },
+              {
+                "instance": "skill-7",
+                "skill_id": 50,
+                "prototype": 250,
+                "priority": 0,
+                "counter": 1,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  85,
+                  100,
+                  0
+                ]
+              },
+              {
+                "instance": "skill-8",
+                "skill_id": 60,
+                "prototype": 260,
+                "priority": 0,
+                "counter": 100000,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  100
+                ]
+              },
+              {
+                "instance": "skill-9",
+                "skill_id": 976,
+                "prototype": 336,
+                "priority": 0,
+                "counter": 100000,
+                "magic": false,
+                "Summon": false,
+                "params": []
+              },
+              {
+                "instance": "skill-1",
+                "skill_id": 725,
+                "prototype": 334,
+                "priority": 0,
+                "counter": 100000,
+                "magic": false,
+                "Summon": false,
+                "params": []
+              }
+            ]
+          },
+          "child": {
+            "instance": "card-4",
+            "card_id": 4,
+            "side": "up",
+            "state": 2,
+            "position": 0,
+            "attack": 1,
+            "HP": 1,
+            "maxHP": 5800,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0,
+            "shield": 0,
+            "raw_21": 0,
+            "raw_22": 0,
+            "ordered_skills": [
+              {
+                "instance": "skill-18",
+                "skill_id": 55,
+                "prototype": 203,
+                "priority": -100,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  50
+                ]
+              },
+              {
+                "instance": "skill-19",
+                "skill_id": 50,
+                "prototype": 250,
+                "priority": 0,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  85,
+                  100,
+                  0
+                ]
+              },
+              {
+                "instance": "skill-20",
+                "skill_id": 60,
+                "prototype": 260,
+                "priority": 0,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  100
+                ]
+              },
+              {
+                "instance": "skill-21",
+                "skill_id": 976,
+                "prototype": 336,
+                "priority": 0,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": []
+              }
+            ]
+          },
+          "original_declared2868_source_expectation_fulfilled": false,
+          "new_guard_was_pre_registered_for_this_run": true
+        }
+      },
+      "terminal_value_projection": {
+        "turn_internal": 3,
+        "phase": 5,
+        "next_phase": 0,
+        "current_side": "up",
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false,
+        "random_position": 10,
+        "players": {
+          "down": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [
+                {
+                  "card_id": 13,
+                  "state": 1,
+                  "attack": 292,
+                  "hp": 1548,
+                  "max_hp": 1548,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 171,
+                      "prototype": 260,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 177,
+                      "prototype": 252,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 1671,
+                      "prototype": 207,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 176,
+                      "prototype": 240,
+                      "priority": 200
+                    }
+                  ]
+                }
+              ],
+              "field": [
+                {
+                  "card_id": 4,
+                  "state": 2,
+                  "attack": 1493,
+                  "hp": 2811,
+                  "max_hp": 5800,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 55,
+                      "prototype": 203,
+                      "priority": -100
+                    },
+                    {
+                      "skill_id": 50,
+                      "prototype": 250,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 60,
+                      "prototype": 260,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 976,
+                      "prototype": 336,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 725,
+                      "prototype": 334,
+                      "priority": 0
+                    }
+                  ]
+                }
+              ],
+              "grave": []
+            }
+          },
+          "up": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [],
+              "grave": [
+                {
+                  "card_id": 64,
+                  "state": 3,
+                  "attack": 1500,
+                  "hp": -1479,
+                  "max_hp": 3000,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 2868,
+                      "prototype": 100,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2869,
+                      "prototype": 346,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2870,
+                      "prototype": 71,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2875,
+                      "prototype": 207,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2880,
+                      "prototype": 202,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 3221,
+                      "prototype": 240,
+                      "priority": 200
+                    },
+                    {
+                      "skill_id": 6034,
+                      "prototype": 233,
+                      "priority": 200
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile": "cache",
+      "case": "203_first_attempt_control",
+      "native_end_number": 6,
+      "microsteps": 57,
+      "status": "registered_source_oracle_pass",
+      "source_epoch": "continuation007_correct_346_to2886_source",
+      "prereg": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/prereg007.public.json",
+        "bytes": 18879,
+        "sha256": "a5689252a2ee33d59920a072fe15a1dc81869f26e3ca06364420b537fac7ccbd"
+      },
+      "worker": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/worker334_007.py",
+        "bytes": 13383,
+        "sha256": "5dfc140fc8b0017a0791021de5bb9515a4a574e025e323e9fe2d1193bbaa332b"
+      },
+      "raw_before_oracle": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/root-native-run001/cache-203_first_attempt_control-raw-before-oracle.json.gz",
+        "bytes": 9720,
+        "sha256": "854a2388fe7e39bdb26927ce1148fac5b75a2c14416ea6e6726b0c8daf56cb1e"
+      },
+      "input": {
+        "id": "203_first_attempt_control",
+        "placement": "preplaced_original_extra_cards",
+        "down_primary": [],
+        "up_primary": [],
+        "down_extra": [
+          {
+            "card_id": 220,
+            "level": 70,
+            "stars": 1,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "up_extra": [
+          {
+            "card_id": 220,
+            "level": 70,
+            "stars": 1,
+            "inscription": 51,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "tape_byte": 1,
+        "max_native_turns": 8,
+        "oracle": {
+          "focal_source": "down220",
+          "focal_defense_skill": 51,
+          "attacker_flags21_22": [
+            0,
+            0
+          ],
+          "203_gate_reached": true,
+          "local203_rng_consumed": 1,
+          "203_enable88": 1,
+          "input_scope": "first actual203 onTrigger with original source/target; doesnotinferallrandomness or requireexecabsence"
+        }
+      },
+      "saved_result": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/root-native-run001/cache-203_first_attempt_control.json.gz",
+        "bytes": 10798,
+        "sha256": "6d6064d6a593f1b0546d0fa234f2548fd382d7f4d8a9fa265958d1071d10d6a0"
+      },
+      "original_failure": null,
+      "posthoc_derivation": null,
+      "trace_entries": 58,
+      "events": 17,
+      "evidence": {
+        "constructor_returns": 0,
+        "factory334_config_bound_returns": 0,
+        "actual334_IDs": [],
+        "event_kind_counts": {
+          "203_enter": 3,
+          "defense_local_rng_read": 3,
+          "203_return": 3,
+          "during_enter": 2,
+          "normal_receiver": 2,
+          "during_return": 2,
+          "on_attacked_damage": 2
+        },
+        "focal203": {
+          "skill_id": 51,
+          "attacker": {
+            "instance": "card-1",
+            "card_id": 220,
+            "side": "down",
+            "state": 2,
+            "position": 0,
+            "attack": 332,
+            "HP": 1700,
+            "maxHP": 3400,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0,
+            "shield": 0,
+            "raw_21": 0,
+            "raw_22": 0
+          },
+          "local_rng_reads": 1,
+          "enable88_after": true,
+          "rng_position_before": 0,
+          "rng_position_after": 1
+        }
+      },
+      "terminal_value_projection": {
+        "turn_internal": 6,
+        "phase": 5,
+        "next_phase": 0,
+        "current_side": "down",
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "random_position": 5,
+        "players": {
+          "down": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [],
+              "grave": [
+                {
+                  "card_id": 220,
+                  "state": 3,
+                  "attack": 332,
+                  "hp": -50,
+                  "max_hp": 3400,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 876,
+                      "prototype": 338,
+                      "priority": -500
+                    },
+                    {
+                      "skill_id": 953,
+                      "prototype": 337,
+                      "priority": -100
+                    },
+                    {
+                      "skill_id": 950,
+                      "prototype": 15,
+                      "priority": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "up": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [],
+              "grave": [
+                {
+                  "card_id": 220,
+                  "state": 3,
+                  "attack": 332,
+                  "hp": -550,
+                  "max_hp": 3400,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 876,
+                      "prototype": 338,
+                      "priority": -500
+                    },
+                    {
+                      "skill_id": 953,
+                      "prototype": 337,
+                      "priority": -100
+                    },
+                    {
+                      "skill_id": 51,
+                      "prototype": 203,
+                      "priority": -100
+                    },
+                    {
+                      "skill_id": 950,
+                      "prototype": 15,
+                      "priority": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile": "cache",
+      "case": "203_first_attempt_ignore334",
+      "native_end_number": 7,
+      "microsteps": 50,
+      "status": "registered_source_oracle_pass",
+      "source_epoch": "continuation007_correct_346_to2886_source",
+      "prereg": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/prereg007.public.json",
+        "bytes": 18879,
+        "sha256": "a5689252a2ee33d59920a072fe15a1dc81869f26e3ca06364420b537fac7ccbd"
+      },
+      "worker": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/worker334_007.py",
+        "bytes": 13383,
+        "sha256": "5dfc140fc8b0017a0791021de5bb9515a4a574e025e323e9fe2d1193bbaa332b"
+      },
+      "raw_before_oracle": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/root-native-run001/cache-203_first_attempt_ignore334-raw-before-oracle.json.gz",
+        "bytes": 10006,
+        "sha256": "052d7719d04c41b7828dc514bd066fd30c850355ca6760d79746c6b7bbdf5b46"
+      },
+      "input": {
+        "id": "203_first_attempt_ignore334",
+        "placement": "preplaced_original_extra_cards",
+        "down_primary": [],
+        "up_primary": [],
+        "down_extra": [
+          {
+            "card_id": 220,
+            "level": 70,
+            "stars": 1,
+            "inscription": 0,
+            "rune": 725,
+            "skin": 0
+          }
+        ],
+        "up_extra": [
+          {
+            "card_id": 220,
+            "level": 70,
+            "stars": 1,
+            "inscription": 51,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "tape_byte": 1,
+        "max_native_turns": 8,
+        "oracle": {
+          "focal_source": "down220",
+          "focal_defense_skill": 51,
+          "attacker_flags21_22": [
+            1,
+            1
+          ],
+          "203_gate_reached": true,
+          "local203_rng_consumed": 0,
+          "203_enable88": 0,
+          "only_input_delta_vs_control": "downRune0to725; all originalskills retained; native slotfixture not claimed legalRune"
+        }
+      },
+      "saved_result": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/root-native-run001/cache-203_first_attempt_ignore334.json.gz",
+        "bytes": 11505,
+        "sha256": "926b983f9d0d399f469983905996ed16e6a88013f194200ea55da47a9408d56a"
+      },
+      "original_failure": null,
+      "posthoc_derivation": null,
+      "trace_entries": 51,
+      "events": 24,
+      "evidence": {
+        "constructor_returns": 1,
+        "factory334_config_bound_returns": 1,
+        "actual334_IDs": [
+          725
+        ],
+        "event_kind_counts": {
+          "factory334_enter": 1,
+          "ctor334_enter": 1,
+          "ctor334_return": 1,
+          "factory334_return": 1,
+          "203_enter": 2,
+          "203_return": 2,
+          "during_enter": 4,
+          "normal_receiver": 4,
+          "during_return": 4,
+          "on_attacked_damage": 4
+        },
+        "focal203": {
+          "skill_id": 51,
+          "attacker": {
+            "instance": "card-1",
+            "card_id": 220,
+            "side": "down",
+            "state": 2,
+            "position": 0,
+            "attack": 332,
+            "HP": 1700,
+            "maxHP": 3400,
+            "inscription": 0,
+            "rune": 725,
+            "skin": 0,
+            "shield": 0,
+            "raw_21": 1,
+            "raw_22": 1
+          },
+          "local_rng_reads": 0,
+          "enable88_after": false,
+          "rng_position_before": 0,
+          "rng_position_after": 0
+        }
+      },
+      "terminal_value_projection": {
+        "turn_internal": 5,
+        "phase": 5,
+        "next_phase": 0,
+        "current_side": "up",
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false,
+        "random_position": 2,
+        "players": {
+          "down": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [],
+              "grave": [
+                {
+                  "card_id": 220,
+                  "state": 3,
+                  "attack": 332,
+                  "hp": -550,
+                  "max_hp": 3400,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 876,
+                      "prototype": 338,
+                      "priority": -500
+                    },
+                    {
+                      "skill_id": 953,
+                      "prototype": 337,
+                      "priority": -100
+                    },
+                    {
+                      "skill_id": 950,
+                      "prototype": 15,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 725,
+                      "prototype": 334,
+                      "priority": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "up": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [],
+              "grave": [
+                {
+                  "card_id": 220,
+                  "state": 3,
+                  "attack": 332,
+                  "hp": -50,
+                  "max_hp": 3400,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 876,
+                      "prototype": 338,
+                      "priority": -500
+                    },
+                    {
+                      "skill_id": 953,
+                      "prototype": 337,
+                      "priority": -100
+                    },
+                    {
+                      "skill_id": 51,
+                      "prototype": 203,
+                      "priority": -100
+                    },
+                    {
+                      "skill_id": 950,
+                      "prototype": 15,
+                      "priority": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile": "cache",
+      "case": "334_does_not_bypass_real2664_shield",
+      "native_end_number": 8,
+      "microsteps": 109,
+      "status": "registered_source_oracle_pass",
+      "source_epoch": "continuation007_correct_346_to2886_source",
+      "prereg": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/prereg007.public.json",
+        "bytes": 18879,
+        "sha256": "a5689252a2ee33d59920a072fe15a1dc81869f26e3ca06364420b537fac7ccbd"
+      },
+      "worker": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/worker334_007.py",
+        "bytes": 13383,
+        "sha256": "5dfc140fc8b0017a0791021de5bb9515a4a574e025e323e9fe2d1193bbaa332b"
+      },
+      "raw_before_oracle": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/root-native-run001/cache-334_does_not_bypass_real2664_shield-raw-before-oracle.json.gz",
+        "bytes": 19750,
+        "sha256": "ecdc0bf76fc3a1a913884f26536335bd32b9ec0099862d77c3cff06f0a50b50f"
+      },
+      "input": {
+        "id": "334_does_not_bypass_real2664_shield",
+        "placement": "ordinary_draw_original_entry_producer",
+        "down_primary": [
+          {
+            "card_id": 4,
+            "level": 70,
+            "stars": 5,
+            "inscription": 0,
+            "rune": 725,
+            "skin": 0
+          }
+        ],
+        "up_primary": [
+          {
+            "card_id": 109,
+            "level": 70,
+            "stars": 1,
+            "inscription": 2664,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "down_extra": [],
+        "up_extra": [],
+        "tape_byte": 100,
+        "max_native_turns": 12,
+        "prior_exact_base_fixture": {
+          "file": "outputs/prototype206-readable-spec-20261101/prototype206-shield-prereg005.public.json",
+          "bytes": 4739,
+          "sha256": "cff13ead6a26c7990247cfe820fc507320a4c9ca9ef41d71a6c2c45c316f2f1c"
+        },
+        "oracle": {
+          "334_source_owner_flags21_22": [
+            1,
+            1
+          ],
+          "original80_skill": 2664,
+          "source_entry_LR": "0x9d7500",
+          "original_setShield_LR": "0x9f36e0",
+          "shield_written_by_true_producer": 1500,
+          "original_attack_each": 1493,
+          "first_shield_after": 7,
+          "first_normal_receiver": false,
+          "first_on_attacked_damage_callback": null,
+          "second_input_after_shield": 1486,
+          "second_206_calc": false,
+          "second_normal_request": 1486,
+          "second_receiver_caller": "0x9dd588",
+          "not_declared": "full80expiry/stacking orallshieldkinds"
+        }
+      },
+      "saved_result": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/root-native-run001/cache-334_does_not_bypass_real2664_shield.json.gz",
+        "bytes": 22402,
+        "sha256": "f8146fe87b0cb0393b7f379a7b72106e657c97c0e10ec16868929d646a2dc2f9"
+      },
+      "original_failure": null,
+      "posthoc_derivation": null,
+      "trace_entries": 110,
+      "events": 55,
+      "evidence": {
+        "constructor_returns": 1,
+        "factory334_config_bound_returns": 1,
+        "actual334_IDs": [
+          725
+        ],
+        "event_kind_counts": {
+          "factory334_enter": 1,
+          "ctor334_enter": 1,
+          "ctor334_return": 1,
+          "factory334_return": 1,
+          "80_enter": 1,
+          "setShield_enter": 1,
+          "setShield_return": 1,
+          "80_return": 1,
+          "203_enter": 3,
+          "defense_local_rng_read": 3,
+          "203_return": 3,
+          "during_enter": 8,
+          "normal_receiver": 7,
+          "during_return": 8,
+          "on_attacked_damage": 7,
+          "206_enter": 4,
+          "206_return": 4
+        },
+        "focal_shield": {
+          "configured_skill": 2664,
+          "prototype": 80,
+          "active_caller": "0x9d7500",
+          "setShield_caller": "0x9f36e0",
+          "setShield": 1500,
+          "first_attack": 1493,
+          "first_shield": 1500,
+          "first_shield_after": 7,
+          "first_result": 0,
+          "second_attack": 1493,
+          "second_shield": 7,
+          "second_received": 1486,
+          "second_callback": 1486
+        }
+      },
+      "terminal_value_projection": {
+        "turn_internal": 11,
+        "phase": 5,
+        "next_phase": 0,
+        "current_side": "up",
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false,
+        "random_position": 10,
+        "players": {
+          "down": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [
+                {
+                  "card_id": 4,
+                  "state": 2,
+                  "attack": 1493,
+                  "hp": 4498,
+                  "max_hp": 5800,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 55,
+                      "prototype": 203,
+                      "priority": -100
+                    },
+                    {
+                      "skill_id": 50,
+                      "prototype": 250,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 60,
+                      "prototype": 260,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 976,
+                      "prototype": 336,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 725,
+                      "prototype": 334,
+                      "priority": 0
+                    }
+                  ]
+                }
+              ],
+              "grave": []
+            }
+          },
+          "up": {
+            "wall_hp": 997014,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [],
+              "grave": [
+                {
+                  "card_id": 109,
+                  "state": 3,
+                  "attack": 905,
+                  "hp": -265,
+                  "max_hp": 5700,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 2145,
+                      "prototype": 302,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 890,
+                      "prototype": 92,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2664,
+                      "prototype": 80,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 514,
+                      "prototype": 206,
+                      "priority": 200
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile": "cache",
+      "case": "true100_new_owner_contains_native334",
+      "native_end_number": 9,
+      "microsteps": 64,
+      "status": "registered_source_oracle_pass",
+      "source_epoch": "continuation007_correct_346_to2886_source",
+      "prereg": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/prereg007.public.json",
+        "bytes": 18879,
+        "sha256": "a5689252a2ee33d59920a072fe15a1dc81869f26e3ca06364420b537fac7ccbd"
+      },
+      "worker": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/worker334_007.py",
+        "bytes": 13383,
+        "sha256": "5dfc140fc8b0017a0791021de5bb9515a4a574e025e323e9fe2d1193bbaa332b"
+      },
+      "raw_before_oracle": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/root-native-run001/cache-true100_new_owner_contains_native334-raw-before-oracle.json.gz",
+        "bytes": 27045,
+        "sha256": "71b8a11bfd218d8566ecae602996871c6f4f1dab2744448a27c3e516fda5157c"
+      },
+      "input": {
+        "id": "true100_new_owner_contains_native334",
+        "placement": "ordinary_rebuilt_template_from_actual100",
+        "down_primary": [
+          {
+            "card_id": 13,
+            "level": 6,
+            "stars": 1,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "up_primary": [],
+        "down_extra": [
+          {
+            "card_id": 65,
+            "level": 70,
+            "stars": 1,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "up_extra": [
+          {
+            "card_id": 64,
+            "level": 70,
+            "stars": 1,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "tape_byte": 100,
+        "max_native_turns": 32,
+        "oracle": {
+          "actual100_skill": 2868,
+          "actual100_params": [
+            100,
+            1,
+            1
+          ],
+          "condition": "unique enemyfield65 donor, normal original100 cast mustoccur; no directcreate_child fixture",
+          "new_owner_card_id": 65,
+          "new_owner_different_from_donor_and_caster": true,
+          "334_skill_id_on_new_owner": 2826,
+          "fresh_334_skill_pointer_not_original": true,
+          "new_owner_flags21_22": [
+            1,
+            1
+          ],
+          "no_full_Card14_inheritance_claim": true,
+          "no_requirement_child_survives_to_arbitrary_nextaction": true
+        }
+      },
+      "saved_result": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/root-native-run001/cache-true100_new_owner_contains_native334.json.gz",
+        "bytes": 44353,
+        "sha256": "742b30244070c37cd2e162214f0d78cecb61a7277f2560826ee2f17200347cd9"
+      },
+      "original_failure": null,
+      "posthoc_derivation": null,
+      "trace_entries": 65,
+      "events": 32,
+      "evidence": {
+        "constructor_returns": 2,
+        "factory334_config_bound_returns": 2,
+        "actual334_IDs": [
+          2826
+        ],
+        "event_kind_counts": {
+          "factory334_enter": 2,
+          "ctor334_enter": 2,
+          "ctor334_return": 2,
+          "factory334_return": 2,
+          "during_enter": 5,
+          "normal_receiver": 5,
+          "during_return": 5,
+          "on_attacked_damage": 5,
+          "100_enter": 1,
+          "100_missing_p4_donor": 1,
+          "100_child_returned": 1,
+          "100_return": 1
+        },
+        "true100_birth": {
+          "initial_direct100": 2868,
+          "actual_wrapper": 2869,
+          "actual100": 2886,
+          "caller_va": "0xa05698",
+          "owner_state": 3,
+          "counter": 19999,
+          "step": 30,
+          "caster": {
+            "instance": "card-3",
+            "card_id": 64,
+            "side": "up",
+            "state": 3,
+            "position": -1,
+            "attack": 1500,
+            "HP": -750,
+            "maxHP": 3000,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0,
+            "shield": 0,
+            "raw_21": 0,
+            "raw_22": 0
+          },
+          "donor": {
+            "instance": "card-1",
+            "card_id": 65,
+            "side": "down",
+            "state": 2,
+            "position": 0,
+            "attack": 1500,
+            "HP": 3320,
+            "maxHP": 6320,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0,
+            "shield": 0,
+            "raw_21": 1,
+            "raw_22": 1,
+            "ordered_skills": [
+              {
+                "instance": "skill-6",
+                "skill_id": 2899,
+                "prototype": 347,
+                "priority": 0,
+                "counter": 100000,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  100,
+                  2904
+                ]
+              },
+              {
+                "instance": "skill-7",
+                "skill_id": 2909,
+                "prototype": 347,
+                "priority": 0,
+                "counter": 100000,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  100,
+                  2914
+                ]
+              },
+              {
+                "instance": "skill-8",
+                "skill_id": 2919,
+                "prototype": 64,
+                "priority": 0,
+                "counter": 100000,
+                "magic": true,
+                "Summon": false,
+                "params": [
+                  100,
+                  0,
+                  9999,
+                  2
+                ]
+              },
+              {
+                "instance": "skill-9",
+                "skill_id": 2920,
+                "prototype": 64,
+                "priority": 0,
+                "counter": 1,
+                "magic": true,
+                "Summon": false,
+                "params": [
+                  100,
+                  0,
+                  9999,
+                  3
+                ]
+              },
+              {
+                "instance": "skill-10",
+                "skill_id": 2921,
+                "prototype": 250,
+                "priority": 0,
+                "counter": 1,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  50,
+                  100,
+                  0
+                ]
+              },
+              {
+                "instance": "skill-1",
+                "skill_id": 2826,
+                "prototype": 334,
+                "priority": 0,
+                "counter": 100000,
+                "magic": false,
+                "Summon": false,
+                "params": []
+              },
+              {
+                "instance": "skill-11",
+                "skill_id": 2894,
+                "prototype": 40,
+                "priority": 100,
+                "counter": 1,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  101,
+                  50
+                ]
+              }
+            ]
+          },
+          "child": {
+            "instance": "card-4",
+            "card_id": 65,
+            "side": "up",
+            "state": 2,
+            "position": 0,
+            "attack": 1,
+            "HP": 1,
+            "maxHP": 6020,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0,
+            "shield": 0,
+            "raw_21": 1,
+            "raw_22": 1,
+            "ordered_skills": [
+              {
+                "instance": "skill-21",
+                "skill_id": 2899,
+                "prototype": 347,
+                "priority": 0,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  100,
+                  2904
+                ]
+              },
+              {
+                "instance": "skill-22",
+                "skill_id": 2909,
+                "prototype": 347,
+                "priority": 0,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  100,
+                  2914
+                ]
+              },
+              {
+                "instance": "skill-23",
+                "skill_id": 2919,
+                "prototype": 64,
+                "priority": 0,
+                "counter": 99999,
+                "magic": true,
+                "Summon": false,
+                "params": [
+                  100,
+                  0,
+                  9999,
+                  2
+                ]
+              },
+              {
+                "instance": "skill-24",
+                "skill_id": 2920,
+                "prototype": 64,
+                "priority": 0,
+                "counter": 99999,
+                "magic": true,
+                "Summon": false,
+                "params": [
+                  100,
+                  0,
+                  9999,
+                  3
+                ]
+              },
+              {
+                "instance": "skill-25",
+                "skill_id": 2921,
+                "prototype": 250,
+                "priority": 0,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  50,
+                  100,
+                  0
+                ]
+              },
+              {
+                "instance": "skill-20",
+                "skill_id": 2826,
+                "prototype": 334,
+                "priority": 0,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": []
+              },
+              {
+                "instance": "skill-26",
+                "skill_id": 2894,
+                "prototype": 40,
+                "priority": 100,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  101,
+                  50
+                ]
+              }
+            ]
+          },
+          "original_declared2868_source_expectation_fulfilled": false,
+          "new_guard_was_pre_registered_for_this_run": true
+        }
+      },
+      "terminal_value_projection": {
+        "turn_internal": 5,
+        "phase": 5,
+        "next_phase": 0,
+        "current_side": "up",
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false,
+        "random_position": 25,
+        "players": {
+          "down": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [
+                {
+                  "card_id": 13,
+                  "state": 1,
+                  "attack": 292,
+                  "hp": 1548,
+                  "max_hp": 1548,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 171,
+                      "prototype": 260,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 177,
+                      "prototype": 252,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 1671,
+                      "prototype": 207,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 176,
+                      "prototype": 240,
+                      "priority": 200
+                    }
+                  ]
+                }
+              ],
+              "field": [
+                {
+                  "card_id": 65,
+                  "state": 2,
+                  "attack": 1500,
+                  "hp": 2308,
+                  "max_hp": 6620,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 2899,
+                      "prototype": 347,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2909,
+                      "prototype": 347,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2919,
+                      "prototype": 64,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2920,
+                      "prototype": 64,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2921,
+                      "prototype": 250,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2826,
+                      "prototype": 334,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2894,
+                      "prototype": 40,
+                      "priority": 100
+                    }
+                  ]
+                }
+              ],
+              "grave": []
+            }
+          },
+          "up": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [],
+              "grave": [
+                {
+                  "card_id": 64,
+                  "state": 3,
+                  "attack": 1500,
+                  "hp": -750,
+                  "max_hp": 3000,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 2868,
+                      "prototype": 100,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2869,
+                      "prototype": 346,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2870,
+                      "prototype": 71,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2875,
+                      "prototype": 207,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2880,
+                      "prototype": 202,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 3221,
+                      "prototype": 240,
+                      "priority": 200
+                    },
+                    {
+                      "skill_id": 6034,
+                      "prototype": 233,
+                      "priority": 200
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile": "cache",
+      "case": "true100_cleared_rune_does_not_copy_old_flags",
+      "native_end_number": 10,
+      "microsteps": 45,
+      "status": "registered_source_oracle_pass",
+      "source_epoch": "continuation007_correct_346_to2886_source",
+      "prereg": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/prereg007.public.json",
+        "bytes": 18879,
+        "sha256": "a5689252a2ee33d59920a072fe15a1dc81869f26e3ca06364420b537fac7ccbd"
+      },
+      "worker": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/worker334_007.py",
+        "bytes": 13383,
+        "sha256": "5dfc140fc8b0017a0791021de5bb9515a4a574e025e323e9fe2d1193bbaa332b"
+      },
+      "raw_before_oracle": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/root-native-run001/cache-true100_cleared_rune_does_not_copy_old_flags-raw-before-oracle.json.gz",
+        "bytes": 19474,
+        "sha256": "b608a0c11791e9d8ae38046eb7375ebf15be997b80ad68dc1d7a2d1702f04c41"
+      },
+      "input": {
+        "id": "true100_cleared_rune_does_not_copy_old_flags",
+        "placement": "ordinary_rebuilt_template_from_actual100",
+        "down_primary": [
+          {
+            "card_id": 13,
+            "level": 6,
+            "stars": 1,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "up_primary": [],
+        "down_extra": [
+          {
+            "card_id": 4,
+            "level": 70,
+            "stars": 5,
+            "inscription": 0,
+            "rune": 725,
+            "skin": 0
+          }
+        ],
+        "up_extra": [
+          {
+            "card_id": 64,
+            "level": 70,
+            "stars": 1,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0
+          }
+        ],
+        "tape_byte": 100,
+        "max_native_turns": 32,
+        "oracle": {
+          "actual100_skill": 2868,
+          "actual100_params": [
+            100,
+            1,
+            1
+          ],
+          "donor_flags21_22": [
+            1,
+            1
+          ],
+          "new_owner_card_id": 4,
+          "new_owner_rune": 0,
+          "new_owner334_skill_IDs": [],
+          "new_owner_flags21_22": [
+            0,
+            0
+          ],
+          "source_reason": "missingp4 retainsIns/clearsRune/retainsSkin; ordinaryCard4rawgroup hasneither334nor95; original ownerflags are nottemplate fields",
+          "no_null_object_or_raw_flag_write": true
+        }
+      },
+      "saved_result": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/root-native-run001/cache-true100_cleared_rune_does_not_copy_old_flags.json.gz",
+        "bytes": 21792,
+        "sha256": "c9d32aa85d72b6507bc17a0c812723c85e1932a82098e193209176e20934a019"
+      },
+      "original_failure": null,
+      "posthoc_derivation": null,
+      "trace_entries": 46,
+      "events": 33,
+      "evidence": {
+        "constructor_returns": 1,
+        "factory334_config_bound_returns": 1,
+        "actual334_IDs": [
+          725
+        ],
+        "event_kind_counts": {
+          "factory334_enter": 1,
+          "ctor334_enter": 1,
+          "ctor334_return": 1,
+          "factory334_return": 1,
+          "during_enter": 5,
+          "normal_receiver": 5,
+          "during_return": 5,
+          "on_attacked_damage": 5,
+          "203_enter": 2,
+          "defense_local_rng_read": 1,
+          "203_return": 2,
+          "100_enter": 1,
+          "100_missing_p4_donor": 1,
+          "100_child_returned": 1,
+          "100_return": 1
+        },
+        "true100_birth": {
+          "initial_direct100": 2868,
+          "actual_wrapper": 2869,
+          "actual100": 2886,
+          "caller_va": "0xa05698",
+          "owner_state": 3,
+          "counter": 19999,
+          "step": 30,
+          "caster": {
+            "instance": "card-3",
+            "card_id": 64,
+            "side": "up",
+            "state": 3,
+            "position": -1,
+            "attack": 1500,
+            "HP": -1479,
+            "maxHP": 3000,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0,
+            "shield": 0,
+            "raw_21": 0,
+            "raw_22": 0
+          },
+          "donor": {
+            "instance": "card-1",
+            "card_id": 4,
+            "side": "down",
+            "state": 2,
+            "position": 0,
+            "attack": 1493,
+            "HP": 2800,
+            "maxHP": 5800,
+            "inscription": 0,
+            "rune": 725,
+            "skin": 0,
+            "shield": 0,
+            "raw_21": 1,
+            "raw_22": 1,
+            "ordered_skills": [
+              {
+                "instance": "skill-6",
+                "skill_id": 55,
+                "prototype": 203,
+                "priority": -100,
+                "counter": 100000,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  50
+                ]
+              },
+              {
+                "instance": "skill-7",
+                "skill_id": 50,
+                "prototype": 250,
+                "priority": 0,
+                "counter": 1,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  85,
+                  100,
+                  0
+                ]
+              },
+              {
+                "instance": "skill-8",
+                "skill_id": 60,
+                "prototype": 260,
+                "priority": 0,
+                "counter": 100000,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  100
+                ]
+              },
+              {
+                "instance": "skill-9",
+                "skill_id": 976,
+                "prototype": 336,
+                "priority": 0,
+                "counter": 100000,
+                "magic": false,
+                "Summon": false,
+                "params": []
+              },
+              {
+                "instance": "skill-1",
+                "skill_id": 725,
+                "prototype": 334,
+                "priority": 0,
+                "counter": 100000,
+                "magic": false,
+                "Summon": false,
+                "params": []
+              }
+            ]
+          },
+          "child": {
+            "instance": "card-4",
+            "card_id": 4,
+            "side": "up",
+            "state": 2,
+            "position": 0,
+            "attack": 1,
+            "HP": 1,
+            "maxHP": 5800,
+            "inscription": 0,
+            "rune": 0,
+            "skin": 0,
+            "shield": 0,
+            "raw_21": 0,
+            "raw_22": 0,
+            "ordered_skills": [
+              {
+                "instance": "skill-18",
+                "skill_id": 55,
+                "prototype": 203,
+                "priority": -100,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  50
+                ]
+              },
+              {
+                "instance": "skill-19",
+                "skill_id": 50,
+                "prototype": 250,
+                "priority": 0,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  85,
+                  100,
+                  0
+                ]
+              },
+              {
+                "instance": "skill-20",
+                "skill_id": 60,
+                "prototype": 260,
+                "priority": 0,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": [
+                  100
+                ]
+              },
+              {
+                "instance": "skill-21",
+                "skill_id": 976,
+                "prototype": 336,
+                "priority": 0,
+                "counter": 99999,
+                "magic": false,
+                "Summon": false,
+                "params": []
+              }
+            ]
+          },
+          "original_declared2868_source_expectation_fulfilled": false,
+          "new_guard_was_pre_registered_for_this_run": true
+        }
+      },
+      "terminal_value_projection": {
+        "turn_internal": 3,
+        "phase": 5,
+        "next_phase": 0,
+        "current_side": "up",
+        "battle_end": true,
+        "player_down_win": true,
+        "time_over": false,
+        "random_position": 10,
+        "players": {
+          "down": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [
+                {
+                  "card_id": 13,
+                  "state": 1,
+                  "attack": 292,
+                  "hp": 1548,
+                  "max_hp": 1548,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 171,
+                      "prototype": 260,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 177,
+                      "prototype": 252,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 1671,
+                      "prototype": 207,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 176,
+                      "prototype": 240,
+                      "priority": 200
+                    }
+                  ]
+                }
+              ],
+              "field": [
+                {
+                  "card_id": 4,
+                  "state": 2,
+                  "attack": 1493,
+                  "hp": 2811,
+                  "max_hp": 5800,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 55,
+                      "prototype": 203,
+                      "priority": -100
+                    },
+                    {
+                      "skill_id": 50,
+                      "prototype": 250,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 60,
+                      "prototype": 260,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 976,
+                      "prototype": 336,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 725,
+                      "prototype": 334,
+                      "priority": 0
+                    }
+                  ]
+                }
+              ],
+              "grave": []
+            }
+          },
+          "up": {
+            "wall_hp": 1000000,
+            "zones": {
+              "deck": [],
+              "hand": [],
+              "field": [],
+              "grave": [
+                {
+                  "card_id": 64,
+                  "state": 3,
+                  "attack": 1500,
+                  "hp": -1479,
+                  "max_hp": 3000,
+                  "skin": 0,
+                  "ordered_skills": [
+                    {
+                      "skill_id": 2868,
+                      "prototype": 100,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2869,
+                      "prototype": 346,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2870,
+                      "prototype": 71,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2875,
+                      "prototype": 207,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 2880,
+                      "prototype": 202,
+                      "priority": 0
+                    },
+                    {
+                      "skill_id": 3221,
+                      "prototype": 240,
+                      "priority": 200
+                    },
+                    {
+                      "skill_id": 6034,
+                      "prototype": 233,
+                      "priority": 200
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "checkpoint_ends": [
+    {
+      "profile": "packaged",
+      "case": "203_first_attempt_ignore334",
+      "saved_CP": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/root-native-run001/packaged-203_first_attempt_ignore334-CP.json.gz",
+        "bytes": 21653,
+        "sha256": "5fa628b22d838b3681652da027fc0583ea4e00fdb467201676e6d57db127e7e8"
+      },
+      "second_raw_before_oracle": {
+        "file": "outputs/prototype334-readable-spec-20261101/execution003/root-native-run001/packaged-203_first_attempt_ignore334-CP-raw-before-oracle.json.gz",
+        "bytes": 10007,
+        "sha256": "a84ee4db2506e189813d5f629b6710fe0139f7b53517c8b10fb4e9c26c935f75"
+      },
+      "full_result_equal_including_initialization_trace_events_terminal_and_registered_oracle": true,
+      "microsteps": 50
+    },
+    {
+      "profile": "cache",
+      "case": "203_first_attempt_ignore334",
+      "saved_CP": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/root-native-run001/cache-203_first_attempt_ignore334-CP.json.gz",
+        "bytes": 21653,
+        "sha256": "976436594b8a026a7258a383973e117bb1e1a2c7f11a6a8a27fd86afb9694802"
+      },
+      "second_raw_before_oracle": {
+        "file": "outputs/prototype334-readable-spec-20261101/continuation005/root-native-run001/cache-203_first_attempt_ignore334-CP-raw-before-oracle.json.gz",
+        "bytes": 10006,
+        "sha256": "052d7719d04c41b7828dc514bd066fd30c850355ca6760d79746c6b7bbdf5b46"
+      },
+      "full_result_equal_including_initialization_trace_events_terminal_and_registered_oracle": true,
+      "microsteps": 50
+    }
+  ],
+  "counts": {
+    "actual_native_ends": 12,
+    "unique_main_ends": 10,
+    "registered_oracle_pass_main": 9,
+    "original_oracle_failed_main_with_complete_raw": 1,
+    "posthoc_source_birth_pass_main": 1,
+    "whole_configuration_CP_ends": 2,
+    "new_native_runs_by_this_assembler": 0
+  },
+  "scope": "Synthetic slot inputs; original skills and all input numbers/tapes retained. VM raw addresses are not repeated in this public projection. Posthoc packaged positive is not an original prereg success."
+}

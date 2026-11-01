@@ -52,3 +52,9 @@ UI內部turn11回6，80回40；此計算入口只開放0..180，避免外推sign
 正式`tests/test_evidence_query.py`包含13項純測試：來源值／SHA／函數紀錄及scope篡改、重複JSON與非有限值、ID型別與星級、同族不升格、不同版本、重名不選ID、Card／CardPiece分域、CLI拒覆寫及正式資料前後hash不變。正式-module實問與新執行指紋另存本機收據，未回標ignored v2／v3的歷史答案。
 
 獨立loader沒有加入既有`data.py`的status或catalog種類；九條模型存`models/`，不混進`load_dataset`遞迴範圍。主CLI、readiness、simulate gate、正式29Unknown與完整A–H驗收均不變。後續只能對有來源的精確子域新增版本，不能因handler存在、constructor成功或部分配置跑完而提升整族。
+
+## 八族正式來源：334與不可變v8（2026-11-01）
+
+最新預設使用`observed-player-inputs-bindings-20261101-v3.json`，串`native-readable-query-bindings-20261101-v7.json`及不可變接受底帳v8；接受40／55／62／64／206／207／240／334，253原包／256快取、聯集256。新增334兩版各725／757／2826／2929；名稱／空描述不合併其他Skill。6300原包203／快取93在本時期仍回原C7的Unknown／null，不能因同字描述偷提升。
+
+實際formal18＋23、兩個沒有ignored／ELF／optional VM來源的fresh各6問、13個真正module CLI通過。原18錯oracle及fresh錯oracle的失敗／完整來源保留，僅修測試期待Unknown物件，原Domain以外舊API／成本provider保持。後繼resume只執行尚未通的fresh／CLI，不重41或native。舊outer-v2在新完整Domain下應fingerprint拒絕，C7歷史baseline用readable-v6與原成本DATAprovider。詳見[整合收據](../evidence/full-model-prototype334-query8-integration-20261101.json)。

@@ -519,3 +519,149 @@ def c40_domains_from_descriptor(root,descriptor):
 
 
 DOMAIN_HANDLERS={**DOMAIN_HANDLERS,(40,MODE40):c40_domains_from_descriptor}
+
+
+# Typed C334 extends the same registry. The complete C7 prefix remains exact.
+MODE334='raw_selected_C334_constructor_trait_two_profiles_v1'
+CRITERIA334=set(CRITERIA40)
+C334_IDS=[725,757,2826,2929]
+C334_PROFILE={next(k for k,v in PROFILES.items()if v=='packaged'):'packaged',next(k for k,v in PROFILES.items()if v=='runtime_candidate'):'cache'}
+
+C334_PENDING_SPEC_REF={'file':'outputs/prototype334-readable-spec-20261101/full-candidate010/spec010.public.json','bytes':81768,'sha256':'a8edc2282f96ca95281f38e9be1f096b9672708cabca54d2c0efe66dadade551'}
+
+def c334_pending_reference(value):
+ return(isinstance(value,dict)and set(value)=={'file','bytes','sha256'}
+  and type(value.get('file'))is str and bool(value['file'])
+  and type(value.get('bytes'))is int and value['bytes']>0
+  and type(value.get('sha256'))is str and re.fullmatch('[0-9a-f]{64}',value['sha256'])is not None
+  and value==C334_PENDING_SPEC_REF)
+
+def c334_pending_lineage(metadata,peer):
+ if not isinstance(metadata,dict)or not isinstance(peer,dict):return False
+ subject=peer.get('subject_spec')
+ return(c334_pending_reference(subject)
+  and c334_pending_reference(metadata.get('prior_pending_spec'))
+  and c334_pending_reference(metadata.get('peer_subject_spec_not_relabelled'))
+  and metadata['prior_pending_spec']==subject and metadata['peer_subject_spec_not_relabelled']==subject)
+
+
+def c334_review_accepted(spec,peer):
+ if not isinstance(spec,dict)or not isinstance(peer,dict):return False
+ rows=peer.get('criteria_assessments');expected=spec.get('criteria')
+ return(peer.get('kind')=='independent_full_selected_C334_twelve_criteria_verdict'
+  and peer.get('verdict')=='FULL_SELECTED_SCOPE_ACCEPTED'
+  and type(peer.get('prototype'))is int and peer['prototype']==334
+  and peer.get('full_spec_accepted_by_this_independent_review')is True
+  and peer.get('exact_selected_IDs_each_profile')==C334_IDS
+  and peer.get('profiles')==['packaged','cache']and peer.get('library_sha256')==LIBRARY
+  and c334_pending_reference(peer.get('subject_spec'))
+  and peer.get('blocking_findings')==[]and peer.get('remaining_selected_scope_blockers')==[]
+  and isinstance(rows,dict)and isinstance(expected,dict)and set(rows)==set(expected)==CRITERIA334
+  and all(isinstance(v,dict)and v.get('accepted_for_declared_selected_scope')is True and v.get('remaining')==[]for v in rows.values()))
+
+class C334DefinitionDomains:
+ """Exact original C334 id/attributes/children/source; no invented params field."""
+ def __init__(self,spec,peer,policy,manifest_refs):
+  require(isinstance(spec,dict)and isinstance(peer,dict)and isinstance(policy,dict),'C334_typed_source_objects_required')
+  require(type(spec.get('prototype'))is int and spec['prototype']==334 and spec.get('schema_version')=='1.0','unsupported_C334_spec_schema')
+  require(spec.get('full_spec_accepted')is True and spec.get('spec_status')=='accepted_full_scope','C334_full_selected_spec_required')
+  criteria=spec.get('criteria')
+  require(isinstance(criteria,dict)and set(criteria)==CRITERIA334 and all(isinstance(v,dict)and v.get('status')=='Accepted_full_scope'and v.get('remaining')==[]for v in criteria.values()),'C334_twelve_accepted_criteria_required')
+  require(c334_review_accepted(spec,peer),'C334_exact_independent_review_schema_required')
+  require(policy==spec,'C334_policy_must_be_this_exact_accepted_spec')
+  scope=spec.get('scope');require(isinstance(scope,dict)and scope.get('native_ELF_sha256')==LIBRARY,'C334_explicit_accepted_scope_ELF_required')
+  require(isinstance(manifest_refs,list)and len(manifest_refs)==2 and all(isinstance(v,dict)and set(v)=={'file','bytes','sha256'}for v in manifest_refs),'C334_two_typed_manifest_refs_required')
+  refs={v['sha256']:deepcopy(v)for v in manifest_refs};require(set(refs)==set(PROFILES),'C334_exact_two_manifest_refs_required')
+  require(scope.get('manifest')==refs[next(k for k,v in PROFILES.items()if v=='runtime_candidate')],'C334_primary_runtime_manifest_ref_mismatch')
+  self.index_ids=ids(scope.get('selected_skill_ids'),'C334_invalid_family_index_IDs')
+  require(self.index_ids==C334_IDS,'C334_exact_four_selected_IDs_required')
+  manifests=scope.get('manifests');require(isinstance(manifests,list)and len(manifests)==2,'C334_two_declared_manifest_groups_required')
+  declared={}
+  for group in manifests:
+   require(isinstance(group,dict)and set(group)=={'profile','manifest','selected_skill_ids','selected_count'},'C334_exact_manifest_scope_schema_required')
+   origin=group['manifest'];require(isinstance(origin,dict),'C334_manifest_ref_required');digest=origin.get('sha256')
+   require(digest in refs and digest not in declared and origin==refs[digest]and group['profile']==C334_PROFILE[digest],'C334_profile_manifest_mismatch')
+   require(ids(group['selected_skill_ids'],'C334_invalid_per_manifest_IDs')==C334_IDS and type(group['selected_count'])is int and group['selected_count']==4,'C334_fixed_four_per_manifest_required')
+   declared[digest]=group
+  require(set(declared)==set(refs),'C334_declared_manifest_set_mismatch')
+  raw_profiles=spec.get('rows');require(isinstance(raw_profiles,dict)and set(raw_profiles)=={'profiles'},'C334_original_rows_profiles_schema_required')
+  groups=raw_profiles['profiles'];require(isinstance(groups,list)and len(groups)==2,'C334_two_original_raw_profile_groups_required')
+  names={v:k for k,v in C334_PROFILE.items()};domains={}
+  for group in groups:
+   require(isinstance(group,dict)and set(group)=={'name','raw_selected_rows'},'C334_exact_original_raw_group_schema_required')
+   name=group['name'];require(type(name)is str and name in names and names[name]not in domains,'C334_invalid_or_duplicate_raw_profile')
+   digest=names[name];raw=group['raw_selected_rows'];require(isinstance(raw,list)and len(raw)==4,'C334_four_raw_rows_required')
+   rows={}
+   for source in raw:
+    require(isinstance(source,dict)and set(source)=={'id','attributes','children','source'},'C334_exact_original_row_schema_required_no_added_params')
+    raw_id=source['id'];require(type(raw_id)is str and re.fullmatch(r'[1-9][0-9]*',raw_id,flags=re.ASCII)is not None,'C334_canonical_source_ID_required')
+    identifier=int(raw_id);require(0<identifier<1<<31 and identifier not in rows,'C334_invalid_or_duplicate_row_ID')
+    attrs=source['attributes'];children=source['children'];origin=source['source']
+    require(isinstance(attrs,dict)and all(type(k)is str and type(v)is str for k,v in attrs.items())and attrs.get('ID')==raw_id and attrs.get('Prototype')=='334','C334_raw_identity_or_Prototype_mismatch')
+    require(children==[]and isinstance(children,list),'C334_selected_zero_parameter_children_required')
+    require(all(attrs.get(k)==''for k in ['Condition','ConditionStar','Summon','Effect','EffectA']),'C334_selected_empty_condition_domain_required')
+    require(isinstance(origin,dict)and set(origin)=={'member','node_path'}and all(type(v)is str and v for v in origin.values())and origin['member']=='assets/config/CardSkill.xml','C334_original_XML_source_required')
+    row=deepcopy(source);row['skill_id']=identifier;row['raw_children']=deepcopy(children);row['ordered_param_nodes']=deepcopy(children);rows[identifier]=row
+   require(list(rows)==C334_IDS,'C334_raw_rows_order_or_ID_domain_mismatch')
+   domains[digest]={'manifest':deepcopy(refs[digest]),'profile':name,'selected_ids':list(rows),'rows':rows}
+  require(set(domains)==set(refs),'C334_raw_manifest_set_mismatch')
+  self.spec=deepcopy(spec);self.domains=domains;self.manifest_refs=refs;self.library_sha256=scope['native_ELF_sha256']
+
+ def applicability(self,manifest_sha256,library_sha256):
+  if manifest_sha256 not in self.domains:return unknown('此manifest未在C334的兩份已接受定義域，不能用聯集或鄰近版本補列',prototype=334)
+  if library_sha256!=self.library_sha256:return unknown('原生ELF不同，不能沿用C334可讀規格範圍',prototype=334)
+  domain=self.domains[manifest_sha256]
+  return {'status':'definition_scope_validated_not_ledger_acceptance','prototype':334,'manifest':deepcopy(domain['manifest']),'configuration_manifest':deepcopy(domain['manifest']),'native_ELF_sha256':self.library_sha256,'selected_skill_count':len(domain['selected_ids']),'selected_skill_ids':list(domain['selected_ids']),'family_index_union_count':len(self.index_ids),'server_equivalence_verified':False,'effective_runtime_skill_vector_verified':False,'ledger_checked':False}
+
+ def skill(self,identifier,manifest_sha256,library_sha256):
+  require(type(identifier)is int and 0<identifier<1<<31,'positive_integer_SkillID_required')
+  scope=self.applicability(manifest_sha256,library_sha256)
+  if scope.get('status')=='Unknown':return {**scope,'skill_id':identifier}
+  domain=self.domains[manifest_sha256]
+  if identifier not in domain['rows']:return unknown('此SkillID不在已接受C334 selected索引',skill_id=identifier,prototype=334,applicable_manifest=deepcopy(domain['manifest']),known_in_other_manifest=False)
+  return {'status':'definition_scope_validated_not_ledger_acceptance','skill_id':identifier,'prototype':334,'selected_definition':deepcopy(domain['rows'][identifier]),'scope':scope,'ledger_checked':False}
+
+ def prototype(self,manifest_sha256,library_sha256):
+  scope=self.applicability(manifest_sha256,library_sha256)
+  if scope.get('status')=='Unknown':return scope
+  return {'status':'definition_scope_validated_not_ledger_acceptance','prototype':334,'applicable_scope':scope,'full_specification':deepcopy(self.spec),'full_specification_not_trimmed':True,'ledger_checked':False}
+
+ def validate_catalog(self,catalog):
+  digest=catalog.provenance['manifest_sha256'];scope=self.applicability(digest,catalog.native['source']['lib_sha256'])
+  if scope.get('status')=='Unknown':return scope
+  domain=self.domains[digest]
+  actual={int(i)for i,row in catalog.skills.items()if row['attributes'].get('Prototype')=='334'}
+  require(actual==set(domain['selected_ids']),'C334_catalog_family_ID_domain_mismatch')
+  for identifier,row in domain['rows'].items():
+   current=catalog.skills[str(identifier)]
+   require(current['attributes']==row['attributes']and current['children']==row['raw_children'],'C334_catalog_full_attrs_and_ordered_children_mismatch')
+   require(current.get('id')==row['id']and all(current.get('source',{}).get(k)==v for k,v in row['source'].items()),'C334_catalog_original_ID_or_XML_source_mismatch')
+  return {'status':'definition_scope_validated_not_ledger_acceptance','manifest_sha256':digest,'validated_rows':len(actual),'ledger_checked':False}
+
+
+def c334_domains_from_descriptor(root,descriptor):
+ root=Path(root).resolve()
+ require(isinstance(descriptor,dict)and set(descriptor)=={'schema_version','kind','prototype','selection_mode','source','independent_review','source_policy_evidence','configuration_manifests'},'unsupported_C334_descriptor_fields')
+ require(descriptor['schema_version']=='1.1-readable-per-manifest'and descriptor['kind']=='per_manifest_selected_definition_descriptor'and type(descriptor['prototype'])is int and descriptor['prototype']==334 and descriptor['selection_mode']==MODE334,'unsupported_C334_descriptor')
+ require(descriptor['source_policy_evidence']==descriptor['source'],'C334_policy_ref_must_equal_accepted_spec_ref')
+ spec=strict_json(verified_bytes(root,descriptor['source']));peer=strict_json(verified_bytes(root,descriptor['independent_review']))
+ policy=strict_json(verified_bytes(root,descriptor['source_policy_evidence']))
+ acceptance=spec.get('acceptance');require(isinstance(acceptance,dict)and acceptance.get('full_selected_family_accepted')is True and acceptance.get('criteria_count')==12,'C334_accepted_metadata_required')
+ proof=spec.get('independent_full_selected_scope_peer')
+ require(isinstance(proof,dict)and proof==descriptor['independent_review']and acceptance.get('independent_full_scope_review')==proof,'C334_exact_full_peer_ref_not_bound')
+ metadata=spec.get('accepted_derivation');require(isinstance(metadata,dict)and metadata.get('kind')=='metadata_acceptance_from_exact_pending_subject_and_independent_verdict','C334_exact_accepted_derivation_required')
+ require(c334_pending_lineage(metadata,peer),'C334_nonmissing_typed_exact_pending010_lineage_required')
+ require(metadata.get('independent_peer')==proof,'C334_peer_not_bound_to_exact_pending_predecessor')
+ require(metadata.get('runtime_dependency_on_ignored_pending_spec')is False and metadata.get('new_native_or_source_reexecution')==0,'C334_accepted_epoch_scope_changed')
+ refs=spec.get('source_refs');require(isinstance(refs,list)and proof in refs,'C334_full_peer_missing_from_accepted_source_closure')
+ criteria=spec.get('criteria');require(isinstance(criteria,dict)and set(criteria)==CRITERIA334,'C334_exact_criteria_required')
+ for name,row in criteria.items():
+  require(isinstance(row,dict),'C334_typed_accepted_criterion_required');assessment=row.get('acceptance_assessment')
+  require(isinstance(assessment,dict)and assessment.get('independent_peer')==proof and assessment.get('criterion')==name and assessment.get('accepted_for_declared_selected_scope')is True and assessment.get('remaining')==[],'C334_criterion_peer_assessment_not_bound')
+  require(assessment.get('assessment')==peer.get('criteria_assessments',{}).get(name,{}).get('assessment'),'C334_criterion_assessment_differs_from_full_peer')
+ require(isinstance(descriptor['configuration_manifests'],list),'C334_typed_configuration_manifest_refs_required')
+ for item in descriptor['configuration_manifests']:verified_bytes(root,item)
+ return C334DefinitionDomains(spec,peer,policy,descriptor['configuration_manifests'])
+
+
+DOMAIN_HANDLERS={**DOMAIN_HANDLERS,(334,MODE334):c334_domains_from_descriptor}

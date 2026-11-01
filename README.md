@@ -6,15 +6,15 @@
 
 **已接通原生戰鬥核心，243張圖鑑卡均完成一場原生運算，尚未完成全遊戲建模。** 目前主要後端在隔離的AArch64 CPU模擬器內執行凍結客戶端的原始戰鬥程式，涵蓋卡牌初始化、出場、攻擊、技能與狀態、目標、召喚、複製、死亡／墓地、復活、兵法和判勝。尚待閉合關卡生成、魔王覆寫、帳號實卡合法性與實服校準。詳見[完整模型進度與使用入口](docs/full-game-model.md)。
 
-2026-11-01新增使用者指定的[週六魔王條件整理](docs/saturday-boss-evaluation.md)：44個單槽替換條件加2個原始回歸，識別V6／2888快取方案相對勢力卡池的四張差集卡，並依固定隊伍評級。兩勢力包139個整卡ID與40個共用卡魂已分域列出；2888當次無顯示商品列，日期過窗是依採集日曆推導；四卡另有金券卡池，只能排除V6獨占，免費可得與真金付費專屬性仍未知。[幻境當期來源v8](docs/saturday-phantom-vault.md)已正常入庫採到：王越65／宋朝70各10魂、南華75／程昱166各6魂，與普通商店整卡分開。獨立「寶庫」入口及完整未來池仍Unknown；這份有界比較不等於全遊戲最佳配隊。A–H完整門檻目前0／8，逐族完整可讀規格驗收7／125，詳見全模型開頭儀表。
+2026-11-01新增使用者指定的[週六魔王條件整理](docs/saturday-boss-evaluation.md)：44個單槽替換條件加2個原始回歸，識別V6／2888快取方案相對勢力卡池的四張差集卡，並依固定隊伍評級。兩勢力包139個整卡ID與40個共用卡魂已分域列出；2888當次無顯示商品列，日期過窗是依採集日曆推導；四卡另有金券卡池，只能排除V6獨占，免費可得與真金付費專屬性仍未知。[幻境當期來源v8](docs/saturday-phantom-vault.md)已正常入庫採到：王越65／宋朝70各10魂、南華75／程昱166各6魂，與普通商店整卡分開。使用者2026-11-01後續已確認「寶庫」就是幻境寶庫，完整未來池仍Unknown；這份有界比較不等於全遊戲最佳配隊。A–H完整門檻目前0／8，逐族完整可讀規格驗收8／125，詳見全模型開頭儀表。
 
-完整選定族現有[40暴擊／無劍](docs/native-prototype40-critical.md)、[55修復城牆](docs/native-prototype55-wall-repair.md)、[62神速](docs/native-prototype62-haste.md)、[64屬性複製](docs/native-prototype64-attribute-copy.md)、[206格擋](docs/native-prototype206-block.md)、[207物理傷害上限](docs/native-prototype207-physical-cap.md)及[240豪氣](docs/native-prototype240-hao-qi.md)，各經12項獨立完整語義審核。豪氣的抵抗在同步onTrigger即生效，簡短延後exec更新顯示；NoPassive、非負傷害、明示bypass及不同版本原caller分開。這個7／125不等於全遊戲C或實服完成；[底帳](models/prototype-readable-acceptance-20261101.json)保留其他118族的整體驗收缺口。
+完整選定族現有[40暴擊／無劍](docs/native-prototype40-critical.md)、[55修復城牆](docs/native-prototype55-wall-repair.md)、[62神速](docs/native-prototype62-haste.md)、[64屬性複製](docs/native-prototype64-attribute-copy.md)、[206格擋](docs/native-prototype206-block.md)、[207物理傷害上限](docs/native-prototype207-physical-cap.md)、[240豪氣](docs/native-prototype240-hao-qi.md)及[334忽略防禦](docs/native-prototype334-ignore-defenses.md)，各經12項獨立完整語義審核。豪氣的抵抗在同步onTrigger即生效，簡短延後exec更新顯示；NoPassive、非負傷害、明示bypass及不同版本原caller分開。這個8／125不等於全遊戲C或實服完成；[底帳](models/prototype-readable-acceptance-20261101.json)保留其他117族的整體驗收缺口。
 
 [FirstBattle來源](docs/native-firstbattle-source.md)已接通固定原XML的真正Card producer與明示條件出生，保留原load回0；[軍團副本六個context](docs/native-guild-instance.md)已接通request／callback兩時間ID、config回合上限與必填完整response。新增可攜5＋12項純回歸，沒有為移位重跑native。這些只閉合指定來源／接收端，972個legacy及20個boss／mode的server生成、合法性與完整實服仍未完成。
 
 [升階238／239來源](docs/native-card-evolve.md)已接通原生body codec、收到Card的evolve／MaxLevel與60B含`+3a`邊界；client不自行算evolve+1，也不要求request／response UID相等。兩版4組人工來源、1次CP與20負例通過，正式9項可攜純測試通過；沒有實際升階、庫存更新或server合法性結論。
 
-[統一查詢已接入七族完整可讀規格](docs/accepted-readable-query.md)：`prototype 40/55/62/64/206/207/240`與精確SkillID可查原包249／快取252個已接受定義，其他118族不自動升格。40每版71列，62的45／46及6302、6303版本差異，與64的52／54分域。readable binding-v6綁immutable-v7，最外玩家輸入binding-v2保持338成本來源；同一registry追加typed40，原六族37551B前綴及完整ref守門不變。取得v8／9項原生子條款／29正式Unknown保持，查詢整合不新增對局或帳號操作。
+[統一查詢已接入八族完整可讀規格](docs/evidence-query.md)：`prototype 40/55/62/64/206/207/240/334`與精確SkillID可查原包253／快取256個已接受定義，其他117族不自動升格。40每版71列、62的45／46與6302、6303版本差異、64的52／54及334每版4列分域。readable binding-v7綁immutable-v8，最外玩家輸入binding-v3保持338成本來源；同一registry追加typed334，原C7完整50961B前綴及完整ref守門不變。取得v8／9項原生子條款／29正式Unknown保持，查詢整合不新增原生對局或帳號操作。
 
 新增[統一查詢入口](docs/evidence-query.md)：`python -m sanguo.query`可連查精確CardID、各星技能、匿名持有快照、敵方raw覆寫與Card／CardPiece取得來源。正式29項規則保持Unknown，旁列9個版本化`native_confirmed`子條款；例如內部turn11→UI6、牌空與判勝順序已有有界證據，不再只留下未知問題。未綁狀態、同族其他技能及整體規則仍不自動升格。
 
@@ -117,3 +117,5 @@ python -m unittest discover -s tests -v
 [Story1來源與原UI初始化](docs/native-story-ui-initialization.md)新增25項事前raw預測全等與保留的原一步失敗；原UI會先循環處理入場直到Extra旗標成立。依原caller補充的v3在兩次exec後，全state／10卡48技能與整CP吻合，但只列事後校準、不回標原保留成功。Story2尚未Start，必須先發布v3再採；B各完整主分子仍0、C7／125與A–H0／8不升。
 
 [首個逐關來源驗收：桃園結義](docs/native-story2-source-acceptance.md)已由獨立審核接受，B黑箱逐關1／972、boss／mode0／20。預先發布規則及原UI入場循環對上12項raw、13卡61技能與整份CP；群推廣與完整G尚未通過。機器[接受底帳](models/encounter-blackbox-acceptance-20261101-v1.json)保留外生輸入範圍及舊失敗，不把一關成功推成全遊戲完成。
+
+[忽略防禦334完整規格](docs/native-prototype334-ignore-defenses.md)與正式八族查詢已整合：C8／125、原包253／快取256個選定SkillID。真盾仍先吸收，不把無劍當全面真傷。41正式回歸、兩fresh及13CLI通過；測試曾錯期待缺Unknown欄的失敗保留，修測試而未改原API。整體建模仍0／8，B逐關1／972，未進全局最優配隊。

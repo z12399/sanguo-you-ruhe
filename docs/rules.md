@@ -95,3 +95,5 @@
 [原UI入場循環](native-story-ui-initialization.md)證明有Extra時init＋1step不是通用起始邊界：Story1 raw25項預測全同而原一步仍失敗；原caller到Extra旗標firstTrue的v3兩步只作事後校準。這推進B/D指定子域，沒有把29正式Unknown或G／完整B升格。
 
 [Story2逐關來源驗收](native-story2-source-acceptance.md)接受預先發布算法對實收初始投影：12raw項、13卡61槽、5次exec第一個ExtraStarted及整CP。B逐關1／972不代表整群／G／server通過；正式29項Unknown及9原生子條款不升格。原失敗與provisional結果保留，接受狀態在獨立版本化底帳。
+
+[334完整可讀規格](native-prototype334-ignore-defenses.md)釐清ignore旗標與普通傷害各層，C完整族現在8／125；兩版4選定列不推廣至95或所有傷害。正式查詢18＋23、fresh／CLI驗收與原錯oracle失敗分開保存，既有29規則仍Unknown、9原生子條款不升。B逐關1／972及整體0／8保持。

@@ -1,0 +1,184 @@
+{
+  "kind": "independent_full_selected_C334_twelve_criteria_verdict",
+  "reviewed_at_utc": "2026-11-01T00:46:11.518478+00:00",
+  "verdict": "FULL_SELECTED_SCOPE_ACCEPTED",
+  "full_spec_accepted_by_this_independent_review": true,
+  "prototype": 334,
+  "exact_selected_IDs_each_profile": [
+    725,
+    757,
+    2826,
+    2929
+  ],
+  "profiles": [
+    "packaged",
+    "cache"
+  ],
+  "library_sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a",
+  "subject_spec": {
+    "file": "outputs/prototype334-readable-spec-20261101/full-candidate010/spec010.public.json",
+    "bytes": 81768,
+    "sha256": "a8edc2282f96ca95281f38e9be1f096b9672708cabca54d2c0efe66dadade551"
+  },
+  "subject_manifest": {
+    "file": "outputs/prototype334-readable-spec-20261101/full-candidate010/manifest010.public.json",
+    "bytes": 1895,
+    "sha256": "4d03e996733bcc841d0263be1efa0df1cd3452c45bd7afc98ff1aa170961e346"
+  },
+  "independent_mechanical_and_saved_checks": {
+    "file": "outputs/prototype334-runtime-mechanics-peer-20261101/checks004.public.json",
+    "bytes": 28029,
+    "sha256": "0bdc3d611d91b343edcb6e079d52e6f978923def1b42450428f026146512cde8"
+  },
+  "independent_reused_witness_checks": {
+    "file": "outputs/prototype334-runtime-mechanics-peer-20261101/reused005.public.json",
+    "bytes": 9296,
+    "sha256": "9ed71167419f42664572ac42c820e8b71ff9f695fbb85a2f41e80e3d7c711530"
+  },
+  "criteria_assessments": {
+    "version_and_selected_ID_scope": {
+      "accepted_for_declared_selected_scope": true,
+      "assessment": "逐兩manifest真XML重取334全集725/757/2826/2929，完整attributes與空orderedchildren均等原source。Ctor不讀config/ID/params而先寫owner，四列均無條件／params；757/2929用精確同源縮約合理，非factory計數代替效果。",
+      "remaining": []
+    },
+    "constructor_and_initialization": {
+      "accepted_for_declared_selected_scope": true,
+      "assessment": "真C1完整128B與dynsym/ELF相符：末端0x0101對owner+21半字寫入，無ID分支；factory晚綁config。各新saved constructor/factory flags11／requestedID／counter99999／priority0／magicfalse已逐事件另核。",
+      "remaining": []
+    },
+    "trigger_and_queue_order": {
+      "accepted_for_declared_selected_scope": true,
+      "assessment": "能力在constructor成立；繼承exec寫skill89，不是聲稱空體或生效必經exec。Consumer onTrigger已可完成簿記後禁enable88。100實際346 lethaltype9→state3→queue→2886的完整source與raw LR/state/counter分層，沒有聲稱raw逐PC觀察整鏈。",
+      "remaining": []
+    },
+    "conditions_and_ConditionStar": {
+      "accepted_for_declared_selected_scope": true,
+      "assessment": "選定四列Condition/ConditionStar/Summon均真空，Ctor不呼條件或chance且owner+21與skill+21不同物件。無選定條件支路未被覆蓋，不把第三版或其他params納入。",
+      "remaining": []
+    },
+    "targets_and_source_identity": {
+      "accepted_for_declared_selected_scope": true,
+      "assessment": "唯一受寫者是constructor owner；95同flags來源明列，flags11不能單獨指認334。真100兩版新65/fresh2826與Rune-only4失去334反例，donor/caster/child三cardalias不同、skillalias不共用，原input真source技能保留。",
+      "remaining": []
+    },
+    "all_selected_params_and_numeric_policy": {
+      "accepted_for_declared_selected_scope": true,
+      "assessment": "四列零參數同C1，0x0101小端→兩uint8=1，無f32取整、強度、chance或目標RNG。重寫1冪等，不累加；counter為共同簿記，不是本效果消耗。",
+      "remaining": []
+    },
+    "duration_expiry_reentry_and_stacking": {
+      "accepted_for_declared_selected_scope": true,
+      "assessment": "完整resetAttribute／一次／strategy／extraaura移除、phase temporary-clear、die/revive/removeAffliction、D0與共同D1均在源索引且本族無owner21/22撤回。此constructor-only trait可由完整指定路徑縮約生命週期；不需捏D0動態或新死亡測例。舊C40的4reset均stepNone初始化已另核，未冒死亡重入；新模板重建則有真100對照。",
+      "remaining": []
+    },
+    "resistance_bypass_dispel_and_cross_effects": {
+      "accepted_for_declared_selected_scope": true,
+      "assessment": "203讀21、200/206/207讀22前chance的條件路徑源已核；兩版203局部耗1vs0／enable對照、舊206/207八格227/200對332保持舊epoch。真2664盾優先1500→7返回0，第二1493-7=1486且206enablefalse，receiver與callback1486已另核；不把所有special callback或其他defense籠統排除。NoPassive正值不清既成flags，仍可擋其他攻擊被動，與完整全遊戲Cartesian域分開。",
+      "remaining": []
+    },
+    "randomness_and_candidate_order": {
+      "accepted_for_declared_selected_scope": true,
+      "assessment": "C1／被繼承效果本身沒有抽目標或RNG；有序目標不存在tie。兩版203 exactserial的局部random-read1/0與位置差獨立重算，全場tape後續不聲稱等值。",
+      "remaining": []
+    },
+    "native_differential_branch_cases": {
+      "accepted_for_declared_selected_scope": true,
+      "assessment": "10真main保存raw逐格核：兩版203 control/ignore、真盾非bypass、100新65、100去Rune新4。9main原先驗通＋1packaged正例原StopIteration保留為posthoc，不能回標原預註冊成功；四ID等價縮約與差分角色清楚。",
+      "remaining": []
+    },
+    "complete_battle_and_checkpoint_regression": {
+      "accepted_for_declared_selected_scope": true,
+      "assessment": "10main各nativeend/trace長度/原inputreadback／9registered包內result與早存raw精確一致；兩CP完整first/second/主result相等且早存raw亦等，共12end，沒有重VM或把17pure/舊8case另計。",
+      "remaining": []
+    },
+    "independent_full_scope_review": {
+      "accepted_for_declared_selected_scope": true,
+      "assessment": "本審非作者，讀完整可讀規格／12criteria／原程式觀察器與源、46完整函式重對真ELF+dynsym、70精確refs、兩XML全集、10main/2CP及舊C40/物理raw；逐項判所宣告selected4/4兩manifest域可完整接受。未增加全遊戲交互笛卡兒積門檻，也未用作者oracle成功替代獨立重核。",
+      "remaining": []
+    }
+  },
+  "counts": {
+    "actual_native_ends": 12,
+    "unique_main_ends": 10,
+    "registered_oracle_pass_main": 9,
+    "original_oracle_failed_main_with_complete_raw": 1,
+    "posthoc_source_birth_pass_main": 1,
+    "whole_configuration_CP_ends": 2,
+    "new_native_runs_by_this_assembler": 0
+  },
+  "C40_reuse_counts": {
+    "C40_enter_flags11": 30,
+    "NoPassive8_positive_gate_flags11": 2,
+    "initial_only_reset_returns_flags11": 4
+  },
+  "blocking_findings": [],
+  "remaining_selected_scope_blockers": [],
+  "scope_limits": [
+    "No native rerun or posthoc direct VM memory read.",
+    "Packaged original true100 positive is completed raw with failed original oracle, kept posthoc.",
+    "Flags permanence is source closure of specified reset/removal/death/revive/D0 paths; D0 execution not claimed.",
+    "Four empty-param IDs source-equivalent within exact two manifests, not four separate new battles.",
+    "Not player legality, server/live/Cocos/A-H or all100 p4 behavior.",
+    "200同型early-return由完整source支持，未宣稱新200對局；757/2929同C1縮約，未宣稱各跑新battle。",
+    "沒有動態334D0新hook；四個舊reset只是初始化，生命周期接受以完整constructor-only源縮約為據。",
+    "B/G/A-H與全125族完整性不升格；本review不寫中央ledger，作者須另建接受metadata derivative。"
+  ],
+  "preserved_peer_helper_failures": [
+    {
+      "source": {
+        "file": "outputs/prototype334-runtime-mechanics-peer-20261101/review001.py",
+        "bytes": 14237,
+        "sha256": "ea422df0a20132fddaa4cd364c6a9a59220f13fdfb4ab47c4808b7b54ff84c36"
+      },
+      "log": {
+        "file": "outputs/prototype334-runtime-mechanics-peer-20261101/review001.log",
+        "bytes": 832,
+        "sha256": "20c3ff63b77bbce96996b2c6abf611fac4f3e7d85c3cdca7215db1bb15fc0e7a"
+      },
+      "reason": "Peer helper誤把registered整wrapper當rawresult；002改讀result及registered_oracle/complete_results_equal實際schema。非作者問題。"
+    },
+    {
+      "source": {
+        "file": "outputs/prototype334-runtime-mechanics-peer-20261101/review002.py",
+        "bytes": 14292,
+        "sha256": "c45d52015fcfdeb0445b1ddc66ebbe7cdae532a2846edb88dc8d295fad63ee14"
+      },
+      "log": {
+        "file": "outputs/prototype334-runtime-mechanics-peer-20261101/review002.log",
+        "bytes": 886,
+        "sha256": "25de5a69f2589ffd8ba640547be6f91e601cfa43930ea8b26077dbf4b92ccc8a"
+      },
+      "reason": "Peer helper誤用100_enter.attacker當owner（真attacker=None）；003改讀skill.owner。非作者問題。"
+    },
+    {
+      "source": {
+        "file": "outputs/prototype334-runtime-mechanics-peer-20261101/review003.py",
+        "bytes": 14304,
+        "sha256": "9c027e9eab87a3e2005301b62970bd74e420c94815d84e215ecd8df3cfc7150b"
+      },
+      "log": {
+        "file": "outputs/prototype334-runtime-mechanics-peer-20261101/review003.log",
+        "bytes": 837,
+        "sha256": "6942f7c9aaedc449cc4b9cfdd71bf40ef90967cbbbd5287f645548873758bdcd"
+      },
+      "reason": "Peer helper誤用matrix投影ordered_skills作raw欄名；004改讀原skills。非作者問題。"
+    }
+  ],
+  "successful_peer_helper": {
+    "file": "outputs/prototype334-runtime-mechanics-peer-20261101/review004.py",
+    "bytes": 14272,
+    "sha256": "1d44184087e8c8474181d1e75e39815813b7d77f1b02cb3dcc9e406b02bed4b5"
+  },
+  "successful_peer_log": {
+    "file": "outputs/prototype334-runtime-mechanics-peer-20261101/review004.log",
+    "bytes": 596,
+    "sha256": "174d1fa9da71ff88714a3f51755f9e6d89dd83263857e4a0b2edc9127795bc68"
+  },
+  "operations": {
+    "new_VM": 0,
+    "new_native_or_original_tests": 0,
+    "ADB_UI_Git_private_reads": 0,
+    "author_formal_or_core_writes": 0,
+    "source_ELF_public_saved_reads": true
+  }
+}

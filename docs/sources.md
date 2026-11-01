@@ -268,3 +268,9 @@ Skill筆數含等級／變體，Card筆數也不是可用武將數。完整APK�
 ## Story2規則事前發布與逐關接受（2026-11-01）
 
 [Story2完整證據](native-story2-source-acceptance.md)將2b2da0c原規則／literal期待、32d6403原UI算法全文回讀及其後單Start分開；[獨立peer](../evidence/story2-source-acceptance-20261101/independent-source-result-review.json)核65refs、全部source／state／13卡61槽／965B body／整CP與條件來源。新增[接受底帳](../models/encounter-blackbox-acceptance-20261101-v1.json)，僅此runtime逐關1／972，原件false／0不改。來源及exact aliases保存於[archive](../evidence/native-story2-source-acceptance-archive-20261101.json)；terminal後窗聯合fence未建立及AP淨值混恢復均保Unknown，沒有完整G結論。
+
+## 334完整規格與八族正式查詢（2026-11-01）
+
+[334完整規格](native-prototype334-ignore-defenses.md)的c58e獨立全族接受、999f metadata派生與兩版4列／46原fn／12ends時期均保留；正式[immutable-v8](../models/prototype-readable-acceptance-20261101-v8.json)只改334/counts/update，其他124族及schema逐值不變。sourcegraph/archive包含原caller及失敗訂正，原生大trace／CP／ELF仍本機。
+
+[Query8來源archive](../evidence/native-readable-query8-source-20261101.json)保存原None-lineage blocker、typed nonmissing修正、兩個錯測試期待與兩個真formal失敗時期；18＋23已通後不重跑，原41來源精確重用，再完成fresh／CLI。來源語義及正式API未用空值或缺key遮掉Unknown。C8／125、253／256，B1／972、群0與G／A–H不增；完整[整合](../evidence/full-model-prototype334-query8-integration-20261101.json)另核正式bytebindings。

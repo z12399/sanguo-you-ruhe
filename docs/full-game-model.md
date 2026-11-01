@@ -10,7 +10,7 @@
 | --- | ---: | --- | --- |
 | A：來源與目錄 | 0／1 | 兩份52表已索引；快取477張Card、4333原始Skill列／4332唯一ID；已載Card／Skill選定欄位全量吻合 | 完整引用閉包、非戰鬥／占位分類、跨表及伺服器來源範圍仍須總驗收；原始目錄數不是語義完成數 |
 | B：玩家與敵方實例 | 0／1 | [當次338卡](player-current-input-model.md)共同12欄固定profile出生來源綁定（327同輸入沿用＋11新增／CP），原327缺基礎AT／HP欄位不補；338成本原API＋338整份CP全等；同窗Common48B／cost166、8槽、繼續升階UI閾7及111正ID銘文記錄分域；972關／7137個legacy descriptor已回查；一般Story／Difficulty的1104次雙配置來源綁定、FirstBattle真XML及6個GuildInstance接收端已接通；Story0訓練7卡39技能／CP全等；Story1 raw25項事前預測全等，原一步初始化失敗；依原UI入場循環的2次exec／10卡48技能／CP僅作事後校準；Story2原UI循環5exec／13卡61技能／CP已獨立接受為首個逐關來源投影 | **黑箱逐關驗收1／972、0／20；群規則推廣另為0／972、0／20，接受群規則0／25**。原server內部軸0／972、0／20與給定response的client context6／20分列；完整模式覆寫、持有／裝備／布陣合法性未閉合 |
-| C：明文與隱藏效果 | 0／1 | 243／243圖鑑Card各有一次原生終局；Python IR為1034 supported原始列；完整可讀規格獨立接受40／55／62／64／206／207／240，原包249／快取252個選定SkillID | **完整人類可讀規格審核通過7／125個選定Prototype族**；逐族覆蓋觸發、條件、目標、數值／取整、到期及互動；oracle可執行不代替理解 |
+| C：明文與隱藏效果 | 0／1 | 243／243圖鑑Card各有一次原生終局；Python IR為1034 supported原始列；完整可讀規格獨立接受40／55／62／64／206／207／240／334，原包253／快取256個選定SkillID | **完整人類可讀規格審核通過8／125個選定Prototype族**；逐族覆蓋觸發、條件、目標、數值／取整、到期及互動；oracle可執行不代替理解 |
 | D：基礎流程 | 0／1 | 已有抽牌／等待／入場佇列、死亡／復活／複製、勝負與UI回合映射的指定版本證據 | 尚無覆蓋契約全部流程分支的封閉清單及整體驗收；個別時序回歸保持各自範圍 |
 | E：抗性與互動 | 0／1 | 豪氣、異常、神速、物理／法術傷害、治療／吸血、反彈、復活／複製與304／311附加光環已有指定案例 | 每種效果的允許／免疫／bypass／驅散／到期／重入／疊加矩陣未齊；任意initial extra入口仍阻擋 |
 | F：隨機與取整 | 0／1 | byte亂數帶、選取分支、部分float32及有號取整鏈已有原生差分 | 初始化隨機與戰鬥亂數來源須完整分開；全部算法的零、負、邊界、大值及分支域尚未封閉 |
@@ -19,9 +19,9 @@
 
 B採用[可觀測黑箱終點](native-encounter-blackbox.md)：固定來源／規則對實收最終combat投影逐欄驗證，保留外生RNG／UID等來源；不要求取得server原始碼，也不把回餵response的自洽當來源預測。逐關與群推廣各自計數，原server軸及[20項接收端對照](native-encounter-producer-closure.md)另留。主分母是runtime候選972＋20；原包939＋20及33缺列分開，FirstBattle／19個Vip不加入。25來源語法群仍須數值、缺省及覆寫分支審核後才能經驗性推廣；既有Boss／Story／Rog資料只作training，不回標未見驗收。
 
-125是指定選取結果的Prototype族分母；快取原始節點的126種Prototype另含被遮蔽定義，兩者不混用。「完整規格7／125」只計依清單及獨立語義審核接受的整族，目前40／55／62／64／206／207／240；其他118族的既有子域不歸零。C40兩版各71，C62原包45／快取46、C64原包52／快取54，C240兩版各4；完整SkillID合計249／252，聯集252不能當兩版通用。機器[底帳](../models/prototype-readable-acceptance-20261101.json)保存12項狀態，[不可變v7](../models/prototype-readable-acceptance-20261101-v7.json)供查詢精確綁定。
+125是指定選取結果的Prototype族分母；快取原始節點的126種Prototype另含被遮蔽定義，兩者不混用。「完整規格8／125」只計依清單及獨立語義審核接受的整族，目前40／55／62／64／206／207／240／334；其他117族的既有子域不歸零。C40兩版各71，C62原包45／快取46、C64原包52／快取54，C240兩版各4；完整SkillID合計253／256，聯集256不能當兩版通用。機器[底帳](../models/prototype-readable-acceptance-20261101.json)保存12項狀態，[不可變v8](../models/prototype-readable-acceptance-20261101-v8.json)供查詢精確綁定。
 
-目前排序：週六魔王四卡條件整理、V6／2888身分及幻境商店／實際寶庫當期來源已交付；獨立「寶庫」入口及完整未來池仍待定位。主推B的producer及必要server輸入，C的逐族可讀規格並行，將已有成果接入正式統一查詢。正式版本化證據層及搜尋吞吐初測已完成指定子域。每批在下方變更紀錄指明推動的門檻、增加的子域與未變的整體狀態；未推動門檻的延伸工作降優先。
+目前排序：週六魔王四卡條件整理、V6／2888身分及幻境商店／實際寶庫當期來源已交付；使用者2026-11-01已確認「寶庫」即幻境寶庫，完整未來池仍待確認。主推B的producer及必要server輸入，C的逐族可讀規格並行，將已有成果接入正式統一查詢。正式版本化證據層及搜尋吞吐初測已完成指定子域。每批在下方變更紀錄指明推動的門檻、增加的子域與未變的整體狀態；未推動門檻的延伸工作降優先。
 
 本次儀表批只建立A–H總覽及C的主驗收口徑，**不新增任何通過門檻、native運行或實服驗證**。已另完成304／311光環四檔的正式提升，見[光環生命週期](native-extra-aura.md)；那批增加E的指定子域，未解除任意initial extra阻擋。
 
@@ -377,3 +377,11 @@ Story0實收來源經原生ordinary false路徑，main與完整config CP各init�
 [Story2正式接受](native-story2-source-acceptance.md)在規則／原UI算法發布及GitHub全文回讀後單次Start。12項raw預測、初始13卡61槽／rawcountry與完整已解state、原getter第5次firstTrue及整份CP全等；獨立peer依黑箱契約8條接受。新增[接受底帳](../models/encounter-blackbox-acceptance-20261101-v1.json)，僅runtime這一關逐關分子0→1；原result的false／0與Story1事後校準／一步失敗不改。玩家、UID、RNG、時間等來源分開，光環後算法條件性結果不冒literal全部預算。
 
 boss／mode0／20、群推廣0、接受群0／25、server軸0、C7／125、G與A–H0／8不變。實際次數10→9，AP淨−1不冒實扣；UI勝利而terminal聯合fence未建立，不能補G。沒有新增付費、裝備或破壞帳號動作。
+
+### 2026-11-01 忽略防禦完整族及八族查詢：C8／125，整體0／8不變
+
+[334族可讀規格](native-prototype334-ignore-defenses.md)接受兩manifest各4列，原constructor先寫兩個ignore旗標、被動exec另有狀態寫入；203讀+21，200／206／207讀+22，真2664盾先扣，不能把它說成全面穿盾或所有傷害皆真傷。12個nativeends保留9先驗main、1原錯oracle失敗同raw事後校準與2整CP。NoPassive對ctor／handler、copy65／100／4與原致命type9→346→2886caller分別成文，原2868錯期待及真source前後時期不改。
+
+正式schema與其他124族保持，immutable-v8及mutable逐bytes相同，總253／256、聯集256、其他117仍未提升。統一Domain只追加334，舊C7完整50961B前綴、App／facade／成本provider不變；readable-v7／outer-player-v3綁正式來源。真正formal18＋23回歸已通，原新測試錯把Unknown當缺key的兩失敗保留後修正；fresh舊同錯期待也保留，後繼只重用已通41，再完成兩fresh／各6問與13CLI（10答3拒），0VM／ignored讀取。原outer-v2須拒新Domain完整hash，歷史C7比較依readable-v6及原成本DATAprovider。
+
+本批C完整族+1，原生矩陣不重跑；B仍逐關1／972、boss0／20、群0／25，G、A–H0／8、9原生子條款及29正式Unknown不升。見[整合收據](../evidence/full-model-prototype334-query8-integration-20261101.json)。
