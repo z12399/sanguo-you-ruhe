@@ -1,0 +1,596 @@
+{
+  "kind": "Guild1101_ignore_counter_constructor_source_candidate",
+  "date": "2026-11-01",
+  "status": "source_only_not_factory_or_native_effect_acceptance",
+  "constructor": {
+    "source": {
+      "file": "outputs/encounter-native-20261031/library.disassembly.txt",
+      "bytes": 112753150,
+      "sha256": "99eb29c59ac8a70b4ed25d4831f71424bd734311397b0be367794dc2e2f35ccd"
+    },
+    "VA": "0xa030e8",
+    "end_exclusive": "0xa03164",
+    "instruction_span_bytes": 124,
+    "full_disassembly_text": "0000000000a030e8 <PassiveSkillAttackIgnoreRevengeCounter::PassiveSkillAttackIgnoreRevengeCounter(BattleCard*)>:\n  a030e8:      \tmov\tw9, #-0x1               // =-1\n  a030ec:      \tstr\tw9, [x0, #0x1c]\n  a030f0:      \tadd\tx9, x0, #0x70\n  a030f4:      \tstp\tx9, xzr, [x0, #0x78]\n  a030f8:      \tstr\tx9, [x0, #0x70]\n  a030fc:      \tadd\tx9, x0, #0x90\n  a03100:      \tstp\tx9, xzr, [x0, #0x98]\n  a03104:      \tstr\tx9, [x0, #0x90]\n  a03108:      \tmov\tw9, #0x15d              // =349\n  a0310c:      \tstur\txzr, [x0, #0x14]\n  a03110:      \tstr\twzr, [x0, #0x24]\n  a03114:      \tstrb\twzr, [x0, #0x28]\n  a03118:      \tstp\txzr, xzr, [x0, #0x48]\n  a0311c:      \tstp\tx1, xzr, [x0, #0x38]\n  a03120:      \tstr\txzr, [x0, #0x30]\n  a03124:      \tstr\txzr, [x0, #0x60]\n  a03128:      \tstr\twzr, [x0, #0x68]\n  a0312c:      \tstrh\twzr, [x0, #0x88]\n  a03130:      \tstr\tw9, [x0, #0x8]\n  a03134:      \tadrp\tx9, 0x1251000\n  a03138:      \tadrp\tx8, 0xf15000 <rapidjson::internal::Pow10(int)::e+0x980>\n  a0313c:      \tldr\tx9, [x9, #0x830]\n  a03140:      \tldr\td0, [x8, #0x500]\n  a03144:      \tmov\tw8, #0x1                // =1\n  a03148:      \tstr\twzr, [x0, #0x58]\n  a0314c:      \tadd\tx9, x9, #0x10\n  a03150:      \tstrh\tw8, [x0, #0x20]\n  a03154:      \tstr\tx9, [x0]\n  a03158:      \tstur\td0, [x0, #0xc]\n  a0315c:      \tstrb\tw8, [x1, #0x26]\n  a03160:      \tret\n\n",
+    "full_disassembly_text_sha256": "afedde7ebaddef3a699ac141687c3820d4e4970fc8662d8d3d6e85da02b251be",
+    "binary_function_bytes_read": false
+  },
+  "Skill349": {
+    "xml": {
+      "file": "evidence\\client-resources\\runtime-cache-google-20261031\\assets\\config\\CardSkill.xml",
+      "bytes": 1584964,
+      "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9"
+    },
+    "nodes": [
+      "<Skill ID=\"6005\" Name=\"\" Description=\"\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"\" Prototype=\"349\">\n  </Skill>\n  "
+    ]
+  },
+  "cards": {
+    "xml": {
+      "file": "evidence\\client-resources\\runtime-cache-google-20261031\\assets\\config\\CardBaseInfo.xml",
+      "bytes": 487862,
+      "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+    },
+    "direct_configured_providers": [
+      {
+        "CardID": 165,
+        "Name": "贺齐",
+        "raw_card_attributes": {
+          "ID": "165",
+          "picID": "",
+          "SpineId": "",
+          "Name": "贺齐",
+          "shili": "2",
+          "Prefession": "2",
+          "Female": "",
+          "Rare": "4",
+          "maxstar": "5",
+          "AT": "400",
+          "HP": "1350",
+          "APL": "25",
+          "HPL": "95",
+          "Pre": "3",
+          "cost": "19",
+          "exp": "50000",
+          "growexp": "1",
+          "gold": "25000",
+          "type": "0",
+          "desc": "东吴帮红花双棍，武艺高强性格暴烈，喜好奢华，收集了大量宝马宾士跑车。"
+        },
+        "matching_groups": [
+          {
+            "star_group": "Skills_1",
+            "complete_ordered_SkillIDs": [
+              3632,
+              6005,
+              3637,
+              3642,
+              3647,
+              2826
+            ]
+          },
+          {
+            "star_group": "Skills_2",
+            "complete_ordered_SkillIDs": [
+              3633,
+              6005,
+              3638,
+              3643,
+              3648,
+              2826
+            ]
+          },
+          {
+            "star_group": "Skills_3",
+            "complete_ordered_SkillIDs": [
+              3634,
+              6005,
+              3639,
+              3644,
+              3649,
+              2826
+            ]
+          },
+          {
+            "star_group": "Skills_4",
+            "complete_ordered_SkillIDs": [
+              3635,
+              6005,
+              6004,
+              3640,
+              3645,
+              3650,
+              2826
+            ]
+          },
+          {
+            "star_group": "Skills_5",
+            "complete_ordered_SkillIDs": [
+              3636,
+              6005,
+              6004,
+              6007,
+              3641,
+              3646,
+              3651,
+              2826,
+              1927
+            ]
+          }
+        ]
+      },
+      {
+        "CardID": 141,
+        "Name": "魔*关羽",
+        "raw_card_attributes": {
+          "ID": "141",
+          "picID": "",
+          "SpineId": "-1",
+          "Name": "魔*关羽",
+          "shili": "1",
+          "Prefession": "2",
+          "Female": "",
+          "Rare": "4",
+          "maxstar": "5",
+          "AT": "440",
+          "HP": "2200",
+          "APL": "40",
+          "HPL": "200",
+          "Pre": "3",
+          "cost": "30",
+          "exp": "50000",
+          "growexp": "1",
+          "gold": "25000",
+          "type": "0",
+          "desc": "五缕长髯发丝扬，赤马乘风踏九荒。一刃惊崩天地荡，炼狱魔君关云长。（无法被随机召唤，无法被复制）"
+        },
+        "matching_groups": [
+          {
+            "star_group": "Skills_1",
+            "complete_ordered_SkillIDs": [
+              6028,
+              4111,
+              6005,
+              4121,
+              4126,
+              1003
+            ]
+          },
+          {
+            "star_group": "Skills_2",
+            "complete_ordered_SkillIDs": [
+              6028,
+              4112,
+              6005,
+              4122,
+              4127,
+              1003
+            ]
+          },
+          {
+            "star_group": "Skills_3",
+            "complete_ordered_SkillIDs": [
+              6029,
+              4113,
+              6005,
+              4123,
+              4128,
+              1003
+            ]
+          },
+          {
+            "star_group": "Skills_4",
+            "complete_ordered_SkillIDs": [
+              6029,
+              4114,
+              6005,
+              4124,
+              4129,
+              1003
+            ]
+          },
+          {
+            "star_group": "Skills_5",
+            "complete_ordered_SkillIDs": [
+              6030,
+              4115,
+              6005,
+              6004,
+              4125,
+              4130,
+              1003,
+              2885
+            ]
+          }
+        ]
+      },
+      {
+        "CardID": 315,
+        "Name": "黄舞蝶",
+        "raw_card_attributes": {
+          "ID": "315",
+          "picID": "",
+          "SpineId": "",
+          "Name": "黄舞蝶",
+          "shili": "1",
+          "Prefession": "2",
+          "Female": "1",
+          "Rare": "4",
+          "maxstar": "5",
+          "AT": "630",
+          "HP": "1310",
+          "APL": "30",
+          "HPL": "110",
+          "Pre": "3",
+          "cost": "18",
+          "exp": "50000",
+          "growexp": "1",
+          "gold": "25000",
+          "type": "0",
+          "desc": "黄忠之女，自幼受父教导，擅长射箭，其弓箭尤在其父之上，江湖人人畏之（无法被随机召唤）。"
+        },
+        "matching_groups": [
+          {
+            "star_group": "Skills_1",
+            "complete_ordered_SkillIDs": [
+              1927,
+              6004,
+              6005,
+              3562,
+              3567,
+              3572,
+              3577,
+              3582
+            ]
+          },
+          {
+            "star_group": "Skills_2",
+            "complete_ordered_SkillIDs": [
+              1927,
+              6004,
+              6005,
+              3563,
+              3568,
+              3573,
+              3578,
+              3583
+            ]
+          },
+          {
+            "star_group": "Skills_3",
+            "complete_ordered_SkillIDs": [
+              1927,
+              6004,
+              6005,
+              3564,
+              3569,
+              3574,
+              3579,
+              3584
+            ]
+          },
+          {
+            "star_group": "Skills_4",
+            "complete_ordered_SkillIDs": [
+              1927,
+              6004,
+              6005,
+              3565,
+              3570,
+              3575,
+              3580,
+              3585
+            ]
+          },
+          {
+            "star_group": "Skills_5",
+            "complete_ordered_SkillIDs": [
+              1927,
+              6004,
+              6005,
+              3566,
+              3571,
+              3576,
+              3581,
+              3586
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "access_full_answers": [
+    {
+      "card_id": 165,
+      "vip6_scenario_enabled": false,
+      "user_acquisition_layer": {
+        "kind": "currently_unobtainable",
+        "numeric_tier": null,
+        "condition": "user-reported Guide88..119, except exact known VIP6 IDs in enabled scenario",
+        "authority": "user_provided",
+        "drop_rates": null,
+        "current_offer_verified": false
+      },
+      "identity": {
+        "config_name": "贺齐",
+        "country_raw": 2,
+        "guide_ordinal_1based": 95,
+        "original_user_name": null,
+        "confidence": "Guide_interval_or_default_not_a_user_name_binding",
+        "requires_identity_confirmation": false,
+        "additional_acquisition_input_permitted_from_this_mapping": null
+      },
+      "current_owned": {
+        "source": {
+          "file": "models/owned-roster-current-frozen-profile-20261101.json",
+          "bytes": 996140,
+          "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+        },
+        "rows": [],
+        "frozen_window": {
+          "started": "2026-10-31T21:19:44.820580+00:00",
+          "finished": "2026-10-31T21:20:01.289059+00:00"
+        },
+        "frozen_native_profile": {
+          "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+          "kind": "frozen_runtime_cache_candidate",
+          "original_native_player_sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0",
+          "fresh_current_full_configuration_verified": false
+        },
+        "existing_original_profile_not_removed_by_future_access_tier": true,
+        "offline_source_bound_existing_inputs_available": false,
+        "additional_level_or_stars_assumed": null
+      },
+      "role_and_legality": {
+        "status": "Unknown",
+        "value": null,
+        "server_legal": null,
+        "battle_usable": null,
+        "guide_listing_is_not_battle_permission": true,
+        "raw_type": "0"
+      },
+      "application_scope": {
+        "input_stage": "starting_deck_or_additional_development",
+        "engine_generated_units": "governed separately by verified original producer/pool, not converted into owned/acquirable",
+        "interpretation_authority": "root_researcher_interpretation_not_explicit_user_statement",
+        "unknown_summon_pool_not_inferred": true
+      },
+      "source_refs": {
+        "model": {
+          "file": "models/user-card-access-20261101-v2.json",
+          "bytes": 34148,
+          "sha256": "0ff893be12eb92295638ad927f71b9adb843404046f55963f3a17f76d5df1f0c"
+        },
+        "report": {
+          "file": "evidence/user-card-access-report-20261101-v2.json",
+          "bytes": 3898,
+          "sha256": "2ec9cd89725c3c53df804ae3b191d9c758e9378c7eb4f2c7eed7ea5d53ff6abb"
+        },
+        "primary": {
+          "runtime_manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "guide": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardGuide.xml",
+            "bytes": 4565,
+            "sha256": "ac5f880154ceae855e14223b45a38ddb8c212941a6ab0e0a94c1bd37504e48d0"
+          },
+          "cards": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+            "bytes": 487862,
+            "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+          },
+          "owned": {
+            "file": "models/owned-roster-current-frozen-profile-20261101.json",
+            "bytes": 996140,
+            "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+          }
+        }
+      },
+      "original_rule_provenance": "frozen personal constraints, not a native/drop-rate model",
+      "input_Card14_constructed": false,
+      "VIP_upgrade_or_purchase_authorized": false
+    },
+    {
+      "card_id": 141,
+      "vip6_scenario_enabled": false,
+      "user_acquisition_layer": {
+        "kind": "currently_unobtainable",
+        "numeric_tier": null,
+        "condition": "user-reported Guide88..119, except exact known VIP6 IDs in enabled scenario",
+        "authority": "user_provided",
+        "drop_rates": null,
+        "current_offer_verified": false
+      },
+      "identity": {
+        "config_name": "魔*关羽",
+        "country_raw": 1,
+        "guide_ordinal_1based": 118,
+        "original_user_name": null,
+        "confidence": "Guide_interval_or_default_not_a_user_name_binding",
+        "requires_identity_confirmation": false,
+        "additional_acquisition_input_permitted_from_this_mapping": null
+      },
+      "current_owned": {
+        "source": {
+          "file": "models/owned-roster-current-frozen-profile-20261101.json",
+          "bytes": 996140,
+          "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+        },
+        "rows": [],
+        "frozen_window": {
+          "started": "2026-10-31T21:19:44.820580+00:00",
+          "finished": "2026-10-31T21:20:01.289059+00:00"
+        },
+        "frozen_native_profile": {
+          "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+          "kind": "frozen_runtime_cache_candidate",
+          "original_native_player_sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0",
+          "fresh_current_full_configuration_verified": false
+        },
+        "existing_original_profile_not_removed_by_future_access_tier": true,
+        "offline_source_bound_existing_inputs_available": false,
+        "additional_level_or_stars_assumed": null
+      },
+      "role_and_legality": {
+        "status": "Unknown",
+        "value": null,
+        "server_legal": null,
+        "battle_usable": null,
+        "guide_listing_is_not_battle_permission": true,
+        "raw_type": "0"
+      },
+      "application_scope": {
+        "input_stage": "starting_deck_or_additional_development",
+        "engine_generated_units": "governed separately by verified original producer/pool, not converted into owned/acquirable",
+        "interpretation_authority": "root_researcher_interpretation_not_explicit_user_statement",
+        "unknown_summon_pool_not_inferred": true
+      },
+      "source_refs": {
+        "model": {
+          "file": "models/user-card-access-20261101-v2.json",
+          "bytes": 34148,
+          "sha256": "0ff893be12eb92295638ad927f71b9adb843404046f55963f3a17f76d5df1f0c"
+        },
+        "report": {
+          "file": "evidence/user-card-access-report-20261101-v2.json",
+          "bytes": 3898,
+          "sha256": "2ec9cd89725c3c53df804ae3b191d9c758e9378c7eb4f2c7eed7ea5d53ff6abb"
+        },
+        "primary": {
+          "runtime_manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "guide": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardGuide.xml",
+            "bytes": 4565,
+            "sha256": "ac5f880154ceae855e14223b45a38ddb8c212941a6ab0e0a94c1bd37504e48d0"
+          },
+          "cards": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+            "bytes": 487862,
+            "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+          },
+          "owned": {
+            "file": "models/owned-roster-current-frozen-profile-20261101.json",
+            "bytes": 996140,
+            "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+          }
+        }
+      },
+      "original_rule_provenance": "frozen personal constraints, not a native/drop-rate model",
+      "input_Card14_constructed": false,
+      "VIP_upgrade_or_purchase_authorized": false
+    },
+    {
+      "card_id": 315,
+      "vip6_scenario_enabled": false,
+      "user_acquisition_layer": {
+        "kind": "currently_unobtainable",
+        "numeric_tier": null,
+        "condition": "user-reported Guide88..119, except exact known VIP6 IDs in enabled scenario",
+        "authority": "user_provided",
+        "drop_rates": null,
+        "current_offer_verified": false
+      },
+      "identity": {
+        "config_name": "黄舞蝶",
+        "country_raw": 1,
+        "guide_ordinal_1based": 117,
+        "original_user_name": null,
+        "confidence": "Guide_interval_or_default_not_a_user_name_binding",
+        "requires_identity_confirmation": false,
+        "additional_acquisition_input_permitted_from_this_mapping": null
+      },
+      "current_owned": {
+        "source": {
+          "file": "models/owned-roster-current-frozen-profile-20261101.json",
+          "bytes": 996140,
+          "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+        },
+        "rows": [],
+        "frozen_window": {
+          "started": "2026-10-31T21:19:44.820580+00:00",
+          "finished": "2026-10-31T21:20:01.289059+00:00"
+        },
+        "frozen_native_profile": {
+          "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf",
+          "kind": "frozen_runtime_cache_candidate",
+          "original_native_player_sha256": "8effd0864931368f0c4ccc6865ed3044fba6def23b5024db564380de78403ec0",
+          "fresh_current_full_configuration_verified": false
+        },
+        "existing_original_profile_not_removed_by_future_access_tier": true,
+        "offline_source_bound_existing_inputs_available": false,
+        "additional_level_or_stars_assumed": null
+      },
+      "role_and_legality": {
+        "status": "Unknown",
+        "value": null,
+        "server_legal": null,
+        "battle_usable": null,
+        "guide_listing_is_not_battle_permission": true,
+        "raw_type": "0"
+      },
+      "application_scope": {
+        "input_stage": "starting_deck_or_additional_development",
+        "engine_generated_units": "governed separately by verified original producer/pool, not converted into owned/acquirable",
+        "interpretation_authority": "root_researcher_interpretation_not_explicit_user_statement",
+        "unknown_summon_pool_not_inferred": true
+      },
+      "source_refs": {
+        "model": {
+          "file": "models/user-card-access-20261101-v2.json",
+          "bytes": 34148,
+          "sha256": "0ff893be12eb92295638ad927f71b9adb843404046f55963f3a17f76d5df1f0c"
+        },
+        "report": {
+          "file": "evidence/user-card-access-report-20261101-v2.json",
+          "bytes": 3898,
+          "sha256": "2ec9cd89725c3c53df804ae3b191d9c758e9378c7eb4f2c7eed7ea5d53ff6abb"
+        },
+        "primary": {
+          "runtime_manifest": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+            "bytes": 31908,
+            "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+          },
+          "guide": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardGuide.xml",
+            "bytes": 4565,
+            "sha256": "ac5f880154ceae855e14223b45a38ddb8c212941a6ab0e0a94c1bd37504e48d0"
+          },
+          "cards": {
+            "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+            "bytes": 487862,
+            "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+          },
+          "owned": {
+            "file": "models/owned-roster-current-frozen-profile-20261101.json",
+            "bytes": 996140,
+            "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+          }
+        }
+      },
+      "original_rule_provenance": "frozen personal constraints, not a native/drop-rate model",
+      "input_Card14_constructed": false,
+      "VIP_upgrade_or_purchase_authorized": false
+    }
+  ],
+  "linkage": "7029.target source clause tests attacker+0x26; constructor above writes1 to owner+0x26. This is source-supported conditional linkage, not a new native counter suppression test.",
+  "C204_clause_source": {
+    "file": "models/guild-boss1101-mechanism-spec-0433-v1.json",
+    "bytes": 306056,
+    "sha256": "cf7642062f1fadee529a8303ced05db1bf5754ba2695a4707dce6a26ecbf87de"
+  },
+  "factory_case_to_this_C1_independently_bound": false,
+  "native_test_executed": false,
+  "source_pruning_scope": "Only these direct CardBaseInfo star-group providers and frozen338 starting owned/access. Does not exclude temporary/generated/inherited/equipment paths or indirect writers.",
+  "new_VM": 0,
+  "new_game_actions": 0,
+  "Computer_Use": 0,
+  "full_C_family_acceptance": false
+}

@@ -1,0 +1,282 @@
+{
+  "kind": "Guild1101_C349_constructor_and_direct_start_source_independent_review",
+  "status": "source_linkage_and_bounded_direct_source_pruning_confirmed",
+  "checks_total": 24,
+  "checks_passed": 24,
+  "checks": [
+    {
+      "name": "complete_saved_disassembly_file_pin",
+      "pass": true,
+      "details": {
+        "bytes": 112753150,
+        "sha256": "99eb29c59ac8a70b4ed25d4831f71424bd734311397b0be367794dc2e2f35ccd",
+        "ELF_read": false
+      }
+    },
+    {
+      "name": "C349_entire_text_exact_source_not_new_binary",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C349_contiguous_complete_function_boundaries",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "constructor_prototype349_and_owner_byte26_literal1",
+      "pass": true,
+      "details": {
+        "Prototype_store": "0xa03130",
+        "owner_flag_store": "0xa0315c",
+        "flag_value": 1,
+        "owner_register": "original X1 BattleCard*"
+      }
+    },
+    {
+      "name": "constructor_argument_X1_not_reassigned",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "subject_not_factory_native_or_fullfamily_accepted",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "exact_Skill_XML_pin",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "exact_Card_XML_pin",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "only_configured_P349_Skill6005",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "all_direct_CardBaseInfo_providers_exact",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "all_three_full_star1_to5_ordered_vectors_preserved",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "unrelated_blank_raw_slots_retained_not_coerced",
+      "pass": true,
+      "details": {
+        "groups_with_placeholders": 5
+      }
+    },
+    {
+      "name": "no_indirect_generation_exclusion_claim",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C204_spec_pin_exact",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C204_original_onTrigger_complete_source_bound",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C204_reads_attacker_counter_flag26",
+      "pass": true,
+      "details": [
+        "  9fa44c:      \tldrb\tw8, [x20, #0x26]"
+      ]
+    },
+    {
+      "name": "formal_query_full_answers_equal_subject",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "all_frozen338_rows_empty",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "user_unavailable_tier_preserved_not_server_fact",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "VIP6_enabled_adds_none_of_these_three",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "role_legality_and_generated_scope_unknown",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "query_does_not_construct_card_or_purchase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "subject_two_files_unchanged",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "review_no_forbidden_operations",
+      "pass": true,
+      "details": {
+        "native_import_attempts": [],
+        "ELF_read_attempts": [],
+        "subject_write_attempts": []
+      }
+    }
+  ],
+  "findings": [],
+  "subject_refs": [
+    {
+      "file": "outputs/guild1101-counter-blocking-source-root-20261101/source001.public.json",
+      "bytes": 21874,
+      "sha256": "d076ccb80cb6394180b0abb26c08a73b6f01a7f83f7ae7a60731e342efa39261"
+    },
+    {
+      "file": "outputs/guild1101-counter-blocking-source-root-20261101/source001.md",
+      "bytes": 1069,
+      "sha256": "b5fe9cfac80d2f0e5601ab7e023c714ab6e9489958f70ad8dad14f1733ecb211"
+    }
+  ],
+  "script": {
+    "file": "outputs/guild1101-counter-blocking-independent-20261101/review001.py",
+    "bytes": 13839,
+    "sha256": "d64e6329be6fd826d12b685e77d6fb54dfcf53ff6941342fc76ff18a3ae92311"
+  },
+  "fresh_query_results": {
+    "file": "outputs/guild1101-counter-blocking-independent-20261101/fresh-access001.public.json",
+    "bytes": 24445,
+    "sha256": "0a6f5770d3e637629a467348a5e412ee8c9adbab4e2cffb2390c049d42c733f5"
+  },
+  "source_linkage": {
+    "constructor": "Saved complete0xa030e8..0xa03164 text writes owner+0x26=1, sets own Prototype349.",
+    "config": "Only Skill6005 maps to349 in this frozen runtime XML; direct CardBaseInfo providers165/141/315 include6005 in each star1..5 vector.",
+    "consumer": "Saved original7029/Prototype204 onTrigger checks attacker+0x26.",
+    "exact_C204_gate_excerpt": "  9fa43c:      \tmov\tx0, x22\n  9fa440:      \tb.ne\t0x9fa430 <PassiveSkillRevengeCounter::onTrigger(BattleCard*)+0x48>\n  9fa444:      \tstr\tx20, [x19, #0x60]\n  9fa448:      \tcbz\tx20, 0x9fa454 <PassiveSkillRevengeCounter::onTrigger(BattleCard*)+0x6c>\n  9fa44c:      \tldrb\tw8, [x20, #0x26]\n  9fa450:      \tcbz\tw8, 0x9fa45c <PassiveSkillRevengeCounter::onTrigger(BattleCard*)+0x74>\n  9fa454:      \tstrb\twzr, [x19, #0x88]\n  9fa458:      \tb\t0x9fa4d8 <PassiveSkillRevengeCounter::onTrigger(BattleCard*)+0xf0>\n  9fa45c:      \tldp\tx8, x9, [x19, #0x40]\n  9fa460:      \tsub\tx9, x9, x8\n  9fa464:      \tasr\tx9, x9, #2\n  9fa468:      \tcmp\tx9, #0x3\n  9fa46c:      \tb.lo\t0x9fa4a8 <PassiveSkillRevengeCounter::onTrigger(BattleCard*)+0xc0>",
+    "scope": "Conditional source linkage only; no factory case/native suppression acceptance."
+  },
+  "source_pruning": {
+    "direct_starting_providers": [
+      165,
+      141,
+      315
+    ],
+    "all_frozen338_owned_rows": 0,
+    "current_user_restriction": "currently_unobtainable; user-provided frozen Guide interval, not permanent server unavailability",
+    "not_the_VIP6_four": true,
+    "permitted_conclusion": "Exclude ONLY these three direct starting-card providers from the current held-card/explicit access candidate list.",
+    "forbidden_inference": "Does not exclude temporary/generated/inherited/equipment/skin/other-writer routes, future access or other counter-control mechanisms."
+  },
+  "unverified_mandatory_boundaries": {
+    "flag_lifetime_across_reset": "Unknown. No reset/native lifecycle preservation test performed; absence of a direct store in one body is not closure of its callees/virtual resets.",
+    "actual_factory_case349_to_this_C1": "Unknown/not independently bound here. Skill XML plus constructor Prototype write does not prove factory dispatch/vptr path.",
+    "real_counter_suppression": "Unknown. Need same actual attacker instance after factory/lifecycle to hit original7029 gate, active/target and numeric counter-effects; no new such execution performed.",
+    "all_indirect_providers_equipment_or_other_writers_absent": "Unknown; no exhaustive closure attempted.",
+    "current_server_access_and_legality": "Unknown; frozen user restrictions are not drop-rate or current shop verification."
+  },
+  "retained_non_numeric_XML_placeholders": [
+    {
+      "CardID": "70",
+      "group": "Skills_1",
+      "raw_ids": [
+        "2397",
+        "2402",
+        "2403",
+        "2408",
+        ""
+      ],
+      "interpretation": "Not an explicit numeric6005 reference; native blank/default semantics not examined."
+    },
+    {
+      "CardID": "70",
+      "group": "Skills_2",
+      "raw_ids": [
+        "2398",
+        "2402",
+        "2404",
+        "2409",
+        ""
+      ],
+      "interpretation": "Not an explicit numeric6005 reference; native blank/default semantics not examined."
+    },
+    {
+      "CardID": "70",
+      "group": "Skills_3",
+      "raw_ids": [
+        "2399",
+        "2402",
+        "2405",
+        "2410",
+        ""
+      ],
+      "interpretation": "Not an explicit numeric6005 reference; native blank/default semantics not examined."
+    },
+    {
+      "CardID": "70",
+      "group": "Skills_4",
+      "raw_ids": [
+        "2400",
+        "2402",
+        "2406",
+        "2411",
+        ""
+      ],
+      "interpretation": "Not an explicit numeric6005 reference; native blank/default semantics not examined."
+    },
+    {
+      "CardID": "70",
+      "group": "Skills_5",
+      "raw_ids": [
+        "2401",
+        "2402",
+        "2407",
+        "2412",
+        ""
+      ],
+      "interpretation": "Not an explicit numeric6005 reference; native blank/default semantics not examined."
+    }
+  ],
+  "reader_failure_preserved": {
+    "file": "outputs/guild1101-counter-blocking-independent-20261101/reader-failure001.public.json",
+    "bytes": 567,
+    "sha256": "68dab0417525e890fe6f2781c21b1469441e453f852bf5787e7a1c129bfd39c8"
+  },
+  "acceptance": {
+    "new_full_Prototype349_family": false,
+    "new_factory_case": false,
+    "new_native_counter_suppression": false,
+    "new_card_generated": false,
+    "new_skill_constructed": false,
+    "formal_focus_or_G_or_338_battle_coverage_added": 0
+  },
+  "operations": {
+    "ELF": 0,
+    "VM": 0,
+    "account": 0,
+    "Git": 0,
+    "formal_write": 0,
+    "new_native_or_old_unit_tests": 0
+  },
+  "audit_operations": {
+    "native_import_attempts": [],
+    "ELF_read_attempts": [],
+    "subject_write_attempts": []
+  }
+}

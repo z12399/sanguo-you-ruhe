@@ -1,5 +1,7 @@
 # 今日軍團邪神1101：張遼、虎豹騎與共用節奏
 
+後續已用[新死亡派發試驗](guild-boss1101-death-dispatch.md)補驗moving→onDied→type16→原7026：我方死亡active1加10000；同邊護衛死亡active0仍入列／執行、不加王攻，另保留我方1721合法加200。兩cold三組共6片段及507獨立核對；下方原epoch012的Unknown與來源時點保留，不回寫舊結果，不宣稱完整341族已通過。
+
 後續實際證據已補：[API差分](guild-boss1101-api-differentials.md)7 matched／3 Unknown，另有舊training的死亡加攻、反擊、緩步及衝鋒端點；[計分來源](guild-boss1101-score-producer.md)分清client F32 helper與未知server公式。下方「0新VM／待執行」及消失原因Unknown保留原來源批次時點，不能覆蓋後續逐項觀測；九技完整分支與完整族接受仍未完成。
 
 更新：2026-11-01。Google國際Android0.43.3／102，凍結原生庫31ee及2026-10-31快取配置。這是可審閱的來源規格候選：本批0新VM／實戰，不把完整原碼或進入exec當成效果驗收；焦點仍0／14，C10／125及B／G不增。
