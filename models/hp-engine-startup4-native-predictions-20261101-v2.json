@@ -1,0 +1,67 @@
+{
+  "kind": "root_same_input_regression_and_missing_wholeCP_prerun_not_new_roster_search",
+  "plan": {
+    "file": "models/hp-engine-startup4-native-plan-20261101-v2.json",
+    "bytes": 51675,
+    "sha256": "c87de8936500cf9cf6c2c4069974badba5dc1d9f095b40e4de6fbede78b96a52"
+  },
+  "inputs": {
+    "file": "models/hp-engine-startup4-native-inputs-20261101-v1.json",
+    "bytes": 52899,
+    "sha256": "106a598be49207ba295a5149fc8c5d808dd1f7709d5d183e1eecd6c2afe35797"
+  },
+  "readiness": {
+    "file": "evidence/hp-engine-startup4-hostfix-independent-readiness-20261101.json",
+    "bytes": 317587,
+    "sha256": "954092764ef314893418399893480b7b6fe83a7e02c0c250ead234fb9b50c658"
+  },
+  "reason": "First main native completed; old post-raw host oracle failed on onTrigger/exec. Intermediate epoch3 did not validate actual reset tailcall; independently BLOCKED and never executed.",
+  "prior_failed_main": {
+    "file": "evidence/native-hp-engine-startup4-first-raw/raw-before-oracle.json.gz",
+    "bytes": 71588,
+    "sha256": "de02d8099ec0ff8a5909bd86fa0847b8e88ab42226b178ccca119b8270807cd8"
+  },
+  "raw_data_already_exposed": true,
+  "not_unseen_validation": true,
+  "new_experiment_conditions": 0,
+  "maximum_new_native_ends": 2,
+  "new_main": 1,
+  "whole_started_CP": 1,
+  "prior_failed_batch_main_ends": 1,
+  "prior_CP_ends": 0,
+  "identical_original_Card14_gear_order_all21skills_enemy_BP_Special_time_response_Auto_tape0_and_max80": true,
+  "no_native_effect_or_observer_or_protocol_change": true,
+  "only_host_source_oracle_and_epoch_locators_changed": true,
+  "expected_original_getSpeed": [
+    4,
+    3,
+    3,
+    3
+  ],
+  "expected_native_terminal_turn": 24,
+  "expected_UI_round": 12,
+  "expected_microsteps": 456,
+  "expected_events": 1026,
+  "expected_semantic_replay_against_prior": "compact timeline/original four observers/full decoded terminal/new observer equal after removing only new_observer.case_deadline across batches; within new wholeCP even this constant must match",
+  "expected_original_boss_lowlevel_applied": 15717,
+  "expected_original_boss_HP_growth": 1400,
+  "expected_net_HP_reduction": 14317,
+  "expected_source_event_oracle": {
+    "415_HP_writes": 2,
+    "411_budgets": 3,
+    "344_counter_resets": 1
+  },
+  "reset_attribution": "source-supported exact C344 exec unique a04f08 restored-LR same-owner tailcall; original directcaller remains Unknown",
+  "expected_loop_status": "one UI5 copy/reentry supported, cross-round stable growth/fruit heal supplier not supported; supplier dies UI6 with no receiveHeal",
+  "CP_predicted_full_semantic_equal": true,
+  "new_first_or_CP_native_execution": "pending",
+  "no_required_damage_gain_or_survival_optimization": true,
+  "no_retry_or_retuning": true,
+  "server_points": null,
+  "online_legality": null,
+  "source_guard_failure_paths_preserved": [
+    "negative-heal epoch001BLOCKED",
+    "actual epoch2 onTrigger misclassification",
+    "pure epoch3 tailcall counter mutation wrongly accepted"
+  ]
+}

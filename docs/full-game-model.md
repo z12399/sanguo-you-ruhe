@@ -44,6 +44,8 @@ B採用[可觀測黑箱終點](native-encounter-blackbox.md)：固定來源／�
 
 ### 2026-11-01張飛啟動HP複製：推進C／D／E／F／H的有界假說，整體不升
 
+[首個主場](hp-engine-startup4-first-main.md)已原生終局456exec／1026events／UI12，但host onTrigger／exec混淆使整批失敗，CP0／accepted cases0，原raw完整。a12成立、UI5兩次415與祭舞局部重入成立，UI6 counter1不能再複製，供血者死前無receiveHeal；主王低階扣15717／HP成長1400／淨差14317分列。獨立2199項完整性及49項文稿核對沿用，沒有把未重播的main冒整批通過。中間host epoch3另被尾呼叫reset漏驗負例擋下；後繼epoch4只修guard與反向完整性，209來源／新24純例／453獨立核對READY，另先發布同輸入預測再root精確授權重建CP。C10／125、焦點0／14、A–H0／8不升。
+
 另已保存[使用者指定V6四卡來源規格](vip6-four-card-mechanisms.md)：20個星槽向量、110個含helper定義及其有序參數，含完整舊錯誤與更正的184份全文。可確認程昱C40算子存在讀currentAT的乘算鏈，尚未接受新增光環投放／生命週期／同輪可達及新隊伍王傷。這批推進C／E／H來源子域，不改C10／125、焦點0／14、A–H0／8，不提出升VIP結論。
 
 [新四卡預註冊](hp-engine-startup4-preregistration.md)從首次斷環追到415／C64的a12張飛在場前提，以及344重啟計數與再次複製的條件。只固定48→69→47→260、cost75／21槽、原14欄與全部技能；原205來源及負治療oracle修正歷史可查，獨立readiness287項通過後才待root精確授權。原始輸出先存，再核事件及王傷，未把來源圖當成功循環；完整C10／125、焦點輸入0／14、A–H0／8及正式29Unknown不升。沒有新增實服操作。
