@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from sanguo._guild_boss import search
+from sanguo._guild_boss import ladder,search
 
 SCENARIO='models/guild-boss1101-mainline-growth-scenario-v1.json'
 
@@ -35,6 +35,32 @@ class LineupSearchPureTests(unittest.TestCase):
         self.assertIn('card212',pool)
         self.assertTrue(all(row['cost']>0 for row in pool.values()))
         self.assertEqual(len({row['id']for row in pool.values()}),171)
+
+    def test_star_gene_changes_only_stars(self):
+        self.assertEqual(search.split_gene('new155@3+2253'),('new155',2253))
+        self.assertEqual(search.gene_stars('new155@3+2253'),3)
+        self.assertIsNone(search.gene_stars('card212+2253'))
+        pick=lambda request:request['native_replay_json']['playerinfodown']['card'][1]
+        base=['card212','card50','card75','card57','card13']
+        plain=pick(search.compose_case(SCENARIO,base,0,8))
+        low=pick(search.compose_case(SCENARIO,['card212','card50@1','card75','card57','card13'],0,8))
+        self.assertEqual(low['stars'],1)
+        self.assertEqual({k:v for k,v in low.items()if k!='stars'},{k:v for k,v in plain.items()if k!='stars'})
+
+    def test_star_gene_rejects_above_maxstar(self):
+        with self.assertRaises(ValueError):search.compose_case(SCENARIO,['card212@9','card50','card75','card57','card13'],0,8)
+
+    def test_paired_difference_uses_shared_tapes(self):
+        row=ladder.paired({1:10,2:20,3:30},{1:13,2:23,3:33,4:99})
+        self.assertEqual((row['n'],row['mean'],row['half_width']),(3,3,0))
+        self.assertTrue(ladder.is_real(row))
+
+    def test_breakpoints_find_lowest_holding_star(self):
+        rows=[{'stars':1,'mean':100,'reach_round40_rate':.2},{'stars':2,'mean':190,'reach_round40_rate':.5},
+            {'stars':3,'mean':198,'reach_round40_rate':.95},{'stars':4,'mean':200,'reach_round40_rate':1}]
+        self.assertEqual(ladder.breakpoints(rows),{'survive_star':3,'survive_needs_upgrade':True,'near_best_star':2,'non_monotone':False})
+        rows[2]['gain_from_previous']={'n':15,'mean':-90,'half_width':5}
+        self.assertTrue(ladder.breakpoints(rows)['non_monotone'])
 
 
 if __name__=='__main__':unittest.main()
