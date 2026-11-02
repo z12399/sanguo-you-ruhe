@@ -1,4 +1,4 @@
-"""Owned-lineup offline search: python -m sanguo.lineup_search --scenario ... --out ..."""
+"""Offline lineup search: python -m sanguo.lineup_search --scenario ... --out ..."""
 import argparse
 import json
 from ._guild_boss.search import Search
@@ -15,11 +15,17 @@ def main(argv=None):
     parser.add_argument('--screen',type=int,default=1200)
     parser.add_argument('--generations',type=int,default=8)
     parser.add_argument('--children',type=int,default=60)
+    parser.add_argument('--inscriptions',action='store_true',help='Also try obtainable rare5/rare6 inscriptions')
+    parser.add_argument('--new-cards',action='store_true',help='Also try obtainable cards as assumed Lv70 5-star copies')
+    parser.add_argument('--from-summary',help='Seed the search with finalists of an earlier summary.json')
     parser.add_argument('--include',nargs='+',action='append',default=[],help='Known lineup to seed the screen; repeatable')
     args=parser.parse_args(argv)
     search=Search(args.scenario,args.out,library=args.library,processes=args.workers,max_size=args.max_size,
-        log=lambda *row:print(*row,flush=True))
-    summary=search.run(seed=args.seed,screen=args.screen,generations=args.generations,children=args.children,seeds_lineups=args.include)
+        inscriptions=args.inscriptions,new_cards=args.new_cards,log=lambda *row:print(*row,flush=True))
+    include=list(args.include)
+    if args.from_summary:
+        with open(args.from_summary,encoding='utf-8')as stream:include+=[row['lineup']for row in json.load(stream)['finalists'][:8]]
+    summary=search.run(seed=args.seed,screen=args.screen,generations=args.generations,children=args.children,seeds_lineups=[tuple(l)for l in include])
     print(json.dumps({'out':str(search.out),'top':summary['finalists'][:3]},ensure_ascii=False))
 
 

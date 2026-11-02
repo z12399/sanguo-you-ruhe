@@ -1,17 +1,20 @@
-"""Offline owned-lineup search: fast native main pass, one reused cold config.
+"""Offline lineup search: fast native main pass, one reused cold config.
 
-A search result is a conditional ranking input, not an accepted run. Every
-reported finalist must be re-run through the normal `guild_boss run` main+CP.
-No live action, card change or score-formula claim happens here.
+A search result is a conditional ranking input, not an accepted run. Owned
+finalists must be re-run through the normal `guild_boss run` main+CP. Genes with
+another inscription or an assumed new card exist only in this search; the cards
+on the account are never changed and no live action happens here.
 """
 from copy import deepcopy
 import json
 from pathlib import Path
 import random
+import re
 import time
+import xml.etree.ElementTree as ET
 
 from . import io
-from .context import new_output
+from .context import ROOT,new_output
 from .metrics import measure
 from .runner import build_battle,prepare_profile
 from .runtime import Gate,authorize
@@ -20,7 +23,14 @@ from .service import apply_owned_lineup_override,check_sources,library_path,BIND
 # Original BattleLogic::isBattleEnd; same call _run_pass uses as the terminal gate.
 IS_BATTLE_END=0x9D70A4
 EXEC_TURN=0x9D7424
+INSCRIPTION_CONFLICT=0xA3B26C
 TAPE_LENGTH=256
+CONFIG='evidence/client-resources/runtime-cache-google-20261031/assets/config/'
+ACCESS='models/user-card-access-20261101-v2.json'
+# User-provided 2026-11-02: rare7+, these five rare6 and all runes are unobtainable.
+UNOBTAINABLE_RARE6={2267,2268,2269,2272,2273}
+INSCRIPTION_RARE_COST=[0,0,1,1,2,2,3,3,0]
+ASSUMED_NEW={'level':70,'stars':5,'evolve':5}
 
 
 class NullJournal:
@@ -36,11 +46,64 @@ def tape(seed):
     return [generator.randint(1,100)for _ in range(TAPE_LENGTH)]
 
 
+def split_gene(gene):
+    """`card212`, `card212+2253` (other inscription), `new35+2253` (assumed copy)."""
+    match=re.fullmatch(r'((?:card|new)\d+)(?:\+(\d+))?',gene)
+    if match is None:raise ValueError('bad_lineup_gene:'+gene)
+    return match.group(1),int(match.group(2))if match.group(2)else None
+
+
+def catalog():
+    root=ET.parse(ROOT/(CONFIG+'CardBaseInfo.xml')).getroot()
+    cards={int(c.get('ID')):c for c in root.iter('Card')}
+    rares={int(e.get('id')):int(e.get('rare'))for e in ET.parse(ROOT/(CONFIG+'Inscription.xml')).getroot().iter('Inscription')if e.get('rare')}
+    guide={int(e.get('id'))for e in ET.parse(ROOT/(CONFIG+'InscriptionGuide.xml')).getroot().iter('Inscription')}
+    return cards,rares,guide
+
+
+def obtainable_inscriptions():
+    """Top level of each family only: rare5 plus obtainable rare6."""
+    _,rares,guide=catalog()
+    return sorted(i for i in guide if rares.get(i)in (5,6)and i not in UNOBTAINABLE_RARE6)
+
+
+def assumed_card(card_id,cards,uid):
+    row=cards[card_id];level=ASSUMED_NEW['level']
+    return {'uid':uid,'id':card_id,'level':level,'exp':0,'stars':min(ASSUMED_NEW['stars'],int(row.get('maxstar'))),'bless':0,'inscription':0,
+        'rune':0,'skin':0,'evolve':ASSUMED_NEW['evolve'],'lucky':0,'locked':0,
+        'attack':float(int(row.get('AT'))+(level-1)*int(row.get('APL'))),
+        'hp':float(int(row.get('HP'))+(level-1)*int(row.get('HPL')))}
+
+
+def apply_hypothetical(lineup,roster,costs):
+    """Rewrite in-memory copies only; spare material rows carry assumed cards."""
+    cards,rares,_=catalog()
+    rows={r['instance']:r for r in roster['cards']}
+    used={split_gene(g)[0]for g in lineup}
+    spare=[r['instance']for r in roster['cards']if r['observed_current_Card14']['id']==302 and r['instance']not in used]
+    resolved=[]
+    for gene in lineup:
+        alias,inscription=split_gene(gene)
+        if alias.startswith('new'):
+            target=spare.pop();card=assumed_card(int(alias[3:]),cards,rows[target]['observed_current_Card14']['uid'])
+            base=int(cards[card['id']].get('cost'))
+            rows[target]['observed_current_Card14']=card
+            costs[target]=dict(costs[target],card=card,cost=base,base_cost=base,inscription_add=0)
+            alias=target
+        if inscription is not None:
+            card=rows[alias]['observed_current_Card14'];card['inscription']=inscription
+            add=INSCRIPTION_RARE_COST[rares[inscription]-1]
+            costs[alias]=dict(costs[alias],card=card,cost=costs[alias]['base_cost']+add+costs[alias].get('rune_delta',0),inscription_add=add)
+        resolved.append(alias)
+    return resolved
+
+
 def compose_case(scenario_name,lineup,seed,max_size=None):
     scenario=deepcopy(io.read(scenario_name))
     roster,index,costs,refs=io.load_sources(scenario)
     if max_size is not None:scenario['constraints']['max_lineup_size']=max_size
-    apply_owned_lineup_override(scenario,list(lineup),roster,refs['roster'])
+    resolved=apply_hypothetical(lineup,roster,costs)
+    apply_owned_lineup_override(scenario,resolved,roster,refs['roster'])
     replacement=tape(seed)
     if replacement is not None:scenario['random_tape']=replacement
     return io.compose_request(scenario,roster,index,costs,refs)
@@ -86,6 +149,10 @@ class Worker:
         fresh=Gate(self.budgets)
         self.gate.started,self.gate.end,self.gate.steps,self.gate.events=fresh.started,fresh.end,0,0
 
+    def conflict(self,card_id,stars,inscription):
+        """Original client getter; a conflict means the slot cannot hold it."""
+        return bool(self.engine._call(INSCRIPTION_CONFLICT,self.engine.config,card_id,stars,0,inscription))
+
     def run(self,request):
         engine,observer,gate=self.engine,self.observer,self.gate
         started=time.monotonic()
@@ -106,23 +173,29 @@ class Worker:
 
 
 _WORKER=None
+_PATHS=None
 
 
 def _init(plan_path,auth_path):
-    global _WORKER
-    _WORKER=Worker(plan_path,auth_path)
+    global _WORKER,_PATHS
+    _PATHS=(plan_path,auth_path);_WORKER=Worker(plan_path,auth_path)
 
 
 def _case(job):
     scenario,lineup,seed,max_size=job
     try:
         request=compose_case(scenario,lineup,seed,max_size)
+        for card in request['native_replay_json']['playerinfodown']['card']:
+            if card['inscription']and _WORKER.conflict(card['id'],card['stars'],card['inscription']):
+                return {'lineup':list(lineup),'seed':seed,'error':'inscription_conflict'}
         return {'lineup':list(lineup),'seed':seed,'cost':request['cost'],**_WORKER.run(request)}
     except Exception as error:
+        # A failed guest call poisons the VM, so later cases need a fresh one.
+        if _WORKER.engine.failure is not None:_init(*_PATHS)
         return {'lineup':list(lineup),'seed':seed,'error':type(error).__name__+':'+str(error)}
 
 
-def candidates(scenario_name,per_card=2):
+def candidates(scenario_name,per_card=6):
     """Best owned instances per CardID; different inscriptions stay separate."""
     scenario=io.read(scenario_name);roster,_,costs,_=io.load_sources(scenario)
     groups={}
@@ -137,7 +210,8 @@ def candidates(scenario_name,per_card=2):
         for alias,card in rows:
             if card['inscription']in seen:continue
             seen.add(card['inscription'])
-            chosen[alias]={'id':card_id,'cost':costs[alias]['cost'],'level':card['level'],'stars':card['stars']}
+            chosen[alias]={'id':card_id,'cost':costs[alias]['cost'],'level':card['level'],'stars':card['stars'],
+                'evolve':card['evolve'],'base_cost':costs[alias]['base_cost']+costs[alias].get('rune_delta',0)}
             if len(seen)>=per_card:break
     return chosen
 
@@ -147,17 +221,50 @@ def legal(lineup,pool,cost_cap,size):
     return 1<=len(lineup)<=size and len(set(ids))==len(ids)and sum(pool[a]['cost']for a in lineup)<=cost_cap
 
 
+def new_candidates(scenario_name):
+    """Guide cards the user can still obtain, as assumed Lv70 5-star copies."""
+    cards,_,_=catalog();access=io.read(ACCESS);interval=access['unavailable_interval']
+    blocked={int(r['card_id'])for key in ('entries','cards','bound_entries')for r in interval.get(key,[])}
+    if not blocked:raise ValueError('unavailable_interval_entries_required')
+    owned=candidates(scenario_name);best={}
+    for row in owned.values():best[row['id']]=max(best.get(row['id'],0),row['stars'])
+    chosen={}
+    for card_id,card in cards.items():
+        name=card.get('Name')or''
+        if card_id in blocked or '*'in name or card.get('type')!='0' or card_id>=500:continue
+        stars=min(ASSUMED_NEW['stars'],int(card.get('maxstar')))
+        if best.get(card_id,0)>=stars:continue
+        cost=int(card.get('cost'))
+        chosen['new%d'%card_id]={'id':card_id,'cost':cost,'base_cost':cost,'level':ASSUMED_NEW['level'],
+            'stars':stars,'evolve':ASSUMED_NEW['evolve']}
+    return chosen
+
+
 class Search:
-    """Three stages: random screening, evolutionary refinement, seed-heavy final."""
-    def __init__(self,scenario,out,*,library=None,processes=12,max_size=8,log=print):
+    """Random screening, evolutionary refinement, seed-heavy final, then ablation."""
+    def __init__(self,scenario,out,*,library=None,processes=12,max_size=8,inscriptions=False,new_cards=False,log=print):
         import multiprocessing
         self.scenario=scenario;self.max_size=max_size;self.log=log
         self.out=new_output(out);self.out.mkdir(parents=True,exist_ok=False)
         plan,auth=seal_plan(scenario,self.out,library_path(library))
         self.pool=multiprocessing.Pool(processes,_init,(str(plan),str(auth)))
         self.stream=(self.out/'results.jsonl').open('x',encoding='utf-8')
-        self.scores={};self.candidates=candidates(scenario)
+        self.scores={};self.rounds={};self.candidates=candidates(scenario)
+        if new_cards:self.candidates.update(new_candidates(scenario))
+        self.inscriptions=obtainable_inscriptions()if inscriptions else []
+        self.rares=catalog()[1]
         self.cost_cap=io.read(scenario)['constraints']['cost_cap']
+
+    def info(self,gene):
+        alias,inscription=split_gene(gene);row=self.candidates[alias]
+        if inscription is None:return {**row}
+        return {**row,'cost':row['base_cost']+INSCRIPTION_RARE_COST[self.rares[inscription]-1]}
+
+    def valid(self,lineup):
+        for gene in lineup:
+            alias,inscription=split_gene(gene)
+            if inscription is not None and self.candidates[alias]['evolve']<self.rares[inscription]-1:return False
+        return legal(lineup,{g:self.info(g)for g in lineup},self.cost_cap,self.max_size)
 
     def evaluate(self,stage,lineups,seeds):
         jobs=[(self.scenario,tuple(l),s,self.max_size)for l in lineups for s in seeds
@@ -165,7 +272,9 @@ class Search:
         started=time.monotonic()
         for i,row in enumerate(self.pool.imap_unordered(_case,jobs,chunksize=1),1):
             row['stage']=stage;self.stream.write(json.dumps(row,ensure_ascii=False)+'\n');self.stream.flush()
-            if 'error'not in row:self.scores.setdefault(tuple(row['lineup']),{})[row['seed']]=row['primary_known']
+            key=tuple(row['lineup'])
+            self.scores.setdefault(key,{})[row['seed']]=row.get('primary_known',0)
+            self.rounds.setdefault(key,{})[row['seed']]=row.get('ui_round',0)
             if i%100==0:self.log(stage,i,len(jobs),round(time.monotonic()-started))
 
     def mean(self,lineup):
@@ -175,17 +284,20 @@ class Search:
     def random_lineup(self,generator,names):
         while True:
             size=generator.randint(5,self.max_size);lineup=generator.sample(names,size)
-            if legal(lineup,self.candidates,self.cost_cap,self.max_size):return lineup
+            if self.valid(lineup):return lineup
 
     def mutate(self,generator,lineup,names):
         for _ in range(200):
             child=list(lineup);kind=generator.random()
-            if kind<.55:child[generator.randrange(len(child))]=generator.choice(names)
-            elif kind<.8:
+            if self.inscriptions and kind<.45:
+                i=generator.randrange(len(child))
+                child[i]=split_gene(child[i])[0]+'+'+str(generator.choice(self.inscriptions))
+            elif kind<.7:child[generator.randrange(len(child))]=generator.choice(names)
+            elif kind<.85:
                 i,j=generator.sample(range(len(child)),2);child[i],child[j]=child[j],child[i]
-            elif kind<.9 and len(child)<self.max_size:child.insert(generator.randrange(len(child)+1),generator.choice(names))
+            elif kind<.93 and len(child)<self.max_size:child.insert(generator.randrange(len(child)+1),generator.choice(names))
             elif len(child)>5:child.pop(generator.randrange(len(child)))
-            if child!=list(lineup)and len(set(child))==len(child)and legal(child,self.candidates,self.cost_cap,self.max_size):return child
+            if child!=list(lineup)and len({split_gene(g)[0]for g in child})==len(child)and self.valid(child):return child
         return list(lineup)
 
     def card_effects(self):
@@ -193,14 +305,36 @@ class Search:
         totals={}
         for lineup,values in self.scores.items():
             score=sum(values.values())/len(values)
-            for alias in lineup:totals.setdefault(alias,[]).append(score)
+            for gene in lineup:totals.setdefault(split_gene(gene)[0],[]).append(score)
         return sorted(((sum(v)/len(v),len(v),a)for a,v in totals.items()if len(v)>=3),reverse=True)
 
-    def run(self,*,seed=1,screen=1200,generations=8,children=60,keep=16,final=24,final_seeds=12,seeds=(0,1,2),seeds_lineups=()):
+    def report(self,lineup):
+        values=sorted(self.scores[tuple(lineup)].values());rounds=self.rounds[tuple(lineup)].values()
+        n=len(values);genes=[self.info(g)for g in lineup]
+        return {'lineup':list(lineup),'cost':sum(g['cost']for g in genes),'ids':[g['id']for g in genes],'n':n,
+            'mean':round(sum(values)/n),'min':values[0],'p10':values[n//10],'median':values[n//2],'p90':values[n*9//10],
+            'max':values[-1],'reach_round40_rate':round(sum(r>=40 for r in rounds)/n,3),
+            'mean_end_round':round(sum(rounds)/n,1),'hypothetical_slots':sum('+'in g or g.startswith('new')for g in lineup)}
+
+    def ablate(self,lineup,seeds):
+        """What each hypothetical inscription or new card adds to this lineup."""
+        rows=[];base=self.mean(lineup)
+        for i,gene in enumerate(lineup):
+            alias,inscription=split_gene(gene)
+            if alias.startswith('new'):kind,variant='drop_card',lineup[:i]+lineup[i+1:]
+            elif inscription is not None:kind,variant='owned_inscription',lineup[:i]+(alias,)+lineup[i+1:]
+            else:continue
+            if not self.valid(variant):continue
+            self.evaluate('ablate',[variant],seeds)
+            rows.append({'gene':gene,'replacement':kind,'mean_without':round(self.mean(variant)),'gain':round(base-self.mean(variant))})
+        return sorted(rows,key=lambda r:r['gain'],reverse=True)
+
+    def run(self,*,seed=1,screen=1200,generations=8,children=60,keep=16,final=24,final_seeds=12,deep=3,deep_seeds=60,seeds=(0,1,2),seeds_lineups=()):
         generator=random.Random(seed);names=sorted(self.candidates)
-        self.log('candidates',len(names),'cost_cap',self.cost_cap)
+        self.log('candidates',len(names),'inscriptions',len(self.inscriptions),'cost_cap',self.cost_cap)
         self.evaluate('screen',[self.random_lineup(generator,names)for _ in range(screen)]+list(seeds_lineups),seeds[:2])
         strong=[a for _,_,a in self.card_effects()[:45]]or names
+        strong=sorted(set(strong)|{split_gene(g)[0]for l in seeds_lineups for g in l})
         population=sorted(self.scores,key=self.mean,reverse=True)[:keep]
         self.evaluate('elite',population,seeds)
         for generation in range(generations):
@@ -210,17 +344,17 @@ class Search:
             population=sorted(set(parents)|{tuple(c)for c in offspring},key=self.mean,reverse=True)[:keep]
             self.log('generation',generation,round(self.mean(population[0])),population[0])
         ranked=sorted((l for l,v in self.scores.items()if len(v)>=len(seeds)),key=self.mean,reverse=True)[:final]
-        self.evaluate('final',ranked,list(seeds)+list(range(100,100+final_seeds)))
-        table=[]
-        for lineup in sorted(ranked,key=self.mean,reverse=True):
-            values=sorted(self.scores[tuple(lineup)].values())
-            table.append({'lineup':list(lineup),'cost':sum(self.candidates[a]['cost']for a in lineup),
-                'ids':[self.candidates[a]['id']for a in lineup],'n':len(values),'mean':round(sum(values)/len(values)),
-                'min':values[0],'median':values[len(values)//2],'max':values[-1]})
-        summary={'scenario':self.scenario,'seeds':list(seeds),'final_seed_count':len(seeds)+final_seeds,
+        final_set=list(seeds)+list(range(100,100+final_seeds))
+        self.evaluate('final',ranked,final_set)
+        ranked=sorted(ranked,key=self.mean,reverse=True)
+        self.evaluate('deep',ranked[:deep],list(range(1000,1000+deep_seeds)))
+        ablation=self.ablate(tuple(ranked[0]),final_set)
+        summary={'scenario':self.scenario,'seeds':list(seeds),'final_seed_count':len(final_set),'deep_seed_count':len(final_set)+deep_seeds,
             'total_battles':sum(len(v)for v in self.scores.values()),'distinct_lineups':len(self.scores),
-            'card_effects_top':[{'mean':round(m),'n':n,'instance':a,**self.candidates[a]}for m,n,a in self.card_effects()[:30]],
-            'finalists':table,'status':'unverified_search_ranking_finalists_need_normal_main_plus_CP'}
+            'assumed_new_card':ASSUMED_NEW if any(a.startswith('new')for a in self.candidates)else None,
+            'card_effects_top':[{'mean':round(m),'n':n,'instance':a,'id':self.candidates[a]['id'],'stars':self.candidates[a]['stars']}for m,n,a in self.card_effects()[:30]],
+            'finalists':[self.report(l)for l in ranked],'ablation_of_best':ablation,
+            'status':'unverified_search_ranking_finalists_need_normal_main_plus_CP'}
         (self.out/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
         self.stream.close();self.pool.close();self.pool.join()
         return summary
