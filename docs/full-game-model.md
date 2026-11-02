@@ -20,6 +20,8 @@
 | G：實服與持續回歸 | 0／1 | 魔王及地牢已有真來源的有限場面／終局對照，保留事前預測與事後補測之別 | 缺逐事件、跨模式及未參與調整的完整保留驗收；中途切Auto、未實讀回合上限等限制不取消 |
 | H：分析輸出 | 0／1 | [機制搜尋契約及HP轉攻回補鏈](boss-mechanism-engines.md)：5精確技能／17條款／9邊、59完整函式及412純來源核對；首自然2條件＋1CP的32項數值通過，具體斷環定位與王傷／HP成長曲線分列。舊比較與幻境來源保留；[偷攻鏈](guild-boss1100-attack-feedback.md)D1成功150、C1／D2未實現，原位置與生存斷點有兩份分域分析及fresh1716核對；[賈詡支援](guild-boss1100-jiaxu-support.md)使D1與一次C1成立，實療636後仍被下一3975半上限費用斷環，D2未發生；王已知9341與完整九筆HP收支均經分離分析；[反制來源圖](guild-boss1100-percent-cost-countermeasures.md)另核共用gate、百分比後層與補師AT連結，未建立原韓當外授保護，停止盲加補師；[1005完整六卡加攻／借攻](saturday1005-growth-export.md)新增A／B1兩場及各完整coldCP，原王候選866／3266，成長後無後繼借攻，機制與性能條件皆負；未知donor／queued歸因未升格 | **穩定循環接受仍0**；全合法來源池、完整覆蓋與實服校準未齊；來源圖或局部試驗不得升格為最優陣容、勝率或伺服器積分 |
 
+**H新增：**[持有卡陣容搜尋](lineup-search.md)對1101／1100／1015各完成多隨機帶比較，首名皆過正常main＋CP；仍是條件比較，不改任何門檻計數。
+
 ### 14焦點目標的條件可模擬狀態
 
 **條件可模擬14／14；正式輸入閉合0／14**。每個目標只計一個已固定情境，必須正常CLI完整main＋coldCP、曲線／估分／假設與獨立審核通過；XML、草稿、constructor或舊benchmark不加分。[現行機器台帳v3](../models/boss-focus-conditional-ledger-20261102-v3.json)逐欄保留兩版XML、SpecialSex／Card／Force、來源與待驗收分組；[v1歷史原件](../models/boss-focus-conditional-ledger-20261101-v1.json)保留先前缺口。各版本同ID未必同敵人。
