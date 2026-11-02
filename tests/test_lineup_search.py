@@ -47,6 +47,16 @@ class LineupSearchPureTests(unittest.TestCase):
         self.assertEqual(low['stars'],1)
         self.assertEqual({k:v for k,v in low.items()if k!='stars'},{k:v for k,v in plain.items()if k!='stars'})
 
+    def test_level_gene_follows_panel_formula(self):
+        self.assertEqual(search.split_gene('card112@4~70+2253'),('card112',2253))
+        self.assertEqual(search.gene_level('card112~70'),70)
+        pick=lambda request:request['native_replay_json']['playerinfodown']['card'][1]
+        card=pick(search.compose_case(SCENARIO,['card212','card50~80','card75','card57','card13'],0,8))
+        row=search.catalog()[0][card['id']]
+        self.assertEqual(card['level'],80)
+        self.assertEqual(card['attack'],int(row.get('AT'))+79*int(row.get('APL')))
+        with self.assertRaises(ValueError):search.compose_case(SCENARIO,['card212','card50~90','card75','card57','card13'],0,8)
+
     def test_star_gene_rejects_above_maxstar(self):
         with self.assertRaises(ValueError):search.compose_case(SCENARIO,['card212@9','card50','card75','card57','card13'],0,8)
 

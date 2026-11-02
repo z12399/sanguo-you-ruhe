@@ -31,6 +31,8 @@ ACCESS='models/user-card-access-20261101-v2.json'
 UNOBTAINABLE_RARE6={2267,2268,2269,2272,2273}
 INSCRIPTION_RARE_COST=[0,0,1,1,2,2,3,3,0]
 ASSUMED_NEW={'level':70,'stars':5,'evolve':5}
+# User-provided 2026-11-02: 70 is easy, 80 last resort, 90 unreachable; evolve per level gate.
+LEVEL_EVOLVE={60:4,70:5,80:6}
 
 
 class NullJournal:
@@ -48,13 +50,19 @@ def tape(seed):
 
 def split_gene(gene):
     """`card212`, `card212+2253` (other inscription), `new35+2253` (assumed copy), `card212@3` (assumed star)."""
-    match=re.fullmatch(r'((?:card|new)\d+)(?:@[1-9])?(?:\+(\d+))?',gene)
+    match=re.fullmatch(r'((?:card|new)\d+)(?:@[1-9])?(?:~\d+)?(?:\+(\d+))?',gene)
     if match is None:raise ValueError('bad_lineup_gene:'+gene)
     return match.group(1),int(match.group(2))if match.group(2)else None
 
 
 def gene_stars(gene):
     match=re.search(r'@(\d)',gene)
+    return int(match.group(1))if match else None
+
+
+def gene_level(gene):
+    """`card112~70` assumes that level; the panel follows the native formula."""
+    match=re.search(r'~(\d+)',gene)
     return int(match.group(1))if match else None
 
 
@@ -106,6 +114,14 @@ def apply_hypothetical(lineup,roster,costs):
             if stars>top:raise ValueError('stars_above_maxstar:'+gene)
             if card['rune']and stars<top:raise ValueError('rune_requires_maxstar:'+gene)
             card['stars']=stars;costs[alias]=dict(costs[alias],card=card)
+        level=gene_level(gene)
+        if level is not None:
+            card=rows[alias]['observed_current_Card14'];row=cards[card['id']]
+            if level not in LEVEL_EVOLVE:raise ValueError('level_not_reachable:'+gene)
+            card['level']=level;card['evolve']=max(card['evolve'],LEVEL_EVOLVE[level])
+            card['attack']=float(int(row.get('AT'))+(level-1)*int(row.get('APL')))
+            card['hp']=float(int(row.get('HP'))+(level-1)*int(row.get('HPL')))
+            costs[alias]=dict(costs[alias],card=card)
         resolved.append(alias)
     return resolved
 
@@ -275,7 +291,8 @@ class Search:
     def valid(self,lineup):
         for gene in lineup:
             alias,inscription=split_gene(gene)
-            if inscription is not None and self.candidates[alias]['evolve']<self.rares[inscription]-1:return False
+            evolve=max(self.candidates[alias]['evolve'],LEVEL_EVOLVE.get(gene_level(gene),0))
+            if inscription is not None and evolve<self.rares[inscription]-1:return False
         return legal(lineup,{g:self.info(g)for g in lineup},self.cost_cap,self.max_size)
 
     def evaluate(self,stage,lineups,seeds):
