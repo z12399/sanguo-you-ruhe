@@ -17,6 +17,16 @@ SURVIVE_ROUND=40
 SURVIVE_RATE=.9
 NEAR_BEST=.95
 REACH_SHIFT=.1
+HARD_TO_GET={35,62,64,65,69,75}
+# Card70 is weak below 4 stars per the user, so only its top star is worth a run.
+TOP_ONLY={70}
+
+
+def star_rungs(card_id,owned,top):
+    """User-provided 2026-11-02: owned max star is enough, except hard-to-get tier 1 cards."""
+    if card_id in TOP_ONLY:return [top]
+    if card_id in HARD_TO_GET or not owned:return list(range(1,top+1))
+    return list(range(min(owned,top),top+1))
 
 
 def with_stars(gene,stars):
@@ -81,10 +91,17 @@ class Ladder(Search):
             self._runes={r['instance']:r['observed_current_Card14']['rune']for r in roster['cards']}
         return self._runes[alias]
 
+    def rungs(self,lineup,i):
+        alias=split_gene(lineup[i])[0]
+        owned=self.candidates[alias]['stars']if alias.startswith('card')else 0
+        wanted=star_rungs(self.info(lineup[i])['id'],owned,self.top_star(lineup[i]))
+        return [s for s in wanted if self.usable(lineup,i,s)]
+
     def probe(self,lineup,i,seeds):
-        """1 star against max star on the same tapes."""
-        top=self.top_star(lineup[i])
-        rungs=[s for s in (1,top)if self.usable(lineup,i,s)]
+        """Lowest wanted star against max star on the same tapes."""
+        rungs=self.rungs(lineup,i)
+        if len(rungs)<2:return None
+        rungs=[rungs[0],rungs[-1]]
         self.evaluate('probe',[self.variant(lineup,i,s)for s in rungs],seeds)
         rungs=[s for s in rungs if self.variant(lineup,i,s)not in self.errors]
         if len(rungs)<2:return None
@@ -94,7 +111,7 @@ class Ladder(Search):
         return {'gap':gap,'reach_shift':round(reach[1]-reach[0],3),'real':gap['mean']!=0 or gap['half_width']>0 or reach[0]!=reach[1]}
 
     def climb(self,lineup,i,seeds,base):
-        rungs=[s for s in range(1,self.top_star(lineup[i])+1)if self.usable(lineup,i,s)]
+        rungs=self.rungs(lineup,i)
         self.evaluate('ladder',[self.variant(lineup,i,s)for s in rungs],seeds)
         rows=[];previous=None
         for star in rungs:
@@ -129,7 +146,9 @@ class Ladder(Search):
         self.evaluate('base',[lineup],rungs)
         ids={self.info(g)['id']for g in lineup}
         placed=[]
-        for alias in dict.fromkeys(list(forced)+list(outsiders)):
+        forced=[self.alias_of(self.candidates[a]['id'])for a in forced]
+        outsiders=[self.alias_of(self.candidates[a]['id'])for a in outsiders]
+        for alias in dict.fromkeys(forced+outsiders):
             if self.candidates[alias]['id']in ids:continue
             variant=self.best_slot(lineup,self.outside(alias),list(range(1000,1000+slot_seeds)))
             if variant is not None:placed.append((alias,variant))
@@ -143,7 +162,8 @@ class Ladder(Search):
             row={'role':role,'gene':team[i],'card_id':self.info(team[i])['id'],'name':self.cards[self.info(team[i])['id']].get('Name'),
                 'slot':i+1,'owned_star':self.candidates[split_gene(team[i])[0]]['stars'],'lineup':list(team)}
             row['probe']=self.probe(team,i,probes)
-            if row['probe']and row['probe']['real']:
+            # A top-only outsider still needs its one rung to compare with the base.
+            if role=='outside' and row['probe'] is None or row['probe']and row['probe']['real']:
                 row['ladder']=self.climb(team,i,rungs,self.scores[lineup])
                 if row['ladder']:row['breakpoints']=breakpoints(row['ladder'])
             rows.append(row);self.log(role,row['name'],row['probe'])

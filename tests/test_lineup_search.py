@@ -55,6 +55,15 @@ class LineupSearchPureTests(unittest.TestCase):
         self.assertEqual((row['n'],row['mean'],row['half_width']),(3,3,0))
         self.assertTrue(ladder.is_real(row))
 
+    def test_star_rungs_follow_user_scope(self):
+        self.assertEqual(ladder.star_rungs(216,5,5),[5])
+        self.assertEqual(ladder.star_rungs(155,1,5),[1,2,3,4,5])
+        self.assertEqual(ladder.star_rungs(131,4,5),[4,5])
+        self.assertEqual(ladder.star_rungs(65,5,5),[1,2,3,4,5])
+        self.assertEqual(ladder.star_rungs(70,5,5),[5])
+        self.assertEqual(ladder.star_rungs(70,0,5),[5])
+        self.assertEqual(ladder.star_rungs(300,0,3),[1,2,3])
+
     def test_breakpoints_find_lowest_holding_star(self):
         rows=[{'stars':1,'mean':100,'reach_round40_rate':.2},{'stars':2,'mean':190,'reach_round40_rate':.5},
             {'stars':3,'mean':198,'reach_round40_rate':.95},{'stars':4,'mean':200,'reach_round40_rate':1}]
