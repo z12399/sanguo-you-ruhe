@@ -1,0 +1,1667 @@
+{
+  "schema_version": 1,
+  "kind": "guild1101_v2_development_screen_result",
+  "date": "2026-11-03",
+  "status": "all_64_fast_main_rows_independently_recomputed_candidate_B_selected_for_fresh_holdout_only",
+  "source_platform": "Google國際Android 0.43.3/102；2026-10-31凍結配置與情境綁定持有來源。",
+  "dataset": {
+    "seeds": [
+      9200,
+      9201,
+      9202,
+      9203,
+      9204,
+      9205,
+      9206,
+      9207,
+      9208,
+      9209,
+      9210,
+      9211,
+      9212,
+      9213,
+      9214,
+      9215
+    ],
+    "n_per_lineup": 16,
+    "rows": 64,
+    "workers": 2,
+    "scope": "本輪新探索；不是選定後的獨立驗證。",
+    "raw": {
+      "file": "outputs/1101-mechanism-v2-20261103-run001/results.jsonl",
+      "bytes": 32715,
+      "sha256": "ed5c130cc0057b8fae4008b27649288edf8418cc18ba7315d884bb59a952e3c8"
+    },
+    "summary": {
+      "file": "outputs/1101-mechanism-v2-20261103-run001/summary.json",
+      "bytes": 23334,
+      "sha256": "ad0b5fa6ae594f3d208689b5d6ea5015e5eef035aca671b26c77d309b629fb96"
+    },
+    "sources": {
+      "scenario": {
+        "file": "models/guild-boss1101-mainline-growth-scenario-v1.json",
+        "bytes": 13250,
+        "sha256": "f8d0421e1101bb4e501ca4b9358d432b49806d6ed8905be684cac620b1c029e1"
+      },
+      "tool": {
+        "file": "handoff/gpt-20261103/tools/hyp.py",
+        "bytes": 14459,
+        "sha256": "139ba4fbb84d1d992ade604422979e7a162b0caa8c094c40428568691b694609"
+      },
+      "cards": {
+        "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+        "bytes": 487862,
+        "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+      },
+      "inscriptions": {
+        "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Inscription.xml",
+        "bytes": 17251,
+        "sha256": "7989d4885fbf58a16c59cc0739c328a5bbad19f6e67cf26f85f89c4c253b1df2"
+      },
+      "acquisition_scope": {
+        "file": "models/user-card-access-20261101-v2.json",
+        "bytes": 34148,
+        "sha256": "0ff893be12eb92295638ad927f71b9adb843404046f55963f3a17f76d5df1f0c"
+      },
+      "roster": {
+        "file": "models/owned-roster-current-frozen-profile-20261101.json",
+        "bytes": 996140,
+        "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+      },
+      "costs": {
+        "file": "evidence/live-player-current-cost-and-ui-limits-20261101.json",
+        "bytes": 233057,
+        "sha256": "0d12ff62e30745306ed0c3c8a0b0bc49c7829db9305f2a0e03a76d78ee0eed12"
+      },
+      "enemy_index": {
+        "file": "models/guild-boss1101-enemy-index-20261101.json",
+        "bytes": 31957,
+        "sha256": "1d0d79bf79931725abcd3cf9242ba95172ca70b2b2502a8257b5dd571984943a"
+      }
+    }
+  },
+  "lineups": {
+    "A-owned-seven": {
+      "genes": [
+        "card50",
+        "card212",
+        "card75",
+        "card9",
+        "card216",
+        "card8",
+        "card152"
+      ],
+      "details": [
+        {
+          "slot": 1,
+          "gene": "card50",
+          "card_id": 13,
+          "name": "赵云",
+          "stars": 5,
+          "level": 60,
+          "cost": 19,
+          "inscription": 2054,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 1,
+          "female_attribute": ""
+        },
+        {
+          "slot": 2,
+          "gene": "card212",
+          "card_id": 35,
+          "name": "甄姬",
+          "stars": 5,
+          "level": 70,
+          "cost": 20,
+          "inscription": 2253,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": "1"
+        },
+        {
+          "slot": 3,
+          "gene": "card75",
+          "card_id": 43,
+          "name": "陆逊",
+          "stars": 5,
+          "level": 60,
+          "cost": 20,
+          "inscription": 2050,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        },
+        {
+          "slot": 4,
+          "gene": "card9",
+          "card_id": 203,
+          "name": "李典",
+          "stars": 3,
+          "level": 20,
+          "cost": 9,
+          "inscription": 2030,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 5,
+          "gene": "card216",
+          "card_id": 154,
+          "name": "诸葛恪",
+          "stars": 5,
+          "level": 70,
+          "cost": 21,
+          "inscription": 2240,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        },
+        {
+          "slot": 6,
+          "gene": "card8",
+          "card_id": 44,
+          "name": "徐盛",
+          "stars": 5,
+          "level": 60,
+          "cost": 22,
+          "inscription": 2078,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        },
+        {
+          "slot": 7,
+          "gene": "card152",
+          "card_id": 45,
+          "name": "鲁肃",
+          "stars": 5,
+          "level": 70,
+          "cost": 21,
+          "inscription": 2263,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        }
+      ],
+      "stats": {
+        "n": 16,
+        "cost": 132,
+        "mean_exact": 4795801.3125,
+        "mean": 4795801,
+        "p10_order_statistic": 4398622,
+        "p10_definition": "排序第2小；沿工具定義",
+        "median_standard": 4875541.5,
+        "median_tool_upper": 4890816,
+        "min": 4147502,
+        "max": 5225570,
+        "reach_UI40_count": 16,
+        "reach_UI40_rate": 1.0,
+        "mean_end_round": 40,
+        "worst_seed": 9214,
+        "median_nearest_seed_tie_lowest_seed": 9208,
+        "early_ends": [],
+        "per_seed": [
+          {
+            "seed": 9200,
+            "primary_known": 5225570,
+            "ui_round": 40,
+            "steps": 2244,
+            "cost": 132
+          },
+          {
+            "seed": 9201,
+            "primary_known": 4725853,
+            "ui_round": 40,
+            "steps": 2197,
+            "cost": 132
+          },
+          {
+            "seed": 9202,
+            "primary_known": 4787511,
+            "ui_round": 40,
+            "steps": 2194,
+            "cost": 132
+          },
+          {
+            "seed": 9203,
+            "primary_known": 4939452,
+            "ui_round": 40,
+            "steps": 2205,
+            "cost": 132
+          },
+          {
+            "seed": 9204,
+            "primary_known": 5022434,
+            "ui_round": 40,
+            "steps": 2208,
+            "cost": 132
+          },
+          {
+            "seed": 9205,
+            "primary_known": 4959692,
+            "ui_round": 40,
+            "steps": 2211,
+            "cost": 132
+          },
+          {
+            "seed": 9206,
+            "primary_known": 4786891,
+            "ui_round": 40,
+            "steps": 2205,
+            "cost": 132
+          },
+          {
+            "seed": 9207,
+            "primary_known": 4443688,
+            "ui_round": 40,
+            "steps": 2184,
+            "cost": 132
+          },
+          {
+            "seed": 9208,
+            "primary_known": 4860267,
+            "ui_round": 40,
+            "steps": 2206,
+            "cost": 132
+          },
+          {
+            "seed": 9209,
+            "primary_known": 4785071,
+            "ui_round": 40,
+            "steps": 2202,
+            "cost": 132
+          },
+          {
+            "seed": 9210,
+            "primary_known": 4932342,
+            "ui_round": 40,
+            "steps": 2210,
+            "cost": 132
+          },
+          {
+            "seed": 9211,
+            "primary_known": 4890816,
+            "ui_round": 40,
+            "steps": 2199,
+            "cost": 132
+          },
+          {
+            "seed": 9212,
+            "primary_known": 4931915,
+            "ui_round": 40,
+            "steps": 2210,
+            "cost": 132
+          },
+          {
+            "seed": 9213,
+            "primary_known": 4398622,
+            "ui_round": 40,
+            "steps": 2163,
+            "cost": 132
+          },
+          {
+            "seed": 9214,
+            "primary_known": 4147502,
+            "ui_round": 40,
+            "steps": 2196,
+            "cost": 132
+          },
+          {
+            "seed": 9215,
+            "primary_known": 4895195,
+            "ui_round": 40,
+            "steps": 2195,
+            "cost": 132
+          }
+        ]
+      }
+    },
+    "B-luxun-push5": {
+      "genes": [
+        "card50",
+        "card212",
+        "card75+2054",
+        "card9",
+        "card216",
+        "card8",
+        "card152"
+      ],
+      "details": [
+        {
+          "slot": 1,
+          "gene": "card50",
+          "card_id": 13,
+          "name": "赵云",
+          "stars": 5,
+          "level": 60,
+          "cost": 19,
+          "inscription": 2054,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 1,
+          "female_attribute": ""
+        },
+        {
+          "slot": 2,
+          "gene": "card212",
+          "card_id": 35,
+          "name": "甄姬",
+          "stars": 5,
+          "level": 70,
+          "cost": 20,
+          "inscription": 2253,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": "1"
+        },
+        {
+          "slot": 3,
+          "gene": "card75+2054",
+          "card_id": 43,
+          "name": "陆逊",
+          "stars": 5,
+          "level": 60,
+          "cost": 22,
+          "inscription": 2054,
+          "rune": 0,
+          "hypothetical": true,
+          "force": 2,
+          "female_attribute": ""
+        },
+        {
+          "slot": 4,
+          "gene": "card9",
+          "card_id": 203,
+          "name": "李典",
+          "stars": 3,
+          "level": 20,
+          "cost": 9,
+          "inscription": 2030,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 5,
+          "gene": "card216",
+          "card_id": 154,
+          "name": "诸葛恪",
+          "stars": 5,
+          "level": 70,
+          "cost": 21,
+          "inscription": 2240,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        },
+        {
+          "slot": 6,
+          "gene": "card8",
+          "card_id": 44,
+          "name": "徐盛",
+          "stars": 5,
+          "level": 60,
+          "cost": 22,
+          "inscription": 2078,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        },
+        {
+          "slot": 7,
+          "gene": "card152",
+          "card_id": 45,
+          "name": "鲁肃",
+          "stars": 5,
+          "level": 70,
+          "cost": 21,
+          "inscription": 2263,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        }
+      ],
+      "stats": {
+        "n": 16,
+        "cost": 134,
+        "mean_exact": 4857836.6875,
+        "mean": 4857837,
+        "p10_order_statistic": 4539175,
+        "p10_definition": "排序第2小；沿工具定義",
+        "median_standard": 4924845.0,
+        "median_tool_upper": 4965610,
+        "min": 4067821,
+        "max": 5294244,
+        "reach_UI40_count": 16,
+        "reach_UI40_rate": 1.0,
+        "mean_end_round": 40,
+        "worst_seed": 9208,
+        "median_nearest_seed_tie_lowest_seed": 9202,
+        "early_ends": [],
+        "per_seed": [
+          {
+            "seed": 9200,
+            "primary_known": 5029960,
+            "ui_round": 40,
+            "steps": 2215,
+            "cost": 134
+          },
+          {
+            "seed": 9201,
+            "primary_known": 4753977,
+            "ui_round": 40,
+            "steps": 2182,
+            "cost": 134
+          },
+          {
+            "seed": 9202,
+            "primary_known": 4965610,
+            "ui_round": 40,
+            "steps": 2206,
+            "cost": 134
+          },
+          {
+            "seed": 9203,
+            "primary_known": 4539175,
+            "ui_round": 40,
+            "steps": 2188,
+            "cost": 134
+          },
+          {
+            "seed": 9204,
+            "primary_known": 5056873,
+            "ui_round": 40,
+            "steps": 2218,
+            "cost": 134
+          },
+          {
+            "seed": 9205,
+            "primary_known": 4983126,
+            "ui_round": 40,
+            "steps": 2199,
+            "cost": 134
+          },
+          {
+            "seed": 9206,
+            "primary_known": 5294244,
+            "ui_round": 40,
+            "steps": 2232,
+            "cost": 134
+          },
+          {
+            "seed": 9207,
+            "primary_known": 4793126,
+            "ui_round": 40,
+            "steps": 2189,
+            "cost": 134
+          },
+          {
+            "seed": 9208,
+            "primary_known": 4067821,
+            "ui_round": 40,
+            "steps": 2152,
+            "cost": 134
+          },
+          {
+            "seed": 9209,
+            "primary_known": 4884080,
+            "ui_round": 40,
+            "steps": 2201,
+            "cost": 134
+          },
+          {
+            "seed": 9210,
+            "primary_known": 5021390,
+            "ui_round": 40,
+            "steps": 2218,
+            "cost": 134
+          },
+          {
+            "seed": 9211,
+            "primary_known": 4771897,
+            "ui_round": 40,
+            "steps": 2188,
+            "cost": 134
+          },
+          {
+            "seed": 9212,
+            "primary_known": 4651996,
+            "ui_round": 40,
+            "steps": 2193,
+            "cost": 134
+          },
+          {
+            "seed": 9213,
+            "primary_known": 4806411,
+            "ui_round": 40,
+            "steps": 2219,
+            "cost": 134
+          },
+          {
+            "seed": 9214,
+            "primary_known": 5069180,
+            "ui_round": 40,
+            "steps": 2212,
+            "cost": 134
+          },
+          {
+            "seed": 9215,
+            "primary_known": 5036521,
+            "ui_round": 40,
+            "steps": 2209,
+            "cost": 134
+          }
+        ]
+      }
+    },
+    "C-zhenji-before-zhaoyun": {
+      "genes": [
+        "card212",
+        "card50",
+        "card75",
+        "card9",
+        "card216",
+        "card8",
+        "card152"
+      ],
+      "details": [
+        {
+          "slot": 1,
+          "gene": "card212",
+          "card_id": 35,
+          "name": "甄姬",
+          "stars": 5,
+          "level": 70,
+          "cost": 20,
+          "inscription": 2253,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": "1"
+        },
+        {
+          "slot": 2,
+          "gene": "card50",
+          "card_id": 13,
+          "name": "赵云",
+          "stars": 5,
+          "level": 60,
+          "cost": 19,
+          "inscription": 2054,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 1,
+          "female_attribute": ""
+        },
+        {
+          "slot": 3,
+          "gene": "card75",
+          "card_id": 43,
+          "name": "陆逊",
+          "stars": 5,
+          "level": 60,
+          "cost": 20,
+          "inscription": 2050,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        },
+        {
+          "slot": 4,
+          "gene": "card9",
+          "card_id": 203,
+          "name": "李典",
+          "stars": 3,
+          "level": 20,
+          "cost": 9,
+          "inscription": 2030,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 5,
+          "gene": "card216",
+          "card_id": 154,
+          "name": "诸葛恪",
+          "stars": 5,
+          "level": 70,
+          "cost": 21,
+          "inscription": 2240,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        },
+        {
+          "slot": 6,
+          "gene": "card8",
+          "card_id": 44,
+          "name": "徐盛",
+          "stars": 5,
+          "level": 60,
+          "cost": 22,
+          "inscription": 2078,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        },
+        {
+          "slot": 7,
+          "gene": "card152",
+          "card_id": 45,
+          "name": "鲁肃",
+          "stars": 5,
+          "level": 70,
+          "cost": 21,
+          "inscription": 2263,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        }
+      ],
+      "stats": {
+        "n": 16,
+        "cost": 132,
+        "mean_exact": 2728315.875,
+        "mean": 2728316,
+        "p10_order_statistic": 255762,
+        "p10_definition": "排序第2小；沿工具定義",
+        "median_standard": 3040830.0,
+        "median_tool_upper": 3043026,
+        "min": 85051,
+        "max": 3405118,
+        "reach_UI40_count": 14,
+        "reach_UI40_rate": 0.875,
+        "mean_end_round": 36.8125,
+        "worst_seed": 9204,
+        "median_nearest_seed_tie_lowest_seed": 9211,
+        "early_ends": [
+          {
+            "seed": 9204,
+            "primary_known": 85051,
+            "ui_round": 12
+          },
+          {
+            "seed": 9207,
+            "primary_known": 255762,
+            "ui_round": 17
+          }
+        ],
+        "per_seed": [
+          {
+            "seed": 9200,
+            "primary_known": 2955329,
+            "ui_round": 40,
+            "steps": 2264,
+            "cost": 132
+          },
+          {
+            "seed": 9201,
+            "primary_known": 2937778,
+            "ui_round": 40,
+            "steps": 2238,
+            "cost": 132
+          },
+          {
+            "seed": 9202,
+            "primary_known": 3405118,
+            "ui_round": 40,
+            "steps": 2273,
+            "cost": 132
+          },
+          {
+            "seed": 9203,
+            "primary_known": 3110967,
+            "ui_round": 40,
+            "steps": 2235,
+            "cost": 132
+          },
+          {
+            "seed": 9204,
+            "primary_known": 85051,
+            "ui_round": 12,
+            "steps": 514,
+            "cost": 132
+          },
+          {
+            "seed": 9205,
+            "primary_known": 3239290,
+            "ui_round": 40,
+            "steps": 2263,
+            "cost": 132
+          },
+          {
+            "seed": 9206,
+            "primary_known": 2974949,
+            "ui_round": 40,
+            "steps": 2239,
+            "cost": 132
+          },
+          {
+            "seed": 9207,
+            "primary_known": 255762,
+            "ui_round": 17,
+            "steps": 815,
+            "cost": 132
+          },
+          {
+            "seed": 9208,
+            "primary_known": 3266988,
+            "ui_round": 40,
+            "steps": 2243,
+            "cost": 132
+          },
+          {
+            "seed": 9209,
+            "primary_known": 2871341,
+            "ui_round": 40,
+            "steps": 2223,
+            "cost": 132
+          },
+          {
+            "seed": 9210,
+            "primary_known": 3050432,
+            "ui_round": 40,
+            "steps": 2245,
+            "cost": 132
+          },
+          {
+            "seed": 9211,
+            "primary_known": 3043026,
+            "ui_round": 40,
+            "steps": 2231,
+            "cost": 132
+          },
+          {
+            "seed": 9212,
+            "primary_known": 2897323,
+            "ui_round": 40,
+            "steps": 2231,
+            "cost": 132
+          },
+          {
+            "seed": 9213,
+            "primary_known": 3038634,
+            "ui_round": 40,
+            "steps": 2245,
+            "cost": 132
+          },
+          {
+            "seed": 9214,
+            "primary_known": 3218286,
+            "ui_round": 40,
+            "steps": 2253,
+            "cost": 132
+          },
+          {
+            "seed": 9215,
+            "primary_known": 3302780,
+            "ui_round": 40,
+            "steps": 2261,
+            "cost": 132
+          }
+        ]
+      }
+    },
+    "D-order-and-push5": {
+      "genes": [
+        "card212",
+        "card50",
+        "card75+2054",
+        "card9",
+        "card216",
+        "card8",
+        "card152"
+      ],
+      "details": [
+        {
+          "slot": 1,
+          "gene": "card212",
+          "card_id": 35,
+          "name": "甄姬",
+          "stars": 5,
+          "level": 70,
+          "cost": 20,
+          "inscription": 2253,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": "1"
+        },
+        {
+          "slot": 2,
+          "gene": "card50",
+          "card_id": 13,
+          "name": "赵云",
+          "stars": 5,
+          "level": 60,
+          "cost": 19,
+          "inscription": 2054,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 1,
+          "female_attribute": ""
+        },
+        {
+          "slot": 3,
+          "gene": "card75+2054",
+          "card_id": 43,
+          "name": "陆逊",
+          "stars": 5,
+          "level": 60,
+          "cost": 22,
+          "inscription": 2054,
+          "rune": 0,
+          "hypothetical": true,
+          "force": 2,
+          "female_attribute": ""
+        },
+        {
+          "slot": 4,
+          "gene": "card9",
+          "card_id": 203,
+          "name": "李典",
+          "stars": 3,
+          "level": 20,
+          "cost": 9,
+          "inscription": 2030,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 5,
+          "gene": "card216",
+          "card_id": 154,
+          "name": "诸葛恪",
+          "stars": 5,
+          "level": 70,
+          "cost": 21,
+          "inscription": 2240,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        },
+        {
+          "slot": 6,
+          "gene": "card8",
+          "card_id": 44,
+          "name": "徐盛",
+          "stars": 5,
+          "level": 60,
+          "cost": 22,
+          "inscription": 2078,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        },
+        {
+          "slot": 7,
+          "gene": "card152",
+          "card_id": 45,
+          "name": "鲁肃",
+          "stars": 5,
+          "level": 70,
+          "cost": 21,
+          "inscription": 2263,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        }
+      ],
+      "stats": {
+        "n": 16,
+        "cost": 134,
+        "mean_exact": 3115665.6875,
+        "mean": 3115666,
+        "p10_order_statistic": 2892811,
+        "p10_definition": "排序第2小；沿工具定義",
+        "median_standard": 3061978.5,
+        "median_tool_upper": 3126524,
+        "min": 2880303,
+        "max": 3433554,
+        "reach_UI40_count": 16,
+        "reach_UI40_rate": 1.0,
+        "mean_end_round": 40,
+        "worst_seed": 9209,
+        "median_nearest_seed_tie_lowest_seed": 9213,
+        "early_ends": [],
+        "per_seed": [
+          {
+            "seed": 9200,
+            "primary_known": 3320174,
+            "ui_round": 40,
+            "steps": 2276,
+            "cost": 134
+          },
+          {
+            "seed": 9201,
+            "primary_known": 2937763,
+            "ui_round": 40,
+            "steps": 2238,
+            "cost": 134
+          },
+          {
+            "seed": 9202,
+            "primary_known": 3410789,
+            "ui_round": 40,
+            "steps": 2237,
+            "cost": 134
+          },
+          {
+            "seed": 9203,
+            "primary_known": 2991865,
+            "ui_round": 40,
+            "steps": 2219,
+            "cost": 134
+          },
+          {
+            "seed": 9204,
+            "primary_known": 2892811,
+            "ui_round": 40,
+            "steps": 2203,
+            "cost": 134
+          },
+          {
+            "seed": 9205,
+            "primary_known": 3433554,
+            "ui_round": 40,
+            "steps": 2267,
+            "cost": 134
+          },
+          {
+            "seed": 9206,
+            "primary_known": 2983778,
+            "ui_round": 40,
+            "steps": 2237,
+            "cost": 134
+          },
+          {
+            "seed": 9207,
+            "primary_known": 3196498,
+            "ui_round": 40,
+            "steps": 2235,
+            "cost": 134
+          },
+          {
+            "seed": 9208,
+            "primary_known": 3253508,
+            "ui_round": 40,
+            "steps": 2270,
+            "cost": 134
+          },
+          {
+            "seed": 9209,
+            "primary_known": 2880303,
+            "ui_round": 40,
+            "steps": 2227,
+            "cost": 134
+          },
+          {
+            "seed": 9210,
+            "primary_known": 3187495,
+            "ui_round": 40,
+            "steps": 2237,
+            "cost": 134
+          },
+          {
+            "seed": 9211,
+            "primary_known": 2994015,
+            "ui_round": 40,
+            "steps": 2227,
+            "cost": 134
+          },
+          {
+            "seed": 9212,
+            "primary_known": 2986228,
+            "ui_round": 40,
+            "steps": 2263,
+            "cost": 134
+          },
+          {
+            "seed": 9213,
+            "primary_known": 2997433,
+            "ui_round": 40,
+            "steps": 2227,
+            "cost": 134
+          },
+          {
+            "seed": 9214,
+            "primary_known": 3126524,
+            "ui_round": 40,
+            "steps": 2250,
+            "cost": 134
+          },
+          {
+            "seed": 9215,
+            "primary_known": 3257913,
+            "ui_round": 40,
+            "steps": 2268,
+            "cost": 134
+          }
+        ]
+      }
+    }
+  },
+  "contrasts": {
+    "B-A": {
+      "candidate": "B-luxun-push5",
+      "baseline": "A-owned-seven",
+      "n": 16,
+      "mean_exact": 62035.375,
+      "mean": 62035,
+      "relative_mean_percent": 1.2935351353757736,
+      "normal_1_96_SE_half_width": 192898,
+      "normal_interval_unadjusted": [
+        -130862.24924922048,
+        254932.99924922048
+      ],
+      "wins": 11,
+      "ties": 0,
+      "losses": 5,
+      "per_seed_deltas": [
+        {
+          "seed": 9200,
+          "delta": -195610
+        },
+        {
+          "seed": 9201,
+          "delta": 28124
+        },
+        {
+          "seed": 9202,
+          "delta": 178099
+        },
+        {
+          "seed": 9203,
+          "delta": -400277
+        },
+        {
+          "seed": 9204,
+          "delta": 34439
+        },
+        {
+          "seed": 9205,
+          "delta": 23434
+        },
+        {
+          "seed": 9206,
+          "delta": 507353
+        },
+        {
+          "seed": 9207,
+          "delta": 349438
+        },
+        {
+          "seed": 9208,
+          "delta": -792446
+        },
+        {
+          "seed": 9209,
+          "delta": 99009
+        },
+        {
+          "seed": 9210,
+          "delta": 89048
+        },
+        {
+          "seed": 9211,
+          "delta": -118919
+        },
+        {
+          "seed": 9212,
+          "delta": -279919
+        },
+        {
+          "seed": 9213,
+          "delta": 407789
+        },
+        {
+          "seed": 9214,
+          "delta": 921678
+        },
+        {
+          "seed": 9215,
+          "delta": 141326
+        }
+      ],
+      "scope": "探索用常態近似，未做小樣本t修正或多重比較校正；wins是傷害比較不是遊戲勝率。"
+    },
+    "C-A": {
+      "candidate": "C-zhenji-before-zhaoyun",
+      "baseline": "A-owned-seven",
+      "n": 16,
+      "mean_exact": -2067485.4375,
+      "mean": -2067485,
+      "relative_mean_percent": -43.110323025918724,
+      "normal_1_96_SE_half_width": 504775,
+      "normal_interval_unadjusted": [
+        -2572260.0114264237,
+        -1562710.8635735763
+      ],
+      "wins": 0,
+      "ties": 0,
+      "losses": 16,
+      "per_seed_deltas": [
+        {
+          "seed": 9200,
+          "delta": -2270241
+        },
+        {
+          "seed": 9201,
+          "delta": -1788075
+        },
+        {
+          "seed": 9202,
+          "delta": -1382393
+        },
+        {
+          "seed": 9203,
+          "delta": -1828485
+        },
+        {
+          "seed": 9204,
+          "delta": -4937383
+        },
+        {
+          "seed": 9205,
+          "delta": -1720402
+        },
+        {
+          "seed": 9206,
+          "delta": -1811942
+        },
+        {
+          "seed": 9207,
+          "delta": -4187926
+        },
+        {
+          "seed": 9208,
+          "delta": -1593279
+        },
+        {
+          "seed": 9209,
+          "delta": -1913730
+        },
+        {
+          "seed": 9210,
+          "delta": -1881910
+        },
+        {
+          "seed": 9211,
+          "delta": -1847790
+        },
+        {
+          "seed": 9212,
+          "delta": -2034592
+        },
+        {
+          "seed": 9213,
+          "delta": -1359988
+        },
+        {
+          "seed": 9214,
+          "delta": -929216
+        },
+        {
+          "seed": 9215,
+          "delta": -1592415
+        }
+      ],
+      "scope": "探索用常態近似，未做小樣本t修正或多重比較校正；wins是傷害比較不是遊戲勝率。"
+    },
+    "D-A": {
+      "candidate": "D-order-and-push5",
+      "baseline": "A-owned-seven",
+      "n": 16,
+      "mean_exact": -1680135.625,
+      "mean": -1680136,
+      "relative_mean_percent": -35.03347022781816,
+      "normal_1_96_SE_half_width": 146779,
+      "normal_interval_unadjusted": [
+        -1826914.152773189,
+        -1533357.097226811
+      ],
+      "wins": 0,
+      "ties": 0,
+      "losses": 16,
+      "per_seed_deltas": [
+        {
+          "seed": 9200,
+          "delta": -1905396
+        },
+        {
+          "seed": 9201,
+          "delta": -1788090
+        },
+        {
+          "seed": 9202,
+          "delta": -1376722
+        },
+        {
+          "seed": 9203,
+          "delta": -1947587
+        },
+        {
+          "seed": 9204,
+          "delta": -2129623
+        },
+        {
+          "seed": 9205,
+          "delta": -1526138
+        },
+        {
+          "seed": 9206,
+          "delta": -1803113
+        },
+        {
+          "seed": 9207,
+          "delta": -1247190
+        },
+        {
+          "seed": 9208,
+          "delta": -1606759
+        },
+        {
+          "seed": 9209,
+          "delta": -1904768
+        },
+        {
+          "seed": 9210,
+          "delta": -1744847
+        },
+        {
+          "seed": 9211,
+          "delta": -1896801
+        },
+        {
+          "seed": 9212,
+          "delta": -1945687
+        },
+        {
+          "seed": 9213,
+          "delta": -1401189
+        },
+        {
+          "seed": 9214,
+          "delta": -1020978
+        },
+        {
+          "seed": 9215,
+          "delta": -1637282
+        }
+      ],
+      "scope": "探索用常態近似，未做小樣本t修正或多重比較校正；wins是傷害比較不是遊戲勝率。"
+    },
+    "D-C": {
+      "candidate": "D-order-and-push5",
+      "baseline": "C-zhenji-before-zhaoyun",
+      "n": 16,
+      "mean_exact": 387349.8125,
+      "mean": 387350,
+      "relative_mean_percent": 14.19739613178038,
+      "normal_1_96_SE_half_width": 479390,
+      "normal_interval_unadjusted": [
+        -92040.12896374526,
+        866739.7539637452
+      ],
+      "wins": 9,
+      "ties": 0,
+      "losses": 7,
+      "per_seed_deltas": [
+        {
+          "seed": 9200,
+          "delta": 364845
+        },
+        {
+          "seed": 9201,
+          "delta": -15
+        },
+        {
+          "seed": 9202,
+          "delta": 5671
+        },
+        {
+          "seed": 9203,
+          "delta": -119102
+        },
+        {
+          "seed": 9204,
+          "delta": 2807760
+        },
+        {
+          "seed": 9205,
+          "delta": 194264
+        },
+        {
+          "seed": 9206,
+          "delta": 8829
+        },
+        {
+          "seed": 9207,
+          "delta": 2940736
+        },
+        {
+          "seed": 9208,
+          "delta": -13480
+        },
+        {
+          "seed": 9209,
+          "delta": 8962
+        },
+        {
+          "seed": 9210,
+          "delta": 137063
+        },
+        {
+          "seed": 9211,
+          "delta": -49011
+        },
+        {
+          "seed": 9212,
+          "delta": 88905
+        },
+        {
+          "seed": 9213,
+          "delta": -41201
+        },
+        {
+          "seed": 9214,
+          "delta": -91762
+        },
+        {
+          "seed": 9215,
+          "delta": -44867
+        }
+      ],
+      "scope": "探索用常態近似，未做小樣本t修正或多重比較校正；wins是傷害比較不是遊戲勝率。"
+    },
+    "D-B": {
+      "candidate": "D-order-and-push5",
+      "baseline": "B-luxun-push5",
+      "n": 16,
+      "mean_exact": -1742171,
+      "mean": -1742171,
+      "relative_mean_percent": -35.863103518545365,
+      "normal_1_96_SE_half_width": 161512,
+      "normal_interval_unadjusted": [
+        -1903682.788245263,
+        -1580659.211754737
+      ],
+      "wins": 0,
+      "ties": 0,
+      "losses": 16,
+      "per_seed_deltas": [
+        {
+          "seed": 9200,
+          "delta": -1709786
+        },
+        {
+          "seed": 9201,
+          "delta": -1816214
+        },
+        {
+          "seed": 9202,
+          "delta": -1554821
+        },
+        {
+          "seed": 9203,
+          "delta": -1547310
+        },
+        {
+          "seed": 9204,
+          "delta": -2164062
+        },
+        {
+          "seed": 9205,
+          "delta": -1549572
+        },
+        {
+          "seed": 9206,
+          "delta": -2310466
+        },
+        {
+          "seed": 9207,
+          "delta": -1596628
+        },
+        {
+          "seed": 9208,
+          "delta": -814313
+        },
+        {
+          "seed": 9209,
+          "delta": -2003777
+        },
+        {
+          "seed": 9210,
+          "delta": -1833895
+        },
+        {
+          "seed": 9211,
+          "delta": -1777882
+        },
+        {
+          "seed": 9212,
+          "delta": -1665768
+        },
+        {
+          "seed": 9213,
+          "delta": -1808978
+        },
+        {
+          "seed": 9214,
+          "delta": -1942656
+        },
+        {
+          "seed": 9215,
+          "delta": -1778608
+        }
+      ],
+      "scope": "探索用常態近似，未做小樣本t修正或多重比較校正；wins是傷害比較不是遊戲勝率。"
+    }
+  },
+  "checks": {
+    "exact_4_by_16_no_duplicates_or_failures": true,
+    "source_hashes_match": true,
+    "curve_last_matches_scalar_all64": true,
+    "all_summary_statistics_recomputed_match": true,
+    "per_seed_16_rows_each_match": true,
+    "three_pairs_vs_A_recomputed_match": true,
+    "standard_median_not_tool_upper": true,
+    "native_CP_performed_by_author": false
+  },
+  "selection": {
+    "selected": "B-luxun-push5",
+    "basis": "只按9200–9215新探索：UI40筆數不低於A的候選中平均最高；此時歷史回歸尚未讀到結果。",
+    "B_mean_gain_percent": 1.2935351353757736,
+    "candidate_efficacy_confirmed": false,
+    "why_not_confirmed": "成對平均+62035小於探索常態半寬192898，B最差仍低於A最差；A/B此16帶均到40，未證明存活率改善。",
+    "rejected_for_promotion": [
+      "C-zhenji-before-zhaoyun",
+      "D-order-and-push5"
+    ],
+    "rejected_scope": "此輪完整配隊的新探索；不是宣稱所有調序永遠無效。",
+    "fresh_holdout": {
+      "seeds": [
+        9300,
+        9301,
+        9302,
+        9303,
+        9304,
+        9305,
+        9306,
+        9307,
+        9308,
+        9309,
+        9310,
+        9311,
+        9312,
+        9313,
+        9314,
+        9315,
+        9316,
+        9317,
+        9318,
+        9319,
+        9320,
+        9321,
+        9322,
+        9323,
+        9324,
+        9325,
+        9326,
+        9327,
+        9328,
+        9329,
+        9330,
+        9331
+      ],
+      "lineups": [
+        "A-owned-seven",
+        "B-luxun-push5"
+      ],
+      "status": "root_agreed_and_reserved_not_completed_here"
+    }
+  },
+  "actual_execution_order": [
+    {
+      "stage": 1,
+      "what": "先完成新探索9200–9215四隊64場",
+      "completed_at_utc": "2026-11-03T03:11:15.416802+00:00"
+    },
+    {
+      "stage": 2,
+      "what": "才啟動先前已固定的困難帶診斷回歸；因CLI需連續N>=2，各附相鄰舊種子",
+      "batches": [
+        {
+          "output": "outputs/1101-regression1046-20261103-run001",
+          "seeds": [
+            1046,
+            1047
+          ]
+        },
+        {
+          "output": "outputs/1101-regression1058-20261103-run001",
+          "seeds": [
+            1058,
+            1059
+          ]
+        }
+      ],
+      "status": "root_announced_started_results_not_read_in_this_receipt",
+      "not_fresh": true,
+      "used_to_choose_fresh_candidate": false
+    },
+    {
+      "stage": 3,
+      "what": "A/B新獨立驗證9300–9331",
+      "status": "reserved_future_in_this_receipt"
+    }
+  ],
+  "schedule_deviation": "原人讀計畫先診斷後新比較；實際先完成新16再跑固定困難回歸。保留原預註冊，不冒稱先篩過困難帶才選B，不將舊帶混入16或32新樣本。",
+  "P61_source_boundary": {
+    "source": {
+      "file": "docs/prototype61-source-reviewed.md",
+      "bytes": 19729,
+      "sha256": "a548712665ba8907dffd6857de3ffbe742f50221b595591df078b25018beb0bb"
+    },
+    "2050_params": [
+      150,
+      3,
+      100,
+      0,
+      10000,
+      8
+    ],
+    "2054_params": [
+      750,
+      3,
+      100,
+      0,
+      10000,
+      8
+    ],
+    "selected_targets": "同Player場上state2且HP<maxHP，NULL不排caster；不是最傷者優先，Count3仍依原RNG抽選並按position插入。",
+    "request_formula": "p4=0時逐受者讀施者stored+temporary AT；F32(F32(F32(8)/F32(100))*F32(AT))再F32加flat，最後FCVTZS；p5=10000在此分支不用。",
+    "effective_heal": "receiveHeal先重傷減療，再按剩餘可補生命截斷；只改currentHP。",
+    "cannot_claim": "不能把舊目標每次加600當新實療；本批快速結果沒有逐受者回血raw，尚不能把B小幅均值差歸因已確認的實療增益。",
+    "future_trace_rule": "B同時有趙雲/陸遜2054，必須按技能owner/CardID43識別新增推拿，不能只按SkillID2054累加。"
+  },
+  "CP_recommendations": [
+    {
+      "priority": 1,
+      "lineup": "B-luxun-push5",
+      "seed": 1046,
+      "reason": "對照已完整CP的A1046，核首死前實療/目標/RNG鏈；回歸尚未完成，此處不宣稱救回。",
+      "status": "input_preparation_only"
+    },
+    {
+      "priority": 2,
+      "lineup": "B-luxun-push5",
+      "seed": 1058,
+      "reason": "第二個歷史極低例；檢查回歸是否重現，不當新保留樣本。",
+      "status": "input_preparation_only"
+    },
+    {
+      "priority": 3,
+      "lineup": "B-luxun-push5",
+      "seed": 9202,
+      "reason": "新探索B最接近標準中位的種子之一（兩筆等距取seed較小），傷害4965610/UI40；是探索代表，不是選定後holdout。",
+      "status": "input_preparation_only"
+    },
+    {
+      "priority": 4,
+      "lineups": [
+        "A-owned-seven",
+        "B-luxun-push5"
+      ],
+      "seed": 9208,
+      "reason": "新探索B最差且對A負差792446，若需追為何加強推拿反而減輸出，必須配對讀兩raw。",
+      "status": "optional_diagnostic_inputs_only"
+    },
+    {
+      "priority": 3,
+      "lineup": "B-luxun-push5",
+      "seed": null,
+      "reason": "新32完成後按標準中位最近、平手取較小seed的預定規則選代表；目前不可預填seed/傷害。",
+      "status": "wait_fresh_holdout_summary"
+    }
+  ],
+  "preregistration": {
+    "file": "evidence/guild-boss1101-prereg-v2-20261103.json",
+    "bytes": 117541,
+    "sha256": "9d006b2115be8519e1be6fbc0259b1ead7e4378b0e1da3ccd66627e910f1def3"
+  },
+  "execution_reservation": {
+    "file": "evidence/guild-boss1101-execution-plan-v2-20261103.json",
+    "bytes": 3829,
+    "sha256": "c2e7db6e24846227fbda17f825cb62e549a2187d4410fecfff7ad92c7f582bdf"
+  },
+  "limitations": [
+    "這64場只跑快速main，新候選正常main/完整coldCP尚未執行。",
+    "新32獨立驗證與歷史回歸結果未納入，不預填其輸出。",
+    "推拿配裝僅離線假設；帳號銘文未改，實服積分與新實戰仍未校準。"
+  ]
+}
