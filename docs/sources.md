@@ -1,5 +1,11 @@
 # 資料來源索引
 
+## 2026-11-03：吞噬停止原因與成對研究工具
+
+[P96 選定來源](../evidence/prototype96-selected-source-20261103.json)保存六個完整函式、原始指令與 XML；[三條完整事件獨審](../evidence/prototype96-trace-review-20261103.json)直接核對原 raw 與來源，確認左慈隱藏豪氣拒絕吞噬且不重選，三組實際成功 3／4／5 次。12 次生命增益依 float32 指令順序核算，892 項檢查通過；工具原執行版本與後續報表欄名修正分開保存。不是完整 P96 族、正常 main／CP 或實戰驗收，詳細見[機制文件](prototype96-devour-source-20261103.md)。
+
+[成對工具](../handoff/gpt-20261103/tools/hyp-usage.md)補禁卡與使用者養成限制、固定首隊、失敗不計零傷害及結構化來源／逐種子輸出，10 項純測試通過；非週一／週二不提供未支援估分。[董白預註冊](../evidence/guild-boss1100-prereg-20261103.json)保留舊 75 帶候選、15 共同種子的重新成對計算及待執行的四組方案，舊搜尋消融的不同樣本均值不當成成對效應。工作範圍及進度見[本輪台帳](research-session-20261103.md)。全程離線，沒有帳號操作。
+
 ## 2026-11-02：新11場原生接受與14／14條件查詢
 
 [逐王結果](boss-target-native-results.md)、[根採納](../models/boss-target-native-cohort-acceptance-20261102-v1.json)、[獨審](../evidence/boss-target-native-20261102/independent-cohort-review.json)、[本機完整保存](../evidence/boss-target-native-20261102/local-preservation.json)聯結11main／11完整coldCP與原值曲線。原21案逐欄保留，追加11已審基準；target-v2／ledger-v3／boss-v8只更新當前查詢與接受epoch，原執行v7和失敗更正不改。條件14／14、正式0／14、C11／125、A–H0／8；server gross／積分仍Unknown。下方prepared是前階段來源紀錄。全程0登入／ADB／Computer Use／實戰／資源變更。

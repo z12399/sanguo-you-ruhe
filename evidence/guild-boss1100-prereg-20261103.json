@@ -1,0 +1,1297 @@
+{
+  "schema_version": 1,
+  "kind": "guild1100_mechanism_hypotheses_preregistration",
+  "status": "preregistered_not_executed",
+  "prepared_at_utc": "2026-11-03T01:44:30.148460+00:00",
+  "prepared_date_local": "2026-11-03",
+  "timezone": "Asia/Taipei",
+  "scope": {
+    "resource": "GuildBossLevelInfo",
+    "config_id": 1100,
+    "platform": "Google international Android",
+    "version": "0.43.3 / 102",
+    "configuration_capture_date": "2026-10-31",
+    "owned_snapshot_date": "2026-11-01",
+    "new_native_battles": 0,
+    "new_live_game_actions": 0
+  },
+  "source_pins": [
+    {
+      "file": "handoff/gpt-20261103/README.md",
+      "bytes": 7127,
+      "sha256": "471bc252950f4728188c65706eab737c5419db6f6a1690524ff8492d66f38503"
+    },
+    {
+      "file": "outputs/search-1100-run001/summary.json",
+      "bytes": 15631,
+      "sha256": "205b9d002d6587740a8eb0747e14e725ca68ed4fc0daebf373e32c643d9116cf"
+    },
+    {
+      "file": "outputs/search-1100-inscr/summary.json",
+      "bytes": 18197,
+      "sha256": "5ed77a3bc3b20768b193150e7c8c82f1a37c0406bd27c8fe0ae46e5d76289e56"
+    },
+    {
+      "file": "outputs/search-1100-inscr/results.jsonl",
+      "bytes": 1145705,
+      "sha256": "6d152c1c1b196680edcc958e3cbfc22d6af8bf7750aed06f8ddab24bebd7b05b"
+    },
+    {
+      "file": "outputs/search-1100-verify-a/native/main.raw.json.gz",
+      "bytes": 1155442,
+      "sha256": "8ea085ca69d90c2e922a8b0a817d3df90d62702881c37efbdffd85011d4acd81"
+    },
+    {
+      "file": "outputs/search-1100-verify-a/summary.json",
+      "bytes": 63367,
+      "sha256": "18717bd4ff6449f74cd19126ea5bd94ab7826214ccf2f6657b8dac33d15ec7de"
+    },
+    {
+      "file": "outputs/search-1100-run001/scenario-size8.json",
+      "bytes": 9985,
+      "sha256": "49fe592ebdaa090cdcaf8a6edf213efa2639eb4d9e718e6337172f33ecd62ca0"
+    },
+    {
+      "file": "models/owned-roster-current-frozen-profile-20261101.json",
+      "bytes": 996140,
+      "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+    },
+    {
+      "file": "evidence/live-player-current-cost-and-ui-limits-20261101.json",
+      "bytes": 233057,
+      "sha256": "0d12ff62e30745306ed0c3c8a0b0bc49c7829db9305f2a0e03a76d78ee0eed12"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+      "bytes": 487862,
+      "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+      "bytes": 1584964,
+      "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Inscription.xml",
+      "bytes": 17251,
+      "sha256": "7989d4885fbf58a16c59cc0739c328a5bbad19f6e67cf26f85f89c4c253b1df2"
+    },
+    {
+      "file": "models/player-ui-limits-observed-20261101.json",
+      "bytes": 2571,
+      "sha256": "53cf4f10bdf02f36faa7278a7d442112916c6f4690df138adcb32dfa19314b6a"
+    },
+    {
+      "file": "docs/player-ui-limits.md",
+      "bytes": 2874,
+      "sha256": "210477be8c66d6b36b765ebf41e5df82a8f2f70349768183848dd6c58a39e872"
+    },
+    {
+      "file": "docs/guild-boss1100-percent-cost-countermeasures.md",
+      "bytes": 7341,
+      "sha256": "01379ff476ac707541ce17fd7b4b82170248c02a2d86d00310cc9ab3a40b725d"
+    },
+    {
+      "file": "src/sanguo/_guild_boss/search.py",
+      "bytes": 21106,
+      "sha256": "48a0a7c0a1d14aa5fd29c3bf32ddadc92f9e2c805c9cedf6587444f72ada6b07"
+    },
+    {
+      "file": "src/sanguo/_guild_boss/ladder.py",
+      "bytes": 8906,
+      "sha256": "606f3c1fd13f023a7ebcd4dc2fbbc9b0616a999a27503be126fd55003aa3ce0f"
+    }
+  ],
+  "user_provided_constraints": [
+    "僅離線研究魔王與邪神；不改既有銘文、不花元寶與真金、不熔煉或分解。",
+    "當日截取敵方資料與隨機帶依任務包直接採用。",
+    "先機制推理、後成對驗證；CPU約40%、全部工作合計最多6個模擬workers，由root統一調度。",
+    "現有滿星不降星；法正持有4星可測升5星。",
+    "七八階及指定五種六階銘文、全部符文不可取得；本2x2不需新增銘文。"
+  ],
+  "confirmed_existing_native_results": {
+    "historical_best_with_two_hypothetical_inscriptions": {
+      "lineup": [
+        "card68",
+        "card161",
+        "card164",
+        "card124",
+        "card152+2144",
+        "card67+2134",
+        "card184"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029,
+        1030,
+        1031,
+        1032,
+        1033,
+        1034,
+        1035,
+        1036,
+        1037,
+        1038,
+        1039,
+        1040,
+        1041,
+        1042,
+        1043,
+        1044,
+        1045,
+        1046,
+        1047,
+        1048,
+        1049,
+        1050,
+        1051,
+        1052,
+        1053,
+        1054,
+        1055,
+        1056,
+        1057,
+        1058,
+        1059
+      ],
+      "stats": {
+        "n": 75,
+        "mean": 1597879.32,
+        "mean_rounded": 1597879,
+        "min": 1463650,
+        "p10_order_statistic": 1537630,
+        "max": 1695433,
+        "reach_round40_count": 75,
+        "reach_round40_rate": 1.0,
+        "mean_end_round": 40
+      },
+      "historical_status": "unverified_search_ranking_finalists_need_normal_main_plus_CP",
+      "interpretation": "75條是既存搜尋結果，不是本批新執行，也不是此紅魔粽隊正常main加完整CP的證明。"
+    },
+    "recomputed_paired_inscription_ablation": [
+      {
+        "name": "魯肅恢復現有銘文",
+        "sign": "variant minus baseline",
+        "baseline_lineup": [
+          "card68",
+          "card161",
+          "card164",
+          "card124",
+          "card152+2144",
+          "card67+2134",
+          "card184"
+        ],
+        "variant_lineup": [
+          "card68",
+          "card161",
+          "card164",
+          "card124",
+          "card152",
+          "card67+2134",
+          "card184"
+        ],
+        "shared_seeds": [
+          0,
+          1,
+          2,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111
+        ],
+        "n": 15,
+        "mean_difference": -3274.4,
+        "normal_approx_95_half_width": 28434.150692595267,
+        "normal_approx_95_interval": [
+          -31708.55069259527,
+          25159.750692595266
+        ],
+        "wins": 6,
+        "ties": 0,
+        "losses": 9,
+        "all_equal": false,
+        "per_seed": [
+          {
+            "seed": 0,
+            "baseline_primary_known": 1646122,
+            "variant_primary_known": 1521448,
+            "difference": -124674
+          },
+          {
+            "seed": 1,
+            "baseline_primary_known": 1629271,
+            "variant_primary_known": 1693027,
+            "difference": 63756
+          },
+          {
+            "seed": 2,
+            "baseline_primary_known": 1687981,
+            "variant_primary_known": 1630453,
+            "difference": -57528
+          },
+          {
+            "seed": 100,
+            "baseline_primary_known": 1599031,
+            "variant_primary_known": 1537885,
+            "difference": -61146
+          },
+          {
+            "seed": 101,
+            "baseline_primary_known": 1582036,
+            "variant_primary_known": 1572190,
+            "difference": -9846
+          },
+          {
+            "seed": 102,
+            "baseline_primary_known": 1582903,
+            "variant_primary_known": 1595614,
+            "difference": 12711
+          },
+          {
+            "seed": 103,
+            "baseline_primary_known": 1490104,
+            "variant_primary_known": 1587232,
+            "difference": 97128
+          },
+          {
+            "seed": 104,
+            "baseline_primary_known": 1559485,
+            "variant_primary_known": 1608961,
+            "difference": 49476
+          },
+          {
+            "seed": 105,
+            "baseline_primary_known": 1639696,
+            "variant_primary_known": 1598251,
+            "difference": -41445
+          },
+          {
+            "seed": 106,
+            "baseline_primary_known": 1568389,
+            "variant_primary_known": 1625983,
+            "difference": 57594
+          },
+          {
+            "seed": 107,
+            "baseline_primary_known": 1592023,
+            "variant_primary_known": 1586491,
+            "difference": -5532
+          },
+          {
+            "seed": 108,
+            "baseline_primary_known": 1600282,
+            "variant_primary_known": 1579573,
+            "difference": -20709
+          },
+          {
+            "seed": 109,
+            "baseline_primary_known": 1654981,
+            "variant_primary_known": 1647157,
+            "difference": -7824
+          },
+          {
+            "seed": 110,
+            "baseline_primary_known": 1568050,
+            "variant_primary_known": 1568980,
+            "difference": 930
+          },
+          {
+            "seed": 111,
+            "baseline_primary_known": 1616734,
+            "variant_primary_known": 1614727,
+            "difference": -2007
+          }
+        ]
+      },
+      {
+        "name": "張星彩恢復現有銘文",
+        "sign": "variant minus baseline",
+        "baseline_lineup": [
+          "card68",
+          "card161",
+          "card164",
+          "card124",
+          "card152+2144",
+          "card67+2134",
+          "card184"
+        ],
+        "variant_lineup": [
+          "card68",
+          "card161",
+          "card164",
+          "card124",
+          "card152+2144",
+          "card67",
+          "card184"
+        ],
+        "shared_seeds": [
+          0,
+          1,
+          2,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111
+        ],
+        "n": 15,
+        "mean_difference": 0,
+        "normal_approx_95_half_width": 0.0,
+        "normal_approx_95_interval": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 15,
+        "losses": 0,
+        "all_equal": true,
+        "per_seed": [
+          {
+            "seed": 0,
+            "baseline_primary_known": 1646122,
+            "variant_primary_known": 1646122,
+            "difference": 0
+          },
+          {
+            "seed": 1,
+            "baseline_primary_known": 1629271,
+            "variant_primary_known": 1629271,
+            "difference": 0
+          },
+          {
+            "seed": 2,
+            "baseline_primary_known": 1687981,
+            "variant_primary_known": 1687981,
+            "difference": 0
+          },
+          {
+            "seed": 100,
+            "baseline_primary_known": 1599031,
+            "variant_primary_known": 1599031,
+            "difference": 0
+          },
+          {
+            "seed": 101,
+            "baseline_primary_known": 1582036,
+            "variant_primary_known": 1582036,
+            "difference": 0
+          },
+          {
+            "seed": 102,
+            "baseline_primary_known": 1582903,
+            "variant_primary_known": 1582903,
+            "difference": 0
+          },
+          {
+            "seed": 103,
+            "baseline_primary_known": 1490104,
+            "variant_primary_known": 1490104,
+            "difference": 0
+          },
+          {
+            "seed": 104,
+            "baseline_primary_known": 1559485,
+            "variant_primary_known": 1559485,
+            "difference": 0
+          },
+          {
+            "seed": 105,
+            "baseline_primary_known": 1639696,
+            "variant_primary_known": 1639696,
+            "difference": 0
+          },
+          {
+            "seed": 106,
+            "baseline_primary_known": 1568389,
+            "variant_primary_known": 1568389,
+            "difference": 0
+          },
+          {
+            "seed": 107,
+            "baseline_primary_known": 1592023,
+            "variant_primary_known": 1592023,
+            "difference": 0
+          },
+          {
+            "seed": 108,
+            "baseline_primary_known": 1600282,
+            "variant_primary_known": 1600282,
+            "difference": 0
+          },
+          {
+            "seed": 109,
+            "baseline_primary_known": 1654981,
+            "variant_primary_known": 1654981,
+            "difference": 0
+          },
+          {
+            "seed": 110,
+            "baseline_primary_known": 1568050,
+            "variant_primary_known": 1568050,
+            "difference": 0
+          },
+          {
+            "seed": 111,
+            "baseline_primary_known": 1616734,
+            "variant_primary_known": 1616734,
+            "difference": 0
+          }
+        ]
+      }
+    ],
+    "ablation_caveat": "舊search.py ablate以基準75條平均減去變體15條平均，summary gain不是共用種子的成對效果。本檔重新從原results.jsonl按交集計算；1.96標準誤僅正常近似，零差只確認已測15條。",
+    "historical_zhenji_team_full_raw": {
+      "lineup": [
+        "card68",
+        "card161",
+        "card212",
+        "card124",
+        "card152",
+        "card67",
+        "card81"
+      ],
+      "first_entries": [
+        {
+          "side": "down",
+          "card_id": 53,
+          "name": "魏延",
+          "first_UI_round": 3,
+          "microstep": 22,
+          "field_position_zero_based": 0
+        },
+        {
+          "side": "down",
+          "card_id": 80,
+          "name": "法正",
+          "first_UI_round": 4,
+          "microstep": 38,
+          "field_position_zero_based": 1
+        },
+        {
+          "side": "down",
+          "card_id": 35,
+          "name": "甄姬",
+          "first_UI_round": 5,
+          "microstep": 58,
+          "field_position_zero_based": 2
+        },
+        {
+          "side": "down",
+          "card_id": 220,
+          "name": "青州兵",
+          "first_UI_round": 6,
+          "microstep": 91,
+          "field_position_zero_based": 3
+        },
+        {
+          "side": "down",
+          "card_id": 45,
+          "name": "鲁肃",
+          "first_UI_round": 6,
+          "microstep": 91,
+          "field_position_zero_based": 4
+        },
+        {
+          "side": "up",
+          "card_id": 585,
+          "name": "邪*董白",
+          "first_UI_round": 6,
+          "microstep": 124,
+          "field_position_zero_based": 0
+        }
+      ],
+      "terminal_down_zones_card_ids": {
+        "hand": [
+          110,
+          2
+        ],
+        "field": [
+          53,
+          80,
+          35,
+          220,
+          45
+        ],
+        "grave": []
+      },
+      "terminal_wall_hp": 45000,
+      "original_battle_end": true,
+      "normal_summary_whole_CP_equal": true,
+      "interpretation": "此完整raw屬甄姬七卡舊隊；前五卡全程存活，張星彩與郭嘉未入場。快照card alias會重排，首次入場按side與CardID辨認；不可把這組入場回合套給新紅魔粽八卡隊。"
+    }
+  },
+  "new_hypotheses": [
+    {
+      "id": "redzong_replace_zhenji",
+      "comparisons": [
+        "B-A",
+        "D-C"
+      ],
+      "prediction": "魏延天罡承受零位怒擊；紅魔粽與青州兵在後位耗血換法傷，懼魔放大傷害、貪婪及法正群療補血；可能提高穩定法傷。",
+      "falsifiers": [
+        "紅魔粽低血窗口被分擔或兵法擊殺。",
+        "失去甄姬後供血或傷害下降。",
+        "前五卡失穩導致後備入場、40回合率或P10下降。"
+      ]
+    },
+    {
+      "id": "fazheng_four_to_five",
+      "comparisons": [
+        "C-A",
+        "D-B"
+      ],
+      "prediction": "法正暴電900+50%攻擊與恩怨150%取代四星800+40%及120%，可提高輸出與全隊治療；藍瞳維持原有。",
+      "falsifiers": [
+        "原隊治療已溢出且新增傷害不足以形成穩定收益。",
+        "改星技能時序或耗亂數改變造成生存退步。"
+      ]
+    }
+  ],
+  "new_variants": [
+    {
+      "name": "A_owned_zhenji_fazheng4",
+      "lineup": [
+        "card68",
+        "card161",
+        "card212",
+        "card124",
+        "card152",
+        "card67",
+        "card81",
+        "card184"
+      ],
+      "cost": 145,
+      "cards": [
+        {
+          "slot_1_based": 1,
+          "gene": "card68",
+          "instance": "card68",
+          "card_id": 53,
+          "name": "魏延",
+          "level": 60,
+          "owned_stars": 5,
+          "tested_stars": 5,
+          "inscription_id": 2207,
+          "inscription_name": "天罡",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 22,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 2,
+          "gene": "card161",
+          "instance": "card161",
+          "card_id": 80,
+          "name": "法正",
+          "level": 70,
+          "owned_stars": 4,
+          "tested_stars": 4,
+          "inscription_id": 2243,
+          "inscription_name": "蓝瞳!",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 21,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 3,
+          "gene": "card212",
+          "instance": "card212",
+          "card_id": 35,
+          "name": "甄姬",
+          "level": 70,
+          "owned_stars": 5,
+          "tested_stars": 5,
+          "inscription_id": 2253,
+          "inscription_name": "悟法!",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 20,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 4,
+          "gene": "card124",
+          "instance": "card124",
+          "card_id": 220,
+          "name": "青州兵",
+          "level": 70,
+          "owned_stars": 3,
+          "tested_stars": 3,
+          "inscription_id": 2270,
+          "inscription_name": "贪婪",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 12,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 5,
+          "gene": "card152",
+          "instance": "card152",
+          "card_id": 45,
+          "name": "鲁肃",
+          "level": 70,
+          "owned_stars": 5,
+          "tested_stars": 5,
+          "inscription_id": 2263,
+          "inscription_name": "蜀缘!",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 21,
+          "wait_config_Pre": 1
+        },
+        {
+          "slot_1_based": 6,
+          "gene": "card67",
+          "instance": "card67",
+          "card_id": 110,
+          "name": "张星彩",
+          "level": 60,
+          "owned_stars": 4,
+          "tested_stars": 4,
+          "inscription_id": 2208,
+          "inscription_name": "还魂",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 14,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 7,
+          "gene": "card81",
+          "instance": "card81",
+          "card_id": 2,
+          "name": "郭嘉",
+          "level": 60,
+          "owned_stars": 5,
+          "tested_stars": 5,
+          "inscription_id": 1998,
+          "inscription_name": "花魂",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 20,
+          "wait_config_Pre": 4
+        },
+        {
+          "slot_1_based": 8,
+          "gene": "card184",
+          "instance": "card184",
+          "card_id": 128,
+          "name": "曹冲",
+          "level": 70,
+          "owned_stars": 4,
+          "tested_stars": 4,
+          "inscription_id": 2207,
+          "inscription_name": "天罡",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 15,
+          "wait_config_Pre": 1
+        }
+      ],
+      "results": null
+    },
+    {
+      "name": "B_owned_redzong_fazheng4",
+      "lineup": [
+        "card68",
+        "card161",
+        "card164",
+        "card124",
+        "card152",
+        "card67",
+        "card81",
+        "card184"
+      ],
+      "cost": 137,
+      "cards": [
+        {
+          "slot_1_based": 1,
+          "gene": "card68",
+          "instance": "card68",
+          "card_id": 53,
+          "name": "魏延",
+          "level": 60,
+          "owned_stars": 5,
+          "tested_stars": 5,
+          "inscription_id": 2207,
+          "inscription_name": "天罡",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 22,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 2,
+          "gene": "card161",
+          "instance": "card161",
+          "card_id": 80,
+          "name": "法正",
+          "level": 70,
+          "owned_stars": 4,
+          "tested_stars": 4,
+          "inscription_id": 2243,
+          "inscription_name": "蓝瞳!",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 21,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 3,
+          "gene": "card164",
+          "instance": "card164",
+          "card_id": 715,
+          "name": "红魔粽",
+          "level": 60,
+          "owned_stars": 1,
+          "tested_stars": 1,
+          "inscription_id": 2270,
+          "inscription_name": "贪婪",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 12,
+          "wait_config_Pre": 1
+        },
+        {
+          "slot_1_based": 4,
+          "gene": "card124",
+          "instance": "card124",
+          "card_id": 220,
+          "name": "青州兵",
+          "level": 70,
+          "owned_stars": 3,
+          "tested_stars": 3,
+          "inscription_id": 2270,
+          "inscription_name": "贪婪",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 12,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 5,
+          "gene": "card152",
+          "instance": "card152",
+          "card_id": 45,
+          "name": "鲁肃",
+          "level": 70,
+          "owned_stars": 5,
+          "tested_stars": 5,
+          "inscription_id": 2263,
+          "inscription_name": "蜀缘!",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 21,
+          "wait_config_Pre": 1
+        },
+        {
+          "slot_1_based": 6,
+          "gene": "card67",
+          "instance": "card67",
+          "card_id": 110,
+          "name": "张星彩",
+          "level": 60,
+          "owned_stars": 4,
+          "tested_stars": 4,
+          "inscription_id": 2208,
+          "inscription_name": "还魂",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 14,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 7,
+          "gene": "card81",
+          "instance": "card81",
+          "card_id": 2,
+          "name": "郭嘉",
+          "level": 60,
+          "owned_stars": 5,
+          "tested_stars": 5,
+          "inscription_id": 1998,
+          "inscription_name": "花魂",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 20,
+          "wait_config_Pre": 4
+        },
+        {
+          "slot_1_based": 8,
+          "gene": "card184",
+          "instance": "card184",
+          "card_id": 128,
+          "name": "曹冲",
+          "level": 70,
+          "owned_stars": 4,
+          "tested_stars": 4,
+          "inscription_id": 2207,
+          "inscription_name": "天罡",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 15,
+          "wait_config_Pre": 1
+        }
+      ],
+      "results": null
+    },
+    {
+      "name": "C_zhenji_fazheng5",
+      "lineup": [
+        "card68",
+        "card161@5",
+        "card212",
+        "card124",
+        "card152",
+        "card67",
+        "card81",
+        "card184"
+      ],
+      "cost": 145,
+      "cards": [
+        {
+          "slot_1_based": 1,
+          "gene": "card68",
+          "instance": "card68",
+          "card_id": 53,
+          "name": "魏延",
+          "level": 60,
+          "owned_stars": 5,
+          "tested_stars": 5,
+          "inscription_id": 2207,
+          "inscription_name": "天罡",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 22,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 2,
+          "gene": "card161@5",
+          "instance": "card161",
+          "card_id": 80,
+          "name": "法正",
+          "level": 70,
+          "owned_stars": 4,
+          "tested_stars": 5,
+          "inscription_id": 2243,
+          "inscription_name": "蓝瞳!",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 21,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 3,
+          "gene": "card212",
+          "instance": "card212",
+          "card_id": 35,
+          "name": "甄姬",
+          "level": 70,
+          "owned_stars": 5,
+          "tested_stars": 5,
+          "inscription_id": 2253,
+          "inscription_name": "悟法!",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 20,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 4,
+          "gene": "card124",
+          "instance": "card124",
+          "card_id": 220,
+          "name": "青州兵",
+          "level": 70,
+          "owned_stars": 3,
+          "tested_stars": 3,
+          "inscription_id": 2270,
+          "inscription_name": "贪婪",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 12,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 5,
+          "gene": "card152",
+          "instance": "card152",
+          "card_id": 45,
+          "name": "鲁肃",
+          "level": 70,
+          "owned_stars": 5,
+          "tested_stars": 5,
+          "inscription_id": 2263,
+          "inscription_name": "蜀缘!",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 21,
+          "wait_config_Pre": 1
+        },
+        {
+          "slot_1_based": 6,
+          "gene": "card67",
+          "instance": "card67",
+          "card_id": 110,
+          "name": "张星彩",
+          "level": 60,
+          "owned_stars": 4,
+          "tested_stars": 4,
+          "inscription_id": 2208,
+          "inscription_name": "还魂",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 14,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 7,
+          "gene": "card81",
+          "instance": "card81",
+          "card_id": 2,
+          "name": "郭嘉",
+          "level": 60,
+          "owned_stars": 5,
+          "tested_stars": 5,
+          "inscription_id": 1998,
+          "inscription_name": "花魂",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 20,
+          "wait_config_Pre": 4
+        },
+        {
+          "slot_1_based": 8,
+          "gene": "card184",
+          "instance": "card184",
+          "card_id": 128,
+          "name": "曹冲",
+          "level": 70,
+          "owned_stars": 4,
+          "tested_stars": 4,
+          "inscription_id": 2207,
+          "inscription_name": "天罡",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 15,
+          "wait_config_Pre": 1
+        }
+      ],
+      "results": null
+    },
+    {
+      "name": "D_redzong_fazheng5",
+      "lineup": [
+        "card68",
+        "card161@5",
+        "card164",
+        "card124",
+        "card152",
+        "card67",
+        "card81",
+        "card184"
+      ],
+      "cost": 137,
+      "cards": [
+        {
+          "slot_1_based": 1,
+          "gene": "card68",
+          "instance": "card68",
+          "card_id": 53,
+          "name": "魏延",
+          "level": 60,
+          "owned_stars": 5,
+          "tested_stars": 5,
+          "inscription_id": 2207,
+          "inscription_name": "天罡",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 22,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 2,
+          "gene": "card161@5",
+          "instance": "card161",
+          "card_id": 80,
+          "name": "法正",
+          "level": 70,
+          "owned_stars": 4,
+          "tested_stars": 5,
+          "inscription_id": 2243,
+          "inscription_name": "蓝瞳!",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 21,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 3,
+          "gene": "card164",
+          "instance": "card164",
+          "card_id": 715,
+          "name": "红魔粽",
+          "level": 60,
+          "owned_stars": 1,
+          "tested_stars": 1,
+          "inscription_id": 2270,
+          "inscription_name": "贪婪",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 12,
+          "wait_config_Pre": 1
+        },
+        {
+          "slot_1_based": 4,
+          "gene": "card124",
+          "instance": "card124",
+          "card_id": 220,
+          "name": "青州兵",
+          "level": 70,
+          "owned_stars": 3,
+          "tested_stars": 3,
+          "inscription_id": 2270,
+          "inscription_name": "贪婪",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 12,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 5,
+          "gene": "card152",
+          "instance": "card152",
+          "card_id": 45,
+          "name": "鲁肃",
+          "level": 70,
+          "owned_stars": 5,
+          "tested_stars": 5,
+          "inscription_id": 2263,
+          "inscription_name": "蜀缘!",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 21,
+          "wait_config_Pre": 1
+        },
+        {
+          "slot_1_based": 6,
+          "gene": "card67",
+          "instance": "card67",
+          "card_id": 110,
+          "name": "张星彩",
+          "level": 60,
+          "owned_stars": 4,
+          "tested_stars": 4,
+          "inscription_id": 2208,
+          "inscription_name": "还魂",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 14,
+          "wait_config_Pre": 2
+        },
+        {
+          "slot_1_based": 7,
+          "gene": "card81",
+          "instance": "card81",
+          "card_id": 2,
+          "name": "郭嘉",
+          "level": 60,
+          "owned_stars": 5,
+          "tested_stars": 5,
+          "inscription_id": 1998,
+          "inscription_name": "花魂",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 20,
+          "wait_config_Pre": 4
+        },
+        {
+          "slot_1_based": 8,
+          "gene": "card184",
+          "instance": "card184",
+          "card_id": 128,
+          "name": "曹冲",
+          "level": 70,
+          "owned_stars": 4,
+          "tested_stars": 4,
+          "inscription_id": 2207,
+          "inscription_name": "天罡",
+          "inscription_changed": false,
+          "owned": true,
+          "cost": 15,
+          "wait_config_Pre": 1
+        }
+      ],
+      "results": null
+    }
+  ],
+  "paired_contrasts": {
+    "redzong_at_fazheng4": "B-A",
+    "redzong_at_fazheng5": "D-C",
+    "fazheng_upgrade_with_zhenji": "C-A",
+    "fazheng_upgrade_with_redzong": "D-B",
+    "interaction": "(D-C)-(B-A)"
+  },
+  "execution_plan": {
+    "scenario": "outputs/search-1100-run001/scenario-size8.json",
+    "spec_file": "outputs/1100-spec-20261103.json",
+    "development_shared_seeds": [
+      5000,
+      5001,
+      5002,
+      5003,
+      5004,
+      5005,
+      5006,
+      5007,
+      5008,
+      5009,
+      5010,
+      5011,
+      5012,
+      5013,
+      5014
+    ],
+    "heldout_shared_seeds": [
+      6000,
+      6001,
+      6002,
+      6003,
+      6004,
+      6005,
+      6006,
+      6007,
+      6008,
+      6009,
+      6010,
+      6011,
+      6012,
+      6013,
+      6014,
+      6015,
+      6016,
+      6017,
+      6018,
+      6019,
+      6020,
+      6021,
+      6022,
+      6023,
+      6024,
+      6025,
+      6026,
+      6027,
+      6028,
+      6029
+    ],
+    "development_battles": 60,
+    "heldout_instruction": "只把依機制及開發結果選出的候選與A一併複驗；不可把heldout再拿來無限制挑選方案。",
+    "normal_main_CP_instruction": "實際通過的最終候選另由root以正常入口做main與完整coldCP，結果另存不回填預註冊原件。",
+    "resource_control": "root統一調度，不由本預註冊啟動workers。"
+  },
+  "acceptance": {
+    "primary_metric": "primary_known 原王本體累積可歸因扣血；不以城牆淨差或假設積分排名。",
+    "secondary_metrics": [
+      "P10",
+      "minimum",
+      "40回合比例",
+      "平均結束回合",
+      "新種子每帶成對差",
+      "前五卡死亡與後備入場時序"
+    ],
+    "progress_gate": "先確認生存與P10未退步，再比較平均成對增益；15條近似區間不跨0僅作篩選，最終仍須新種子及機制追蹤複驗。",
+    "mechanism_trace": [
+      "魏延零位7025請求是否維持1000；天罡基準2000。",
+      "魏延反彈、分擔、雙吸血的逐次生命變化。",
+      "紅魔粽及青州兵P15耗血、貪婪回復與法正恩怨回復的順序。",
+      "法正藍瞳每次複製何技，尤其P15與魯肅加上限。",
+      "魯肅與青州兵是否同步上場；滿五格時魯肅召喚是否有空間。",
+      "三個後備是否始終留手牌；若入場，列出因果而非假定無影響。"
+    ]
+  },
+  "inscription_access": [
+    {
+      "id": 2144,
+      "name": "护盾5",
+      "rare": 5,
+      "obtainable_per_user": true,
+      "used_in_new_2x2": false
+    },
+    {
+      "id": 2134,
+      "name": "贞烈5",
+      "rare": 5,
+      "obtainable_per_user": true,
+      "used_in_new_2x2": false
+    }
+  ],
+  "unknowns": [
+    "新八卡方案的實際結果及正常main加完整CP尚未執行。",
+    "新方案實戰傷害與積分校準尚無。",
+    "資料只顯示標準布陣min(raw,8)上限；未證明最少必須8張。本次採8張完整配隊。",
+    "紅魔粽新隊各入場與死亡回合，不能由甄姬舊隊直接推成已確認。"
+  ],
+  "new_results": null
+}

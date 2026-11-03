@@ -1,0 +1,1262 @@
+{
+  "schema_version": 1,
+  "id": "prototype96-trace-independent-review-20261103",
+  "date": "2026-11-03",
+  "status": "accepted_selected_source_to_saved_trace_chain",
+  "reviewer": "prototype96 subagent; different from root trace author; not blind to preliminary findings",
+  "method": "Directly loaded all three complete observer JSON files; independently paired events, checked every compact invocation/snapshot, recomputed all 12 HP gains with float32 instruction order, and independently summed primary settled HP transactions. No new native execution.",
+  "checks_passed": 892,
+  "sources": [
+    {
+      "file": "outputs/p96-trace-20261103-run001/trace_cases-original.py",
+      "bytes": 6107,
+      "sha256": "cf722402c1d214d99a26207c7ff70512e808c3bb2bc852c1572ba25ff34da8c9"
+    },
+    {
+      "file": "outputs/p96-source-20261103/trace_cases-report-label-fix.py",
+      "bytes": 6246,
+      "sha256": "6c1796475e29179b618a5876486b9ac7a81e881ff8b74f85f3f55ff51a6be952"
+    },
+    {
+      "file": "outputs/p96-trace-20261103-run001/summary.json",
+      "bytes": 2784,
+      "sha256": "a398bf5c74ec36271f1dfbc522cb65b990687e45f964a69546062e05b7d5b6ab"
+    },
+    {
+      "file": "outputs/p96-trace-20261103-run001/spec.json",
+      "bytes": 444,
+      "sha256": "0347667be6913e8001ec42aed58681e664ce4e8ff8f98119652181ce289ea8e1"
+    },
+    {
+      "file": "outputs/p96-trace-20261103-run001/provenance.json",
+      "bytes": 520,
+      "sha256": "dbddf604de367cb9bc45f93f82567fcbf31a62fbfe568c7f379c76d7b73583b6"
+    },
+    {
+      "file": "outputs/p96-trace-20261103-run001/001.observer.json.gz",
+      "bytes": 210610,
+      "sha256": "8163920cfa556d3fb05c0946e3503546cf4855e0df77208b3a3f90825d2d06da"
+    },
+    {
+      "file": "outputs/p96-trace-20261103-run001/001.mechanism.json",
+      "bytes": 34822,
+      "sha256": "88cbfac59122b08a7d3446d2a1749171085c208c84b32aaa21967887a24bdb7b"
+    },
+    {
+      "file": "outputs/p96-trace-20261103-run001/001.request.json",
+      "bytes": 32158,
+      "sha256": "8e9eafb273baa830e731059d5e68427ddfb64819493ffcd96e1ed52c0ffbd7bf"
+    },
+    {
+      "file": "outputs/p96-trace-20261103-run001/002.observer.json.gz",
+      "bytes": 198468,
+      "sha256": "74ebe6d7cc0cc0712c35971c141d10f762caff6fb0ffcc789e2d55b259676b48"
+    },
+    {
+      "file": "outputs/p96-trace-20261103-run001/002.mechanism.json",
+      "bytes": 37675,
+      "sha256": "f21f1ff4db9fe4ec7c0b4bf135852152702b3f8d46e18f822b3ff658a2ad3cd3"
+    },
+    {
+      "file": "outputs/p96-trace-20261103-run001/002.request.json",
+      "bytes": 32158,
+      "sha256": "fa677f78d66b75f7e4ae746fbb8e8fa0ceafcd1bd23a99d65935d521cf299823"
+    },
+    {
+      "file": "outputs/p96-trace-20261103-run001/003.observer.json.gz",
+      "bytes": 115192,
+      "sha256": "6bf5281ec5d2ed51c8ee1b09cf9b56f50b248c1b6e3b241b77a3233b2c8bf17d"
+    },
+    {
+      "file": "outputs/p96-trace-20261103-run001/003.mechanism.json",
+      "bytes": 35120,
+      "sha256": "66305b0bae67e1995d48831c2f3e312292edaa3e08786f4b43aae2fffbd8dad6"
+    },
+    {
+      "file": "outputs/p96-trace-20261103-run001/003.request.json",
+      "bytes": 32158,
+      "sha256": "f7b139c93e7a43c9240e15b5b5f5a97dd1da51945f8f6e4e35dd5791ed8f596b"
+    }
+  ],
+  "cases": [
+    {
+      "case": "baseline",
+      "genes": [
+        "card189+2259",
+        "card87",
+        "card212",
+        "card227",
+        "card230",
+        "card112",
+        "card51",
+        "card104"
+      ],
+      "seed": 2000,
+      "cost": 166,
+      "successes": 3,
+      "successful_UI_rounds": [
+        5,
+        9,
+        11
+      ],
+      "haoqi_blocked_UI_rounds": [
+        7,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31
+      ],
+      "records": [
+        {
+          "UI_round_at_skill": 5,
+          "turn_internal": 9,
+          "skill_entry_event_id": 36,
+          "gate_entry_event_id": 37,
+          "gate_return_event_id": 38,
+          "target_card_id": 20,
+          "target_instance": "guest-card-0002",
+          "target_HP": 6350,
+          "target_max_HP": 6350,
+          "target_attack": 1051,
+          "target_NoPassive": null,
+          "gate_allowed": true,
+          "cooldown_counter_before": 100000,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [],
+          "HP_gain": 3810,
+          "successful_devour_observed": true,
+          "damage_event_id": 39,
+          "hpMaxChange_event_id": 44,
+          "inferred_success_ordinal": 1
+        },
+        {
+          "UI_round_at_skill": 7,
+          "turn_internal": 13,
+          "skill_entry_event_id": 151,
+          "gate_entry_event_id": 152,
+          "gate_return_event_id": 155,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0005",
+          "target_HP": 11510,
+          "target_max_HP": 11510,
+          "target_attack": 1850,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 153,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 9,
+          "turn_internal": 17,
+          "skill_entry_event_id": 502,
+          "gate_entry_event_id": 503,
+          "gate_return_event_id": 504,
+          "target_card_id": 35,
+          "target_instance": "guest-card-0003",
+          "target_HP": 8350,
+          "target_max_HP": 8350,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": true,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [],
+          "HP_gain": 5761,
+          "successful_devour_observed": true,
+          "damage_event_id": 505,
+          "hpMaxChange_event_id": 510,
+          "inferred_success_ordinal": 2
+        },
+        {
+          "UI_round_at_skill": 11,
+          "turn_internal": 21,
+          "skill_entry_event_id": 897,
+          "gate_entry_event_id": 898,
+          "gate_return_event_id": 899,
+          "target_card_id": 69,
+          "target_instance": "guest-card-0004",
+          "target_HP": 14130,
+          "target_max_HP": 14130,
+          "target_attack": 0,
+          "target_NoPassive": 1,
+          "gate_allowed": true,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [],
+          "HP_gain": 11021,
+          "successful_devour_observed": true,
+          "damage_event_id": 900,
+          "hpMaxChange_event_id": 907,
+          "inferred_success_ordinal": 3
+        },
+        {
+          "UI_round_at_skill": 13,
+          "turn_internal": 25,
+          "skill_entry_event_id": 1341,
+          "gate_entry_event_id": 1342,
+          "gate_return_event_id": 1345,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0005",
+          "target_HP": 15710,
+          "target_max_HP": 15710,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 1343,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 15,
+          "turn_internal": 29,
+          "skill_entry_event_id": 1786,
+          "gate_entry_event_id": 1787,
+          "gate_return_event_id": 1790,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0005",
+          "target_HP": 15710,
+          "target_max_HP": 15710,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 1788,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 17,
+          "turn_internal": 33,
+          "skill_entry_event_id": 2246,
+          "gate_entry_event_id": 2247,
+          "gate_return_event_id": 2250,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0005",
+          "target_HP": 15710,
+          "target_max_HP": 15710,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 2248,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 19,
+          "turn_internal": 37,
+          "skill_entry_event_id": 2697,
+          "gate_entry_event_id": 2698,
+          "gate_return_event_id": 2701,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0005",
+          "target_HP": 15710,
+          "target_max_HP": 15710,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 2699,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 21,
+          "turn_internal": 41,
+          "skill_entry_event_id": 3142,
+          "gate_entry_event_id": 3143,
+          "gate_return_event_id": 3146,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0005",
+          "target_HP": 15710,
+          "target_max_HP": 15710,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 3144,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 23,
+          "turn_internal": 45,
+          "skill_entry_event_id": 3602,
+          "gate_entry_event_id": 3603,
+          "gate_return_event_id": 3606,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0005",
+          "target_HP": 15710,
+          "target_max_HP": 15710,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 3604,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 25,
+          "turn_internal": 49,
+          "skill_entry_event_id": 4053,
+          "gate_entry_event_id": 4054,
+          "gate_return_event_id": 4057,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0005",
+          "target_HP": 15710,
+          "target_max_HP": 15710,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 4055,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 27,
+          "turn_internal": 53,
+          "skill_entry_event_id": 4498,
+          "gate_entry_event_id": 4499,
+          "gate_return_event_id": 4502,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0005",
+          "target_HP": 15710,
+          "target_max_HP": 15710,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 4500,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 29,
+          "turn_internal": 57,
+          "skill_entry_event_id": 4958,
+          "gate_entry_event_id": 4959,
+          "gate_return_event_id": 4962,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0005",
+          "target_HP": 15710,
+          "target_max_HP": 15710,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 4960,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 31,
+          "turn_internal": 61,
+          "skill_entry_event_id": 5409,
+          "gate_entry_event_id": 5410,
+          "gate_return_event_id": 5413,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0005",
+          "target_HP": 15710,
+          "target_max_HP": 15710,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 5411,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        }
+      ],
+      "primary_known_independently_summed": 885315,
+      "primary_API_transactions": 219,
+      "terminal_UI_round": 34,
+      "terminal_down_wall_HP": 0,
+      "first_LiRu_skill_UI_round": 8,
+      "field_snapshot_UI_rounds": [
+        0,
+        34
+      ],
+      "raw_event_count": 5929,
+      "raw_source_ref": "outputs/p96-trace-20261103-run001/001.observer.json.gz"
+    },
+    {
+      "case": "sima_before_zuoci",
+      "genes": [
+        "card189+2259",
+        "card87",
+        "card212",
+        "card227",
+        "card51",
+        "card230",
+        "card112",
+        "card104"
+      ],
+      "seed": 2000,
+      "cost": 166,
+      "successes": 4,
+      "successful_UI_rounds": [
+        5,
+        7,
+        9,
+        11
+      ],
+      "haoqi_blocked_UI_rounds": [
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31
+      ],
+      "records": [
+        {
+          "UI_round_at_skill": 5,
+          "turn_internal": 9,
+          "skill_entry_event_id": 36,
+          "gate_entry_event_id": 37,
+          "gate_return_event_id": 38,
+          "target_card_id": 20,
+          "target_instance": "guest-card-0002",
+          "target_HP": 6350,
+          "target_max_HP": 6350,
+          "target_attack": 1051,
+          "target_NoPassive": null,
+          "gate_allowed": true,
+          "cooldown_counter_before": 100000,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [],
+          "HP_gain": 3810,
+          "successful_devour_observed": true,
+          "damage_event_id": 39,
+          "hpMaxChange_event_id": 44,
+          "inferred_success_ordinal": 1
+        },
+        {
+          "UI_round_at_skill": 7,
+          "turn_internal": 13,
+          "skill_entry_event_id": 152,
+          "gate_entry_event_id": 153,
+          "gate_return_event_id": 154,
+          "target_card_id": 35,
+          "target_instance": "guest-card-0003",
+          "target_HP": 8350,
+          "target_max_HP": 8350,
+          "target_attack": 866,
+          "target_NoPassive": null,
+          "gate_allowed": true,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [],
+          "HP_gain": 5761,
+          "successful_devour_observed": true,
+          "damage_event_id": 155,
+          "hpMaxChange_event_id": 160,
+          "inferred_success_ordinal": 2
+        },
+        {
+          "UI_round_at_skill": 9,
+          "turn_internal": 17,
+          "skill_entry_event_id": 521,
+          "gate_entry_event_id": 522,
+          "gate_return_event_id": 523,
+          "target_card_id": 69,
+          "target_instance": "guest-card-0004",
+          "target_HP": 11330,
+          "target_max_HP": 11330,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": true,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [],
+          "HP_gain": 8837,
+          "successful_devour_observed": true,
+          "damage_event_id": 524,
+          "hpMaxChange_event_id": 535,
+          "inferred_success_ordinal": 3
+        },
+        {
+          "UI_round_at_skill": 11,
+          "turn_internal": 21,
+          "skill_entry_event_id": 981,
+          "gate_entry_event_id": 982,
+          "gate_return_event_id": 983,
+          "target_card_id": 8,
+          "target_instance": "guest-card-0005",
+          "target_HP": 8967,
+          "target_max_HP": 13800,
+          "target_attack": 0,
+          "target_NoPassive": 1,
+          "gate_allowed": true,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [],
+          "HP_gain": 7801,
+          "successful_devour_observed": true,
+          "damage_event_id": 984,
+          "hpMaxChange_event_id": 989,
+          "inferred_success_ordinal": 4
+        },
+        {
+          "UI_round_at_skill": 13,
+          "turn_internal": 25,
+          "skill_entry_event_id": 1408,
+          "gate_entry_event_id": 1409,
+          "gate_return_event_id": 1412,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0006",
+          "target_HP": 16400,
+          "target_max_HP": 16400,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 1410,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 15,
+          "turn_internal": 29,
+          "skill_entry_event_id": 1856,
+          "gate_entry_event_id": 1857,
+          "gate_return_event_id": 1860,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0006",
+          "target_HP": 16400,
+          "target_max_HP": 16400,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 1858,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 17,
+          "turn_internal": 33,
+          "skill_entry_event_id": 2312,
+          "gate_entry_event_id": 2313,
+          "gate_return_event_id": 2316,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0006",
+          "target_HP": 16400,
+          "target_max_HP": 16400,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 2314,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 19,
+          "turn_internal": 37,
+          "skill_entry_event_id": 2768,
+          "gate_entry_event_id": 2769,
+          "gate_return_event_id": 2772,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0006",
+          "target_HP": 16400,
+          "target_max_HP": 16400,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 2770,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 21,
+          "turn_internal": 41,
+          "skill_entry_event_id": 3216,
+          "gate_entry_event_id": 3217,
+          "gate_return_event_id": 3220,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0006",
+          "target_HP": 16400,
+          "target_max_HP": 16400,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 3218,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 23,
+          "turn_internal": 45,
+          "skill_entry_event_id": 3672,
+          "gate_entry_event_id": 3673,
+          "gate_return_event_id": 3676,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0006",
+          "target_HP": 16400,
+          "target_max_HP": 16400,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 3674,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 25,
+          "turn_internal": 49,
+          "skill_entry_event_id": 4128,
+          "gate_entry_event_id": 4129,
+          "gate_return_event_id": 4132,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0006",
+          "target_HP": 16400,
+          "target_max_HP": 16400,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 4130,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 27,
+          "turn_internal": 53,
+          "skill_entry_event_id": 4576,
+          "gate_entry_event_id": 4577,
+          "gate_return_event_id": 4580,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0006",
+          "target_HP": 16400,
+          "target_max_HP": 16400,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 4578,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 29,
+          "turn_internal": 57,
+          "skill_entry_event_id": 5032,
+          "gate_entry_event_id": 5033,
+          "gate_return_event_id": 5036,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0006",
+          "target_HP": 16400,
+          "target_max_HP": 16400,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 5034,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 31,
+          "turn_internal": 61,
+          "skill_entry_event_id": 5488,
+          "gate_entry_event_id": 5489,
+          "gate_return_event_id": 5492,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0006",
+          "target_HP": 16400,
+          "target_max_HP": 16400,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 5490,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        }
+      ],
+      "primary_known_independently_summed": 1015984,
+      "primary_API_transactions": 221,
+      "terminal_UI_round": 33,
+      "terminal_down_wall_HP": 0,
+      "first_LiRu_skill_UI_round": 10,
+      "field_snapshot_UI_rounds": [
+        0,
+        33
+      ],
+      "raw_event_count": 5995,
+      "raw_source_ref": "outputs/p96-trace-20261103-run001/002.observer.json.gz"
+    },
+    {
+      "case": "zuoci_later",
+      "genes": [
+        "card189+2259",
+        "card87",
+        "card212",
+        "card227",
+        "card51",
+        "card104",
+        "card230",
+        "card112"
+      ],
+      "seed": 2000,
+      "cost": 166,
+      "successes": 5,
+      "successful_UI_rounds": [
+        5,
+        7,
+        11,
+        13,
+        15
+      ],
+      "haoqi_blocked_UI_rounds": [
+        9,
+        17,
+        19,
+        21,
+        23,
+        25
+      ],
+      "records": [
+        {
+          "UI_round_at_skill": 5,
+          "turn_internal": 9,
+          "skill_entry_event_id": 36,
+          "gate_entry_event_id": 37,
+          "gate_return_event_id": 38,
+          "target_card_id": 20,
+          "target_instance": "guest-card-0002",
+          "target_HP": 6350,
+          "target_max_HP": 6350,
+          "target_attack": 1051,
+          "target_NoPassive": null,
+          "gate_allowed": true,
+          "cooldown_counter_before": 100000,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [],
+          "HP_gain": 3810,
+          "successful_devour_observed": true,
+          "damage_event_id": 39,
+          "hpMaxChange_event_id": 44,
+          "inferred_success_ordinal": 1
+        },
+        {
+          "UI_round_at_skill": 7,
+          "turn_internal": 13,
+          "skill_entry_event_id": 152,
+          "gate_entry_event_id": 153,
+          "gate_return_event_id": 154,
+          "target_card_id": 35,
+          "target_instance": "guest-card-0003",
+          "target_HP": 8350,
+          "target_max_HP": 8350,
+          "target_attack": 866,
+          "target_NoPassive": null,
+          "gate_allowed": true,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [],
+          "HP_gain": 5761,
+          "successful_devour_observed": true,
+          "damage_event_id": 155,
+          "hpMaxChange_event_id": 160,
+          "inferred_success_ordinal": 2
+        },
+        {
+          "UI_round_at_skill": 9,
+          "turn_internal": 17,
+          "skill_entry_event_id": 484,
+          "gate_entry_event_id": 485,
+          "gate_return_event_id": 488,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0007",
+          "target_HP": 15000,
+          "target_max_HP": 15000,
+          "target_attack": 1500,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 486,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 11,
+          "turn_internal": 21,
+          "skill_entry_event_id": 934,
+          "gate_entry_event_id": 935,
+          "gate_return_event_id": 936,
+          "target_card_id": 69,
+          "target_instance": "guest-card-0004",
+          "target_HP": 19730,
+          "target_max_HP": 19730,
+          "target_attack": 0,
+          "target_NoPassive": 1,
+          "gate_allowed": true,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [],
+          "HP_gain": 15389,
+          "successful_devour_observed": true,
+          "damage_event_id": 937,
+          "hpMaxChange_event_id": 944,
+          "inferred_success_ordinal": 3
+        },
+        {
+          "UI_round_at_skill": 13,
+          "turn_internal": 25,
+          "skill_entry_event_id": 1330,
+          "gate_entry_event_id": 1331,
+          "gate_return_event_id": 1332,
+          "target_card_id": 8,
+          "target_instance": "guest-card-0005",
+          "target_HP": 12255,
+          "target_max_HP": 16700,
+          "target_attack": 0,
+          "target_NoPassive": 1,
+          "gate_allowed": true,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [],
+          "HP_gain": 10661,
+          "successful_devour_observed": true,
+          "damage_event_id": 1333,
+          "hpMaxChange_event_id": 1338,
+          "inferred_success_ordinal": 4
+        },
+        {
+          "UI_round_at_skill": 15,
+          "turn_internal": 29,
+          "skill_entry_event_id": 1649,
+          "gate_entry_event_id": 1650,
+          "gate_return_event_id": 1651,
+          "target_card_id": 49,
+          "target_instance": "guest-card-0006",
+          "target_HP": 9200,
+          "target_max_HP": 9200,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": true,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [],
+          "HP_gain": 8832,
+          "successful_devour_observed": true,
+          "damage_event_id": 1652,
+          "hpMaxChange_event_id": 1659,
+          "inferred_success_ordinal": 5
+        },
+        {
+          "UI_round_at_skill": 17,
+          "turn_internal": 33,
+          "skill_entry_event_id": 1931,
+          "gate_entry_event_id": 1932,
+          "gate_return_event_id": 1935,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0007",
+          "target_HP": 16400,
+          "target_max_HP": 16400,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 1933,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 19,
+          "turn_internal": 37,
+          "skill_entry_event_id": 2194,
+          "gate_entry_event_id": 2195,
+          "gate_return_event_id": 2198,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0007",
+          "target_HP": 16400,
+          "target_max_HP": 16400,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 2196,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 21,
+          "turn_internal": 41,
+          "skill_entry_event_id": 2455,
+          "gate_entry_event_id": 2456,
+          "gate_return_event_id": 2459,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0007",
+          "target_HP": 16400,
+          "target_max_HP": 16400,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 2457,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 23,
+          "turn_internal": 45,
+          "skill_entry_event_id": 2727,
+          "gate_entry_event_id": 2728,
+          "gate_return_event_id": 2731,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0007",
+          "target_HP": 16400,
+          "target_max_HP": 16400,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 2729,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        },
+        {
+          "UI_round_at_skill": 25,
+          "turn_internal": 49,
+          "skill_entry_event_id": 2990,
+          "gate_entry_event_id": 2991,
+          "gate_return_event_id": 2994,
+          "target_card_id": 64,
+          "target_instance": "guest-card-0007",
+          "target_HP": 16400,
+          "target_max_HP": 16400,
+          "target_attack": 0,
+          "target_NoPassive": null,
+          "gate_allowed": false,
+          "cooldown_counter_before": 2,
+          "cooldown_counter_after": 0,
+          "success_counter_plus58_observed": false,
+          "haoqi_onTrigger_events": [
+            {
+              "event_id": 2992,
+              "skill_id": 3221,
+              "owner_card_id": 64,
+              "active_after": 1
+            }
+          ],
+          "HP_gain": null,
+          "successful_devour_observed": false
+        }
+      ],
+      "primary_known_independently_summed": 883252,
+      "primary_API_transactions": 121,
+      "terminal_UI_round": 26,
+      "terminal_down_wall_HP": 0,
+      "first_LiRu_skill_UI_round": 12,
+      "field_snapshot_UI_rounds": [
+        0,
+        26
+      ],
+      "raw_event_count": 3233,
+      "raw_source_ref": "outputs/p96-trace-20261103-run001/003.observer.json.gz"
+    }
+  ],
+  "source_epoch_correction": {
+    "executed_source": {
+      "file": "outputs/p96-trace-20261103-run001/trace_cases-original.py",
+      "bytes": 6107,
+      "sha256": "cf722402c1d214d99a26207c7ff70512e808c3bb2bc852c1572ba25ff34da8c9"
+    },
+    "original_tool_path_at_run": "handoff/gpt-20261103/tools/trace_cases.py",
+    "executed_source_UTF8_text": "\"\"\"Save complete native observer states and compact mechanism events, offline only.\n\nUsage: trace_cases.py SCENARIO OUT SPEC.json [--seed 2000] [--prototype 96]\nSPEC is an ordered mapping of names to gene lists. One native worker is reused.\nThe existing search adapter remains conditional; this is not normal main+CP.\n\"\"\"\nimport argparse\nfrom collections import Counter\nimport gzip\nfrom hashlib import sha256\nimport json\nfrom pathlib import Path\nimport sys\n\nsys.path.insert(0, 'src')\nfrom sanguo._guild_boss.search import Worker, seal_plan, compose_case\nfrom sanguo._guild_boss.service import library_path\n\n\ndef write_json(path, value):\n    with path.open('x', encoding='utf-8', newline='\\n') as stream:\n        json.dump(value, stream, ensure_ascii=False, indent=2)\n        stream.write('\\n')\n\n\ndef compact_card(card):\n    if not card:\n        return None\n    fields = ('instance', 'card_id', 'owner_side', 'position', 'hp', 'max_hp',\n              'attack_total', 'NoPassive_value', 'remaining_wait')\n    return {key: card.get(key) for key in fields}\n\n\ndef mechanism_summary(state, prototype):\n    events = state['events']\n    returns = {event.get('entry_id'): event for event in events\n               if event['kind'] in ('api_return', 'skill_return')}\n    selected = []\n    for event in events:\n        if event['kind'] != 'skill_entry' or event['skill']['prototype'] != prototype:\n            continue\n        returned = returns.get(event['id'])\n        end_id = returned['id'] if returned else event['id']\n        calls = []\n        for child in events:\n            if not event['id'] < child['id'] < end_id or child['kind'] != 'api_entry':\n                continue\n            if child['caller_resolution'].get('prototype') != prototype:\n                continue\n            answer = returns.get(child['id'], {})\n            calls.append({'event_id': child['id'], 'api': child['api'],\n                          'target': compact_card(child['target_before']),\n                          'request': child['request_signed32'],\n                          'native_return_bool': answer.get('native_return_bool'),\n                          'HP_delta': answer.get('HP_delta'),\n                          'after': compact_card(answer.get('target_after'))})\n        selected.append({'event_id': event['id'], 'UI_round': event['UI_round'],\n                         'method': event['method'], 'skill_id': event['skill']['skill_id'],\n                         'owner': compact_card(event['skill']['owner']),\n                         'counter_before': event['skill']['counter'],\n                         'counter_after': (returned or {}).get('skill_after', {}).get('counter'),\n                         'direct_calls': calls})\n    last_by_round = {row['UI_round']: row for row in state['curve']}\n    fields = []\n    for ui, row in sorted(last_by_round.items()):\n        cards = {card['instance']: card for card in row['cards'] if card}\n        zones = []\n        for name, places in row['zone_presence'].items():\n            for place in places:\n                if place['zone'] in ('field', 'hand'):\n                    zones.append({**place, 'card': compact_card(cards.get(name))})\n        fields.append({'UI_round': ui, 'walls': row['walls'], 'zones': zones})\n    return {'prototype': prototype, 'event_kinds': dict(Counter(e['kind'] for e in events)),\n            'skill_invocations': selected, 'round_end_fields': fields}\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument('scenario')\n    parser.add_argument('out')\n    parser.add_argument('spec')\n    parser.add_argument('--seed', type=int, default=2000)\n    parser.add_argument('--prototype', type=int, default=96)\n    args = parser.parse_args()\n    spec = json.loads(Path(args.spec).read_text(encoding='utf-8'))\n    if not isinstance(spec, dict) or not spec:\n        raise ValueError('nonempty_named_lineups_required')\n    out = Path(args.out)\n    out.mkdir(parents=True, exist_ok=False)\n    write_json(out / 'spec.json', spec)\n    write_json(out / 'provenance.json', {\n        'status': 'conditional_offline_mechanism_trace_not_live_not_main_CP',\n        'scenario': args.scenario, 'seed': args.seed, 'prototype': args.prototype,\n        'script_sha256': sha256(Path(__file__).read_bytes()).hexdigest(),\n        'scenario_sha256': sha256(Path(args.scenario).read_bytes()).hexdigest(),\n        'source_date': '2026-10-31', 'run_date': '2026-11-03',\n        'platform': 'Google Android 0.43.3/102 frozen native core with captured config',\n        'workers': 1})\n    print('loading native configuration', flush=True)\n    plan, auth = seal_plan(args.scenario, out, library_path(None))\n    worker = Worker(str(plan), str(auth))\n    results = []\n    for index, (name, genes) in enumerate(spec.items(), 1):\n        request = compose_case(args.scenario, genes, args.seed, 8)\n        for card in request['native_replay_json']['playerinfodown']['card']:\n            if card['inscription'] and worker.conflict(card['id'], card['stars'], card['inscription']):\n                raise ValueError('inscription_conflict:' + name)\n        print('running', index, name, flush=True)\n        result = worker.run(request)\n        state = worker.observer.state\n        stem = str(index).zfill(3)\n        raw_path = out / (stem + '.observer.json.gz')\n        with gzip.open(raw_path, 'xt', encoding='utf-8') as stream:\n            json.dump(state, stream, ensure_ascii=False, separators=(',', ':'))\n        write_json(out / (stem + '.request.json'), request)\n        compact = mechanism_summary(state, args.prototype)\n        write_json(out / (stem + '.mechanism.json'), compact)\n        row = {'name': name, 'genes': genes, 'seed': args.seed, 'cost': request['cost'],\n               **result, 'observer_file': raw_path.name,\n               'observer_sha256': sha256(raw_path.read_bytes()).hexdigest(),\n               'mechanism_file': stem + '.mechanism.json'}\n        results.append(row)\n        print(json.dumps(row, ensure_ascii=False), flush=True)\n    write_json(out / 'summary.json', results)\n\n\nif __name__ == '__main__':\n    main()\n",
+    "reporting_only_successor_snapshot": {
+      "file": "outputs/p96-source-20261103/trace_cases-report-label-fix.py",
+      "bytes": 6246,
+      "sha256": "6c1796475e29179b618a5876486b9ac7a81e881ff8b74f85f3f55ff51a6be952"
+    },
+    "successor_current_tool_path": "handoff/gpt-20261103/tools/trace_cases.py",
+    "changes": [
+      "counter_before/after renamed cooldown_counter_before/after",
+      "round_end_fields renamed captured_fields with explicit sparse snapshot scope"
+    ],
+    "actual_battle_or_raw_changed": false,
+    "new_native_execution": false,
+    "prior_review_preserved_at": "outputs/p96-source-20261103/trace-review-before-source-locator-correction.json",
+    "note": "初審時原程式仍在正式工具路徑；工具命名修正後，審核來源定位改指保存的原件，hash仍吻合執行provenance。現行工具未冒充本批執行來源。"
+  },
+  "conclusion": "原序後期反覆選中左慈，3221豪氣當次啟動使checkCanBeMagic返回false；沒有重選其他目標。成功吞噬3次不是技能總次數或第12回合上限；第三組在API UI13及15仍成功。",
+  "projection_limits": [
+    "counter_before/after是技能+0x10冷卻計數，不是+0x58成功吞噬次數；本文依原目標receiveDamage後state3及宋朝hpMaxChange共同確認成功。",
+    "round_end_fields只含UI0及終局的稀疏快照，不能視為逐回合場面表；逐回合因果使用完整events。",
+    "舊tr在下一回合切換時才顯示前回合已成結果：顯示R6/10/12對應原API事件UI5/9/11。本文表列事件自身UI_round。",
+    "trace_cases.py會在缺返回時省略事件內容，但此次全部skill/API返回逐一存在；這不是對未來缺失輸出的通用接受。",
+    "三組各單seed2000、沒有新seed複驗或正常main+CP；不能據此定案推薦或宣稱實服效果。",
+    "選取器本次未加獨立hook；選到左慈由P96直接magic gate的原目標確認，同攻擊選首項的規則由凍結來源碼支持。",
+    "primary_known是既有定義的原王可閉合HP扣除候選小計，不是伺服器積分或完整gross。"
+  ],
+  "new_native_runs_by_reviewer": 0,
+  "new_account_actions": 0,
+  "review_program_utf8": "\"\"\"Independent saved-output review; no imports of battle runtime or new VM calls.\"\"\"\nfrom collections import Counter\nfrom hashlib import sha256\nfrom pathlib import Path\nimport gzip\nimport json\nimport struct\n\nROOT = Path(__file__).resolve().parents[2]\nOUT = ROOT/'outputs/p96-trace-20261103-run001'\nFIELDS = ('instance','card_id','owner_side','position','hp','max_hp','attack_total','NoPassive_value','remaining_wait')\nchecks = []\n\ndef check(label, condition):\n    if not condition:\n        raise AssertionError(label)\n    checks.append(label)\n\ndef load(path):\n    return json.loads(path.read_text(encoding='utf-8'))\n\ndef pin(path):\n    raw = path.read_bytes()\n    return {'file':path.relative_to(ROOT).as_posix(),'bytes':len(raw),'sha256':sha256(raw).hexdigest()}\n\ndef compact(c):\n    return None if not c else {k:c.get(k) for k in FIELDS}\n\ndef f32(v):\n    return struct.unpack('<f',struct.pack('<f',v))[0]\n\nsummary = load(OUT/'summary.json')\nspec = load(OUT/'spec.json')\nprovenance = load(OUT/'provenance.json')\nscript = OUT/'trace_cases-original.py'\nsuccessor = ROOT/'outputs/p96-source-20261103/trace_cases-report-label-fix.py'\ncheck('trace_script_matches_run_epoch',pin(script)['sha256']==provenance['script_sha256'])\noriginal_text=script.read_text(encoding='utf-8')\nexpected_successor=original_text.replace(\"'counter_before':\", \"'cooldown_counter_before':\").replace(\"'counter_after':\", \"'cooldown_counter_after':\").replace(\"'skill_invocations': selected, 'round_end_fields': fields}\", \"'skill_invocations': selected, 'captured_fields': fields,\\n            'field_snapshot_scope': 'Only available observer curve snapshots; fast worker does not capture every round.'}\")\ncheck('successor_changes_reporting_labels_only',successor.read_text(encoding='utf-8')==expected_successor)\ncheck('scenario_matches_run_epoch',pin(ROOT/provenance['scenario'])['sha256']==provenance['scenario_sha256'])\ncheck('three_requested_cases',len(summary)==len(spec)==3)\nsources=[pin(script),pin(successor),pin(OUT/'summary.json'),pin(OUT/'spec.json'),pin(OUT/'provenance.json')]\ncases=[]\nfor i,row in enumerate(summary,1):\n    stem=f'{i:03d}'\n    source=OUT/row['observer_file']\n    state=json.loads(gzip.decompress(source.read_bytes()))\n    projected=load(OUT/row['mechanism_file'])\n    request=load(OUT/(stem+'.request.json'))\n    sources.extend([pin(source),pin(OUT/row['mechanism_file']),pin(OUT/(stem+'.request.json'))])\n    check(stem+':raw_sha',pin(source)['sha256']==row['observer_sha256'])\n    check(stem+':spec_genes',spec[row['name']]==row['genes'])\n    check(stem+':seed2000_and_cost166',row['seed']==2000 and request['cost']==row['cost']==166)\n    ev=state['events'];by={e['id']:e for e in ev}\n    returns={e['entry_id']:e for e in ev if e['kind'] in ('api_return','skill_return')}\n    check(stem+':unique_event_ids',len(by)==len(ev))\n    check(stem+':all_skill_api_returns_paired',all(e['id'] in returns for e in ev if e['kind'] in ('api_entry','skill_entry')))\n    check(stem+':terminal_frames_empty',not state['frames'] and not state['pending_stores'])\n    selected=[e for e in ev if e['kind']=='skill_entry' and e['skill']['prototype']==96]\n    check(stem+':all96_are_song2401',all(e['skill']['skill_id']==2401 and e['skill']['owner']['card_id']==70 for e in selected))\n    check(stem+':compact_count',len(projected['skill_invocations'])==len(selected))\n    check(stem+':compact_event_counts',dict(Counter(e['kind']for e in ev))==projected['event_kinds'])\n    records=[];success_count=0\n    for entry,comp in zip(selected,projected['skill_invocations']):\n        ret=returns[entry['id']]\n        within=[e for e in ev if entry['id']<e['id']<ret['id']]\n        direct=[e for e in within if e['kind']=='api_entry' and e['caller_resolution'].get('prototype')==96]\n        desired={\n            'event_id':entry['id'],'UI_round':entry['UI_round'],'method':entry['method'],\n            'skill_id':entry['skill']['skill_id'],'owner':compact(entry['skill']['owner']),\n            'counter_before':entry['skill']['counter'],'counter_after':ret['skill_after']['counter'],\n            'direct_calls':[{'event_id':e['id'],'api':e['api'],'target':compact(e['target_before']),\n                'request':e['request_signed32'],'native_return_bool':returns[e['id']].get('native_return_bool'),\n                'HP_delta':returns[e['id']].get('HP_delta'),'after':compact(returns[e['id']].get('target_after'))}for e in direct]\n        }\n        check(stem+f':compact_exact_{entry[\"id\"]}',desired==comp)\n        gates=[e for e in direct if e['api']=='checkCanBeMagic']\n        growth=[e for e in direct if e['api']=='hpMaxChange']\n        if not gates:\n            check(stem+f':no_gate_no_gain_{entry[\"id\"]}',not growth)\n            continue\n        check(stem+f':one_gate_{entry[\"id\"]}',len(gates)==1)\n        g=gates[0]; gr=returns[g['id']];target=g['target_before']\n        check(stem+f':gate_args_{entry[\"id\"]}',g['raw_arguments']['X1']=='0x0' and g['raw_arguments']['W2']==-1 and g['raw_arguments']['W3']==96 and g['raw_arguments']['W4']==0)\n        p240=[e for e in within if e['kind']=='skill_entry' and e['skill']['prototype']==240]\n        record={'UI_round_at_skill':entry['UI_round'],'turn_internal':entry['turn_internal'],\n            'skill_entry_event_id':entry['id'],'gate_entry_event_id':g['id'],'gate_return_event_id':gr['id'],\n            'target_card_id':target['card_id'],'target_instance':target['instance'],\n            'target_HP':target['hp'],'target_max_HP':target['max_hp'],'target_attack':target['attack_total'],\n            'target_NoPassive':target['NoPassive_value'],'gate_allowed':gr['native_return_bool'],\n            'cooldown_counter_before':entry['skill']['counter'],'cooldown_counter_after':ret['skill_after']['counter'],\n            'success_counter_plus58_observed':False,\n            'haoqi_onTrigger_events':[{'event_id':e['id'],'skill_id':e['skill']['skill_id'],\n                'owner_card_id':e['skill']['owner']['card_id'],'active_after':returns[e['id']]['skill_after']['active_byte_raw']}for e in p240],\n            'HP_gain':None,'successful_devour_observed':False}\n        if gr['native_return_bool']:\n            damage=[e for e in direct if e['api']=='receiveDamage' and e['target_before']['instance']==target['instance']]\n            check(stem+f':successful_lifecycle_{entry[\"id\"]}',len(damage)==len(growth)==1 and returns[damage[0]['id']]['target_after']['state']in(3,4))\n            gain=growth[0];gain_ret=returns[gain['id']]\n            # The actual multiplication order in P96; values here are well below any overflow limit.\n            factor=f32(f32(f32(15)/f32(100))*f32(success_count))\n            factor=f32(factor+f32(1))\n            amount=int(f32(factor*f32(f32(f32(60)/f32(100))*f32(target['hp']))))\n            amount=min(amount,998*entry['skill']['owner']['hp_base'])\n            check(stem+f':independent_gain_arithmetic_{entry[\"id\"]}',gain['request_signed32']==gain_ret['HP_delta']==amount)\n            check(stem+f':owner_maxHP_gain_{entry[\"id\"]}',gain_ret['target_after']['max_hp']-gain['target_before']['max_hp']==amount and gain['target_before']['instance']==entry['skill']['owner']['instance'])\n            success_count+=1\n            record.update(HP_gain=amount,successful_devour_observed=True,damage_event_id=damage[0]['id'],hpMaxChange_event_id=gain['id'],inferred_success_ordinal=success_count)\n        else:\n            check(stem+f':zuoci_haoqi_block_{entry[\"id\"]}',target['card_id']==64 and target['NoPassive_value'] is None and len(p240)==1 and p240[0]['skill']['skill_id']==3221 and returns[p240[0]['id']]['skill_after']['active_byte_raw']==1)\n            check(stem+f':blocked_no_retry_gain_{entry[\"id\"]}',len(direct)==1 and not growth)\n        records.append(record)\n    # Independently project every recorded field snapshot. This is sparse, not a per-round observer.\n    last={c['UI_round']:c for c in state['curve']}\n    desired_fields=[]\n    for ui in sorted(last):\n        snap=last[ui];cards={c['instance']:c for c in snap['cards']if c};zones=[]\n        for name,places in snap['zone_presence'].items():\n            for place in places:\n                if place['zone'] in ('field','hand'):\n                    zones.append({**place,'card':compact(cards.get(name))})\n        desired_fields.append({'UI_round':ui,'walls':snap['walls'],'zones':zones})\n    check(stem+':compact_sparse_fields_exact',desired_fields==projected['round_end_fields'])\n    # Independently sum settled primary receiveDamage writes, without calling the project's metrics function.\n    total=0;primary_apis=0\n    for e in ev:\n        if e['kind']!='api_entry' or e['api']!='receiveDamage':continue\n        name=e['target_before']['instance']\n        if state['registry'].get(name,{}).get('role')!='primary':continue\n        r=returns[e['id']]\n        stores=[x for x in ev if x['kind']=='hp_store' and x['target_instance']==name and x['base_api_entry_id']==e['id'] and x['source_store_kind'] in ('card_damage_subtract','card_damage_correction')]\n        inside=[x for x in ev if x['kind']=='hp_store' and x['target_instance']==name and e['id']<x['id']<r['id']]\n        if stores:\n            check(stem+f':no_primary_interleave_{e[\"id\"]}',not [x for x in inside if stores[0]['id']<=x['id']<=stores[-1]['id'] and x not in stores])\n            total+=max(0,max(0,stores[0]['hp_before'])-max(0,stores[-1]['hp_after']))\n        else:check(stem+f':zero_primary_call_{e[\"id\"]}',not inside and e['target_before']['hp']==r['target_after']['hp'])\n        primary_apis+=1\n    check(stem+':independent_primary_sum',total==row['primary_known'])\n    check(stem+':terminal_UI_matches',state['curve'][-1]['UI_round']==row['ui_round'])\n    first_li=next(e for e in ev if e['kind']=='skill_entry' and e['skill']['owner']['owner_side']=='down' and e['skill']['owner']['card_id']==73)\n    cases.append({'case':row['name'],'genes':row['genes'],'seed':2000,'cost':166,'successes':success_count,\n        'successful_UI_rounds':[r['UI_round_at_skill']for r in records if r['successful_devour_observed']],\n        'haoqi_blocked_UI_rounds':[r['UI_round_at_skill']for r in records if not r['gate_allowed']],\n        'records':records,'primary_known_independently_summed':total,'primary_API_transactions':primary_apis,\n        'terminal_UI_round':row['ui_round'],'terminal_down_wall_HP':state['curve'][-1]['walls']['down']['hp'],\n        'first_LiRu_skill_UI_round':first_li['UI_round'],'field_snapshot_UI_rounds':list(last),\n        'raw_event_count':len(ev),'raw_source_ref':source.relative_to(ROOT).as_posix()})\ncheck('success_counts_3_4_5',[c['successes']for c in cases]==[3,4,5])\ncheck('baseline_blocked_after_UI12',cases[0]['haoqi_blocked_UI_rounds']==[7,*range(13,32,2)])\ncheck('variant_success_after_UI12',cases[2]['successful_UI_rounds']==[5,7,11,13,15])\nold=[json.loads(x)for x in (ROOT/'outputs/song3-1001/results.jsonl').read_text(encoding='utf-8').splitlines()]\nold=next(x for x in old if x['lineup']==summary[0]['genes'] and x['seed']==2000)\ncheck('baseline_old_search_exact',all(summary[0][k]==old[k]for k in ('primary_known','ui_round','steps','curve','cost')))\nresult={'schema_version':1,'id':'prototype96-trace-independent-review-20261103','date':'2026-11-03',\n    'status':'accepted_selected_source_to_saved_trace_chain','reviewer':'prototype96 subagent; different from root trace author; not blind to preliminary findings',\n    'method':'Directly loaded all three complete observer JSON files; independently paired events, checked every compact invocation/snapshot, recomputed all 12 HP gains with float32 instruction order, and independently summed primary settled HP transactions. No new native execution.',\n    'checks_passed':len(checks),'sources':sources,'cases':cases,\n    'source_epoch_correction':{\n        'executed_source':pin(script),\n        'original_tool_path_at_run':'handoff/gpt-20261103/tools/trace_cases.py',\n        'executed_source_UTF8_text':original_text,\n        'reporting_only_successor_snapshot':pin(successor),\n        'successor_current_tool_path':'handoff/gpt-20261103/tools/trace_cases.py',\n        'changes':['counter_before/after renamed cooldown_counter_before/after','round_end_fields renamed captured_fields with explicit sparse snapshot scope'],\n        'actual_battle_or_raw_changed':False,'new_native_execution':False,\n        'prior_review_preserved_at':'outputs/p96-source-20261103/trace-review-before-source-locator-correction.json',\n        'note':'初審時原程式仍在正式工具路徑；工具命名修正後，審核來源定位改指保存的原件，hash仍吻合執行provenance。現行工具未冒充本批執行來源。'},\n    'conclusion':'原序後期反覆選中左慈，3221豪氣當次啟動使checkCanBeMagic返回false；沒有重選其他目標。成功吞噬3次不是技能總次數或第12回合上限；第三組在API UI13及15仍成功。',\n    'projection_limits':[\n        'counter_before/after是技能+0x10冷卻計數，不是+0x58成功吞噬次數；本文依原目標receiveDamage後state3及宋朝hpMaxChange共同確認成功。',\n        'round_end_fields只含UI0及終局的稀疏快照，不能視為逐回合場面表；逐回合因果使用完整events。',\n        '舊tr在下一回合切換時才顯示前回合已成結果：顯示R6/10/12對應原API事件UI5/9/11。本文表列事件自身UI_round。',\n        'trace_cases.py會在缺返回時省略事件內容，但此次全部skill/API返回逐一存在；這不是對未來缺失輸出的通用接受。',\n        '三組各單seed2000、沒有新seed複驗或正常main+CP；不能據此定案推薦或宣稱實服效果。',\n        '選取器本次未加獨立hook；選到左慈由P96直接magic gate的原目標確認，同攻擊選首項的規則由凍結來源碼支持。',\n        'primary_known是既有定義的原王可閉合HP扣除候選小計，不是伺服器積分或完整gross。'],\n    'new_native_runs_by_reviewer':0,'new_account_actions':0,\n    'review_program_utf8':Path(__file__).read_text(encoding='utf-8')}\ndest=ROOT/'evidence/prototype96-trace-review-20261103.json'\ndest.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')\nprint(json.dumps({'checks':len(checks),'cases':[{'name':c['case'],'successes':c['successes'],'damage':c['primary_known_independently_summed']}for c in cases],'bytes':dest.stat().st_size},ensure_ascii=False))\n"
+}
