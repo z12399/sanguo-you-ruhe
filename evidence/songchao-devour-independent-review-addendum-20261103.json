@@ -1,0 +1,128 @@
+{
+  "kind": "songchao_2401_independent_final_addendum",
+  "date": "2026-11-03",
+  "reviewer_task": "hyp_guardrails",
+  "blind": false,
+  "subjects": [
+    {
+      "file": "tools/songchao_devour.py",
+      "bytes": 6837,
+      "sha256": "399b005cc5e40fe56766508edaeeb774877dc3dad59087165415b527b4d8e5d4"
+    },
+    {
+      "file": "tools/check_songchao_recordings.py",
+      "bytes": 8206,
+      "sha256": "640be24963312ec1730237c9f3fd98db83f15f1e403b2116d9f5ce0a396c5091"
+    },
+    {
+      "file": "evidence/songchao-devour-reconstruction-20261103.json",
+      "bytes": 77581,
+      "sha256": "55f247bf85cf1ae6a053d51199cb5aa359036e1ff07fbe8ac374dc0911a10b28"
+    },
+    {
+      "file": "evidence/songchao-devour-independent-review-20261103.json",
+      "bytes": 12247,
+      "sha256": "80fbbe342ebe9fe1c1a9fd7c3b73b5a9e7abddf4e4511118f8ed1d7a312ceefb"
+    }
+  ],
+  "review_program": {
+    "file": "outputs/review-songchao-final-addendum-20261103.py",
+    "bytes": 11780,
+    "sha256": "f0ecdca96e8e814d9f365851d481f371802502ad237a37d0c787de4f720248c3"
+  },
+  "public_receipt_full_byte_equal_to_rebuild": true,
+  "six_main_CP_compressed_and_expanded_pairs_equal": true,
+  "independent_curve_instance_mapping_and_rational_requests": {
+    "invocations": 141,
+    "actual_targets": 65,
+    "matched_growth_requests": 122,
+    "successful_poststate": 61,
+    "candidate_unlabeled": 59,
+    "no_candidate": 17,
+    "magic_rejected": 4
+  },
+  "boundary_cases": {
+    "total": 324,
+    "within_domain_and_exact": 160,
+    "out_of_scope_rejected": 164
+  },
+  "invalid_inputs_rejected": [
+    "unknown_top_key",
+    "nonobject_resolution",
+    "unreachable_resolution",
+    "cold_counter_bool_when_no_target",
+    "condition_false_with_extra",
+    "magic_rejected_with_poststate",
+    "nonleave_with_gain_input",
+    "post_state_bool",
+    "prior_success_negative",
+    "owner_negative",
+    "wrong_owner_card",
+    "duplicate_position",
+    "extra_field_key",
+    "cap_wrap",
+    "counter_wrap",
+    "fcvtzs_range"
+  ],
+  "strict_branch_fixtures": 4,
+  "malformed_CLI_inputs": {
+    "duplicate_field": {
+      "exit_code": 1,
+      "rejected": true
+    },
+    "nonfinite_nan_shadowed": {
+      "exit_code": 1,
+      "rejected": true
+    },
+    "nonfinite_infinity": {
+      "exit_code": 1,
+      "rejected": true
+    }
+  },
+  "extractor_negative_fixtures": {
+    "duplicate_direct_API": "一個執行中出現多個相同 API，需另行配對",
+    "missing_receiveDamage_oracle": "本原件未留下處決後狀態，不能由有無增益倒推"
+  },
+  "new_native_runs": 0,
+  "new_ELF_reads": 0,
+  "remaining_boundaries": [
+    "只對六份固定保存輸入；65個有真實gate目標，其他候選沒有selector返回oracle。",
+    "技能入口冷卻、condition通過、magic返回、處決後狀態與施術者基底是已給定的觀測。",
+    "極值為明示排除域；普通有理數 binary32 計算與原請求相符，不等同全FPCR或完整家族驗收。"
+  ],
+  "preserved_prior_epochs": [
+    {
+      "file": "outputs/songchao-devour-first-reviewed-epoch-20261103.py",
+      "bytes": 5236,
+      "sha256": "e6ca5a88522121b694823b739761192a8511d473f405fc04b8f807dec54ed9f2"
+    },
+    {
+      "file": "outputs/songchao-devour-pre-strict-parser-20261103.py",
+      "bytes": 6404,
+      "sha256": "bbbdb0c2a4f2d6600252b729d8ae9790ba3b58a365fe04eae72ac87dd5e80af9"
+    },
+    {
+      "file": "outputs/songchao-devour-reconstruction-pre-strict-parser-20261103.json",
+      "bytes": 77581,
+      "sha256": "11a188d5ee1655b0d1ea4ad0cde55eba85dfdcd7488bbba7960d4092ef486e7d"
+    }
+  ],
+  "official_tests": {
+    "source": {
+      "file": "tests/test_songchao_devour.py",
+      "bytes": 3953,
+      "sha256": "b15f76b0e5fd17998f564c979936696befdd78dafb961c95d8dc933ca2afeaaa"
+    },
+    "count": 6,
+    "passed": 6,
+    "command": "python -m unittest discover -s tests -p test_songchao_devour*.py -v"
+  },
+  "status": "接受最終工具在明示普通數值域及六份保存原件的有界重建；第一版審查完整保留。",
+  "corrected_items": [
+    "未知頂層鍵、未到達分支的 resolution、錯型欄位、重覆鍵及非有限 JSON 常量均拒絕。",
+    "一般域上限在 998*base 的 signed W 乘法回捲、FCVTZS 飽和、prior_successes+1 回捲前即拒絕；負屬性／負成功數不進算式，非3/4狀態只表示不轉移。",
+    "六份 main／CP 完整位元與公開收據重建對等。重複直接 API 及准入後缺處決 post-state oracle 的獨立 fixture 均拒絕，沒有由增益倒推目標狀態。",
+    "共用條件未另設 hook，141 次只驗本批 predicted ready 與 gate 存在性的一致。65個可核目標與61組雙成長分別列出，另外59個冷卻未過候選沒有 selector 返回標籤。",
+    "正式核對器每次比對固定來源與工具 pins，既存公開收據不同即拒絕。"
+  ]
+}

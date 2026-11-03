@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-11-03 宋朝吞噬的可執行重建
+
+141 次鯤崙呼叫以施術前場面和入口冷卻獨立計算，65 個實際准入目標均吻合，61 次成功的 122 個增益請求全等。共用條件、魔法准入和處決後狀態標為外部判定。原件、公開收據、六項純測及獨立精確分數檢查分別保存。[使用說明](songchao-devour-reconstruction-20261103.md) · [逐次證據](../evidence/songchao-devour-reconstruction-20261103.json) · [最終獨立審查](../evidence/songchao-devour-independent-review-addendum-20261103.json)
+
 ## 2026-11-03 邪張遼甄姬防護與悟法對照
 
 兩條舊低例的物防支援完整重播。根重算 54 筆直接普通傷及 112 筆獠牙、神聖分攤，直接普攻確實減量，神聖傷害全額實扣。三隊新 16 帶都撐滿，甄姬帶格擋或堅韌每一帶王傷均低於悟法，停止兩個換裝方案。[歷史診斷](guild-boss1101-defense-regression-result-20261103.md) · [根審](../evidence/guild-boss1101-defense-regression-root-review-20261103.json) · [新16帶結果](guild-boss1101-defense-screen-result-20261103.md)

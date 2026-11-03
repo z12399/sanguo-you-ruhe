@@ -1,0 +1,257 @@
+{
+  "kind": "independent_songchao_2401_scoped_calculator_review",
+  "date": "2026-11-03",
+  "reviewer_task": "hyp_guardrails",
+  "blind_review": false,
+  "platform": "Google 國際 Android 0.43.3 / 102，runtime-cache-google-20261031",
+  "status": "六份保存原件的有界數值與可觀測目標吻合；通用輸入及驗證器仍有修正建議。",
+  "subject_pins": [
+    {
+      "file": "tools/songchao_devour.py",
+      "bytes": 5236,
+      "sha256": "e6ca5a88522121b694823b739761192a8511d473f405fc04b8f807dec54ed9f2"
+    },
+    {
+      "file": "outputs/reconstruct-songchao-20261103.py",
+      "bytes": 4338,
+      "sha256": "d793d0cfb3a5a6df826e886a2db41b9d13cef24b1fddb3eca0efc32c5a2c4b55"
+    },
+    {
+      "file": "evidence/prototype96-selected-source-20261103.json",
+      "bytes": 70146,
+      "sha256": "011ea515c5a0f64162ddb7408a80aefd7a7ae6852f3d759a617a231fccb77ae7"
+    },
+    {
+      "file": "evidence/saturday-city-diagnostic-result-20261103.json",
+      "bytes": 116676,
+      "sha256": "38a31895509ad1907c1712ff2cfe3071c87423a9e50c43dcfc6457f7cdabf8f1"
+    }
+  ],
+  "per_case": {
+    "7411-A": {
+      "source": {
+        "file": "outputs/1005-H3-owned-CP-20261103-run002/native/main.raw.json.gz",
+        "bytes": 3180429,
+        "sha256": "f51a7d546c2b33876c84daca526d3349aaf85a7e85d7387988c2bef75fd4a1b5"
+      },
+      "counts": {
+        "invocations": 12,
+        "prior_events_within_same_step": 0,
+        "entries_with_prior_events_same_step": 0,
+        "observed_target_labels": 6,
+        "post_execution_leave_and_two_requests": 6,
+        "rational_binary32_request_matches": 12,
+        "binary64_naive_differs_from_native_request": 0,
+        "no_observed_gate_selected_unlabeled": 6
+      }
+    },
+    "7411-B": {
+      "source": {
+        "file": "outputs/1005-city-B7411-hyp-CP-20261103-run001/native/main.raw.json.gz",
+        "bytes": 779988,
+        "sha256": "709bba60fb0239df83b06d0eca0452949daf07f9a0486f3ec122d85cdaafcbce"
+      },
+      "counts": {
+        "invocations": 21,
+        "prior_events_within_same_step": 0,
+        "entries_with_prior_events_same_step": 0,
+        "observed_target_labels": 8,
+        "post_execution_leave_and_two_requests": 8,
+        "rational_binary32_request_matches": 16,
+        "binary64_naive_differs_from_native_request": 0,
+        "no_observed_gate_selected_unlabeled": 7,
+        "no_observed_gate_no_candidate": 6
+      }
+    },
+    "7407-A": {
+      "source": {
+        "file": "outputs/1015-H1-low-CP-20261103-run002/native/main.raw.json.gz",
+        "bytes": 968210,
+        "sha256": "d42e1f88092cdd7451e48f433a0818b3b6fb58ce2f1ff1a57110ba53cbde6cf3"
+      },
+      "counts": {
+        "invocations": 23,
+        "prior_events_within_same_step": 0,
+        "entries_with_prior_events_same_step": 0,
+        "observed_target_labels": 11,
+        "magic_rejected": 1,
+        "no_observed_gate_selected_unlabeled": 10,
+        "post_execution_leave_and_two_requests": 10,
+        "rational_binary32_request_matches": 20,
+        "binary64_naive_differs_from_native_request": 0,
+        "no_observed_gate_no_candidate": 2
+      }
+    },
+    "7407-B": {
+      "source": {
+        "file": "outputs/1015-city-B7407-hyp-CP-20261103-run001/native/main.raw.json.gz",
+        "bytes": 819167,
+        "sha256": "4902e72d21498da5d5841f0ae97e507233805432aae47b987f2a5799f107c3fb"
+      },
+      "counts": {
+        "invocations": 28,
+        "prior_events_within_same_step": 0,
+        "entries_with_prior_events_same_step": 0,
+        "observed_target_labels": 12,
+        "magic_rejected": 1,
+        "no_observed_gate_selected_unlabeled": 10,
+        "post_execution_leave_and_two_requests": 11,
+        "rational_binary32_request_matches": 22,
+        "binary64_naive_differs_from_native_request": 0,
+        "no_observed_gate_no_candidate": 6
+      }
+    },
+    "7413-A": {
+      "source": {
+        "file": "outputs/1015-H1-high-CP-20261103-run002/native/main.raw.json.gz",
+        "bytes": 1527819,
+        "sha256": "7530b1d06818fff274df8ea768748aead40071ff6c46e910a0ef03aa530fabce"
+      },
+      "counts": {
+        "invocations": 36,
+        "prior_events_within_same_step": 0,
+        "entries_with_prior_events_same_step": 0,
+        "observed_target_labels": 18,
+        "magic_rejected": 1,
+        "no_observed_gate_selected_unlabeled": 18,
+        "post_execution_leave_and_two_requests": 17,
+        "rational_binary32_request_matches": 34,
+        "binary64_naive_differs_from_native_request": 1
+      }
+    },
+    "7413-B": {
+      "source": {
+        "file": "outputs/1015-city-B7413-hyp-CP-20261103-run001/native/main.raw.json.gz",
+        "bytes": 1079085,
+        "sha256": "a066b7c3cf54435b643edc1a37decd7233e20fcb162c50e8dc53165305bd98d1"
+      },
+      "counts": {
+        "invocations": 21,
+        "prior_events_within_same_step": 0,
+        "entries_with_prior_events_same_step": 0,
+        "observed_target_labels": 10,
+        "magic_rejected": 1,
+        "no_observed_gate_selected_unlabeled": 8,
+        "post_execution_leave_and_two_requests": 9,
+        "rational_binary32_request_matches": 18,
+        "binary64_naive_differs_from_native_request": 0,
+        "tied_top_attack": 2,
+        "no_observed_gate_no_candidate": 3
+      }
+    }
+  },
+  "counts": {
+    "invocations": 141,
+    "prior_events_within_same_step": 0,
+    "entries_with_prior_events_same_step": 0,
+    "observed_target_labels": 65,
+    "post_execution_leave_and_two_requests": 61,
+    "rational_binary32_request_matches": 122,
+    "binary64_naive_differs_from_native_request": 1,
+    "no_observed_gate_selected_unlabeled": 59,
+    "no_observed_gate_no_candidate": 17,
+    "magic_rejected": 4,
+    "tied_top_attack": 2
+  },
+  "rational_boundary_checks": 324,
+  "json_probes": {
+    "unknown_top_level_key": {
+      "accepted": true,
+      "result": {
+        "selected_position": null,
+        "selected_card_id": null,
+        "reaches_common_condition_check": false
+      }
+    },
+    "unreached_invalid_resolution": {
+      "accepted": true,
+      "result": {
+        "selected_position": null,
+        "selected_card_id": null,
+        "reaches_common_condition_check": false
+      }
+    },
+    "bad_counter_no_target": {
+      "accepted": false,
+      "error": "輸入必須是有號 32 位整數"
+    }
+  },
+  "nonnegative_input_cap_wrap_example": {
+    "owner_base": 2151788,
+    "target_stat": 1,
+    "prior_successes": 0,
+    "request": -2147482872
+  },
+  "success_counter_s32_wrap_at_max": -2147483648,
+  "out_of_domain_followup_negative_counter_supported": false,
+  "new_native_runs": 0,
+  "ELF_reads": 0,
+  "review_program_and_saved_result": [
+    {
+      "file": "outputs/review-songchao-calculator-independent-20261103.py",
+      "bytes": 8824,
+      "sha256": "ba8a4a31e16930adbf4b7850b0fec112e108bd9f0a32b976377f06772184b3e2"
+    },
+    {
+      "file": "outputs/songchao-independent-review-20261103.json",
+      "bytes": 6260,
+      "sha256": "92eb3ddc1af6db7a86406f3dd324349825287ffd7901e3fcea6d82600ab49dd7"
+    },
+    {
+      "file": "outputs/songchao-reconstruction-check-20261103.json",
+      "bytes": 214429,
+      "sha256": "d6ba5d64a8be76405e4460bff55c194ff2cd92fe7a7cedb1983725389ed253cd"
+    }
+  ],
+  "scope": {
+    "source": "2401 參數 101,60,2,999,15,1 的選定 P96 分支。場上最多5個非空候選、位置唯一、原宋朝 Card70 在場，施術者與選定者用原實例及位置額外比對。",
+    "exogenous": [
+      "施放時點、技能實例與冷卻計數直接來自原 skill_entry。",
+      "場上容器順序與HP/AT/state取上一個完整 view；不直接讀 selector 呼叫時的 guest registers。141 次均為該 microstep 第一個原 observer 事件，但未觀察的 guest 指令仍可能在其前執行。",
+      "共用條件是否通過、魔法准入返回及處決後 target state 由既有原事件提供；施術者基底取 entry，本審核另對61成功案核兩個 growth API 的 target_before 基底相同。",
+      "成功數是按技能實例，從本批完整起點逐次累計，不是直接讀取 original +0x58。"
+    ],
+    "sample_units": "三個已選 target/seed 各兩個配置，共6份main，141個同場內相關 invocation。CP重播沒有增加獨立樣本。"
+  },
+  "verified": [
+    "選取輸入先由先前場面與施術者建立，actual target 未作預測輸入。本審查另外用上一個 curve 的 field 容器 slot 及原 guest instance 驗 target，65個可觀測 target 逐一相符，並核 gate 返回後至 receiveDamage 前 HP/AT 均同。",
+    "六案的65個 gate 均在原 0x9f60ac 呼叫，61個 receiveDamage、HP/AT growth API 各自唯一並回到原 0x9f60d4/0x9f628c/0x9f62f0。四次 magic_rejected 無處決或成長。",
+    "17案沒有候選；59案模型有候選、冷卻未過，均沒有可觀測 selector 返回。未過 gate 的76案 skill counter 在入口及返回相同。兩次最高攻擊並列中，一次抵達可核目標的 gate。",
+    "61次的兩個請求使用獨立有理數、逐指令 binary32 最近偶數取整重算，共122筆相符。7413-A event882 的 HP 輸入 n=2、target=4300、base=6300，單精度原請求3353，而一般 binary64 連乘給3354。",
+    "324組非負整數與2^24、INT_MAX、cap W乘法邊界符合此數學模型的原始碼，未增加原生邊界測量。"
+  ],
+  "findings": [
+    {
+      "priority": "P2",
+      "component": "outputs/reconstruct-songchao-20261103.py",
+      "finding": "reaches_common_condition_check 與 bool(gate) 比較混合了兩種觀測；缺 gate 也可能已進共用 condition 但返回 false。",
+      "action": "欄位改標本批推定 ready 與可觀測 gate 一致。65個 actual target、59個無標籤候選、17個模型無候選分列。另用 oracle fixture 測 condition=false，不把本批未走分支列為動態通過。"
+    },
+    {
+      "priority": "P2",
+      "component": "outputs/reconstruct-songchao-20261103.py",
+      "finding": "direct 用 API 名稱覆寫重複呼叫；魔法准入成功後若 +0x1c 保護讓 receiveDamageExecute 直接返回，程式會因找不到receiveDamage而失敗。本批無重覆／此分支。",
+      "action": "保留每種 API 的列表、核真 caller LR、instance、數量。無 receiveDamage 的處決保護分支清楚標註未觀測或用獨立外生 post-state，不能製造成功處決。"
+    },
+    {
+      "priority": "P2",
+      "component": "outputs/reconstruct-songchao-20261103.py",
+      "finding": "報告 errors 增加仍可能以 exit 0 結束，且目前輸出只有原 main pin，沒有固定工具／核對腳本／來源版本。",
+      "action": "保存完整錯誤報告後非零退出；納入 subject pins、樣本分母、三個 target/seed 與兩路配置，不覆寫先前失敗 epoch。"
+    },
+    {
+      "priority": "P2",
+      "component": "tools/songchao_devour.py",
+      "finding": "未達分支的異常 resolution、未知頂層鍵目前會被忽略；json.loads 預設接受重覆 key 及非有限常量。無目標時非法 cooldown 的舊問題在 e6ca5a8 已修。",
+      "action": "設明示輸入 schema 與階段適用欄位，CLI 拒絕重鍵、NaN/Infinity、非物件 resolution 和錯拼欄位。"
+    },
+    {
+      "priority": "P2",
+      "component": "tools/songchao_devour.py",
+      "finding": "模型接受完整非負 s32，但超大 owner_base 的 998 倍 W乘法可回負值；prior_successes=INT_MAX 產生負的下一計數，下一步又超出模型接受域。FPCR／FCVTZS 極大域未以本批動態驗證。",
+      "action": "較小方案明示普通輸入域並拒絕 signed cap wrap、計數即將溢位或 FCVTZS 超域；若保留精確位元模式，分別標示負請求、wrapped counter、FPCR／轉整數的假設與未驗域。"
+    }
+  ],
+  "interpretation_correction": "非3/4的post-state只證明未達這條成長條件。除非另有zone／state證據，輸出target_did_not_leave宜改為target_state_not_3_or_4，避免把所有其他狀態都解讀為留在原位置。",
+  "accepted_boundary": "可接受這六份保存輸入的選擇及條件式成長重建；未接受完整戰鬥、完整P96族、所有條件／magic／防處決分支、實服分數或超大數值行為。"
+}
