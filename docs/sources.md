@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-11-03 週四晚場現裝新序獨立驗證
+
+32 條新帶 K 對 R 平均多 277,817，成對近似區間下界 +194,735。中位例 K 的甄姬多活五回合，洛神對原王直接多打 101,410；最低例則提早陣亡，洛神少打 44,018。同樣召到陸抗時，整隊效果仍可反轉。根依 64 列快通道與四份完整原件核對每一回合扣血、原甄姬 1108 及陸抗出生。[可採用的八卡、星級及銘文](thursday-KR-validation-result-20261103.md) · [逐帶統計](../evidence/thursday-KR-validation-result-20261103.json) · [四條完整重播](../evidence/thursday-KR-validation-replays-20261103.json)
+
 ## 2026-11-03 週六晚場衛道高低例
 
 兩個舊帶換衛道都提高霸刀每次有效命中的王傷，但高例失去豪氣防護後，被離間的宋朝打死甄姬，接著又打己牆。兩帶結果一升一降，未過保高尾門檻，保留宋朝豪氣。根依兩份完整 main／cold CP 核對原王逐回合扣血與霸刀命中、懼魔及衛道的技能鏈。[完整對照](saturday-weidao-diagnostic-result-20261103.md) · [來源與逐事件收據](../evidence/saturday-weidao-diagnostic-result-20261103.json)

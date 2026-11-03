@@ -26,7 +26,7 @@
 | 3 | 週六 1005／1015 | [現有隊新32帶](saturday-result-20261103.md)：早44.3萬、晚154.0萬；另核3條城主CP及[晚場新16帶](saturday-city-screen-result-20261103.md) | 早場于吉僅代牆一次、終局更早；晚場宋朝城主減分，保留原隊 |
 | 4 | 週五 1004／1014 | [三隊90場](friday-result-20261103.md)、[站位60場](friday-position-result-20261103.md)、[華佗早場新32](friday-huatuo-validation-result-20261103.md)、[法術前排診斷](friday-caster-diagnostic-result-20261103.md) | 華佗改善中位和P10，未通過均值門檻；早場法術隊清徐盛反讓周瑜提早入場 |
 | 5 | 週三 1002／1012 | [120場四組](wednesday-result-20261103.md)、[兩場狀態重播](wednesday-status-result-20261103.md)與[晚場獨立32帶及四條完整重播](wednesday-survival-validation-result-20261103.md) | 晚場于吉第二張平均48,364、P10為29,179，21／32勝田豐；早晚都缺能可靠撐滿的隊伍 |
-| 6 | 週四 1003／1013 | [曹仁各32帶](thursday-result-20261103.md)、[保法正](thursday-support-result-20261103.md)、[左慈兩層出生](thursday-countercopy-diagnostic-result-20261103.md)與[晚場新16帶](thursday-countercopy-screen-result-20261103.md) | 五億血己方鏡像能出手，晚場低端仍低於兩個控制；另驗第六張于吉的整隊 |
+| 6 | 週四 1003／1013 | [曹仁各32帶](thursday-result-20261103.md)、[保法正](thursday-support-result-20261103.md)、[左慈兩層出生](thursday-countercopy-diagnostic-result-20261103.md)、[晚場新16帶](thursday-countercopy-screen-result-20261103.md)與[于吉新序獨立32及四條原件](thursday-KR-validation-result-20261103.md) | 晚場現裝新序29／32勝曹仁，王傷均值約39.85萬，仍未撐滿 |
 | 7 | 邪張遼 1101 | [推拿5新32](guild-boss1101-result-20261103.md)、[甄姬物防](guild-boss1101-defense-screen-result-20261103.md)與[趙雲、陸遜升級](guild-boss1101-level-result-20261103.md)均已核 | 雙升新32帶平均+0.39%、P10下降，維持原60級；甄姬維持悟法 |
 | 8 | 左慈複製與百分比回血 | [週五三條已確認](friday-result-20261103.md)複製與早於受傷的有效回血；未跨王外推 | 複製體 1／5 億可救活，但不能自動保牆 |
 | 9 | 跨關卡養成表與資料入口 | [跨關養成第一版](boss-investment-guide-20261103.md)、[新32帶養成更新](boss-investment-guide-addendum-20261103.md)與[可攜研究查詢 v2](boss-research-query-v2-20261103.md) | 週二晚三人各配豪氣，週三晚于吉用勇氣4，邪張遼雙升未過門檻 |

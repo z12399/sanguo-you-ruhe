@@ -13,7 +13,8 @@
 | 邪\*董白 1100 | [紅魔粽現有八卡已複驗](guild-boss1100-result-20261103.md) | 1,575,494（30 新帶）；法正五星假設 1,604,975 | 現有隊優先；正常 main／CP 已核，實戰待校準 |
 | 週三早 1002 | [鎮魂／重傷狀態](wednesday-status-result-20261103.md)與[兩個保前排候選](wednesday-survival-diagnostic-result-20261103.md)已核 | [原四組](wednesday-result-20261103.md)平均4.55–7.75萬（各15帶） | 早場兩個候選均停在歷史診斷，沒有穩定長局隊 |
 | 週三晚 1012 | [現裝于吉第二張](wednesday-survival-validation-result-20261103.md) | 田豐39,003／于吉48,364（各32新帶），P10提高8,530 | 21／32同帶提高，但兩隊均0／32到UI40；最差于吉例的張郃遭刃甲反死 |
-| 週四 1003／1013 | [曹仁隊已複驗](thursday-result-20261103.md)；[左慈滿血鏡像](thursday-countercopy-screen-result-20261103.md)低端未過 | 曹仁早121,116／晚123,027（各32新帶）；晚新16于吉347,565、左慈338,243 | 于吉隊14／16勝同帶曹仁；[另開32帶驗證](thursday-KR-validation-prereg-20261103.md) |
+| 週四早 1003 | [曹仁隊已複驗](thursday-result-20261103.md)；[左慈滿血鏡像](thursday-countercopy-diagnostic-result-20261103.md)輸于吉 | 曹仁121,116（32新帶） | 于吉新序只有舊帶診斷，尚待獨立驗證 |
+| 週四晚 1013 | [童淵、法正、甄姬、孫堅、張飛、于吉、李儒、張星彩](thursday-KR-validation-result-20261103.md) | 新32帶原曹仁120,698／于吉新序398,515；29／32同帶提高 | 採用八張現持原裝，P10達168,153；兩隊0／32到UI40 |
 | 週五早 1004 | [華佗新32帶](friday-huatuo-validation-result-20261103.md)與[太史慈假死診斷](friday-taishici-diagnostic-result-20261103.md) | 原太史慈472,762／華佗244,952；華佗中位較高 | 假死兩帶都救回本人，但一帶首死提前，另一帶UI40退至UI13；保留推拿3 |
 | 週五晚 1014 | [首張左慈站位未通過](friday-position-result-20261103.md) | 原序53,909／首張27,372（各15帶） | 首張15帶皆低；前位1血複製體可能先受敵方同回合普攻 |
 | 週六早 1005 | [H3 現有八卡已複驗](saturday-result-20261103.md) | 442,694（32 新帶） | [于吉城主](saturday-city-diagnostic-result-20261103.md)只截一次，終局提前6回合，維持H3 |
