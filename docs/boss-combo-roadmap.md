@@ -17,7 +17,7 @@
 | 週五早 1004 | [華佗新32帶](friday-huatuo-validation-result-20261103.md)與[太史慈假死診斷](friday-taishici-diagnostic-result-20261103.md) | 原太史慈472,762／華佗244,952；華佗中位較高 | 假死兩帶都救回本人，但一帶首死提前，另一帶UI40退至UI13；保留推拿3 |
 | 週五晚 1014 | [首張左慈站位未通過](friday-position-result-20261103.md) | 原序53,909／首張27,372（各15帶） | 首張15帶皆低；前位1血複製體可能先受敵方同回合普攻 |
 | 週六早 1005 | [H3 現有八卡已複驗](saturday-result-20261103.md) | 442,694（32 新帶） | [于吉城主](saturday-city-diagnostic-result-20261103.md)只截一次，終局提前6回合，維持H3 |
-| 週六晚 1015 | [H1 現有八卡已複驗](saturday-result-20261103.md) | 1,540,308（32 新帶；中位1,155,357） | [城主新16帶](saturday-city-screen-result-20261103.md)均值與P10下降，保留宋朝豪氣 |
+| 週六晚 1015 | [H1 現有八卡已複驗](saturday-result-20261103.md) | 1,540,308（32 新帶；中位1,155,357） | [六階衛道](saturday-weidao-diagnostic-result-20261103.md)令原高例提早13回合破牆，[城主新16帶](saturday-city-screen-result-20261103.md)低端也下降；宋朝用五階豪氣 |
 | 邪\*張遼 1101 | [原七卡與推拿5](guild-boss1101-result-20261103.md)、[趙雲／陸遜升級](guild-boss1101-level-result-20261103.md)已核 | 雙升驗證原裝4,927,509／雙70級4,946,953（各32帶） | 雙升的P10反降43,121；趙雲、陸遜維持60級，[甄姬保留悟法](guild-boss1101-defense-screen-result-20261103.md) |
 
 ## 週二骨架失敗的原因
