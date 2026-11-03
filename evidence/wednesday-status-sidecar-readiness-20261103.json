@@ -1,0 +1,263 @@
+{
+  "kind": "wednesday_status_sidecar_author_pure_readiness_v1",
+  "date": "2026-11-03",
+  "status": "author_readiness_complete_root_review_pending_no_native",
+  "author_task": "hyp_guardrails",
+  "root_design_review": "accepted normal-only + fresh inner authorizations",
+  "independent_implementation_review": false,
+  "git_HEAD_at_readiness": "0ad2a7cce866cecc7a188eb77dba5bdedb691e69",
+  "subject_pins": [
+    {
+      "file": "tools/wednesday_status_trace.py",
+      "bytes": 38622,
+      "sha256": "6f54aefb298da7a5110d2c887f737cafa4efe677d93f8d7575c5632744d2fa8d"
+    },
+    {
+      "file": "evidence/wednesday-status-sidecar-source-20261103.json",
+      "bytes": 190802,
+      "sha256": "ee372276e5f35de57659becbfb716d0a320bda7bf3808b27346a5f8d72c0953d"
+    },
+    {
+      "file": "tests/test_wednesday_status_trace.py",
+      "bytes": 21621,
+      "sha256": "5a90077df8d95bcf1aada3a9ab14aae5967571a86bdf98cd1cdf3d78d09853e9"
+    },
+    {
+      "file": "docs/wednesday-status-sidecar-20261103.md",
+      "bytes": 4940,
+      "sha256": "3c22705d3640da533fdc041f9956ffa93fa0caef4de79f5e9a798b1dd3a97041"
+    },
+    {
+      "file": "evidence/wednesday-status-sidecar-prereg-20261103.json",
+      "bytes": 4900,
+      "sha256": "7c1e0fc77dcf1830c043e9f60411daa0dcd6f377863a1ee0939232faef239b93"
+    }
+  ],
+  "frozen_files": [
+    {
+      "current_source": {
+        "file": "src/sanguo/_guild_boss/runtime.py",
+        "bytes": 7826,
+        "sha256": "cdfa4970732f69ff2471607dc348a956b18f81d7d59e1583acb8daa548c14992"
+      },
+      "git_blob_sha256": "cdfa4970732f69ff2471607dc348a956b18f81d7d59e1583acb8daa548c14992",
+      "byte_equal_to_HEAD": true,
+      "unchanged_git_diff": true
+    },
+    {
+      "current_source": {
+        "file": "src/sanguo/_guild_boss/runner.py",
+        "bytes": 20830,
+        "sha256": "27dfe32682f48741f91a9c6c9909bce20c9d23c7c754f22d1a2398d68e060371"
+      },
+      "git_blob_sha256": "27dfe32682f48741f91a9c6c9909bce20c9d23c7c754f22d1a2398d68e060371",
+      "byte_equal_to_HEAD": true,
+      "unchanged_git_diff": true
+    },
+    {
+      "current_source": {
+        "file": "src/sanguo/_guild_boss/observer.py",
+        "bytes": 19787,
+        "sha256": "6ff005f9f9cf3d11a7570589e729bcd174966772d24fd25c1ce72c031ae091e3"
+      },
+      "git_blob_sha256": "6ff005f9f9cf3d11a7570589e729bcd174966772d24fd25c1ce72c031ae091e3",
+      "byte_equal_to_HEAD": true,
+      "unchanged_git_diff": true
+    },
+    {
+      "current_source": {
+        "file": "handoff/gpt-20261103/tools/hyp_verify.py",
+        "bytes": 28213,
+        "sha256": "802a83fd897b24eb523eaa948269414f08e1de79faa05fa802dc89f7f4d834e2"
+      },
+      "git_blob_sha256": "802a83fd897b24eb523eaa948269414f08e1de79faa05fa802dc89f7f4d834e2",
+      "byte_equal_to_HEAD": true,
+      "unchanged_git_diff": true
+    }
+  ],
+  "prepared_cases": [
+    {
+      "case": "1002-A8412",
+      "status_plan": {
+        "file": "outputs/1002-status-A8412-20261103-run001/status-plan.json",
+        "bytes": 66380,
+        "sha256": "392c1d25f474a15dcf586a6c2eb236cb75cfe8c0134a950acd9d77f1dad7d2ff"
+      },
+      "status_authorization": {
+        "file": "outputs/1002-status-A8412-20261103-run001/status-authorization.json",
+        "bytes": 59949,
+        "sha256": "fcfd56b6b8d393f5df95574152fbad1efa8576c9990edf5a3827cc664499eaaa"
+      },
+      "new_inner_plan": {
+        "file": "outputs/1002-status-A8412-20261103-run001/inner/plan.json",
+        "bytes": 42261,
+        "sha256": "29eb4032bb2d4895022baf4c2252c17117bb16be4dc4db478f7a471eb42a36ad"
+      },
+      "new_inner_authorization": {
+        "file": "outputs/1002-status-A8412-20261103-run001/inner/authorization.json",
+        "bytes": 42094,
+        "sha256": "8816e587d24fd6c2731916bd91760859bddb0f1375b578401f8bd4f20381c1ce"
+      },
+      "new_inner_request": {
+        "file": "outputs/1002-status-A8412-20261103-run001/inner/request.json",
+        "bytes": 48009,
+        "sha256": "44db3fbaa2c5c65e88d4fce4f4bfe32fecfc34b13bd5d5ebfafbc2271d6bc2ca"
+      },
+      "old_baseline_scenario": {
+        "file": "outputs/1002-a-8412-CP-20261103-run001/scenario.json",
+        "bytes": 13994,
+        "sha256": "b09fe5e29430c30a6fe7e069acdb13f49aab925231c4e1accfb0fcd7c3d8fff7"
+      },
+      "old_baseline_request": {
+        "file": "outputs/1002-a-8412-CP-20261103-run001/request.json",
+        "bytes": 48000,
+        "sha256": "9248c45bd6539e1147a45674253eadbbb2b26be10c818d313110d08bc956c96f"
+      },
+      "old_consumed_auth_used_for_execution": false,
+      "full_request_equal_except_new_scenario_locator": true,
+      "outer_source_pin_count": 262,
+      "hook_count": 28,
+      "offset_instruction_checks": 15,
+      "budgets": {
+        "wall_seconds": 600,
+        "microsteps": 20000,
+        "events": 200000,
+        "checkpoint_replays": 1
+      },
+      "maximum_new_native_ends": 2,
+      "one_use_marker_exists_at_readiness": false,
+      "native_output_exists_at_readiness": false
+    },
+    {
+      "case": "1012-C8404",
+      "status_plan": {
+        "file": "outputs/1012-status-C8404-20261103-run001/status-plan.json",
+        "bytes": 66380,
+        "sha256": "ae55a879837be89a41e3d4418b80749560163d8abf20f25dd2e2fa28ec020d3c"
+      },
+      "status_authorization": {
+        "file": "outputs/1012-status-C8404-20261103-run001/status-authorization.json",
+        "bytes": 59949,
+        "sha256": "b562e47e93948391a3994884d3fbef90ee13ba41a09f936d6160be93a5bf71e6"
+      },
+      "new_inner_plan": {
+        "file": "outputs/1012-status-C8404-20261103-run001/inner/plan.json",
+        "bytes": 42261,
+        "sha256": "fba700b3da6f76c995d56dbdffef3db3b55258807d273589823af1595485f358"
+      },
+      "new_inner_authorization": {
+        "file": "outputs/1012-status-C8404-20261103-run001/inner/authorization.json",
+        "bytes": 42094,
+        "sha256": "d4a1e02c893ab4e760f2dc9a647b4f56bf7959876f589e0c79f015b24ffdc8ff"
+      },
+      "new_inner_request": {
+        "file": "outputs/1012-status-C8404-20261103-run001/inner/request.json",
+        "bytes": 48035,
+        "sha256": "93bebcc7191d3d1a71f4910c91c544d4be02ceade75b0a89133b707c19d6af83"
+      },
+      "old_baseline_scenario": {
+        "file": "outputs/1012-c-8404-CP-20261103-run001/scenario.json",
+        "bytes": 14011,
+        "sha256": "b747af5f0e8f67bf60731af861a2d788a75ac11c0d6ff2140612932ef9a1a305"
+      },
+      "old_baseline_request": {
+        "file": "outputs/1012-c-8404-CP-20261103-run001/request.json",
+        "bytes": 48026,
+        "sha256": "fd09b9e61e2bc62d49b17cfb86c0c8dd935301e2f5dbf2d7c90718650623c90a"
+      },
+      "old_consumed_auth_used_for_execution": false,
+      "full_request_equal_except_new_scenario_locator": true,
+      "outer_source_pin_count": 262,
+      "hook_count": 28,
+      "offset_instruction_checks": 15,
+      "budgets": {
+        "wall_seconds": 600,
+        "microsteps": 20000,
+        "events": 200000,
+        "checkpoint_replays": 1
+      },
+      "maximum_new_native_ends": 2,
+      "one_use_marker_exists_at_readiness": false,
+      "native_output_exists_at_readiness": false
+    }
+  ],
+  "source_validation": {
+    "complete_original_function_members": 18,
+    "exact_text_originals": 23,
+    "instruction_checked_static_hooks": 28,
+    "additional_offset_instruction_checks": 15,
+    "full_tick_and_getAffliction_sources": true
+  },
+  "pure_test_epochs": [
+    {
+      "epoch": 1,
+      "count": 19,
+      "passed": 18,
+      "failed": 1,
+      "sources": [
+        {
+          "file": "outputs/wednesday-status-development-epochs-20261103/tool001.py",
+          "bytes": 34747,
+          "sha256": "45ec0d27616a735b1f5ed1103a88c21d015dd1ba32d6599b21e7530291f04904"
+        },
+        {
+          "file": "outputs/wednesday-status-development-epochs-20261103/tests001.py",
+          "bytes": 18920,
+          "sha256": "6fc24029a8c973c687c145561f886b58365f7e2c71dd2c8ae5261164f5471d56"
+        }
+      ],
+      "failure_summary": {
+        "file": "outputs/wednesday-status-development-epochs-20261103/failure001.json",
+        "bytes": 333,
+        "sha256": "0f3a5cafc1b9cb16b9ed6ec21f3fe83ef05733c97ecba3006e3ce274dadd6953"
+      },
+      "full_stdout_saved": false,
+      "correction": "原 rotation 純組合會經 native_boss parser 載入 native_oracle 定義；不能宣稱 module 未匯入。改以 ELF read 與 VM/battle constructor guard 直接檢查。"
+    },
+    {
+      "epoch": 2,
+      "count": 20,
+      "passed": 20,
+      "failed": 0,
+      "log": {
+        "file": "outputs/wednesday-status-development-epochs-20261103/tests002.log",
+        "bytes": 3499,
+        "sha256": "6f5aec6cb12ad02af3d17c832b65e87d2d23600fd0b90e319304937e3eddb302"
+      }
+    },
+    {
+      "epoch": 3,
+      "count": 21,
+      "passed": 21,
+      "failed": 0,
+      "seconds": 34.747,
+      "log": {
+        "file": "outputs/wednesday-status-development-epochs-20261103/tests003.log",
+        "bytes": 3678,
+        "sha256": "066ffa82955aa6722ed51ed4ef742f2422d7334281d56186a5219b7cc4fa547e"
+      },
+      "command": "python -m unittest discover -s tests -p test_wednesday_status_trace.py -v",
+      "final_subjects_are_preregistered": true
+    }
+  ],
+  "checks": [
+    "both fixed case checks; original input equality except new locator; new independent inner + outer exact authorization",
+    "mutation of outer hook/auth, replacement with consumed inner, unsealed permit and in-memory change rejected",
+    "exclusive consumed marker rejects before native; zero ELF reads and no VM/battle constructor in guarded preparation",
+    "fake oracle: null/freed/short/unknown, type/owner mismatch, no guest writes or original identities/events",
+    "nested/tail and host-sentinel frame returns; missing frame rejected; reset yields equal complete second fake pass",
+    "fake heal and P53 candidate/count/stack bounds; original journal forwarding bytes; failure raw is saved",
+    "all saved compressed/decompressed raw bytes checked; semantic mismatches and serialized numeric map keys handled"
+  ],
+  "unexecuted_acceptance": [
+    "two original normal battles with four new ends",
+    "actual return-hook coverage and lifetime events",
+    "all new/old original and sidecar byte equality",
+    "actual server equivalence/score"
+  ],
+  "new_native_runs": 0,
+  "new_ELF_reads": 0,
+  "new_VM": 0,
+  "new_live_actions": 0,
+  "next_gate": "root independently reviews code, frozen pins and tests before choosing whether to execute each new plan"
+}

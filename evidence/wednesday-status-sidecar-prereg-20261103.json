@@ -1,0 +1,87 @@
+{
+  "kind": "wednesday_status_sidecar_preregistration_v1",
+  "date": "2026-11-03",
+  "phase": "source_and_pure_readiness_before_any_new_native_run",
+  "platform": "Google 國際 Android 0.43.3／102；runtime-cache-google-20261031",
+  "case_ids": [
+    "1002-A8412",
+    "1012-C8404"
+  ],
+  "selection": "根據先前已完成的週三原裝 A 早場高例與 C 晚場低例事後選定；兩場均不是新的 holdout seed。",
+  "subject_pins": [
+    {
+      "file": "tools/wednesday_status_trace.py",
+      "bytes": 38622,
+      "sha256": "6f54aefb298da7a5110d2c887f737cafa4efe677d93f8d7575c5632744d2fa8d"
+    },
+    {
+      "file": "evidence/wednesday-status-sidecar-source-20261103.json",
+      "bytes": 190802,
+      "sha256": "ee372276e5f35de57659becbfb716d0a320bda7bf3808b27346a5f8d72c0953d"
+    },
+    {
+      "file": "tests/test_wednesday_status_trace.py",
+      "bytes": 21621,
+      "sha256": "5a90077df8d95bcf1aada3a9ab14aae5967571a86bdf98cd1cdf3d78d09853e9"
+    },
+    {
+      "file": "docs/wednesday-status-sidecar-20261103.md",
+      "bytes": 4940,
+      "sha256": "3c22705d3640da533fdc041f9956ffa93fa0caef4de79f5e9a798b1dd3a97041"
+    }
+  ],
+  "normal_route_only": true,
+  "maximum_native_ends_per_case": 2,
+  "native_main_ends_per_case": 1,
+  "complete_cold_CP_ends_per_case": 1,
+  "new_live_actions": 0,
+  "no_retry": true,
+  "frozen_runtime_observer_hyp_verify_modified": false,
+  "fields": {
+    "slot_formula": "BattleCard+0x108+8*type",
+    "Wound6": "Card+0x138",
+    "Curse7": "Card+0x140",
+    "value": "object+8 signed32",
+    "object_type": "object+0xc signed32",
+    "recipient": "object+0x18 pointer",
+    "missing": "null slot, freed card, unknown allocation, insufficient range and freed status object remain distinct"
+  },
+  "capture_contract": [
+    "每條具名入口保存 raw X0..X8、LR、SP；返回以動態 (LR,entrySP) 配對，僅讀原始事件所需欄位。",
+    "原完整 projection stage 每一個 microstep 包含 0，讀全體原 by_pointer 以及實際傳入觀測方法的卡；不新增原 identity。",
+    "begin/receive/remove/leave/reset/cleanup、Wound/Curse exec、receiveHeal 與 P202/P53 實際 gate 一律保留前後與原生暫存器。",
+    "P53 僅取實際已選 candidate node+0x10、SP+0x30 count 及刪除分支；不遍歷墓地、不再呼選取器。",
+    "原 Gate 的兩 passes 合計預算不重置。sidecar 每 pass 預算 100000 events、20001 snapshots、512 frames、1024 cards、16384 hook addresses。"
+  ],
+  "questions_and_falsifiers": [
+    {
+      "question": "張郃 UI7 對原朵思提出 Curse7/value1 後，實際槽中何時出現、保留或清除？",
+      "falsifier": "請求後槽仍 NULL／值不同，或之後由 remove/leave/reset 清除；只按實際 trace 分別記錄，不能以請求推落地。"
+    },
+    {
+      "question": "傷口值能否解釋原朵思仍實際獲治療？",
+      "falsifier": "將每個 receiveHeal 的 request、HP/上限、原生中間值與當時 Wound 槽對讀；無法由來源與該次讀值解釋時保留矛盾，不假設永久100%封回。"
+    },
+    {
+      "question": "P202 自復活或 P53 復活墓地卡時，Curse 是實際阻擋條件嗎？",
+      "falsifier": "只有抵達相應原 gate 才能判斷：P202 getter>0 預期不達後續 RNG 前；P53 已選 candidate getter>=1 預期走刪除，無重選。未達 gate、未選到原朵思或其他 case 不視為阻擋成功。"
+    },
+    {
+      "question": "Wound/Curse 的 no-effect cleanup 是否在選定戰鬥遞減或移除？",
+      "falsifier": "原兩 virtual exec 回0、cleanup只在 bit0=1 刪除。若前後槽值變動，須查相同窗內其他 remove/leave/reset 或回寫，不能單憑 UI 回合數推時長。"
+    }
+  ],
+  "success_conditions": [
+    "新內層 normal scenario/request/permit：除新 scenario_file locator 外，request 全部欄位必與指定原件相同；舊已消耗 plan/auth 只列來源。",
+    "外層獨立精確 plan/auth 固定新 hooks、完整 18 原函數、tick/getAffliction 及來源規格。專用輸出與獨佔 one-use 標記。",
+    "每個 case 完成 1 main+1 full cold CP；每份 trace 的 snapshots 正好對應原 full_views 0..terminal，無未閉 frame、無被當作0的不明欄位。",
+    "四份原 raw（新 main/CP、舊 main/CP）壓縮與解壓全部 bytes 相同；新兩份 sidecar 壓縮與解壓全部 bytes 相同；保存檔案與完整語義另核。",
+    "任一失敗保留原／sidecar 完整或部分 raw 及原因，不寫 success、不重試。"
+  ],
+  "excluded": [
+    "不以原案例選新隊、不增加獨立seed。",
+    "不修改 frozen runtime/Observer/hyp_verify、不 monkeypatch、不執行 guest getter、不增加原事件／identity。",
+    "不聲稱所有技能、正式敵方輸入、實服積分或 A–H 驗收提升。"
+  ],
+  "new_native_runs_at_preregistration": 0
+}
