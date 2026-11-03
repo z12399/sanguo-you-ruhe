@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-11-03：邪張遼七卡低尾與中位診斷
+
+[第一階段計畫](guild-boss1101-hypotheses-20261103.md)分開舊五卡258.9萬與七卡475.8萬；[診斷結果](guild-boss1101-diagnostic-result-20261103.md)及[獨立窄審](../evidence/guild-boss1101-diagnostic-independent-review-20261103.json)核兩條正常main／完整coldCP：1046甄姬被友方鏡像P221分攤致死、引發六次噬魂，1056無己死且牆滿到UI40。原王38／251筆HP扣除及每回合曲線等於舊fast，李典／徐盛／魯肅兩條都未入場。極端選樣不增加獨立樣本；[第二階段四組](guild-boss1101-hypotheses-v2-20261103.md)只改陸遜推拿與首兩卡序，新增隊效益尚未接受。原prereg、後續執行宣告與結果時點分開，所有換裝只在離線副本。
+
 ## 2026-11-03：六類observer raw欄位配置邊界
 
 [來源診斷](../evidence/observer-raw-field-boundary-20261103.json)與[獨立全量重算](../evidence/observer-raw-field-boundary-review-20261103.json)核原factory、六constructor、共同尾段及兩份完整raw。P7／10／12／42／92／98都配置88bytes，而通用observer兩raw欄讀+136／+137；本次1398欄差異全部屬這六類，故不能作其active／executed旗標。原54670差異逐path／值重現、原raw與frozen程式不變；鄰接物件身分及其他類型仍未知。[可讀說明](native-observer-raw-fields-20261103.md)明列影響範圍，未新增native或提升接受數。

@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "kind": "guild1101_v2_root_seed_reservation_and_execution_receipt",
+  "recorded_at_utc": "2026-11-03T03:04:15Z",
+  "status": "root_reserved_seed_ranges_and_announced_screen_launch_results_not_read",
+  "preregistration_frozen": {
+    "file": "evidence/guild-boss1101-prereg-v2-20261103.json",
+    "bytes": 117541,
+    "sha256": "9d006b2115be8519e1be6fbc0259b1ead7e4378b0e1da3ccd66627e910f1def3"
+  },
+  "specification_frozen": {
+    "file": "outputs/1101-spec-v2-20261103.json",
+    "bytes": 561,
+    "sha256": "16c678901b375593e14e7d2c6ddcd40c687cad1571fe6309d1466d0f3606ff98"
+  },
+  "root_instruction": "9200–9215探索與9300–9331獨立驗證本輪尚未使用，現在由root保留給1101；root即以v2四隊跑9200首16帶，總2workers。",
+  "screen": {
+    "seeds": [
+      9200,
+      9201,
+      9202,
+      9203,
+      9204,
+      9205,
+      9206,
+      9207,
+      9208,
+      9209,
+      9210,
+      9211,
+      9212,
+      9213,
+      9214,
+      9215
+    ],
+    "workers": 2,
+    "lineup_names": [
+      "A-owned-seven",
+      "B-luxun-push5",
+      "C-zhenji-before-zhaoyun",
+      "D-order-and-push5"
+    ],
+    "status": "root_announced_launch"
+  },
+  "independent_holdout": {
+    "seeds": [
+      9300,
+      9301,
+      9302,
+      9303,
+      9304,
+      9305,
+      9306,
+      9307,
+      9308,
+      9309,
+      9310,
+      9311,
+      9312,
+      9313,
+      9314,
+      9315,
+      9316,
+      9317,
+      9318,
+      9319,
+      9320,
+      9321,
+      9322,
+      9323,
+      9324,
+      9325,
+      9326,
+      9327,
+      9328,
+      9329,
+      9330,
+      9331
+    ],
+    "lineups": "A與screen選出單一候選",
+    "status": "reserved_not_announced_as_launched"
+  },
+  "historical_failure_challenges": {
+    "seeds": [
+      1046,
+      1058
+    ],
+    "status": "planned_not_announced_as_launched",
+    "not_holdout": true
+  },
+  "composition_differences": {
+    "A-owned-seven": {
+      "cost": 132,
+      "order": [
+        13,
+        35,
+        43,
+        203,
+        154,
+        44,
+        45
+      ],
+      "Card14_differences_by_card_id": [],
+      "same_enemy_BP_clock_tape": true
+    },
+    "B-luxun-push5": {
+      "cost": 134,
+      "order": [
+        13,
+        35,
+        43,
+        203,
+        154,
+        44,
+        45
+      ],
+      "Card14_differences_by_card_id": [
+        {
+          "card_id": 43,
+          "fields": {
+            "inscription": [
+              2050,
+              2054
+            ]
+          }
+        }
+      ],
+      "same_enemy_BP_clock_tape": true
+    },
+    "C-zhenji-before-zhaoyun": {
+      "cost": 132,
+      "order": [
+        35,
+        13,
+        43,
+        203,
+        154,
+        44,
+        45
+      ],
+      "Card14_differences_by_card_id": [],
+      "same_enemy_BP_clock_tape": true
+    },
+    "D-order-and-push5": {
+      "cost": 134,
+      "order": [
+        35,
+        13,
+        43,
+        203,
+        154,
+        44,
+        45
+      ],
+      "Card14_differences_by_card_id": [
+        {
+          "card_id": 43,
+          "fields": {
+            "inscription": [
+              2050,
+              2054
+            ]
+          }
+        }
+      ],
+      "same_enemy_BP_clock_tape": true
+    }
+  },
+  "composition_differences_source": {
+    "file": "outputs/1101-v2-composition-diffs-20261103.json",
+    "bytes": 1247,
+    "sha256": "81f807ca5082aac0d796f55f068555092af92692e8e1e7e51d4a3413075f0333"
+  },
+  "no_edit_to_phase1_or_v2_preregistration": true,
+  "author_new_native_runs": 0,
+  "scope": "本收據記錄主程序保留種子與啟動宣告，不是完成或成功收據；結果另存。"
+}
