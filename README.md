@@ -49,7 +49,7 @@
 
 ## 使用入口
 
-新增[本輪研究查詢](docs/boss-research-query-20261103.md)：按目標或持有卡列完整配裝、明示養成差異、篩選／新種子及精確CP覆蓋；只需公開檔案與Python標準庫，不依賴本機原生原件。
+[本輪研究查詢 v2](docs/boss-research-query-v2-20261103.md)可按目標或持有卡列完整配裝、養成差異、篩選與保留種子，以及每個 seed 的重播來源。內含 30 個配置、67 筆階段記錄、23 條選定完整重播。可在只有公開資料與 Python 標準庫的環境執行。
 
 - [完整模型現況與A–H／14目標儀表](docs/full-game-model.md)。
 - [魔王CLI、1100與週六1015情境](docs/boss-rotation-offline.md)、[軍團1101入口](docs/guild-boss1101-cli.md)。
