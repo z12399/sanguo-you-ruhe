@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-11-03 週四保法正與減攻時序
+
+早場 9400 三案各一組完整 main／cold CP。保法正方案的恩怨實補 24,005，童淵新推拿實補 34,417；提前曹仁仍於 UI8 才減到鏡像。早晚各 16 帶，保法正方案均值及 P10 皆低於現有曹仁隊。根直接核三份原王 HP 曲線、治療接收值與同帶篩選。[結果](thursday-support-result-20261103.md) · [原件審核](../evidence/thursday-support-diagnostic-root-review-20261103.json) · [逐帶重算](../evidence/thursday-support-screen-result-20261103.json)
+
 ## 2026-11-03 週六城主的承傷與隊伍代價
 
 三個新城主輸入與三個原配控制各完成 main／完整 cold CP。44 次攔牆可回算牆傷率、城主折扣與佩戴者實際扣血。早于吉只攔一次；晚宋朝在舊低例延命、舊高例提早死亡。晚場新 16 帶城主均值 1,004,240、原配 1,374,388，5／16 帶較高，P10 也下降。依事前門檻停止城主方案。[診斷](saturday-city-diagnostic-result-20261103.md) · [新16帶](saturday-city-screen-result-20261103.md) · [根審](../evidence/saturday-city-root-review-20261103.json)
