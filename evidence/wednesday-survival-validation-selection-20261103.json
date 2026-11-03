@@ -1,0 +1,29 @@
+{
+  "kind": "wednesday_survival_holdout_replay_selection_before_complete_results",
+  "created_at_utc": "2026-11-03T07:08:25.633704+00:00",
+  "platform": "Google international Android 0.43.3/102; runtime-cache 2026-10-31",
+  "status_on_record": "Independent A/B validation10500..10531 has been started; no complete holdout summary existed or was consulted to select the rule.",
+  "screen": {
+    "file": "evidence/wednesday-survival-screen-result-20261103.json",
+    "bytes": 28764,
+    "sha256": "51a3341ef8fbb16a168bc7c91b365d23094dfaba43d388bbaa57fab48afcdc8c"
+  },
+  "validation_plan": {
+    "file": "outputs/1012-survival-validation-20261103-run001/plan.json",
+    "bytes": 41995,
+    "sha256": "f75197312d5787b14123dc15f1973246c3e2c49593079f1d2175fcba55e88be0"
+  },
+  "scenario": {
+    "file": "outputs/1012-survival-validation-20261103-run001/scenario.json",
+    "bytes": 13508,
+    "sha256": "303db17d3baf8339de33fd005a7d14dd1d246374edca74e46213d83255c4018f"
+  },
+  "selection": "On successful complete validation, take the seed whose B original-boss known cumulative damage is nearest to the standard median of all32 B rows. Equal absolute distance selects smaller integer seed. Freeze this B and same-seed A normal main and complete cold CP; completion does not require mean improvement.",
+  "readback": "Match curves, microsteps, original-target damage; read B YuJi max/currentHP, JiaXu birth, original ZhangHe curse target, chamber survivals/other role costs. Old sidecar states apply only to their own cases.",
+  "low_tail_addition": {
+    "accepted_at_utc": "2026-11-03T07:08:32.809145+00:00",
+    "prior_median_only_receipt_sha256": "2c8998ee66e56aeef89f95e7d82f1795d0a6fa15f5d550db7059373e03a76f18",
+    "selection": "Select the B row with the lowest primary-known original-boss damage across the same complete 32 B rows. Equal damage selects the smaller seed; request that B and same-seed A normal main/full cold CP. Deduplicate with the median case when the seed matches.",
+    "holdout_complete_summary_observed_before_addition": false
+  }
+}

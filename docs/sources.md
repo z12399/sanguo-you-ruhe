@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-11-03 週三晚場前排與治療
+
+早晚五組歷史重播後，只有晚場第二張于吉進新樣本。先開發各 16 帶，再用完全不同的 32 帶驗證。于吉勝田豐 21 條，平均多打 9,361，仍無一隊撐滿。中位例的張郃多留十二回合，最低例則被朵思反死。兩例均保留成對完整 main／cold CP 與原王曲線。[歷史診斷](wednesday-survival-diagnostic-result-20261103.md) · [新16帶](wednesday-survival-screen-result-20261103.md) · [新32帶與重播](wednesday-survival-validation-result-20261103.md)
+
 ## 2026-11-03 週二晚場豪氣擴大複驗
 
 四組同帶各 32 場。雙豪氣比現裝平均多 92,644，31／32 條提高；單顆于吉比太史慈平均多 56,851，27／32 條較高，取代初期八帶的單顆次序。中位代表 11614 的現裝／雙配置各有完整 main／cold CP，同帶兩名佩戴者各 9 次沉默、25 次封被動准入從允許變成豪氣拒絕。[最新配隊單](tuesday-evening-1011-20261103.md) · [完整結果](tuesday-evening-1011-holdout-result-20261103.md) · [獨立審核](../evidence/tuesday-evening-1011-holdout-independent-review-20261103.json)
