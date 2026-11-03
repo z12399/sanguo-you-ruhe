@@ -1,0 +1,4556 @@
+{
+ "kind": "1002_YuanShao_wall_heal_diagnostic_result",
+ "date": "2026-11-03",
+ "platform": "Google international Android 0.43.3 / 102; runtime-cache-google-20261031; owned 2026-11-01",
+ "new_full_cases": 3,
+ "previous_full_case": 1,
+ "independent_new_tapes": 0,
+ "gates": [
+  {
+   "seed": 8408,
+   "A_score": 45862,
+   "W_score": 38566,
+   "diff": -7296,
+   "A_terminal": 16,
+   "W_terminal": 17,
+   "positive_confirmed_repairs": 4,
+   "total_confirmed_gain": 5734,
+   "unresolved_exec": 0,
+   "criteria": {
+    "positive_repair": true,
+    "damage": false,
+    "survival": true,
+    "at_least_one_strict": true
+   },
+   "passed": false
+  },
+  {
+   "seed": 8412,
+   "A_score": 464764,
+   "W_score": 35350,
+   "diff": -429414,
+   "A_terminal": 26,
+   "W_terminal": 15,
+   "positive_confirmed_repairs": 6,
+   "total_confirmed_gain": 8747,
+   "unresolved_exec": 0,
+   "criteria": {
+    "positive_repair_after_UI15_inclusive": true,
+    "damage": false,
+    "survival": false
+   },
+   "passed": false
+  }
+ ],
+ "decision": "stop_this_variant_before_screen",
+ "cases": {
+  "A": {
+   "8408": {
+    "base": "outputs/1002-wallheal-a8408-CP-20261103-run001",
+    "kind": "A",
+    "seed": 8408,
+    "score": 45862,
+    "terminal_ui": 16,
+    "terminal_wall": 31823,
+    "terminal_zones": {
+     "deck": 0,
+     "hand": 0,
+     "field": 0,
+     "grave": 8
+    },
+    "total_raw_events": 4010,
+    "steps": 988,
+    "raw_equal": true,
+    "raw_sha256": "b9c0c4ec6c2996530b92b628b0983ae5d35e6e4fd3bd2b25644fcf0f1703ddf1",
+    "primary": "guest-card-0009",
+    "yuan": "guest-card-0001",
+    "terminal_yuan": {
+     "hp": -325,
+     "max_hp": 7100,
+     "state": 3,
+     "attack_stored": 2200,
+     "attack_total": 2200
+    },
+    "first_yuan_grave": {
+     "event": 3979,
+     "step": 970,
+     "ui": 16,
+     "who": "guest-card-0001",
+     "card": 30,
+     "to": [
+      {
+       "side": "down",
+       "zone": "grave",
+       "slot": 7
+      }
+     ]
+    },
+    "first_ally_exit": {
+     "event": 1352,
+     "step": 326,
+     "ui": 8,
+     "who": "guest-card-0002",
+     "card": 74,
+     "to": [
+      {
+       "side": "down",
+       "zone": "grave",
+       "slot": 0
+      }
+     ]
+    },
+    "pending_P343_at_terminal": [],
+    "repairs_confirmed": 0,
+    "repairs_after_UI15_inclusive": 0,
+    "summed_confirmed_wall_restored": 0,
+    "normal": [
+     {
+      "event": 494,
+      "step": 164,
+      "ui": 7,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 0,
+      "returned": 0,
+      "ret_event": 498
+     },
+     {
+      "event": 945,
+      "step": 257,
+      "ui": 8,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 2442,
+      "returned": 2442,
+      "ret_event": 949
+     },
+     {
+      "event": 1512,
+      "step": 366,
+      "ui": 9,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 2794,
+      "returned": 2794,
+      "ret_event": 1516
+     },
+     {
+      "event": 1797,
+      "step": 445,
+      "ui": 10,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 2794,
+      "returned": 2794,
+      "ret_event": 1801
+     },
+     {
+      "event": 2205,
+      "step": 541,
+      "ui": 11,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 2794,
+      "returned": 2794,
+      "ret_event": 2209
+     },
+     {
+      "event": 2841,
+      "step": 666,
+      "ui": 12,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 2794,
+      "returned": 2794,
+      "ret_event": 2845
+     },
+     {
+      "event": 3180,
+      "step": 747,
+      "ui": 13,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 3784,
+      "returned": 3784,
+      "ret_event": 3184
+     },
+     {
+      "event": 3425,
+      "step": 811,
+      "ui": 14,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 3784,
+      "returned": 3784,
+      "ret_event": 3429
+     },
+     {
+      "event": 3625,
+      "step": 871,
+      "ui": 15,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 3784,
+      "returned": 3784,
+      "ret_event": 3629
+     },
+     {
+      "event": 3825,
+      "step": 931,
+      "ui": 16,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 4840,
+      "returned": 4840,
+      "ret_event": 3829
+     }
+    ],
+    "repairs": [],
+    "walls": [
+     {
+      "event": 440,
+      "step": 151,
+      "ui": 6,
+      "request": 1045,
+      "before": 45000,
+      "after": 43955
+     },
+     {
+      "event": 1769,
+      "step": 434,
+      "ui": 9,
+      "request": 972,
+      "before": 43955,
+      "after": 43761
+     },
+     {
+      "event": 3122,
+      "step": 729,
+      "ui": 12,
+      "request": 1812,
+      "before": 43761,
+      "after": 41949
+     },
+     {
+      "event": 3154,
+      "step": 736,
+      "ui": 12,
+      "request": 1,
+      "before": 41949,
+      "after": 41948
+     },
+     {
+      "event": 3347,
+      "step": 788,
+      "ui": 13,
+      "request": 940,
+      "before": 41948,
+      "after": 41008
+     },
+     {
+      "event": 3367,
+      "step": 793,
+      "ui": 13,
+      "request": 1995,
+      "before": 41008,
+      "after": 39013
+     },
+     {
+      "event": 3399,
+      "step": 800,
+      "ui": 13,
+      "request": 1,
+      "before": 39013,
+      "after": 39012
+     },
+     {
+      "event": 3557,
+      "step": 847,
+      "ui": 14,
+      "request": 2115,
+      "before": 39012,
+      "after": 36897
+     },
+     {
+      "event": 3590,
+      "step": 854,
+      "ui": 14,
+      "request": 284,
+      "before": 36897,
+      "after": 36613
+     },
+     {
+      "event": 3599,
+      "step": 859,
+      "ui": 14,
+      "request": 1000,
+      "before": 36613,
+      "after": 35613
+     },
+     {
+      "event": 3776,
+      "step": 910,
+      "ui": 15,
+      "request": 284,
+      "before": 35613,
+      "after": 35329
+     },
+     {
+      "event": 3785,
+      "step": 915,
+      "ui": 15,
+      "request": 1300,
+      "before": 35329,
+      "after": 34029
+     },
+     {
+      "event": 3794,
+      "step": 919,
+      "ui": 15,
+      "request": 320,
+      "before": 34029,
+      "after": 33709
+     },
+     {
+      "event": 3799,
+      "step": 920,
+      "ui": 15,
+      "request": 1,
+      "before": 33709,
+      "after": 33708
+     },
+     {
+      "event": 3982,
+      "step": 974,
+      "ui": 16,
+      "request": 284,
+      "before": 33708,
+      "after": 33424
+     },
+     {
+      "event": 3991,
+      "step": 979,
+      "ui": 16,
+      "request": 1600,
+      "before": 33424,
+      "after": 31824
+     },
+     {
+      "event": 4005,
+      "step": 985,
+      "ui": 16,
+      "request": 1,
+      "before": 31824,
+      "after": 31823
+     }
+    ],
+    "flowers": [],
+    "exits": [
+     {
+      "event": 1352,
+      "step": 326,
+      "ui": 8,
+      "who": "guest-card-0002",
+      "card": 74,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 0
+       }
+      ]
+     },
+     {
+      "event": 1440,
+      "step": 339,
+      "ui": 8,
+      "who": "guest-card-0003",
+      "card": 80,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 1
+       }
+      ]
+     },
+     {
+      "event": 2155,
+      "step": 519,
+      "ui": 10,
+      "who": "guest-card-0005",
+      "card": 49,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 2
+       }
+      ]
+     },
+     {
+      "event": 2796,
+      "step": 648,
+      "ui": 11,
+      "who": "guest-card-0004",
+      "card": 4,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 3
+       }
+      ]
+     },
+     {
+      "event": 2809,
+      "step": 650,
+      "ui": 11,
+      "who": "guest-card-0008",
+      "card": 24,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 4
+       }
+      ]
+     },
+     {
+      "event": 3036,
+      "step": 707,
+      "ui": 12,
+      "who": "guest-card-0006",
+      "card": 73,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 5
+       }
+      ]
+     },
+     {
+      "event": 3949,
+      "step": 963,
+      "ui": 16,
+      "who": "guest-card-0007",
+      "card": 10,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 6
+       }
+      ]
+     },
+     {
+      "event": 3979,
+      "step": 970,
+      "ui": 16,
+      "who": "guest-card-0001",
+      "card": 30,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 7
+       }
+      ]
+     }
+    ],
+    "yuan_hp_zero": [
+     {
+      "event": 3973,
+      "step": 970,
+      "ui": 16,
+      "hp_before": 887,
+      "hp_after": -325,
+      "base": 3972,
+      "base_request": 1212,
+      "return_event": 3976,
+      "after_base": -325,
+      "direct_skill": 140,
+      "normal_attacker": null,
+      "normal_attacker_card": null,
+      "skill_context": [
+       {
+        "sid": 140,
+        "instance": "guest-card-0017",
+        "card": 10,
+        "side": "up",
+        "conjure_source": "guest-card-0009"
+       }
+      ]
+     }
+    ],
+    "rng_cursor_after_UI": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 1,
+     "5": 16,
+     "6": 49,
+     "7": 109,
+     "8": 168,
+     "9": 192
+    },
+    "original_Yuan_UI4_cannon_rng": [
+     [
+      77,
+      37,
+      0,
+      1
+     ]
+    ],
+    "primary_curve": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     640,
+     3722,
+     7636,
+     11593,
+     18686,
+     26743,
+     31690,
+     35794,
+     40702,
+     45862
+    ],
+    "primary_returns": [
+     [
+      487,
+      163,
+      7,
+      320,
+      [
+       488
+      ],
+      489,
+      1002
+     ],
+     [
+      495,
+      164,
+      7,
+      0,
+      [
+       496
+      ],
+      497,
+      null
+     ],
+     [
+      661,
+      187,
+      7,
+      320,
+      [
+       662
+      ],
+      663,
+      1002
+     ],
+     [
+      938,
+      256,
+      8,
+      320,
+      [
+       939
+      ],
+      940,
+      1002
+     ],
+     [
+      946,
+      257,
+      8,
+      2442,
+      [
+       947
+      ],
+      948,
+      null
+     ],
+     [
+      1137,
+      282,
+      8,
+      320,
+      [
+       1138
+      ],
+      1139,
+      1002
+     ],
+     [
+      1505,
+      365,
+      9,
+      320,
+      [
+       1506
+      ],
+      1507,
+      1002
+     ],
+     [
+      1513,
+      366,
+      9,
+      2794,
+      [
+       1514
+      ],
+      1515,
+      null
+     ],
+     [
+      1728,
+      417,
+      9,
+      800,
+      [
+       1729
+      ],
+      1730,
+      null
+     ],
+     [
+      1790,
+      444,
+      10,
+      320,
+      [
+       1791
+      ],
+      1792,
+      1002
+     ],
+     [
+      1798,
+      445,
+      10,
+      2794,
+      [
+       1799
+      ],
+      1800,
+      null
+     ],
+     [
+      2017,
+      485,
+      10,
+      843,
+      [
+       2018
+      ],
+      2019,
+      null
+     ],
+     [
+      2198,
+      540,
+      11,
+      320,
+      [
+       2199
+      ],
+      2200,
+      1002
+     ],
+     [
+      2206,
+      541,
+      11,
+      2794,
+      [
+       2207
+      ],
+      2208,
+      null
+     ],
+     [
+      2348,
+      565,
+      11,
+      816,
+      [
+       2349
+      ],
+      2350,
+      null
+     ],
+     [
+      2408,
+      574,
+      11,
+      720,
+      [
+       2409
+      ],
+      2410,
+      1002
+     ],
+     [
+      2418,
+      576,
+      11,
+      843,
+      [
+       2419
+      ],
+      2420,
+      null
+     ],
+     [
+      2663,
+      623,
+      11,
+      800,
+      [
+       2664
+      ],
+      2665,
+      null
+     ],
+     [
+      2668,
+      624,
+      11,
+      800,
+      [
+       2669
+      ],
+      2670,
+      null
+     ],
+     [
+      2834,
+      665,
+      12,
+      320,
+      [
+       2835
+      ],
+      2836,
+      1002
+     ],
+     [
+      2842,
+      666,
+      12,
+      2794,
+      [
+       2843
+      ],
+      2844,
+      null
+     ],
+     [
+      2929,
+      679,
+      12,
+      843,
+      [
+       2930
+      ],
+      2931,
+      null
+     ],
+     [
+      2997,
+      700,
+      12,
+      800,
+      [
+       2998
+      ],
+      2999,
+      null
+     ],
+     [
+      3002,
+      701,
+      12,
+      800,
+      [
+       3003
+      ],
+      3004,
+      null
+     ],
+     [
+      3066,
+      714,
+      12,
+      2500,
+      [
+       3067
+      ],
+      3068,
+      1002
+     ],
+     [
+      3173,
+      746,
+      13,
+      320,
+      [
+       3174
+      ],
+      3175,
+      1002
+     ],
+     [
+      3181,
+      747,
+      13,
+      3784,
+      [
+       3182
+      ],
+      3183,
+      null
+     ],
+     [
+      3199,
+      751,
+      13,
+      843,
+      [
+       3200
+      ],
+      3201,
+      null
+     ],
+     [
+      3418,
+      810,
+      14,
+      320,
+      [
+       3419
+      ],
+      3420,
+      1002
+     ],
+     [
+      3426,
+      811,
+      14,
+      3784,
+      [
+       3427
+      ],
+      3428,
+      null
+     ],
+     [
+      3618,
+      870,
+      15,
+      320,
+      [
+       3619
+      ],
+      3620,
+      1002
+     ],
+     [
+      3626,
+      871,
+      15,
+      3784,
+      [
+       3627
+      ],
+      3628,
+      null
+     ],
+     [
+      3644,
+      875,
+      15,
+      804,
+      [
+       3645
+      ],
+      3646,
+      null
+     ],
+     [
+      3818,
+      930,
+      16,
+      320,
+      [
+       3819
+      ],
+      3820,
+      1002
+     ],
+     [
+      3826,
+      931,
+      16,
+      4840,
+      [
+       3827
+      ],
+      3828,
+      null
+     ]
+    ],
+    "pins": [
+     {
+      "file": "outputs/1002-wallheal-a8408-CP-20261103-run001/request.json",
+      "bytes": 48496,
+      "sha256": "5beff12beb88266bbb44876abd9dac184e618bdbd17363b516a433666793b8fe"
+     },
+     {
+      "file": "outputs/1002-wallheal-a8408-CP-20261103-run001/summary.json",
+      "bytes": 22722,
+      "sha256": "1c6657b9108e3b214e535374383e387c3e18997e6d15b035e810067c5482daa2"
+     },
+     {
+      "file": "outputs/1002-wallheal-a8408-CP-20261103-run001/native/main.raw.json.gz",
+      "bytes": 1585425,
+      "sha256": "1a0c92ce12d9618f4edcde2a33797ceb6900ebf62ff89eccba08dc913e39bc9f"
+     },
+     {
+      "file": "outputs/1002-wallheal-a8408-CP-20261103-run001/native/CP.raw.json.gz",
+      "bytes": 1585425,
+      "sha256": "1a0c92ce12d9618f4edcde2a33797ceb6900ebf62ff89eccba08dc913e39bc9f"
+     },
+     {
+      "file": "outputs/1002-wallheal-a8408-CP-20261103-run001/native/metrics.public.json",
+      "bytes": 1094515,
+      "sha256": "27b72798f6c0322d910be7a9b6cecec87db025778d9422fc640c9a91a34595d1"
+     },
+     {
+      "file": "outputs/1002-wallheal-a8408-CP-20261103-run001/native/result.public.json",
+      "bytes": 852,
+      "sha256": "9fcc05b908614fb6fe9d06104c76f1998fd8b66895b046939c13b7f5531786a4"
+     }
+    ],
+    "primary_return_fields": [
+     "base_event",
+     "step",
+     "UI",
+     "amount",
+     "store_event_ids",
+     "return_event",
+     "direct_skill"
+    ]
+   },
+   "8412": {
+    "base": "outputs/1002-a-8412-CP-20261103-run001",
+    "kind": "A",
+    "seed": 8412,
+    "score": 464764,
+    "terminal_ui": 26,
+    "terminal_wall": 0,
+    "terminal_zones": {
+     "deck": 0,
+     "hand": 0,
+     "field": 1,
+     "grave": 7
+    },
+    "total_raw_events": 4983,
+    "steps": 1448,
+    "raw_equal": true,
+    "raw_sha256": "84f2b7ec17f15c3d2e968d3ffd560c41961d52228a0a25ec5f7bf26138af7ca3",
+    "primary": "guest-card-0009",
+    "yuan": "guest-card-0001",
+    "terminal_yuan": {
+     "hp": 1898,
+     "max_hp": 7100,
+     "state": 2,
+     "attack_stored": 66844,
+     "attack_total": 66844
+    },
+    "first_yuan_grave": null,
+    "first_ally_exit": {
+     "event": 998,
+     "step": 264,
+     "ui": 8,
+     "who": "guest-card-0002",
+     "card": 74,
+     "to": [
+      {
+       "side": "down",
+       "zone": "grave",
+       "slot": 0
+      }
+     ]
+    },
+    "pending_P343_at_terminal": [],
+    "repairs_confirmed": 0,
+    "repairs_after_UI15_inclusive": 0,
+    "summed_confirmed_wall_restored": 0,
+    "normal": [
+     {
+      "event": 488,
+      "step": 164,
+      "ui": 7,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 0,
+      "returned": 0,
+      "ret_event": 492
+     },
+     {
+      "event": 959,
+      "step": 258,
+      "ui": 8,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 2442,
+      "returned": 2442,
+      "ret_event": 963
+     },
+     {
+      "event": 1466,
+      "step": 360,
+      "ui": 9,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 2266,
+      "returned": 2266,
+      "ret_event": 1470
+     },
+     {
+      "event": 1816,
+      "step": 443,
+      "ui": 10,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 2090,
+      "returned": 2090,
+      "ret_event": 1820
+     },
+     {
+      "event": 2132,
+      "step": 524,
+      "ui": 11,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 2090,
+      "returned": 2090,
+      "ret_event": 2136
+     },
+     {
+      "event": 2713,
+      "step": 643,
+      "ui": 12,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 3308,
+      "returned": 3308,
+      "ret_event": 2717
+     },
+     {
+      "event": 3097,
+      "step": 742,
+      "ui": 13,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 3308,
+      "returned": 3308,
+      "ret_event": 3101
+     },
+     {
+      "event": 3464,
+      "step": 835,
+      "ui": 14,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 4298,
+      "returned": 4298,
+      "ret_event": 3468
+     },
+     {
+      "event": 3734,
+      "step": 910,
+      "ui": 15,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 4298,
+      "returned": 4298,
+      "ret_event": 3738
+     },
+     {
+      "event": 3839,
+      "step": 956,
+      "ui": 16,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 5288,
+      "returned": 5288,
+      "ret_event": 3843
+     },
+     {
+      "event": 3944,
+      "step": 1003,
+      "ui": 17,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 6278,
+      "returned": 6278,
+      "ret_event": 3948
+     },
+     {
+      "event": 4049,
+      "step": 1050,
+      "ui": 18,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 7268,
+      "returned": 7268,
+      "ret_event": 4053
+     },
+     {
+      "event": 4155,
+      "step": 1096,
+      "ui": 19,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 7268,
+      "returned": 7268,
+      "ret_event": 4159
+     },
+     {
+      "event": 4261,
+      "step": 1143,
+      "ui": 20,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 7268,
+      "returned": 7268,
+      "ret_event": 4265
+     },
+     {
+      "event": 4366,
+      "step": 1190,
+      "ui": 21,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 8258,
+      "returned": 8258,
+      "ret_event": 4370
+     },
+     {
+      "event": 4479,
+      "step": 1237,
+      "ui": 22,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 29642,
+      "returned": 29642,
+      "ret_event": 4483
+     },
+     {
+      "event": 4593,
+      "step": 1285,
+      "ui": 23,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 50868,
+      "returned": 50868,
+      "ret_event": 4597
+     },
+     {
+      "event": 4706,
+      "step": 1333,
+      "ui": 24,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 73915,
+      "returned": 73915,
+      "ret_event": 4710
+     },
+     {
+      "event": 4819,
+      "step": 1380,
+      "ui": 25,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 97794,
+      "returned": 97794,
+      "ret_event": 4823
+     },
+     {
+      "event": 4932,
+      "step": 1428,
+      "ui": 26,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 122504,
+      "returned": 122504,
+      "ret_event": 4936
+     }
+    ],
+    "repairs": [],
+    "walls": [
+     {
+      "event": 434,
+      "step": 151,
+      "ui": 6,
+      "request": 1045,
+      "before": 45000,
+      "after": 43955
+     },
+     {
+      "event": 1427,
+      "step": 345,
+      "ui": 8,
+      "request": 545,
+      "before": 43955,
+      "after": 43410
+     },
+     {
+      "event": 1788,
+      "step": 432,
+      "ui": 9,
+      "request": 545,
+      "before": 43410,
+      "after": 43301
+     },
+     {
+      "event": 2105,
+      "step": 513,
+      "ui": 10,
+      "request": 972,
+      "before": 43301,
+      "after": 43107
+     },
+     {
+      "event": 3071,
+      "step": 731,
+      "ui": 12,
+      "request": 1000,
+      "before": 43107,
+      "after": 42907
+     },
+     {
+      "event": 3438,
+      "step": 824,
+      "ui": 13,
+      "request": 1,
+      "before": 42907,
+      "after": 42906
+     },
+     {
+      "event": 3699,
+      "step": 894,
+      "ui": 14,
+      "request": 1,
+      "before": 42906,
+      "after": 42905
+     },
+     {
+      "event": 3704,
+      "step": 897,
+      "ui": 14,
+      "request": 1,
+      "before": 42905,
+      "after": 42904
+     },
+     {
+      "event": 3771,
+      "step": 929,
+      "ui": 15,
+      "request": 2292,
+      "before": 42904,
+      "after": 40612
+     },
+     {
+      "event": 3780,
+      "step": 934,
+      "ui": 15,
+      "request": 1600,
+      "before": 40612,
+      "after": 39012
+     },
+     {
+      "event": 3804,
+      "step": 941,
+      "ui": 15,
+      "request": 1,
+      "before": 39012,
+      "after": 39011
+     },
+     {
+      "event": 3809,
+      "step": 944,
+      "ui": 15,
+      "request": 1,
+      "before": 39011,
+      "after": 39010
+     },
+     {
+      "event": 3876,
+      "step": 976,
+      "ui": 16,
+      "request": 2292,
+      "before": 39010,
+      "after": 36718
+     },
+     {
+      "event": 3885,
+      "step": 981,
+      "ui": 16,
+      "request": 1600,
+      "before": 36718,
+      "after": 35118
+     },
+     {
+      "event": 3909,
+      "step": 988,
+      "ui": 16,
+      "request": 1,
+      "before": 35118,
+      "after": 35117
+     },
+     {
+      "event": 3914,
+      "step": 991,
+      "ui": 16,
+      "request": 1,
+      "before": 35117,
+      "after": 35116
+     },
+     {
+      "event": 3981,
+      "step": 1022,
+      "ui": 17,
+      "request": 2292,
+      "before": 35116,
+      "after": 32824
+     },
+     {
+      "event": 3990,
+      "step": 1027,
+      "ui": 17,
+      "request": 1600,
+      "before": 32824,
+      "after": 31224
+     },
+     {
+      "event": 4014,
+      "step": 1034,
+      "ui": 17,
+      "request": 1,
+      "before": 31224,
+      "after": 31223
+     },
+     {
+      "event": 4019,
+      "step": 1037,
+      "ui": 17,
+      "request": 1,
+      "before": 31223,
+      "after": 31222
+     },
+     {
+      "event": 4086,
+      "step": 1069,
+      "ui": 18,
+      "request": 2292,
+      "before": 31222,
+      "after": 28930
+     },
+     {
+      "event": 4095,
+      "step": 1074,
+      "ui": 18,
+      "request": 1600,
+      "before": 28930,
+      "after": 27330
+     },
+     {
+      "event": 4120,
+      "step": 1081,
+      "ui": 18,
+      "request": 1,
+      "before": 27330,
+      "after": 27329
+     },
+     {
+      "event": 4125,
+      "step": 1084,
+      "ui": 18,
+      "request": 1,
+      "before": 27329,
+      "after": 27328
+     },
+     {
+      "event": 4192,
+      "step": 1116,
+      "ui": 19,
+      "request": 2292,
+      "before": 27328,
+      "after": 25036
+     },
+     {
+      "event": 4201,
+      "step": 1121,
+      "ui": 19,
+      "request": 1600,
+      "before": 25036,
+      "after": 23436
+     },
+     {
+      "event": 4226,
+      "step": 1128,
+      "ui": 19,
+      "request": 1,
+      "before": 23436,
+      "after": 23435
+     },
+     {
+      "event": 4231,
+      "step": 1131,
+      "ui": 19,
+      "request": 1,
+      "before": 23435,
+      "after": 23434
+     },
+     {
+      "event": 4298,
+      "step": 1162,
+      "ui": 20,
+      "request": 2292,
+      "before": 23434,
+      "after": 21142
+     },
+     {
+      "event": 4307,
+      "step": 1167,
+      "ui": 20,
+      "request": 1600,
+      "before": 21142,
+      "after": 19542
+     },
+     {
+      "event": 4331,
+      "step": 1174,
+      "ui": 20,
+      "request": 1,
+      "before": 19542,
+      "after": 19541
+     },
+     {
+      "event": 4336,
+      "step": 1177,
+      "ui": 20,
+      "request": 1,
+      "before": 19541,
+      "after": 19540
+     },
+     {
+      "event": 4411,
+      "step": 1210,
+      "ui": 21,
+      "request": 2292,
+      "before": 19540,
+      "after": 17248
+     },
+     {
+      "event": 4420,
+      "step": 1215,
+      "ui": 21,
+      "request": 1600,
+      "before": 17248,
+      "after": 15648
+     },
+     {
+      "event": 4444,
+      "step": 1222,
+      "ui": 21,
+      "request": 1,
+      "before": 15648,
+      "after": 15647
+     },
+     {
+      "event": 4449,
+      "step": 1225,
+      "ui": 21,
+      "request": 1,
+      "before": 15647,
+      "after": 15646
+     },
+     {
+      "event": 4524,
+      "step": 1258,
+      "ui": 22,
+      "request": 2292,
+      "before": 15646,
+      "after": 13354
+     },
+     {
+      "event": 4533,
+      "step": 1263,
+      "ui": 22,
+      "request": 1600,
+      "before": 13354,
+      "after": 11754
+     },
+     {
+      "event": 4558,
+      "step": 1270,
+      "ui": 22,
+      "request": 1,
+      "before": 11754,
+      "after": 11753
+     },
+     {
+      "event": 4563,
+      "step": 1273,
+      "ui": 22,
+      "request": 1,
+      "before": 11753,
+      "after": 11752
+     },
+     {
+      "event": 4638,
+      "step": 1305,
+      "ui": 23,
+      "request": 2292,
+      "before": 11752,
+      "after": 9460
+     },
+     {
+      "event": 4647,
+      "step": 1310,
+      "ui": 23,
+      "request": 1600,
+      "before": 9460,
+      "after": 7860
+     },
+     {
+      "event": 4671,
+      "step": 1317,
+      "ui": 23,
+      "request": 1,
+      "before": 7860,
+      "after": 7859
+     },
+     {
+      "event": 4676,
+      "step": 1320,
+      "ui": 23,
+      "request": 1,
+      "before": 7859,
+      "after": 7858
+     },
+     {
+      "event": 4751,
+      "step": 1353,
+      "ui": 24,
+      "request": 2292,
+      "before": 7858,
+      "after": 5566
+     },
+     {
+      "event": 4760,
+      "step": 1358,
+      "ui": 24,
+      "request": 1600,
+      "before": 5566,
+      "after": 3966
+     },
+     {
+      "event": 4784,
+      "step": 1365,
+      "ui": 24,
+      "request": 1,
+      "before": 3966,
+      "after": 3965
+     },
+     {
+      "event": 4789,
+      "step": 1368,
+      "ui": 24,
+      "request": 1,
+      "before": 3965,
+      "after": 3964
+     },
+     {
+      "event": 4864,
+      "step": 1401,
+      "ui": 25,
+      "request": 2292,
+      "before": 3964,
+      "after": 1672
+     },
+     {
+      "event": 4873,
+      "step": 1406,
+      "ui": 25,
+      "request": 1600,
+      "before": 1672,
+      "after": 72
+     },
+     {
+      "event": 4897,
+      "step": 1413,
+      "ui": 25,
+      "request": 1,
+      "before": 72,
+      "after": 71
+     },
+     {
+      "event": 4902,
+      "step": 1416,
+      "ui": 25,
+      "request": 1,
+      "before": 71,
+      "after": 70
+     },
+     {
+      "event": 4977,
+      "step": 1448,
+      "ui": 26,
+      "request": 2292,
+      "before": 70,
+      "after": 0
+     }
+    ],
+    "flowers": [
+     {
+      "event": 4381,
+      "step": 1199,
+      "ui": 21,
+      "request": 15450,
+      "returned": false,
+      "triggers": [
+       4382
+      ],
+      "nearby_402_attackchange": [
+       [
+        4387,
+        1200,
+        9270,
+        9270
+       ]
+      ]
+     },
+     {
+      "event": 4494,
+      "step": 1247,
+      "ui": 22,
+      "request": 16080,
+      "returned": false,
+      "triggers": [
+       4495
+      ],
+      "nearby_402_attackchange": [
+       [
+        4500,
+        1248,
+        9648,
+        9648
+       ]
+      ]
+     },
+     {
+      "event": 4608,
+      "step": 1294,
+      "ui": 23,
+      "request": 16710,
+      "returned": false,
+      "triggers": [
+       4609
+      ],
+      "nearby_402_attackchange": [
+       [
+        4614,
+        1295,
+        10026,
+        10026
+       ]
+      ]
+     },
+     {
+      "event": 4721,
+      "step": 1342,
+      "ui": 24,
+      "request": 17340,
+      "returned": false,
+      "triggers": [
+       4722
+      ],
+      "nearby_402_attackchange": [
+       [
+        4727,
+        1343,
+        10404,
+        10404
+       ]
+      ]
+     },
+     {
+      "event": 4834,
+      "step": 1390,
+      "ui": 25,
+      "request": 17970,
+      "returned": false,
+      "triggers": [
+       4835
+      ],
+      "nearby_402_attackchange": [
+       [
+        4840,
+        1391,
+        10782,
+        10782
+       ]
+      ]
+     },
+     {
+      "event": 4947,
+      "step": 1437,
+      "ui": 26,
+      "request": 18600,
+      "returned": false,
+      "triggers": [
+       4948
+      ],
+      "nearby_402_attackchange": [
+       [
+        4953,
+        1438,
+        11160,
+        11160
+       ]
+      ]
+     }
+    ],
+    "exits": [
+     {
+      "event": 998,
+      "step": 264,
+      "ui": 8,
+      "who": "guest-card-0002",
+      "card": 74,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 0
+       }
+      ]
+     },
+     {
+      "event": 1355,
+      "step": 327,
+      "ui": 8,
+      "who": "guest-card-0003",
+      "card": 80,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 1
+       }
+      ]
+     },
+     {
+      "event": 1772,
+      "step": 421,
+      "ui": 9,
+      "who": "guest-card-0005",
+      "card": 49,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 2
+       }
+      ]
+     },
+     {
+      "event": 2972,
+      "step": 690,
+      "ui": 12,
+      "who": "guest-card-0008",
+      "card": 24,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 3
+       }
+      ]
+     },
+     {
+      "event": 3366,
+      "step": 805,
+      "ui": 13,
+      "who": "guest-card-0006",
+      "card": 73,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 4
+       }
+      ]
+     },
+     {
+      "event": 3658,
+      "step": 883,
+      "ui": 14,
+      "who": "guest-card-0007",
+      "card": 10,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 5
+       }
+      ]
+     },
+     {
+      "event": 3684,
+      "step": 888,
+      "ui": 14,
+      "who": "guest-card-0004",
+      "card": 4,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 6
+       }
+      ]
+     }
+    ],
+    "yuan_hp_zero": [],
+    "rng_cursor_after_UI": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 1,
+     "5": 16,
+     "6": 49,
+     "7": 110,
+     "8": 160,
+     "9": 188
+    },
+    "original_Yuan_UI4_cannon_rng": [
+     [
+      77,
+      37,
+      0,
+      1
+     ]
+    ],
+    "primary_curve": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1120,
+     5358,
+     8744,
+     11154,
+     17452,
+     25555,
+     33342,
+     40275,
+     44893,
+     50501,
+     57099,
+     64687,
+     72275,
+     79863,
+     88441,
+     118403,
+     169591,
+     243826,
+     341940,
+     464764
+    ],
+    "primary_returns": [
+     [
+      481,
+      163,
+      7,
+      320,
+      [
+       482
+      ],
+      483,
+      1002
+     ],
+     [
+      489,
+      164,
+      7,
+      0,
+      [
+       490
+      ],
+      491,
+      null
+     ],
+     [
+      550,
+      177,
+      7,
+      800,
+      [
+       551
+      ],
+      552,
+      null
+     ],
+     [
+      952,
+      257,
+      8,
+      320,
+      [
+       953
+      ],
+      954,
+      1002
+     ],
+     [
+      960,
+      258,
+      8,
+      2442,
+      [
+       961
+      ],
+      962,
+      null
+     ],
+     [
+      1041,
+      271,
+      8,
+      1156,
+      [
+       1042
+      ],
+      1043,
+      null
+     ],
+     [
+      1144,
+      282,
+      8,
+      320,
+      [
+       1145
+      ],
+      1146,
+      1002
+     ],
+     [
+      1459,
+      359,
+      9,
+      320,
+      [
+       1460
+      ],
+      1461,
+      1002
+     ],
+     [
+      1467,
+      360,
+      9,
+      2266,
+      [
+       1468
+      ],
+      1469,
+      null
+     ],
+     [
+      1685,
+      410,
+      9,
+      800,
+      [
+       1686
+      ],
+      1687,
+      null
+     ],
+     [
+      1809,
+      442,
+      10,
+      320,
+      [
+       1810
+      ],
+      1811,
+      1002
+     ],
+     [
+      1817,
+      443,
+      10,
+      2090,
+      [
+       1818
+      ],
+      1819,
+      null
+     ],
+     [
+      2125,
+      523,
+      11,
+      320,
+      [
+       2126
+      ],
+      2127,
+      1002
+     ],
+     [
+      2133,
+      524,
+      11,
+      2090,
+      [
+       2134
+      ],
+      2135,
+      null
+     ],
+     [
+      2266,
+      549,
+      11,
+      816,
+      [
+       2267
+      ],
+      2268,
+      null
+     ],
+     [
+      2349,
+      560,
+      11,
+      1472,
+      [
+       2350
+      ],
+      2351,
+      140
+     ],
+     [
+      2575,
+      605,
+      11,
+      800,
+      [
+       2576
+      ],
+      2577,
+      null
+     ],
+     [
+      2580,
+      606,
+      11,
+      800,
+      [
+       2581
+      ],
+      2582,
+      null
+     ],
+     [
+      2706,
+      642,
+      12,
+      64,
+      [
+       2707
+      ],
+      2708,
+      1002
+     ],
+     [
+      2714,
+      643,
+      12,
+      3308,
+      [
+       2715
+      ],
+      2716,
+      null
+     ],
+     [
+      2832,
+      667,
+      12,
+      816,
+      [
+       2833
+      ],
+      2834,
+      null
+     ],
+     [
+      2890,
+      676,
+      12,
+      843,
+      [
+       2891
+      ],
+      2892,
+      null
+     ],
+     [
+      2919,
+      679,
+      12,
+      1472,
+      [
+       2920
+      ],
+      2921,
+      140
+     ],
+     [
+      3016,
+      709,
+      12,
+      800,
+      [
+       3017
+      ],
+      3018,
+      null
+     ],
+     [
+      3021,
+      710,
+      12,
+      800,
+      [
+       3022
+      ],
+      3023,
+      null
+     ],
+     [
+      3090,
+      741,
+      13,
+      320,
+      [
+       3091
+      ],
+      3092,
+      1002
+     ],
+     [
+      3098,
+      742,
+      13,
+      3308,
+      [
+       3099
+      ],
+      3100,
+      null
+     ],
+     [
+      3192,
+      760,
+      13,
+      816,
+      [
+       3193
+      ],
+      3194,
+      null
+     ],
+     [
+      3239,
+      769,
+      13,
+      843,
+      [
+       3240
+      ],
+      3241,
+      null
+     ],
+     [
+      3386,
+      810,
+      13,
+      2500,
+      [
+       3387
+      ],
+      3388,
+      1002
+     ],
+     [
+      3457,
+      834,
+      14,
+      320,
+      [
+       3458
+      ],
+      3459,
+      1002
+     ],
+     [
+      3465,
+      835,
+      14,
+      4298,
+      [
+       3466
+      ],
+      3467,
+      null
+     ],
+     [
+      3523,
+      848,
+      14,
+      843,
+      [
+       3524
+      ],
+      3525,
+      null
+     ],
+     [
+      3566,
+      853,
+      14,
+      1472,
+      [
+       3567
+      ],
+      3568,
+      140
+     ],
+     [
+      3727,
+      909,
+      15,
+      320,
+      [
+       3728
+      ],
+      3729,
+      1002
+     ],
+     [
+      3735,
+      910,
+      15,
+      4298,
+      [
+       3736
+      ],
+      3737,
+      null
+     ],
+     [
+      3832,
+      955,
+      16,
+      320,
+      [
+       3833
+      ],
+      3834,
+      1002
+     ],
+     [
+      3840,
+      956,
+      16,
+      5288,
+      [
+       3841
+      ],
+      3842,
+      null
+     ],
+     [
+      3937,
+      1002,
+      17,
+      320,
+      [
+       3938
+      ],
+      3939,
+      1002
+     ],
+     [
+      3945,
+      1003,
+      17,
+      6278,
+      [
+       3946
+      ],
+      3947,
+      null
+     ],
+     [
+      4042,
+      1049,
+      18,
+      320,
+      [
+       4043
+      ],
+      4044,
+      1002
+     ],
+     [
+      4050,
+      1050,
+      18,
+      7268,
+      [
+       4051
+      ],
+      4052,
+      null
+     ],
+     [
+      4148,
+      1095,
+      19,
+      320,
+      [
+       4149
+      ],
+      4150,
+      1002
+     ],
+     [
+      4156,
+      1096,
+      19,
+      7268,
+      [
+       4157
+      ],
+      4158,
+      null
+     ],
+     [
+      4254,
+      1142,
+      20,
+      320,
+      [
+       4255
+      ],
+      4256,
+      1002
+     ],
+     [
+      4262,
+      1143,
+      20,
+      7268,
+      [
+       4263
+      ],
+      4264,
+      null
+     ],
+     [
+      4359,
+      1189,
+      21,
+      320,
+      [
+       4360
+      ],
+      4361,
+      1002
+     ],
+     [
+      4367,
+      1190,
+      21,
+      8258,
+      [
+       4368
+      ],
+      4369,
+      null
+     ],
+     [
+      4472,
+      1236,
+      22,
+      320,
+      [
+       4473
+      ],
+      4474,
+      1002
+     ],
+     [
+      4480,
+      1237,
+      22,
+      29642,
+      [
+       4481
+      ],
+      4482,
+      null
+     ],
+     [
+      4586,
+      1284,
+      23,
+      320,
+      [
+       4587
+      ],
+      4588,
+      1002
+     ],
+     [
+      4594,
+      1285,
+      23,
+      50868,
+      [
+       4595
+      ],
+      4596,
+      null
+     ],
+     [
+      4699,
+      1332,
+      24,
+      320,
+      [
+       4700
+      ],
+      4701,
+      1002
+     ],
+     [
+      4707,
+      1333,
+      24,
+      73915,
+      [
+       4708
+      ],
+      4709,
+      null
+     ],
+     [
+      4812,
+      1379,
+      25,
+      320,
+      [
+       4813
+      ],
+      4814,
+      1002
+     ],
+     [
+      4820,
+      1380,
+      25,
+      97794,
+      [
+       4821
+      ],
+      4822,
+      null
+     ],
+     [
+      4925,
+      1427,
+      26,
+      320,
+      [
+       4926
+      ],
+      4927,
+      1002
+     ],
+     [
+      4933,
+      1428,
+      26,
+      122504,
+      [
+       4934
+      ],
+      4935,
+      null
+     ]
+    ],
+    "pins": [
+     {
+      "file": "outputs/1002-a-8412-CP-20261103-run001/request.json",
+      "bytes": 48000,
+      "sha256": "9248c45bd6539e1147a45674253eadbbb2b26be10c818d313110d08bc956c96f"
+     },
+     {
+      "file": "outputs/1002-a-8412-CP-20261103-run001/summary.json",
+      "bytes": 25194,
+      "sha256": "190588a39bdda08fa95a77dee048df398b39ed3b289ef1988d218ad0821df9bb"
+     },
+     {
+      "file": "outputs/1002-a-8412-CP-20261103-run001/native/main.raw.json.gz",
+      "bytes": 2492915,
+      "sha256": "c152f6ea975513982c6b0408beb354049a16e0c295298d59b02576c8959565cc"
+     },
+     {
+      "file": "outputs/1002-a-8412-CP-20261103-run001/native/CP.raw.json.gz",
+      "bytes": 2492915,
+      "sha256": "c152f6ea975513982c6b0408beb354049a16e0c295298d59b02576c8959565cc"
+     },
+     {
+      "file": "outputs/1002-a-8412-CP-20261103-run001/native/metrics.public.json",
+      "bytes": 1221788,
+      "sha256": "767900c36898f0debd5e41c5303a694a19b4ff3900bd891bcd1c8af84eea313a"
+     },
+     {
+      "file": "outputs/1002-a-8412-CP-20261103-run001/native/result.public.json",
+      "bytes": 837,
+      "sha256": "32b0aace4fabe94850bf1804785c66a3dc302372adbac3d7722be2d60f61762d"
+     }
+    ],
+    "primary_return_fields": [
+     "base_event",
+     "step",
+     "UI",
+     "amount",
+     "store_event_ids",
+     "return_event",
+     "direct_skill"
+    ]
+   }
+  },
+  "W": {
+   "8408": {
+    "base": "outputs/1002-wallheal-w8408-hyp-CP-20261103-run001",
+    "kind": "W",
+    "seed": 8408,
+    "score": 38566,
+    "terminal_ui": 17,
+    "terminal_wall": 17802,
+    "terminal_zones": {
+     "deck": 0,
+     "hand": 0,
+     "field": 0,
+     "grave": 8
+    },
+    "total_raw_events": 3294,
+    "steps": 888,
+    "raw_equal": true,
+    "raw_sha256": "274d13267492ba47629f87013b6850ebf0b7357eac35f299331dc181cea65e95",
+    "primary": "guest-card-0009",
+    "yuan": "guest-card-0001",
+    "terminal_yuan": {
+     "hp": -604,
+     "max_hp": 7100,
+     "state": 3,
+     "attack_stored": 550,
+     "attack_total": 550
+    },
+    "first_yuan_grave": {
+     "event": 2084,
+     "step": 515,
+     "ui": 11,
+     "who": "guest-card-0001",
+     "card": 30,
+     "to": [
+      {
+       "side": "down",
+       "zone": "grave",
+       "slot": 5
+      }
+     ]
+    },
+    "first_ally_exit": {
+     "event": 973,
+     "step": 242,
+     "ui": 7,
+     "who": "guest-card-0005",
+     "card": 49,
+     "to": [
+      {
+       "side": "down",
+       "zone": "grave",
+       "slot": 0
+      }
+     ]
+    },
+    "pending_P343_at_terminal": [],
+    "repairs_confirmed": 4,
+    "repairs_after_UI15_inclusive": 0,
+    "summed_confirmed_wall_restored": 5734,
+    "normal": [
+     {
+      "event": 479,
+      "step": 159,
+      "ui": 7,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 0,
+      "returned": 0,
+      "ret_event": 483
+     },
+     {
+      "event": 1015,
+      "step": 261,
+      "ui": 8,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 1914,
+      "returned": 1914,
+      "ret_event": 1019
+     },
+     {
+      "event": 1446,
+      "step": 351,
+      "ui": 9,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 1738,
+      "returned": 1738,
+      "ret_event": 1450
+     },
+     {
+      "event": 1619,
+      "step": 404,
+      "ui": 10,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 1562,
+      "returned": 1562,
+      "ret_event": 1623
+     },
+     {
+      "event": 1912,
+      "step": 476,
+      "ui": 11,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 1386,
+      "returned": 1386,
+      "ret_event": 1916
+     }
+    ],
+    "repairs": [
+     {
+      "event": 1033,
+      "step": 264,
+      "ui": 8,
+      "trigger_candidates": [
+       1022
+      ],
+      "all_exec_ids": [
+       1033
+      ],
+      "other_wall_writer": false,
+      "before": 42960,
+      "after": 45000,
+      "wall_max": 45000,
+      "delta": 2040,
+      "donor": {
+       "event": 1015,
+       "step": 261,
+       "ui": 8,
+       "target": "guest-card-0009",
+       "card": 595,
+       "requested": 1914,
+       "returned": 1914,
+       "ret_event": 1019
+      },
+      "request": 2871,
+      "expected": 45000,
+      "matches": true
+     },
+     {
+      "event": 1464,
+      "step": 354,
+      "ui": 9,
+      "trigger_candidates": [
+       1453
+      ],
+      "all_exec_ids": [
+       1464
+      ],
+      "other_wall_writer": false,
+      "before": 44372,
+      "after": 45000,
+      "wall_max": 45000,
+      "delta": 628,
+      "donor": {
+       "event": 1446,
+       "step": 351,
+       "ui": 9,
+       "target": "guest-card-0009",
+       "card": 595,
+       "requested": 1738,
+       "returned": 1738,
+       "ret_event": 1450
+      },
+      "request": 2607,
+      "expected": 45000,
+      "matches": true
+     },
+     {
+      "event": 1637,
+      "step": 407,
+      "ui": 10,
+      "trigger_candidates": [
+       1626
+      ],
+      "all_exec_ids": [
+       1637
+      ],
+      "other_wall_writer": false,
+      "before": 44013,
+      "after": 45000,
+      "wall_max": 45000,
+      "delta": 987,
+      "donor": {
+       "event": 1619,
+       "step": 404,
+       "ui": 10,
+       "target": "guest-card-0009",
+       "card": 595,
+       "requested": 1562,
+       "returned": 1562,
+       "ret_event": 1623
+      },
+      "request": 2343,
+      "expected": 45000,
+      "matches": true
+     },
+     {
+      "event": 1928,
+      "step": 479,
+      "ui": 11,
+      "trigger_candidates": [
+       1919
+      ],
+      "all_exec_ids": [
+       1928
+      ],
+      "other_wall_writer": false,
+      "before": 41860,
+      "after": 43939,
+      "wall_max": 45000,
+      "delta": 2079,
+      "donor": {
+       "event": 1912,
+       "step": 476,
+       "ui": 11,
+       "target": "guest-card-0009",
+       "card": 595,
+       "requested": 1386,
+       "returned": 1386,
+       "ret_event": 1916
+      },
+      "request": 2079,
+      "expected": 43939,
+      "matches": true
+     }
+    ],
+    "walls": [
+     {
+      "event": 441,
+      "step": 148,
+      "ui": 6,
+      "request": 2040,
+      "before": 45000,
+      "after": 42960
+     },
+     {
+      "event": 1413,
+      "step": 334,
+      "ui": 8,
+      "request": 1600,
+      "before": 45000,
+      "after": 44680
+     },
+     {
+      "event": 1431,
+      "step": 340,
+      "ui": 8,
+      "request": 1540,
+      "before": 44680,
+      "after": 44372
+     },
+     {
+      "event": 1585,
+      "step": 386,
+      "ui": 9,
+      "request": 1795,
+      "before": 45000,
+      "after": 44641
+     },
+     {
+      "event": 1590,
+      "step": 389,
+      "ui": 9,
+      "request": 1600,
+      "before": 44641,
+      "after": 44321
+     },
+     {
+      "event": 1602,
+      "step": 394,
+      "ui": 9,
+      "request": 1540,
+      "before": 44321,
+      "after": 44013
+     },
+     {
+      "event": 1883,
+      "step": 461,
+      "ui": 10,
+      "request": 1600,
+      "before": 45000,
+      "after": 43400
+     },
+     {
+      "event": 1901,
+      "step": 467,
+      "ui": 10,
+      "request": 1540,
+      "before": 43400,
+      "after": 41860
+     },
+     {
+      "event": 2116,
+      "step": 523,
+      "ui": 11,
+      "request": 1600,
+      "before": 43939,
+      "after": 42339
+     },
+     {
+      "event": 2128,
+      "step": 528,
+      "ui": 11,
+      "request": 1540,
+      "before": 42339,
+      "after": 40799
+     },
+     {
+      "event": 2330,
+      "step": 580,
+      "ui": 12,
+      "request": 1795,
+      "before": 40799,
+      "after": 39004
+     },
+     {
+      "event": 2335,
+      "step": 583,
+      "ui": 12,
+      "request": 1600,
+      "before": 39004,
+      "after": 37404
+     },
+     {
+      "event": 2353,
+      "step": 589,
+      "ui": 12,
+      "request": 1540,
+      "before": 37404,
+      "after": 35864
+     },
+     {
+      "event": 2505,
+      "step": 636,
+      "ui": 13,
+      "request": 1200,
+      "before": 35864,
+      "after": 34664
+     },
+     {
+      "event": 2517,
+      "step": 641,
+      "ui": 13,
+      "request": 1140,
+      "before": 34664,
+      "after": 33524
+     },
+     {
+      "event": 2525,
+      "step": 645,
+      "ui": 13,
+      "request": 972,
+      "before": 33524,
+      "after": 32552
+     },
+     {
+      "event": 2749,
+      "step": 703,
+      "ui": 14,
+      "request": 1200,
+      "before": 32552,
+      "after": 31352
+     },
+     {
+      "event": 2767,
+      "step": 709,
+      "ui": 14,
+      "request": 1140,
+      "before": 31352,
+      "after": 30212
+     },
+     {
+      "event": 2775,
+      "step": 713,
+      "ui": 14,
+      "request": 1092,
+      "before": 30212,
+      "after": 29120
+     },
+     {
+      "event": 2923,
+      "step": 759,
+      "ui": 15,
+      "request": 1140,
+      "before": 29120,
+      "after": 27980
+     },
+     {
+      "event": 2931,
+      "step": 763,
+      "ui": 15,
+      "request": 1212,
+      "before": 27980,
+      "after": 26768
+     },
+     {
+      "event": 2940,
+      "step": 768,
+      "ui": 15,
+      "request": 1000,
+      "before": 26768,
+      "after": 25768
+     },
+     {
+      "event": 3113,
+      "step": 817,
+      "ui": 16,
+      "request": 1140,
+      "before": 25768,
+      "after": 24628
+     },
+     {
+      "event": 3121,
+      "step": 821,
+      "ui": 16,
+      "request": 1332,
+      "before": 24628,
+      "after": 23296
+     },
+     {
+      "event": 3130,
+      "step": 826,
+      "ui": 16,
+      "request": 1300,
+      "before": 23296,
+      "after": 21996
+     },
+     {
+      "event": 3153,
+      "step": 832,
+      "ui": 16,
+      "request": 1,
+      "before": 21996,
+      "after": 21995
+     },
+     {
+      "event": 3261,
+      "step": 870,
+      "ui": 17,
+      "request": 1140,
+      "before": 21995,
+      "after": 20855
+     },
+     {
+      "event": 3269,
+      "step": 874,
+      "ui": 17,
+      "request": 1452,
+      "before": 20855,
+      "after": 19403
+     },
+     {
+      "event": 3278,
+      "step": 879,
+      "ui": 17,
+      "request": 1600,
+      "before": 19403,
+      "after": 17803
+     },
+     {
+      "event": 3289,
+      "step": 885,
+      "ui": 17,
+      "request": 1,
+      "before": 17803,
+      "after": 17802
+     }
+    ],
+    "flowers": [],
+    "exits": [
+     {
+      "event": 973,
+      "step": 242,
+      "ui": 7,
+      "who": "guest-card-0005",
+      "card": 49,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 0
+       }
+      ]
+     },
+     {
+      "event": 1066,
+      "step": 269,
+      "ui": 8,
+      "who": "guest-card-0002",
+      "card": 74,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 1
+       }
+      ]
+     },
+     {
+      "event": 1302,
+      "step": 296,
+      "ui": 8,
+      "who": "guest-card-0004",
+      "card": 4,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 2
+       }
+      ]
+     },
+     {
+      "event": 1383,
+      "step": 324,
+      "ui": 8,
+      "who": "guest-card-0003",
+      "card": 80,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 3
+       }
+      ]
+     },
+     {
+      "event": 1808,
+      "step": 444,
+      "ui": 10,
+      "who": "guest-card-0006",
+      "card": 73,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 4
+       }
+      ]
+     },
+     {
+      "event": 2084,
+      "step": 515,
+      "ui": 11,
+      "who": "guest-card-0001",
+      "card": 30,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 5
+       }
+      ]
+     },
+     {
+      "event": 3035,
+      "step": 789,
+      "ui": 16,
+      "who": "guest-card-0008",
+      "card": 24,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 6
+       }
+      ]
+     },
+     {
+      "event": 3240,
+      "step": 861,
+      "ui": 17,
+      "who": "guest-card-0007",
+      "card": 10,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 7
+       }
+      ]
+     }
+    ],
+    "yuan_hp_zero": [
+     {
+      "event": 2068,
+      "step": 515,
+      "ui": 11,
+      "hp_before": 415,
+      "hp_after": -604,
+      "base": 2067,
+      "base_request": 1019,
+      "return_event": 2071,
+      "after_base": -604,
+      "direct_skill": 1595,
+      "normal_attacker": null,
+      "normal_attacker_card": null,
+      "skill_context": [
+       {
+        "sid": 1595,
+        "instance": "guest-card-0011",
+        "card": 47,
+        "side": "up",
+        "conjure_source": null
+       }
+      ]
+     }
+    ],
+    "rng_cursor_after_UI": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 13,
+     "6": 47,
+     "7": 107,
+     "8": 144,
+     "9": 155
+    },
+    "original_Yuan_UI4_cannon_rng": [],
+    "primary_curve": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     800,
+     4766,
+     7304,
+     13681,
+     15896,
+     20287,
+     24674,
+     27752,
+     31361,
+     34969,
+     38566
+    ],
+    "primary_returns": [
+     [
+      480,
+      159,
+      7,
+      0,
+      [
+       481
+      ],
+      482,
+      null
+     ],
+     [
+      541,
+      172,
+      7,
+      800,
+      [
+       542
+      ],
+      543,
+      null
+     ],
+     [
+      1016,
+      261,
+      8,
+      1914,
+      [
+       1017
+      ],
+      1018,
+      null
+     ],
+     [
+      1109,
+      276,
+      8,
+      1252,
+      [
+       1110
+      ],
+      1111,
+      null
+     ],
+     [
+      1356,
+      320,
+      8,
+      800,
+      [
+       1357
+      ],
+      1358,
+      null
+     ],
+     [
+      1447,
+      351,
+      9,
+      1738,
+      [
+       1448
+      ],
+      1449,
+      null
+     ],
+     [
+      1528,
+      376,
+      9,
+      800,
+      [
+       1529
+      ],
+      1530,
+      null
+     ],
+     [
+      1620,
+      404,
+      10,
+      1562,
+      [
+       1621
+      ],
+      1622,
+      null
+     ],
+     [
+      1701,
+      418,
+      10,
+      843,
+      [
+       1702
+      ],
+      1703,
+      null
+     ],
+     [
+      1724,
+      420,
+      10,
+      1472,
+      [
+       1725
+      ],
+      1726,
+      140
+     ],
+     [
+      1833,
+      450,
+      10,
+      2500,
+      [
+       1834
+      ],
+      1835,
+      1002
+     ],
+     [
+      1913,
+      476,
+      11,
+      1386,
+      [
+       1914
+      ],
+      1915,
+      null
+     ],
+     [
+      1936,
+      481,
+      11,
+      829,
+      [
+       1937
+      ],
+      1938,
+      null
+     ],
+     [
+      2139,
+      536,
+      12,
+      814,
+      [
+       2140
+      ],
+      2141,
+      null
+     ],
+     [
+      2162,
+      538,
+      12,
+      1296,
+      [
+       2163
+      ],
+      2164,
+      140
+     ],
+     [
+      2175,
+      541,
+      12,
+      360,
+      [
+       2176
+      ],
+      2177,
+      null
+     ],
+     [
+      2263,
+      568,
+      12,
+      1921,
+      [
+       2264
+      ],
+      2265,
+      2079
+     ],
+     [
+      2364,
+      596,
+      13,
+      800,
+      [
+       2365
+      ],
+      2366,
+      null
+     ],
+     [
+      2387,
+      598,
+      13,
+      1208,
+      [
+       2388
+      ],
+      2389,
+      140
+     ],
+     [
+      2400,
+      601,
+      13,
+      280,
+      [
+       2401
+      ],
+      2402,
+      null
+     ],
+     [
+      2477,
+      627,
+      13,
+      2099,
+      [
+       2478
+      ],
+      2479,
+      2079
+     ],
+     [
+      2535,
+      652,
+      14,
+      800,
+      [
+       2536
+      ],
+      2537,
+      null
+     ],
+     [
+      2708,
+      690,
+      14,
+      2278,
+      [
+       2709
+      ],
+      2710,
+      2079
+     ],
+     [
+      2810,
+      723,
+      15,
+      1153,
+      [
+       2811
+      ],
+      2812,
+      140
+     ],
+     [
+      2902,
+      750,
+      15,
+      2456,
+      [
+       2903
+      ],
+      2904,
+      2079
+     ],
+     [
+      2950,
+      775,
+      16,
+      784,
+      [
+       2951
+      ],
+      2952,
+      null
+     ],
+     [
+      2995,
+      782,
+      16,
+      189,
+      [
+       2996
+      ],
+      2997,
+      null
+     ],
+     [
+      3086,
+      809,
+      16,
+      2635,
+      [
+       3087
+      ],
+      3088,
+      2079
+     ],
+     [
+      3163,
+      839,
+      17,
+      784,
+      [
+       3164
+      ],
+      3165,
+      null
+     ],
+     [
+      3243,
+      862,
+      17,
+      2813,
+      [
+       3244
+      ],
+      3245,
+      2079
+     ]
+    ],
+    "pins": [
+     {
+      "file": "outputs/1002-wallheal-w8408-hyp-CP-20261103-run001/request.json",
+      "bytes": 75273,
+      "sha256": "92c568fd956d91e4cd6dae20235dd70e0b4fc334c9890fac16cf3d1f84d990a4"
+     },
+     {
+      "file": "outputs/1002-wallheal-w8408-hyp-CP-20261103-run001/summary.json",
+      "bytes": 2475,
+      "sha256": "6606b9350a72340b6775abf119489e59b6464aef7ee2168dd6e3896296b77cd1"
+     },
+     {
+      "file": "outputs/1002-wallheal-w8408-hyp-CP-20261103-run001/native/main.raw.json.gz",
+      "bytes": 913679,
+      "sha256": "5c96e9d585d184bfcc5c0172c192a2071406d633f307e02c11fe8443433f025c"
+     },
+     {
+      "file": "outputs/1002-wallheal-w8408-hyp-CP-20261103-run001/native/CP.raw.json.gz",
+      "bytes": 913679,
+      "sha256": "5c96e9d585d184bfcc5c0172c192a2071406d633f307e02c11fe8443433f025c"
+     },
+     {
+      "file": "outputs/1002-wallheal-w8408-hyp-CP-20261103-run001/native/metrics.public.json",
+      "bytes": 929753,
+      "sha256": "86613c3d691fcf075d6503f7e96fb737af435df4d761d4591dffedc70e4114b4"
+     },
+     {
+      "file": "outputs/1002-wallheal-w8408-hyp-CP-20261103-run001/native/result.public.json",
+      "bytes": 2475,
+      "sha256": "6606b9350a72340b6775abf119489e59b6464aef7ee2168dd6e3896296b77cd1"
+     }
+    ],
+    "primary_return_fields": [
+     "base_event",
+     "step",
+     "UI",
+     "amount",
+     "store_event_ids",
+     "return_event",
+     "direct_skill"
+    ]
+   },
+   "8412": {
+    "base": "outputs/1002-wallheal-w8412-hyp-CP-20261103-run001",
+    "kind": "W",
+    "seed": 8412,
+    "score": 35350,
+    "terminal_ui": 15,
+    "terminal_wall": 31647,
+    "terminal_zones": {
+     "deck": 0,
+     "hand": 0,
+     "field": 0,
+     "grave": 8
+    },
+    "total_raw_events": 3451,
+    "steps": 880,
+    "raw_equal": true,
+    "raw_sha256": "96b1a04f017a1af1b4e0b955304c8208ca0326fb1106c283c3e2e80369c65539",
+    "primary": "guest-card-0009",
+    "yuan": "guest-card-0001",
+    "terminal_yuan": {
+     "hp": -175,
+     "max_hp": 7100,
+     "state": 3,
+     "attack_stored": 1190,
+     "attack_total": 1190
+    },
+    "first_yuan_grave": {
+     "event": 3418,
+     "step": 860,
+     "ui": 15,
+     "who": "guest-card-0001",
+     "card": 30,
+     "to": [
+      {
+       "side": "down",
+       "zone": "grave",
+       "slot": 7
+      }
+     ]
+    },
+    "first_ally_exit": {
+     "event": 933,
+     "step": 251,
+     "ui": 8,
+     "who": "guest-card-0002",
+     "card": 74,
+     "to": [
+      {
+       "side": "down",
+       "zone": "grave",
+       "slot": 0
+      }
+     ]
+    },
+    "pending_P343_at_terminal": [],
+    "repairs_confirmed": 6,
+    "repairs_after_UI15_inclusive": 1,
+    "summed_confirmed_wall_restored": 8747,
+    "normal": [
+     {
+      "event": 446,
+      "step": 156,
+      "ui": 7,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 0,
+      "returned": 0,
+      "ret_event": 450
+     },
+     {
+      "event": 889,
+      "step": 244,
+      "ui": 8,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 2970,
+      "returned": 2970,
+      "ret_event": 893
+     },
+     {
+      "event": 1369,
+      "step": 340,
+      "ui": 9,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 2794,
+      "returned": 2794,
+      "ret_event": 1373
+     },
+     {
+      "event": 1681,
+      "step": 418,
+      "ui": 10,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 2618,
+      "returned": 2618,
+      "ret_event": 1685
+     },
+     {
+      "event": 1983,
+      "step": 498,
+      "ui": 11,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 2618,
+      "returned": 2618,
+      "ret_event": 1987
+     },
+     {
+      "event": 2492,
+      "step": 607,
+      "ui": 12,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 2618,
+      "returned": 2618,
+      "ret_event": 2496
+     },
+     {
+      "event": 2880,
+      "step": 701,
+      "ui": 13,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 0,
+      "returned": 0,
+      "ret_event": 2884
+     },
+     {
+      "event": 3242,
+      "step": 792,
+      "ui": 14,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 2618,
+      "returned": 2618,
+      "ret_event": 3246
+     },
+     {
+      "event": 3380,
+      "step": 845,
+      "ui": 15,
+      "target": "guest-card-0009",
+      "card": 595,
+      "requested": 2618,
+      "returned": 2618,
+      "ret_event": 3384
+     }
+    ],
+    "repairs": [
+     {
+      "event": 907,
+      "step": 247,
+      "ui": 8,
+      "trigger_candidates": [
+       896
+      ],
+      "all_exec_ids": [
+       907
+      ],
+      "other_wall_writer": false,
+      "before": 43170,
+      "after": 45000,
+      "wall_max": 45000,
+      "delta": 1830,
+      "donor": {
+       "event": 889,
+       "step": 244,
+       "ui": 8,
+       "target": "guest-card-0009",
+       "card": 595,
+       "requested": 2970,
+       "returned": 2970,
+       "ret_event": 893
+      },
+      "request": 4455,
+      "expected": 45000,
+      "matches": true
+     },
+     {
+      "event": 1389,
+      "step": 343,
+      "ui": 9,
+      "trigger_candidates": [
+       1376
+      ],
+      "all_exec_ids": [
+       1389
+      ],
+      "other_wall_writer": false,
+      "before": 43670,
+      "after": 45000,
+      "wall_max": 45000,
+      "delta": 1330,
+      "donor": {
+       "event": 1369,
+       "step": 340,
+       "ui": 9,
+       "target": "guest-card-0009",
+       "card": 595,
+       "requested": 2794,
+       "returned": 2794,
+       "ret_event": 1373
+      },
+      "request": 4191,
+      "expected": 45000,
+      "matches": true
+     },
+     {
+      "event": 1699,
+      "step": 421,
+      "ui": 10,
+      "trigger_candidates": [
+       1688
+      ],
+      "all_exec_ids": [
+       1699
+      ],
+      "other_wall_writer": false,
+      "before": 44734,
+      "after": 45000,
+      "wall_max": 45000,
+      "delta": 266,
+      "donor": {
+       "event": 1681,
+       "step": 418,
+       "ui": 10,
+       "target": "guest-card-0009",
+       "card": 595,
+       "requested": 2618,
+       "returned": 2618,
+       "ret_event": 1685
+      },
+      "request": 3927,
+      "expected": 45000,
+      "matches": true
+     },
+     {
+      "event": 2001,
+      "step": 501,
+      "ui": 11,
+      "trigger_candidates": [
+       1990
+      ],
+      "all_exec_ids": [
+       2001
+      ],
+      "other_wall_writer": false,
+      "before": 44806,
+      "after": 45000,
+      "wall_max": 45000,
+      "delta": 194,
+      "donor": {
+       "event": 1983,
+       "step": 498,
+       "ui": 11,
+       "target": "guest-card-0009",
+       "card": 595,
+       "requested": 2618,
+       "returned": 2618,
+       "ret_event": 1987
+      },
+      "request": 3927,
+      "expected": 45000,
+      "matches": true
+     },
+     {
+      "event": 2510,
+      "step": 610,
+      "ui": 12,
+      "trigger_candidates": [
+       2499
+      ],
+      "all_exec_ids": [
+       2510
+      ],
+      "other_wall_writer": false,
+      "before": 45000,
+      "after": 45000,
+      "wall_max": 45000,
+      "delta": 0,
+      "donor": {
+       "event": 2492,
+       "step": 607,
+       "ui": 12,
+       "target": "guest-card-0009",
+       "card": 595,
+       "requested": 2618,
+       "returned": 2618,
+       "ret_event": 2496
+      },
+      "request": 3927,
+      "expected": 45000,
+      "matches": true
+     },
+     {
+      "event": 3258,
+      "step": 795,
+      "ui": 14,
+      "trigger_candidates": [
+       3249
+      ],
+      "all_exec_ids": [
+       3258
+      ],
+      "other_wall_writer": false,
+      "before": 43800,
+      "after": 45000,
+      "wall_max": 45000,
+      "delta": 1200,
+      "donor": {
+       "event": 3242,
+       "step": 792,
+       "ui": 14,
+       "target": "guest-card-0009",
+       "card": 595,
+       "requested": 2618,
+       "returned": 2618,
+       "ret_event": 3246
+      },
+      "request": 3927,
+      "expected": 45000,
+      "matches": true
+     },
+     {
+      "event": 3396,
+      "step": 848,
+      "ui": 15,
+      "trigger_candidates": [
+       3387
+      ],
+      "all_exec_ids": [
+       3396
+      ],
+      "other_wall_writer": false,
+      "before": 36360,
+      "after": 40287,
+      "wall_max": 45000,
+      "delta": 3927,
+      "donor": {
+       "event": 3380,
+       "step": 845,
+       "ui": 15,
+       "target": "guest-card-0009",
+       "card": 595,
+       "requested": 2618,
+       "returned": 2618,
+       "ret_event": 3384
+      },
+      "request": 3927,
+      "expected": 40287,
+      "matches": true
+     }
+    ],
+    "walls": [
+     {
+      "event": 409,
+      "step": 145,
+      "ui": 6,
+      "request": 1830,
+      "before": 45000,
+      "after": 43170
+     },
+     {
+      "event": 1347,
+      "step": 327,
+      "ui": 8,
+      "request": 1330,
+      "before": 45000,
+      "after": 43670
+     },
+     {
+      "event": 1670,
+      "step": 409,
+      "ui": 9,
+      "request": 1330,
+      "before": 45000,
+      "after": 44734
+     },
+     {
+      "event": 1973,
+      "step": 489,
+      "ui": 10,
+      "request": 972,
+      "before": 45000,
+      "after": 44806
+     },
+     {
+      "event": 3233,
+      "step": 783,
+      "ui": 13,
+      "request": 1200,
+      "before": 45000,
+      "after": 43800
+     },
+     {
+      "event": 3350,
+      "step": 823,
+      "ui": 14,
+      "request": 3368,
+      "before": 45000,
+      "after": 41632
+     },
+     {
+      "event": 3357,
+      "step": 827,
+      "ui": 14,
+      "request": 1572,
+      "before": 41632,
+      "after": 40060
+     },
+     {
+      "event": 3366,
+      "step": 832,
+      "ui": 14,
+      "request": 2500,
+      "before": 40060,
+      "after": 37560
+     },
+     {
+      "event": 3371,
+      "step": 835,
+      "ui": 14,
+      "request": 1200,
+      "before": 37560,
+      "after": 36360
+     },
+     {
+      "event": 3425,
+      "step": 865,
+      "ui": 15,
+      "request": 3368,
+      "before": 40287,
+      "after": 36919
+     },
+     {
+      "event": 3432,
+      "step": 869,
+      "ui": 15,
+      "request": 1572,
+      "before": 36919,
+      "after": 35347
+     },
+     {
+      "event": 3441,
+      "step": 874,
+      "ui": 15,
+      "request": 2500,
+      "before": 35347,
+      "after": 32847
+     },
+     {
+      "event": 3446,
+      "step": 877,
+      "ui": 15,
+      "request": 1200,
+      "before": 32847,
+      "after": 31647
+     }
+    ],
+    "flowers": [],
+    "exits": [
+     {
+      "event": 933,
+      "step": 251,
+      "ui": 8,
+      "who": "guest-card-0002",
+      "card": 74,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 0
+       }
+      ]
+     },
+     {
+      "event": 1280,
+      "step": 311,
+      "ui": 8,
+      "who": "guest-card-0003",
+      "card": 80,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 1
+       }
+      ]
+     },
+     {
+      "event": 1659,
+      "step": 400,
+      "ui": 9,
+      "who": "guest-card-0005",
+      "card": 49,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 2
+       }
+      ]
+     },
+     {
+      "event": 2827,
+      "step": 677,
+      "ui": 12,
+      "who": "guest-card-0006",
+      "card": 73,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 3
+       }
+      ]
+     },
+     {
+      "event": 3187,
+      "step": 765,
+      "ui": 13,
+      "who": "guest-card-0004",
+      "card": 4,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 4
+       }
+      ]
+     },
+     {
+      "event": 3232,
+      "step": 779,
+      "ui": 13,
+      "who": "guest-card-0008",
+      "card": 24,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 5
+       }
+      ]
+     },
+     {
+      "event": 3324,
+      "step": 806,
+      "ui": 14,
+      "who": "guest-card-0007",
+      "card": 10,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 6
+       }
+      ]
+     },
+     {
+      "event": 3418,
+      "step": 860,
+      "ui": 15,
+      "who": "guest-card-0001",
+      "card": 30,
+      "to": [
+       {
+        "side": "down",
+        "zone": "grave",
+        "slot": 7
+       }
+      ]
+     }
+    ],
+    "yuan_hp_zero": [
+     {
+      "event": 3411,
+      "step": 860,
+      "ui": 15,
+      "hp_before": 2715,
+      "hp_after": -175,
+      "base": 3410,
+      "base_request": 2890,
+      "return_event": 3414,
+      "after_base": -175,
+      "direct_skill": null,
+      "normal_attacker": "guest-card-0009",
+      "normal_attacker_card": 595,
+      "skill_context": []
+     }
+    ],
+    "rng_cursor_after_UI": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 14,
+     "6": 44,
+     "7": 98,
+     "8": 146,
+     "9": 168
+    },
+    "original_Yuan_UI4_cannon_rng": [],
+    "primary_curve": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4126,
+     7720,
+     11181,
+     17058,
+     27621,
+     29271,
+     32732,
+     35350
+    ],
+    "primary_returns": [
+     [
+      447,
+      156,
+      7,
+      0,
+      [
+       448
+      ],
+      449,
+      null
+     ],
+     [
+      890,
+      244,
+      8,
+      2970,
+      [
+       891
+      ],
+      892,
+      null
+     ],
+     [
+      976,
+      258,
+      8,
+      1156,
+      [
+       977
+      ],
+      978,
+      null
+     ],
+     [
+      1370,
+      340,
+      9,
+      2794,
+      [
+       1371
+      ],
+      1372,
+      null
+     ],
+     [
+      1588,
+      390,
+      9,
+      800,
+      [
+       1589
+      ],
+      1590,
+      null
+     ],
+     [
+      1682,
+      418,
+      10,
+      2618,
+      [
+       1683
+      ],
+      1684,
+      null
+     ],
+     [
+      1831,
+      448,
+      10,
+      843,
+      [
+       1832
+      ],
+      1833,
+      null
+     ],
+     [
+      1984,
+      498,
+      11,
+      2618,
+      [
+       1985
+      ],
+      1986,
+      null
+     ],
+     [
+      2114,
+      522,
+      11,
+      816,
+      [
+       2115
+      ],
+      2116,
+      null
+     ],
+     [
+      2170,
+      532,
+      11,
+      843,
+      [
+       2171
+      ],
+      2172,
+      null
+     ],
+     [
+      2329,
+      569,
+      11,
+      800,
+      [
+       2330
+      ],
+      2331,
+      null
+     ],
+     [
+      2334,
+      570,
+      11,
+      800,
+      [
+       2335
+      ],
+      2336,
+      null
+     ],
+     [
+      2493,
+      607,
+      12,
+      2618,
+      [
+       2494
+      ],
+      2495,
+      null
+     ],
+     [
+      2614,
+      631,
+      12,
+      843,
+      [
+       2615
+      ],
+      2616,
+      null
+     ],
+     [
+      2652,
+      636,
+      12,
+      1472,
+      [
+       2653
+      ],
+      2654,
+      140
+     ],
+     [
+      2710,
+      649,
+      12,
+      1530,
+      [
+       2711
+      ],
+      2712,
+      1002
+     ],
+     [
+      2780,
+      666,
+      12,
+      800,
+      [
+       2781
+      ],
+      2782,
+      null
+     ],
+     [
+      2785,
+      667,
+      12,
+      800,
+      [
+       2786
+      ],
+      2787,
+      null
+     ],
+     [
+      2848,
+      682,
+      12,
+      2500,
+      [
+       2849
+      ],
+      2850,
+      1002
+     ],
+     [
+      2881,
+      701,
+      13,
+      0,
+      [
+       2882
+      ],
+      2883,
+      null
+     ],
+     [
+      2958,
+      718,
+      13,
+      750,
+      [
+       2959
+      ],
+      2960,
+      null
+     ],
+     [
+      2990,
+      722,
+      13,
+      900,
+      [
+       2991
+      ],
+      2992,
+      140
+     ],
+     [
+      3243,
+      792,
+      14,
+      2618,
+      [
+       3244
+      ],
+      3245,
+      null
+     ],
+     [
+      3271,
+      798,
+      14,
+      843,
+      [
+       3272
+      ],
+      3273,
+      null
+     ],
+     [
+      3381,
+      845,
+      15,
+      2618,
+      [
+       3382
+      ],
+      3383,
+      null
+     ]
+    ],
+    "pins": [
+     {
+      "file": "outputs/1002-wallheal-w8412-hyp-CP-20261103-run001/request.json",
+      "bytes": 75263,
+      "sha256": "3bc382b4fd5b0c5d597667354a2a35a1511e6d091da63e487e4a52d54500244a"
+     },
+     {
+      "file": "outputs/1002-wallheal-w8412-hyp-CP-20261103-run001/summary.json",
+      "bytes": 2475,
+      "sha256": "3ced5efb857c3d5aa393e47456d64bfc24722826e4dc65e7c064a37bc0545b45"
+     },
+     {
+      "file": "outputs/1002-wallheal-w8412-hyp-CP-20261103-run001/native/main.raw.json.gz",
+      "bytes": 845286,
+      "sha256": "3e56d252ba42cdd3e4633d4fd31f2722baf7f279573865484ee5ea0d4e4cb440"
+     },
+     {
+      "file": "outputs/1002-wallheal-w8412-hyp-CP-20261103-run001/native/CP.raw.json.gz",
+      "bytes": 845286,
+      "sha256": "3e56d252ba42cdd3e4633d4fd31f2722baf7f279573865484ee5ea0d4e4cb440"
+     },
+     {
+      "file": "outputs/1002-wallheal-w8412-hyp-CP-20261103-run001/native/metrics.public.json",
+      "bytes": 860952,
+      "sha256": "54070d6c07046527da473d15df7ae6135f546a8b88809571038d7cd172003fae"
+     },
+     {
+      "file": "outputs/1002-wallheal-w8412-hyp-CP-20261103-run001/native/result.public.json",
+      "bytes": 2475,
+      "sha256": "3ced5efb857c3d5aa393e47456d64bfc24722826e4dc65e7c064a37bc0545b45"
+     }
+    ],
+    "primary_return_fields": [
+     "base_event",
+     "step",
+     "UI",
+     "amount",
+     "store_event_ids",
+     "return_event",
+     "direct_skill"
+    ]
+   }
+  }
+ },
+ "observed": "Original-primary BASE and HP stores independently summed. A8412 normal original reused, A8408 normal confirms prior median. W candidates equal frozen pure requests with complete cold CP, no native slot conflicts.",
+ "repair_evidence": "No playerReceiveHeal API observation. A confirmed case needs a unique pending active 2209 onTrigger, the observed normal/native return preceding it, P343 as sole exec at that step, no other wallDamage entry, and exact previous-to-post-step HP with float32 request and max clamp. Zero at max is recorded separately from positive wall repair. Unknowns do not advance gates.",
+ "access": "User-provided assumption: grade5 inscription acquisition cost zero. Preserves independent lineup cost 159->161 of 166. No server calibration or scoring.",
+ "sources": [
+  {
+   "file": "evidence/wednesday-wallheal-prereg-20261103.json",
+   "bytes": 35638,
+   "sha256": "7fc987e527660ce34ec89d463ae83317f469ae2553debf47621eeac7206e9a98"
+  },
+  {
+   "file": "evidence/wednesday-wallheal-source-20261103.json",
+   "bytes": 103700,
+   "sha256": "4f23de4007f86b52549678c989a767f77b4f91a1be2e45a3b2ed1bf21033e7f4"
+  },
+  {
+   "file": "outputs/read-wednesday-wallheal-diagnostics-20261103.py",
+   "bytes": 9947,
+   "sha256": "8a1d790c52609be10d68bfc61a821b5a802fc00212415a981f30864192653d81"
+  },
+  {
+   "file": "outputs/build-wednesday-wallheal-result-20261103.py",
+   "bytes": 3896,
+   "sha256": "f87852fb8efeef9c982a884c479f9d65d367e5c74b5c8ab9be70b7c94e770677"
+  }
+ ]
+}
