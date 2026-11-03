@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-11-03 週六原王傷害與宋朝衛道對照
+
+三條既有完整重播按原王實例分解。晚場高例的霸刀有 23 次命中、共 3,953,964，甄姬有 30 筆洛神、共 1,750,285。低例相應只有 10 次霸刀與 2 筆洛神。預先固定宋朝改衛道失去豪氣的兩條同帶驗收門檻。[傷害分解](saturday-primary-damage-20261103.md) · [原生來源](../evidence/saturday-primary-damage-source-20261103.json) · [診斷門檻](../evidence/saturday-weidao-prereg-20261103.json)
+
 ## 2026-11-03 新 32 帶後的養成取捨
 
 週二晚一枚額外豪氣優先于吉，週三晚則用于吉現有勇氣4。邪張遼暫不投入趙雲與陸遜雙 70。這次按七組成對差與 338 張持有卡重查裝備衝突。未裝銘文的庫存與成本仍未知。[養成更新](boss-investment-guide-addendum-20261103.md) · [跨關對照與逐帶重算](../evidence/boss-investment-guide-addendum-20261103.json)
