@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-11-03 週三鎮魂、重傷與敵方淨化
+
+追加唯讀追蹤後，早晚兩案各四份正常 raw 與兩份狀態 raw 的壓縮、解壓 bytes 逐組相同。獨立審者核對 2,918 步、49,353 張次與 350 筆治療。朵思重生實讀鎮魂 1，晚場孟獲及兀突骨被涅盤選中時讀 0；敵方兵法淨化依原源碼與同微步槽清除定位。兩案是原種子診斷。[人讀結果](wednesday-status-result-20261103.md) · [逐事件收據](../evidence/wednesday-status-actual-review-20261103.json) · [淨化來源](../evidence/wednesday-status-cleanse-source-20261103.json) · [根審](../evidence/wednesday-status-root-review-20261103.json)
+
 ## 2026-11-03 研究查詢 v2
 
 新增週四曹仁、邪張遼陸遜推拿與週五左慈站位三批。查詢將舊帶診斷、新樣本驗證與假設配置的完整重播分開顯示；原始 v1 保留。包含使用 Git 原始檔案建立乾淨副本的檢查在內，共 11 項測試通過。[查詢說明](boss-research-query-v2-20261103.md) · [增量索引](../models/boss-research-index-20261103-v2.json)
