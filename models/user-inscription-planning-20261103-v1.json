@@ -1,0 +1,116 @@
+{
+  "kind": "user_inscription_planning_policy",
+  "version": 1,
+  "date": "2026-11-03",
+  "source": {
+    "file": "evidence/user-inscription-planning-report-20261103.json",
+    "bytes": 5058,
+    "sha256": "f2b6d68b890c6550f26cca7a157f5e22e64c27a129bbd0f976cf94c94038a392"
+  },
+  "source_class": "使用者提供",
+  "applies_to": "魔王／邪神配隊與養成分析。取得成本與戰鬥中的隊伍統率分開。",
+  "rarity_source": "Inscription.xml @rare",
+  "tiers": {
+    "up_to_5": {
+      "maximum_rarity": 5,
+      "default_acquisition_cost": 0,
+      "consider_lower_tier": false,
+      "output": "按隊內實際佩戴者及同時裝備數量列所需銘文；不依已有或未裝庫存設定數量門檻。"
+    },
+    "tier_6": {
+      "rarity": 6,
+      "consider_lower_tier": true,
+      "default_acquisition_cost": null,
+      "unavailable_names": [
+        "劍魂",
+        "急迫",
+        "捷徑",
+        "天雷",
+        "絕殺"
+      ],
+      "unavailable_skill_ids": [
+        2267,
+        2268,
+        2269,
+        2272,
+        2273
+      ],
+      "skill_id_basis": "沿用既有預檢名單；急迫／捷徑與配置名稱的對應待確認。",
+      "output": "區分已裝、六階目標和可行下位；下位收益分開驗證。"
+    },
+    "tier_7_8": {
+      "rarities": [
+        7,
+        8
+      ],
+      "obtainable": false
+    }
+  },
+  "unchanged_scopes": [
+    "符文不可新取得",
+    "帳號與既有銘文不實際修改；不花元寶或真金。",
+    "卡牌星級、等級、可裝條件及整隊統率另核。"
+  ],
+  "tested_loadout_example": {
+    "target": 1011,
+    "inscription": {
+      "skill_id": 2200,
+      "config_name": "豪气",
+      "rarity": 5,
+      "prototype": 240,
+      "params": []
+    },
+    "required_count": 3,
+    "wearers": [
+      "于吉",
+      "張飛",
+      "太史慈"
+    ],
+    "default_acquisition_cost": 0,
+    "input_snapshot_separate": true
+  },
+  "lower_tier_examples": [
+    {
+      "target": {
+        "skill_id": 2260,
+        "config_name": "卫道!",
+        "rarity": 6,
+        "prototype": 237,
+        "params": [
+          70
+        ]
+      },
+      "candidate": {
+        "skill_id": 2271,
+        "config_name": "明道",
+        "rarity": 5,
+        "prototype": 237,
+        "params": [
+          30
+        ]
+      },
+      "match": "P237，同參數位置70→30。整隊收益另驗。"
+    },
+    {
+      "target": {
+        "skill_id": 2253,
+        "config_name": "悟法!",
+        "rarity": 6,
+        "prototype": 344,
+        "params": [
+          40
+        ]
+      },
+      "candidate": {
+        "skill_id": 2221,
+        "config_name": "多重5",
+        "rarity": 5,
+        "prototype": 344,
+        "params": [
+          27
+        ]
+      },
+      "match": "P344，同參數位置40→27。整隊收益另驗。"
+    }
+  ]
+}

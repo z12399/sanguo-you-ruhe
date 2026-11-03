@@ -1,5 +1,7 @@
 # 遊戲規則與待確認事項
 
+**使用者提供的魔王與邪神養成規則（2026-11-03）。** 銘文以配置的 `rare` 判階。五階以下（含五階）的取得成本預設為 0，列出配隊需要的佩戴者和總數。六階才考慮下位替代，替代品的實際收益須用相同隊伍對照。裝備適格與隊伍統率照原生配置計算。[規劃模型](../models/user-inscription-planning-20261103-v1.json) · [使用者原話與凍結配置](../evidence/user-inscription-planning-report-20261103.json)
+
 最新[完整選定規格查詢](accepted-readable-query.md)已為11族／125（新增235），兩版307／310個精確定義、聯集311；下方七族與舊binding是歷史提升紀錄。正式29項Unknown／null與9項native_confirmed各自保留，沒有升為實服Verified。
 
 更新日期：2026-10-31（Asia/Taipei）。機器可讀規則位於 `data/rules/core.json`。
