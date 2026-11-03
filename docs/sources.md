@@ -6,6 +6,8 @@
 
 [成對工具](../handoff/gpt-20261103/tools/hyp-usage.md)補禁卡與使用者養成限制、固定首隊、失敗不計零傷害及結構化來源／逐種子輸出，10 項純測試通過；非週一／週二不提供未支援估分。[董白預註冊](../evidence/guild-boss1100-prereg-20261103.json)保留舊 75 帶候選、15 共同種子的重新成對計算及待執行的四組方案，舊搜尋消融的不同樣本均值不當成成對效應。工作範圍及進度見[本輪台帳](research-session-20261103.md)。全程離線，沒有帳號操作。
 
+[週二宋朝成對結果](../evidence/boss1001-songchao-paired-20261103.json)另保存 60 場探索與 96 場新種子驗證。32 帶平均：張飛現有 986,650、宋朝改序 1,025,332、張飛換裝 1,166,768；宋朝對後者 32 帶皆低，不列週二優先養成。完整配裝、每帶與差值都保留；假設配裝正常冷 CP 及新實戰尚未完成，未改寫原 2026-11-02 樣本。
+
 ## 2026-11-02：新11場原生接受與14／14條件查詢
 
 [逐王結果](boss-target-native-results.md)、[根採納](../models/boss-target-native-cohort-acceptance-20261102-v1.json)、[獨審](../evidence/boss-target-native-20261102/independent-cohort-review.json)、[本機完整保存](../evidence/boss-target-native-20261102/local-preservation.json)聯結11main／11完整coldCP與原值曲線。原21案逐欄保留，追加11已審基準；target-v2／ledger-v3／boss-v8只更新當前查詢與接受epoch，原執行v7和失敗更正不改。條件14／14、正式0／14、C11／125、A–H0／8；server gross／積分仍Unknown。下方prepared是前階段來源紀錄。全程0登入／ADB／Computer Use／實戰／資源變更。

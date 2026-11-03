@@ -19,7 +19,7 @@
 
 ## 目前工作
 
-2026-11-03 依[接續工作台帳](docs/research-session-20261103.md)推進魔王與邪神。[宋朝吞噬停止原因](docs/prototype96-devour-source-20261103.md)已由原生來源與三組完整事件追蹤閉合：全隊零攻擊並列時反覆選到左慈，其隱藏豪氣拒絕吞噬，並非三／四次或第 12 回合上限。調序收益正在以新種子成對複驗。[董白新對照計畫](docs/guild-boss1100-hypotheses-20261103.md)整理任務包漏列的既存紅魔粽候選；各新結果與實戰校準分開記錄。
+2026-11-03 依[接續工作台帳](docs/research-session-20261103.md)推進魔王與邪神。[宋朝吞噬停止原因](docs/prototype96-devour-source-20261103.md)已由原生來源與三組完整事件追蹤閉合：全隊零攻擊並列時反覆選到左慈，其隱藏豪氣拒絕吞噬，並非三／四次或第 12 回合上限。另 32 條新種子確認改序平均 102.5 萬，仍低於張飛換裝的 116.7 萬，不優先發展週二宋朝。[董白新對照計畫](docs/guild-boss1100-hypotheses-20261103.md)整理任務包漏列的既存紅魔粽候選；各新結果與實戰校準分開記錄。
 
 依最新審查#11，[14個既有基準的終局瓶頸](docs/boss-baseline-bottlenecks.md)已完成只讀原raw與獨審：11牆歸零、1全空、2到上限；[14目標實戰缺口](docs/boss-target-live-gaps.md)分開列資料下限及事前預測，沒有新增對局。[P61治療](docs/prototype61-source-reviewed.md)與[P250攻擊吸血](docs/prototype250-source-reviewed.md)完整選定來源算法已獨審，數值／生命週期的完整驗收欠項分列；C11不升。P346外層協定已審，19組selected child條款正補齊與交叉審核。[P43雙版有界結果](docs/native-prototype43-bounded-results.md)已完成008自然終局及009條件補充的main／完整coldCP與獨審；大值轉整數及完整族聯審保留缺口，C仍11／125，本批不再開C43 native epoch。11個SpecialBoss已完成原生驗收並接回統一target查詢，條件分子14／14。[1005加攻／借攻整隊對照](docs/saturday1005-growth-export.md)已完成兩個新增main＋完整coldCP：A866、B1為3266，均低於歷史基準8653；加攻晚於最後一次借攻，這條固定組合結案為負結果。接續依技能覆蓋與來源圖研究可傳遞的成長、生存及爆發條件，不以盲目排列找高分。一般Story／legacy與地牢新工作依使用者指示暫緩。
 
