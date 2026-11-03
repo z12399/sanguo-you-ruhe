@@ -1,0 +1,29 @@
+{
+  "kind": "guild1101_defense_root_source_and_plan_review",
+  "date": "2026-11-03",
+  "author": "dongbai_plan",
+  "reviewer": "root",
+  "scope": "非盲窄審：來源byte、已讀選定路徑與只換甄姬銘文的計畫；未執行候選。",
+  "source": {
+    "file": "evidence/guild-boss1101-defense-selected-source-20261103.json",
+    "bytes": 78999,
+    "sha256": "02645ffd7d1d54ed54c5618b28746a7eaa1e1e97cc1b896d2bc72203615e7eed"
+  },
+  "plan": {
+    "file": "evidence/guild-boss1101-defense-prereg-20261103.json",
+    "bytes": 14104,
+    "sha256": "e68940b7f1953756cb0b25971210a44821ca0d91781088ea583e8767497927fc"
+  },
+  "direct_refs_checked": 23,
+  "functions_rechecked_against_original_ELF": 10,
+  "checked_claims": [
+    "普通傷害先依type2主動旗標調calc，分擔直進divine/type20，兩者不能合併折減。",
+    "P200乘法為W32後signed除100，1900對60參數為760；P206選定1900減700為1200。",
+    "靜態普通Prototype互斥支持甄姬可試、陸遜拒絕；實際native衝突仍待執行。",
+    "三組同132成本，陸遜仍推拿1；移除悟法的全隊代價不能用舊HP算式加回減傷替代。"
+  ],
+  "pure_preflight": "hyp.py --check-only：三組通過，1046/1047，未啟VM。",
+  "decision": "先按預註冊跑1046/1047與1058/1059歷史診斷；源計畫保持原件，後續結果另存。",
+  "native_executions": 0,
+  "formal_acceptance_changed": false
+}

@@ -1,0 +1,688 @@
+{
+  "schema_version": 1,
+  "kind": "guild1101_defense_selected_original_source",
+  "date": "2026-11-03",
+  "platform": "Google international Android 0.43.3/102; frozen runtime-cache 2026-10-31",
+  "library": {
+    "bytes": 19307264,
+    "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+  },
+  "native_executions": 0,
+  "functions": [
+    {
+      "symbol": "_ZN30PassiveSkillReduceNormalDamageC1EP10BattleCard",
+      "va": "0x9f9658",
+      "file_offset": 10458712,
+      "size_bytes": 128,
+      "sha256": "69c6d78a5c284309af03bb868eabeaafeeab8442e69438acb2f0828aa5be36a1",
+      "bytes_hex": "e8d390522800a07209008012081000b928008052091c00b909c001911f4001f81f0403a91f2400b91fa000391ffc04a91f2000f909fc07a908400079084002911f5000f91f3000f91f6800b91f100179093800f9c94200f029c943f9082009a9e8280090009942fd2941009148008052090000f9085800b9000400fdc0035fd6",
+      "disassembly": "Disassembly of section .text:\n\n00000000009f9658 <PassiveSkillReduceNormalDamage::PassiveSkillReduceNormalDamage(BattleCard*)>:\n  9f9658:      \tmov\tw8, #0x869f             // =34463\n  9f965c:      \tmovk\tw8, #0x1, lsl #16\n  9f9660:      \tmov\tw9, #-0x1               // =-1\n  9f9664:      \tstr\tw8, [x0, #0x10]\n  9f9668:      \tmov\tw8, #0x1                // =1\n  9f966c:      \tstr\tw9, [x0, #0x1c]\n  9f9670:      \tadd\tx9, x0, #0x70\n  9f9674:      \tstur\txzr, [x0, #0x14]\n  9f9678:      \tstp\txzr, x1, [x0, #0x30]\n  9f967c:      \tstr\twzr, [x0, #0x24]\n  9f9680:      \tstrb\twzr, [x0, #0x28]\n  9f9684:      \tstp\txzr, xzr, [x0, #0x48]\n  9f9688:      \tstr\txzr, [x0, #0x40]\n  9f968c:      \tstp\tx9, xzr, [x0, #0x78]\n  9f9690:      \tstrh\tw8, [x0, #0x20]\n  9f9694:      \tadd\tx8, x0, #0x90\n  9f9698:      \tstr\txzr, [x0, #0xa0]\n  9f969c:      \tstr\txzr, [x0, #0x60]\n  9f96a0:      \tstr\twzr, [x0, #0x68]\n  9f96a4:      \tstrh\twzr, [x0, #0x88]\n  9f96a8:      \tstr\tx9, [x0, #0x70]\n  9f96ac:      \tadrp\tx9, 0x1254000\n  9f96b0:      \tldr\tx9, [x9, #0x790]\n  9f96b4:      \tstp\tx8, x8, [x0, #0x90]\n  9f96b8:      \tadrp\tx8, 0xf15000 <rapidjson::internal::Pow10(int)::e+0x980>\n  9f96bc:      \tldr\td0, [x8, #0x530]\n  9f96c0:      \tadd\tx9, x9, #0x10\n  9f96c4:      \tmov\tw8, #0x2                // =2\n  9f96c8:      \tstr\tx9, [x0]\n  9f96cc:      \tstr\tw8, [x0, #0x58]\n  9f96d0:      \tstr\td0, [x0, #0x8]\n  9f96d4:      \tret\n",
+      "local_text": {
+        "file": "outputs/1101-defense-source-20261103/0x9f9658.txt",
+        "bytes": 1422,
+        "sha256": "740408cc732a5389ad213262e1ae08bc7818a9e52fbb352988e80628694a21e2"
+      }
+    },
+    {
+      "symbol": "_ZN30PassiveSkillReduceNormalDamage9onTriggerEP10BattleCard",
+      "va": "0x9f98fc",
+      "file_offset": 10459388,
+      "size_bytes": 280,
+      "sha256": "411c8cb72ed183a7f7497ccdb40ffc282222fdf06c84d820f813de4c62e766a4",
+      "bytes_hex": "f657bda9f44f01a9fd7b02a9fd830091085040f9f40301aaf30300aa15400291e80100b4680249a9090540f90a0040f91f0015eb490500f9080540f90a0100f97f5200f9c0000054160440f9c230f297df0215ebe00316aa81ffff5400038052743200f9d025f297681e40f915a000a9694a40f9090000f9200500f9695240f9604a00f97f22023929050091695200f9898a4039c90000347f220239fd7b42a9f44f41a9f657c3a8c0035fd66a2644a929010acb29fd42933f0d00f1c30000544a0940b98a00f8378b6640b97f010a6b41feff543f0900f123feff54080140f9810c80522200805200b140f97e66f297682240f9080540b91f00086b0cfdff54e00313aaec66f297a0fc07362800805268220239e2ffff17",
+      "disassembly": "Disassembly of section .text:\n\n00000000009f98fc <PassiveSkillReduceNormalDamage::onTrigger(BattleCard*)>:\n  9f98fc:      \tstp\tx22, x21, [sp, #-0x30]!\n  9f9900:      \tstp\tx20, x19, [sp, #0x10]\n  9f9904:      \tstp\tx29, x30, [sp, #0x20]\n  9f9908:      \tadd\tx29, sp, #0x20\n  9f990c:      \tldr\tx8, [x0, #0xa0]\n  9f9910:      \tmov\tx20, x1\n  9f9914:      \tmov\tx19, x0\n  9f9918:      \tadd\tx21, x0, #0x90\n  9f991c:      \tcbz\tx8, 0x9f9958 <PassiveSkillReduceNormalDamage::onTrigger(BattleCard*)+0x5c>\n  9f9920:      \tldp\tx8, x0, [x19, #0x90]\n  9f9924:      \tldr\tx9, [x8, #0x8]\n  9f9928:      \tldr\tx10, [x0]\n  9f992c:      \tcmp\tx0, x21\n  9f9930:      \tstr\tx9, [x10, #0x8]\n  9f9934:      \tldr\tx8, [x8, #0x8]\n  9f9938:      \tstr\tx10, [x8]\n  9f993c:      \tstr\txzr, [x19, #0xa0]\n  9f9940:      \tb.eq\t0x9f9958 <PassiveSkillReduceNormalDamage::onTrigger(BattleCard*)+0x5c>\n  9f9944:      \tldr\tx22, [x0, #0x8]\n  9f9948:      \tbl\t0x685c50 <_ZdlPv@plt>\n  9f994c:      \tcmp\tx22, x21\n  9f9950:      \tmov\tx0, x22\n  9f9954:      \tb.ne\t0x9f9944 <PassiveSkillReduceNormalDamage::onTrigger(BattleCard*)+0x48>\n  9f9958:      \tmov\tw0, #0x18               // =24\n  9f995c:      \tstr\tx20, [x19, #0x60]\n  9f9960:      \tbl\t0x6830a0 <_Znwm@plt>\n  9f9964:      \tldr\tx8, [x19, #0x38]\n  9f9968:      \tstp\tx21, x8, [x0, #0x8]\n  9f996c:      \tldr\tx9, [x19, #0x90]\n  9f9970:      \tstr\tx9, [x0]\n  9f9974:      \tstr\tx0, [x9, #0x8]\n  9f9978:      \tldr\tx9, [x19, #0xa0]\n  9f997c:      \tstr\tx0, [x19, #0x90]\n  9f9980:      \tstrb\twzr, [x19, #0x88]\n  9f9984:      \tadd\tx9, x9, #0x1\n  9f9988:      \tstr\tx9, [x19, #0xa0]\n  9f998c:      \tldrb\tw9, [x20, #0x22]\n  9f9990:      \tcbz\tw9, 0x9f99a8 <PassiveSkillReduceNormalDamage::onTrigger(BattleCard*)+0xac>\n  9f9994:      \tstrb\twzr, [x19, #0x88]\n  9f9998:      \tldp\tx29, x30, [sp, #0x20]\n  9f999c:      \tldp\tx20, x19, [sp, #0x10]\n  9f99a0:      \tldp\tx22, x21, [sp], #0x30\n  9f99a4:      \tret\n  9f99a8:      \tldp\tx10, x9, [x19, #0x40]\n  9f99ac:      \tsub\tx9, x9, x10\n  9f99b0:      \tasr\tx9, x9, #2\n  9f99b4:      \tcmp\tx9, #0x3\n  9f99b8:      \tb.lo\t0x9f99d0 <PassiveSkillReduceNormalDamage::onTrigger(BattleCard*)+0xd4>\n  9f99bc:      \tldr\tw10, [x10, #0x8]\n  9f99c0:      \ttbnz\tw10, #0x1f, 0x9f99d0 <PassiveSkillReduceNormalDamage::onTrigger(BattleCard*)+0xd4>\n  9f99c4:      \tldr\tw11, [x20, #0x64]\n  9f99c8:      \tcmp\tw11, w10\n  9f99cc:      \tb.ne\t0x9f9994 <PassiveSkillReduceNormalDamage::onTrigger(BattleCard*)+0x98>\n  9f99d0:      \tcmp\tx9, #0x2\n  9f99d4:      \tb.lo\t0x9f9998 <PassiveSkillReduceNormalDamage::onTrigger(BattleCard*)+0x9c>\n  9f99d8:      \tldr\tx8, [x8]\n  9f99dc:      \tmov\tw1, #0x64               // =100\n  9f99e0:      \tmov\tw2, #0x1                // =1\n  9f99e4:      \tldr\tx0, [x8, #0x160]\n  9f99e8:      \tbl\t0x6933e0 <_ZN11BattleLogic14getRandomValueEii@plt>\n  9f99ec:      \tldr\tx8, [x19, #0x40]\n  9f99f0:      \tldr\tw8, [x8, #0x4]\n  9f99f4:      \tcmp\tw0, w8\n  9f99f8:      \tb.gt\t0x9f9998 <PassiveSkillReduceNormalDamage::onTrigger(BattleCard*)+0x9c>\n  9f99fc:      \tmov\tx0, x19\n  9f9a00:      \tbl\t0x6935b0 <_ZN14PrototypeSkill19checkSkillConditionEv@plt>\n  9f9a04:      \ttbz\tw0, #0x0, 0x9f9998 <PassiveSkillReduceNormalDamage::onTrigger(BattleCard*)+0x9c>\n  9f9a08:      \tmov\tw8, #0x1                // =1\n  9f9a0c:      \tstrb\tw8, [x19, #0x88]\n  9f9a10:      \tb\t0x9f9998 <PassiveSkillReduceNormalDamage::onTrigger(BattleCard*)+0x9c>\n",
+      "local_text": {
+        "file": "outputs/1101-defense-source-20261103/0x9f98fc.txt",
+        "bytes": 3422,
+        "sha256": "485ace9082f384eca2dc114cd6ace852f4bebfd37b51839d9eb435ad7f9a0d07"
+      }
+    },
+    {
+      "symbol": "_ZN30PassiveSkillReduceNormalDamage10calcDamageEi",
+      "va": "0x9f9a14",
+      "file_offset": 10459668,
+      "size_bytes": 60,
+      "sha256": "7a67f8baf9874ec74f321237b2194c9d6dde687c5ac3b4c5b5be6dd1c73a1ae5",
+      "bytes_hex": "082444a9e003012a1f0109eb60010054080140b9890c8052eaa390526a3daa722801084b087d001b087d2a9b09fd7fd308fd65930001090bc0035fd6",
+      "disassembly": "Disassembly of section .text:\n\n00000000009f9a14 <PassiveSkillReduceNormalDamage::calcDamage(int)>:\n  9f9a14:      \tldp\tx8, x9, [x0, #0x40]\n  9f9a18:      \tmov\tw0, w1\n  9f9a1c:      \tcmp\tx8, x9\n  9f9a20:      \tb.eq\t0x9f9a4c <PassiveSkillReduceNormalDamage::calcDamage(int)+0x38>\n  9f9a24:      \tldr\tw8, [x8]\n  9f9a28:      \tmov\tw9, #0x64               // =100\n  9f9a2c:      \tmov\tw10, #0x851f            // =34079\n  9f9a30:      \tmovk\tw10, #0x51eb, lsl #16\n  9f9a34:      \tsub\tw8, w9, w8\n  9f9a38:      \tmul\tw8, w8, w0\n  9f9a3c:      \tsmull\tx8, w8, w10\n  9f9a40:      \tlsr\tx9, x8, #63\n  9f9a44:      \tasr\tx8, x8, #37\n  9f9a48:      \tadd\tw0, w8, w9\n  9f9a4c:      \tret\n",
+      "local_text": {
+        "file": "outputs/1101-defense-source-20261103/0x9f9a14.txt",
+        "bytes": 685,
+        "sha256": "48269e15ef5194846ecebee63b3f29f1e24ddc830d665e0345188dde56344dce"
+      }
+    },
+    {
+      "symbol": "_ZN33PassiveSkillReduceNormalDamageFixC1EP10BattleCard",
+      "va": "0x9fab90",
+      "file_offset": 10464144,
+      "size_bytes": 128,
+      "sha256": "f572e285bc73b4108361dea802da065bf785123da071ecafd75d12fedddafe98",
+      "bytes_hex": "e8d390522800a07209008012081000b928008052091c00b909c001911f4001f81f0403a91f2400b91fa000391ffc04a91f2000f909fc07a908400079084002911f5000f91f3000f91f6800b91f100179093800f9c94200f0297d42f9082009a9c82800f000a942fd2941009148008052090000f9085800b9000400fdc0035fd6",
+      "disassembly": "Disassembly of section .text:\n\n00000000009fab90 <PassiveSkillReduceNormalDamageFix::PassiveSkillReduceNormalDamageFix(BattleCard*)>:\n  9fab90:      \tmov\tw8, #0x869f             // =34463\n  9fab94:      \tmovk\tw8, #0x1, lsl #16\n  9fab98:      \tmov\tw9, #-0x1               // =-1\n  9fab9c:      \tstr\tw8, [x0, #0x10]\n  9faba0:      \tmov\tw8, #0x1                // =1\n  9faba4:      \tstr\tw9, [x0, #0x1c]\n  9faba8:      \tadd\tx9, x0, #0x70\n  9fabac:      \tstur\txzr, [x0, #0x14]\n  9fabb0:      \tstp\txzr, x1, [x0, #0x30]\n  9fabb4:      \tstr\twzr, [x0, #0x24]\n  9fabb8:      \tstrb\twzr, [x0, #0x28]\n  9fabbc:      \tstp\txzr, xzr, [x0, #0x48]\n  9fabc0:      \tstr\txzr, [x0, #0x40]\n  9fabc4:      \tstp\tx9, xzr, [x0, #0x78]\n  9fabc8:      \tstrh\tw8, [x0, #0x20]\n  9fabcc:      \tadd\tx8, x0, #0x90\n  9fabd0:      \tstr\txzr, [x0, #0xa0]\n  9fabd4:      \tstr\txzr, [x0, #0x60]\n  9fabd8:      \tstr\twzr, [x0, #0x68]\n  9fabdc:      \tstrh\twzr, [x0, #0x88]\n  9fabe0:      \tstr\tx9, [x0, #0x70]\n  9fabe4:      \tadrp\tx9, 0x1255000\n  9fabe8:      \tldr\tx9, [x9, #0x4f8]\n  9fabec:      \tstp\tx8, x8, [x0, #0x90]\n  9fabf0:      \tadrp\tx8, 0xf15000 <rapidjson::internal::Pow10(int)::e+0x980>\n  9fabf4:      \tldr\td0, [x8, #0x550]\n  9fabf8:      \tadd\tx9, x9, #0x10\n  9fabfc:      \tmov\tw8, #0x2                // =2\n  9fac00:      \tstr\tx9, [x0]\n  9fac04:      \tstr\tw8, [x0, #0x58]\n  9fac08:      \tstr\td0, [x0, #0x8]\n  9fac0c:      \tret\n",
+      "local_text": {
+        "file": "outputs/1101-defense-source-20261103/0x9fab90.txt",
+        "bytes": 1428,
+        "sha256": "cc5dbc6f941e7a6949c87b5fb759c7d8d225671d88f0746b5a15f418efea2970"
+      }
+    },
+    {
+      "symbol": "_ZN33PassiveSkillReduceNormalDamageFix10calcDamageEi",
+      "va": "0x9faf30",
+      "file_offset": 10465072,
+      "size_bytes": 32,
+      "sha256": "edb2d556f2b6ec75b33d9edbf4447ce513938a49cf814de4a66130a5021bb052",
+      "bytes_hex": "082444a9e003012a1f0109eb80000054080140b90800084b007da80ac0035fd6",
+      "disassembly": "Disassembly of section .text:\n\n00000000009faf30 <PassiveSkillReduceNormalDamageFix::calcDamage(int)>:\n  9faf30:      \tldp\tx8, x9, [x0, #0x40]\n  9faf34:      \tmov\tw0, w1\n  9faf38:      \tcmp\tx8, x9\n  9faf3c:      \tb.eq\t0x9faf4c <PassiveSkillReduceNormalDamageFix::calcDamage(int)+0x1c>\n  9faf40:      \tldr\tw8, [x8]\n  9faf44:      \tsub\tw8, w0, w8\n  9faf48:      \tbic\tw0, w8, w8, asr #31\n  9faf4c:      \tret\n",
+      "local_text": {
+        "file": "outputs/1101-defense-source-20261103/0x9faf30.txt",
+        "bytes": 415,
+        "sha256": "5bea4cb3413c8517147f213e55b99aa6a029484d6dbfea2c6054349c9f82dcfe"
+      }
+    },
+    {
+      "symbol": "_ZN10BattleCard25duringReceiveNormalDamageEPS_",
+      "va": "0x9dd454",
+      "file_offset": 10343508,
+      "size_bytes": 560,
+      "sha256": "eb35bbc78fb98ced292563dc214e7bff164f74e85c144aa6cc9f7659f835836f",
+      "bytes_hex": "ff0302d1fc6f02a9fa6703a9f85f04a9f65705a9f44f06a9fd7b07a9fdc3019159d03bd5281740f9f30301aaf40300aae80f00f9287840b909a840b92a8040b93f0500714801080b2b0100541501094b2801084bbf02007188aa00b9ed06005488a640f9a80000b507000014f503082a88a640f9880000b4080940b91f0100712c0500549aee4ba95f031bebc0040054d64300b0b74300d0d66246f9f75e44f93c008052400340f9c00000b55a2300917f031aeb60030054400340f980ffffb4e10316aae20317aae3031faa08f7f297e0feffb4085840b9f80300aa1f09007161feff54880240f9e10318aae20313aa00b140f90ac1f2970823423988fdff34080340f9e00318aae103152a081140f900013fd6f503002afc031f2ae4ffff171c060036e00314aae10313aae203152a2fa8f2973200001488a640f9880000b4080940b91f0100718c04005498ea4ba91f031aeb20040054d64300b0f7430090d66246f9f77e44f9000340f9800100b506000014356800b9880240f9e20313aa00b140f9e6c0f297182300915f0318eb40020054000340f980ffffb4e10316aae20317aae3031faad1f6f297e0feffb4085840b9e10300aa1f0d007161feff54280840b91f41037160fdff541f31037120fdff54edffff17e0031f2a08000014880240f9e103009100b140f9ff570029f3d300a91671f29700008012281740f9e90f40f91f0109eb21010054fd7b47a9f44f46a9f65745a9f85f44a9fa6743a9fc6f42a9ff030291c0035fd6e8b6f297",
+      "disassembly": "Disassembly of section .text:\n\n00000000009dd454 <BattleCard::duringReceiveNormalDamage(BattleCard*)>:\n  9dd454:      \tsub\tsp, sp, #0x80\n  9dd458:      \tstp\tx28, x27, [sp, #0x20]\n  9dd45c:      \tstp\tx26, x25, [sp, #0x30]\n  9dd460:      \tstp\tx24, x23, [sp, #0x40]\n  9dd464:      \tstp\tx22, x21, [sp, #0x50]\n  9dd468:      \tstp\tx20, x19, [sp, #0x60]\n  9dd46c:      \tstp\tx29, x30, [sp, #0x70]\n  9dd470:      \tadd\tx29, sp, #0x70\n  9dd474:      \tmrs\tx25, TPIDR_EL0\n  9dd478:      \tldr\tx8, [x25, #0x28]\n  9dd47c:      \tmov\tx19, x1\n  9dd480:      \tmov\tx20, x0\n  9dd484:      \tstr\tx8, [sp, #0x18]\n  9dd488:      \tldr\tw8, [x1, #0x78]\n  9dd48c:      \tldr\tw9, [x0, #0xa8]\n  9dd490:      \tldr\tw10, [x1, #0x80]\n  9dd494:      \tcmp\tw9, #0x1\n  9dd498:      \tadd\tw8, w10, w8\n  9dd49c:      \tb.lt\t0x9dd4c0 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x6c>\n  9dd4a0:      \tsub\tw21, w8, w9\n  9dd4a4:      \tsub\tw8, w9, w8\n  9dd4a8:      \tcmp\tw21, #0x0\n  9dd4ac:      \tstr\tw8, [x20, #0xa8]\n  9dd4b0:      \tb.le\t0x9dd58c <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x138>\n  9dd4b4:      \tldr\tx8, [x20, #0x148]\n  9dd4b8:      \tcbnz\tx8, 0x9dd4cc <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x78>\n  9dd4bc:      \tb\t0x9dd4d8 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x84>\n  9dd4c0:      \tmov\tw21, w8\n  9dd4c4:      \tldr\tx8, [x20, #0x148]\n  9dd4c8:      \tcbz\tx8, 0x9dd4d8 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x84>\n  9dd4cc:      \tldr\tw8, [x8, #0x8]\n  9dd4d0:      \tcmp\tw8, #0x0\n  9dd4d4:      \tb.gt\t0x9dd578 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x124>\n  9dd4d8:      \tldp\tx26, x27, [x20, #0xb8]\n  9dd4dc:      \tcmp\tx26, x27\n  9dd4e0:      \tb.eq\t0x9dd578 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x124>\n  9dd4e4:      \tadrp\tx22, 0x1256000\n  9dd4e8:      \tadrp\tx23, 0x1253000\n  9dd4ec:      \tldr\tx22, [x22, #0xcc0]\n  9dd4f0:      \tldr\tx23, [x23, #0x8b8]\n  9dd4f4:      \tmov\tw28, #0x1               // =1\n  9dd4f8:      \tldr\tx0, [x26]\n  9dd4fc:      \tcbnz\tx0, 0x9dd514 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0xc0>\n  9dd500:      \tadd\tx26, x26, #0x8\n  9dd504:      \tcmp\tx27, x26\n  9dd508:      \tb.eq\t0x9dd574 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x120>\n  9dd50c:      \tldr\tx0, [x26]\n  9dd510:      \tcbz\tx0, 0x9dd500 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0xac>\n  9dd514:      \tmov\tx1, x22\n  9dd518:      \tmov\tx2, x23\n  9dd51c:      \tmov\tx3, xzr\n  9dd520:      \tbl\t0x69b140 <__dynamic_cast@plt>\n  9dd524:      \tcbz\tx0, 0x9dd500 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0xac>\n  9dd528:      \tldr\tw8, [x0, #0x58]\n  9dd52c:      \tmov\tx24, x0\n  9dd530:      \tcmp\tw8, #0x2\n  9dd534:      \tb.ne\t0x9dd500 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0xac>\n  9dd538:      \tldr\tx8, [x20]\n  9dd53c:      \tmov\tx1, x24\n  9dd540:      \tmov\tx2, x19\n  9dd544:      \tldr\tx0, [x8, #0x160]\n  9dd548:      \tbl\t0x68d970 <_ZN11BattleLogic19triggerPassiveSkillEP12PassiveSkillP10BattleCard@plt>\n  9dd54c:      \tldrb\tw8, [x24, #0x88]\n  9dd550:      \tcbz\tw8, 0x9dd500 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0xac>\n  9dd554:      \tldr\tx8, [x24]\n  9dd558:      \tmov\tx0, x24\n  9dd55c:      \tmov\tw1, w21\n  9dd560:      \tldr\tx8, [x8, #0x20]\n  9dd564:      \tblr\tx8\n  9dd568:      \tmov\tw21, w0\n  9dd56c:      \tmov\tw28, wzr\n  9dd570:      \tb\t0x9dd500 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0xac>\n  9dd574:      \ttbz\tw28, #0x0, 0x9dd634 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x1e0>\n  9dd578:      \tmov\tx0, x20\n  9dd57c:      \tmov\tx1, x19\n  9dd580:      \tmov\tw2, w21\n  9dd584:      \tbl\t0x687640 <_ZN10BattleCard19receiveNormalDamageEPS_i@plt>\n  9dd588:      \tb\t0x9dd650 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x1fc>\n  9dd58c:      \tldr\tx8, [x20, #0x148]\n  9dd590:      \tcbz\tx8, 0x9dd5a0 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x14c>\n  9dd594:      \tldr\tw8, [x8, #0x8]\n  9dd598:      \tcmp\tw8, #0x0\n  9dd59c:      \tb.gt\t0x9dd62c <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x1d8>\n  9dd5a0:      \tldp\tx24, x26, [x20, #0xb8]\n  9dd5a4:      \tcmp\tx24, x26\n  9dd5a8:      \tb.eq\t0x9dd62c <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x1d8>\n  9dd5ac:      \tadrp\tx22, 0x1256000\n  9dd5b0:      \tadrp\tx23, 0x1259000\n  9dd5b4:      \tldr\tx22, [x22, #0xcc0]\n  9dd5b8:      \tldr\tx23, [x23, #0x8f8]\n  9dd5bc:      \tldr\tx0, [x24]\n  9dd5c0:      \tcbnz\tx0, 0x9dd5f0 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x19c>\n  9dd5c4:      \tb\t0x9dd5dc <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x188>\n  9dd5c8:      \tstr\tw21, [x1, #0x68]\n  9dd5cc:      \tldr\tx8, [x20]\n  9dd5d0:      \tmov\tx2, x19\n  9dd5d4:      \tldr\tx0, [x8, #0x160]\n  9dd5d8:      \tbl\t0x68d970 <_ZN11BattleLogic19triggerPassiveSkillEP12PassiveSkillP10BattleCard@plt>\n  9dd5dc:      \tadd\tx24, x24, #0x8\n  9dd5e0:      \tcmp\tx26, x24\n  9dd5e4:      \tb.eq\t0x9dd62c <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x1d8>\n  9dd5e8:      \tldr\tx0, [x24]\n  9dd5ec:      \tcbz\tx0, 0x9dd5dc <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x188>\n  9dd5f0:      \tmov\tx1, x22\n  9dd5f4:      \tmov\tx2, x23\n  9dd5f8:      \tmov\tx3, xzr\n  9dd5fc:      \tbl\t0x69b140 <__dynamic_cast@plt>\n  9dd600:      \tcbz\tx0, 0x9dd5dc <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x188>\n  9dd604:      \tldr\tw8, [x0, #0x58]\n  9dd608:      \tmov\tx1, x0\n  9dd60c:      \tcmp\tw8, #0x3\n  9dd610:      \tb.ne\t0x9dd5dc <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x188>\n  9dd614:      \tldr\tw8, [x1, #0x8]\n  9dd618:      \tcmp\tw8, #0xd0\n  9dd61c:      \tb.eq\t0x9dd5c8 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x174>\n  9dd620:      \tcmp\tw8, #0xcc\n  9dd624:      \tb.eq\t0x9dd5c8 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x174>\n  9dd628:      \tb\t0x9dd5dc <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x188>\n  9dd62c:      \tmov\tw0, wzr\n  9dd630:      \tb\t0x9dd650 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x1fc>\n  9dd634:      \tldr\tx8, [x20]\n  9dd638:      \tmov\tx1, sp\n  9dd63c:      \tldr\tx0, [x8, #0x160]\n  9dd640:      \tstp\twzr, w21, [sp]\n  9dd644:      \tstp\tx19, x20, [sp, #0x8]\n  9dd648:      \tbl\t0x679aa0 <_ZN11BattleLogic17addCardDamageTempE14CardDamageTemp@plt>\n  9dd64c:      \tmov\tw0, #-0x1               // =-1\n  9dd650:      \tldr\tx8, [x25, #0x28]\n  9dd654:      \tldr\tx9, [sp, #0x18]\n  9dd658:      \tcmp\tx8, x9\n  9dd65c:      \tb.ne\t0x9dd680 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x22c>\n  9dd660:      \tldp\tx29, x30, [sp, #0x70]\n  9dd664:      \tldp\tx20, x19, [sp, #0x60]\n  9dd668:      \tldp\tx22, x21, [sp, #0x50]\n  9dd66c:      \tldp\tx24, x23, [sp, #0x40]\n  9dd670:      \tldp\tx26, x25, [sp, #0x30]\n  9dd674:      \tldp\tx28, x27, [sp, #0x20]\n  9dd678:      \tadd\tsp, sp, #0x80\n  9dd67c:      \tret\n  9dd680:      \tbl\t0x68b220 <__stack_chk_fail@plt>\n",
+      "local_text": {
+        "file": "outputs/1101-defense-source-20261103/0x9dd454.txt",
+        "bytes": 6923,
+        "sha256": "aea2e2452242acc87b9e78044ef94503a4a8fa6f4a9b27b1044f1473d584a18a"
+      }
+    },
+    {
+      "symbol": "_ZN10BattleCard19receiveDivineDamageEiPS_",
+      "va": "0x9dd2b0",
+      "file_offset": 10343088,
+      "size_bytes": 220,
+      "sha256": "9a6ddc8e0eac3b938d2b1238e40902eb7cafd07fa3b4cfb638833decda450ac3",
+      "bytes_hex": "f90f1bf8f85f01a9f65702a9f44f03a9fd7b04a9fd03019119a04ba9f30300aaf503012a3f0308eba0040054d64300b0b74300d0d66246f9f75e44f9f40302aa200340f9e00000b5686240f9392300913f0308eb40030054200340f960ffffb4e10316aae20317aae3031faa89f7f297c0feffb4085840b9f80300aa1f51007141feff54680240f9e10318aae20314aa00b140f98bc1f2970823423968fdff34080340f9e00318aae103152a081140f900013fd6f503002ae4ffff17e00313aae103152afd7b44a9f44f43a9f65742a9f85f41a9f90745f80ec9f217",
+      "disassembly": "Disassembly of section .text:\n\n00000000009dd2b0 <BattleCard::receiveDivineDamage(int, BattleCard*)>:\n  9dd2b0:      \tstr\tx25, [sp, #-0x50]!\n  9dd2b4:      \tstp\tx24, x23, [sp, #0x10]\n  9dd2b8:      \tstp\tx22, x21, [sp, #0x20]\n  9dd2bc:      \tstp\tx20, x19, [sp, #0x30]\n  9dd2c0:      \tstp\tx29, x30, [sp, #0x40]\n  9dd2c4:      \tadd\tx29, sp, #0x40\n  9dd2c8:      \tldp\tx25, x8, [x0, #0xb8]\n  9dd2cc:      \tmov\tx19, x0\n  9dd2d0:      \tmov\tw21, w1\n  9dd2d4:      \tcmp\tx25, x8\n  9dd2d8:      \tb.eq\t0x9dd36c <BattleCard::receiveDivineDamage(int, BattleCard*)+0xbc>\n  9dd2dc:      \tadrp\tx22, 0x1256000\n  9dd2e0:      \tadrp\tx23, 0x1253000\n  9dd2e4:      \tldr\tx22, [x22, #0xcc0]\n  9dd2e8:      \tldr\tx23, [x23, #0x8b8]\n  9dd2ec:      \tmov\tx20, x2\n  9dd2f0:      \tldr\tx0, [x25]\n  9dd2f4:      \tcbnz\tx0, 0x9dd310 <BattleCard::receiveDivineDamage(int, BattleCard*)+0x60>\n  9dd2f8:      \tldr\tx8, [x19, #0xc0]\n  9dd2fc:      \tadd\tx25, x25, #0x8\n  9dd300:      \tcmp\tx25, x8\n  9dd304:      \tb.eq\t0x9dd36c <BattleCard::receiveDivineDamage(int, BattleCard*)+0xbc>\n  9dd308:      \tldr\tx0, [x25]\n  9dd30c:      \tcbz\tx0, 0x9dd2f8 <BattleCard::receiveDivineDamage(int, BattleCard*)+0x48>\n  9dd310:      \tmov\tx1, x22\n  9dd314:      \tmov\tx2, x23\n  9dd318:      \tmov\tx3, xzr\n  9dd31c:      \tbl\t0x69b140 <__dynamic_cast@plt>\n  9dd320:      \tcbz\tx0, 0x9dd2f8 <BattleCard::receiveDivineDamage(int, BattleCard*)+0x48>\n  9dd324:      \tldr\tw8, [x0, #0x58]\n  9dd328:      \tmov\tx24, x0\n  9dd32c:      \tcmp\tw8, #0x14\n  9dd330:      \tb.ne\t0x9dd2f8 <BattleCard::receiveDivineDamage(int, BattleCard*)+0x48>\n  9dd334:      \tldr\tx8, [x19]\n  9dd338:      \tmov\tx1, x24\n  9dd33c:      \tmov\tx2, x20\n  9dd340:      \tldr\tx0, [x8, #0x160]\n  9dd344:      \tbl\t0x68d970 <_ZN11BattleLogic19triggerPassiveSkillEP12PassiveSkillP10BattleCard@plt>\n  9dd348:      \tldrb\tw8, [x24, #0x88]\n  9dd34c:      \tcbz\tw8, 0x9dd2f8 <BattleCard::receiveDivineDamage(int, BattleCard*)+0x48>\n  9dd350:      \tldr\tx8, [x24]\n  9dd354:      \tmov\tx0, x24\n  9dd358:      \tmov\tw1, w21\n  9dd35c:      \tldr\tx8, [x8, #0x20]\n  9dd360:      \tblr\tx8\n  9dd364:      \tmov\tw21, w0\n  9dd368:      \tb\t0x9dd2f8 <BattleCard::receiveDivineDamage(int, BattleCard*)+0x48>\n  9dd36c:      \tmov\tx0, x19\n  9dd370:      \tmov\tw1, w21\n  9dd374:      \tldp\tx29, x30, [sp, #0x40]\n  9dd378:      \tldp\tx20, x19, [sp, #0x30]\n  9dd37c:      \tldp\tx22, x21, [sp, #0x20]\n  9dd380:      \tldp\tx24, x23, [sp, #0x10]\n  9dd384:      \tldr\tx25, [sp], #0x50\n  9dd388:      \tb\t0x68f7c0 <_ZN10BattleCard13receiveDamageEi@plt>\n",
+      "local_text": {
+        "file": "outputs/1101-defense-source-20261103/0x9dd2b0.txt",
+        "bytes": 2559,
+        "sha256": "86176a071bcd037e60ebe50eead1adab1261ce6d6c21a8e2e5f1a45ab7841ac4"
+      }
+    },
+    {
+      "symbol": "_ZN21PassiveSkillCoverLink9onTriggerEP10BattleCard",
+      "va": "0x9fbd60",
+      "file_offset": 10468704,
+      "size_bytes": 1464,
+      "sha256": "0fc5d71519e86b1b962170621fb2e476531cad9274e6b9e96d9546ff5eae084a",
+      "bytes_hex": "ff0303d1fa6707a9f85f08a9f65709a9f44f0aa9fd7b0ba9fdc3029155d03bd5a81640f9f40301aaf30300aa16400291a8831bf8085040f9e80100b4680249a9090540f90a0040f91f0016eb490500f9080540f90a0100f97f5200f9c0000054170440f9a327f297ff0216ebe00317aa81ffff5400038052743200f9b11cf297681e40f916a000a9684a40f9080000f9000500f9682644a96a5240f9766a40b9604a00f9280108cb08fd4293490500911f0900f1695200f97f220239831d0054e00313aae35df297201d0036631e40f9600040f9084840f91f0900f1831c005428008052e983009168220239e92702a9ff1b00f9682240f9080540b91f0500710003005448080035e8230091a1008052e20303aa078bf297e81b40f9c80400b4e80342a9f4830091090540f90a0040f91f0014eb490500f9080540f90a0100f9ff1b00f980030054170440f96927f297ff0214ebe00317aa81ffff5416000014626440b9e8230091a1008052593ef297e81b40f9080200b4e80342a9f4830091090540f90a0040f91f0014eb490500f9080540f90a0100f9ff1b00f9c0000054170440f95327f297ff0214ebe00317aa81ffff54e80f40f9a80400b4e9ab40a92b0540f94c0140f98b0500f92b0540f96c0100f9eb1340f9ec8300916a0500f94b0100f9e91300f92c0500f9e91b40f9ff0f00f92801088be81b00f9e81b40f9a80200b57f2202399900001499f9f197f40300aac00100b400038052491cf297e81340f9e983009109d000a9080000f9000500f9e81b40f9e01300f908050091e81b00f9880000b5efffff17e81b40f9a8fdffb42800805268220239e00313aad42cf297f4230091f4d300a9ff0f00f900038052331cf297681e40f929008052145000a9e08300a9e90f00f9080800f9682644a9290108cb29fd42933f0d00f143010054000940bd0959b8522201271ec102221e00d8215e0018221e0008211e2028201e1600381e080140b9890c80520a59a852f91740f92801084b4101271e0201221ec002221e4118211efa8300912008201e5f0319eb1800381ef7031f2a00020054e83340b9c902184b340dc81a200b40f9c00000b5390740f95f0319eb00010054200b40f980ffffb4e103142ae2031faa57fcf1971700170bf7ffff171f030071cd000054601e40f9017fb80ae2031faa4ffcf1971700170b776a00b9a84200b008bd41f9b34200d008fddf08730247f928090036a801805209008012ff2b00f9a8c31ab8e94f00b9ff2300f9e8e30091a05301d1e1430191e2830091e3330191e40301917f59ff97601240f9e00000b4e81f40f9a8031bf8080040f9081940f9a14301d100013fd6e01f40f9ff1f00f9800000b4080040f9080540f900013fd6e80f40f9080200b4e88340a9f3230091090540f90a0040f91f0013eb490500f9080540f90a0100f9ff0f00f9c0000054140440f9b626f2979f0213ebe00314aa81ffff54e81b40f9080200b4e80342a9f3830091090540f90a0040f91f0013eb490500f9080540f90a0100f9ff1b00f9c0000054140440f9a526f2979f0213ebe00314aa81ffff54a81640f9a9835bf81f0109ebe1020054fd7b4ba9f44f4aa9f65749a9f85f48a9fa6747a9ff030391c0035fd6a04200b000bc41f99455f297a0f6ff347f1200f9a04200b0001c43f9023a00d042800091e10313aa744ef297a04200b000bc41f9856ff297aaffff17fb3bf2970e0000140d000014f30300aae01f40f9ff1f00f9e00100b4080040f9080540f900013fd6e80f40f9880100b51a0000140200001401000014f30300aae81b40f9e80200b52500001401000014f30300aae80f40f9080200b4e88340a9f4230091090540f90a0040f91f0014eb490500f9080540f90a0100f9ff0f00f9c0000054150440f96526f297bf0214ebe00315aa81ffff54e81b40f9080200b4e80342a9f4830091090540f90a0040f91f0014eb490500f9080540f90a0100f9ff1b00f9c0000054150440f95426f297bf0214ebe00315aa81ffff54e00313aab7fff197",
+      "disassembly": "Disassembly of section .text:\n\n00000000009fbd60 <PassiveSkillCoverLink::onTrigger(BattleCard*)>:\n  9fbd60:      \tsub\tsp, sp, #0xc0\n  9fbd64:      \tstp\tx26, x25, [sp, #0x70]\n  9fbd68:      \tstp\tx24, x23, [sp, #0x80]\n  9fbd6c:      \tstp\tx22, x21, [sp, #0x90]\n  9fbd70:      \tstp\tx20, x19, [sp, #0xa0]\n  9fbd74:      \tstp\tx29, x30, [sp, #0xb0]\n  9fbd78:      \tadd\tx29, sp, #0xb0\n  9fbd7c:      \tmrs\tx21, TPIDR_EL0\n  9fbd80:      \tldr\tx8, [x21, #0x28]\n  9fbd84:      \tmov\tx20, x1\n  9fbd88:      \tmov\tx19, x0\n  9fbd8c:      \tadd\tx22, x0, #0x90\n  9fbd90:      \tstur\tx8, [x29, #-0x48]\n  9fbd94:      \tldr\tx8, [x0, #0xa0]\n  9fbd98:      \tcbz\tx8, 0x9fbdd4 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x74>\n  9fbd9c:      \tldp\tx8, x0, [x19, #0x90]\n  9fbda0:      \tldr\tx9, [x8, #0x8]\n  9fbda4:      \tldr\tx10, [x0]\n  9fbda8:      \tcmp\tx0, x22\n  9fbdac:      \tstr\tx9, [x10, #0x8]\n  9fbdb0:      \tldr\tx8, [x8, #0x8]\n  9fbdb4:      \tstr\tx10, [x8]\n  9fbdb8:      \tstr\txzr, [x19, #0xa0]\n  9fbdbc:      \tb.eq\t0x9fbdd4 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x74>\n  9fbdc0:      \tldr\tx23, [x0, #0x8]\n  9fbdc4:      \tbl\t0x685c50 <_ZdlPv@plt>\n  9fbdc8:      \tcmp\tx23, x22\n  9fbdcc:      \tmov\tx0, x23\n  9fbdd0:      \tb.ne\t0x9fbdc0 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x60>\n  9fbdd4:      \tmov\tw0, #0x18               // =24\n  9fbdd8:      \tstr\tx20, [x19, #0x60]\n  9fbddc:      \tbl\t0x6830a0 <_Znwm@plt>\n  9fbde0:      \tldr\tx8, [x19, #0x38]\n  9fbde4:      \tstp\tx22, x8, [x0, #0x8]\n  9fbde8:      \tldr\tx8, [x19, #0x90]\n  9fbdec:      \tstr\tx8, [x0]\n  9fbdf0:      \tstr\tx0, [x8, #0x8]\n  9fbdf4:      \tldp\tx8, x9, [x19, #0x40]\n  9fbdf8:      \tldr\tx10, [x19, #0xa0]\n  9fbdfc:      \tldr\tw22, [x19, #0x68]\n  9fbe00:      \tstr\tx0, [x19, #0x90]\n  9fbe04:      \tsub\tx8, x9, x8\n  9fbe08:      \tasr\tx8, x8, #2\n  9fbe0c:      \tadd\tx9, x10, #0x1\n  9fbe10:      \tcmp\tx8, #0x2\n  9fbe14:      \tstr\tx9, [x19, #0xa0]\n  9fbe18:      \tstrb\twzr, [x19, #0x88]\n  9fbe1c:      \tb.lo\t0x9fc1cc <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x46c>\n  9fbe20:      \tmov\tx0, x19\n  9fbe24:      \tbl\t0x6935b0 <_ZN14PrototypeSkill19checkSkillConditionEv@plt>\n  9fbe28:      \ttbz\tw0, #0x0, 0x9fc1cc <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x46c>\n  9fbe2c:      \tldr\tx3, [x19, #0x38]\n  9fbe30:      \tldr\tx0, [x3]\n  9fbe34:      \tldr\tx8, [x0, #0x90]\n  9fbe38:      \tcmp\tx8, #0x2\n  9fbe3c:      \tb.lo\t0x9fc1cc <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x46c>\n  9fbe40:      \tmov\tw8, #0x1                // =1\n  9fbe44:      \tadd\tx9, sp, #0x20\n  9fbe48:      \tstrb\tw8, [x19, #0x88]\n  9fbe4c:      \tstp\tx9, x9, [sp, #0x20]\n  9fbe50:      \tstr\txzr, [sp, #0x30]\n  9fbe54:      \tldr\tx8, [x19, #0x40]\n  9fbe58:      \tldr\tw8, [x8, #0x4]\n  9fbe5c:      \tcmp\tw8, #0x1\n  9fbe60:      \tb.eq\t0x9fbec0 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x160>\n  9fbe64:      \tcbnz\tw8, 0x9fbf6c <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x20c>\n  9fbe68:      \tadd\tx8, sp, #0x8\n  9fbe6c:      \tmov\tw1, #0x5                // =5\n  9fbe70:      \tmov\tx2, x3\n  9fbe74:      \tbl\t0x69ea90 <_ZN12BattlePlayer18chooseCardsInFieldEiP10BattleCard@plt>\n  9fbe78:      \tldr\tx8, [sp, #0x30]\n  9fbe7c:      \tcbz\tx8, 0x9fbf14 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x1b4>\n  9fbe80:      \tldp\tx8, x0, [sp, #0x20]\n  9fbe84:      \tadd\tx20, sp, #0x20\n  9fbe88:      \tldr\tx9, [x8, #0x8]\n  9fbe8c:      \tldr\tx10, [x0]\n  9fbe90:      \tcmp\tx0, x20\n  9fbe94:      \tstr\tx9, [x10, #0x8]\n  9fbe98:      \tldr\tx8, [x8, #0x8]\n  9fbe9c:      \tstr\tx10, [x8]\n  9fbea0:      \tstr\txzr, [sp, #0x30]\n  9fbea4:      \tb.eq\t0x9fbf14 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x1b4>\n  9fbea8:      \tldr\tx23, [x0, #0x8]\n  9fbeac:      \tbl\t0x685c50 <_ZdlPv@plt>\n  9fbeb0:      \tcmp\tx23, x20\n  9fbeb4:      \tmov\tx0, x23\n  9fbeb8:      \tb.ne\t0x9fbea8 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x148>\n  9fbebc:      \tb\t0x9fbf14 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x1b4>\n  9fbec0:      \tldr\tw2, [x3, #0x64]\n  9fbec4:      \tadd\tx8, sp, #0x8\n  9fbec8:      \tmov\tw1, #0x5                // =5\n  9fbecc:      \tbl\t0x68b830 <_ZN12BattlePlayer29chooseCardsSameCountryInFieldEiiP10BattleCard@plt>\n  9fbed0:      \tldr\tx8, [sp, #0x30]\n  9fbed4:      \tcbz\tx8, 0x9fbf14 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x1b4>\n  9fbed8:      \tldp\tx8, x0, [sp, #0x20]\n  9fbedc:      \tadd\tx20, sp, #0x20\n  9fbee0:      \tldr\tx9, [x8, #0x8]\n  9fbee4:      \tldr\tx10, [x0]\n  9fbee8:      \tcmp\tx0, x20\n  9fbeec:      \tstr\tx9, [x10, #0x8]\n  9fbef0:      \tldr\tx8, [x8, #0x8]\n  9fbef4:      \tstr\tx10, [x8]\n  9fbef8:      \tstr\txzr, [sp, #0x30]\n  9fbefc:      \tb.eq\t0x9fbf14 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x1b4>\n  9fbf00:      \tldr\tx23, [x0, #0x8]\n  9fbf04:      \tbl\t0x685c50 <_ZdlPv@plt>\n  9fbf08:      \tcmp\tx23, x20\n  9fbf0c:      \tmov\tx0, x23\n  9fbf10:      \tb.ne\t0x9fbf00 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x1a0>\n  9fbf14:      \tldr\tx8, [sp, #0x18]\n  9fbf18:      \tcbz\tx8, 0x9fbfac <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x24c>\n  9fbf1c:      \tldp\tx9, x10, [sp, #0x8]\n  9fbf20:      \tldr\tx11, [x9, #0x8]\n  9fbf24:      \tldr\tx12, [x10]\n  9fbf28:      \tstr\tx11, [x12, #0x8]\n  9fbf2c:      \tldr\tx11, [x9, #0x8]\n  9fbf30:      \tstr\tx12, [x11]\n  9fbf34:      \tldr\tx11, [sp, #0x20]\n  9fbf38:      \tadd\tx12, sp, #0x20\n  9fbf3c:      \tstr\tx10, [x11, #0x8]\n  9fbf40:      \tstr\tx11, [x10]\n  9fbf44:      \tstr\tx9, [sp, #0x20]\n  9fbf48:      \tstr\tx12, [x9, #0x8]\n  9fbf4c:      \tldr\tx9, [sp, #0x30]\n  9fbf50:      \tstr\txzr, [sp, #0x18]\n  9fbf54:      \tadd\tx8, x9, x8\n  9fbf58:      \tstr\tx8, [sp, #0x30]\n  9fbf5c:      \tldr\tx8, [sp, #0x30]\n  9fbf60:      \tcbnz\tx8, 0x9fbfb4 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x254>\n  9fbf64:      \tstrb\twzr, [x19, #0x88]\n  9fbf68:      \tb\t0x9fc1cc <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x46c>\n  9fbf6c:      \tbl\t0x67a5d0 <_ZN12BattlePlayer22chooseOneCardHpHighestEv@plt>\n  9fbf70:      \tmov\tx20, x0\n  9fbf74:      \tcbz\tx0, 0x9fbfac <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x24c>\n  9fbf78:      \tmov\tw0, #0x18               // =24\n  9fbf7c:      \tbl\t0x6830a0 <_Znwm@plt>\n  9fbf80:      \tldr\tx8, [sp, #0x20]\n  9fbf84:      \tadd\tx9, sp, #0x20\n  9fbf88:      \tstp\tx9, x20, [x0, #0x8]\n  9fbf8c:      \tstr\tx8, [x0]\n  9fbf90:      \tstr\tx0, [x8, #0x8]\n  9fbf94:      \tldr\tx8, [sp, #0x30]\n  9fbf98:      \tstr\tx0, [sp, #0x20]\n  9fbf9c:      \tadd\tx8, x8, #0x1\n  9fbfa0:      \tstr\tx8, [sp, #0x30]\n  9fbfa4:      \tcbnz\tx8, 0x9fbfb4 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x254>\n  9fbfa8:      \tb\t0x9fbf64 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x204>\n  9fbfac:      \tldr\tx8, [sp, #0x30]\n  9fbfb0:      \tcbz\tx8, 0x9fbf64 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x204>\n  9fbfb4:      \tmov\tw8, #0x1                // =1\n  9fbfb8:      \tstrb\tw8, [x19, #0x88]\n  9fbfbc:      \tmov\tx0, x19\n  9fbfc0:      \tbl\t0x687310 <_ZN14PrototypeSkill19playSkillNameEffectEv@plt>\n  9fbfc4:      \tadd\tx20, sp, #0x8\n  9fbfc8:      \tstp\tx20, x20, [sp, #0x8]\n  9fbfcc:      \tstr\txzr, [sp, #0x18]\n  9fbfd0:      \tmov\tw0, #0x18               // =24\n  9fbfd4:      \tbl\t0x6830a0 <_Znwm@plt>\n  9fbfd8:      \tldr\tx8, [x19, #0x38]\n  9fbfdc:      \tmov\tw9, #0x1                // =1\n  9fbfe0:      \tstp\tx20, x20, [x0]\n  9fbfe4:      \tstp\tx0, x0, [sp, #0x8]\n  9fbfe8:      \tstr\tx9, [sp, #0x18]\n  9fbfec:      \tstr\tx8, [x0, #0x10]\n  9fbff0:      \tldp\tx8, x9, [x19, #0x40]\n  9fbff4:      \tsub\tx9, x9, x8\n  9fbff8:      \tasr\tx9, x9, #2\n  9fbffc:      \tcmp\tx9, #0x3\n  9fc000:      \tb.lo\t0x9fc028 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x2c8>\n  9fc004:      \tldr\ts0, [x8, #0x8]\n  9fc008:      \tmov\tw9, #-0x3d380000        // =-1027080192\n  9fc00c:      \tfmov\ts2, w9\n  9fc010:      \tscvtf\ts1, w22\n  9fc014:      \tscvtf\ts0, s0\n  9fc018:      \tfdiv\ts0, s0, s2\n  9fc01c:      \tfmul\ts0, s0, s1\n  9fc020:      \tfadd\ts0, s1, s0\n  9fc024:      \tfcvtzs\tw22, s0\n  9fc028:      \tldr\tw8, [x8]\n  9fc02c:      \tmov\tw9, #0x64               // =100\n  9fc030:      \tmov\tw10, #0x42c80000        // =1120403456\n  9fc034:      \tldr\tx25, [sp, #0x28]\n  9fc038:      \tsub\tw8, w9, w8\n  9fc03c:      \tfmov\ts1, w10\n  9fc040:      \tscvtf\ts2, w8\n  9fc044:      \tscvtf\ts0, w22\n  9fc048:      \tfdiv\ts1, s2, s1\n  9fc04c:      \tadd\tx26, sp, #0x20\n  9fc050:      \tfmul\ts0, s1, s0\n  9fc054:      \tcmp\tx26, x25\n  9fc058:      \tfcvtzs\tw24, s0\n  9fc05c:      \tmov\tw23, wzr\n  9fc060:      \tb.eq\t0x9fc0a0 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x340>\n  9fc064:      \tldr\tw8, [sp, #0x30]\n  9fc068:      \tsub\tw9, w22, w24\n  9fc06c:      \tsdiv\tw20, w9, w8\n  9fc070:      \tldr\tx0, [x25, #0x10]\n  9fc074:      \tcbnz\tx0, 0x9fc08c <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x32c>\n  9fc078:      \tldr\tx25, [x25, #0x8]\n  9fc07c:      \tcmp\tx26, x25\n  9fc080:      \tb.eq\t0x9fc0a0 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x340>\n  9fc084:      \tldr\tx0, [x25, #0x10]\n  9fc088:      \tcbz\tx0, 0x9fc078 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x318>\n  9fc08c:      \tmov\tw1, w20\n  9fc090:      \tmov\tx2, xzr\n  9fc094:      \tbl\t0x67b1f0 <_ZN10BattleCard19receiveDivineDamageEiPS_@plt>\n  9fc098:      \tadd\tw23, w0, w23\n  9fc09c:      \tb\t0x9fc078 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x318>\n  9fc0a0:      \tcmp\tw24, #0x0\n  9fc0a4:      \tb.le\t0x9fc0bc <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x35c>\n  9fc0a8:      \tldr\tx0, [x19, #0x38]\n  9fc0ac:      \tbic\tw1, w24, w24, asr #31\n  9fc0b0:      \tmov\tx2, xzr\n  9fc0b4:      \tbl\t0x67b1f0 <_ZN10BattleCard19receiveDivineDamageEiPS_@plt>\n  9fc0b8:      \tadd\tw23, w0, w23\n  9fc0bc:      \tstr\tw23, [x19, #0x68]\n  9fc0c0:      \tadrp\tx8, 0x1251000\n  9fc0c4:      \tldr\tx8, [x8, #0x378]\n  9fc0c8:      \tadrp\tx19, 0x1252000\n  9fc0cc:      \tldarb\tw8, [x8]\n  9fc0d0:      \tldr\tx19, [x19, #0xe00]\n  9fc0d4:      \ttbz\tw8, #0x0, 0x9fc1f8 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x498>\n  9fc0d8:      \tmov\tw8, #0xd                // =13\n  9fc0dc:      \tmov\tw9, #-0x1               // =-1\n  9fc0e0:      \tstr\txzr, [sp, #0x50]\n  9fc0e4:      \tstur\tw8, [x29, #-0x54]\n  9fc0e8:      \tstr\tw9, [sp, #0x4c]\n  9fc0ec:      \tstr\txzr, [sp, #0x40]\n  9fc0f0:      \tadd\tx8, sp, #0x38\n  9fc0f4:      \tsub\tx0, x29, #0x54\n  9fc0f8:      \tadd\tx1, sp, #0x50\n  9fc0fc:      \tadd\tx2, sp, #0x20\n  9fc100:      \tadd\tx3, sp, #0x4c\n  9fc104:      \tadd\tx4, sp, #0x40\n  9fc108:      \tbl\t0x9d2704 <CardAfflictionTaunt::~CardAfflictionTaunt()+0x4>\n  9fc10c:      \tldr\tx0, [x19, #0x20]\n  9fc110:      \tcbz\tx0, 0x9fc12c <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x3cc>\n  9fc114:      \tldr\tx8, [sp, #0x38]\n  9fc118:      \tstur\tx8, [x29, #-0x50]\n  9fc11c:      \tldr\tx8, [x0]\n  9fc120:      \tldr\tx8, [x8, #0x30]\n  9fc124:      \tsub\tx1, x29, #0x50\n  9fc128:      \tblr\tx8\n  9fc12c:      \tldr\tx0, [sp, #0x38]\n  9fc130:      \tstr\txzr, [sp, #0x38]\n  9fc134:      \tcbz\tx0, 0x9fc144 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x3e4>\n  9fc138:      \tldr\tx8, [x0]\n  9fc13c:      \tldr\tx8, [x8, #0x8]\n  9fc140:      \tblr\tx8\n  9fc144:      \tldr\tx8, [sp, #0x18]\n  9fc148:      \tcbz\tx8, 0x9fc188 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x428>\n  9fc14c:      \tldp\tx8, x0, [sp, #0x8]\n  9fc150:      \tadd\tx19, sp, #0x8\n  9fc154:      \tldr\tx9, [x8, #0x8]\n  9fc158:      \tldr\tx10, [x0]\n  9fc15c:      \tcmp\tx0, x19\n  9fc160:      \tstr\tx9, [x10, #0x8]\n  9fc164:      \tldr\tx8, [x8, #0x8]\n  9fc168:      \tstr\tx10, [x8]\n  9fc16c:      \tstr\txzr, [sp, #0x18]\n  9fc170:      \tb.eq\t0x9fc188 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x428>\n  9fc174:      \tldr\tx20, [x0, #0x8]\n  9fc178:      \tbl\t0x685c50 <_ZdlPv@plt>\n  9fc17c:      \tcmp\tx20, x19\n  9fc180:      \tmov\tx0, x20\n  9fc184:      \tb.ne\t0x9fc174 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x414>\n  9fc188:      \tldr\tx8, [sp, #0x30]\n  9fc18c:      \tcbz\tx8, 0x9fc1cc <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x46c>\n  9fc190:      \tldp\tx8, x0, [sp, #0x20]\n  9fc194:      \tadd\tx19, sp, #0x20\n  9fc198:      \tldr\tx9, [x8, #0x8]\n  9fc19c:      \tldr\tx10, [x0]\n  9fc1a0:      \tcmp\tx0, x19\n  9fc1a4:      \tstr\tx9, [x10, #0x8]\n  9fc1a8:      \tldr\tx8, [x8, #0x8]\n  9fc1ac:      \tstr\tx10, [x8]\n  9fc1b0:      \tstr\txzr, [sp, #0x30]\n  9fc1b4:      \tb.eq\t0x9fc1cc <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x46c>\n  9fc1b8:      \tldr\tx20, [x0, #0x8]\n  9fc1bc:      \tbl\t0x685c50 <_ZdlPv@plt>\n  9fc1c0:      \tcmp\tx20, x19\n  9fc1c4:      \tmov\tx0, x20\n  9fc1c8:      \tb.ne\t0x9fc1b8 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x458>\n  9fc1cc:      \tldr\tx8, [x21, #0x28]\n  9fc1d0:      \tldur\tx9, [x29, #-0x48]\n  9fc1d4:      \tcmp\tx8, x9\n  9fc1d8:      \tb.ne\t0x9fc234 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x4d4>\n  9fc1dc:      \tldp\tx29, x30, [sp, #0xb0]\n  9fc1e0:      \tldp\tx20, x19, [sp, #0xa0]\n  9fc1e4:      \tldp\tx22, x21, [sp, #0x90]\n  9fc1e8:      \tldp\tx24, x23, [sp, #0x80]\n  9fc1ec:      \tldp\tx26, x25, [sp, #0x70]\n  9fc1f0:      \tadd\tsp, sp, #0xc0\n  9fc1f4:      \tret\n  9fc1f8:      \tadrp\tx0, 0x1251000\n  9fc1fc:      \tldr\tx0, [x0, #0x378]\n  9fc200:      \tbl\t0x691850 <__cxa_guard_acquire@plt>\n  9fc204:      \tcbz\tw0, 0x9fc0d8 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x378>\n  9fc208:      \tstr\txzr, [x19, #0x20]\n  9fc20c:      \tadrp\tx0, 0x1251000\n  9fc210:      \tldr\tx0, [x0, #0x638]\n  9fc214:      \tadrp\tx2, 0x113e000 <z_errmsg+0x30>\n  9fc218:      \tadd\tx2, x2, #0x20\n  9fc21c:      \tmov\tx1, x19\n  9fc220:      \tbl\t0x68fbf0 <__cxa_atexit@plt>\n  9fc224:      \tadrp\tx0, 0x1251000\n  9fc228:      \tldr\tx0, [x0, #0x378]\n  9fc22c:      \tbl\t0x698040 <__cxa_guard_release@plt>\n  9fc230:      \tb\t0x9fc0d8 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x378>\n  9fc234:      \tbl\t0x68b220 <__stack_chk_fail@plt>\n  9fc238:      \tb\t0x9fc270 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x510>\n  9fc23c:      \tb\t0x9fc270 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x510>\n  9fc240:      \tmov\tx19, x0\n  9fc244:      \tldr\tx0, [sp, #0x38]\n  9fc248:      \tstr\txzr, [sp, #0x38]\n  9fc24c:      \tcbz\tx0, 0x9fc288 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x528>\n  9fc250:      \tldr\tx8, [x0]\n  9fc254:      \tldr\tx8, [x8, #0x8]\n  9fc258:      \tblr\tx8\n  9fc25c:      \tldr\tx8, [sp, #0x18]\n  9fc260:      \tcbnz\tx8, 0x9fc290 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x530>\n  9fc264:      \tb\t0x9fc2cc <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x56c>\n  9fc268:      \tb\t0x9fc270 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x510>\n  9fc26c:      \tb\t0x9fc270 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x510>\n  9fc270:      \tmov\tx19, x0\n  9fc274:      \tldr\tx8, [sp, #0x30]\n  9fc278:      \tcbnz\tx8, 0x9fc2d4 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x574>\n  9fc27c:      \tb\t0x9fc310 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x5b0>\n  9fc280:      \tb\t0x9fc284 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x524>\n  9fc284:      \tmov\tx19, x0\n  9fc288:      \tldr\tx8, [sp, #0x18]\n  9fc28c:      \tcbz\tx8, 0x9fc2cc <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x56c>\n  9fc290:      \tldp\tx8, x0, [sp, #0x8]\n  9fc294:      \tadd\tx20, sp, #0x8\n  9fc298:      \tldr\tx9, [x8, #0x8]\n  9fc29c:      \tldr\tx10, [x0]\n  9fc2a0:      \tcmp\tx0, x20\n  9fc2a4:      \tstr\tx9, [x10, #0x8]\n  9fc2a8:      \tldr\tx8, [x8, #0x8]\n  9fc2ac:      \tstr\tx10, [x8]\n  9fc2b0:      \tstr\txzr, [sp, #0x18]\n  9fc2b4:      \tb.eq\t0x9fc2cc <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x56c>\n  9fc2b8:      \tldr\tx21, [x0, #0x8]\n  9fc2bc:      \tbl\t0x685c50 <_ZdlPv@plt>\n  9fc2c0:      \tcmp\tx21, x20\n  9fc2c4:      \tmov\tx0, x21\n  9fc2c8:      \tb.ne\t0x9fc2b8 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x558>\n  9fc2cc:      \tldr\tx8, [sp, #0x30]\n  9fc2d0:      \tcbz\tx8, 0x9fc310 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x5b0>\n  9fc2d4:      \tldp\tx8, x0, [sp, #0x20]\n  9fc2d8:      \tadd\tx20, sp, #0x20\n  9fc2dc:      \tldr\tx9, [x8, #0x8]\n  9fc2e0:      \tldr\tx10, [x0]\n  9fc2e4:      \tcmp\tx0, x20\n  9fc2e8:      \tstr\tx9, [x10, #0x8]\n  9fc2ec:      \tldr\tx8, [x8, #0x8]\n  9fc2f0:      \tstr\tx10, [x8]\n  9fc2f4:      \tstr\txzr, [sp, #0x30]\n  9fc2f8:      \tb.eq\t0x9fc310 <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x5b0>\n  9fc2fc:      \tldr\tx21, [x0, #0x8]\n  9fc300:      \tbl\t0x685c50 <_ZdlPv@plt>\n  9fc304:      \tcmp\tx21, x20\n  9fc308:      \tmov\tx0, x21\n  9fc30c:      \tb.ne\t0x9fc2fc <PassiveSkillCoverLink::onTrigger(BattleCard*)+0x59c>\n  9fc310:      \tmov\tx0, x19\n  9fc314:      \tbl\t0x67c1f0 <_Unwind_Resume@plt>\n",
+      "local_text": {
+        "file": "outputs/1101-defense-source-20261103/0x9fbd60.txt",
+        "bytes": 16598,
+        "sha256": "2731b64473ef03a47393aab1df46569a9056699ed384821fa82475b74ce83a8e"
+      }
+    },
+    {
+      "symbol": "_ZN13ConfigManager16getBlessConflictEiiii",
+      "va": "0xa3b26c",
+      "file_offset": 10728044,
+      "size_bytes": 1116,
+      "sha256": "1060bb6a81a8fd42c906315626e3c693361d85f6ae43fe298f71cea8cceb65be",
+      "bytes_hex": "ff0303d1fc6f06a9fa6707a9f85f08a9f65709a9f44f0aa9fd7b0ba9fdc302914ad03bd5481540f9e82f00f9c412003413a044a9f50300aa7f0208eb40120054f403042af603032a693240b93f01016ba000005473c203911f0113eb61ffff5489000014131100b4ea0700f9ffff04a9ff2300f9e8a30091e00313aae103022af7a30091f062f197fa1b40f9ff021aebc0050054bba20191fca300916a0340f9ca0000b55a0740f99f031aebe00400546a0340f98affffb4491340b9e8031baa4b2140b97f01096beba79f1a08b18a9a4a596bf86affffb51f011beb40feff540a2140b95f01096becfdff54e9ab44a918d101913f010aeba2000054080340b9284500b8e92700f904000014e0030191e10318aae064f197b7e64aa9ff0219eb20fcff54180340b9e2030191e00317aae103182aec9bf197f76200913f0317eb41ffff54d8ffff17df020071cd040054e90315aa2a8d46f86a0400b4e80309aa4b2140b97f01166beba79f1a08b18a9a4a596bf86affffb51f0109eb40030054092140b93f01166bec020054e9ab44a917d101913f010aeba2000054e80240b9284500b8e92700f904000014e0030191e10317aab864f197b6e24aa9df0218eb20010054f70240b9e2030191e00316aae103172ac49bf197d66200911f0316eb41ffff54a88e46f8a80100b4f60315aa092140b93f01146be9a79f1ad6b2889a085969f868ffffb5df0215eb80000054c82240b91f01146b0d050054f3031f2ae81f40f9080200b4e88342a9f4a30091090540f90a0040f91f0014eb490500f9080540f90a0100f9ff1f00f9c0000054150440f9e429f197bf0214ebe00315aa81ffff54e02340f9600000b4e02700f9dd29f197ea0740f9730000342000805202000014e0031f2a481540f9e92f40f91f0109eb210a0054fd7b4ba9f44f4aa9f65749a9f85f48a9fa6747a9fc6f46a9ff030391c0035fd6c87640b91fd107714b040054c1220291e04300910297f197c87640b908d107511f15007148060054e926009029310c918a0000102b6968384a090b8b40011fd6e80b40f9693640b90a0140b93f010a6b4101005433008052480100b50c000014e80b40f96ad24139090140b96a0500343f05007100ffff54f3031f2a880000b4e00308aae80f00f9a929f19773010035e92344a93f0108eba0000054ca7640b92b0140b97f010a6b01010054ec0309aa9f0108eb80f5ff5433008052e81f40f988f5ffb5baffff170b1100d17f0109eba0f4ff542d0540b92c110091e9030caabf010a6b41ffff54f2ffff17e80b40f9f3031f2a68fcffb5e5ffff17e80b40f9693e40b90a0140b94901090b3f0500714afbff54d0ffff1709fbff35ceffff17f73ef1970800001407000014f30300aae02340f9000300b5190000140200001401000014e81f40f9f30300aa080200b4e88342a9f4a30091090540f90a0040f91f0014eb490500f9080540f90a0100f9ff1f00f9c0000054150440f96c29f197bf0214ebe00315aa81ffff54e02340f9600000b4e02700f96529f197e00313aacb02f197",
+      "disassembly": "Disassembly of section .text:\n\n0000000000a3b26c <ConfigManager::getBlessConflict(int, int, int, int)>:\n  a3b26c:      \tsub\tsp, sp, #0xc0\n  a3b270:      \tstp\tx28, x27, [sp, #0x60]\n  a3b274:      \tstp\tx26, x25, [sp, #0x70]\n  a3b278:      \tstp\tx24, x23, [sp, #0x80]\n  a3b27c:      \tstp\tx22, x21, [sp, #0x90]\n  a3b280:      \tstp\tx20, x19, [sp, #0xa0]\n  a3b284:      \tstp\tx29, x30, [sp, #0xb0]\n  a3b288:      \tadd\tx29, sp, #0xb0\n  a3b28c:      \tmrs\tx10, TPIDR_EL0\n  a3b290:      \tldr\tx8, [x10, #0x28]\n  a3b294:      \tstr\tx8, [sp, #0x58]\n  a3b298:      \tcbz\tw4, 0xa3b4f0 <ConfigManager::getBlessConflict(int, int, int, int)+0x284>\n  a3b29c:      \tldp\tx19, x8, [x0, #0x48]\n  a3b2a0:      \tmov\tx21, x0\n  a3b2a4:      \tcmp\tx19, x8\n  a3b2a8:      \tb.eq\t0xa3b4f0 <ConfigManager::getBlessConflict(int, int, int, int)+0x284>\n  a3b2ac:      \tmov\tw20, w4\n  a3b2b0:      \tmov\tw22, w3\n  a3b2b4:      \tldr\tw9, [x19, #0x30]\n  a3b2b8:      \tcmp\tw9, w1\n  a3b2bc:      \tb.eq\t0xa3b2d0 <ConfigManager::getBlessConflict(int, int, int, int)+0x64>\n  a3b2c0:      \tadd\tx19, x19, #0xf0\n  a3b2c4:      \tcmp\tx8, x19\n  a3b2c8:      \tb.ne\t0xa3b2b4 <ConfigManager::getBlessConflict(int, int, int, int)+0x48>\n  a3b2cc:      \tb\t0xa3b4f0 <ConfigManager::getBlessConflict(int, int, int, int)+0x284>\n  a3b2d0:      \tcbz\tx19, 0xa3b4f0 <ConfigManager::getBlessConflict(int, int, int, int)+0x284>\n  a3b2d4:      \tstr\tx10, [sp, #0x8]\n  a3b2d8:      \tstp\txzr, xzr, [sp, #0x48]\n  a3b2dc:      \tstr\txzr, [sp, #0x40]\n  a3b2e0:      \tadd\tx8, sp, #0x28\n  a3b2e4:      \tmov\tx0, x19\n  a3b2e8:      \tmov\tw1, w2\n  a3b2ec:      \tadd\tx23, sp, #0x28\n  a3b2f0:      \tbl\t0x693eb0 <_ZN10CardConfig9getSkillsEi@plt>\n  a3b2f4:      \tldr\tx26, [sp, #0x30]\n  a3b2f8:      \tcmp\tx23, x26\n  a3b2fc:      \tb.eq\t0xa3b3b4 <ConfigManager::getBlessConflict(int, int, int, int)+0x148>\n  a3b300:      \tadd\tx27, x21, #0x68\n  a3b304:      \tadd\tx28, sp, #0x28\n  a3b308:      \tldr\tx10, [x27]\n  a3b30c:      \tcbnz\tx10, 0xa3b324 <ConfigManager::getBlessConflict(int, int, int, int)+0xb8>\n  a3b310:      \tldr\tx26, [x26, #0x8]\n  a3b314:      \tcmp\tx28, x26\n  a3b318:      \tb.eq\t0xa3b3b4 <ConfigManager::getBlessConflict(int, int, int, int)+0x148>\n  a3b31c:      \tldr\tx10, [x27]\n  a3b320:      \tcbz\tx10, 0xa3b310 <ConfigManager::getBlessConflict(int, int, int, int)+0xa4>\n  a3b324:      \tldr\tw9, [x26, #0x10]\n  a3b328:      \tmov\tx8, x27\n  a3b32c:      \tldr\tw11, [x10, #0x20]\n  a3b330:      \tcmp\tw11, w9\n  a3b334:      \tcset\tw11, lt\n  a3b338:      \tcsel\tx8, x8, x10, lt\n  a3b33c:      \tldr\tx10, [x10, w11, uxtw #3]\n  a3b340:      \tcbnz\tx10, 0xa3b32c <ConfigManager::getBlessConflict(int, int, int, int)+0xc0>\n  a3b344:      \tcmp\tx8, x27\n  a3b348:      \tb.eq\t0xa3b310 <ConfigManager::getBlessConflict(int, int, int, int)+0xa4>\n  a3b34c:      \tldr\tw10, [x8, #0x20]\n  a3b350:      \tcmp\tw10, w9\n  a3b354:      \tb.gt\t0xa3b310 <ConfigManager::getBlessConflict(int, int, int, int)+0xa4>\n  a3b358:      \tldp\tx9, x10, [sp, #0x48]\n  a3b35c:      \tadd\tx24, x8, #0x74\n  a3b360:      \tcmp\tx9, x10\n  a3b364:      \tb.hs\t0xa3b378 <ConfigManager::getBlessConflict(int, int, int, int)+0x10c>\n  a3b368:      \tldr\tw8, [x24]\n  a3b36c:      \tstr\tw8, [x9], #0x4\n  a3b370:      \tstr\tx9, [sp, #0x48]\n  a3b374:      \tb\t0xa3b384 <ConfigManager::getBlessConflict(int, int, int, int)+0x118>\n  a3b378:      \tadd\tx0, sp, #0x40\n  a3b37c:      \tmov\tx1, x24\n  a3b380:      \tbl\t0x694700 <_ZNSt6__ndk16vectorIiNS_9allocatorIiEEE24__emplace_back_slow_pathIJRiEEEvDpOT_@plt>\n  a3b384:      \tldp\tx23, x25, [x21, #0xa8]\n  a3b388:      \tcmp\tx23, x25\n  a3b38c:      \tb.eq\t0xa3b310 <ConfigManager::getBlessConflict(int, int, int, int)+0xa4>\n  a3b390:      \tldr\tw24, [x24]\n  a3b394:      \tadd\tx2, sp, #0x40\n  a3b398:      \tmov\tx0, x23\n  a3b39c:      \tmov\tw1, w24\n  a3b3a0:      \tbl\t0x6a2350 <_ZN30InscriptionConflictTypeSection15addConflictTypeEiRNSt6__ndk16vectorIiNS0_9allocatorIiEEEE@plt>\n  a3b3a4:      \tadd\tx23, x23, #0x18\n  a3b3a8:      \tcmp\tx25, x23\n  a3b3ac:      \tb.ne\t0xa3b394 <ConfigManager::getBlessConflict(int, int, int, int)+0x128>\n  a3b3b0:      \tb\t0xa3b310 <ConfigManager::getBlessConflict(int, int, int, int)+0xa4>\n  a3b3b4:      \tcmp\tw22, #0x0\n  a3b3b8:      \tb.le\t0xa3b450 <ConfigManager::getBlessConflict(int, int, int, int)+0x1e4>\n  a3b3bc:      \tmov\tx9, x21\n  a3b3c0:      \tldr\tx10, [x9, #0x68]!\n  a3b3c4:      \tcbz\tx10, 0xa3b450 <ConfigManager::getBlessConflict(int, int, int, int)+0x1e4>\n  a3b3c8:      \tmov\tx8, x9\n  a3b3cc:      \tldr\tw11, [x10, #0x20]\n  a3b3d0:      \tcmp\tw11, w22\n  a3b3d4:      \tcset\tw11, lt\n  a3b3d8:      \tcsel\tx8, x8, x10, lt\n  a3b3dc:      \tldr\tx10, [x10, w11, uxtw #3]\n  a3b3e0:      \tcbnz\tx10, 0xa3b3cc <ConfigManager::getBlessConflict(int, int, int, int)+0x160>\n  a3b3e4:      \tcmp\tx8, x9\n  a3b3e8:      \tb.eq\t0xa3b450 <ConfigManager::getBlessConflict(int, int, int, int)+0x1e4>\n  a3b3ec:      \tldr\tw9, [x8, #0x20]\n  a3b3f0:      \tcmp\tw9, w22\n  a3b3f4:      \tb.gt\t0xa3b450 <ConfigManager::getBlessConflict(int, int, int, int)+0x1e4>\n  a3b3f8:      \tldp\tx9, x10, [sp, #0x48]\n  a3b3fc:      \tadd\tx23, x8, #0x74\n  a3b400:      \tcmp\tx9, x10\n  a3b404:      \tb.hs\t0xa3b418 <ConfigManager::getBlessConflict(int, int, int, int)+0x1ac>\n  a3b408:      \tldr\tw8, [x23]\n  a3b40c:      \tstr\tw8, [x9], #0x4\n  a3b410:      \tstr\tx9, [sp, #0x48]\n  a3b414:      \tb\t0xa3b424 <ConfigManager::getBlessConflict(int, int, int, int)+0x1b8>\n  a3b418:      \tadd\tx0, sp, #0x40\n  a3b41c:      \tmov\tx1, x23\n  a3b420:      \tbl\t0x694700 <_ZNSt6__ndk16vectorIiNS_9allocatorIiEEE24__emplace_back_slow_pathIJRiEEEvDpOT_@plt>\n  a3b424:      \tldp\tx22, x24, [x21, #0xa8]\n  a3b428:      \tcmp\tx22, x24\n  a3b42c:      \tb.eq\t0xa3b450 <ConfigManager::getBlessConflict(int, int, int, int)+0x1e4>\n  a3b430:      \tldr\tw23, [x23]\n  a3b434:      \tadd\tx2, sp, #0x40\n  a3b438:      \tmov\tx0, x22\n  a3b43c:      \tmov\tw1, w23\n  a3b440:      \tbl\t0x6a2350 <_ZN30InscriptionConflictTypeSection15addConflictTypeEiRNSt6__ndk16vectorIiNS0_9allocatorIiEEEE@plt>\n  a3b444:      \tadd\tx22, x22, #0x18\n  a3b448:      \tcmp\tx24, x22\n  a3b44c:      \tb.ne\t0xa3b434 <ConfigManager::getBlessConflict(int, int, int, int)+0x1c8>\n  a3b450:      \tldr\tx8, [x21, #0x68]!\n  a3b454:      \tcbz\tx8, 0xa3b488 <ConfigManager::getBlessConflict(int, int, int, int)+0x21c>\n  a3b458:      \tmov\tx22, x21\n  a3b45c:      \tldr\tw9, [x8, #0x20]\n  a3b460:      \tcmp\tw9, w20\n  a3b464:      \tcset\tw9, lt\n  a3b468:      \tcsel\tx22, x22, x8, lt\n  a3b46c:      \tldr\tx8, [x8, w9, uxtw #3]\n  a3b470:      \tcbnz\tx8, 0xa3b45c <ConfigManager::getBlessConflict(int, int, int, int)+0x1f0>\n  a3b474:      \tcmp\tx22, x21\n  a3b478:      \tb.eq\t0xa3b488 <ConfigManager::getBlessConflict(int, int, int, int)+0x21c>\n  a3b47c:      \tldr\tw8, [x22, #0x20]\n  a3b480:      \tcmp\tw8, w20\n  a3b484:      \tb.le\t0xa3b524 <ConfigManager::getBlessConflict(int, int, int, int)+0x2b8>\n  a3b488:      \tmov\tw19, wzr\n  a3b48c:      \tldr\tx8, [sp, #0x38]\n  a3b490:      \tcbz\tx8, 0xa3b4d0 <ConfigManager::getBlessConflict(int, int, int, int)+0x264>\n  a3b494:      \tldp\tx8, x0, [sp, #0x28]\n  a3b498:      \tadd\tx20, sp, #0x28\n  a3b49c:      \tldr\tx9, [x8, #0x8]\n  a3b4a0:      \tldr\tx10, [x0]\n  a3b4a4:      \tcmp\tx0, x20\n  a3b4a8:      \tstr\tx9, [x10, #0x8]\n  a3b4ac:      \tldr\tx8, [x8, #0x8]\n  a3b4b0:      \tstr\tx10, [x8]\n  a3b4b4:      \tstr\txzr, [sp, #0x38]\n  a3b4b8:      \tb.eq\t0xa3b4d0 <ConfigManager::getBlessConflict(int, int, int, int)+0x264>\n  a3b4bc:      \tldr\tx21, [x0, #0x8]\n  a3b4c0:      \tbl\t0x685c50 <_ZdlPv@plt>\n  a3b4c4:      \tcmp\tx21, x20\n  a3b4c8:      \tmov\tx0, x21\n  a3b4cc:      \tb.ne\t0xa3b4bc <ConfigManager::getBlessConflict(int, int, int, int)+0x250>\n  a3b4d0:      \tldr\tx0, [sp, #0x40]\n  a3b4d4:      \tcbz\tx0, 0xa3b4e0 <ConfigManager::getBlessConflict(int, int, int, int)+0x274>\n  a3b4d8:      \tstr\tx0, [sp, #0x48]\n  a3b4dc:      \tbl\t0x685c50 <_ZdlPv@plt>\n  a3b4e0:      \tldr\tx10, [sp, #0x8]\n  a3b4e4:      \tcbz\tw19, 0xa3b4f0 <ConfigManager::getBlessConflict(int, int, int, int)+0x284>\n  a3b4e8:      \tmov\tw0, #0x1                // =1\n  a3b4ec:      \tb\t0xa3b4f4 <ConfigManager::getBlessConflict(int, int, int, int)+0x288>\n  a3b4f0:      \tmov\tw0, wzr\n  a3b4f4:      \tldr\tx8, [x10, #0x28]\n  a3b4f8:      \tldr\tx9, [sp, #0x58]\n  a3b4fc:      \tcmp\tx8, x9\n  a3b500:      \tb.ne\t0xa3b644 <ConfigManager::getBlessConflict(int, int, int, int)+0x3d8>\n  a3b504:      \tldp\tx29, x30, [sp, #0xb0]\n  a3b508:      \tldp\tx20, x19, [sp, #0xa0]\n  a3b50c:      \tldp\tx22, x21, [sp, #0x90]\n  a3b510:      \tldp\tx24, x23, [sp, #0x80]\n  a3b514:      \tldp\tx26, x25, [sp, #0x70]\n  a3b518:      \tldp\tx28, x27, [sp, #0x60]\n  a3b51c:      \tadd\tsp, sp, #0xc0\n  a3b520:      \tret\n  a3b524:      \tldr\tw8, [x22, #0x74]\n  a3b528:      \tcmp\tw8, #0x1f4\n  a3b52c:      \tb.lt\t0xa3b5b4 <ConfigManager::getBlessConflict(int, int, int, int)+0x348>\n  a3b530:      \tadd\tx1, x22, #0x88\n  a3b534:      \tadd\tx0, sp, #0x10\n  a3b538:      \tbl\t0x6a1140 <_ZNSt6__ndk16vectorIiNS_9allocatorIiEEEC2ERKS3_@plt>\n  a3b53c:      \tldr\tw8, [x22, #0x74]\n  a3b540:      \tsub\tw8, w8, #0x1f4\n  a3b544:      \tcmp\tw8, #0x5\n  a3b548:      \tb.hi\t0xa3b610 <ConfigManager::getBlessConflict(int, int, int, int)+0x3a4>\n  a3b54c:      \tadrp\tx9, 0xf17000 <md5::MD5::HEX_NUMBERS+0x11d>\n  a3b550:      \tadd\tx9, x9, #0x30c\n  a3b554:      \tadr\tx10, 0xa3b564 <ConfigManager::getBlessConflict(int, int, int, int)+0x2f8>\n  a3b558:      \tldrb\tw11, [x9, x8]\n  a3b55c:      \tadd\tx10, x10, x11, lsl #2\n  a3b560:      \tbr\tx10\n  a3b564:      \tldr\tx8, [sp, #0x10]\n  a3b568:      \tldr\tw9, [x19, #0x34]\n  a3b56c:      \tldr\tw10, [x8]\n  a3b570:      \tcmp\tw9, w10\n  a3b574:      \tb.ne\t0xa3b59c <ConfigManager::getBlessConflict(int, int, int, int)+0x330>\n  a3b578:      \tmov\tw19, #0x1               // =1\n  a3b57c:      \tcbnz\tx8, 0xa3b5a4 <ConfigManager::getBlessConflict(int, int, int, int)+0x338>\n  a3b580:      \tb\t0xa3b5b0 <ConfigManager::getBlessConflict(int, int, int, int)+0x344>\n  a3b584:      \tldr\tx8, [sp, #0x10]\n  a3b588:      \tldrb\tw10, [x19, #0x74]\n  a3b58c:      \tldr\tw9, [x8]\n  a3b590:      \tcbz\tw10, 0xa3b63c <ConfigManager::getBlessConflict(int, int, int, int)+0x3d0>\n  a3b594:      \tcmp\tw9, #0x1\n  a3b598:      \tb.eq\t0xa3b578 <ConfigManager::getBlessConflict(int, int, int, int)+0x30c>\n  a3b59c:      \tmov\tw19, wzr\n  a3b5a0:      \tcbz\tx8, 0xa3b5b0 <ConfigManager::getBlessConflict(int, int, int, int)+0x344>\n  a3b5a4:      \tmov\tx0, x8\n  a3b5a8:      \tstr\tx8, [sp, #0x18]\n  a3b5ac:      \tbl\t0x685c50 <_ZdlPv@plt>\n  a3b5b0:      \tcbnz\tw19, 0xa3b5dc <ConfigManager::getBlessConflict(int, int, int, int)+0x370>\n  a3b5b4:      \tldp\tx9, x8, [sp, #0x40]\n  a3b5b8:      \tcmp\tx9, x8\n  a3b5bc:      \tb.eq\t0xa3b5d0 <ConfigManager::getBlessConflict(int, int, int, int)+0x364>\n  a3b5c0:      \tldr\tw10, [x22, #0x74]\n  a3b5c4:      \tldr\tw11, [x9]\n  a3b5c8:      \tcmp\tw11, w10\n  a3b5cc:      \tb.ne\t0xa3b5ec <ConfigManager::getBlessConflict(int, int, int, int)+0x380>\n  a3b5d0:      \tmov\tx12, x9\n  a3b5d4:      \tcmp\tx12, x8\n  a3b5d8:      \tb.eq\t0xa3b488 <ConfigManager::getBlessConflict(int, int, int, int)+0x21c>\n  a3b5dc:      \tmov\tw19, #0x1               // =1\n  a3b5e0:      \tldr\tx8, [sp, #0x38]\n  a3b5e4:      \tcbnz\tx8, 0xa3b494 <ConfigManager::getBlessConflict(int, int, int, int)+0x228>\n  a3b5e8:      \tb\t0xa3b4d0 <ConfigManager::getBlessConflict(int, int, int, int)+0x264>\n  a3b5ec:      \tsub\tx11, x8, #0x4\n  a3b5f0:      \tcmp\tx11, x9\n  a3b5f4:      \tb.eq\t0xa3b488 <ConfigManager::getBlessConflict(int, int, int, int)+0x21c>\n  a3b5f8:      \tldr\tw13, [x9, #0x4]\n  a3b5fc:      \tadd\tx12, x9, #0x4\n  a3b600:      \tmov\tx9, x12\n  a3b604:      \tcmp\tw13, w10\n  a3b608:      \tb.ne\t0xa3b5f0 <ConfigManager::getBlessConflict(int, int, int, int)+0x384>\n  a3b60c:      \tb\t0xa3b5d4 <ConfigManager::getBlessConflict(int, int, int, int)+0x368>\n  a3b610:      \tldr\tx8, [sp, #0x10]\n  a3b614:      \tmov\tw19, wzr\n  a3b618:      \tcbnz\tx8, 0xa3b5a4 <ConfigManager::getBlessConflict(int, int, int, int)+0x338>\n  a3b61c:      \tb\t0xa3b5b0 <ConfigManager::getBlessConflict(int, int, int, int)+0x344>\n  a3b620:      \tldr\tx8, [sp, #0x10]\n  a3b624:      \tldr\tw9, [x19, #0x3c]\n  a3b628:      \tldr\tw10, [x8]\n  a3b62c:      \tadd\tw9, w10, w9\n  a3b630:      \tcmp\tw9, #0x1\n  a3b634:      \tb.ge\t0xa3b59c <ConfigManager::getBlessConflict(int, int, int, int)+0x330>\n  a3b638:      \tb\t0xa3b578 <ConfigManager::getBlessConflict(int, int, int, int)+0x30c>\n  a3b63c:      \tcbnz\tw9, 0xa3b59c <ConfigManager::getBlessConflict(int, int, int, int)+0x330>\n  a3b640:      \tb\t0xa3b578 <ConfigManager::getBlessConflict(int, int, int, int)+0x30c>\n  a3b644:      \tbl\t0x68b220 <__stack_chk_fail@plt>\n  a3b648:      \tb\t0xa3b668 <ConfigManager::getBlessConflict(int, int, int, int)+0x3fc>\n  a3b64c:      \tb\t0xa3b668 <ConfigManager::getBlessConflict(int, int, int, int)+0x3fc>\n  a3b650:      \tmov\tx19, x0\n  a3b654:      \tldr\tx0, [sp, #0x40]\n  a3b658:      \tcbnz\tx0, 0xa3b6b8 <ConfigManager::getBlessConflict(int, int, int, int)+0x44c>\n  a3b65c:      \tb\t0xa3b6c0 <ConfigManager::getBlessConflict(int, int, int, int)+0x454>\n  a3b660:      \tb\t0xa3b668 <ConfigManager::getBlessConflict(int, int, int, int)+0x3fc>\n  a3b664:      \tb\t0xa3b668 <ConfigManager::getBlessConflict(int, int, int, int)+0x3fc>\n  a3b668:      \tldr\tx8, [sp, #0x38]\n  a3b66c:      \tmov\tx19, x0\n  a3b670:      \tcbz\tx8, 0xa3b6b0 <ConfigManager::getBlessConflict(int, int, int, int)+0x444>\n  a3b674:      \tldp\tx8, x0, [sp, #0x28]\n  a3b678:      \tadd\tx20, sp, #0x28\n  a3b67c:      \tldr\tx9, [x8, #0x8]\n  a3b680:      \tldr\tx10, [x0]\n  a3b684:      \tcmp\tx0, x20\n  a3b688:      \tstr\tx9, [x10, #0x8]\n  a3b68c:      \tldr\tx8, [x8, #0x8]\n  a3b690:      \tstr\tx10, [x8]\n  a3b694:      \tstr\txzr, [sp, #0x38]\n  a3b698:      \tb.eq\t0xa3b6b0 <ConfigManager::getBlessConflict(int, int, int, int)+0x444>\n  a3b69c:      \tldr\tx21, [x0, #0x8]\n  a3b6a0:      \tbl\t0x685c50 <_ZdlPv@plt>\n  a3b6a4:      \tcmp\tx21, x20\n  a3b6a8:      \tmov\tx0, x21\n  a3b6ac:      \tb.ne\t0xa3b69c <ConfigManager::getBlessConflict(int, int, int, int)+0x430>\n  a3b6b0:      \tldr\tx0, [sp, #0x40]\n  a3b6b4:      \tcbz\tx0, 0xa3b6c0 <ConfigManager::getBlessConflict(int, int, int, int)+0x454>\n  a3b6b8:      \tstr\tx0, [sp, #0x48]\n  a3b6bc:      \tbl\t0x685c50 <_ZdlPv@plt>\n  a3b6c0:      \tmov\tx0, x19\n  a3b6c4:      \tbl\t0x67c1f0 <_Unwind_Resume@plt>\n",
+      "local_text": {
+        "file": "outputs/1101-defense-source-20261103/0xa3b26c.txt",
+        "bytes": 14404,
+        "sha256": "df5032778e370383f587c2f066c81fb1f5a44d6a334d41ad36344d17119a1c72"
+      }
+    },
+    {
+      "symbol": "_ZN30InscriptionConflictTypeSection15addConflictTypeEiRNSt6__ndk16vectorIiNS0_9allocatorIiEEEE",
+      "va": "0xa51724",
+      "file_offset": 10819364,
+      "size_bytes": 172,
+      "sha256": "4800e12499d88770774c6f5a6985f17b2896b8ba84a94c602edb0279fd917d37",
+      "bytes_hex": "f50f1df8f44f01a9fd7b02a9fd830091145440a99f0215eb20040054880240b9f30302aaea0314aa1f01016b40010054a81200d1e90314aa1f0109eb000300542b0540b92a110091e9030aaa7f01016b41ffff545f0115eb200200549f0215eb010100540e000014e00313aae10314aaafb9f09794120091bf0214eb0001005468a640a91f0109eb02ffff54890240b9094500b8680600f9f7ffff17fd7b42a9f44f41a9f50743f8c0035fd6",
+      "disassembly": "Disassembly of section .text:\n\n0000000000a51724 <InscriptionConflictTypeSection::addConflictType(int, std::__ndk1::vector<int, std::__ndk1::allocator<int>>&)>:\n  a51724:      \tstr\tx21, [sp, #-0x30]!\n  a51728:      \tstp\tx20, x19, [sp, #0x10]\n  a5172c:      \tstp\tx29, x30, [sp, #0x20]\n  a51730:      \tadd\tx29, sp, #0x20\n  a51734:      \tldp\tx20, x21, [x0]\n  a51738:      \tcmp\tx20, x21\n  a5173c:      \tb.eq\t0xa517c0 <InscriptionConflictTypeSection::addConflictType(int, std::__ndk1::vector<int, std::__ndk1::allocator<int>>&)+0x9c>\n  a51740:      \tldr\tw8, [x20]\n  a51744:      \tmov\tx19, x2\n  a51748:      \tmov\tx10, x20\n  a5174c:      \tcmp\tw8, w1\n  a51750:      \tb.eq\t0xa51778 <InscriptionConflictTypeSection::addConflictType(int, std::__ndk1::vector<int, std::__ndk1::allocator<int>>&)+0x54>\n  a51754:      \tsub\tx8, x21, #0x4\n  a51758:      \tmov\tx9, x20\n  a5175c:      \tcmp\tx8, x9\n  a51760:      \tb.eq\t0xa517c0 <InscriptionConflictTypeSection::addConflictType(int, std::__ndk1::vector<int, std::__ndk1::allocator<int>>&)+0x9c>\n  a51764:      \tldr\tw11, [x9, #0x4]\n  a51768:      \tadd\tx10, x9, #0x4\n  a5176c:      \tmov\tx9, x10\n  a51770:      \tcmp\tw11, w1\n  a51774:      \tb.ne\t0xa5175c <InscriptionConflictTypeSection::addConflictType(int, std::__ndk1::vector<int, std::__ndk1::allocator<int>>&)+0x38>\n  a51778:      \tcmp\tx10, x21\n  a5177c:      \tb.eq\t0xa517c0 <InscriptionConflictTypeSection::addConflictType(int, std::__ndk1::vector<int, std::__ndk1::allocator<int>>&)+0x9c>\n  a51780:      \tcmp\tx20, x21\n  a51784:      \tb.ne\t0xa517a4 <InscriptionConflictTypeSection::addConflictType(int, std::__ndk1::vector<int, std::__ndk1::allocator<int>>&)+0x80>\n  a51788:      \tb\t0xa517c0 <InscriptionConflictTypeSection::addConflictType(int, std::__ndk1::vector<int, std::__ndk1::allocator<int>>&)+0x9c>\n  a5178c:      \tmov\tx0, x19\n  a51790:      \tmov\tx1, x20\n  a51794:      \tbl\t0x67fe50 <_ZNSt6__ndk16vectorIiNS_9allocatorIiEEE24__emplace_back_slow_pathIJRKiEEEvDpOT_@plt>\n  a51798:      \tadd\tx20, x20, #0x4\n  a5179c:      \tcmp\tx21, x20\n  a517a0:      \tb.eq\t0xa517c0 <InscriptionConflictTypeSection::addConflictType(int, std::__ndk1::vector<int, std::__ndk1::allocator<int>>&)+0x9c>\n  a517a4:      \tldp\tx8, x9, [x19, #0x8]\n  a517a8:      \tcmp\tx8, x9\n  a517ac:      \tb.hs\t0xa5178c <InscriptionConflictTypeSection::addConflictType(int, std::__ndk1::vector<int, std::__ndk1::allocator<int>>&)+0x68>\n  a517b0:      \tldr\tw9, [x20]\n  a517b4:      \tstr\tw9, [x8], #0x4\n  a517b8:      \tstr\tx8, [x19, #0x8]\n  a517bc:      \tb\t0xa51798 <InscriptionConflictTypeSection::addConflictType(int, std::__ndk1::vector<int, std::__ndk1::allocator<int>>&)+0x74>\n  a517c0:      \tldp\tx29, x30, [sp, #0x20]\n  a517c4:      \tldp\tx20, x19, [sp, #0x10]\n  a517c8:      \tldr\tx21, [sp], #0x30\n  a517cc:      \tret\n",
+      "local_text": {
+        "file": "outputs/1101-defense-source-20261103/0xa51724.txt",
+        "bytes": 2812,
+        "sha256": "dc233d8208e24d77967fad9c767199c6914ea7dccdf3112d8888b868a8309b8c"
+      }
+    }
+  ],
+  "selected_skill_rows": {
+    "2084": {
+      "attributes": {
+        "ID": "2084",
+        "Name": "格挡5",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]受到物理攻击时减少{cg color='253237012'}700{/cg}点伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "格挡",
+        "Prototype": "206"
+      },
+      "children": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "700"
+          },
+          "text": null
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "100"
+          },
+          "text": null
+        }
+      ]
+    },
+    "2212": {
+      "attributes": {
+        "ID": "2212",
+        "Name": "坚韧",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]受到物理攻击时减少{cg color='253237012'}60%{/cg}伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "坚韧",
+        "Prototype": "200"
+      },
+      "children": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "60"
+          },
+          "text": null
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "100"
+          },
+          "text": null
+        }
+      ]
+    },
+    "2253": {
+      "attributes": {
+        "ID": "2253",
+        "Name": "悟法!",
+        "Description": "[ {cg color='108233255'}被动{/cg} ]{cg color='253237012'}45%{/cg}几率再次激活自身所有主动技能（每个主动按原有概率释放）",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "悟法!",
+        "Prototype": "344"
+      },
+      "children": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "40"
+          },
+          "text": null
+        }
+      ]
+    },
+    "1144": {
+      "attributes": {
+        "ID": "1144",
+        "Name": "",
+        "Description": "",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "连营",
+        "Prototype": "221"
+      },
+      "children": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "80"
+          },
+          "text": null
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "0"
+          },
+          "text": null
+        }
+      ]
+    },
+    "1118": {
+      "attributes": {
+        "ID": "1118",
+        "Name": "天韵5",
+        "Description": "[ {cg color='073213012'}主动{/cg} ]恢复场上2个己方卡牌{cg color='253237012'}33%{/cg}生命（与推拿铭文冲突，单次治疗上限值25000）",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "天韵",
+        "Prototype": "61"
+      },
+      "children": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "33"
+          },
+          "text": null
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "2"
+          },
+          "text": null
+        },
+        {
+          "tag": "param3",
+          "attributes": {
+            "Value": "100"
+          },
+          "text": null
+        },
+        {
+          "tag": "param4",
+          "attributes": {
+            "Value": "1"
+          },
+          "text": null
+        },
+        {
+          "tag": "param5",
+          "attributes": {
+            "Value": "25000"
+          },
+          "text": null
+        },
+        {
+          "tag": "param6",
+          "attributes": {
+            "Value": "0"
+          },
+          "text": null
+        }
+      ]
+    },
+    "1108": {
+      "attributes": {
+        "ID": "1108",
+        "Name": "洛神5",
+        "Description": "[ {cg color='073213012'}主动{/cg} ]甄姬专属技，激活{cg color='253237012'}攻击最高{/cg}队友发动攻击，对敌人造成{cg color='253237012'}队友攻击*175%{/cg}真实伤害",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "洛神",
+        "Prototype": "97"
+      },
+      "children": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "100"
+          },
+          "text": null
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "0"
+          },
+          "text": null
+        },
+        {
+          "tag": "param3",
+          "attributes": {
+            "Value": "175"
+          },
+          "text": null
+        },
+        {
+          "tag": "param4",
+          "attributes": {
+            "Value": "1"
+          },
+          "text": null
+        }
+      ]
+    },
+    "1385": {
+      "attributes": {
+        "ID": "1385",
+        "Name": "谦逊5",
+        "Description": "[ {cg color='073213012'}主动{/cg} ]消耗自身{cg color='253237012'}500{/cg}点生命，增加另外队友攻击{cg color='253237012'}150{/cg}点",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "谦逊",
+        "Prototype": "93"
+      },
+      "children": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "30"
+          },
+          "text": null
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "500"
+          },
+          "text": null
+        },
+        {
+          "tag": "param3",
+          "attributes": {
+            "Value": "0"
+          },
+          "text": null
+        },
+        {
+          "tag": "param4",
+          "attributes": {
+            "Value": "0"
+          },
+          "text": null
+        },
+        {
+          "tag": "param5",
+          "attributes": {
+            "Value": "5"
+          },
+          "text": null
+        },
+        {
+          "tag": "param6",
+          "attributes": {
+            "Value": "999"
+          },
+          "text": null
+        },
+        {
+          "tag": "param7",
+          "attributes": {
+            "Value": "0"
+          },
+          "text": null
+        }
+      ]
+    },
+    "1390": {
+      "attributes": {
+        "ID": "1390",
+        "Name": "连营5",
+        "Description": "[ {cg color='073213012'}主动{/cg} ]陆逊专属技，上场1回合后召唤自身镜像（镜像不继承铭文技能，1回合冷却），受到物理攻击时分摊80%伤害给队友",
+        "Summon": "",
+        "Condition": "",
+        "ConditionStar": "",
+        "Effect": "",
+        "EffectA": "",
+        "NE": "连营",
+        "Prototype": "94"
+      },
+      "children": [
+        {
+          "tag": "param1",
+          "attributes": {
+            "Value": "201"
+          },
+          "text": null
+        },
+        {
+          "tag": "param2",
+          "attributes": {
+            "Value": "43"
+          },
+          "text": null
+        },
+        {
+          "tag": "param3",
+          "attributes": {
+            "Value": "5"
+          },
+          "text": null
+        },
+        {
+          "tag": "param4",
+          "attributes": {
+            "Value": "60"
+          },
+          "text": null
+        },
+        {
+          "tag": "param5",
+          "attributes": {
+            "Value": "21"
+          },
+          "text": null
+        },
+        {
+          "tag": "param6",
+          "attributes": {
+            "Value": "0"
+          },
+          "text": null
+        }
+      ]
+    }
+  },
+  "conflict_groups": [
+    {
+      "id": "1",
+      "prototypes": [
+        200,
+        203,
+        206,
+        207,
+        220,
+        221,
+        330
+      ]
+    },
+    {
+      "id": "2",
+      "prototypes": [
+        270,
+        260,
+        262
+      ]
+    },
+    {
+      "id": "3",
+      "prototypes": [
+        77,
+        344
+      ]
+    },
+    {
+      "id": "4",
+      "prototypes": [
+        241,
+        345
+      ]
+    },
+    {
+      "id": "5",
+      "prototypes": [
+        310,
+        342
+      ]
+    }
+  ],
+  "static_conflict_checks": [
+    {
+      "card_id": 35,
+      "stars": 5,
+      "inscription": 2084,
+      "native_skill_ids": [
+        1118,
+        1113,
+        1108
+      ],
+      "native_prototypes": [
+        61,
+        97,
+        345
+      ],
+      "expanded_blocked_prototypes": [
+        61,
+        97,
+        241,
+        345
+      ],
+      "candidate_prototype": 206,
+      "static_conflict": false,
+      "scope": "只重建本次普通Prototype及零符文分支；未呼原生getBlessConflict"
+    },
+    {
+      "card_id": 35,
+      "stars": 5,
+      "inscription": 2212,
+      "native_skill_ids": [
+        1118,
+        1113,
+        1108
+      ],
+      "native_prototypes": [
+        61,
+        97,
+        345
+      ],
+      "expanded_blocked_prototypes": [
+        61,
+        97,
+        241,
+        345
+      ],
+      "candidate_prototype": 200,
+      "static_conflict": false,
+      "scope": "只重建本次普通Prototype及零符文分支；未呼原生getBlessConflict"
+    },
+    {
+      "card_id": 43,
+      "stars": 5,
+      "inscription": 2084,
+      "native_skill_ids": [
+        1380,
+        1385,
+        1390,
+        1144
+      ],
+      "native_prototypes": [
+        68,
+        93,
+        94,
+        221
+      ],
+      "expanded_blocked_prototypes": [
+        68,
+        93,
+        94,
+        200,
+        203,
+        206,
+        207,
+        220,
+        221,
+        330
+      ],
+      "candidate_prototype": 206,
+      "static_conflict": true,
+      "scope": "只重建本次普通Prototype及零符文分支；未呼原生getBlessConflict"
+    },
+    {
+      "card_id": 43,
+      "stars": 5,
+      "inscription": 2212,
+      "native_skill_ids": [
+        1380,
+        1385,
+        1390,
+        1144
+      ],
+      "native_prototypes": [
+        68,
+        93,
+        94,
+        221
+      ],
+      "expanded_blocked_prototypes": [
+        68,
+        93,
+        94,
+        200,
+        203,
+        206,
+        207,
+        220,
+        221,
+        330
+      ],
+      "candidate_prototype": 200,
+      "static_conflict": true,
+      "scope": "只重建本次普通Prototype及零符文分支；未呼原生getBlessConflict"
+    }
+  ],
+  "all_luxun_stars_include_1144": true,
+  "prior_P200_bytes_checks": [
+    {
+      "va": "0x9f9658",
+      "same_prior_bytes": true
+    },
+    {
+      "va": "0x9f98fc",
+      "same_prior_bytes": true
+    },
+    {
+      "va": "0x9f9a14",
+      "same_prior_bytes": true
+    }
+  ],
+  "refs": {
+    "skills": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+      "bytes": 1584964,
+      "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9"
+    },
+    "cards": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+      "bytes": 487862,
+      "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+    },
+    "inscriptions": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Inscription.xml",
+      "bytes": 17251,
+      "sha256": "7989d4885fbf58a16c59cc0739c328a5bbad19f6e67cf26f85f89c4c253b1df2"
+    },
+    "prior_P200_source": {
+      "file": "outputs/VIP6-three-resolved-mechanism-value-20261101/static-source002.public.json",
+      "bytes": 179958,
+      "sha256": "e9abddc1c91f849507214c4802a836a55e76851856a3558af31f127757c35913"
+    }
+  },
+  "scope": "選定來源支持假設；不提升P200或P221完整族接受、不宣稱實服或新增battle。"
+}
