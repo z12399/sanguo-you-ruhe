@@ -22,7 +22,7 @@
 | --- | --- | --- | --- |
 | 0 | 比較工具的禁卡、失敗處理與計分範圍 | 已修正，10 項純測及首批 60 場通過 | [工具用法](../handoff/gpt-20261103/tools/hyp-usage.md)；新假設完整冷 CP 通路已完成 B 控制／D 升星兩組及獨審 |
 | 1 | 宋朝吞噬為何停止 | 原因與 32 新種子比較完成；不優先發展週二宋朝 | [機制與來源](prototype96-devour-source-20261103.md)；調序平均 102.5 萬仍低於張飛換裝 116.7 萬 |
-| 2 | 邪董白 1100 | [現有紅魔粽隊](guild-boss1100-result-20261103.md) 30 新帶平均 157.5 萬，較 A +8.73%；正常 CP 通過 | 法正五星再 +1.87%，獨立假設 CP 已核；現有銘文優先 |
+| 2 | 邪董白 1100 | [現有紅魔粽隊](guild-boss1100-result-20261103.md) 30 新帶平均 157.5 萬，較 A +8.73%；正常 CP 通過 | 法正五星再 +1.87%，獨立假設 CP 已核；[貪婪換明道](guild-boss1100-mingdao-diagnostic-result-20261103.md)兩案都降，現有銘文優先 |
 | 3 | 週六 1005／1015 | [現有隊新32帶](saturday-result-20261103.md)：早44.3萬、晚154.0萬；另核3條城主CP及[晚場新16帶](saturday-city-screen-result-20261103.md) | 早場于吉僅代牆一次、終局更早；晚場宋朝城主減分，保留原隊 |
 | 4 | 週五 1004／1014 | [三隊90場](friday-result-20261103.md)、[站位60場](friday-position-result-20261103.md)、[華佗早場新32](friday-huatuo-validation-result-20261103.md)、[法術前排診斷](friday-caster-diagnostic-result-20261103.md)、[晚場王越首張獨立32帶](friday-wangyue-validation-result-20261103.md) | 晚場王越首張平均172,194，32／32勝原序與張飛首張；早場華佗未通過均值門檻 |
 | 5 | 週三 1002／1012 | [120場四組](wednesday-result-20261103.md)、[兩場狀態重播](wednesday-status-result-20261103.md)與[晚場獨立32帶及四條完整重播](wednesday-survival-validation-result-20261103.md)、[早場城衛兩帶診斷](wednesday-wallheal-diagnostic-result-20261103.md) | 晚場于吉第二張平均48,364、P10為29,179，21／32勝田豐；早晚都缺能可靠撐滿的隊伍 |

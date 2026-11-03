@@ -1,0 +1,144 @@
+{
+ "kind": "1100_mingdao_6000_diagnostic_result",
+ "date": "2026-11-03",
+ "platform": "Google international Android 0.43.3 / 102; runtime-cache-google-20261031; owned 2026-11-01",
+ "preregistration": {
+  "file": "evidence/guild-boss1100-mingdao-prereg-20261103.json",
+  "bytes": 17238,
+  "sha256": "c06cdf7c5819da8d80d431b18ab54fc99dc28712213ec78e0df735e45867dbc0"
+ },
+ "new_native_runs": 2,
+ "cases": {
+  "B": {
+   "run": "outputs/1100-B-owned-CP-20261103-run002",
+   "request": {
+    "file": "outputs/1100-B-owned-CP-20261103-run002/request.json",
+    "bytes": 37572,
+    "sha256": "9cdd80ae035b1cdfe83c84c4cef122012bceab8b33d81f55f7e46c6a24267c65"
+   },
+   "main_gz": {
+    "file": "outputs/1100-B-owned-CP-20261103-run002/native/main.raw.json.gz",
+    "bytes": 1189819,
+    "sha256": "2243f6f62a5e004c1ae421d08000fcf5c0e544dcbe55f235581b2acd8b3cfd9c"
+   },
+   "CP_gz_equal": true,
+   "unpacked_sha256": "b238676e6fb82106038344eb245b397429a6b725f1dd6ef4aef533235243b838",
+   "original_primary_damage": 1518442,
+   "terminal_UI": 40,
+   "execs_1638_952_2270_2271_by_owner": {
+    "guest-card-0002/1638": 16,
+    "guest-card-0002/952": 5,
+    "guest-card-0003/1638": 37,
+    "guest-card-0003/2270": 34,
+    "guest-card-0004/2270": 34,
+    "guest-card-0004/952": 35
+   },
+   "receiveHeal_calls_slot3_slot4": {
+    "guest-card-0003": 120,
+    "guest-card-0004": 120
+   },
+   "slot3_slot4_HP_crossings_to_nonpositive": []
+  },
+  "R": {
+   "run": "outputs/1100-mingdao-R6000-run001",
+   "request": {
+    "file": "outputs/1100-mingdao-R6000-run001/request.json",
+    "bytes": 72160,
+    "sha256": "e3ba35ffcd5411b544b66eabdddc2c0fe431c8d18629a0af4d4d860083b6c8c4"
+   },
+   "main_gz": {
+    "file": "outputs/1100-mingdao-R6000-run001/native/main.raw.json.gz",
+    "bytes": 1116209,
+    "sha256": "8966a8205e23d5debda80c620e870ff26ccc3061818fff218734de59ca2f4dc3"
+   },
+   "CP_gz_equal": true,
+   "unpacked_sha256": "0eeb070286841d440f482292ead44eb820d5286cb7cc5b9258c316cc03d82c02",
+   "original_primary_damage": 1210356,
+   "terminal_UI": 40,
+   "execs_1638_952_2270_2271_by_owner": {
+    "guest-card-0002/1638": 2,
+    "guest-card-0002/952": 19,
+    "guest-card-0003/1638": 4,
+    "guest-card-0003/2271": 1,
+    "guest-card-0004/2270": 34,
+    "guest-card-0004/952": 35
+   },
+   "receiveHeal_calls_slot3_slot4": {
+    "guest-card-0003": 2,
+    "guest-card-0004": 120
+   },
+   "slot3_slot4_HP_crossings_to_nonpositive": [
+    {
+     "instance": "guest-card-0003",
+     "UI": 7,
+     "step": 177,
+     "hp_before": 428,
+     "hp_after": -822
+    }
+   ]
+  },
+  "Q": {
+   "run": "outputs/1100-mingdao-Q6000-run001",
+   "request": {
+    "file": "outputs/1100-mingdao-Q6000-run001/request.json",
+    "bytes": 72160,
+    "sha256": "d27bf86ea575515959aa77daff83e74a0b761b889081e0e7103a72c40d96d0dd"
+   },
+   "main_gz": {
+    "file": "outputs/1100-mingdao-Q6000-run001/native/main.raw.json.gz",
+    "bytes": 1109655,
+    "sha256": "b145fd252af612dc14c4665223be3f1762064aa14dc600b4dd496495d760c034"
+   },
+   "CP_gz_equal": true,
+   "unpacked_sha256": "ef8c8ce370aeded0e771e7b6ab4283d545c7a430190572cdee621c66b7998e2c",
+   "original_primary_damage": 968263,
+   "terminal_UI": 40,
+   "execs_1638_952_2270_2271_by_owner": {
+    "guest-card-0002/1638": 18,
+    "guest-card-0002/952": 2,
+    "guest-card-0003/1638": 37,
+    "guest-card-0003/2270": 34,
+    "guest-card-0004/2271": 5,
+    "guest-card-0004/952": 5
+   },
+   "receiveHeal_calls_slot3_slot4": {
+    "guest-card-0003": 119,
+    "guest-card-0004": 12
+   },
+   "slot3_slot4_HP_crossings_to_nonpositive": [
+    {
+     "instance": "guest-card-0004",
+     "UI": 7,
+     "step": 177,
+     "hp_before": 442,
+     "hp_after": -808
+    },
+    {
+     "instance": "guest-card-0004",
+     "UI": 10,
+     "step": 367,
+     "hp_before": 444,
+     "hp_after": -806
+    }
+   ]
+  }
+ },
+ "gate": {
+  "R": {
+   "passed": false,
+   "reasons": [
+    "original primary 1,210,356 not > 1,518,442",
+    "slot3 red card HP 428 -> -822 at UI7 while B had zero allied exits"
+   ]
+  },
+  "Q": {
+   "passed": false,
+   "reasons": [
+    "original primary 968,263 not > 1,518,442",
+    "slot4 card HP crossed to nonpositive twice"
+   ]
+  }
+ },
+ "screen_and_holdout": "Not run: no candidate passed the 6000 diagnostic.",
+ "unresolved": "Whether 2271 is applied before or after the 4000/6000 per-hit cap: the 2271 exec steps carry no same-step primary HP store (deferred settlement); not attributed here."
+}

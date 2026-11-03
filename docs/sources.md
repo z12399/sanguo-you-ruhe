@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-11-03 邪董白貪婪換明道
+
+紅魔粽或青州兵單換明道，種子 6000 原王分別降到 1,210,356、968,263（B 1,518,442），被換卡施放次數從 37／35 降到 4／5 並提早陣亡。兩組 main／完整 cold CP 原件相同。未進篩選。[結果](guild-boss1100-mingdao-diagnostic-result-20261103.md) · [事前條件](guild-boss1100-mingdao-prereg-20261103.md) · [機讀結果](../evidence/guild-boss1100-mingdao-diagnostic-result-20261103.json)
+
 ## 2026-11-03 週五晚場王越首張獨立驗證
 
 新帶 12400～12431 每隊 32 場。M 對原序 R 平均多 116,077，近似區間下界 +82,815；對張飛首張 K 多 136,178。中位 12415 與最低 12403 的 M、R、K 六條正常 main／完整 cold CP 原件與快通道曲線、步數、終局 UI 完全相符。[結果與配裝](friday-wangyue-validation-result-20261103.md) · [逐帶統計](../evidence/friday-wangyue-validation-result-20261103.json) · [六條重播](../evidence/friday-wangyue-validation-replays-20261103.json)
