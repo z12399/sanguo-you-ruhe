@@ -27,7 +27,7 @@
 | 4 | 週五 1004／1014 | [三隊90場](friday-result-20261103.md)、[站位60場](friday-position-result-20261103.md)、[華佗早場新32](friday-huatuo-validation-result-20261103.md)、[法術前排診斷](friday-caster-diagnostic-result-20261103.md) | 華佗改善中位和P10，未通過均值門檻；早場法術隊清徐盛反讓周瑜提早入場 |
 | 5 | 週三 1002／1012 | [120場四組](wednesday-result-20261103.md)、[兩場狀態重播](wednesday-status-result-20261103.md)與[晚場獨立32帶及四條完整重播](wednesday-survival-validation-result-20261103.md) | 晚場于吉第二張平均48,364、P10為29,179，21／32勝田豐；早晚都缺能可靠撐滿的隊伍 |
 | 6 | 週四 1003／1013 | [曹仁隊各32新帶](thursday-result-20261103.md)支持改善，另核[保法正3條CP與64場篩選](thursday-support-result-20261103.md) | 早12.1萬／晚12.3萬；保法正增加實療，但未成為較佳整隊 |
-| 7 | 邪張遼 1101 | [推拿5新32及三條B完整CP](guild-boss1101-result-20261103.md)，另核[甄姬物防歷史重播與新16帶](guild-boss1101-defense-screen-result-20261103.md) | 推拿5未證穩定改善；甄姬維持悟法，另查趙雲、陸遜70級 |
+| 7 | 邪張遼 1101 | [推拿5新32](guild-boss1101-result-20261103.md)、[甄姬物防](guild-boss1101-defense-screen-result-20261103.md)與[趙雲、陸遜升級](guild-boss1101-level-result-20261103.md)均已核 | 雙升新32帶平均+0.39%、P10下降，維持原60級；甄姬維持悟法 |
 | 8 | 左慈複製與百分比回血 | [週五三條已確認](friday-result-20261103.md)複製與早於受傷的有效回血；未跨王外推 | 複製體 1／5 億可救活，但不能自動保牆 |
 | 9 | 跨關卡養成表與資料入口 | [跨關養成第一版](boss-investment-guide-20261103.md)與[可攜研究查詢 v2](boss-research-query-v2-20261103.md) | 逐關配裝、收益和持有缺口已接；查詢14目標、30配置、67記錄、23精確CP |
 
