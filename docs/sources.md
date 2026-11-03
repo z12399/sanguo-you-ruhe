@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-11-03 週四複製體與滿血鏡像的整隊效果
+
+早晚 M 都觀測到己方複製體親生五億滿血鏡像，鏡像在 UI8 實扣敵方旁支 1,200。早場 M 的王傷輸給同序于吉，晚場 M 過歷史診斷，但新 16 帶只有 4 條勝于吉，P10 也低於兩隊。于吉 K 在這批 14／16 條勝原曹仁 R，另立新題。根依六份原件重建原王逐 UI 扣血、滿血子體首次行動，再從 48 列重算三隊均值與低端。[六條重播](thursday-countercopy-diagnostic-result-20261103.md) · [新16帶](thursday-countercopy-screen-result-20261103.md) · [于吉新32帶計畫](thursday-KR-validation-prereg-20261103.md)
+
 ## 2026-11-03 週六原王傷害與宋朝衛道對照
 
 三條既有完整重播按原王實例分解。晚場高例的霸刀有 23 次命中、共 3,953,964，甄姬有 30 筆洛神、共 1,750,285。低例相應只有 10 次霸刀與 2 筆洛神。預先固定宋朝改衛道失去豪氣的兩條同帶驗收門檻。[傷害分解](saturday-primary-damage-20261103.md) · [原生來源](../evidence/saturday-primary-damage-source-20261103.json) · [診斷門檻](../evidence/saturday-weidao-prereg-20261103.json)
