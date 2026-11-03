@@ -43,6 +43,8 @@
 
 ## 使用入口
 
+新增[本輪研究查詢](docs/boss-research-query-20261103.md)：按目標或持有卡列完整配裝、明示養成差異、篩選／新種子及精確CP覆蓋；只需公開檔案與Python標準庫，不依賴本機原生原件。
+
 - [完整模型現況與A–H／14目標儀表](docs/full-game-model.md)。
 - [魔王CLI、1100與週六1015情境](docs/boss-rotation-offline.md)、[軍團1101入口](docs/guild-boss1101-cli.md)。
 - [卡牌／技能／規則／敵方證據查詢](docs/evidence-query.md)、[完整選定技能規格](docs/accepted-readable-query.md)。
