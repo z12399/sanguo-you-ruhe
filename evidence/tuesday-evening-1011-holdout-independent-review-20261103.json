@@ -1,0 +1,232 @@
+{
+  "kind": "narrow_independent_tuesday_1011_holdout_review",
+  "date": "2026-11-03",
+  "identity": "dongbai_plan, separate calculation from the root author, knew the proposed direction (not blind).",
+  "subject": {
+    "file": "evidence/tuesday-evening-1011-holdout-result-20261103.json",
+    "bytes": 49244,
+    "sha256": "011ad61a9402a442c1e12fb24cb07d8969aaafdaf7f61fdf620d76bbb81943d0"
+  },
+  "prereg": {
+    "file": "evidence/tuesday-evening-1011-holdout-prereg-20261103.json",
+    "bytes": 13169,
+    "sha256": "ec3a810ffaaf9171d2c92e66e2fd33ae0591879fa8113b1c1f1064ad329482ab"
+  },
+  "raw_inputs": [
+    {
+      "file": "outputs/1011-haoqi-holdout-20261103-run001/results.jsonl",
+      "bytes": 60678,
+      "sha256": "9dd330ce24b978358af8aae5afa3a9155638229f9c3285890d0054ddb1544d58"
+    },
+    {
+      "file": "outputs/1011-haoqi-holdout-20261103-run001/summary.json",
+      "bytes": 38610,
+      "sha256": "44f7542f6f914319e3810d44e134ca45a41cbe4886b329ea2d3ce0dc1c98a79f"
+    }
+  ],
+  "groups": {
+    "O": {
+      "mean": 782329.28125,
+      "p10": 723032,
+      "cost": 163
+    },
+    "Y": {
+      "mean": 851220,
+      "p10": 790451,
+      "cost": 164
+    },
+    "T": {
+      "mean": 794368.625,
+      "p10": 713777,
+      "cost": 164
+    },
+    "D": {
+      "mean": 874973.59375,
+      "p10": 828885,
+      "cost": 165
+    }
+  },
+  "rows_recalculated": 128,
+  "seed_range": [
+    11600,
+    11631
+  ],
+  "all_UI35": true,
+  "all_128_curves_exact": true,
+  "paired_contrasts": {
+    "D−O": {
+      "mean": 92644.3125,
+      "interval": [
+        75420.44503934665,
+        109868.17996065335
+      ],
+      "wins": 31,
+      "ties": 0,
+      "losses": 1
+    },
+    "T−O": {
+      "mean": 12039.34375,
+      "interval": [
+        -4833.753565481242,
+        28912.441065481242
+      ],
+      "wins": 21,
+      "ties": 0,
+      "losses": 11
+    },
+    "Y−O": {
+      "mean": 68890.71875,
+      "interval": [
+        50309.388011316674,
+        87472.04948868332
+      ],
+      "wins": 28,
+      "ties": 0,
+      "losses": 4
+    },
+    "T−Y": {
+      "mean": -56851.375,
+      "interval": [
+        -77465.96386806488,
+        -36236.78613193512
+      ],
+      "wins": 5,
+      "ties": 0,
+      "losses": 27
+    },
+    "D−T−Y+O": {
+      "mean": 11714.25,
+      "interval": [
+        -15964.613482974142,
+        39393.11348297414
+      ],
+      "wins": 16,
+      "ties": 0,
+      "losses": 16
+    },
+    "D−T": {
+      "mean": 80604.96875,
+      "interval": [
+        60077.01702253896,
+        101132.92047746104
+      ],
+      "wins": 30,
+      "ties": 0,
+      "losses": 2
+    },
+    "D−Y": {
+      "mean": 23753.59375,
+      "interval": [
+        2863.924029116246,
+        44643.26347088376
+      ],
+      "wins": 20,
+      "ties": 0,
+      "losses": 12
+    }
+  },
+  "selected_D_median": 869822.5,
+  "selected_seed": 11614,
+  "normalized_effective_native_payload_changed_only": [
+    [
+      69,
+      2093,
+      2200
+    ],
+    [
+      20,
+      2052,
+      2200
+    ]
+  ],
+  "case_checks": {
+    "O": {
+      "run": "1011-dualgate-o11614-CP-20261103-run001",
+      "role": "owned normal",
+      "sources": [
+        {
+          "file": "outputs/1011-dualgate-o11614-CP-20261103-run001/summary.json",
+          "bytes": 39529,
+          "sha256": "a2b8215cf8b62af27dcd3b4d4e8ec5fe9756562bf6af2d41babad4c07680dfca"
+        },
+        {
+          "file": "outputs/1011-dualgate-o11614-CP-20261103-run001/request.json",
+          "bytes": 35452,
+          "sha256": "df97ee00388581fb579ee539318c9844907cba842ff7cf0c7387d56cff2ce059"
+        },
+        {
+          "file": "outputs/1011-dualgate-o11614-CP-20261103-run001/native/main.raw.json.gz",
+          "bytes": 1028250,
+          "sha256": "c244c3f0ecc577dddb8f79075a355e3055794979890c9002e941c15a570d46c2"
+        },
+        {
+          "file": "outputs/1011-dualgate-o11614-CP-20261103-run001/native/CP.raw.json.gz",
+          "bytes": 1028250,
+          "sha256": "c244c3f0ecc577dddb8f79075a355e3055794979890c9002e941c15a570d46c2"
+        }
+      ],
+      "raw_gzip_and_unpacked_identical": true,
+      "primary_original_card_id": 596,
+      "raw_known_rebuilt": 803051,
+      "microsteps": 1969,
+      "exact_fast_curve": true,
+      "whole_views": 1970,
+      "affliction_checks": 102,
+      "counts": {
+        "69/4/allowed": 9,
+        "12/4/rejected": 9,
+        "20/4/allowed": 9,
+        "69/8/allowed": 25,
+        "12/8/rejected": 25,
+        "20/8/allowed": 25
+      },
+      "direct_unresolved_amount": 778215,
+      "unique_gate_skill_owner_verified": true
+    },
+    "D": {
+      "run": "1011-dualgate-d11614-hyp-CP-20261103-run001",
+      "role": "hypothesis full CP",
+      "sources": [
+        {
+          "file": "outputs/1011-dualgate-d11614-hyp-CP-20261103-run001/summary.json",
+          "bytes": 2484,
+          "sha256": "ba3a2228279e66ab4f360547914a8a12837f4b93cb0ddffc7e385215b1bc85c3"
+        },
+        {
+          "file": "outputs/1011-dualgate-d11614-hyp-CP-20261103-run001/request.json",
+          "bytes": 73813,
+          "sha256": "487795ec89b46bc50e7a24ea3451305c255544eaea78fca38d2ad9df3e9d2848"
+        },
+        {
+          "file": "outputs/1011-dualgate-d11614-hyp-CP-20261103-run001/native/main.raw.json.gz",
+          "bytes": 1096034,
+          "sha256": "0a130f324de9aa92863a2ca1f4f498a27f108a068ca868f60dd3776b6cfe0ebe"
+        },
+        {
+          "file": "outputs/1011-dualgate-d11614-hyp-CP-20261103-run001/native/CP.raw.json.gz",
+          "bytes": 1096034,
+          "sha256": "0a130f324de9aa92863a2ca1f4f498a27f108a068ca868f60dd3776b6cfe0ebe"
+        }
+      ],
+      "raw_gzip_and_unpacked_identical": true,
+      "primary_original_card_id": 596,
+      "raw_known_rebuilt": 868842,
+      "microsteps": 2099,
+      "exact_fast_curve": true,
+      "whole_views": 2100,
+      "affliction_checks": 102,
+      "counts": {
+        "69/4/rejected": 9,
+        "12/4/rejected": 9,
+        "20/4/rejected": 9,
+        "69/8/rejected": 25,
+        "12/8/rejected": 25,
+        "20/8/rejected": 25
+      },
+      "direct_unresolved_amount": 853317,
+      "unique_gate_skill_owner_verified": true
+    }
+  },
+  "decision": "D−O passes both preregistered gates. Direct single T−Y is negative on both ends: prefer YuJi single to TaiShiCi single in this target, 27/32 paired wins for Y. T−O interval crosses0; dual better than Y alone under the supplemental unadjusted D−Y comparison. Interaction interval crosses0.",
+  "limitations": "所見 204 次准入均核 target original instance與同owner P240 active；允許gate不等於當刻slot確認生效。未重做分母/積分校準或所有128場完整CP，不把已知原王差額全部歸給豪氣或任何單一技能。"
+}
