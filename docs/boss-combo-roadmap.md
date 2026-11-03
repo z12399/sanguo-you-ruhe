@@ -11,12 +11,12 @@
 | 週二早 1001 | 已解開 | 973,956（現況）；1,180,885（換銘文） | 實戰校準 |
 | 週二晚 1011 | [晚場配隊單](tuesday-evening-1011-20261103.md) | 新32：782,329（現有），874,974（雙豪氣） | 于吉、張飛、太史慈各一枚五階豪氣，取得成本0；31／32同帶提高 |
 | 邪\*董白 1100 | [紅魔粽現有八卡已複驗](guild-boss1100-result-20261103.md) | 1,575,494（30 新帶）；法正五星假設 1,604,975 | 現有隊優先；正常 main／CP 已核，實戰待校準 |
-| 週三早 1002 | [鎮魂／重傷狀態](wednesday-status-result-20261103.md)與[兩個保前排候選](wednesday-survival-diagnostic-result-20261103.md)已核 | [原四組](wednesday-result-20261103.md)平均4.55–7.75萬（各15帶） | 早場兩個候選均停在歷史診斷，沒有穩定長局隊 |
+| 週三早 1002 | [鎮魂／重傷狀態](wednesday-status-result-20261103.md)與[兩個保前排候選](wednesday-survival-diagnostic-result-20261103.md)已核；[袁紹城衛](wednesday-wallheal-diagnostic-result-20261103.md)停止 | [原四組](wednesday-result-20261103.md)平均4.55–7.75萬（各15帶） | 早場兩個候選均停在歷史診斷，沒有穩定長局隊 |
 | 週三晚 1012 | [現裝于吉第二張](wednesday-survival-validation-result-20261103.md) | 田豐39,003／于吉48,364（各32新帶），P10提高8,530 | 21／32同帶提高，但兩隊均0／32到UI40；最差于吉例的張郃遭刃甲反死 |
 | 週四早 1003 | [曹仁隊已複驗](thursday-result-20261103.md)；[左慈滿血鏡像](thursday-countercopy-diagnostic-result-20261103.md)輸于吉 | 曹仁121,116（32新帶） | 于吉新序只有舊帶診斷，尚待獨立驗證 |
 | 週四晚 1013 | [童淵、法正、甄姬、孫堅、張飛、于吉、李儒、張星彩](thursday-KR-validation-result-20261103.md) | 新32帶原曹仁120,698／于吉新序398,515；29／32同帶提高 | 採用八張現持原裝，P10達168,153；兩隊0／32到UI40 |
 | 週五早 1004 | [華佗新32帶](friday-huatuo-validation-result-20261103.md)與[太史慈假死診斷](friday-taishici-diagnostic-result-20261103.md) | 原太史慈472,762／華佗244,952；華佗中位較高 | 假死兩帶都救回本人，但一帶首死提前，另一帶UI40退至UI13；保留推拿3 |
-| 週五晚 1014 | [首張左慈站位未通過](friday-position-result-20261103.md) | 原序53,909／首張27,372（各15帶） | 首張15帶皆低；前位1血複製體可能先受敵方同回合普攻 |
+| 週五晚 1014 | [王越首張已複驗](friday-wangyue-validation-result-20261103.md)；[首張左慈未通過](friday-position-result-20261103.md) | 新32帶原序56,116／王越首張172,194 | 32／32同帶提高、P10達103,805；三隊0／32到UI40，仍缺撐滿的隊 |
 | 週六早 1005 | [H3 現有八卡已複驗](saturday-result-20261103.md) | 442,694（32 新帶） | [于吉城主](saturday-city-diagnostic-result-20261103.md)只截一次，終局提前6回合，維持H3 |
 | 週六晚 1015 | [H1 現有八卡已複驗](saturday-result-20261103.md) | 1,540,308（32 新帶；中位1,155,357） | [六階衛道](saturday-weidao-diagnostic-result-20261103.md)令原高例提早13回合破牆，[城主新16帶](saturday-city-screen-result-20261103.md)低端也下降；宋朝用五階豪氣 |
 | 邪\*張遼 1101 | [原七卡與推拿5](guild-boss1101-result-20261103.md)、[趙雲／陸遜升級](guild-boss1101-level-result-20261103.md)已核 | 雙升驗證原裝4,927,509／雙70級4,946,953（各32帶） | 雙升的P10反降43,121；趙雲、陸遜維持60級，[甄姬保留悟法](guild-boss1101-defense-screen-result-20261103.md) |

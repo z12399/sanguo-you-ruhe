@@ -1,5 +1,17 @@
 # 資料來源索引
 
+## 2026-11-03 週五晚場王越首張獨立驗證
+
+新帶 12400～12431 每隊 32 場。M 對原序 R 平均多 116,077，近似區間下界 +82,815；對張飛首張 K 多 136,178。中位 12415 與最低 12403 的 M、R、K 六條正常 main／完整 cold CP 原件與快通道曲線、步數、終局 UI 完全相符。[結果與配裝](friday-wangyue-validation-result-20261103.md) · [逐帶統計](../evidence/friday-wangyue-validation-result-20261103.json) · [六條重播](../evidence/friday-wangyue-validation-replays-20261103.json)
+
+## 2026-11-03 洛神5 單次施放模型
+
+洛神5（1108）的選卡、借攻、正對與傷害請求可由施放前場面與 RNG 帶重算。六組既有完整重播的 163 次施放終游標全吻合，147 筆直接 Divine 的受擊者與請求全相符；新增原生對局 0。[模型說明](luoshen97-request-model-20261103.md) · [選定原生函數](../evidence/luoshen97-selected-source-20261103.json) · [逐次重播收據](../evidence/luoshen97-replay-20261103.json)
+
+## 2026-11-03 週三早場袁紹城衛
+
+炮車1換五階城衛的兩條事前選定帶都確實補牆，但袁紹提早陣亡、原王傷害下降，未過門檻並停止。四組原件逐步核對。[診斷結果](wednesday-wallheal-diagnostic-result-20261103.md) · [逐步核對](../evidence/wednesday-wallheal-diagnostic-result-20261103.json)
+
 ## 2026-11-03 可攜研究查詢 v3
 
 新增週二晚豪氣、週三晚于吉、邪張遼雙升與週五早華佗的完整 32 帶資料，另可按 seed 查兩隊王傷、回合差與重播。獨立審閱以 Git 原件建乾淨副本，核 42 個配置的 975 個欄值；修正清單跨目標配置或錯研究階段仍能被接受的問題，再驗拒絕路徑。17 項查詢測試通過。[使用說明](boss-research-query-v3-20261103.md) · [公開來源索引](../models/boss-research-index-20261103-v3.json) · [獨立審查](../evidence/boss-research-query-v3-review-20261103.json)
