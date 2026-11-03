@@ -1,0 +1,144 @@
+{
+ "kind": "skill1108_p97_selected_original_sources",
+ "date": "2026-11-03",
+ "platform": "Google international Android 0.43.3 / 102",
+ "library": {
+  "file": "libMyGame.so",
+  "bytes": 19307264,
+  "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+ },
+ "skill": {
+  "source": {
+   "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+   "bytes": 1584964,
+   "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9"
+  },
+  "row": {
+   "attributes": {
+    "ID": "1108",
+    "Name": "洛神5",
+    "Description": "[ {cg color='073213012'}主动{/cg} ]甄姬专属技，激活{cg color='253237012'}攻击最高{/cg}队友发动攻击，对敌人造成{cg color='253237012'}队友攻击*175%{/cg}真实伤害",
+    "Summon": "",
+    "Condition": "",
+    "ConditionStar": "",
+    "Effect": "",
+    "EffectA": "",
+    "NE": "洛神",
+    "Prototype": "97"
+   },
+   "children": [
+    {
+     "param1": {
+      "Value": "100"
+     }
+    },
+    {
+     "param2": {
+      "Value": "0"
+     }
+    },
+    {
+     "param3": {
+      "Value": "175"
+     }
+    },
+    {
+     "param4": {
+      "Value": "1"
+     }
+    }
+   ]
+  }
+ },
+ "exec_0x9f64dc": {
+  "source": {
+   "file": "evidence/saturday-primary-damage-source-20261103.json",
+   "bytes": 118208,
+   "sha256": "86a838a796ab4081df59371dfdb92ef6097ce61dd812814c17e80787a06f7c31"
+  },
+  "pointer": "/functions/5",
+  "function_bytes": 2312,
+  "function_sha256": "22e547d94a1a0bbd06d34f3aef32f6e421dd33247bd7ca84023226b7070ec543"
+ },
+ "helpers": {
+  "a0ce3c": {
+   "saved_source": {
+    "file": "outputs/saturday1005-growth-export-analysis-author-20261102/saved-selector-text/0xa0ce3c.txt",
+    "bytes": 7638,
+    "sha256": "b3fed2412342e9da538077b4472997e453f1caf0cd110c37214b483fc68530d5"
+   },
+   "function": "0000000000a0ce3c <BattlePlayer::chooseCardsInField(int, BattleCard*)>:",
+   "disassembly": "0000000000a0ce3c <BattlePlayer::chooseCardsInField(int, BattleCard*)>:\n  a0ce3c:      \tsub\tsp, sp, #0xa0\n  a0ce40:      \tstp\tx26, x25, [sp, #0x50]\n  a0ce44:      \tstp\tx24, x23, [sp, #0x60]\n  a0ce48:      \tstp\tx22, x21, [sp, #0x70]\n  a0ce4c:      \tstp\tx20, x19, [sp, #0x80]\n  a0ce50:      \tstp\tx29, x30, [sp, #0x90]\n  a0ce54:      \tadd\tx29, sp, #0x90\n  a0ce58:      \tmrs\tx24, TPIDR_EL0\n  a0ce5c:      \tmov\tx19, x8\n  a0ce60:      \tldr\tx8, [x24, #0x28]\n  a0ce64:      \tadd\tx9, sp, #0x18\n  a0ce68:      \tstr\tx8, [sp, #0x48]\n  a0ce6c:      \tstp\txzr, xzr, [sp, #0x38]\n  a0ce70:      \tstp\txzr, xzr, [sp, #0x28]\n  a0ce74:      \tstp\tx9, x9, [sp, #0x18]\n  a0ce78:      \ttbnz\tw1, #0x1f, 0xa0cee0 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0xa4>\n  a0ce7c:      \tmov\tx22, x2\n  a0ce80:      \tmov\tw21, w1\n  a0ce84:      \tmov\tx20, x0\n  a0ce88:      \tcbnz\tx2, 0xa0ce98 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x5c>\n  a0ce8c:      \tldr\tw8, [x20, #0x90]\n  a0ce90:      \tcmp\tw8, w21\n  a0ce94:      \tb.le\t0xa0cfa4 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x168>\n  a0ce98:      \tldr\tx8, [x20, #0x88]\n  a0ce9c:      \tldp\tx9, x10, [x20, #0x70]\n  a0cea0:      \tlsr\tx11, x8, #6\n  a0cea4:      \tand\tx11, x11, #0x3fffffffffffff8\n  a0cea8:      \tcmp\tx10, x9\n  a0ceac:      \tadd\tx25, x9, x11\n  a0ceb0:      \tb.eq\t0xa0cef4 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0xb8>\n  a0ceb4:      \tldr\tx10, [x20, #0x90]\n  a0ceb8:      \tldr\tx11, [x25]\n  a0cebc:      \tadd\tx10, x10, x8\n  a0cec0:      \tlsr\tx12, x10, #6\n  a0cec4:      \tand\tx12, x12, #0x3fffffffffffff8\n  a0cec8:      \tldr\tx9, [x9, x12]\n  a0cecc:      \tand\tx8, x8, #0x1ff\n  a0ced0:      \tadd\tx23, x11, x8, lsl #3\n  a0ced4:      \tand\tx8, x10, #0x1ff\n  a0ced8:      \tadd\tx26, x9, x8, lsl #3\n  a0cedc:      \tb\t0xa0cf60 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x124>\n  a0cee0:      \tstp\tx19, x19, [x19]\n  a0cee4:      \tstr\txzr, [x19, #0x10]\n  a0cee8:      \tldr\tx8, [sp, #0x28]\n  a0ceec:      \tcbnz\tx8, 0xa0cfb8 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x17c>\n  a0cef0:      \tb\t0xa0cff4 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x1b8>\n  a0cef4:      \tmov\tx23, xzr\n  a0cef8:      \tmov\tx26, xzr\n  a0cefc:      \tb\t0xa0cf60 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x124>\n  a0cf00:      \tldr\tx0, [x23]\n  a0cf04:      \tcbz\tx0, 0xa0cf48 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x10c>\n  a0cf08:      \tbl\t0x6791a0 <_ZN10BattleCard8getStateEv@plt>\n  a0cf0c:      \tcmp\tw0, #0x2\n  a0cf10:      \tb.ne\t0xa0cf48 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x10c>\n  a0cf14:      \tldr\tx8, [x23]\n  a0cf18:      \tcmp\tx8, x22\n  a0cf1c:      \tb.eq\t0xa0cf48 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x10c>\n  a0cf20:      \tldp\tx8, x9, [sp, #0x38]\n  a0cf24:      \tcmp\tx8, x9\n  a0cf28:      \tb.eq\t0xa0cf3c <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x100>\n  a0cf2c:      \tldr\tx9, [x23]\n  a0cf30:      \tstr\tx9, [x8], #0x8\n  a0cf34:      \tstr\tx8, [sp, #0x38]\n  a0cf38:      \tb\t0xa0cf48 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x10c>\n  a0cf3c:      \tadd\tx0, sp, #0x30\n  a0cf40:      \tmov\tx1, x23\n  a0cf44:      \tbl\t0x67cc60 <_ZNSt6__ndk16vectorIP10BattleCardNS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_@plt>\n  a0cf48:      \tldr\tx8, [x25]\n  a0cf4c:      \tadd\tx23, x23, #0x8\n  a0cf50:      \tsub\tx8, x23, x8\n  a0cf54:      \tcmp\tx8, #0x1, lsl #12       // =0x1000\n  a0cf58:      \tb.ne\t0xa0cf60 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x124>\n  a0cf5c:      \tldr\tx23, [x25, #0x8]!\n  a0cf60:      \tcmp\tx26, x23\n  a0cf64:      \tb.ne\t0xa0cf00 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0xc4>\n  a0cf68:      \tmov\tx0, sp\n  a0cf6c:      \tadd\tx1, sp, #0x30\n  a0cf70:      \tbl\t0x680ac0 <_ZNSt6__ndk16vectorIP10BattleCardNS_9allocatorIS2_EEEC2ERKS5_@plt>\n  a0cf74:      \tmov\tx2, sp\n  a0cf78:      \tmov\tx8, x19\n  a0cf7c:      \tmov\tx0, x20\n  a0cf80:      \tmov\tw1, w21\n  a0cf84:      \tbl\t0x689ff0 <_ZN12BattlePlayer11chooseCardsEiNSt6__ndk16vectorIP10BattleCardNS0_9allocatorIS3_EEEE@plt>\n  a0cf88:      \tldr\tx0, [sp]\n  a0cf8c:      \tcbz\tx0, 0xa0cfb0 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x174>\n  a0cf90:      \tstr\tx0, [sp, #0x8]\n  a0cf94:      \tbl\t0x685c50 <_ZdlPv@plt>\n  a0cf98:      \tldr\tx8, [sp, #0x28]\n  a0cf9c:      \tcbnz\tx8, 0xa0cfb8 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x17c>\n  a0cfa0:      \tb\t0xa0cff4 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x1b8>\n  a0cfa4:      \tmov\tx8, x19\n  a0cfa8:      \tmov\tx0, x20\n  a0cfac:      \tbl\t0x67e4f0 <_ZN12BattlePlayer18getAllCardsInFieldEv@plt>\n  a0cfb0:      \tldr\tx8, [sp, #0x28]\n  a0cfb4:      \tcbz\tx8, 0xa0cff4 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x1b8>\n  a0cfb8:      \tldp\tx8, x0, [sp, #0x18]\n  a0cfbc:      \tadd\tx19, sp, #0x18\n  a0cfc0:      \tldr\tx9, [x8, #0x8]\n  a0cfc4:      \tldr\tx10, [x0]\n  a0cfc8:      \tcmp\tx0, x19\n  a0cfcc:      \tstr\tx9, [x10, #0x8]\n  a0cfd0:      \tldr\tx8, [x8, #0x8]\n  a0cfd4:      \tstr\tx10, [x8]\n  a0cfd8:      \tstr\txzr, [sp, #0x28]\n  a0cfdc:      \tb.eq\t0xa0cff4 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x1b8>\n  a0cfe0:      \tldr\tx20, [x0, #0x8]\n  a0cfe4:      \tbl\t0x685c50 <_ZdlPv@plt>\n  a0cfe8:      \tcmp\tx20, x19\n  a0cfec:      \tmov\tx0, x20\n  a0cff0:      \tb.ne\t0xa0cfe0 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x1a4>\n  a0cff4:      \tldr\tx0, [sp, #0x30]\n  a0cff8:      \tcbz\tx0, 0xa0d004 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x1c8>\n  a0cffc:      \tstr\tx0, [sp, #0x38]\n  a0d000:      \tbl\t0x685c50 <_ZdlPv@plt>\n  a0d004:      \tldr\tx8, [x24, #0x28]\n  a0d008:      \tldr\tx9, [sp, #0x48]\n  a0d00c:      \tcmp\tx8, x9\n  a0d010:      \tb.ne\t0xa0d030 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x1f4>\n  a0d014:      \tldp\tx29, x30, [sp, #0x90]\n  a0d018:      \tldp\tx20, x19, [sp, #0x80]\n  a0d01c:      \tldp\tx22, x21, [sp, #0x70]\n  a0d020:      \tldp\tx24, x23, [sp, #0x60]\n  a0d024:      \tldp\tx26, x25, [sp, #0x50]\n  a0d028:      \tadd\tsp, sp, #0xa0\n  a0d02c:      \tret\n  a0d030:      \tbl\t0x68b220 <__stack_chk_fail@plt>\n  a0d034:      \tldr\tx8, [sp]\n  a0d038:      \tmov\tx19, x0\n  a0d03c:      \tcbz\tx8, 0xa0d060 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x224>\n  a0d040:      \tmov\tx0, x8\n  a0d044:      \tstr\tx8, [sp, #0x8]\n  a0d048:      \tbl\t0x685c50 <_ZdlPv@plt>\n  a0d04c:      \tldr\tx8, [sp, #0x28]\n  a0d050:      \tcbnz\tx8, 0xa0d068 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x22c>\n  a0d054:      \tb\t0xa0d0a4 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x268>\n  a0d058:      \tb\t0xa0d05c <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x220>\n  a0d05c:      \tmov\tx19, x0\n  a0d060:      \tldr\tx8, [sp, #0x28]\n  a0d064:      \tcbz\tx8, 0xa0d0a4 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x268>\n  a0d068:      \tldp\tx8, x0, [sp, #0x18]\n  a0d06c:      \tadd\tx20, sp, #0x18\n  a0d070:      \tldr\tx9, [x8, #0x8]\n  a0d074:      \tldr\tx10, [x0]\n  a0d078:      \tcmp\tx0, x20\n  a0d07c:      \tstr\tx9, [x10, #0x8]\n  a0d080:      \tldr\tx8, [x8, #0x8]\n  a0d084:      \tstr\tx10, [x8]\n  a0d088:      \tstr\txzr, [sp, #0x28]\n  a0d08c:      \tb.eq\t0xa0d0a4 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x268>\n  a0d090:      \tldr\tx21, [x0, #0x8]\n  a0d094:      \tbl\t0x685c50 <_ZdlPv@plt>\n  a0d098:      \tcmp\tx21, x20\n  a0d09c:      \tmov\tx0, x21\n  a0d0a0:      \tb.ne\t0xa0d090 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x254>\n  a0d0a4:      \tldr\tx0, [sp, #0x30]\n  a0d0a8:      \tcbz\tx0, 0xa0d0b4 <BattlePlayer::chooseCardsInField(int, BattleCard*)+0x278>\n  a0d0ac:      \tstr\tx0, [sp, #0x38]\n  a0d0b0:      \tbl\t0x685c50 <_ZdlPv@plt>\n  a0d0b4:      \tmov\tx0, x19\n  a0d0b8:      \tbl\t0x67c1f0 <_Unwind_Resume@plt>\n\n"
+  },
+  "a0ccac": {
+   "saved_source": {
+    "file": "outputs/saturday1005-growth-export-analysis-author-20261102/saved-selector-text/0xa0ccac.txt",
+    "bytes": 5095,
+    "sha256": "662f43e9baa6751d7cb0d1bafe5ea7833ecded15989f8d2b1c38f1550f9daf1b"
+   },
+   "function": "0000000000a0ccac <BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)>:",
+   "disassembly": "0000000000a0ccac <BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)>:\n  a0ccac:      \tstp\tx26, x25, [sp, #-0x50]!\n  a0ccb0:      \tstp\tx24, x23, [sp, #0x10]\n  a0ccb4:      \tstp\tx22, x21, [sp, #0x20]\n  a0ccb8:      \tstp\tx20, x19, [sp, #0x30]\n  a0ccbc:      \tstp\tx29, x30, [sp, #0x40]\n  a0ccc0:      \tadd\tx29, sp, #0x40\n  a0ccc4:      \tstp\tx8, x8, [x8]\n  a0ccc8:      \tstr\txzr, [x8, #0x10]\n  a0cccc:      \ttbnz\tw1, #0x1f, 0xa0cdd0 <BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x124>\n  a0ccd0:      \tmov\tx19, x8\n  a0ccd4:      \tldp\tx8, x9, [x2]\n  a0ccd8:      \tmov\tx20, x2\n  a0ccdc:      \tsub\tx8, x9, x8\n  a0cce0:      \tlsr\tx9, x8, #3\n  a0cce4:      \tcmp\tw9, #0x1\n  a0cce8:      \tb.lt\t0xa0cdd0 <BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x124>\n  a0ccec:      \tmov\tw21, w1\n  a0ccf0:      \tcbz\tw1, 0xa0cdd0 <BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x124>\n  a0ccf4:      \tmov\tx22, x0\n  a0ccf8:      \tsbfx\tx23, x8, #3, #32\n  a0ccfc:      \tldr\tx8, [x22, #0x160]\n  a0cd00:      \tadd\tx0, x8, #0x108\n  a0cd04:      \tbl\t0x67e440 <_ZN14BattleRandInfo14getRandomValueEv@plt>\n  a0cd08:      \tldr\tx26, [x19, #0x8]\n  a0cd0c:      \tldr\tx24, [x20]\n  a0cd10:      \tsdiv\tw8, w0, w23\n  a0cd14:      \tmsub\tw8, w8, w23, w0\n  a0cd18:      \tcmp\tx19, x26\n  a0cd1c:      \tadd\tx25, x24, w8, sxtw #3\n  a0cd20:      \tb.eq\t0xa0cd48 <BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x9c>\n  a0cd24:      \tldr\tx8, [x25]\n  a0cd28:      \tldr\tw8, [x8, #0x10]\n  a0cd2c:      \tldr\tx9, [x26, #0x10]\n  a0cd30:      \tldr\tw9, [x9, #0x10]\n  a0cd34:      \tcmp\tw8, w9\n  a0cd38:      \tb.lt\t0xa0cd6c <BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0xc0>\n  a0cd3c:      \tldr\tx26, [x26, #0x8]\n  a0cd40:      \tcmp\tx19, x26\n  a0cd44:      \tb.ne\t0xa0cd2c <BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x80>\n  a0cd48:      \tmov\tw0, #0x18               // =24\n  a0cd4c:      \tbl\t0x6830a0 <_Znwm@plt>\n  a0cd50:      \tldr\tx8, [x25]\n  a0cd54:      \tldr\tx9, [x19]\n  a0cd58:      \tstp\tx19, x8, [x0, #0x8]\n  a0cd5c:      \tstr\tx9, [x0]\n  a0cd60:      \tstr\tx0, [x9, #0x8]\n  a0cd64:      \tstr\tx0, [x19]\n  a0cd68:      \tb\t0xa0cd94 <BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0xe8>\n  a0cd6c:      \tmov\tw0, #0x18               // =24\n  a0cd70:      \tbl\t0x6830a0 <_Znwm@plt>\n  a0cd74:      \tstr\txzr, [x0]\n  a0cd78:      \tldr\tx8, [x25]\n  a0cd7c:      \tstr\tx8, [x0, #0x10]\n  a0cd80:      \tldr\tx8, [x26]\n  a0cd84:      \tstr\tx0, [x8, #0x8]\n  a0cd88:      \tstr\tx8, [x0]\n  a0cd8c:      \tstr\tx0, [x26]\n  a0cd90:      \tstr\tx26, [x0, #0x8]\n  a0cd94:      \tldr\tx8, [x19, #0x10]\n  a0cd98:      \tsub\tx23, x23, #0x1\n  a0cd9c:      \tcmp\tx23, #0x1\n  a0cda0:      \tadd\tx8, x8, #0x1\n  a0cda4:      \tstr\tx8, [x19, #0x10]\n  a0cda8:      \tlsl\tx8, x23, #3\n  a0cdac:      \tldr\tx9, [x24, x8]\n  a0cdb0:      \tldr\tx10, [x25]\n  a0cdb4:      \tstr\tx9, [x25]\n  a0cdb8:      \tldr\tx9, [x20]\n  a0cdbc:      \tstr\tx10, [x9, x8]\n  a0cdc0:      \tb.lt\t0xa0cdd0 <BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x124>\n  a0cdc4:      \tsub\tw21, w21, #0x1\n  a0cdc8:      \tcmp\tw21, #0x0\n  a0cdcc:      \tb.gt\t0xa0ccfc <BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x50>\n  a0cdd0:      \tldp\tx29, x30, [sp, #0x40]\n  a0cdd4:      \tldp\tx20, x19, [sp, #0x30]\n  a0cdd8:      \tldp\tx22, x21, [sp, #0x20]\n  a0cddc:      \tldp\tx24, x23, [sp, #0x10]\n  a0cde0:      \tldp\tx26, x25, [sp], #0x50\n  a0cde4:      \tret\n  a0cde8:      \tb\t0xa0cdf0 <BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x144>\n  a0cdec:      \tb\t0xa0cdf0 <BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x144>\n  a0cdf0:      \tldr\tx8, [x19, #0x10]\n  a0cdf4:      \tmov\tx20, x0\n  a0cdf8:      \tcbz\tx8, 0xa0ce34 <BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x188>\n  a0cdfc:      \tldp\tx8, x0, [x19]\n  a0ce00:      \tldr\tx9, [x8, #0x8]\n  a0ce04:      \tldr\tx10, [x0]\n  a0ce08:      \tcmp\tx0, x19\n  a0ce0c:      \tstr\tx9, [x10, #0x8]\n  a0ce10:      \tldr\tx8, [x8, #0x8]\n  a0ce14:      \tstr\tx10, [x8]\n  a0ce18:      \tstr\txzr, [x19, #0x10]\n  a0ce1c:      \tb.eq\t0xa0ce34 <BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x188>\n  a0ce20:      \tldr\tx21, [x0, #0x8]\n  a0ce24:      \tbl\t0x685c50 <_ZdlPv@plt>\n  a0ce28:      \tcmp\tx21, x19\n  a0ce2c:      \tmov\tx0, x21\n  a0ce30:      \tb.ne\t0xa0ce20 <BattlePlayer::chooseCards(int, std::__ndk1::vector<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x174>\n  a0ce34:      \tmov\tx0, x20\n  a0ce38:      \tbl\t0x67c1f0 <_Unwind_Resume@plt>\n\n"
+  },
+  "a0c710": {
+   "saved_source": {
+    "file": "outputs/saturday1005-growth-export-analysis-author-20261102/saved-selector-text/0xa0c710.txt",
+    "bytes": 2175,
+    "sha256": "56d4997cddc796536e4b48820efe418c7fcf51a7c0ea72788b0c1aeecb2fb6ed"
+   },
+   "function": "0000000000a0c710 <BattlePlayer::chooseOneCardAttackHighest(std::__ndk1::list<BattleCard*, std::__ndk1::allocator<BattleCard*>>)>:",
+   "disassembly": "0000000000a0c710 <BattlePlayer::chooseOneCardAttackHighest(std::__ndk1::list<BattleCard*, std::__ndk1::allocator<BattleCard*>>)>:\n  a0c710:      \tstr\tx23, [sp, #-0x40]!\n  a0c714:      \tstp\tx22, x21, [sp, #0x10]\n  a0c718:      \tstp\tx20, x19, [sp, #0x20]\n  a0c71c:      \tstp\tx29, x30, [sp, #0x30]\n  a0c720:      \tadd\tx29, sp, #0x30\n  a0c724:      \tldr\tx23, [x1, #0x8]\n  a0c728:      \tcmp\tx1, x23\n  a0c72c:      \tb.eq\t0xa0c780 <BattlePlayer::chooseOneCardAttackHighest(std::__ndk1::list<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x70>\n  a0c730:      \tmov\tx19, x1\n  a0c734:      \tmov\tx20, xzr\n  a0c738:      \tldr\tx21, [x23, #0x10]\n  a0c73c:      \tcbnz\tx21, 0xa0c774 <BattlePlayer::chooseOneCardAttackHighest(std::__ndk1::list<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x64>\n  a0c740:      \tb\t0xa0c760 <BattlePlayer::chooseOneCardAttackHighest(std::__ndk1::list<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x50>\n  a0c744:      \tmov\tx0, x21\n  a0c748:      \tbl\t0x689b20 <_ZN10BattleCard9getAttackEv@plt>\n  a0c74c:      \tmov\tw22, w0\n  a0c750:      \tmov\tx0, x20\n  a0c754:      \tbl\t0x689b20 <_ZN10BattleCard9getAttackEv@plt>\n  a0c758:      \tcmp\tw22, w0\n  a0c75c:      \tcsel\tx20, x21, x20, gt\n  a0c760:      \tldr\tx23, [x23, #0x8]\n  a0c764:      \tcmp\tx19, x23\n  a0c768:      \tb.eq\t0xa0c784 <BattlePlayer::chooseOneCardAttackHighest(std::__ndk1::list<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x74>\n  a0c76c:      \tldr\tx21, [x23, #0x10]\n  a0c770:      \tcbz\tx21, 0xa0c760 <BattlePlayer::chooseOneCardAttackHighest(std::__ndk1::list<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x50>\n  a0c774:      \tcbnz\tx20, 0xa0c744 <BattlePlayer::chooseOneCardAttackHighest(std::__ndk1::list<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x34>\n  a0c778:      \tmov\tx20, x21\n  a0c77c:      \tb\t0xa0c760 <BattlePlayer::chooseOneCardAttackHighest(std::__ndk1::list<BattleCard*, std::__ndk1::allocator<BattleCard*>>)+0x50>\n  a0c780:      \tmov\tx20, xzr\n  a0c784:      \tmov\tx0, x20\n  a0c788:      \tldp\tx29, x30, [sp, #0x30]\n  a0c78c:      \tldp\tx20, x19, [sp, #0x20]\n  a0c790:      \tldp\tx22, x21, [sp, #0x10]\n  a0c794:      \tldr\tx23, [sp], #0x40\n  a0c798:      \tret\n\n"
+  },
+  "a0ba9c": {
+   "saved_source": {
+    "file": "outputs/saturday1005-growth-export-analysis-author-20261102/saved-selector-text/0xa0ba9c.txt",
+    "bytes": 2949,
+    "sha256": "0c416a966d87b4f59182ec050ca29a0f1d11b26cc848b0f77df71fb378b240a7"
+   },
+   "function": "0000000000a0ba9c <BattlePlayer::findOppositeCard(BattleCard*)>:",
+   "disassembly": "0000000000a0ba9c <BattlePlayer::findOppositeCard(BattleCard*)>:\n  a0ba9c:      \tstp\tx20, x19, [sp, #-0x20]!\n  a0baa0:      \tstp\tx29, x30, [sp, #0x10]\n  a0baa4:      \tadd\tx29, sp, #0x10\n  a0baa8:      \tldr\tw20, [x1, #0x10]\n  a0baac:      \ttbnz\tw20, #0x1f, 0xa0bb68 <BattlePlayer::findOppositeCard(BattleCard*)+0xcc>\n  a0bab0:      \tmov\tx19, x0\n  a0bab4:      \tldr\tx0, [x0, #0x160]\n  a0bab8:      \tbl\t0x688810 <_ZN11BattleLogic16getPlayerCurrentEv@plt>\n  a0babc:      \tldr\tx8, [x19, #0x160]\n  a0bac0:      \tcmp\tx0, x19\n  a0bac4:      \tb.eq\t0xa0bad8 <BattlePlayer::findOppositeCard(BattleCard*)+0x3c>\n  a0bac8:      \tmov\tx0, x8\n  a0bacc:      \tbl\t0x688810 <_ZN11BattleLogic16getPlayerCurrentEv@plt>\n  a0bad0:      \tcbnz\tx0, 0xa0bae4 <BattlePlayer::findOppositeCard(BattleCard*)+0x48>\n  a0bad4:      \tb\t0xa0bb6c <BattlePlayer::findOppositeCard(BattleCard*)+0xd0>\n  a0bad8:      \tmov\tx0, x8\n  a0badc:      \tbl\t0x69f8a0 <_ZN11BattleLogic13getPlayerIdleEv@plt>\n  a0bae0:      \tcbz\tx0, 0xa0bb6c <BattlePlayer::findOppositeCard(BattleCard*)+0xd0>\n  a0bae4:      \tldp\tx9, x8, [x0, #0x70]\n  a0bae8:      \tcmp\tx8, x9\n  a0baec:      \tb.eq\t0xa0bb68 <BattlePlayer::findOppositeCard(BattleCard*)+0xcc>\n  a0baf0:      \tldp\tx10, x8, [x0, #0x88]\n  a0baf4:      \tlsr\tx11, x10, #6\n  a0baf8:      \tadd\tx12, x8, x10\n  a0bafc:      \tand\tx8, x11, #0x3fffffffffffff8\n  a0bb00:      \tlsr\tx11, x12, #6\n  a0bb04:      \tadd\tx8, x9, x8\n  a0bb08:      \tand\tx11, x11, #0x3fffffffffffff8\n  a0bb0c:      \tldr\tx13, [x8]\n  a0bb10:      \tldr\tx9, [x9, x11]\n  a0bb14:      \tand\tx10, x10, #0x1ff\n  a0bb18:      \tand\tx11, x12, #0x1ff\n  a0bb1c:      \tadd\tx19, x13, x10, lsl #3\n  a0bb20:      \tadd\tx9, x9, x11, lsl #3\n  a0bb24:      \tcmp\tx9, x19\n  a0bb28:      \tb.ne\t0xa0bb38 <BattlePlayer::findOppositeCard(BattleCard*)+0x9c>\n  a0bb2c:      \tb\t0xa0bb68 <BattlePlayer::findOppositeCard(BattleCard*)+0xcc>\n  a0bb30:      \tcmp\tx9, x19\n  a0bb34:      \tb.eq\t0xa0bb68 <BattlePlayer::findOppositeCard(BattleCard*)+0xcc>\n  a0bb38:      \tldr\tx0, [x19]\n  a0bb3c:      \tcbz\tx0, 0xa0bb4c <BattlePlayer::findOppositeCard(BattleCard*)+0xb0>\n  a0bb40:      \tldr\tw10, [x0, #0x10]\n  a0bb44:      \tcmp\tw10, w20\n  a0bb48:      \tb.eq\t0xa0bb78 <BattlePlayer::findOppositeCard(BattleCard*)+0xdc>\n  a0bb4c:      \tldr\tx10, [x8]\n  a0bb50:      \tadd\tx19, x19, #0x8\n  a0bb54:      \tsub\tx10, x19, x10\n  a0bb58:      \tcmp\tx10, #0x1, lsl #12      // =0x1000\n  a0bb5c:      \tb.ne\t0xa0bb30 <BattlePlayer::findOppositeCard(BattleCard*)+0x94>\n  a0bb60:      \tldr\tx19, [x8, #0x8]!\n  a0bb64:      \tb\t0xa0bb30 <BattlePlayer::findOppositeCard(BattleCard*)+0x94>\n  a0bb68:      \tmov\tx0, xzr\n  a0bb6c:      \tldp\tx29, x30, [sp, #0x10]\n  a0bb70:      \tldp\tx20, x19, [sp], #0x20\n  a0bb74:      \tret\n  a0bb78:      \tbl\t0x6791a0 <_ZN10BattleCard8getStateEv@plt>\n  a0bb7c:      \tldr\tx8, [x19]\n  a0bb80:      \tcmp\tw0, #0x2\n  a0bb84:      \tcsel\tx0, x8, xzr, eq\n  a0bb88:      \tb\t0xa0bb6c <BattlePlayer::findOppositeCard(BattleCard*)+0xd0>\n\n"
+  },
+  "9db25c": {
+   "saved_source": {
+    "file": "outputs/saturday1005-growth-export-analysis-author-20261102/saved-selector-text/0x9db25c.txt",
+    "bytes": 168,
+    "sha256": "4d2db5e34387e28f46b118ccd39945d1accef4f21d967f73d5250c82282df3b9"
+   },
+   "function": "00000000009db25c <BattleCard::getAttack()>:",
+   "disassembly": "00000000009db25c <BattleCard::getAttack()>:\n  9db25c:      \tldr\tw8, [x0, #0x78]\n  9db260:      \tldr\tw9, [x0, #0x80]\n  9db264:      \tadd\tw0, w9, w8\n  9db268:      \tret\n\n"
+  },
+  "9d8ae4": {
+   "saved_source": {
+    "file": "outputs/boss-prototype97-complete-source-author-20261102/new-saved-source/0x9d8ae4.txt",
+    "bytes": 165,
+    "sha256": "52078c2a35d792de16ee59e01aa19db64a962349b29f1144238fc7dad084a9dc"
+   },
+   "function": "00000000009d8ae4 <BattleLogic::getRandomValue(int, int)>:",
+   "disassembly": "00000000009d8ae4 <BattleLogic::getRandomValue(int, int)>:\n  9d8ae4:      \tadd\tx0, x0, #0x108\n  9d8ae8:      \tb\t0x67e440 <_ZN14BattleRandInfo14getRandomValueEv@plt>\n\n"
+  },
+  "a52158": {
+   "saved_source": {
+    "file": "outputs/boss-prototype97-complete-source-author-20261102/new-saved-source/0xa52158.txt",
+    "bytes": 608,
+    "sha256": "891e2fdc3ce8e3384dfcfdac9f744efcfc4f38de07e75eb5c948278bfd0f693d"
+   },
+   "function": "0000000000a52158 <BattleRandInfo::getRandomValue()>:",
+   "disassembly": "0000000000a52158 <BattleRandInfo::getRandomValue()>:\n  a52158:      \tldp\tx8, x10, [x0, #0x8]\n  a5215c:      \tcmp\tx8, x10\n  a52160:      \tb.eq\t0xa52190 <BattleRandInfo::getRandomValue()+0x38>\n  a52164:      \tldr\tw9, [x0]\n  a52168:      \tsub\tw10, w10, w8\n  a5216c:      \tcmp\tw9, w10\n  a52170:      \tb.lt\t0xa5217c <BattleRandInfo::getRandomValue()+0x24>\n  a52174:      \tmov\tw9, wzr\n  a52178:      \tstr\twzr, [x0]\n  a5217c:      \tldrsb\tw8, [x8, w9, sxtw]\n  a52180:      \tadd\tw9, w9, #0x1\n  a52184:      \tstr\tw9, [x0]\n  a52188:      \tmov\tw0, w8\n  a5218c:      \tret\n  a52190:      \tmov\tw0, wzr\n  a52194:      \tret\n\n"
+  }
+ },
+ "existing_random_selection": {
+  "file": "evidence/native-field-selection-0433-20261031.json",
+  "bytes": 2184,
+  "sha256": "a1ce40584c539739e700a925f5267f70f55957609d567aaeeb3601fa044e04e7"
+ },
+ "existing_p64_scope": {
+  "file": "evidence/native-prototype64-accepted-qa-20261101.json",
+  "bytes": 5910,
+  "sha256": "d7903f43af0a2e431d812278263c96b9d98fb83aebc3a09e4cb88c4f6fc1ba47"
+ },
+ "historical_function_specification_source_only": {
+  "file": "outputs/boss-prototype97-complete-source-author-20261102/specification004.public.json",
+  "bytes": 36514,
+  "sha256": "1533179041e8bee0f6b8a1c8491536619ee77f7f3652926bc93219efa29068d1"
+ },
+ "limits": "Selected original body/selector with 1108 fixed params only. P64 effects are preceding external field updates. PE/P502, nonempty conditions, gauges, other P97 skill IDs, wall interception and BASE mechanics are outside this request calculator."
+}
