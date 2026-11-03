@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-11-03 週五早場華佗保留帶與法術前排
+
+新 32 帶中，華佗隊 23 帶較高且 P10 上升，均值仍低於太史慈隊；原隊 7 條到 UI40 的高尾決定均值差異。中位 7904 的華佗實補 58,514。另一次固定 11400 的三個完整重播中，兩支法術隊能清徐盛，周瑜因此提早於 UI8 入場，兩隊首死和終局也提前。原王傷害與擊殺徐盛分開計算。[華佗結果](friday-huatuo-validation-result-20261103.md) · [華佗根審](../evidence/friday-huatuo-root-review-20261103.json) · [法術隊診斷](friday-caster-diagnostic-result-20261103.md) · [法術隊根審](../evidence/friday-caster-root-review-20261103.json)
+
 ## 2026-11-03 宋朝吞噬的可執行重建
 
 141 次鯤崙呼叫以施術前場面和入口冷卻獨立計算，65 個實際准入目標均吻合，61 次成功的 122 個增益請求全等。共用條件、魔法准入和處決後狀態標為外部判定。原件、公開收據、六項純測及獨立精確分數檢查分別保存。[使用說明](songchao-devour-reconstruction-20261103.md) · [逐次證據](../evidence/songchao-devour-reconstruction-20261103.json) · [最終獨立審查](../evidence/songchao-devour-independent-review-addendum-20261103.json)
