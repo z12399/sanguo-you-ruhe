@@ -1,0 +1,879 @@
+{
+  "schema_version": 1,
+  "kind": "independent_hypothesis_full_cold_CP_native_review",
+  "date": "2026-11-03",
+  "reviewer_task": "hyp_guardrails",
+  "native_runs_by_reviewer": 0,
+  "ELF_reads_by_reviewer": 0,
+  "status": "B_control_full_battle_views_accepted_D_selected_star_hypothesis_CP_accepted_with_observer_raw_difference_limits",
+  "source_tool_sha256": "802a83fd897b24eb523eaa948269414f08e1de79faa05fa802dc89f7f4d834e2",
+  "source_tool_changed": false,
+  "platform_version": "Google international Android 0.43.3 / 102; frozen runtime-cache 2026-10-31; owned source 2026-11-01",
+  "runs": {
+    "B": {
+      "seed": 6000,
+      "raw_base_path": "outputs/hyp-verify-B-control-20261103-run001",
+      "request_source_pins_checked": 231,
+      "main_CP_gzip_equal": true,
+      "main_CP_decompressed_bytes_equal": true,
+      "decompressed_bytes": 79305431,
+      "decompressed_sha256": "0717bffd6e8324df3c3e52d8af4549c8f8c93011878d2e2879d5435727f60ed8",
+      "exec_calls_per_pass": 2222,
+      "full_views_per_pass": 2223,
+      "observer_events_per_pass": 10728,
+      "UI_terminal_round": 40,
+      "primary_known": 1518442,
+      "primary_base_calls": 324,
+      "primary_HP_stores": 324,
+      "matches_fast_seed6000": true,
+      "original_primary_HP_net_same_for_this_run": true,
+      "friendly_terminal": [
+        {
+          "card_id": 110,
+          "zone": "hand",
+          "hp": 5850,
+          "max_hp": 5850
+        },
+        {
+          "card_id": 2,
+          "zone": "hand",
+          "hp": 4250,
+          "max_hp": 4250
+        },
+        {
+          "card_id": 128,
+          "zone": "hand",
+          "hp": 3350,
+          "max_hp": 3350
+        },
+        {
+          "card_id": 53,
+          "zone": "field",
+          "hp": 19025,
+          "max_hp": 24850
+        },
+        {
+          "card_id": 80,
+          "zone": "field",
+          "hp": 1202,
+          "max_hp": 23060
+        },
+        {
+          "card_id": 715,
+          "zone": "field",
+          "hp": 5581,
+          "max_hp": 20000
+        },
+        {
+          "card_id": 220,
+          "zone": "field",
+          "hp": 9217,
+          "max_hp": 21400
+        },
+        {
+          "card_id": 45,
+          "zone": "field",
+          "hp": 21107,
+          "max_hp": 23250
+        }
+      ],
+      "friendly_wall_all_views": 45000,
+      "friendly_grave_all_views_empty": true,
+      "cold_checkpoint_source_contract": "config checkpoint is saved before conflict checks and battle initialization; CP restores that checkpoint then repeats conflict checks and _run_pass",
+      "journal_stage_counts": {
+        "complete_explicit_hypothesis_before_native_import": 1,
+        "whole_cold_original_config_checkpoint_ready": 1,
+        "original_inscription_conflict_before_pass": 2,
+        "before_authorized_pass": 2,
+        "original_Replay_parser_before_Guild_init": 2,
+        "all_explicit_Guild_readbacks_before_original_start": 2,
+        "native_original_projection_before_oracle": 4446,
+        "additional_original_readback_before_oracle": 4446,
+        "native_step_raw_before_any_metric_oracle": 4444,
+        "whole_semantic_raw_before_metrics_or_CP_acceptance": 2,
+        "whole_CP_first_difference_before_decision": 1
+      },
+      "journal_selected": [
+        {
+          "ordinal": 1,
+          "stage": "whole_cold_original_config_checkpoint_ready",
+          "configuration_readiness_passed": true
+        },
+        {
+          "ordinal": 2,
+          "stage": "original_inscription_conflict_before_pass",
+          "role": "main",
+          "rows": [
+            {
+              "slot": 1,
+              "card_id": 53,
+              "stars": 5,
+              "inscription": 2207,
+              "conflict": false
+            },
+            {
+              "slot": 2,
+              "card_id": 80,
+              "stars": 4,
+              "inscription": 2243,
+              "conflict": false
+            },
+            {
+              "slot": 3,
+              "card_id": 715,
+              "stars": 1,
+              "inscription": 2270,
+              "conflict": false
+            },
+            {
+              "slot": 4,
+              "card_id": 220,
+              "stars": 3,
+              "inscription": 2270,
+              "conflict": false
+            },
+            {
+              "slot": 5,
+              "card_id": 45,
+              "stars": 5,
+              "inscription": 2263,
+              "conflict": false
+            },
+            {
+              "slot": 6,
+              "card_id": 110,
+              "stars": 4,
+              "inscription": 2208,
+              "conflict": false
+            },
+            {
+              "slot": 7,
+              "card_id": 2,
+              "stars": 5,
+              "inscription": 1998,
+              "conflict": false
+            },
+            {
+              "slot": 8,
+              "card_id": 128,
+              "stars": 4,
+              "inscription": 2207,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "ordinal": 3,
+          "stage": "before_authorized_pass",
+          "value": {
+            "pass": 0,
+            "role": "main"
+          }
+        },
+        {
+          "ordinal": 6675,
+          "stage": "original_inscription_conflict_before_pass",
+          "role": "CP",
+          "rows": [
+            {
+              "slot": 1,
+              "card_id": 53,
+              "stars": 5,
+              "inscription": 2207,
+              "conflict": false
+            },
+            {
+              "slot": 2,
+              "card_id": 80,
+              "stars": 4,
+              "inscription": 2243,
+              "conflict": false
+            },
+            {
+              "slot": 3,
+              "card_id": 715,
+              "stars": 1,
+              "inscription": 2270,
+              "conflict": false
+            },
+            {
+              "slot": 4,
+              "card_id": 220,
+              "stars": 3,
+              "inscription": 2270,
+              "conflict": false
+            },
+            {
+              "slot": 5,
+              "card_id": 45,
+              "stars": 5,
+              "inscription": 2263,
+              "conflict": false
+            },
+            {
+              "slot": 6,
+              "card_id": 110,
+              "stars": 4,
+              "inscription": 2208,
+              "conflict": false
+            },
+            {
+              "slot": 7,
+              "card_id": 2,
+              "stars": 5,
+              "inscription": 1998,
+              "conflict": false
+            },
+            {
+              "slot": 8,
+              "card_id": 128,
+              "stars": 4,
+              "inscription": 2207,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "ordinal": 6676,
+          "stage": "before_authorized_pass",
+          "value": {
+            "pass": 1,
+            "role": "CP"
+          }
+        },
+        {
+          "ordinal": 13348,
+          "stage": "whole_CP_first_difference_before_decision",
+          "value": null
+        }
+      ],
+      "all_guest_memory_compared": false,
+      "certified_primary_gross": null,
+      "server_legality": null,
+      "server_score": null,
+      "actual_owned_request": false
+    },
+    "D": {
+      "seed": 6000,
+      "raw_base_path": "outputs/hyp-verify-D-fazheng5-20261103-run001",
+      "request_source_pins_checked": 231,
+      "main_CP_gzip_equal": true,
+      "main_CP_decompressed_bytes_equal": true,
+      "decompressed_bytes": 79283020,
+      "decompressed_sha256": "2ba56deb83303db065a330b0956332551a7f1ee3c8d848ae6b3ef4c9263a21a1",
+      "exec_calls_per_pass": 2222,
+      "full_views_per_pass": 2223,
+      "observer_events_per_pass": 10712,
+      "UI_terminal_round": 40,
+      "primary_known": 1538840,
+      "primary_base_calls": 324,
+      "primary_HP_stores": 324,
+      "matches_fast_seed6000": true,
+      "original_primary_HP_net_same_for_this_run": true,
+      "friendly_terminal": [
+        {
+          "card_id": 110,
+          "zone": "hand",
+          "hp": 5850,
+          "max_hp": 5850
+        },
+        {
+          "card_id": 2,
+          "zone": "hand",
+          "hp": 4250,
+          "max_hp": 4250
+        },
+        {
+          "card_id": 128,
+          "zone": "hand",
+          "hp": 3350,
+          "max_hp": 3350
+        },
+        {
+          "card_id": 53,
+          "zone": "field",
+          "hp": 19025,
+          "max_hp": 24850
+        },
+        {
+          "card_id": 80,
+          "zone": "field",
+          "hp": 1937,
+          "max_hp": 23060
+        },
+        {
+          "card_id": 715,
+          "zone": "field",
+          "hp": 5592,
+          "max_hp": 20000
+        },
+        {
+          "card_id": 220,
+          "zone": "field",
+          "hp": 9228,
+          "max_hp": 21400
+        },
+        {
+          "card_id": 45,
+          "zone": "field",
+          "hp": 21107,
+          "max_hp": 23250
+        }
+      ],
+      "friendly_wall_all_views": 45000,
+      "friendly_grave_all_views_empty": true,
+      "cold_checkpoint_source_contract": "config checkpoint is saved before conflict checks and battle initialization; CP restores that checkpoint then repeats conflict checks and _run_pass",
+      "journal_stage_counts": {
+        "complete_explicit_hypothesis_before_native_import": 1,
+        "whole_cold_original_config_checkpoint_ready": 1,
+        "original_inscription_conflict_before_pass": 2,
+        "before_authorized_pass": 2,
+        "original_Replay_parser_before_Guild_init": 2,
+        "all_explicit_Guild_readbacks_before_original_start": 2,
+        "native_original_projection_before_oracle": 4446,
+        "additional_original_readback_before_oracle": 4446,
+        "native_step_raw_before_any_metric_oracle": 4444,
+        "whole_semantic_raw_before_metrics_or_CP_acceptance": 2,
+        "whole_CP_first_difference_before_decision": 1
+      },
+      "journal_selected": [
+        {
+          "ordinal": 1,
+          "stage": "whole_cold_original_config_checkpoint_ready",
+          "configuration_readiness_passed": true
+        },
+        {
+          "ordinal": 2,
+          "stage": "original_inscription_conflict_before_pass",
+          "role": "main",
+          "rows": [
+            {
+              "slot": 1,
+              "card_id": 53,
+              "stars": 5,
+              "inscription": 2207,
+              "conflict": false
+            },
+            {
+              "slot": 2,
+              "card_id": 80,
+              "stars": 5,
+              "inscription": 2243,
+              "conflict": false
+            },
+            {
+              "slot": 3,
+              "card_id": 715,
+              "stars": 1,
+              "inscription": 2270,
+              "conflict": false
+            },
+            {
+              "slot": 4,
+              "card_id": 220,
+              "stars": 3,
+              "inscription": 2270,
+              "conflict": false
+            },
+            {
+              "slot": 5,
+              "card_id": 45,
+              "stars": 5,
+              "inscription": 2263,
+              "conflict": false
+            },
+            {
+              "slot": 6,
+              "card_id": 110,
+              "stars": 4,
+              "inscription": 2208,
+              "conflict": false
+            },
+            {
+              "slot": 7,
+              "card_id": 2,
+              "stars": 5,
+              "inscription": 1998,
+              "conflict": false
+            },
+            {
+              "slot": 8,
+              "card_id": 128,
+              "stars": 4,
+              "inscription": 2207,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "ordinal": 3,
+          "stage": "before_authorized_pass",
+          "value": {
+            "pass": 0,
+            "role": "main"
+          }
+        },
+        {
+          "ordinal": 6675,
+          "stage": "original_inscription_conflict_before_pass",
+          "role": "CP",
+          "rows": [
+            {
+              "slot": 1,
+              "card_id": 53,
+              "stars": 5,
+              "inscription": 2207,
+              "conflict": false
+            },
+            {
+              "slot": 2,
+              "card_id": 80,
+              "stars": 5,
+              "inscription": 2243,
+              "conflict": false
+            },
+            {
+              "slot": 3,
+              "card_id": 715,
+              "stars": 1,
+              "inscription": 2270,
+              "conflict": false
+            },
+            {
+              "slot": 4,
+              "card_id": 220,
+              "stars": 3,
+              "inscription": 2270,
+              "conflict": false
+            },
+            {
+              "slot": 5,
+              "card_id": 45,
+              "stars": 5,
+              "inscription": 2263,
+              "conflict": false
+            },
+            {
+              "slot": 6,
+              "card_id": 110,
+              "stars": 4,
+              "inscription": 2208,
+              "conflict": false
+            },
+            {
+              "slot": 7,
+              "card_id": 2,
+              "stars": 5,
+              "inscription": 1998,
+              "conflict": false
+            },
+            {
+              "slot": 8,
+              "card_id": 128,
+              "stars": 4,
+              "inscription": 2207,
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "ordinal": 6676,
+          "stage": "before_authorized_pass",
+          "value": {
+            "pass": 1,
+            "role": "CP"
+          }
+        },
+        {
+          "ordinal": 13348,
+          "stage": "whole_CP_first_difference_before_decision",
+          "value": null
+        }
+      ],
+      "all_guest_memory_compared": false,
+      "certified_primary_gross": null,
+      "server_legality": null,
+      "server_score": null,
+      "actual_owned_request": false
+    }
+  },
+  "normal_B_vs_hypothesis_B": {
+    "entire_raw_equal": false,
+    "top_level_equal": {
+      "initialization": true,
+      "calibration": true,
+      "exec_calls": true,
+      "full_views": true,
+      "full_decoded_terminal": true,
+      "readonly_observer": false,
+      "four_original_observers": false,
+      "original_battle_end": true
+    },
+    "four_original_observers_equal": {
+      "effects": true,
+      "skills": false,
+      "damage": false,
+      "strategy": false
+    },
+    "complete_difference_count": 54670,
+    "difference_roots": {
+      "four_original_observers": 1271,
+      "readonly_observer": 53399
+    },
+    "difference_categories": {
+      "hex_guest_address_delta_0x550": 50147,
+      "address_dictionary_key_removed_or_added": 42,
+      "integer_guest_address_delta_0x550": 3083,
+      "active_byte_raw_delta_80": 699,
+      "executed_byte_raw_delta_5": 699
+    },
+    "representative_complete_path_values": {
+      "hex_guest_address_delta_0x550": [
+        {
+          "path": "/four_original_observers/damage/0/target_instance",
+          "normal": "0x20cfffc0",
+          "hypothesis": "0x20d00510"
+        },
+        {
+          "path": "/four_original_observers/damage/1/target_instance",
+          "normal": "0x20d027c0",
+          "hypothesis": "0x20d02d10"
+        }
+      ],
+      "address_dictionary_key_removed_or_added": [
+        {
+          "path": "/readonly_observer/by_pointer/0x20cfffc0",
+          "normal": "guest-card-0001",
+          "hypothesis": null
+        },
+        {
+          "path": "/readonly_observer/by_pointer/0x20d00510",
+          "normal": null,
+          "hypothesis": "guest-card-0001"
+        }
+      ],
+      "integer_guest_address_delta_0x550": [
+        {
+          "path": "/readonly_observer/events/11/W0_signed32_raw",
+          "normal": 550504160,
+          "hypothesis": 550505520
+        },
+        {
+          "path": "/readonly_observer/events/24/W0_signed32_raw",
+          "normal": 550513600,
+          "hypothesis": 550514960
+        }
+      ],
+      "active_byte_raw_delta_80": [
+        {
+          "path": "/readonly_observer/events/43/skill/active_byte_raw",
+          "normal": 96,
+          "hypothesis": 176
+        },
+        {
+          "path": "/readonly_observer/events/44/skill_after/active_byte_raw",
+          "normal": 96,
+          "hypothesis": 176
+        }
+      ],
+      "executed_byte_raw_delta_5": [
+        {
+          "path": "/readonly_observer/events/43/skill/executed_byte_raw",
+          "normal": 4,
+          "hypothesis": 9
+        },
+        {
+          "path": "/readonly_observer/events/44/skill_after/executed_byte_raw",
+          "normal": 4,
+          "hypothesis": 9
+        }
+      ]
+    },
+    "by_pointer_relocation_count": 9,
+    "watch_index_relocation_count": 12,
+    "address_delta": 1360,
+    "raw_byte_fields_source": "observer.py skill() reads offsets +0x88 and +0x89 for every prototype",
+    "raw_byte_meaning": "Unknown for these differing samples; no claim that values are semantic booleans or inert for all inputs. A two-byte little-endian pair changes by 0x550, but that numerical compatibility does not establish field meaning.",
+    "possible_cause_hypothesis": "Extra native inscription conflict getters before initialization may shift allocations; source placement is confirmed, allocator causality is not independently proved.",
+    "accepted_scope": "Entire decoded battle views, initialization and terminal are exactly equal. Each path separately has complete identical cold CP. Whole cross-path raw/observer equality is explicitly not claimed.",
+    "full_differences_local_only": [
+      {
+        "file": "outputs/hyp-verify-B-normal-complete-diff-20261103.json",
+        "bytes": 6474561,
+        "sha256": "4ce166483b0269efd2a6950d30cf0109fa2280005ef19227c5c369efa9842d58"
+      },
+      {
+        "file": "outputs/hyp-verify-B-normal-complete-diff-20261103.json.gz",
+        "bytes": 218057,
+        "sha256": "1dec21736d183116d9f9aa66eb9ff74b25a1a3f914d21465db1cd49367b620a6"
+      }
+    ]
+  },
+  "B_to_D_effective_input_differences": [
+    [
+      "/native_replay_json/playerinfodown/card/1/stars",
+      4,
+      5
+    ]
+  ],
+  "Fazheng_initial_native_readbacks": [
+    {
+      "label": "B",
+      "card": {
+        "position": -1,
+        "card_id": 80,
+        "level": 70,
+        "stars": 4,
+        "blessing1": 2243,
+        "blessing2": 0,
+        "skin": 0,
+        "remaining_wait": 2,
+        "evolve": 5,
+        "attack": 732,
+        "attack_base": 732,
+        "hp": 5060,
+        "hp_base": 5060,
+        "max_hp": 5060,
+        "state": 0
+      },
+      "ordered_skills": [
+        {
+          "ordinal": 0,
+          "skill_id": 3284,
+          "prototype": 2,
+          "priority": 0
+        },
+        {
+          "ordinal": 1,
+          "skill_id": 3289,
+          "prototype": 236,
+          "priority": 0
+        },
+        {
+          "ordinal": 2,
+          "skill_id": 3294,
+          "prototype": 10,
+          "priority": 0
+        },
+        {
+          "ordinal": 3,
+          "skill_id": 2243,
+          "prototype": 65,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "label": "D",
+      "card": {
+        "position": -1,
+        "card_id": 80,
+        "level": 70,
+        "stars": 5,
+        "blessing1": 2243,
+        "blessing2": 0,
+        "skin": 0,
+        "remaining_wait": 2,
+        "evolve": 5,
+        "attack": 732,
+        "attack_base": 732,
+        "hp": 5060,
+        "hp_base": 5060,
+        "max_hp": 5060,
+        "state": 0
+      },
+      "ordered_skills": [
+        {
+          "ordinal": 0,
+          "skill_id": 3285,
+          "prototype": 2,
+          "priority": 0
+        },
+        {
+          "ordinal": 1,
+          "skill_id": 3290,
+          "prototype": 236,
+          "priority": 0
+        },
+        {
+          "ordinal": 2,
+          "skill_id": 3295,
+          "prototype": 10,
+          "priority": 0
+        },
+        {
+          "ordinal": 3,
+          "skill_id": 2243,
+          "prototype": 65,
+          "priority": 0
+        }
+      ]
+    }
+  ],
+  "D_minus_B_seed6000": 20398,
+  "limits": [
+    "Only B control and D star-5 hypothesis at seed6000 have this full native review",
+    "No full acceptance for all star/inscription/level combinations or all targets",
+    "raw +0x88/+0x89 field meaning across prototypes remains unverified",
+    "Guest final memory bytes were not exhaustively compared",
+    "Server battle equivalence, score, legality and actual acquisition stay unknown"
+  ],
+  "storage_policy": "Complete raw, journals and 54670-difference QA remain local outputs; pins identify files but are not backups.",
+  "source_pins": [
+    {
+      "file": "handoff/gpt-20261103/tools/hyp_verify.py",
+      "bytes": 28213,
+      "sha256": "802a83fd897b24eb523eaa948269414f08e1de79faa05fa802dc89f7f4d834e2"
+    },
+    {
+      "file": "src/sanguo/_guild_boss/runner.py",
+      "bytes": 20830,
+      "sha256": "27dfe32682f48741f91a9c6c9909bce20c9d23c7c754f22d1a2398d68e060371"
+    },
+    {
+      "file": "src/sanguo/_guild_boss/observer.py",
+      "bytes": 19787,
+      "sha256": "6ff005f9f9cf3d11a7570589e729bcd174966772d24fd25c1ce72c031ae091e3"
+    },
+    {
+      "file": "evidence/hyp-verify-independent-review-20261103.json",
+      "bytes": 5531,
+      "sha256": "3d791a0baf3912652dab6845267dc78ca62748c5a83615bc586c55551cb73be5"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/native/main.raw.json.gz",
+      "bytes": 1189819,
+      "sha256": "2243f6f62a5e004c1ae421d08000fcf5c0e544dcbe55f235581b2acd8b3cfd9c"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/request.json",
+      "bytes": 37572,
+      "sha256": "9cdd80ae035b1cdfe83c84c4cef122012bceab8b33d81f55f7e46c6a24267c65"
+    },
+    {
+      "file": "outputs/1100-validation-20261103-run001/results.jsonl",
+      "bytes": 47666,
+      "sha256": "1762de8a3b7a5280051cfc74e0792aa4c4b054429377717c76701255453d0fee"
+    },
+    {
+      "file": "outputs/guild-boss1100-result-pending-20261103/guild-boss1100-result-20261103.md",
+      "bytes": 8468,
+      "sha256": "ae0f47e75d97676e21a98d96ab51da95e863e9c805ad541f8c4b422cd1deb993"
+    },
+    {
+      "file": "outputs/guild-boss1100-result-pending-20261103/guild-boss1100-result-20261103.json",
+      "bytes": 47289,
+      "sha256": "2b3745e0440074e2dac5858328c7d4b486c05dbe080fc94decc9db1a782c96fd"
+    },
+    {
+      "file": "outputs/hyp-verify-B-control-20261103-run001/request.json",
+      "bytes": 72052,
+      "sha256": "30afd80089ab1bbd5d0d9208b04a2f1ac5404f1523b4669cb2fb1c59ca08e822"
+    },
+    {
+      "file": "outputs/hyp-verify-B-control-20261103-run001/plan.json",
+      "bytes": 43141,
+      "sha256": "849ae1ac9aff11b987aec8b09885fdf42903a60eb2eb797df8ec6632efa8f995"
+    },
+    {
+      "file": "outputs/hyp-verify-B-control-20261103-run001/authorization.json",
+      "bytes": 43019,
+      "sha256": "18fe05f71732ef22d15a4160225924bb55f98e40a5e3e92ce84a2acaea299d06"
+    },
+    {
+      "file": "outputs/hyp-verify-B-control-20261103-run001/preregistration.json",
+      "bytes": 429,
+      "sha256": "bc234debe862e6764ed4ea9d8a6802e83989607f72ecbde2b16e19253c368805"
+    },
+    {
+      "file": "outputs/hyp-verify-B-control-20261103-run001/summary.json",
+      "bytes": 2461,
+      "sha256": "7794e0bf3d52bdef263ef8c9a5d61a9d951abe2b98c9c7d8dff6f9fc22ceb505"
+    },
+    {
+      "file": "outputs/hyp-verify-B-control-20261103-run001/native/main.raw.json.gz",
+      "bytes": 1188708,
+      "sha256": "7bf95e494ac0892f287aece247572b8430d611b15d8f68825ae68584aaddb2b8"
+    },
+    {
+      "file": "outputs/hyp-verify-B-control-20261103-run001/native/CP.raw.json.gz",
+      "bytes": 1188708,
+      "sha256": "7bf95e494ac0892f287aece247572b8430d611b15d8f68825ae68584aaddb2b8"
+    },
+    {
+      "file": "outputs/hyp-verify-B-control-20261103-run001/native/metrics.public.json",
+      "bytes": 4478570,
+      "sha256": "e27446d706c445dc4327a462810ce84eb0b4faf1e299d8141ec1a8ca1f3191d7"
+    },
+    {
+      "file": "outputs/hyp-verify-B-control-20261103-run001/native/raw-progress.public.jsonl",
+      "bytes": 193150245,
+      "sha256": "00bf4ab4b501cd759cc23ba4f6d83c499404606beefd00d7cabd14c9389e316c"
+    },
+    {
+      "file": "outputs/hyp-verify-B-control-20261103-run001/native/result.public.json",
+      "bytes": 2461,
+      "sha256": "7794e0bf3d52bdef263ef8c9a5d61a9d951abe2b98c9c7d8dff6f9fc22ceb505"
+    },
+    {
+      "file": "outputs/hyp-verify-D-fazheng5-20261103-run001/request.json",
+      "bytes": 72139,
+      "sha256": "33c9684c7e0809d467d43ebc04ff8e245eaf7c56879c8e541cea4d5efe7bdc4b"
+    },
+    {
+      "file": "outputs/hyp-verify-D-fazheng5-20261103-run001/plan.json",
+      "bytes": 43142,
+      "sha256": "97ecdf24a9cefbfd151098a16e5f3031b04f3534910d11127cd78705580c5244"
+    },
+    {
+      "file": "outputs/hyp-verify-D-fazheng5-20261103-run001/authorization.json",
+      "bytes": 43021,
+      "sha256": "ffdc7b08033712e1bde297805f336d612315b8f9c3afe97c3a0ddf65e9b3877f"
+    },
+    {
+      "file": "outputs/hyp-verify-D-fazheng5-20261103-run001/preregistration.json",
+      "bytes": 430,
+      "sha256": "ad9a087e21a3622ad7cadf3769e430594a661f5a4c1a20d24fb3855795c856ad"
+    },
+    {
+      "file": "outputs/hyp-verify-D-fazheng5-20261103-run001/summary.json",
+      "bytes": 2465,
+      "sha256": "7ad9874df5d4cdfabb84b689c946a988a174bd4699d257269a1f2f0eeee540df"
+    },
+    {
+      "file": "outputs/hyp-verify-D-fazheng5-20261103-run001/native/main.raw.json.gz",
+      "bytes": 1187858,
+      "sha256": "3aecd43e5cad411d48369f4eae069050749fe92b9da87e78b05fb9dd21acbafe"
+    },
+    {
+      "file": "outputs/hyp-verify-D-fazheng5-20261103-run001/native/CP.raw.json.gz",
+      "bytes": 1187858,
+      "sha256": "3aecd43e5cad411d48369f4eae069050749fe92b9da87e78b05fb9dd21acbafe"
+    },
+    {
+      "file": "outputs/hyp-verify-D-fazheng5-20261103-run001/native/metrics.public.json",
+      "bytes": 4457208,
+      "sha256": "f2be3e547660948332daac5005061dfd665ddf81ca8f635054c76a07d76117e2"
+    },
+    {
+      "file": "outputs/hyp-verify-D-fazheng5-20261103-run001/native/raw-progress.public.jsonl",
+      "bytes": 193099306,
+      "sha256": "159cecf277715659ca7ed34266be75d75c12d5f65de7d716b9c6ddd08e1747eb"
+    },
+    {
+      "file": "outputs/hyp-verify-D-fazheng5-20261103-run001/native/result.public.json",
+      "bytes": 2465,
+      "sha256": "7ad9874df5d4cdfabb84b689c946a988a174bd4699d257269a1f2f0eeee540df"
+    },
+    {
+      "file": "outputs/hyp-verify-B-normal-complete-diff-20261103.json",
+      "bytes": 6474561,
+      "sha256": "4ce166483b0269efd2a6950d30cf0109fa2280005ef19227c5c369efa9842d58"
+    },
+    {
+      "file": "outputs/hyp-verify-B-normal-complete-diff-20261103.json.gz",
+      "bytes": 218057,
+      "sha256": "1dec21736d183116d9f9aa66eb9ff74b25a1a3f914d21465db1cd49367b620a6"
+    }
+  ]
+}

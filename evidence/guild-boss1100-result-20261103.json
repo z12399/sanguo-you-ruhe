@@ -1,0 +1,1773 @@
+{
+  "schema_version": 1,
+  "kind": "guild1100_independent_paired_result_and_full_raw_review",
+  "date": "2026-11-03",
+  "reviewer_task": "hyp_guardrails",
+  "platform": "Google international Android 0.43.3 / 102",
+  "configuration": "runtime-cache-google-20261031 frozen; not authenticated live server configuration",
+  "owned_source_date": "2026-11-01",
+  "new_native_runs_by_reviewer": 0,
+  "source_references_hash_checks": [
+    {
+      "document": "outputs/1100-factorial-20261103-run001/summary.json",
+      "references_checked": 32,
+      "all_match": true
+    },
+    {
+      "document": "outputs/1100-validation-20261103-run001/summary.json",
+      "references_checked": 32,
+      "all_match": true
+    },
+    {
+      "document": "outputs/1100-B-owned-CP-20261103-run002/request.json",
+      "references_checked": 27,
+      "all_match": true
+    }
+  ],
+  "conditional_inputs": {
+    "boss_response_fields": {
+      "0x14": 0,
+      "0x27c": 500000000,
+      "0x280": 500000000
+    },
+    "friendly_wall": 45000,
+    "friendly_strategy_id_level_gate": [
+      11,
+      60,
+      0
+    ],
+    "enemy_wall": 500000000,
+    "enemy_strategy_id_level_gate": [
+      1,
+      60,
+      7
+    ],
+    "controls": {
+      "down": [
+        1,
+        1,
+        0
+      ],
+      "up": [
+        1,
+        1,
+        0
+      ]
+    },
+    "max_native_turns": 80,
+    "server_authenticated": false
+  },
+  "status": "accepted_for_bounded_offline_B_recommendation",
+  "measure": "known_positive_native_return_lower_bound_on_original_primary; not certified gross or server score",
+  "statistical_conventions": {
+    "P10": "sorted ascending zero-based index n//10, same order statistic as original tool; not interpolated",
+    "mean": "unrounded exact arithmetic sum/n stored as JSON number",
+    "contrast_interval": "mean +/- 1.96 * sample_sd / sqrt(n); descriptive normal approximation, no multiplicity correction or server probability interpretation",
+    "seeds": "5000..5014 development and 6000..6029 newly held-out paired tapes; D upgrade remains hypothetical"
+  },
+  "datasets": {
+    "factorial": {
+      "seeds": [
+        5000,
+        5001,
+        5002,
+        5003,
+        5004,
+        5005,
+        5006,
+        5007,
+        5008,
+        5009,
+        5010,
+        5011,
+        5012,
+        5013,
+        5014
+      ],
+      "run_count": 60,
+      "statistics": {
+        "A": {
+          "n": 15,
+          "sum": 21754911,
+          "mean": 1450327.4,
+          "min": 1396769,
+          "p10_order_statistic": 1404656,
+          "median": 1441652,
+          "max": 1505888,
+          "round40_count": 15,
+          "cost": 145
+        },
+        "B": {
+          "n": 15,
+          "sum": 23803863,
+          "mean": 1586924.2,
+          "min": 1522792,
+          "p10_order_statistic": 1554487,
+          "median": 1573066,
+          "max": 1670845,
+          "round40_count": 15,
+          "cost": 137
+        },
+        "C": {
+          "n": 15,
+          "sum": 22069425,
+          "mean": 1471295,
+          "min": 1359322,
+          "p10_order_statistic": 1439226,
+          "median": 1475419,
+          "max": 1556514,
+          "round40_count": 15,
+          "cost": 145
+        },
+        "D": {
+          "n": 15,
+          "sum": 24258237,
+          "mean": 1617215.8,
+          "min": 1556912,
+          "p10_order_statistic": 1582268,
+          "median": 1600961,
+          "max": 1709096,
+          "round40_count": 15,
+          "cost": 137
+        }
+      },
+      "comparisons": {
+        "B-A": {
+          "n": 15,
+          "sum": 2048952,
+          "mean": 136596.8,
+          "min": 53694,
+          "p10_order_statistic": 61698,
+          "median": 144802,
+          "max": 213622,
+          "sample_sd": 52397.276777928615,
+          "normal_1_96_SE_half_width": 26516.680632078314,
+          "wins": 15,
+          "ties": 0,
+          "losses": 0,
+          "per_seed_differences": [
+            213622,
+            153182,
+            53694,
+            144802,
+            181550,
+            196640,
+            83787,
+            136818,
+            175535,
+            110435,
+            61698,
+            66440,
+            155751,
+            195581,
+            119417
+          ],
+          "normal_approx_interval": [
+            110080.11936792167,
+            163113.4806320783
+          ]
+        },
+        "D-A": {
+          "n": 15,
+          "sum": 2503326,
+          "mean": 166888.4,
+          "min": 76522,
+          "p10_order_statistic": 95073,
+          "median": 172334,
+          "max": 253709,
+          "sample_sd": 53504.02600045293,
+          "normal_1_96_SE_half_width": 27076.773016227566,
+          "wins": 15,
+          "ties": 0,
+          "losses": 0,
+          "per_seed_differences": [
+            253709,
+            195225,
+            76522,
+            172334,
+            209580,
+            221373,
+            117907,
+            159679,
+            197733,
+            139773,
+            98008,
+            95073,
+            176965,
+            233832,
+            155613
+          ],
+          "normal_approx_interval": [
+            139811.62698377244,
+            193965.17301622755
+          ]
+        },
+        "D-B": {
+          "n": 15,
+          "sum": 454374,
+          "mean": 30291.6,
+          "min": 21214,
+          "p10_order_statistic": 22198,
+          "median": 28633,
+          "max": 42043,
+          "sample_sd": 7016.582031160186,
+          "normal_1_96_SE_half_width": 3550.8804329202635,
+          "wins": 15,
+          "ties": 0,
+          "losses": 0,
+          "per_seed_differences": [
+            40087,
+            42043,
+            22828,
+            27532,
+            28030,
+            24733,
+            34120,
+            22861,
+            22198,
+            29338,
+            36310,
+            28633,
+            21214,
+            38251,
+            36196
+          ],
+          "normal_approx_interval": [
+            26740.719567079734,
+            33842.48043292026
+          ]
+        },
+        "D-C": {
+          "n": 15,
+          "sum": 2188812,
+          "mean": 145920.8,
+          "min": 56257,
+          "p10_order_statistic": 57722,
+          "median": 152983,
+          "max": 272371,
+          "sample_sd": 70505.0237097633,
+          "normal_1_96_SE_half_width": 35680.46493317799,
+          "wins": 15,
+          "ties": 0,
+          "losses": 0,
+          "per_seed_differences": [
+            192603,
+            221771,
+            61496,
+            167340,
+            57722,
+            272371,
+            56257,
+            155753,
+            154755,
+            118735,
+            115378,
+            152983,
+            95743,
+            269870,
+            96035
+          ],
+          "normal_approx_interval": [
+            110240.33506682201,
+            181601.26493317797
+          ]
+        },
+        "C-A": {
+          "n": 15,
+          "sum": 314514,
+          "mean": 20967.6,
+          "min": -57910,
+          "p10_order_statistic": -50998,
+          "median": 15026,
+          "max": 151858,
+          "sample_sd": 56671.24125893637,
+          "normal_1_96_SE_half_width": 28679.605084355724,
+          "wins": 10,
+          "ties": 0,
+          "losses": 5,
+          "per_seed_differences": [
+            61106,
+            -26546,
+            15026,
+            4994,
+            151858,
+            -50998,
+            61650,
+            3926,
+            42978,
+            21038,
+            -17370,
+            -57910,
+            81222,
+            -36038,
+            59578
+          ],
+          "normal_approx_interval": [
+            -7712.005084355726,
+            49647.20508435572
+          ]
+        },
+        "interaction_(D-C)-(B-A)": {
+          "n": 15,
+          "sum": 139860,
+          "mean": 9324,
+          "min": -123828,
+          "p10_order_statistic": -60008,
+          "median": 8300,
+          "max": 86543,
+          "sample_sd": 58023.693139711715,
+          "normal_1_96_SE_half_width": 29364.040169498927,
+          "wins": 9,
+          "ties": 0,
+          "losses": 6,
+          "per_seed_differences": [
+            -21019,
+            68589,
+            7802,
+            22538,
+            -123828,
+            75731,
+            -27530,
+            18935,
+            -20780,
+            8300,
+            53680,
+            86543,
+            -60008,
+            74289,
+            -23382
+          ],
+          "normal_approx_interval": [
+            -20040.040169498927,
+            38688.04016949893
+          ]
+        }
+      },
+      "per_seed_primary_known": {
+        "A": [
+          1423272,
+          1479914,
+          1505746,
+          1444272,
+          1404656,
+          1410320,
+          1439005,
+          1436248,
+          1396769,
+          1486154,
+          1492789,
+          1505888,
+          1412962,
+          1475264,
+          1441652
+        ],
+        "B": [
+          1636894,
+          1633096,
+          1559440,
+          1589074,
+          1586206,
+          1606960,
+          1522792,
+          1573066,
+          1572304,
+          1596589,
+          1554487,
+          1572328,
+          1568713,
+          1670845,
+          1561069
+        ],
+        "C": [
+          1484378,
+          1453368,
+          1520772,
+          1449266,
+          1556514,
+          1359322,
+          1500655,
+          1440174,
+          1439747,
+          1507192,
+          1475419,
+          1447978,
+          1494184,
+          1439226,
+          1501230
+        ],
+        "D": [
+          1676981,
+          1675139,
+          1582268,
+          1616606,
+          1614236,
+          1631693,
+          1556912,
+          1595927,
+          1594502,
+          1625927,
+          1590797,
+          1600961,
+          1589927,
+          1709096,
+          1597265
+        ]
+      },
+      "reported_summary_matches_independent_recalculation": true
+    },
+    "validation": {
+      "seeds": [
+        6000,
+        6001,
+        6002,
+        6003,
+        6004,
+        6005,
+        6006,
+        6007,
+        6008,
+        6009,
+        6010,
+        6011,
+        6012,
+        6013,
+        6014,
+        6015,
+        6016,
+        6017,
+        6018,
+        6019,
+        6020,
+        6021,
+        6022,
+        6023,
+        6024,
+        6025,
+        6026,
+        6027,
+        6028,
+        6029
+      ],
+      "run_count": 90,
+      "statistics": {
+        "A": {
+          "n": 30,
+          "sum": 43468978,
+          "mean": 1448965.9333333333,
+          "min": 1351556,
+          "p10_order_statistic": 1384292,
+          "median": 1444220.5,
+          "max": 1563870,
+          "round40_count": 30,
+          "cost": 145
+        },
+        "B": {
+          "n": 30,
+          "sum": 47264817,
+          "mean": 1575493.9,
+          "min": 1518442,
+          "p10_order_statistic": 1540006,
+          "median": 1573351.0,
+          "max": 1661317,
+          "round40_count": 30,
+          "cost": 137
+        },
+        "D": {
+          "n": 30,
+          "sum": 48149253,
+          "mean": 1604975.1,
+          "min": 1538840,
+          "p10_order_statistic": 1562840,
+          "median": 1606224.5,
+          "max": 1696136,
+          "round40_count": 30,
+          "cost": 137
+        }
+      },
+      "comparisons": {
+        "B-A": {
+          "n": 30,
+          "sum": 3795839,
+          "mean": 126527.96666666666,
+          "min": -12140,
+          "p10_order_statistic": 56262,
+          "median": 124467.0,
+          "max": 242153,
+          "sample_sd": 62627.27942330217,
+          "normal_1_96_SE_half_width": 22410.88412147686,
+          "wins": 29,
+          "ties": 0,
+          "losses": 1,
+          "per_seed_differences": [
+            125854,
+            131824,
+            186401,
+            237661,
+            101553,
+            183456,
+            57055,
+            171882,
+            56262,
+            76805,
+            119454,
+            168564,
+            137414,
+            22525,
+            242153,
+            200300,
+            225310,
+            -12140,
+            105394,
+            169188,
+            113150,
+            123080,
+            83193,
+            96001,
+            62172,
+            42618,
+            118622,
+            154797,
+            168477,
+            126814
+          ],
+          "normal_approx_interval": [
+            104117.0825451898,
+            148938.85078814352
+          ]
+        },
+        "D-A": {
+          "n": 30,
+          "sum": 4680275,
+          "mean": 156009.16666666666,
+          "min": 15008,
+          "p10_order_statistic": 78818,
+          "median": 152111.5,
+          "max": 274503,
+          "sample_sd": 64207.398379745944,
+          "normal_1_96_SE_half_width": 22976.32242818757,
+          "wins": 30,
+          "ties": 0,
+          "losses": 0,
+          "per_seed_differences": [
+            146252,
+            170612,
+            219738,
+            266783,
+            131194,
+            207349,
+            78818,
+            207445,
+            87709,
+            109437,
+            145630,
+            197365,
+            168054,
+            54308,
+            274503,
+            233976,
+            263957,
+            15008,
+            136826,
+            194674,
+            135984,
+            150612,
+            109276,
+            121799,
+            84910,
+            71602,
+            161553,
+            189616,
+            191674,
+            153611
+          ],
+          "normal_approx_interval": [
+            133032.8442384791,
+            178985.48909485422
+          ]
+        },
+        "D-B": {
+          "n": 30,
+          "sum": 884436,
+          "mean": 29481.2,
+          "min": 20398,
+          "p10_order_statistic": 22834,
+          "median": 29053.0,
+          "max": 42931,
+          "sample_sd": 5425.675507919856,
+          "normal_1_96_SE_half_width": 1941.5530453887895,
+          "wins": 30,
+          "ties": 0,
+          "losses": 0,
+          "per_seed_differences": [
+            20398,
+            38788,
+            33337,
+            29122,
+            29641,
+            23893,
+            21763,
+            35563,
+            31447,
+            32632,
+            26176,
+            28801,
+            30640,
+            31783,
+            32350,
+            33676,
+            38647,
+            27148,
+            31432,
+            25486,
+            22834,
+            27532,
+            26083,
+            25798,
+            22738,
+            28984,
+            42931,
+            34819,
+            23197,
+            26797
+          ],
+          "normal_approx_interval": [
+            27539.646954611213,
+            31422.75304538879
+          ]
+        }
+      },
+      "per_seed_primary_known": {
+        "A": [
+          1392588,
+          1461684,
+          1360346,
+          1395144,
+          1481671,
+          1427545,
+          1472076,
+          1397464,
+          1494400,
+          1503056,
+          1421752,
+          1463266,
+          1438925,
+          1525458,
+          1351556,
+          1384292,
+          1379406,
+          1563870,
+          1476708,
+          1482220,
+          1426856,
+          1434728,
+          1487170,
+          1444524,
+          1459750,
+          1555546,
+          1443917,
+          1506520,
+          1419400,
+          1417140
+        ],
+        "B": [
+          1518442,
+          1593508,
+          1546747,
+          1632805,
+          1583224,
+          1611001,
+          1529131,
+          1569346,
+          1550662,
+          1579861,
+          1541206,
+          1631830,
+          1576339,
+          1547983,
+          1593709,
+          1584592,
+          1604716,
+          1551730,
+          1582102,
+          1651408,
+          1540006,
+          1557808,
+          1570363,
+          1540525,
+          1521922,
+          1598164,
+          1562539,
+          1661317,
+          1587877,
+          1543954
+        ],
+        "D": [
+          1538840,
+          1632296,
+          1580084,
+          1661927,
+          1612865,
+          1634894,
+          1550894,
+          1604909,
+          1582109,
+          1612493,
+          1567382,
+          1660631,
+          1606979,
+          1579766,
+          1626059,
+          1618268,
+          1643363,
+          1578878,
+          1613534,
+          1676894,
+          1562840,
+          1585340,
+          1596446,
+          1566323,
+          1544660,
+          1627148,
+          1605470,
+          1696136,
+          1611074,
+          1570751
+        ]
+      },
+      "reported_summary_matches_independent_recalculation": true
+    }
+  },
+  "B_full_native_review": {
+    "seed": 6000,
+    "exec_calls_per_pass": 2222,
+    "full_views_per_pass": 2223,
+    "observer_events_per_pass": 10728,
+    "main_CP_gzip_bytes_equal": true,
+    "main_CP_decompressed_bytes_equal": true,
+    "decompressed_bytes": 79304857,
+    "decompressed_sha256": "b238676e6fb82106038344eb245b397429a6b725f1dd6ef4aef533235243b838",
+    "terminal_UI_round": 40,
+    "original_battle_end": true,
+    "time_over": true,
+    "primary_known": 1518442,
+    "primary_base_API_count": 324,
+    "primary_matching_decrease_store_count": 324,
+    "primary_initial_HP": 500000000,
+    "primary_terminal_HP": 498481558,
+    "matches_fast_validation_seed6000": true,
+    "primary_gross_certified": null,
+    "server_score_formula": null,
+    "all_guest_memory_bytes_compared": false,
+    "cards": [
+      {
+        "card_id": 53,
+        "name": "魏延",
+        "guest_instance": "guest-card-0001",
+        "side": "down",
+        "first_field_UI_round": 3,
+        "first_field_event_id": 41,
+        "field_position": 0,
+        "field_entry_count": 1,
+        "field_exit_count": 0,
+        "grave_entry_count": 0,
+        "terminal_zone": "field",
+        "terminal_hp": 19025,
+        "terminal_max_hp": 24850,
+        "min_observed_state_hp": 4031,
+        "min_observed_HP_store_after": 4031,
+        "full_view_samples": 2223
+      },
+      {
+        "card_id": 80,
+        "name": "法正",
+        "guest_instance": "guest-card-0002",
+        "side": "down",
+        "first_field_UI_round": 4,
+        "first_field_event_id": 58,
+        "field_position": 1,
+        "field_entry_count": 1,
+        "field_exit_count": 0,
+        "grave_entry_count": 0,
+        "terminal_zone": "field",
+        "terminal_hp": 1202,
+        "terminal_max_hp": 23060,
+        "min_observed_state_hp": 33,
+        "min_observed_HP_store_after": 33,
+        "full_view_samples": 2223
+      },
+      {
+        "card_id": 715,
+        "name": "紅魔粽",
+        "guest_instance": "guest-card-0003",
+        "side": "down",
+        "first_field_UI_round": 4,
+        "first_field_event_id": 59,
+        "field_position": 2,
+        "field_entry_count": 1,
+        "field_exit_count": 0,
+        "grave_entry_count": 0,
+        "terminal_zone": "field",
+        "terminal_hp": 5581,
+        "terminal_max_hp": 20000,
+        "min_observed_state_hp": 28,
+        "min_observed_HP_store_after": 28,
+        "full_view_samples": 2223
+      },
+      {
+        "card_id": 220,
+        "name": "青州兵",
+        "guest_instance": "guest-card-0004",
+        "side": "down",
+        "first_field_UI_round": 6,
+        "first_field_event_id": 126,
+        "field_position": 3,
+        "field_entry_count": 1,
+        "field_exit_count": 0,
+        "grave_entry_count": 0,
+        "terminal_zone": "field",
+        "terminal_hp": 9217,
+        "terminal_max_hp": 21400,
+        "min_observed_state_hp": 42,
+        "min_observed_HP_store_after": 42,
+        "full_view_samples": 2223
+      },
+      {
+        "card_id": 45,
+        "name": "魯肅",
+        "guest_instance": "guest-card-0005",
+        "side": "down",
+        "first_field_UI_round": 6,
+        "first_field_event_id": 127,
+        "field_position": 4,
+        "field_entry_count": 1,
+        "field_exit_count": 0,
+        "grave_entry_count": 0,
+        "terminal_zone": "field",
+        "terminal_hp": 21107,
+        "terminal_max_hp": 23250,
+        "min_observed_state_hp": 5200,
+        "min_observed_HP_store_after": 5200,
+        "full_view_samples": 2223
+      },
+      {
+        "card_id": 110,
+        "name": "張星彩",
+        "guest_instance": "guest-card-0006",
+        "side": "down",
+        "first_field_UI_round": null,
+        "first_field_event_id": null,
+        "field_position": null,
+        "field_entry_count": 0,
+        "field_exit_count": 0,
+        "grave_entry_count": 0,
+        "terminal_zone": "hand",
+        "terminal_hp": 5850,
+        "terminal_max_hp": 5850,
+        "min_observed_state_hp": 5850,
+        "min_observed_HP_store_after": 5850,
+        "full_view_samples": 2223
+      },
+      {
+        "card_id": 2,
+        "name": "郭嘉",
+        "guest_instance": "guest-card-0007",
+        "side": "down",
+        "first_field_UI_round": null,
+        "first_field_event_id": null,
+        "field_position": null,
+        "field_entry_count": 0,
+        "field_exit_count": 0,
+        "grave_entry_count": 0,
+        "terminal_zone": "hand",
+        "terminal_hp": 4250,
+        "terminal_max_hp": 4250,
+        "min_observed_state_hp": 4250,
+        "min_observed_HP_store_after": 4250,
+        "full_view_samples": 2223
+      },
+      {
+        "card_id": 128,
+        "name": "曹沖",
+        "guest_instance": "guest-card-0008",
+        "side": "down",
+        "first_field_UI_round": null,
+        "first_field_event_id": null,
+        "field_position": null,
+        "field_entry_count": 0,
+        "field_exit_count": 0,
+        "grave_entry_count": 0,
+        "terminal_zone": "hand",
+        "terminal_hp": 3350,
+        "terminal_max_hp": 3350,
+        "min_observed_state_hp": 3350,
+        "min_observed_HP_store_after": 3350,
+        "full_view_samples": 2223
+      },
+      {
+        "card_id": 585,
+        "name": "董白",
+        "guest_instance": "guest-card-0009",
+        "side": "up",
+        "first_field_UI_round": 6,
+        "first_field_event_id": 189,
+        "field_position": 0,
+        "field_entry_count": 1,
+        "field_exit_count": 0,
+        "grave_entry_count": 0,
+        "terminal_zone": "field",
+        "terminal_hp": 498481558,
+        "terminal_max_hp": 500000000,
+        "min_observed_state_hp": 498481558,
+        "min_observed_HP_store_after": 498481558,
+        "full_view_samples": 2223
+      }
+    ],
+    "friendly_wall_observed_values": [
+      45000
+    ],
+    "friendly_grave_all_2223_views_empty": true,
+    "anger_7025_chains": [
+      {
+        "UI_round": 6,
+        "percent_entry_id": 193,
+        "damage_entry_id": 194,
+        "store_id": 195,
+        "damage_return_id": 196,
+        "percent_return_id": 197,
+        "requested_damage": 1000,
+        "HP_before": 7250,
+        "HP_after": 6250
+      },
+      {
+        "UI_round": 7,
+        "percent_entry_id": 521,
+        "damage_entry_id": 522,
+        "store_id": 523,
+        "damage_return_id": 524,
+        "percent_return_id": 525,
+        "requested_damage": 1000,
+        "HP_before": 6101,
+        "HP_after": 5101
+      },
+      {
+        "UI_round": 8,
+        "percent_entry_id": 824,
+        "damage_entry_id": 825,
+        "store_id": 826,
+        "damage_return_id": 827,
+        "percent_return_id": 828,
+        "requested_damage": 1000,
+        "HP_before": 8450,
+        "HP_after": 7450
+      },
+      {
+        "UI_round": 9,
+        "percent_entry_id": 1114,
+        "damage_entry_id": 1115,
+        "store_id": 1116,
+        "damage_return_id": 1117,
+        "percent_return_id": 1118,
+        "requested_damage": 1000,
+        "HP_before": 8854,
+        "HP_after": 7854
+      },
+      {
+        "UI_round": 10,
+        "percent_entry_id": 1420,
+        "damage_entry_id": 1421,
+        "store_id": 1422,
+        "damage_return_id": 1423,
+        "percent_return_id": 1424,
+        "requested_damage": 1000,
+        "HP_before": 8154,
+        "HP_after": 7154
+      },
+      {
+        "UI_round": 11,
+        "percent_entry_id": 1731,
+        "damage_entry_id": 1732,
+        "store_id": 1733,
+        "damage_return_id": 1734,
+        "percent_return_id": 1735,
+        "requested_damage": 1000,
+        "HP_before": 10050,
+        "HP_after": 9050
+      },
+      {
+        "UI_round": 12,
+        "percent_entry_id": 2019,
+        "damage_entry_id": 2020,
+        "store_id": 2021,
+        "damage_return_id": 2022,
+        "percent_return_id": 2023,
+        "requested_damage": 1000,
+        "HP_before": 10850,
+        "HP_after": 9850
+      },
+      {
+        "UI_round": 13,
+        "percent_entry_id": 2340,
+        "damage_entry_id": 2341,
+        "store_id": 2342,
+        "damage_return_id": 2343,
+        "percent_return_id": 2344,
+        "requested_damage": 1000,
+        "HP_before": 9875,
+        "HP_after": 8875
+      },
+      {
+        "UI_round": 14,
+        "percent_entry_id": 2649,
+        "damage_entry_id": 2650,
+        "store_id": 2651,
+        "damage_return_id": 2652,
+        "percent_return_id": 2653,
+        "requested_damage": 1000,
+        "HP_before": 12050,
+        "HP_after": 11050
+      },
+      {
+        "UI_round": 15,
+        "percent_entry_id": 2926,
+        "damage_entry_id": 2927,
+        "store_id": 2928,
+        "damage_return_id": 2929,
+        "percent_return_id": 2930,
+        "requested_damage": 1000,
+        "HP_before": 11853,
+        "HP_after": 10853
+      },
+      {
+        "UI_round": 16,
+        "percent_entry_id": 3245,
+        "damage_entry_id": 3246,
+        "store_id": 3247,
+        "damage_return_id": 3248,
+        "percent_return_id": 3249,
+        "requested_damage": 1000,
+        "HP_before": 11912,
+        "HP_after": 10912
+      },
+      {
+        "UI_round": 17,
+        "percent_entry_id": 3556,
+        "damage_entry_id": 3557,
+        "store_id": 3558,
+        "damage_return_id": 3559,
+        "percent_return_id": 3560,
+        "requested_damage": 1000,
+        "HP_before": 13650,
+        "HP_after": 12650
+      },
+      {
+        "UI_round": 18,
+        "percent_entry_id": 3845,
+        "damage_entry_id": 3846,
+        "store_id": 3847,
+        "damage_return_id": 3848,
+        "percent_return_id": 3849,
+        "requested_damage": 1000,
+        "HP_before": 14450,
+        "HP_after": 13450
+      },
+      {
+        "UI_round": 19,
+        "percent_entry_id": 4183,
+        "damage_entry_id": 4184,
+        "store_id": 4185,
+        "damage_return_id": 4186,
+        "percent_return_id": 4187,
+        "requested_damage": 1000,
+        "HP_before": 13600,
+        "HP_after": 12600
+      },
+      {
+        "UI_round": 20,
+        "percent_entry_id": 4490,
+        "damage_entry_id": 4491,
+        "store_id": 4492,
+        "damage_return_id": 4493,
+        "percent_return_id": 4494,
+        "requested_damage": 1000,
+        "HP_before": 15250,
+        "HP_after": 14250
+      },
+      {
+        "UI_round": 21,
+        "percent_entry_id": 4769,
+        "damage_entry_id": 4770,
+        "store_id": 4771,
+        "damage_return_id": 4772,
+        "percent_return_id": 4773,
+        "requested_damage": 1000,
+        "HP_before": 14851,
+        "HP_after": 13851
+      },
+      {
+        "UI_round": 22,
+        "percent_entry_id": 5105,
+        "damage_entry_id": 5106,
+        "store_id": 5107,
+        "damage_return_id": 5108,
+        "percent_return_id": 5109,
+        "requested_damage": 1000,
+        "HP_before": 14800,
+        "HP_after": 13800
+      },
+      {
+        "UI_round": 23,
+        "percent_entry_id": 5416,
+        "damage_entry_id": 5417,
+        "store_id": 5418,
+        "damage_return_id": 5419,
+        "percent_return_id": 5420,
+        "requested_damage": 1000,
+        "HP_before": 16450,
+        "HP_after": 15450
+      },
+      {
+        "UI_round": 24,
+        "percent_entry_id": 5722,
+        "damage_entry_id": 5723,
+        "store_id": 5724,
+        "damage_return_id": 5725,
+        "percent_return_id": 5726,
+        "requested_damage": 1000,
+        "HP_before": 16850,
+        "HP_after": 15850
+      },
+      {
+        "UI_round": 25,
+        "percent_entry_id": 6032,
+        "damage_entry_id": 6033,
+        "store_id": 6034,
+        "damage_return_id": 6035,
+        "percent_return_id": 6036,
+        "requested_damage": 1000,
+        "HP_before": 15071,
+        "HP_after": 14071
+      },
+      {
+        "UI_round": 26,
+        "percent_entry_id": 6323,
+        "damage_entry_id": 6324,
+        "store_id": 6325,
+        "damage_return_id": 6326,
+        "percent_return_id": 6327,
+        "requested_damage": 1000,
+        "HP_before": 16899,
+        "HP_after": 15899
+      },
+      {
+        "UI_round": 27,
+        "percent_entry_id": 6632,
+        "damage_entry_id": 6633,
+        "store_id": 6634,
+        "damage_return_id": 6635,
+        "percent_return_id": 6636,
+        "requested_damage": 1000,
+        "HP_before": 18450,
+        "HP_after": 17450
+      },
+      {
+        "UI_round": 28,
+        "percent_entry_id": 6953,
+        "damage_entry_id": 6954,
+        "store_id": 6955,
+        "damage_return_id": 6956,
+        "percent_return_id": 6957,
+        "requested_damage": 1000,
+        "HP_before": 17971,
+        "HP_after": 16971
+      },
+      {
+        "UI_round": 29,
+        "percent_entry_id": 7263,
+        "damage_entry_id": 7264,
+        "store_id": 7265,
+        "damage_return_id": 7266,
+        "percent_return_id": 7267,
+        "requested_damage": 1000,
+        "HP_before": 19650,
+        "HP_after": 18650
+      },
+      {
+        "UI_round": 30,
+        "percent_entry_id": 7570,
+        "damage_entry_id": 7571,
+        "store_id": 7572,
+        "damage_return_id": 7573,
+        "percent_return_id": 7574,
+        "requested_damage": 1000,
+        "HP_before": 20050,
+        "HP_after": 19050
+      },
+      {
+        "UI_round": 31,
+        "percent_entry_id": 7880,
+        "damage_entry_id": 7881,
+        "store_id": 7882,
+        "damage_return_id": 7883,
+        "percent_return_id": 7884,
+        "requested_damage": 1000,
+        "HP_before": 18070,
+        "HP_after": 17070
+      },
+      {
+        "UI_round": 32,
+        "percent_entry_id": 8188,
+        "damage_entry_id": 8189,
+        "store_id": 8190,
+        "damage_return_id": 8191,
+        "percent_return_id": 8192,
+        "requested_damage": 1000,
+        "HP_before": 20850,
+        "HP_after": 19850
+      },
+      {
+        "UI_round": 33,
+        "percent_entry_id": 8497,
+        "damage_entry_id": 8498,
+        "store_id": 8499,
+        "damage_return_id": 8500,
+        "percent_return_id": 8501,
+        "requested_damage": 1000,
+        "HP_before": 21250,
+        "HP_after": 20250
+      },
+      {
+        "UI_round": 34,
+        "percent_entry_id": 8835,
+        "damage_entry_id": 8836,
+        "store_id": 8837,
+        "damage_return_id": 8838,
+        "percent_return_id": 8839,
+        "requested_damage": 1000,
+        "HP_before": 20400,
+        "HP_after": 19400
+      },
+      {
+        "UI_round": 35,
+        "percent_entry_id": 9115,
+        "damage_entry_id": 9116,
+        "store_id": 9117,
+        "damage_return_id": 9118,
+        "percent_return_id": 9119,
+        "requested_damage": 1000,
+        "HP_before": 19526,
+        "HP_after": 18526
+      },
+      {
+        "UI_round": 36,
+        "percent_entry_id": 9405,
+        "damage_entry_id": 9406,
+        "store_id": 9407,
+        "damage_return_id": 9408,
+        "percent_return_id": 9409,
+        "requested_damage": 1000,
+        "HP_before": 21023,
+        "HP_after": 20023
+      },
+      {
+        "UI_round": 37,
+        "percent_entry_id": 9745,
+        "damage_entry_id": 9746,
+        "store_id": 9747,
+        "damage_return_id": 9748,
+        "percent_return_id": 9749,
+        "requested_damage": 1000,
+        "HP_before": 21721,
+        "HP_after": 20721
+      },
+      {
+        "UI_round": 38,
+        "percent_entry_id": 10036,
+        "damage_entry_id": 10037,
+        "store_id": 10038,
+        "damage_return_id": 10039,
+        "percent_return_id": 10040,
+        "requested_damage": 1000,
+        "HP_before": 22146,
+        "HP_after": 21146
+      },
+      {
+        "UI_round": 39,
+        "percent_entry_id": 10345,
+        "damage_entry_id": 10346,
+        "store_id": 10347,
+        "damage_return_id": 10348,
+        "percent_return_id": 10349,
+        "requested_damage": 1000,
+        "HP_before": 24450,
+        "HP_after": 23450
+      },
+      {
+        "UI_round": 40,
+        "percent_entry_id": 10683,
+        "damage_entry_id": 10684,
+        "store_id": 10685,
+        "damage_return_id": 10686,
+        "percent_return_id": 10687,
+        "requested_damage": 1000,
+        "HP_before": 23600,
+        "HP_after": 22600
+      }
+    ],
+    "executed_skill_counts": [
+      {
+        "owner_card_id": 45,
+        "skill_id": 1428,
+        "prototype": 43,
+        "count": 35
+      },
+      {
+        "owner_card_id": 45,
+        "skill_id": 1433,
+        "prototype": 7,
+        "count": 35
+      },
+      {
+        "owner_card_id": 45,
+        "skill_id": 1438,
+        "prototype": 98,
+        "count": 1
+      },
+      {
+        "owner_card_id": 53,
+        "skill_id": 1806,
+        "prototype": 208,
+        "count": 47
+      },
+      {
+        "owner_card_id": 53,
+        "skill_id": 1811,
+        "prototype": 252,
+        "count": 34
+      },
+      {
+        "owner_card_id": 53,
+        "skill_id": 1816,
+        "prototype": 42,
+        "count": 38
+      },
+      {
+        "owner_card_id": 53,
+        "skill_id": 1821,
+        "prototype": 221,
+        "count": 35
+      },
+      {
+        "owner_card_id": 53,
+        "skill_id": 1826,
+        "prototype": 250,
+        "count": 34
+      },
+      {
+        "owner_card_id": 53,
+        "skill_id": 1831,
+        "prototype": 250,
+        "count": 34
+      },
+      {
+        "owner_card_id": 80,
+        "skill_id": 952,
+        "prototype": 15,
+        "count": 5
+      },
+      {
+        "owner_card_id": 80,
+        "skill_id": 1428,
+        "prototype": 43,
+        "count": 10
+      },
+      {
+        "owner_card_id": 80,
+        "skill_id": 1433,
+        "prototype": 7,
+        "count": 6
+      },
+      {
+        "owner_card_id": 80,
+        "skill_id": 1638,
+        "prototype": 15,
+        "count": 16
+      },
+      {
+        "owner_card_id": 80,
+        "skill_id": 2243,
+        "prototype": 65,
+        "count": 37
+      },
+      {
+        "owner_card_id": 80,
+        "skill_id": 3284,
+        "prototype": 2,
+        "count": 37
+      },
+      {
+        "owner_card_id": 80,
+        "skill_id": 3289,
+        "prototype": 236,
+        "count": 52
+      },
+      {
+        "owner_card_id": 80,
+        "skill_id": 3294,
+        "prototype": 10,
+        "count": 37
+      },
+      {
+        "owner_card_id": 220,
+        "skill_id": 952,
+        "prototype": 15,
+        "count": 35
+      },
+      {
+        "owner_card_id": 220,
+        "skill_id": 2270,
+        "prototype": 236,
+        "count": 34
+      },
+      {
+        "owner_card_id": 585,
+        "skill_id": 2499,
+        "prototype": 205,
+        "count": 34
+      },
+      {
+        "owner_card_id": 585,
+        "skill_id": 7013,
+        "prototype": 342,
+        "count": 170
+      },
+      {
+        "owner_card_id": 585,
+        "skill_id": 7024,
+        "prototype": 64,
+        "count": 35
+      },
+      {
+        "owner_card_id": 585,
+        "skill_id": 7025,
+        "prototype": 12,
+        "count": 35
+      },
+      {
+        "owner_card_id": 585,
+        "skill_id": 7027,
+        "prototype": 92,
+        "count": 35
+      },
+      {
+        "owner_card_id": 585,
+        "skill_id": 7040,
+        "prototype": 235,
+        "count": 120
+      },
+      {
+        "owner_card_id": 715,
+        "skill_id": 1638,
+        "prototype": 15,
+        "count": 37
+      },
+      {
+        "owner_card_id": 715,
+        "skill_id": 2270,
+        "prototype": 236,
+        "count": 34
+      }
+    ],
+    "Fazheng_copied_skill_exec_counts": {
+      "1638": 16,
+      "952": 5,
+      "1428": 10,
+      "1433": 6
+    },
+    "heal_API_groups": [
+      {
+        "caller_skill_id": 1826,
+        "calls": 34,
+        "requested_sum": 147202,
+        "net_HP_increase_sum_not_independent_causal_damage": 147202,
+        "calls_with_request_larger_than_net_HP_gain": 0
+      },
+      {
+        "caller_skill_id": 1831,
+        "calls": 170,
+        "requested_sum": 147130,
+        "net_HP_increase_sum_not_independent_causal_damage": 130938,
+        "calls_with_request_larger_than_net_HP_gain": 36
+      },
+      {
+        "caller_skill_id": 2270,
+        "calls": 68,
+        "requested_sum": 609215,
+        "net_HP_increase_sum_not_independent_causal_damage": 549072,
+        "calls_with_request_larger_than_net_HP_gain": 21
+      },
+      {
+        "caller_skill_id": 3289,
+        "calls": 260,
+        "requested_sum": 421620,
+        "net_HP_increase_sum_not_independent_causal_damage": 251090,
+        "calls_with_request_larger_than_net_HP_gain": 108
+      }
+    ],
+    "hpMaxChange_calls": 225,
+    "hpMaxChange_each_request": 400,
+    "primary_route_subtotals": {
+      "normal_API_chain": {
+        "gross_certified": null,
+        "known_positive_native_return_lower_bound": 133820,
+        "base_call_count": 34
+      },
+      "Unknown": {
+        "gross_certified": null,
+        "known_positive_native_return_lower_bound": 1366743,
+        "base_call_count": 120
+      },
+      "C342_wall_transfer": {
+        "gross_certified": null,
+        "known_positive_native_return_lower_bound": 17879,
+        "base_call_count": 170
+      }
+    },
+    "damage_attribution_limit": "Unknown direct callers / empty parent chains are not assigned to cards; skill exec counts and heal API chains do not provide card damage shares."
+  },
+  "retained_preflight_failure": {
+    "failed_input": "outputs/1100-B-owned-6000-scenario-20261103.json",
+    "stage": "pure_service_prepare_before_VM_and_output_creation",
+    "error": "explicit_all_zero3a_vector:down",
+    "cause": "root manually changed lineup without matching 0x3a vector; use normal --lineup override instead",
+    "accepted": false
+  },
+  "recommendation": {
+    "group": "B",
+    "genes": [
+      "card68",
+      "card161",
+      "card164",
+      "card124",
+      "card152",
+      "card67",
+      "card81",
+      "card184"
+    ],
+    "cost": 137,
+    "new_resource_requirement": false,
+    "scope": "observed owned Card14 and existing equipment in this frozen offline scenario",
+    "Fazheng5_priority": "secondary conditional upgrade, do not spend resources merely from this small incremental gain",
+    "D_hypothesis_main_CP": "accepted at seed6000 in independent hypothesis namespace; still not actual-owned or live"
+  },
+  "unknowns": [
+    "live server absolute damage and full battle equivalence",
+    "authenticated legal lineup/loadout state now",
+    "full gross damage certification and score formula",
+    "damage shares for individual cards with unresolved caller chains",
+    "all seeds and other opponents/rosters/configurations",
+    "Cross-path observer raw +0x88/+0x89 meanings remain unverified; entire decoded B battle views match"
+  ],
+  "reviewer_script_corrections": [
+    {
+      "first_attempt": "request.cost was incorrectly treated as an object with total; actual schema is integer",
+      "error": "TypeError: int object is not subscriptable",
+      "correction": "assert request.cost == 137; subject outputs unchanged"
+    },
+    {
+      "first_attempt": "diagnostic print attempted list(complete_input_readbacks), but actual schema is bool",
+      "error": "TypeError: bool object is not iterable",
+      "correction": "removed schema-print assumption; separate source hash check passed; subject outputs unchanged"
+    }
+  ],
+  "source_pins": [
+    {
+      "file": "outputs/1100-factorial-20261103-run001/results.jsonl",
+      "bytes": 31765,
+      "sha256": "5fcf976a5bbd56f3ceebbdeb0ebfdc5c9ec157ef33171ca288c9efbbcd3d5c77"
+    },
+    {
+      "file": "outputs/1100-factorial-20261103-run001/summary.json",
+      "bytes": 29638,
+      "sha256": "af8ff34632a19db1e5c69c9debc5d646dd0ea7fd90ab7a6252adfed03d5533d6"
+    },
+    {
+      "file": "outputs/1100-factorial-20261103-run001/scenario.json",
+      "bytes": 10772,
+      "sha256": "d0e1f14b7040c5b6a13e9569cfff4553303d2027773aa392cea002ad0cd9f08e"
+    },
+    {
+      "file": "outputs/1100-factorial-20261103-run001/request.json",
+      "bytes": 36341,
+      "sha256": "17b60b1aa7b78e2c56cc833d064af6adcdf34402422d7c2cd452412009dd94a0"
+    },
+    {
+      "file": "outputs/1100-factorial-20261103-run001/plan.json",
+      "bytes": 41975,
+      "sha256": "048debbeab79fbfcf8047a5ac9ec7e10e74f781327ed41f217ee5655bb07bb64"
+    },
+    {
+      "file": "outputs/1100-factorial-20261103-run001/authorization.json",
+      "bytes": 41823,
+      "sha256": "37aa5ff17f28d8dcbbaebdb466051c5d3cf3aad1430f735fb20af1568a701454"
+    },
+    {
+      "file": "outputs/1100-validation-20261103-run001/results.jsonl",
+      "bytes": 47666,
+      "sha256": "1762de8a3b7a5280051cfc74e0792aa4c4b054429377717c76701255453d0fee"
+    },
+    {
+      "file": "outputs/1100-validation-20261103-run001/summary.json",
+      "bytes": 29558,
+      "sha256": "a8ee70f256058459e3700148d4934c04607ed7b3b9a2916682efb40ebdfe6877"
+    },
+    {
+      "file": "outputs/1100-validation-20261103-run001/scenario.json",
+      "bytes": 10772,
+      "sha256": "d0e1f14b7040c5b6a13e9569cfff4553303d2027773aa392cea002ad0cd9f08e"
+    },
+    {
+      "file": "outputs/1100-validation-20261103-run001/request.json",
+      "bytes": 36342,
+      "sha256": "dfc009c0305f7a78be5119657cce330d1a7fb7a3fc199a1cd503d395798a167c"
+    },
+    {
+      "file": "outputs/1100-validation-20261103-run001/plan.json",
+      "bytes": 41977,
+      "sha256": "a49d9e9013563dd8878eb7baa44f82761126d6b0cb73a56cf910b704c04f2ddc"
+    },
+    {
+      "file": "outputs/1100-validation-20261103-run001/authorization.json",
+      "bytes": 41826,
+      "sha256": "2f67032227c99f388f3e58beb04c7ce2827b8c0452b059901403f47102c4534f"
+    },
+    {
+      "file": "evidence/guild-boss1100-prereg-20261103.json",
+      "bytes": 34974,
+      "sha256": "a1f691a2c23035bd0e9cbba85138fe690ff41771d49952bdf4a2a8eb9e3090da"
+    },
+    {
+      "file": "docs/guild-boss1100-hypotheses-20261103.md",
+      "bytes": 7724,
+      "sha256": "704edf947b75f7f052d1582408959c026a0920934b28155c04a5d0026fd4aa1e"
+    },
+    {
+      "file": "outputs/1100-B-owned-preflight-failure-20261103.json",
+      "bytes": 322,
+      "sha256": "56e23f95c36bb776827a0a50a7dfb2e01ad3cbcf71248bf07ebc2fefa2565947"
+    },
+    {
+      "file": "outputs/1100-B-owned-6000-scenario-20261103.json",
+      "bytes": 11372,
+      "sha256": "491ce9593914632785afaaaa4fcfb10c528ce8d7115f2d7271121993ba07e632"
+    },
+    {
+      "file": "outputs/1100-B-owned-6000-scenario-20261103-v2.json",
+      "bytes": 11342,
+      "sha256": "2f27f13c0c7915e7925aa0bf26a38babc48c12c7f4f2c4fbfdb852eeb13f8b3b"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/request.json",
+      "bytes": 37572,
+      "sha256": "9cdd80ae035b1cdfe83c84c4cef122012bceab8b33d81f55f7e46c6a24267c65"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/plan.json",
+      "bytes": 42217,
+      "sha256": "74f23f53c634a114fb2496e4ec38c07995f97242acb44863aac7b362ce365973"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/authorization.json",
+      "bytes": 42031,
+      "sha256": "a9ce92109a74866795d8336d94641e7068aeb42ac4be1b58560c1aeecbde16ae"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/preregistration.json",
+      "bytes": 7439,
+      "sha256": "f6db59d484f6c93dd0f4bb1588d643ddeec2bcd8773b04c81d41e14d57c5608a"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/scenario.json",
+      "bytes": 11326,
+      "sha256": "36384c501f475d6364b925b494e53fd2b09f2985fd3b02919e8c85c42d5978e2"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/summary.json",
+      "bytes": 60385,
+      "sha256": "52c370fb25dbf62f6bd1bc5ceea8e0d12ea2d7b5aa26b90a93f14ade0c424759"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/curve.json",
+      "bytes": 18188,
+      "sha256": "235efa5d59691b713143bf82a9b67d3137a0a9226ac2a0a07ea44a573a36e5e5"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/assumptions.json",
+      "bytes": 9035,
+      "sha256": "a2a55ba3bf5ba8b8f7a44b8b92fc2a667175c4a1b4ce062441d860638afa0c7d"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/native/main.raw.json.gz",
+      "bytes": 1189819,
+      "sha256": "2243f6f62a5e004c1ae421d08000fcf5c0e544dcbe55f235581b2acd8b3cfd9c"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/native/CP.raw.json.gz",
+      "bytes": 1189819,
+      "sha256": "2243f6f62a5e004c1ae421d08000fcf5c0e544dcbe55f235581b2acd8b3cfd9c"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/native/metrics.public.json",
+      "bytes": 4478500,
+      "sha256": "5b7c43d466cb8296bc1a2f5bab31d6e0efa6f01ee1e796b280f9ecb2db38dd50"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/native/result.public.json",
+      "bytes": 839,
+      "sha256": "8654546f6afdddc44de465ab13e62b243a491623faa5c428130ca738f8f0613a"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/native/raw-progress.public.jsonl",
+      "bytes": 193116482,
+      "sha256": "f6501512053370cd59d321bd45bbe59940238a78046f501dd05d6d01bc32f9af"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/native/started.public.json",
+      "bytes": 772,
+      "sha256": "4ec285d30104f6dd5470df359ee85b6bd1308ced56cedf2ddb8e445e7fa32f77"
+    },
+    {
+      "file": "evidence/hyp-verify-native-review-20261103.json",
+      "bytes": 27652,
+      "sha256": "ca7383aa2a41123cf578e9865f0c66ae8084609902afffb93f482bbb6c4702e8"
+    }
+  ],
+  "D_hypothesis_native_review": {
+    "status": "selected_seed6000_full_cold_CP_accepted",
+    "primary_known": 1538840,
+    "matches_fast_seed6000": true,
+    "main_CP_gzip_bytes_equal": true,
+    "main_CP_decompressed_bytes_equal": true,
+    "native_review": {
+      "file": "evidence/hyp-verify-native-review-20261103.json",
+      "bytes": 27652,
+      "sha256": "ca7383aa2a41123cf578e9865f0c66ae8084609902afffb93f482bbb6c4702e8"
+    }
+  },
+  "history": [
+    {
+      "status": "prior_D_CP_pending_version_retained",
+      "files": [
+        {
+          "file": "outputs/guild-boss1100-result-pending-20261103/guild-boss1100-result-20261103.md",
+          "bytes": 8468,
+          "sha256": "ae0f47e75d97676e21a98d96ab51da95e863e9c805ad541f8c4b422cd1deb993"
+        },
+        {
+          "file": "outputs/guild-boss1100-result-pending-20261103/guild-boss1100-result-20261103.json",
+          "bytes": 47289,
+          "sha256": "2b3745e0440074e2dac5858328c7d4b486c05dbe080fc94decc9db1a782c96fd"
+        }
+      ]
+    }
+  ]
+}

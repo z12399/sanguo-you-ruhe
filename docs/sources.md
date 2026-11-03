@@ -1,5 +1,11 @@
 # 資料來源索引
 
+## 2026-11-03：董白現有紅魔粽八卡與明示升星完整重播
+
+[董白結果](guild-boss1100-result-20261103.md)及[獨立結果收據](../evidence/guild-boss1100-result-20261103.json)重算 60 場四組開發、90 場新種子複驗。現有 B 平均 1,575,494，較 A +126,528／8.73%，29／30 同帶較高且兩隊皆到 UI40；B seed6000 正常 main／完整 coldCP 的 2,223 份 view、35 條怒擊固定 1000 鏈及恢復／上限事件另核。法正五星 D 增益 1.87%，不替換既有裝備。
+
+[新假設通路來源審查](../evidence/hyp-verify-independent-review-20261103.json)及[實際原件獨審](../evidence/hyp-verify-native-review-20261103.json)分開保存：13 項純測、14 目標組裝，B 控制與 D 升星各 main／完整 coldCP。工具不改正式凍結 runtime／binding，以新的精確來源 permit 執行，原持有 Card14 與假設輸入分列。B 跨通路全部戰鬥 view 相同，observer 位址及 raw byte 欄仍有 54,670 項差異，完整 diff 留本機、語義限制明示；不冒跨通路完整 raw 相同。原失敗及 pending 時期保留，未新增實戰或提升正式模型接受數。
+
 ## 2026-11-03：吞噬停止原因與成對研究工具
 
 [P96 選定來源](../evidence/prototype96-selected-source-20261103.json)保存六個完整函式、原始指令與 XML；[三條完整事件獨審](../evidence/prototype96-trace-review-20261103.json)直接核對原 raw 與來源，確認左慈隱藏豪氣拒絕吞噬且不重選，三組實際成功 3／4／5 次。12 次生命增益依 float32 指令順序核算，892 項檢查通過；工具原執行版本與後續報表欄名修正分開保存。不是完整 P96 族、正常 main／CP 或實戰驗收，詳細見[機制文件](prototype96-devour-source-20261103.md)。

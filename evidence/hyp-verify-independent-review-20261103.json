@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "kind": "independent_hypothesis_verifier_source_review",
+  "date": "2026-11-03",
+  "reviewer_task": "hyp_guardrails",
+  "author_task": "dongbai_plan",
+  "native_runs": 0,
+  "ELF_reads": 0,
+  "status": "source_and_pure_contract_accepted_native_execution_not_yet_verified",
+  "subject_pins": [
+    {
+      "file": "handoff/gpt-20261103/tools/hyp_verify.py",
+      "bytes": 28213,
+      "sha256": "802a83fd897b24eb523eaa948269414f08e1de79faa05fa802dc89f7f4d834e2"
+    },
+    {
+      "file": "tests/test_handoff_hyp_verify.py",
+      "bytes": 11352,
+      "sha256": "7f5f2401c31e07bb3946d76a647cc9d072547c5c52ab6acd1c06bff6636a3d9f"
+    },
+    {
+      "file": "src/sanguo/_guild_boss/runner.py",
+      "bytes": 20830,
+      "sha256": "27dfe32682f48741f91a9c6c9909bce20c9d23c7c754f22d1a2398d68e060371"
+    },
+    {
+      "file": "src/sanguo/_guild_boss/runtime.py",
+      "bytes": 7826,
+      "sha256": "cdfa4970732f69ff2471607dc348a956b18f81d7d59e1583acb8daa548c14992"
+    }
+  ],
+  "frozen_runner_and_runtime_modified": false,
+  "accepted_points": [
+    "假設request/plan/auth/seal與原actual-owned通路分開；原gate會拒絕新namespace與permit",
+    "以未改來源Card14建立before，再白名單改stars/inscription/level/evolve/attack/hp；明示after非實際持有",
+    "request由boss/genes/seed/base-scenario/budget重新構造整份比對，native payload、controls、metadata、pins一同封閉",
+    "正式binding與adapter/hyp/search/ladder、manifest及實際消耗配置成員完整pins",
+    "native import和ELF hash位於獨立permit檢查之後；未 monkeypatch原gate/runner",
+    "Engine巢狀類別AST與原build_battle相同；_before_original_start/_run_pass是同一函式物件",
+    "每個pass從完整cold配置開始（CP restore），每pass原生銘文衝突檢查；完整observed semantics比較，不只終值",
+    "main/CP失敗留raw且無成功result；combined Gate預算不重置",
+    "SpecialBoss原request-kind的即時maxTurn guard在假設namespace不進該分支，但每個完整pass後另核first full_view實讀maxTurn；原setMaxTurn呼叫仍保留"
+  ],
+  "resolved_findings": [
+    {
+      "severity": "P2",
+      "location": "require_hypothesis_permit",
+      "original_issue": "合法permit的auth_ref可換成另一份有效hash但allowed:false的JSON，原版只checked bytes而仍接受。",
+      "independent_reproduction": "confirmed before author fix; no native",
+      "fix": "作者改為再次完整authorize(plan_ref.file, auth_ref.file)，比對fresh refs/plan/request；本review重跑原反例已拒絕。",
+      "test": "test_permit_auth_ref_replacement_with_valid_hash_but_denial_rejected"
+    }
+  ],
+  "checks": [
+    {
+      "check": "valid_exact_permit",
+      "status": "passed"
+    },
+    {
+      "check": "hashed_denial_auth_ref_replacement",
+      "status": "rejected",
+      "error": "hypothesis_exact_authorization_required"
+    },
+    {
+      "check": "compose_target_1000",
+      "status": "passed",
+      "cost": 76,
+      "source_pins": 230
+    },
+    {
+      "check": "compose_target_1001",
+      "status": "passed",
+      "cost": 76,
+      "source_pins": 230
+    },
+    {
+      "check": "compose_target_1002",
+      "status": "passed",
+      "cost": 76,
+      "source_pins": 230
+    },
+    {
+      "check": "compose_target_1003",
+      "status": "passed",
+      "cost": 76,
+      "source_pins": 230
+    },
+    {
+      "check": "compose_target_1004",
+      "status": "passed",
+      "cost": 76,
+      "source_pins": 230
+    },
+    {
+      "check": "compose_target_1005",
+      "status": "passed",
+      "cost": 76,
+      "source_pins": 230
+    },
+    {
+      "check": "compose_target_1010",
+      "status": "passed",
+      "cost": 76,
+      "source_pins": 230
+    },
+    {
+      "check": "compose_target_1011",
+      "status": "passed",
+      "cost": 76,
+      "source_pins": 230
+    },
+    {
+      "check": "compose_target_1012",
+      "status": "passed",
+      "cost": 76,
+      "source_pins": 230
+    },
+    {
+      "check": "compose_target_1013",
+      "status": "passed",
+      "cost": 76,
+      "source_pins": 230
+    },
+    {
+      "check": "compose_target_1014",
+      "status": "passed",
+      "cost": 76,
+      "source_pins": 230
+    },
+    {
+      "check": "compose_target_1015",
+      "status": "passed",
+      "cost": 76,
+      "source_pins": 231
+    },
+    {
+      "check": "compose_target_1100",
+      "status": "passed",
+      "cost": 76,
+      "source_pins": 231
+    },
+    {
+      "check": "compose_target_1101",
+      "status": "passed",
+      "cost": 76,
+      "source_pins": 230
+    }
+  ],
+  "author_suite_independent_rerun": {
+    "before_fix": {
+      "count": 12,
+      "result": "all_passed",
+      "seconds": 16.286
+    },
+    "after_fix": {
+      "count": 13,
+      "result": "all_passed",
+      "seconds": 18.092
+    },
+    "native_execution": false
+  },
+  "scope_limits": [
+    "new<ID>在本v1明確不支援",
+    "母隊仍要通過未變更owned-request組合；若僅靠降低假設銘文成本才可進166，該類輸入可能提前被原組合器拒絕，本輪未把它列已支援",
+    "尚未執行任何原生main/CP；純測與mock orchestration不證guest效果或完整實戰",
+    "法正升星是養成假設；server合法性、取得完成與積分皆未知，不升正式模型驗收"
+  ]
+}
