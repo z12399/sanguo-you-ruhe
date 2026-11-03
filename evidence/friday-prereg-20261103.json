@@ -1,0 +1,2240 @@
+{
+  "schema_version": 1,
+  "id": "friday-prereg-20261103",
+  "date": "2026-11-03",
+  "status": "source_review_and_preregistered_candidates_no_new_native",
+  "platform": "Google Android 0.43.3/102 frozen arm64 native library; runtime-cache-google-20261031",
+  "user_scope": "採用截取的敵方、持有卡及亂數帶；只做離線研究；不改帳號、不花費。",
+  "source_library": {
+    "file": "E:/sanguo-you-ruhe-local/apk-resources/native-static-20261031-2m6aobg0/libMyGame.so",
+    "bytes": 19307264,
+    "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+  },
+  "source_config": [
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+      "bytes": 487862,
+      "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+      "bytes": 1584964,
+      "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9"
+    },
+    {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+      "bytes": 18949,
+      "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+    }
+  ],
+  "functions": [
+    {
+      "symbol": "_ZN10BattleCard21execBattlePhaseAttackEP11BattleLogic",
+      "va": "0x9dc088",
+      "size_bytes": 268,
+      "sha256": "673da9e2d29830bc2fd71eae76e9cb4059143d1a2f89e2932e85f925237d7c70",
+      "bytes_hex": "f90f1bf8f85f01a9f65702a9f44f03a9fd7b04a9fd030191f30300aae00301aaf50301aafd0df397f40300aa67eff297a00000b4e10300aae00313aa578df2972c00001468a640f9880000b4080940b91f010071ac03005478e64ba91f0319eb40030054d64300d0f74300b0d66246f9f77e44f9000340f9c00000b5182300913f0318eb20020054000340f980ffffb4e10316aae20317aae3031faa07fcf297e0feffb4085840b9e10300aa1f1d007161feff54680240f9e20313aa00b140f90ac6f2970b000014884a40f9c80000b4e00315aaadb1f297e10313aa7f91f297a0faffb5e00313aae10314aa1fbdf297fd7b44a9f44f43a9f65742a9f85f41a920008052f90745f8c0035fd6",
+      "disassembly": "Disassembly of section .text:\n\n00000000009dc088 <BattleCard::execBattlePhaseAttack(BattleLogic*)>:\n  9dc088:      \tstr\tx25, [sp, #-0x50]!\n  9dc08c:      \tstp\tx24, x23, [sp, #0x10]\n  9dc090:      \tstp\tx22, x21, [sp, #0x20]\n  9dc094:      \tstp\tx20, x19, [sp, #0x30]\n  9dc098:      \tstp\tx29, x30, [sp, #0x40]\n  9dc09c:      \tadd\tx29, sp, #0x40\n  9dc0a0:      \tmov\tx19, x0\n  9dc0a4:      \tmov\tx0, x1\n  9dc0a8:      \tmov\tx21, x1\n  9dc0ac:      \tbl\t0x69f8a0 <_ZN11BattleLogic13getPlayerIdleEv@plt>\n  9dc0b0:      \tmov\tx20, x0\n  9dc0b4:      \tbl\t0x697e50 <_ZN12BattlePlayer15findCardOfTauntEv@plt>\n  9dc0b8:      \tcbz\tx0, 0x9dc0cc <BattleCard::execBattlePhaseAttack(BattleLogic*)+0x44>\n  9dc0bc:      \tmov\tx1, x0\n  9dc0c0:      \tmov\tx0, x19\n  9dc0c4:      \tbl\t0x67f620 <_ZN10BattleCard12doAttackCardEPS_@plt>\n  9dc0c8:      \tb\t0x9dc178 <BattleCard::execBattlePhaseAttack(BattleLogic*)+0xf0>\n  9dc0cc:      \tldr\tx8, [x19, #0x148]\n  9dc0d0:      \tcbz\tx8, 0x9dc0e0 <BattleCard::execBattlePhaseAttack(BattleLogic*)+0x58>\n  9dc0d4:      \tldr\tw8, [x8, #0x8]\n  9dc0d8:      \tcmp\tw8, #0x0\n  9dc0dc:      \tb.gt\t0x9dc150 <BattleCard::execBattlePhaseAttack(BattleLogic*)+0xc8>\n  9dc0e0:      \tldp\tx24, x25, [x19, #0xb8]\n  9dc0e4:      \tcmp\tx24, x25\n  9dc0e8:      \tb.eq\t0x9dc150 <BattleCard::execBattlePhaseAttack(BattleLogic*)+0xc8>\n  9dc0ec:      \tadrp\tx22, 0x1256000\n  9dc0f0:      \tadrp\tx23, 0x1259000\n  9dc0f4:      \tldr\tx22, [x22, #0xcc0]\n  9dc0f8:      \tldr\tx23, [x23, #0x8f8]\n  9dc0fc:      \tldr\tx0, [x24]\n  9dc100:      \tcbnz\tx0, 0x9dc118 <BattleCard::execBattlePhaseAttack(BattleLogic*)+0x90>\n  9dc104:      \tadd\tx24, x24, #0x8\n  9dc108:      \tcmp\tx25, x24\n  9dc10c:      \tb.eq\t0x9dc150 <BattleCard::execBattlePhaseAttack(BattleLogic*)+0xc8>\n  9dc110:      \tldr\tx0, [x24]\n  9dc114:      \tcbz\tx0, 0x9dc104 <BattleCard::execBattlePhaseAttack(BattleLogic*)+0x7c>\n  9dc118:      \tmov\tx1, x22\n  9dc11c:      \tmov\tx2, x23\n  9dc120:      \tmov\tx3, xzr\n  9dc124:      \tbl\t0x69b140 <__dynamic_cast@plt>\n  9dc128:      \tcbz\tx0, 0x9dc104 <BattleCard::execBattlePhaseAttack(BattleLogic*)+0x7c>\n  9dc12c:      \tldr\tw8, [x0, #0x58]\n  9dc130:      \tmov\tx1, x0\n  9dc134:      \tcmp\tw8, #0x7\n  9dc138:      \tb.ne\t0x9dc104 <BattleCard::execBattlePhaseAttack(BattleLogic*)+0x7c>\n  9dc13c:      \tldr\tx8, [x19]\n  9dc140:      \tmov\tx2, x19\n  9dc144:      \tldr\tx0, [x8, #0x160]\n  9dc148:      \tbl\t0x68d970 <_ZN11BattleLogic19triggerPassiveSkillEP12PassiveSkillP10BattleCard@plt>\n  9dc14c:      \tb\t0x9dc178 <BattleCard::execBattlePhaseAttack(BattleLogic*)+0xf0>\n  9dc150:      \tldr\tx8, [x20, #0x90]\n  9dc154:      \tcbz\tx8, 0x9dc16c <BattleCard::execBattlePhaseAttack(BattleLogic*)+0xe4>\n  9dc158:      \tmov\tx0, x21\n  9dc15c:      \tbl\t0x688810 <_ZN11BattleLogic16getPlayerCurrentEv@plt>\n  9dc160:      \tmov\tx1, x19\n  9dc164:      \tbl\t0x680760 <_ZN12BattlePlayer16findOppositeCardEP10BattleCard@plt>\n  9dc168:      \tcbnz\tx0, 0x9dc0bc <BattleCard::execBattlePhaseAttack(BattleLogic*)+0x34>\n  9dc16c:      \tmov\tx0, x19\n  9dc170:      \tmov\tx1, x20\n  9dc174:      \tbl\t0x68b5f0 <_ZN10BattleCard14doAttackPlayerEP12BattlePlayer@plt>\n  9dc178:      \tldp\tx29, x30, [sp, #0x40]\n  9dc17c:      \tldp\tx20, x19, [sp, #0x30]\n  9dc180:      \tldp\tx22, x21, [sp, #0x20]\n  9dc184:      \tldp\tx24, x23, [sp, #0x10]\n  9dc188:      \tmov\tw0, #0x1                // =1\n  9dc18c:      \tldr\tx25, [sp], #0x50\n  9dc190:      \tret\n"
+    },
+    {
+      "symbol": "_ZN10BattleCard15isCardCanAttackEv",
+      "va": "0x9db5b0",
+      "size_bytes": 88,
+      "sha256": "74cb510cc19be6d7943af6ed36c88069d72ec2b1bb1d08b598738a44ac8c1b32",
+      "bytes_hex": "089840f9c80000b4080940b91f0100716d000054e0031f2ac0035fd6089040f9c80000b4080940b91f0100716d000054e0031f2ac0035fd608bc40f9a80000b4080940b91f050071e0a79f1ac0035fd620008052c0035fd6",
+      "disassembly": "Disassembly of section .text:\n\n00000000009db5b0 <BattleCard::isCardCanAttack()>:\n  9db5b0:      \tldr\tx8, [x0, #0x130]\n  9db5b4:      \tcbz\tx8, 0x9db5cc <BattleCard::isCardCanAttack()+0x1c>\n  9db5b8:      \tldr\tw8, [x8, #0x8]\n  9db5bc:      \tcmp\tw8, #0x0\n  9db5c0:      \tb.le\t0x9db5cc <BattleCard::isCardCanAttack()+0x1c>\n  9db5c4:      \tmov\tw0, wzr\n  9db5c8:      \tret\n  9db5cc:      \tldr\tx8, [x0, #0x120]\n  9db5d0:      \tcbz\tx8, 0x9db5e8 <BattleCard::isCardCanAttack()+0x38>\n  9db5d4:      \tldr\tw8, [x8, #0x8]\n  9db5d8:      \tcmp\tw8, #0x0\n  9db5dc:      \tb.le\t0x9db5e8 <BattleCard::isCardCanAttack()+0x38>\n  9db5e0:      \tmov\tw0, wzr\n  9db5e4:      \tret\n  9db5e8:      \tldr\tx8, [x0, #0x178]\n  9db5ec:      \tcbz\tx8, 0x9db600 <BattleCard::isCardCanAttack()+0x50>\n  9db5f0:      \tldr\tw8, [x8, #0x8]\n  9db5f4:      \tcmp\tw8, #0x1\n  9db5f8:      \tcset\tw0, lt\n  9db5fc:      \tret\n  9db600:      \tmov\tw0, #0x1                // =1\n  9db604:      \tret\n"
+    },
+    {
+      "symbol": "_ZN10BattleCard24beginReceiveNormalDamageEPS_Rb",
+      "va": "0x9dcd08",
+      "size_bytes": 352,
+      "sha256": "2998ebf8c76d1c93f50430ad14c206e8e77db07d391579cab3fe3f05855283b9",
+      "bytes_hex": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd4301915f00003908a440b9f40302aa1f0500716b0100542800805288020039fd7b45a9f44f44a9f65743a9f85f42a9fa6741a900008012fc6fc6a8c0035fd608a440f9f30300aaf50301aa880000b4080940b91f0100716c06005479ea4ba93f031aeb00060054d64300d0f74300b0d66246f9f77e44f93b0080523c008052200340f9000100b5020000143c008052392300915f0319eb40040054200340f980ffffb4e10316aae20317aae3031faadcf8f297e0feffb4085840b9f80300aa1f05007161feff54a87a40b9a98240b9e10318aae20315aa2801080b086b00b9680240f900b140f9dac2f297082342391f010071e8179f1a8803080a88fc0737080b40b91f2d037181000054fc031f2a9b020039dfffff17fc031f2addffff171cf80736e00313aae10315aafd7b45a9f44f44a9f65743a9f85f42a9fa6741a9fc6fc6a897dff217",
+      "disassembly": "Disassembly of section .text:\n\n00000000009dcd08 <BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)>:\n  9dcd08:      \tstp\tx28, x27, [sp, #-0x60]!\n  9dcd0c:      \tstp\tx26, x25, [sp, #0x10]\n  9dcd10:      \tstp\tx24, x23, [sp, #0x20]\n  9dcd14:      \tstp\tx22, x21, [sp, #0x30]\n  9dcd18:      \tstp\tx20, x19, [sp, #0x40]\n  9dcd1c:      \tstp\tx29, x30, [sp, #0x50]\n  9dcd20:      \tadd\tx29, sp, #0x50\n  9dcd24:      \tstrb\twzr, [x2]\n  9dcd28:      \tldr\tw8, [x0, #0xa4]\n  9dcd2c:      \tmov\tx20, x2\n  9dcd30:      \tcmp\tw8, #0x1\n  9dcd34:      \tb.lt\t0x9dcd60 <BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)+0x58>\n  9dcd38:      \tmov\tw8, #0x1                // =1\n  9dcd3c:      \tstrb\tw8, [x20]\n  9dcd40:      \tldp\tx29, x30, [sp, #0x50]\n  9dcd44:      \tldp\tx20, x19, [sp, #0x40]\n  9dcd48:      \tldp\tx22, x21, [sp, #0x30]\n  9dcd4c:      \tldp\tx24, x23, [sp, #0x20]\n  9dcd50:      \tldp\tx26, x25, [sp, #0x10]\n  9dcd54:      \tmov\tw0, #-0x1               // =-1\n  9dcd58:      \tldp\tx28, x27, [sp], #0x60\n  9dcd5c:      \tret\n  9dcd60:      \tldr\tx8, [x0, #0x148]\n  9dcd64:      \tmov\tx19, x0\n  9dcd68:      \tmov\tx21, x1\n  9dcd6c:      \tcbz\tx8, 0x9dcd7c <BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)+0x74>\n  9dcd70:      \tldr\tw8, [x8, #0x8]\n  9dcd74:      \tcmp\tw8, #0x0\n  9dcd78:      \tb.gt\t0x9dce44 <BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)+0x13c>\n  9dcd7c:      \tldp\tx25, x26, [x19, #0xb8]\n  9dcd80:      \tcmp\tx25, x26\n  9dcd84:      \tb.eq\t0x9dce44 <BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)+0x13c>\n  9dcd88:      \tadrp\tx22, 0x1256000\n  9dcd8c:      \tadrp\tx23, 0x1259000\n  9dcd90:      \tldr\tx22, [x22, #0xcc0]\n  9dcd94:      \tldr\tx23, [x23, #0x8f8]\n  9dcd98:      \tmov\tw27, #0x1               // =1\n  9dcd9c:      \tmov\tw28, #0x1               // =1\n  9dcda0:      \tldr\tx0, [x25]\n  9dcda4:      \tcbnz\tx0, 0x9dcdc4 <BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)+0xbc>\n  9dcda8:      \tb\t0x9dcdb0 <BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)+0xa8>\n  9dcdac:      \tmov\tw28, #0x1               // =1\n  9dcdb0:      \tadd\tx25, x25, #0x8\n  9dcdb4:      \tcmp\tx26, x25\n  9dcdb8:      \tb.eq\t0x9dce40 <BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)+0x138>\n  9dcdbc:      \tldr\tx0, [x25]\n  9dcdc0:      \tcbz\tx0, 0x9dcdb0 <BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)+0xa8>\n  9dcdc4:      \tmov\tx1, x22\n  9dcdc8:      \tmov\tx2, x23\n  9dcdcc:      \tmov\tx3, xzr\n  9dcdd0:      \tbl\t0x69b140 <__dynamic_cast@plt>\n  9dcdd4:      \tcbz\tx0, 0x9dcdb0 <BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)+0xa8>\n  9dcdd8:      \tldr\tw8, [x0, #0x58]\n  9dcddc:      \tmov\tx24, x0\n  9dcde0:      \tcmp\tw8, #0x1\n  9dcde4:      \tb.ne\t0x9dcdb0 <BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)+0xa8>\n  9dcde8:      \tldr\tw8, [x21, #0x78]\n  9dcdec:      \tldr\tw9, [x21, #0x80]\n  9dcdf0:      \tmov\tx1, x24\n  9dcdf4:      \tmov\tx2, x21\n  9dcdf8:      \tadd\tw8, w9, w8\n  9dcdfc:      \tstr\tw8, [x24, #0x68]\n  9dce00:      \tldr\tx8, [x19]\n  9dce04:      \tldr\tx0, [x8, #0x160]\n  9dce08:      \tbl\t0x68d970 <_ZN11BattleLogic19triggerPassiveSkillEP12PassiveSkillP10BattleCard@plt>\n  9dce0c:      \tldrb\tw8, [x24, #0x88]\n  9dce10:      \tcmp\tw8, #0x0\n  9dce14:      \tcset\tw8, eq\n  9dce18:      \tand\tw8, w28, w8\n  9dce1c:      \ttbnz\tw8, #0x0, 0x9dcdac <BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)+0xa4>\n  9dce20:      \tldr\tw8, [x24, #0x8]\n  9dce24:      \tcmp\tw8, #0xcb\n  9dce28:      \tb.ne\t0x9dce38 <BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)+0x130>\n  9dce2c:      \tmov\tw28, wzr\n  9dce30:      \tstrb\tw27, [x20]\n  9dce34:      \tb\t0x9dcdb0 <BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)+0xa8>\n  9dce38:      \tmov\tw28, wzr\n  9dce3c:      \tb\t0x9dcdb0 <BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)+0xa8>\n  9dce40:      \ttbz\tw28, #0x0, 0x9dcd40 <BattleCard::beginReceiveNormalDamage(BattleCard*, bool&)+0x38>\n  9dce44:      \tmov\tx0, x19\n  9dce48:      \tmov\tx1, x21\n  9dce4c:      \tldp\tx29, x30, [sp, #0x50]\n  9dce50:      \tldp\tx20, x19, [sp, #0x40]\n  9dce54:      \tldp\tx22, x21, [sp, #0x30]\n  9dce58:      \tldp\tx24, x23, [sp, #0x20]\n  9dce5c:      \tldp\tx26, x25, [sp, #0x10]\n  9dce60:      \tldp\tx28, x27, [sp], #0x60\n  9dce64:      \tb\t0x694cc0 <_ZN10BattleCard25duringReceiveNormalDamageEPS_@plt>\n"
+    },
+    {
+      "symbol": "_ZN10BattleCard25duringReceiveNormalDamageEPS_",
+      "va": "0x9dd454",
+      "size_bytes": 560,
+      "sha256": "eb35bbc78fb98ced292563dc214e7bff164f74e85c144aa6cc9f7659f835836f",
+      "bytes_hex": "ff0302d1fc6f02a9fa6703a9f85f04a9f65705a9f44f06a9fd7b07a9fdc3019159d03bd5281740f9f30301aaf40300aae80f00f9287840b909a840b92a8040b93f0500714801080b2b0100541501094b2801084bbf02007188aa00b9ed06005488a640f9a80000b507000014f503082a88a640f9880000b4080940b91f0100712c0500549aee4ba95f031bebc0040054d64300b0b74300d0d66246f9f75e44f93c008052400340f9c00000b55a2300917f031aeb60030054400340f980ffffb4e10316aae20317aae3031faa08f7f297e0feffb4085840b9f80300aa1f09007161feff54880240f9e10318aae20313aa00b140f90ac1f2970823423988fdff34080340f9e00318aae103152a081140f900013fd6f503002afc031f2ae4ffff171c060036e00314aae10313aae203152a2fa8f2973200001488a640f9880000b4080940b91f0100718c04005498ea4ba91f031aeb20040054d64300b0f7430090d66246f9f77e44f9000340f9800100b506000014356800b9880240f9e20313aa00b140f9e6c0f297182300915f0318eb40020054000340f980ffffb4e10316aae20317aae3031faad1f6f297e0feffb4085840b9e10300aa1f0d007161feff54280840b91f41037160fdff541f31037120fdff54edffff17e0031f2a08000014880240f9e103009100b140f9ff570029f3d300a91671f29700008012281740f9e90f40f91f0109eb21010054fd7b47a9f44f46a9f65745a9f85f44a9fa6743a9fc6f42a9ff030291c0035fd6e8b6f297",
+      "disassembly": "Disassembly of section .text:\n\n00000000009dd454 <BattleCard::duringReceiveNormalDamage(BattleCard*)>:\n  9dd454:      \tsub\tsp, sp, #0x80\n  9dd458:      \tstp\tx28, x27, [sp, #0x20]\n  9dd45c:      \tstp\tx26, x25, [sp, #0x30]\n  9dd460:      \tstp\tx24, x23, [sp, #0x40]\n  9dd464:      \tstp\tx22, x21, [sp, #0x50]\n  9dd468:      \tstp\tx20, x19, [sp, #0x60]\n  9dd46c:      \tstp\tx29, x30, [sp, #0x70]\n  9dd470:      \tadd\tx29, sp, #0x70\n  9dd474:      \tmrs\tx25, TPIDR_EL0\n  9dd478:      \tldr\tx8, [x25, #0x28]\n  9dd47c:      \tmov\tx19, x1\n  9dd480:      \tmov\tx20, x0\n  9dd484:      \tstr\tx8, [sp, #0x18]\n  9dd488:      \tldr\tw8, [x1, #0x78]\n  9dd48c:      \tldr\tw9, [x0, #0xa8]\n  9dd490:      \tldr\tw10, [x1, #0x80]\n  9dd494:      \tcmp\tw9, #0x1\n  9dd498:      \tadd\tw8, w10, w8\n  9dd49c:      \tb.lt\t0x9dd4c0 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x6c>\n  9dd4a0:      \tsub\tw21, w8, w9\n  9dd4a4:      \tsub\tw8, w9, w8\n  9dd4a8:      \tcmp\tw21, #0x0\n  9dd4ac:      \tstr\tw8, [x20, #0xa8]\n  9dd4b0:      \tb.le\t0x9dd58c <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x138>\n  9dd4b4:      \tldr\tx8, [x20, #0x148]\n  9dd4b8:      \tcbnz\tx8, 0x9dd4cc <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x78>\n  9dd4bc:      \tb\t0x9dd4d8 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x84>\n  9dd4c0:      \tmov\tw21, w8\n  9dd4c4:      \tldr\tx8, [x20, #0x148]\n  9dd4c8:      \tcbz\tx8, 0x9dd4d8 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x84>\n  9dd4cc:      \tldr\tw8, [x8, #0x8]\n  9dd4d0:      \tcmp\tw8, #0x0\n  9dd4d4:      \tb.gt\t0x9dd578 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x124>\n  9dd4d8:      \tldp\tx26, x27, [x20, #0xb8]\n  9dd4dc:      \tcmp\tx26, x27\n  9dd4e0:      \tb.eq\t0x9dd578 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x124>\n  9dd4e4:      \tadrp\tx22, 0x1256000\n  9dd4e8:      \tadrp\tx23, 0x1253000\n  9dd4ec:      \tldr\tx22, [x22, #0xcc0]\n  9dd4f0:      \tldr\tx23, [x23, #0x8b8]\n  9dd4f4:      \tmov\tw28, #0x1               // =1\n  9dd4f8:      \tldr\tx0, [x26]\n  9dd4fc:      \tcbnz\tx0, 0x9dd514 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0xc0>\n  9dd500:      \tadd\tx26, x26, #0x8\n  9dd504:      \tcmp\tx27, x26\n  9dd508:      \tb.eq\t0x9dd574 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x120>\n  9dd50c:      \tldr\tx0, [x26]\n  9dd510:      \tcbz\tx0, 0x9dd500 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0xac>\n  9dd514:      \tmov\tx1, x22\n  9dd518:      \tmov\tx2, x23\n  9dd51c:      \tmov\tx3, xzr\n  9dd520:      \tbl\t0x69b140 <__dynamic_cast@plt>\n  9dd524:      \tcbz\tx0, 0x9dd500 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0xac>\n  9dd528:      \tldr\tw8, [x0, #0x58]\n  9dd52c:      \tmov\tx24, x0\n  9dd530:      \tcmp\tw8, #0x2\n  9dd534:      \tb.ne\t0x9dd500 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0xac>\n  9dd538:      \tldr\tx8, [x20]\n  9dd53c:      \tmov\tx1, x24\n  9dd540:      \tmov\tx2, x19\n  9dd544:      \tldr\tx0, [x8, #0x160]\n  9dd548:      \tbl\t0x68d970 <_ZN11BattleLogic19triggerPassiveSkillEP12PassiveSkillP10BattleCard@plt>\n  9dd54c:      \tldrb\tw8, [x24, #0x88]\n  9dd550:      \tcbz\tw8, 0x9dd500 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0xac>\n  9dd554:      \tldr\tx8, [x24]\n  9dd558:      \tmov\tx0, x24\n  9dd55c:      \tmov\tw1, w21\n  9dd560:      \tldr\tx8, [x8, #0x20]\n  9dd564:      \tblr\tx8\n  9dd568:      \tmov\tw21, w0\n  9dd56c:      \tmov\tw28, wzr\n  9dd570:      \tb\t0x9dd500 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0xac>\n  9dd574:      \ttbz\tw28, #0x0, 0x9dd634 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x1e0>\n  9dd578:      \tmov\tx0, x20\n  9dd57c:      \tmov\tx1, x19\n  9dd580:      \tmov\tw2, w21\n  9dd584:      \tbl\t0x687640 <_ZN10BattleCard19receiveNormalDamageEPS_i@plt>\n  9dd588:      \tb\t0x9dd650 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x1fc>\n  9dd58c:      \tldr\tx8, [x20, #0x148]\n  9dd590:      \tcbz\tx8, 0x9dd5a0 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x14c>\n  9dd594:      \tldr\tw8, [x8, #0x8]\n  9dd598:      \tcmp\tw8, #0x0\n  9dd59c:      \tb.gt\t0x9dd62c <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x1d8>\n  9dd5a0:      \tldp\tx24, x26, [x20, #0xb8]\n  9dd5a4:      \tcmp\tx24, x26\n  9dd5a8:      \tb.eq\t0x9dd62c <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x1d8>\n  9dd5ac:      \tadrp\tx22, 0x1256000\n  9dd5b0:      \tadrp\tx23, 0x1259000\n  9dd5b4:      \tldr\tx22, [x22, #0xcc0]\n  9dd5b8:      \tldr\tx23, [x23, #0x8f8]\n  9dd5bc:      \tldr\tx0, [x24]\n  9dd5c0:      \tcbnz\tx0, 0x9dd5f0 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x19c>\n  9dd5c4:      \tb\t0x9dd5dc <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x188>\n  9dd5c8:      \tstr\tw21, [x1, #0x68]\n  9dd5cc:      \tldr\tx8, [x20]\n  9dd5d0:      \tmov\tx2, x19\n  9dd5d4:      \tldr\tx0, [x8, #0x160]\n  9dd5d8:      \tbl\t0x68d970 <_ZN11BattleLogic19triggerPassiveSkillEP12PassiveSkillP10BattleCard@plt>\n  9dd5dc:      \tadd\tx24, x24, #0x8\n  9dd5e0:      \tcmp\tx26, x24\n  9dd5e4:      \tb.eq\t0x9dd62c <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x1d8>\n  9dd5e8:      \tldr\tx0, [x24]\n  9dd5ec:      \tcbz\tx0, 0x9dd5dc <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x188>\n  9dd5f0:      \tmov\tx1, x22\n  9dd5f4:      \tmov\tx2, x23\n  9dd5f8:      \tmov\tx3, xzr\n  9dd5fc:      \tbl\t0x69b140 <__dynamic_cast@plt>\n  9dd600:      \tcbz\tx0, 0x9dd5dc <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x188>\n  9dd604:      \tldr\tw8, [x0, #0x58]\n  9dd608:      \tmov\tx1, x0\n  9dd60c:      \tcmp\tw8, #0x3\n  9dd610:      \tb.ne\t0x9dd5dc <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x188>\n  9dd614:      \tldr\tw8, [x1, #0x8]\n  9dd618:      \tcmp\tw8, #0xd0\n  9dd61c:      \tb.eq\t0x9dd5c8 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x174>\n  9dd620:      \tcmp\tw8, #0xcc\n  9dd624:      \tb.eq\t0x9dd5c8 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x174>\n  9dd628:      \tb\t0x9dd5dc <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x188>\n  9dd62c:      \tmov\tw0, wzr\n  9dd630:      \tb\t0x9dd650 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x1fc>\n  9dd634:      \tldr\tx8, [x20]\n  9dd638:      \tmov\tx1, sp\n  9dd63c:      \tldr\tx0, [x8, #0x160]\n  9dd640:      \tstp\twzr, w21, [sp]\n  9dd644:      \tstp\tx19, x20, [sp, #0x8]\n  9dd648:      \tbl\t0x679aa0 <_ZN11BattleLogic17addCardDamageTempE14CardDamageTemp@plt>\n  9dd64c:      \tmov\tw0, #-0x1               // =-1\n  9dd650:      \tldr\tx8, [x25, #0x28]\n  9dd654:      \tldr\tx9, [sp, #0x18]\n  9dd658:      \tcmp\tx8, x9\n  9dd65c:      \tb.ne\t0x9dd680 <BattleCard::duringReceiveNormalDamage(BattleCard*)+0x22c>\n  9dd660:      \tldp\tx29, x30, [sp, #0x70]\n  9dd664:      \tldp\tx20, x19, [sp, #0x60]\n  9dd668:      \tldp\tx22, x21, [sp, #0x50]\n  9dd66c:      \tldp\tx24, x23, [sp, #0x40]\n  9dd670:      \tldp\tx26, x25, [sp, #0x30]\n  9dd674:      \tldp\tx28, x27, [sp, #0x20]\n  9dd678:      \tadd\tsp, sp, #0x80\n  9dd67c:      \tret\n  9dd680:      \tbl\t0x68b220 <__stack_chk_fail@plt>\n"
+    },
+    {
+      "symbol": "_ZN10BattleCard19receiveNormalDamageEPS_i",
+      "va": "0x9dd684",
+      "size_bytes": 304,
+      "sha256": "39c1ac3f6999da636a11c56cee1c8c5b474c2a54f6ced401515eca43ef8ecf0e",
+      "bytes_hex": "fb0f1af8fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd43019108a440f9f303022af40300aaf50301aa880000b4080940b91f010071ac0500549aa24ba95f0308eb40050054d74300b0f8430090f76246f9187f44f9f6031f2a3b008052400340f9e00000b5886240f95a2300915f0308eba0030054400340f960ffffb4e10317aae20318aae3031faa8cf6f297c0feffb4085840b9f90300aa1f0d007141feff54336b00b9880240f9e10319aae20315aa00b140f98dc0f297df0200714cfdff54280b40b908791f121f710371c1fcff5428234239366b40b91f010071fb179f1ae1ffff175b010036e00314aae103132afd7b45a9f44f44a9f65743a9f85f42a9fa6741a9fb0746f80cc8f217e003162afd7b45a9f44f44a9f65743a9f85f42a9fa6741a9fb0746f8c0035fd6",
+      "disassembly": "Disassembly of section .text:\n\n00000000009dd684 <BattleCard::receiveNormalDamage(BattleCard*, int)>:\n  9dd684:      \tstr\tx27, [sp, #-0x60]!\n  9dd688:      \tstp\tx26, x25, [sp, #0x10]\n  9dd68c:      \tstp\tx24, x23, [sp, #0x20]\n  9dd690:      \tstp\tx22, x21, [sp, #0x30]\n  9dd694:      \tstp\tx20, x19, [sp, #0x40]\n  9dd698:      \tstp\tx29, x30, [sp, #0x50]\n  9dd69c:      \tadd\tx29, sp, #0x50\n  9dd6a0:      \tldr\tx8, [x0, #0x148]\n  9dd6a4:      \tmov\tw19, w2\n  9dd6a8:      \tmov\tx20, x0\n  9dd6ac:      \tmov\tx21, x1\n  9dd6b0:      \tcbz\tx8, 0x9dd6c0 <BattleCard::receiveNormalDamage(BattleCard*, int)+0x3c>\n  9dd6b4:      \tldr\tw8, [x8, #0x8]\n  9dd6b8:      \tcmp\tw8, #0x0\n  9dd6bc:      \tb.gt\t0x9dd770 <BattleCard::receiveNormalDamage(BattleCard*, int)+0xec>\n  9dd6c0:      \tldp\tx26, x8, [x20, #0xb8]\n  9dd6c4:      \tcmp\tx26, x8\n  9dd6c8:      \tb.eq\t0x9dd770 <BattleCard::receiveNormalDamage(BattleCard*, int)+0xec>\n  9dd6cc:      \tadrp\tx23, 0x1256000\n  9dd6d0:      \tadrp\tx24, 0x1259000\n  9dd6d4:      \tldr\tx23, [x23, #0xcc0]\n  9dd6d8:      \tldr\tx24, [x24, #0x8f8]\n  9dd6dc:      \tmov\tw22, wzr\n  9dd6e0:      \tmov\tw27, #0x1               // =1\n  9dd6e4:      \tldr\tx0, [x26]\n  9dd6e8:      \tcbnz\tx0, 0x9dd704 <BattleCard::receiveNormalDamage(BattleCard*, int)+0x80>\n  9dd6ec:      \tldr\tx8, [x20, #0xc0]\n  9dd6f0:      \tadd\tx26, x26, #0x8\n  9dd6f4:      \tcmp\tx26, x8\n  9dd6f8:      \tb.eq\t0x9dd76c <BattleCard::receiveNormalDamage(BattleCard*, int)+0xe8>\n  9dd6fc:      \tldr\tx0, [x26]\n  9dd700:      \tcbz\tx0, 0x9dd6ec <BattleCard::receiveNormalDamage(BattleCard*, int)+0x68>\n  9dd704:      \tmov\tx1, x23\n  9dd708:      \tmov\tx2, x24\n  9dd70c:      \tmov\tx3, xzr\n  9dd710:      \tbl\t0x69b140 <__dynamic_cast@plt>\n  9dd714:      \tcbz\tx0, 0x9dd6ec <BattleCard::receiveNormalDamage(BattleCard*, int)+0x68>\n  9dd718:      \tldr\tw8, [x0, #0x58]\n  9dd71c:      \tmov\tx25, x0\n  9dd720:      \tcmp\tw8, #0x3\n  9dd724:      \tb.ne\t0x9dd6ec <BattleCard::receiveNormalDamage(BattleCard*, int)+0x68>\n  9dd728:      \tstr\tw19, [x25, #0x68]\n  9dd72c:      \tldr\tx8, [x20]\n  9dd730:      \tmov\tx1, x25\n  9dd734:      \tmov\tx2, x21\n  9dd738:      \tldr\tx0, [x8, #0x160]\n  9dd73c:      \tbl\t0x68d970 <_ZN11BattleLogic19triggerPassiveSkillEP12PassiveSkillP10BattleCard@plt>\n  9dd740:      \tcmp\tw22, #0x0\n  9dd744:      \tb.gt\t0x9dd6ec <BattleCard::receiveNormalDamage(BattleCard*, int)+0x68>\n  9dd748:      \tldr\tw8, [x25, #0x8]\n  9dd74c:      \tand\tw8, w8, #0xfffffffe\n  9dd750:      \tcmp\tw8, #0xdc\n  9dd754:      \tb.ne\t0x9dd6ec <BattleCard::receiveNormalDamage(BattleCard*, int)+0x68>\n  9dd758:      \tldrb\tw8, [x25, #0x88]\n  9dd75c:      \tldr\tw22, [x25, #0x68]\n  9dd760:      \tcmp\tw8, #0x0\n  9dd764:      \tcset\tw27, eq\n  9dd768:      \tb\t0x9dd6ec <BattleCard::receiveNormalDamage(BattleCard*, int)+0x68>\n  9dd76c:      \ttbz\tw27, #0x0, 0x9dd794 <BattleCard::receiveNormalDamage(BattleCard*, int)+0x110>\n  9dd770:      \tmov\tx0, x20\n  9dd774:      \tmov\tw1, w19\n  9dd778:      \tldp\tx29, x30, [sp, #0x50]\n  9dd77c:      \tldp\tx20, x19, [sp, #0x40]\n  9dd780:      \tldp\tx22, x21, [sp, #0x30]\n  9dd784:      \tldp\tx24, x23, [sp, #0x20]\n  9dd788:      \tldp\tx26, x25, [sp, #0x10]\n  9dd78c:      \tldr\tx27, [sp], #0x60\n  9dd790:      \tb\t0x68f7c0 <_ZN10BattleCard13receiveDamageEi@plt>\n  9dd794:      \tmov\tw0, w22\n  9dd798:      \tldp\tx29, x30, [sp, #0x50]\n  9dd79c:      \tldp\tx20, x19, [sp, #0x40]\n  9dd7a0:      \tldp\tx22, x21, [sp, #0x30]\n  9dd7a4:      \tldp\tx24, x23, [sp, #0x20]\n  9dd7a8:      \tldp\tx26, x25, [sp, #0x10]\n  9dd7ac:      \tldr\tx27, [sp], #0x60\n  9dd7b0:      \tret\n"
+    },
+    {
+      "symbol": "_ZN35PassiveSkillAfterNormalDamagedSkillC2EP10BattleCard",
+      "va": "0xa05d28",
+      "size_bytes": 124,
+      "sha256": "a0e7d6d94c3f23f4c9a77c2893591f890e4debb4f2890d2d6c146186fdf844d6",
+      "bytes_hex": "8828009009008012008142fd28008052091c00b909c001911f4001f81f0403a91f2400b91fa000391ffc04a91f2000f909fc07a9084000791f5000f91f3000f91f6800b91f100179093800f9894200d029c943f908400291082009a968008052085800b9682b805229410091090000f900c000fc080800b9c0035fd6",
+      "disassembly": "Disassembly of section .text:\n\n0000000000a05d28 <PassiveSkillAfterNormalDamagedSkill::PassiveSkillAfterNormalDamagedSkill(BattleCard*)>:\n  a05d28:      \tadrp\tx8, 0xf15000 <rapidjson::internal::Pow10(int)::e+0x980>\n  a05d2c:      \tmov\tw9, #-0x1               // =-1\n  a05d30:      \tldr\td0, [x8, #0x500]\n  a05d34:      \tmov\tw8, #0x1                // =1\n  a05d38:      \tstr\tw9, [x0, #0x1c]\n  a05d3c:      \tadd\tx9, x0, #0x70\n  a05d40:      \tstur\txzr, [x0, #0x14]\n  a05d44:      \tstp\txzr, x1, [x0, #0x30]\n  a05d48:      \tstr\twzr, [x0, #0x24]\n  a05d4c:      \tstrb\twzr, [x0, #0x28]\n  a05d50:      \tstp\txzr, xzr, [x0, #0x48]\n  a05d54:      \tstr\txzr, [x0, #0x40]\n  a05d58:      \tstp\tx9, xzr, [x0, #0x78]\n  a05d5c:      \tstrh\tw8, [x0, #0x20]\n  a05d60:      \tstr\txzr, [x0, #0xa0]\n  a05d64:      \tstr\txzr, [x0, #0x60]\n  a05d68:      \tstr\twzr, [x0, #0x68]\n  a05d6c:      \tstrh\twzr, [x0, #0x88]\n  a05d70:      \tstr\tx9, [x0, #0x70]\n  a05d74:      \tadrp\tx9, 0x1257000\n  a05d78:      \tldr\tx9, [x9, #0x790]\n  a05d7c:      \tadd\tx8, x0, #0x90\n  a05d80:      \tstp\tx8, x8, [x0, #0x90]\n  a05d84:      \tmov\tw8, #0x3                // =3\n  a05d88:      \tstr\tw8, [x0, #0x58]\n  a05d8c:      \tmov\tw8, #0x15b              // =347\n  a05d90:      \tadd\tx9, x9, #0x10\n  a05d94:      \tstr\tx9, [x0]\n  a05d98:      \tstur\td0, [x0, #0xc]\n  a05d9c:      \tstr\tw8, [x0, #0x8]\n  a05da0:      \tret\n"
+    },
+    {
+      "symbol": "_ZN35PassiveSkillAfterNormalDamagedSkill4execEP11BattleLogic",
+      "va": "0xa05da4",
+      "size_bytes": 508,
+      "sha256": "caad4f4167d490f3d07500ef4c198110b32e497d845aa5d9a4f25c8e3f413f61",
+      "bytes_hex": "f50f1df8f44f01a9fd7b02a9fd830091081840f92900805209240239280100b4081c40f9f40300aac80000b4882644a9290108cb29fd42933f0900f1a2000054fd7b42a9f44f41a9f50743f8c0035fd6150140b9f30301aaa89201710c010054810c805222008052e00313aa7435f2971f00156b6cfeff5425000014bf1e0371ac000054891240b93f01086badfdff541f000014c9d39052bfae04712900a0728c010054881240b91f01096ba9220351ad0000544a2c8f52caffbf7208010a0b881200b91f01096bcdfbff5410000014881240b91f01096ba9b20451ad0000544a2c8f52caffbf7208010a0b881200b91f01096b8d0000542800805288a200390300001488a24039c8f9ff34684200d0085541f908fddf082804003682a243a9604200d0010540b9008447f9084cf29780f8ffb4814200b062420090216046f9427447f9e3031faa9554f297a0f7ffb4f50300aae00314aa0505f297881e40f9a90240f9eac38952aa1200b9a81e00f9280940f9e00315aae10313aa00013fd6a80240f9fd7b42a9f44f41a9e00315aa010540f9f50743f820001fd6604200d0005441f9422ef297a0fbff34604200d0008447f9b6f0f197604200d0614200d0000440f9218447f9c23900b0428000911f27f297604200d0005441f93048f297cfffff17f30300aa604200d0005441f94b27f297e00313aa95d8f197",
+      "disassembly": "Disassembly of section .text:\n\n0000000000a05da4 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)>:\n  a05da4:      \tstr\tx21, [sp, #-0x30]!\n  a05da8:      \tstp\tx20, x19, [sp, #0x10]\n  a05dac:      \tstp\tx29, x30, [sp, #0x20]\n  a05db0:      \tadd\tx29, sp, #0x20\n  a05db4:      \tldr\tx8, [x0, #0x30]\n  a05db8:      \tmov\tw9, #0x1                // =1\n  a05dbc:      \tstrb\tw9, [x0, #0x89]\n  a05dc0:      \tcbz\tx8, 0xa05de4 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x40>\n  a05dc4:      \tldr\tx8, [x0, #0x38]\n  a05dc8:      \tmov\tx20, x0\n  a05dcc:      \tcbz\tx8, 0xa05de4 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x40>\n  a05dd0:      \tldp\tx8, x9, [x20, #0x40]\n  a05dd4:      \tsub\tx9, x9, x8\n  a05dd8:      \tasr\tx9, x9, #2\n  a05ddc:      \tcmp\tx9, #0x2\n  a05de0:      \tb.hs\t0xa05df4 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x50>\n  a05de4:      \tldp\tx29, x30, [sp, #0x20]\n  a05de8:      \tldp\tx20, x19, [sp, #0x10]\n  a05dec:      \tldr\tx21, [sp], #0x30\n  a05df0:      \tret\n  a05df4:      \tldr\tw21, [x8]\n  a05df8:      \tmov\tx19, x1\n  a05dfc:      \tsubs\tw8, w21, #0x64\n  a05e00:      \tb.gt\t0xa05e20 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x7c>\n  a05e04:      \tmov\tw1, #0x64               // =100\n  a05e08:      \tmov\tw2, #0x1                // =1\n  a05e0c:      \tmov\tx0, x19\n  a05e10:      \tbl\t0x6933e0 <_ZN11BattleLogic14getRandomValueEii@plt>\n  a05e14:      \tcmp\tw0, w21\n  a05e18:      \tb.gt\t0xa05de4 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x40>\n  a05e1c:      \tb\t0xa05eb0 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x10c>\n  a05e20:      \tcmp\tw21, #0xc7\n  a05e24:      \tb.gt\t0xa05e38 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x94>\n  a05e28:      \tldr\tw9, [x20, #0x10]\n  a05e2c:      \tcmp\tw9, w8\n  a05e30:      \tb.le\t0xa05de4 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x40>\n  a05e34:      \tb\t0xa05eb0 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x10c>\n  a05e38:      \tmov\tw9, #0x869e             // =34462\n  a05e3c:      \tcmp\tw21, #0x12b\n  a05e40:      \tmovk\tw9, #0x1, lsl #16\n  a05e44:      \tb.gt\t0xa05e74 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0xd0>\n  a05e48:      \tldr\tw8, [x20, #0x10]\n  a05e4c:      \tcmp\tw8, w9\n  a05e50:      \tsub\tw9, w21, #0xc8\n  a05e54:      \tb.le\t0xa05e68 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0xc4>\n  a05e58:      \tmov\tw10, #0x7962            // =31074\n  a05e5c:      \tmovk\tw10, #0xfffe, lsl #16\n  a05e60:      \tadd\tw8, w8, w10\n  a05e64:      \tstr\tw8, [x20, #0x10]\n  a05e68:      \tcmp\tw8, w9\n  a05e6c:      \tb.le\t0xa05de4 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x40>\n  a05e70:      \tb\t0xa05eb0 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x10c>\n  a05e74:      \tldr\tw8, [x20, #0x10]\n  a05e78:      \tcmp\tw8, w9\n  a05e7c:      \tsub\tw9, w21, #0x12c\n  a05e80:      \tb.le\t0xa05e94 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0xf0>\n  a05e84:      \tmov\tw10, #0x7962            // =31074\n  a05e88:      \tmovk\tw10, #0xfffe, lsl #16\n  a05e8c:      \tadd\tw8, w8, w10\n  a05e90:      \tstr\tw8, [x20, #0x10]\n  a05e94:      \tcmp\tw8, w9\n  a05e98:      \tb.le\t0xa05ea8 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x104>\n  a05e9c:      \tmov\tw8, #0x1                // =1\n  a05ea0:      \tstrb\tw8, [x20, #0x28]\n  a05ea4:      \tb\t0xa05eb0 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x10c>\n  a05ea8:      \tldrb\tw8, [x20, #0x28]\n  a05eac:      \tcbz\tw8, 0xa05de4 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x40>\n  a05eb0:      \tadrp\tx8, 0x1253000\n  a05eb4:      \tldr\tx8, [x8, #0x2a8]\n  a05eb8:      \tldarb\tw8, [x8]\n  a05ebc:      \ttbz\tw8, #0x0, 0xa05f40 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x19c>\n  a05ec0:      \tldp\tx2, x8, [x20, #0x38]\n  a05ec4:      \tadrp\tx0, 0x1253000\n  a05ec8:      \tldr\tw1, [x8, #0x4]\n  a05ecc:      \tldr\tx0, [x0, #0xf08]\n  a05ed0:      \tbl\t0x698ef0 <_ZN13ConfigManager11createSkillEiP10BattleCard@plt>\n  a05ed4:      \tcbz\tx0, 0xa05de4 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x40>\n  a05ed8:      \tadrp\tx1, 0x1256000\n  a05edc:      \tadrp\tx2, 0x1251000\n  a05ee0:      \tldr\tx1, [x1, #0xcc0]\n  a05ee4:      \tldr\tx2, [x2, #0xee8]\n  a05ee8:      \tmov\tx3, xzr\n  a05eec:      \tbl\t0x69b140 <__dynamic_cast@plt>\n  a05ef0:      \tcbz\tx0, 0xa05de4 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x40>\n  a05ef4:      \tmov\tx21, x0\n  a05ef8:      \tmov\tx0, x20\n  a05efc:      \tbl\t0x687310 <_ZN14PrototypeSkill19playSkillNameEffectEv@plt>\n  a05f00:      \tldr\tx8, [x20, #0x38]\n  a05f04:      \tldr\tx9, [x21]\n  a05f08:      \tmov\tw10, #0x4e1f            // =19999\n  a05f0c:      \tstr\tw10, [x21, #0x10]\n  a05f10:      \tstr\tx8, [x21, #0x38]\n  a05f14:      \tldr\tx8, [x9, #0x10]\n  a05f18:      \tmov\tx0, x21\n  a05f1c:      \tmov\tx1, x19\n  a05f20:      \tblr\tx8\n  a05f24:      \tldr\tx8, [x21]\n  a05f28:      \tldp\tx29, x30, [sp, #0x20]\n  a05f2c:      \tldp\tx20, x19, [sp, #0x10]\n  a05f30:      \tmov\tx0, x21\n  a05f34:      \tldr\tx1, [x8, #0x8]\n  a05f38:      \tldr\tx21, [sp], #0x30\n  a05f3c:      \tbr\tx1\n  a05f40:      \tadrp\tx0, 0x1253000\n  a05f44:      \tldr\tx0, [x0, #0x2a8]\n  a05f48:      \tbl\t0x691850 <__cxa_guard_acquire@plt>\n  a05f4c:      \tcbz\tw0, 0xa05ec0 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x11c>\n  a05f50:      \tadrp\tx0, 0x1253000\n  a05f54:      \tldr\tx0, [x0, #0xf08]\n  a05f58:      \tbl\t0x682230 <_ZN13ConfigManagerC1Ev@plt>\n  a05f5c:      \tadrp\tx0, 0x1253000\n  a05f60:      \tadrp\tx1, 0x1253000\n  a05f64:      \tldr\tx0, [x0, #0x8]\n  a05f68:      \tldr\tx1, [x1, #0xf08]\n  a05f6c:      \tadrp\tx2, 0x113e000 <z_errmsg+0x30>\n  a05f70:      \tadd\tx2, x2, #0x20\n  a05f74:      \tbl\t0x68fbf0 <__cxa_atexit@plt>\n  a05f78:      \tadrp\tx0, 0x1253000\n  a05f7c:      \tldr\tx0, [x0, #0x2a8]\n  a05f80:      \tbl\t0x698040 <__cxa_guard_release@plt>\n  a05f84:      \tb\t0xa05ec0 <PassiveSkillAfterNormalDamagedSkill::exec(BattleLogic*)+0x11c>\n  a05f88:      \tmov\tx19, x0\n  a05f8c:      \tadrp\tx0, 0x1253000\n  a05f90:      \tldr\tx0, [x0, #0x2a8]\n  a05f94:      \tbl\t0x68fcc0 <__cxa_guard_abort@plt>\n  a05f98:      \tmov\tx0, x19\n  a05f9c:      \tbl\t0x67c1f0 <_Unwind_Resume@plt>\n"
+    },
+    {
+      "symbol": "_ZN35PassiveSkillAfterNormalDamagedSkill9onTriggerEP10BattleCard",
+      "va": "0xa05fa0",
+      "size_bytes": 112,
+      "sha256": "e394ded65802fdbba23459b5c42c813aed9dea9aef82362c16a7e7d44d3bb98f",
+      "bytes_hex": "f657bda9f44f01a9fd7b02a9fd830091085040f9f30300aaf40301aa080200b4680249a975420291090540f90a0040f91f0015eb490500f9080540f90a0100f97f5200f9c0000054160440f919fff197df0215ebe00316aa81ffff54743200f9fd7b42a9f44f41a9f657c3a8c0035fd6",
+      "disassembly": "Disassembly of section .text:\n\n0000000000a05fa0 <PassiveSkillAfterNormalDamagedSkill::onTrigger(BattleCard*)>:\n  a05fa0:      \tstp\tx22, x21, [sp, #-0x30]!\n  a05fa4:      \tstp\tx20, x19, [sp, #0x10]\n  a05fa8:      \tstp\tx29, x30, [sp, #0x20]\n  a05fac:      \tadd\tx29, sp, #0x20\n  a05fb0:      \tldr\tx8, [x0, #0xa0]\n  a05fb4:      \tmov\tx19, x0\n  a05fb8:      \tmov\tx20, x1\n  a05fbc:      \tcbz\tx8, 0xa05ffc <PassiveSkillAfterNormalDamagedSkill::onTrigger(BattleCard*)+0x5c>\n  a05fc0:      \tldp\tx8, x0, [x19, #0x90]\n  a05fc4:      \tadd\tx21, x19, #0x90\n  a05fc8:      \tldr\tx9, [x8, #0x8]\n  a05fcc:      \tldr\tx10, [x0]\n  a05fd0:      \tcmp\tx0, x21\n  a05fd4:      \tstr\tx9, [x10, #0x8]\n  a05fd8:      \tldr\tx8, [x8, #0x8]\n  a05fdc:      \tstr\tx10, [x8]\n  a05fe0:      \tstr\txzr, [x19, #0xa0]\n  a05fe4:      \tb.eq\t0xa05ffc <PassiveSkillAfterNormalDamagedSkill::onTrigger(BattleCard*)+0x5c>\n  a05fe8:      \tldr\tx22, [x0, #0x8]\n  a05fec:      \tbl\t0x685c50 <_ZdlPv@plt>\n  a05ff0:      \tcmp\tx22, x21\n  a05ff4:      \tmov\tx0, x22\n  a05ff8:      \tb.ne\t0xa05fe8 <PassiveSkillAfterNormalDamagedSkill::onTrigger(BattleCard*)+0x48>\n  a05ffc:      \tstr\tx20, [x19, #0x60]\n  a06000:      \tldp\tx29, x30, [sp, #0x20]\n  a06004:      \tldp\tx20, x19, [sp, #0x10]\n  a06008:      \tldp\tx22, x21, [sp], #0x30\n  a0600c:      \tret\n"
+    },
+    {
+      "symbol": "_ZN20ActiveSkillNoPassive4execEP11BattleLogic",
+      "va": "0x9f0a6c",
+      "size_bytes": 684,
+      "sha256": "9cc0b9449bf8f34f3dd8b70c07f1d9e1b4d6f40f2fe1fe1743865b20cb4df93c",
+      "bytes_hex": "ff4302d1f72b00f9f65706a9f44f07a9fd7b08a9fd03029156d03bd5c81640f9a8831cf8081840f9c80c00b4031c40f9f30300aa630c00b4682644a9290108cb29fd42933f0d00f1c30b0054f40301aa600040f901894029e8030091de7cf297e80b40f9e80a00b4e00313aab68af29760080036e00313aa0b5af297084300b008bd41f9154300d008fddf08b50247f9c80a0036681a40f9880000b4085140b91f0100714c00005468078052691e40f9e83f00b908008012e82f00b9e91b00f9ff1300f9e8630091e0f30091e1c30091e2030091e3b30091e4830091ef86ff97a01240f9e00000b4e80f40f9e82300f9080040f9081940f9e103019100013fd6e00f40f9ff0f00f9800000b4080040f9080540f900013fd6f50740f9f7030091ff0215eba100005415000014b50640f9ff0215eb40020054a80a40f988ffffb4810c805222008052e00314aa0a8af297682240f9080140b91f00086b8cfeff54a00a40f9631e40f901018052220080522400805250a2f297edffff17e80b40f9080200b4e80340a9f3030091090540f90a0040f91f0013eb490500f9080540f90a0100f9ff0b00f9c0000054140440f90d54f2979f0213ebe00314aa81ffff54c81640f9a9835cf81f0109eb01030054fd7b48a9f44f47a9f65746a9f72b40f9ff430291c0035fd6004300b000bc41f9fd82f29700f5ff34bf1200f9004300b0001c43f9623a00d042800091e10315aadd7bf297004300b000bc41f9ee9cf297681a40f9c8f3ffb5a0ffff176269f297f30300aae00f40f9ff0f00f9200100b4080040f9080540f900013fd6e80b40f9c80000b51400001401000014f30300aae80b40f9080200b4e80340a9f4030091090540f90a0040f91f0014eb490500f9080540f90a0100f9ff0b00f9c0000054150440f9d453f297bf0214ebe00315aa81ffff54e00313aa372df297",
+      "disassembly": "Disassembly of section .text:\n\n00000000009f0a6c <ActiveSkillNoPassive::exec(BattleLogic*)>:\n  9f0a6c:      \tsub\tsp, sp, #0x90\n  9f0a70:      \tstr\tx23, [sp, #0x50]\n  9f0a74:      \tstp\tx22, x21, [sp, #0x60]\n  9f0a78:      \tstp\tx20, x19, [sp, #0x70]\n  9f0a7c:      \tstp\tx29, x30, [sp, #0x80]\n  9f0a80:      \tadd\tx29, sp, #0x80\n  9f0a84:      \tmrs\tx22, TPIDR_EL0\n  9f0a88:      \tldr\tx8, [x22, #0x28]\n  9f0a8c:      \tstur\tx8, [x29, #-0x38]\n  9f0a90:      \tldr\tx8, [x0, #0x30]\n  9f0a94:      \tcbz\tx8, 0x9f0c2c <ActiveSkillNoPassive::exec(BattleLogic*)+0x1c0>\n  9f0a98:      \tldr\tx3, [x0, #0x38]\n  9f0a9c:      \tmov\tx19, x0\n  9f0aa0:      \tcbz\tx3, 0x9f0c2c <ActiveSkillNoPassive::exec(BattleLogic*)+0x1c0>\n  9f0aa4:      \tldp\tx8, x9, [x19, #0x40]\n  9f0aa8:      \tsub\tx9, x9, x8\n  9f0aac:      \tasr\tx9, x9, #2\n  9f0ab0:      \tcmp\tx9, #0x3\n  9f0ab4:      \tb.lo\t0x9f0c2c <ActiveSkillNoPassive::exec(BattleLogic*)+0x1c0>\n  9f0ab8:      \tmov\tx20, x1\n  9f0abc:      \tldr\tx0, [x3]\n  9f0ac0:      \tldp\tw1, w2, [x8, #0x4]\n  9f0ac4:      \tmov\tx8, sp\n  9f0ac8:      \tbl\t0x68fe40 <_ZN12BattlePlayer27chooseOppositeOrRandomCardsEiiP10BattleCard@plt>\n  9f0acc:      \tldr\tx8, [sp, #0x10]\n  9f0ad0:      \tcbz\tx8, 0x9f0c2c <ActiveSkillNoPassive::exec(BattleLogic*)+0x1c0>\n  9f0ad4:      \tmov\tx0, x19\n  9f0ad8:      \tbl\t0x6935b0 <_ZN14PrototypeSkill19checkSkillConditionEv@plt>\n  9f0adc:      \ttbz\tw0, #0x0, 0x9f0be8 <ActiveSkillNoPassive::exec(BattleLogic*)+0x17c>\n  9f0ae0:      \tmov\tx0, x19\n  9f0ae4:      \tbl\t0x687310 <_ZN14PrototypeSkill19playSkillNameEffectEv@plt>\n  9f0ae8:      \tadrp\tx8, 0x1251000\n  9f0aec:      \tldr\tx8, [x8, #0x378]\n  9f0af0:      \tadrp\tx21, 0x1252000\n  9f0af4:      \tldarb\tw8, [x8]\n  9f0af8:      \tldr\tx21, [x21, #0xe00]\n  9f0afc:      \ttbz\tw8, #0x0, 0x9f0c54 <ActiveSkillNoPassive::exec(BattleLogic*)+0x1e8>\n  9f0b00:      \tldr\tx8, [x19, #0x30]\n  9f0b04:      \tcbz\tx8, 0x9f0b14 <ActiveSkillNoPassive::exec(BattleLogic*)+0xa8>\n  9f0b08:      \tldr\tw8, [x8, #0x50]\n  9f0b0c:      \tcmp\tw8, #0x0\n  9f0b10:      \tb.gt\t0x9f0b18 <ActiveSkillNoPassive::exec(BattleLogic*)+0xac>\n  9f0b14:      \tmov\tw8, #0x3b               // =59\n  9f0b18:      \tldr\tx9, [x19, #0x38]\n  9f0b1c:      \tstr\tw8, [sp, #0x3c]\n  9f0b20:      \tmov\tw8, #-0x1               // =-1\n  9f0b24:      \tstr\tw8, [sp, #0x2c]\n  9f0b28:      \tstr\tx9, [sp, #0x30]\n  9f0b2c:      \tstr\txzr, [sp, #0x20]\n  9f0b30:      \tadd\tx8, sp, #0x18\n  9f0b34:      \tadd\tx0, sp, #0x3c\n  9f0b38:      \tadd\tx1, sp, #0x30\n  9f0b3c:      \tmov\tx2, sp\n  9f0b40:      \tadd\tx3, sp, #0x2c\n  9f0b44:      \tadd\tx4, sp, #0x20\n  9f0b48:      \tbl\t0x9d2704 <CardAfflictionTaunt::~CardAfflictionTaunt()+0x4>\n  9f0b4c:      \tldr\tx0, [x21, #0x20]\n  9f0b50:      \tcbz\tx0, 0x9f0b6c <ActiveSkillNoPassive::exec(BattleLogic*)+0x100>\n  9f0b54:      \tldr\tx8, [sp, #0x18]\n  9f0b58:      \tstr\tx8, [sp, #0x40]\n  9f0b5c:      \tldr\tx8, [x0]\n  9f0b60:      \tldr\tx8, [x8, #0x30]\n  9f0b64:      \tadd\tx1, sp, #0x40\n  9f0b68:      \tblr\tx8\n  9f0b6c:      \tldr\tx0, [sp, #0x18]\n  9f0b70:      \tstr\txzr, [sp, #0x18]\n  9f0b74:      \tcbz\tx0, 0x9f0b84 <ActiveSkillNoPassive::exec(BattleLogic*)+0x118>\n  9f0b78:      \tldr\tx8, [x0]\n  9f0b7c:      \tldr\tx8, [x8, #0x8]\n  9f0b80:      \tblr\tx8\n  9f0b84:      \tldr\tx21, [sp, #0x8]\n  9f0b88:      \tmov\tx23, sp\n  9f0b8c:      \tcmp\tx23, x21\n  9f0b90:      \tb.ne\t0x9f0ba4 <ActiveSkillNoPassive::exec(BattleLogic*)+0x138>\n  9f0b94:      \tb\t0x9f0be8 <ActiveSkillNoPassive::exec(BattleLogic*)+0x17c>\n  9f0b98:      \tldr\tx21, [x21, #0x8]\n  9f0b9c:      \tcmp\tx23, x21\n  9f0ba0:      \tb.eq\t0x9f0be8 <ActiveSkillNoPassive::exec(BattleLogic*)+0x17c>\n  9f0ba4:      \tldr\tx8, [x21, #0x10]\n  9f0ba8:      \tcbz\tx8, 0x9f0b98 <ActiveSkillNoPassive::exec(BattleLogic*)+0x12c>\n  9f0bac:      \tmov\tw1, #0x64               // =100\n  9f0bb0:      \tmov\tw2, #0x1                // =1\n  9f0bb4:      \tmov\tx0, x20\n  9f0bb8:      \tbl\t0x6933e0 <_ZN11BattleLogic14getRandomValueEii@plt>\n  9f0bbc:      \tldr\tx8, [x19, #0x40]\n  9f0bc0:      \tldr\tw8, [x8]\n  9f0bc4:      \tcmp\tw0, w8\n  9f0bc8:      \tb.gt\t0x9f0b98 <ActiveSkillNoPassive::exec(BattleLogic*)+0x12c>\n  9f0bcc:      \tldr\tx0, [x21, #0x10]\n  9f0bd0:      \tldr\tx3, [x19, #0x38]\n  9f0bd4:      \tmov\tw1, #0x8                // =8\n  9f0bd8:      \tmov\tw2, #0x1                // =1\n  9f0bdc:      \tmov\tw4, #0x1                // =1\n  9f0be0:      \tbl\t0x699520 <_ZN10BattleCard22beginReceiveAfflictionEiiPS_b@plt>\n  9f0be4:      \tb\t0x9f0b98 <ActiveSkillNoPassive::exec(BattleLogic*)+0x12c>\n  9f0be8:      \tldr\tx8, [sp, #0x10]\n  9f0bec:      \tcbz\tx8, 0x9f0c2c <ActiveSkillNoPassive::exec(BattleLogic*)+0x1c0>\n  9f0bf0:      \tldp\tx8, x0, [sp]\n  9f0bf4:      \tmov\tx19, sp\n  9f0bf8:      \tldr\tx9, [x8, #0x8]\n  9f0bfc:      \tldr\tx10, [x0]\n  9f0c00:      \tcmp\tx0, x19\n  9f0c04:      \tstr\tx9, [x10, #0x8]\n  9f0c08:      \tldr\tx8, [x8, #0x8]\n  9f0c0c:      \tstr\tx10, [x8]\n  9f0c10:      \tstr\txzr, [sp, #0x10]\n  9f0c14:      \tb.eq\t0x9f0c2c <ActiveSkillNoPassive::exec(BattleLogic*)+0x1c0>\n  9f0c18:      \tldr\tx20, [x0, #0x8]\n  9f0c1c:      \tbl\t0x685c50 <_ZdlPv@plt>\n  9f0c20:      \tcmp\tx20, x19\n  9f0c24:      \tmov\tx0, x20\n  9f0c28:      \tb.ne\t0x9f0c18 <ActiveSkillNoPassive::exec(BattleLogic*)+0x1ac>\n  9f0c2c:      \tldr\tx8, [x22, #0x28]\n  9f0c30:      \tldur\tx9, [x29, #-0x38]\n  9f0c34:      \tcmp\tx8, x9\n  9f0c38:      \tb.ne\t0x9f0c98 <ActiveSkillNoPassive::exec(BattleLogic*)+0x22c>\n  9f0c3c:      \tldp\tx29, x30, [sp, #0x80]\n  9f0c40:      \tldp\tx20, x19, [sp, #0x70]\n  9f0c44:      \tldp\tx22, x21, [sp, #0x60]\n  9f0c48:      \tldr\tx23, [sp, #0x50]\n  9f0c4c:      \tadd\tsp, sp, #0x90\n  9f0c50:      \tret\n  9f0c54:      \tadrp\tx0, 0x1251000\n  9f0c58:      \tldr\tx0, [x0, #0x378]\n  9f0c5c:      \tbl\t0x691850 <__cxa_guard_acquire@plt>\n  9f0c60:      \tcbz\tw0, 0x9f0b00 <ActiveSkillNoPassive::exec(BattleLogic*)+0x94>\n  9f0c64:      \tstr\txzr, [x21, #0x20]\n  9f0c68:      \tadrp\tx0, 0x1251000\n  9f0c6c:      \tldr\tx0, [x0, #0x638]\n  9f0c70:      \tadrp\tx2, 0x113e000 <z_errmsg+0x30>\n  9f0c74:      \tadd\tx2, x2, #0x20\n  9f0c78:      \tmov\tx1, x21\n  9f0c7c:      \tbl\t0x68fbf0 <__cxa_atexit@plt>\n  9f0c80:      \tadrp\tx0, 0x1251000\n  9f0c84:      \tldr\tx0, [x0, #0x378]\n  9f0c88:      \tbl\t0x698040 <__cxa_guard_release@plt>\n  9f0c8c:      \tldr\tx8, [x19, #0x30]\n  9f0c90:      \tcbnz\tx8, 0x9f0b08 <ActiveSkillNoPassive::exec(BattleLogic*)+0x9c>\n  9f0c94:      \tb\t0x9f0b14 <ActiveSkillNoPassive::exec(BattleLogic*)+0xa8>\n  9f0c98:      \tbl\t0x68b220 <__stack_chk_fail@plt>\n  9f0c9c:      \tmov\tx19, x0\n  9f0ca0:      \tldr\tx0, [sp, #0x18]\n  9f0ca4:      \tstr\txzr, [sp, #0x18]\n  9f0ca8:      \tcbz\tx0, 0x9f0ccc <ActiveSkillNoPassive::exec(BattleLogic*)+0x260>\n  9f0cac:      \tldr\tx8, [x0]\n  9f0cb0:      \tldr\tx8, [x8, #0x8]\n  9f0cb4:      \tblr\tx8\n  9f0cb8:      \tldr\tx8, [sp, #0x10]\n  9f0cbc:      \tcbnz\tx8, 0x9f0cd4 <ActiveSkillNoPassive::exec(BattleLogic*)+0x268>\n  9f0cc0:      \tb\t0x9f0d10 <ActiveSkillNoPassive::exec(BattleLogic*)+0x2a4>\n  9f0cc4:      \tb\t0x9f0cc8 <ActiveSkillNoPassive::exec(BattleLogic*)+0x25c>\n  9f0cc8:      \tmov\tx19, x0\n  9f0ccc:      \tldr\tx8, [sp, #0x10]\n  9f0cd0:      \tcbz\tx8, 0x9f0d10 <ActiveSkillNoPassive::exec(BattleLogic*)+0x2a4>\n  9f0cd4:      \tldp\tx8, x0, [sp]\n  9f0cd8:      \tmov\tx20, sp\n  9f0cdc:      \tldr\tx9, [x8, #0x8]\n  9f0ce0:      \tldr\tx10, [x0]\n  9f0ce4:      \tcmp\tx0, x20\n  9f0ce8:      \tstr\tx9, [x10, #0x8]\n  9f0cec:      \tldr\tx8, [x8, #0x8]\n  9f0cf0:      \tstr\tx10, [x8]\n  9f0cf4:      \tstr\txzr, [sp, #0x10]\n  9f0cf8:      \tb.eq\t0x9f0d10 <ActiveSkillNoPassive::exec(BattleLogic*)+0x2a4>\n  9f0cfc:      \tldr\tx21, [x0, #0x8]\n  9f0d00:      \tbl\t0x685c50 <_ZdlPv@plt>\n  9f0d04:      \tcmp\tx21, x20\n  9f0d08:      \tmov\tx0, x21\n  9f0d0c:      \tb.ne\t0x9f0cfc <ActiveSkillNoPassive::exec(BattleLogic*)+0x290>\n  9f0d10:      \tmov\tx0, x19\n  9f0d14:      \tbl\t0x67c1f0 <_Unwind_Resume@plt>\n"
+    },
+    {
+      "symbol": "_ZN10BattleCard22beginReceiveAfflictionEiiPS_b",
+      "va": "0x9de9e0",
+      "size_bytes": 640,
+      "sha256": "38f96df1d878b462556681aaa9b3808d6db3ee786d436eb77ddae4f66469eb68",
+      "bytes_hex": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd43019119684da9f603042af303022af40300aa3f031aebf503012a600c005488ce358bf70303aa1c210491380340f9180400b535000014000380521bc301919a91f297151000b91b0400f9083b40f9080000f9000500f9084340f9003b00f90003805208050091084300f98f91f297131000b91b0400f9083b40f9080000f9000500f9084340f909234239003b00f908050091084300f9a9030034392300915f0319eb400d0054380340f9f80200b4880240f9e10318aae20317aa00b140f9aebbf297b6fb073708234239480000341f230239085340f9880200b4004b40f9080500d1092840a92a0500f90a0440f9490100f9085300f9589cf297bf1e0071810100540e000014160100360200801203008012e00314aae1031faae4031f2a6ebaf297c0fb0736bf1e007180000054889640b91f09007121fbff54881e40b91f0500710b010054bf220071c8000054280080520821d51a092780521f01096ae1f9ff54bf3e0071a8f9ff54880340f9080100b4bf0a007120f9ff54090940b93f01136bcaf8ff54130900b9c4ffff17e003152ae103132ae20314aa238df297800300f9beffff17160100360200801203008012e00314aae1031faae4031f2a46baf29740040036bf1e007180000054889640b91f090071a1030054881e40b91f0500710b010054bf220071c8000054280080520821d51a092780521f01096a61020054bf3e00712802005489ce358b288540f9080100b4bf0a007180010054090940b93f01136b2a010054130900b907000014e003152ae103132ae20314aa36210491f98cf297c00200f9fd7b45a9f44f44a9f65743a9f85f42a9fa6741a9fc6fc6a8c0035fd6",
+      "disassembly": "Disassembly of section .text:\n\n00000000009de9e0 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)>:\n  9de9e0:      \tstp\tx28, x27, [sp, #-0x60]!\n  9de9e4:      \tstp\tx26, x25, [sp, #0x10]\n  9de9e8:      \tstp\tx24, x23, [sp, #0x20]\n  9de9ec:      \tstp\tx22, x21, [sp, #0x30]\n  9de9f0:      \tstp\tx20, x19, [sp, #0x40]\n  9de9f4:      \tstp\tx29, x30, [sp, #0x50]\n  9de9f8:      \tadd\tx29, sp, #0x50\n  9de9fc:      \tldp\tx25, x26, [x0, #0xd0]\n  9dea00:      \tmov\tw22, w4\n  9dea04:      \tmov\tw19, w2\n  9dea08:      \tmov\tx20, x0\n  9dea0c:      \tcmp\tx25, x26\n  9dea10:      \tmov\tw21, w1\n  9dea14:      \tb.eq\t0x9deba0 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x1c0>\n  9dea18:      \tadd\tx8, x20, w21, sxtw #3\n  9dea1c:      \tmov\tx23, x3\n  9dea20:      \tadd\tx28, x8, #0x108\n  9dea24:      \tldr\tx24, [x25]\n  9dea28:      \tcbnz\tx24, 0x9deaa8 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0xc8>\n  9dea2c:      \tb\t0x9deb00 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x120>\n  9dea30:      \tmov\tw0, #0x18               // =24\n  9dea34:      \tadd\tx27, x24, #0x70\n  9dea38:      \tbl\t0x6830a0 <_Znwm@plt>\n  9dea3c:      \tstr\tw21, [x0, #0x10]\n  9dea40:      \tstr\tx27, [x0, #0x8]\n  9dea44:      \tldr\tx8, [x24, #0x70]\n  9dea48:      \tstr\tx8, [x0]\n  9dea4c:      \tstr\tx0, [x8, #0x8]\n  9dea50:      \tldr\tx8, [x24, #0x80]\n  9dea54:      \tstr\tx0, [x24, #0x70]\n  9dea58:      \tmov\tw0, #0x18               // =24\n  9dea5c:      \tadd\tx8, x8, #0x1\n  9dea60:      \tstr\tx8, [x24, #0x80]\n  9dea64:      \tbl\t0x6830a0 <_Znwm@plt>\n  9dea68:      \tstr\tw19, [x0, #0x10]\n  9dea6c:      \tstr\tx27, [x0, #0x8]\n  9dea70:      \tldr\tx8, [x24, #0x70]\n  9dea74:      \tstr\tx8, [x0]\n  9dea78:      \tstr\tx0, [x8, #0x8]\n  9dea7c:      \tldr\tx8, [x24, #0x80]\n  9dea80:      \tldrb\tw9, [x24, #0x88]\n  9dea84:      \tstr\tx0, [x24, #0x70]\n  9dea88:      \tadd\tx8, x8, #0x1\n  9dea8c:      \tstr\tx8, [x24, #0x80]\n  9dea90:      \tcbz\tw9, 0x9deb04 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x124>\n  9dea94:      \tadd\tx25, x25, #0x8\n  9dea98:      \tcmp\tx26, x25\n  9dea9c:      \tb.eq\t0x9dec44 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x264>\n  9deaa0:      \tldr\tx24, [x25]\n  9deaa4:      \tcbz\tx24, 0x9deb00 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x120>\n  9deaa8:      \tldr\tx8, [x20]\n  9deaac:      \tmov\tx1, x24\n  9deab0:      \tmov\tx2, x23\n  9deab4:      \tldr\tx0, [x8, #0x160]\n  9deab8:      \tbl\t0x68d970 <_ZN11BattleLogic19triggerPassiveSkillEP12PassiveSkillP10BattleCard@plt>\n  9deabc:      \ttbnz\tw22, #0x0, 0x9dea30 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x50>\n  9deac0:      \tldrb\tw8, [x24, #0x88]\n  9deac4:      \tcbz\tw8, 0x9deacc <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0xec>\n  9deac8:      \tstrb\twzr, [x24, #0x88]\n  9deacc:      \tldr\tx8, [x24, #0xa0]\n  9dead0:      \tcbz\tx8, 0x9deb20 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x140>\n  9dead4:      \tldr\tx0, [x24, #0x90]\n  9dead8:      \tsub\tx8, x8, #0x1\n  9deadc:      \tldp\tx9, x10, [x0]\n  9deae0:      \tstr\tx10, [x9, #0x8]\n  9deae4:      \tldr\tx10, [x0, #0x8]\n  9deae8:      \tstr\tx9, [x10]\n  9deaec:      \tstr\tx8, [x24, #0xa0]\n  9deaf0:      \tbl\t0x685c50 <_ZdlPv@plt>\n  9deaf4:      \tcmp\tw21, #0x7\n  9deaf8:      \tb.ne\t0x9deb28 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x148>\n  9deafc:      \tb\t0x9deb34 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x154>\n  9deb00:      \ttbz\tw22, #0x0, 0x9deb20 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x140>\n  9deb04:      \tmov\tw2, #-0x1               // =-1\n  9deb08:      \tmov\tw3, #-0x1               // =-1\n  9deb0c:      \tmov\tx0, x20\n  9deb10:      \tmov\tx1, xzr\n  9deb14:      \tmov\tw4, wzr\n  9deb18:      \tbl\t0x68d4d0 <_ZN10BattleCard15checkCanBeMagicEPS_iib@plt>\n  9deb1c:      \ttbz\tw0, #0x0, 0x9dea94 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0xb4>\n  9deb20:      \tcmp\tw21, #0x7\n  9deb24:      \tb.eq\t0x9deb34 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x154>\n  9deb28:      \tldr\tw8, [x20, #0x94]\n  9deb2c:      \tcmp\tw8, #0x2\n  9deb30:      \tb.ne\t0x9dea94 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0xb4>\n  9deb34:      \tldr\tw8, [x20, #0x1c]\n  9deb38:      \tcmp\tw8, #0x1\n  9deb3c:      \tb.lt\t0x9deb5c <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x17c>\n  9deb40:      \tcmp\tw21, #0x8\n  9deb44:      \tb.hi\t0x9deb5c <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x17c>\n  9deb48:      \tmov\tw8, #0x1                // =1\n  9deb4c:      \tlsl\tw8, w8, w21\n  9deb50:      \tmov\tw9, #0x138              // =312\n  9deb54:      \ttst\tw8, w9\n  9deb58:      \tb.ne\t0x9dea94 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0xb4>\n  9deb5c:      \tcmp\tw21, #0xf\n  9deb60:      \tb.hi\t0x9dea94 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0xb4>\n  9deb64:      \tldr\tx8, [x28]\n  9deb68:      \tcbz\tx8, 0x9deb88 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x1a8>\n  9deb6c:      \tcmp\tw21, #0x2\n  9deb70:      \tb.eq\t0x9dea94 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0xb4>\n  9deb74:      \tldr\tw9, [x8, #0x8]\n  9deb78:      \tcmp\tw9, w19\n  9deb7c:      \tb.ge\t0x9dea94 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0xb4>\n  9deb80:      \tstr\tw19, [x8, #0x8]\n  9deb84:      \tb\t0x9dea94 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0xb4>\n  9deb88:      \tmov\tw0, w21\n  9deb8c:      \tmov\tw1, w19\n  9deb90:      \tmov\tx2, x20\n  9deb94:      \tbl\t0x682020 <_ZN14CardAffliction16createAfflictionEiiP10BattleCard@plt>\n  9deb98:      \tstr\tx0, [x28]\n  9deb9c:      \tb\t0x9dea94 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0xb4>\n  9deba0:      \ttbz\tw22, #0x0, 0x9debc0 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x1e0>\n  9deba4:      \tmov\tw2, #-0x1               // =-1\n  9deba8:      \tmov\tw3, #-0x1               // =-1\n  9debac:      \tmov\tx0, x20\n  9debb0:      \tmov\tx1, xzr\n  9debb4:      \tmov\tw4, wzr\n  9debb8:      \tbl\t0x68d4d0 <_ZN10BattleCard15checkCanBeMagicEPS_iib@plt>\n  9debbc:      \ttbz\tw0, #0x0, 0x9dec44 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x264>\n  9debc0:      \tcmp\tw21, #0x7\n  9debc4:      \tb.eq\t0x9debd4 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x1f4>\n  9debc8:      \tldr\tw8, [x20, #0x94]\n  9debcc:      \tcmp\tw8, #0x2\n  9debd0:      \tb.ne\t0x9dec44 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x264>\n  9debd4:      \tldr\tw8, [x20, #0x1c]\n  9debd8:      \tcmp\tw8, #0x1\n  9debdc:      \tb.lt\t0x9debfc <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x21c>\n  9debe0:      \tcmp\tw21, #0x8\n  9debe4:      \tb.hi\t0x9debfc <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x21c>\n  9debe8:      \tmov\tw8, #0x1                // =1\n  9debec:      \tlsl\tw8, w8, w21\n  9debf0:      \tmov\tw9, #0x138              // =312\n  9debf4:      \ttst\tw8, w9\n  9debf8:      \tb.ne\t0x9dec44 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x264>\n  9debfc:      \tcmp\tw21, #0xf\n  9dec00:      \tb.hi\t0x9dec44 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x264>\n  9dec04:      \tadd\tx9, x20, w21, sxtw #3\n  9dec08:      \tldr\tx8, [x9, #0x108]\n  9dec0c:      \tcbz\tx8, 0x9dec2c <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x24c>\n  9dec10:      \tcmp\tw21, #0x2\n  9dec14:      \tb.eq\t0x9dec44 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x264>\n  9dec18:      \tldr\tw9, [x8, #0x8]\n  9dec1c:      \tcmp\tw9, w19\n  9dec20:      \tb.ge\t0x9dec44 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x264>\n  9dec24:      \tstr\tw19, [x8, #0x8]\n  9dec28:      \tb\t0x9dec44 <BattleCard::beginReceiveAffliction(int, int, BattleCard*, bool)+0x264>\n  9dec2c:      \tmov\tw0, w21\n  9dec30:      \tmov\tw1, w19\n  9dec34:      \tmov\tx2, x20\n  9dec38:      \tadd\tx22, x9, #0x108\n  9dec3c:      \tbl\t0x682020 <_ZN14CardAffliction16createAfflictionEiiP10BattleCard@plt>\n  9dec40:      \tstr\tx0, [x22]\n  9dec44:      \tldp\tx29, x30, [sp, #0x50]\n  9dec48:      \tldp\tx20, x19, [sp, #0x40]\n  9dec4c:      \tldp\tx22, x21, [sp, #0x30]\n  9dec50:      \tldp\tx24, x23, [sp, #0x20]\n  9dec54:      \tldp\tx26, x25, [sp, #0x10]\n  9dec58:      \tldp\tx28, x27, [sp], #0x60\n  9dec5c:      \tret\n"
+    }
+  ],
+  "selected_card_rows": [
+    {
+      "id": 8,
+      "stars": 5,
+      "attributes": {
+        "ID": "8",
+        "picID": "",
+        "SpineId": "",
+        "Name": "司马懿",
+        "shili": "0",
+        "Prefession": "1",
+        "Female": "",
+        "Rare": "4",
+        "maxstar": "5",
+        "AT": "153",
+        "HP": "525",
+        "APL": "3",
+        "HPL": "25",
+        "Pre": "1",
+        "cost": "19",
+        "exp": "50000",
+        "growexp": "1",
+        "gold": "25000",
+        "type": "0",
+        "desc": "曹土豪的大管家，命格奇硬，辅佐了曹家四代。爱好养生，信奉格言“报仇的最好方法就是要比敌人活得久”。"
+      },
+      "skills_xml": "<Skills_5>\n      <Skill ID=\"115\" />\n      <Skill ID=\"110\" />\n      <Skill ID=\"120\" />\n    </Skills_5>\n  "
+    },
+    {
+      "id": 12,
+      "stars": 5,
+      "attributes": {
+        "ID": "12",
+        "picID": "",
+        "SpineId": "",
+        "Name": "张飞",
+        "shili": "1",
+        "Prefession": "2",
+        "Female": "",
+        "Rare": "4",
+        "maxstar": "5",
+        "AT": "242",
+        "HP": "1103",
+        "APL": "12",
+        "HPL": "83",
+        "Pre": "4",
+        "cost": "18",
+        "exp": "50000",
+        "growexp": "1",
+        "gold": "25000",
+        "type": "0",
+        "desc": "“五虎”痞子团伙成员，屠夫世家出身，能用拳头解决的事绝不用口舌，多次在谈判桌上跳起来殴打对方使者。"
+      },
+      "skills_xml": "<Skills_5>\n      <Skill ID=\"2943\" />\n      <Skill ID=\"2948\" />\n      <Skill ID=\"165\" />\n      <Skill ID=\"170\" />\n      <Skill ID=\"1670\" />\n    </Skills_5>\n  "
+    },
+    {
+      "id": 16,
+      "stars": 5,
+      "attributes": {
+        "ID": "16",
+        "picID": "",
+        "SpineId": "",
+        "Name": "庞统",
+        "shili": "1",
+        "Prefession": "2",
+        "Female": "",
+        "Rare": "4",
+        "maxstar": "5",
+        "AT": "155",
+        "HP": "665",
+        "APL": "5",
+        "HPL": "65",
+        "Pre": "3",
+        "cost": "24",
+        "exp": "50000",
+        "growexp": "1",
+        "gold": "25000",
+        "type": "0",
+        "desc": "原大学城摆摊的算命先生，精通阴阳之术，经常以看事业线为由骚扰女学生，被举报后无奈跟随了草鞋刘当顾问"
+      },
+      "skills_xml": "<Skills_5>\n      <Skill ID=\"960\" />\n      <Skill ID=\"965\" />\n      <Skill ID=\"970\" />\n      <Skill ID=\"1695\" />\n    </Skills_5>\n  "
+    },
+    {
+      "id": 20,
+      "stars": 5,
+      "attributes": {
+        "ID": "20",
+        "picID": "",
+        "SpineId": "",
+        "Name": "太史慈",
+        "shili": "2",
+        "Prefession": "2",
+        "Female": "",
+        "Rare": "4",
+        "maxstar": "5",
+        "AT": "225",
+        "HP": "1040",
+        "APL": "14",
+        "HPL": "90",
+        "Pre": "3",
+        "cost": "18",
+        "exp": "50000",
+        "growexp": "1",
+        "gold": "25000",
+        "type": "0",
+        "desc": "热血猛男，为抵御家里茅房被孙策强拆，与其发生了基情四射的肉搏战，结果不分胜负反而互相欣赏成为挚友。"
+      },
+      "skills_xml": "<Skills_5>\n      <Skill ID=\"35\" />\n      <Skill ID=\"276\" />\n      <Skill ID=\"271\" />\n      <Skill ID=\"1720\" />\n      <Skill ID=\"1932\" />\n    </Skills_5>\n  "
+    },
+    {
+      "id": 26,
+      "stars": 5,
+      "attributes": {
+        "ID": "26",
+        "picID": "",
+        "SpineId": "",
+        "Name": "华佗",
+        "shili": "3",
+        "Prefession": "2",
+        "Female": "",
+        "Rare": "4",
+        "maxstar": "5",
+        "AT": "155",
+        "HP": "860",
+        "APL": "5",
+        "HPL": "60",
+        "Pre": "3",
+        "cost": "17",
+        "exp": "50000",
+        "growexp": "1",
+        "gold": "25000",
+        "type": "0",
+        "desc": "东汉大学校医，医术高超尤其擅长刀伤和跌打内伤，为多位大佬诊治过，所以在黑白两道都有很高的名望。"
+      },
+      "skills_xml": "<Skills_5>\n      <Skill ID=\"346\" />\n      <Skill ID=\"351\" />\n      <Skill ID=\"356\" />\n    </Skills_5>\n  "
+    },
+    {
+      "id": 35,
+      "stars": 5,
+      "attributes": {
+        "ID": "35",
+        "picID": "",
+        "SpineId": "",
+        "Name": "甄姬",
+        "shili": "0",
+        "Prefession": "2",
+        "Female": "1",
+        "Rare": "4",
+        "maxstar": "5",
+        "AT": "245",
+        "HP": "1085",
+        "APL": "9",
+        "HPL": "85",
+        "Pre": "2",
+        "cost": "18",
+        "exp": "50000",
+        "growexp": "1",
+        "gold": "25000",
+        "type": "0",
+        "desc": "首届“三国小姐”选美活动冠军，影视歌三栖当红明星，拥有令男人发狂的魅力，后嫁入豪门曹家让无数男粉心碎"
+      },
+      "skills_xml": "<Skills_5>\n      <Skill ID=\"1118\" />\n      <Skill ID=\"1113\" />\n      <Skill ID=\"1108\" />\n    </Skills_5>\n  "
+    },
+    {
+      "id": 49,
+      "stars": 5,
+      "attributes": {
+        "ID": "49",
+        "picID": "",
+        "SpineId": "",
+        "Name": "贾诩",
+        "shili": "0",
+        "Prefession": "1",
+        "Female": "",
+        "Rare": "4",
+        "maxstar": "5",
+        "AT": "160",
+        "HP": "650",
+        "APL": "5",
+        "HPL": "50",
+        "Pre": "2",
+        "cost": "20",
+        "exp": "50000",
+        "growexp": "1",
+        "gold": "25000",
+        "type": "0",
+        "desc": "原在京城经营害虫防治公司，为垄断城内灭鼠行业多次使用老鼠药毒翻竞争对手，从而获得外号“毒士”"
+      },
+      "skills_xml": "<Skills_5>\n      <Skill ID=\"1621\" />\n      <Skill ID=\"1626\" />\n      <Skill ID=\"1631\" />\n    </Skills_5>\n  "
+    },
+    {
+      "id": 64,
+      "stars": 3,
+      "attributes": {
+        "ID": "64",
+        "picID": "",
+        "SpineId": "",
+        "Name": "左慈",
+        "shili": "0",
+        "Prefession": "2",
+        "Female": "",
+        "Rare": "4",
+        "maxstar": "5",
+        "AT": "258",
+        "HP": "585",
+        "APL": "18",
+        "HPL": "35",
+        "Pre": "2",
+        "cost": "20",
+        "exp": "50000",
+        "growexp": "1",
+        "gold": "25000",
+        "type": "0",
+        "desc": "三大传奇魔术师之一，精通各种幻术和逃脱术，多次以神乎其技的魔术戏耍各方老大，长期位于黑道悬赏前列。"
+      },
+      "skills_xml": "<Skills_3>\n      <Skill ID=\"2868\" />\n      <Skill ID=\"2869\" />\n      <Skill ID=\"3221\" />\n      <Skill ID=\"6034\" />\n      <Skill ID=\"2872\" />\n      <Skill ID=\"2877\" />\n      <Skill ID=\"2882\" />\n    </Skills_3>\n    "
+    },
+    {
+      "id": 69,
+      "stars": 5,
+      "attributes": {
+        "ID": "69",
+        "picID": "",
+        "SpineId": "",
+        "Name": "于吉",
+        "shili": "2",
+        "Prefession": "2",
+        "Female": "",
+        "Rare": "4",
+        "maxstar": "5",
+        "AT": "30",
+        "HP": "999",
+        "APL": "1",
+        "HPL": "99",
+        "Pre": "2",
+        "cost": "20",
+        "exp": "50000",
+        "growexp": "1",
+        "gold": "25000",
+        "type": "0",
+        "desc": "三大传奇魔术师之一，精通各种人体和读心魔术，撰写了多部中医养生秘方圈钱，东吴二代目孙策深受其骗。"
+      },
+      "skills_xml": "<Skills_5>\n      <Skill ID=\"2368\" />\n      <Skill ID=\"2373\" />\n      <Skill ID=\"2378\" />\n      <Skill ID=\"2383\" />\n      <Skill ID=\"2384\" />\n      <Skill ID=\"2386\" />\n    </Skills_5>\n  "
+    },
+    {
+      "id": 73,
+      "stars": 5,
+      "attributes": {
+        "ID": "73",
+        "picID": "",
+        "SpineId": "",
+        "Name": "李儒",
+        "shili": "3",
+        "Prefession": "2",
+        "Female": "",
+        "Rare": "4",
+        "maxstar": "5",
+        "AT": "189",
+        "HP": "908",
+        "APL": "9",
+        "HPL": "68",
+        "Pre": "2",
+        "cost": "19",
+        "exp": "50000",
+        "growexp": "1",
+        "gold": "25000",
+        "type": "0",
+        "desc": "董卓女婿，靠岳父关系大肆倒卖假酒赚钱，喝倒了不少爱酒人士，与卖老鼠药的贾诩并称“京城双毒”。"
+      },
+      "skills_xml": "<Skills_5>\n      <Skill ID=\"2574\" />\n      <Skill ID=\"2579\" />\n      <Skill ID=\"2584\" />\n      <Skill ID=\"2589\" />\n    </Skills_5>\n  "
+    },
+    {
+      "id": 549,
+      "stars": 5,
+      "attributes": {
+        "ID": "549",
+        "picID": "",
+        "SpineId": "",
+        "Name": "魔*周瑜",
+        "shili": "2",
+        "Prefession": "1",
+        "Female": "",
+        "Rare": "5",
+        "maxstar": "5",
+        "AT": "800",
+        "HP": "500000000",
+        "APL": "0",
+        "HPL": "0",
+        "Pre": "6",
+        "cost": "30",
+        "exp": "0",
+        "growexp": "2",
+        "gold": "0",
+        "type": "3",
+        "desc": "周瑜化身的魔王（拥有极强法术范围伤害，建议优先击杀小乔）"
+      },
+      "skills_xml": "<Skills_5>\n      <Skill ID=\"1538\" />\n      <Skill ID=\"1539\" />\n      <Skill ID=\"1009\" />\n      <Skill ID=\"1002\" />\n      <Skill ID=\"1003\" />\n      <Skill ID=\"8001\" />\n    </Skills_5>\n  "
+    },
+    {
+      "id": 598,
+      "stars": 5,
+      "attributes": {
+        "ID": "598",
+        "picID": "598",
+        "SpineId": "",
+        "Name": "魔*孙坚",
+        "shili": "2",
+        "Prefession": "2",
+        "Female": "",
+        "Rare": "4",
+        "maxstar": "5",
+        "AT": "600",
+        "HP": "500000000",
+        "APL": "0",
+        "HPL": "0",
+        "Pre": "5",
+        "cost": "30",
+        "exp": "0",
+        "growexp": "2",
+        "gold": "0",
+        "type": "3",
+        "desc": "孙坚化身的魔王（会嘲讽技能）"
+      },
+      "skills_xml": "<Skills_5>\n      <Skill ID=\"6020\" />\n      <Skill ID=\"7067\" />\n      <Skill ID=\"7069\" />\n      <Skill ID=\"7070\" />\n      <Skill ID=\"7071\" />\n      <Skill ID=\"7072\" />\n      <Skill ID=\"7026\" />\n      <Skill ID=\"6712\" />\n      <Skill ID=\"1003\" />\n      <Skill ID=\"8001\" />\n    </Skills_5>\n  "
+    },
+    {
+      "id": 691,
+      "stars": 5,
+      "attributes": {
+        "ID": "691",
+        "picID": "44",
+        "SpineId": "",
+        "Name": "徐盛",
+        "shili": "2",
+        "Prefession": "2",
+        "Female": "",
+        "Rare": "4",
+        "maxstar": "5",
+        "AT": "750",
+        "HP": "150000",
+        "APL": "0",
+        "HPL": "0",
+        "Pre": "5",
+        "cost": "21",
+        "exp": "0",
+        "growexp": "1",
+        "gold": "0",
+        "type": "3",
+        "desc": "原东吴大学校队前锋球员，及其擅长龟缩防守和下黑脚，职业终身未进一球，开创了“防守型前锋”这一称号。"
+      },
+      "skills_xml": "<Skills_5>\n      <Skill ID=\"2533\" />\n      <Skill ID=\"2534\" />\n      <Skill ID=\"2535\" />\n      <Skill ID=\"1075\" />\n    </Skills_5>\n  "
+    }
+  ],
+  "selected_skill_rows": {
+    "35": "<Skill ID=\"35\" Name=\"灭蜀5\" Description=\"[ {cg color='108233255'}被动{/cg} ]攻击{cg color='253237012'}蜀国{/cg}敌人时获得{cg color='253237012'}2500{/cg}点攻击加成，并减免{cg color='253237012'}60%{/cg}来自{cg color='253237012'}蜀国{/cg}敌人的物理伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"灭蜀\" Prototype=\"42\">\n    <param1 Value=\"2500\" />\n    <param2 Value=\"1\" />\n    <param3 Value=\"0\" />\n  </Skill>\n  ",
+    "110": "<Skill ID=\"110\" Name=\"鬼刺5\" Description=\"[ {cg color='073213012'}主动{/cg} ]消耗自身{cg color='253237012'}25%{/cg}当前生命，对2个敌人造成{cg color='253237012'}70%{/cg}消耗值法术伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"67\" EffectA=\"\" NE=\"鬼刺\" Prototype=\"15\">\n    <param1 Value=\"70\" />\n    <param2 Value=\"25\" />\n    <param3 Value=\"1\" />\n    <param4 Value=\"2\" />\n    <param5 Value=\"1\" />\n    <param6 Value=\"99999\" />\n  </Skill>\n  ",
+    "115": "<Skill ID=\"115\" Name=\"改命5\" Description=\"[ {cg color='073213012'}主动{/cg} ]每回合自身增加生命上限={cg color='253237012'}500*卡组魏国卡牌数量{/cg}点\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"改命\" Prototype=\"79\">\n    <param1 Value=\"500\" />\n    <param2 Value=\"0\" />\n    <param3 Value=\"1\" />\n    <param4 Value=\"1\" />\n    <param5 Value=\"1\" />\n    <param6 Value=\"0\" />\n  </Skill>\n  ",
+    "120": "<Skill ID=\"120\" Name=\"影爆5\" Description=\"[ {cg color='073213012'}主动{/cg} ]司马懿专属技，标记全体敌人，下回合爆炸对目标及相邻武将造成{cg color='253237012'}500{/cg}点法术伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"影爆\" Prototype=\"74\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"500\" />\n    <param3 Value=\"5\" />\n    <param4 Value=\"0\" />\n  </Skill>\n  ",
+    "165": "<Skill ID=\"165\" Name=\"双刃5\" Description=\"[ {cg color='073213012'}主动{/cg} ]消耗自身{cg color='253237012'}20%{/cg}当前生命，对正对敌人造成{cg color='253237012'}160%{/cg}消耗值法术伤害（上限99999）\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"42\" EffectA=\"\" NE=\"双刃\" Prototype=\"15\">\n    <param1 Value=\"160\" />\n    <param2 Value=\"20\" />\n    <param3 Value=\"1\" />\n    <param4 Value=\"1\" />\n    <param5 Value=\"0\" />\n    <param6 Value=\"99999\" />\n  </Skill>\n  ",
+    "170": "<Skill ID=\"170\" Name=\"暴走5\" Description=\"[ {cg color='073213012'}主动{/cg} ]张飞专属技，每回合增加{cg color='253237012'}1400{/cg}点生命上限，且攻击敌方武将时增加{cg color='253237012'}120{/cg}点攻击\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"暴走\" Prototype=\"43\">\n    <param1 Value=\"1400\" />\n    <param2 Value=\"0\" />\n    <param3 Value=\"1\" />\n    <param4 Value=\"1\" />\n    <param5 Value=\"0\" />\n  </Skill>\n  ",
+    "271": "<Skill ID=\"271\" Name=\"天义5\" Description=\"[ {cg color='073213012'}主动{/cg} ]太史慈专属技，分别斩杀1个当前生命低于{cg color='253237012'}2700{/cg}和1个低于{cg color='253237012'}33%{/cg}的敌人\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"天义\" Prototype=\"14\">\n    <param1 Value=\"2700\" />\n    <param2 Value=\"0\" />\n    <param3 Value=\"0\" />\n  </Skill>\n  ",
+    "276": "<Skill ID=\"276\" Name=\"虎挞5\" Description=\"[ {cg color='073213012'}主动{/cg} ]随机对1个敌人造成{cg color='253237012'}24%{/cg}生命上限法术伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"42\" EffectA=\"\" NE=\"虎挞\" Prototype=\"60\">\n    <param1 Value=\"24\" />\n    <param2 Value=\"1\" />\n    <param3 Value=\"100\" />\n    <param4 Value=\"1\" />\n    <param5 Value=\"0\" />\n    <param6 Value=\"0\" />\n  </Skill>\n  ",
+    "346": "<Skill ID=\"346\" Name=\"妙手5\" Description=\"[ {cg color='073213012'}主动{/cg} ]恢复受伤最严重的己方卡牌{cg color='253237012'}1000+16%攻击{/cg}点生命\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"妙手\" Prototype=\"50\">\n    <param1 Value=\"1000\" />\n    <param2 Value=\"16\" />\n    <param3 Value=\"100\" />\n    <param4 Value=\"1\" />\n  </Skill>\n  ",
+    "351": "<Skill ID=\"351\" Name=\"蛇毒5\" Description=\"[ {cg color='073213012'}主动{/cg} ]使1个敌人中毒每回合受到{cg color='253237012'}900{/cg}点真实伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"蛇毒\" Prototype=\"13\">\n    <param1 Value=\"0\" />\n    <param2 Value=\"0\" />\n    <param3 Value=\"1\" />\n    <param4 Value=\"100\" />\n    <param5 Value=\"900\" />\n    <param6 Value=\"1\" />\n  </Skill>\n  ",
+    "356": "<Skill ID=\"356\" Name=\"青囊5\" Description=\"[ {cg color='073213012'}主动{/cg} ]华佗专属技，恢复3个己方卡牌{cg color='253237012'}21%{/cg}生命（单次治疗上限值20000）\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"青囊\" Prototype=\"61\">\n    <param1 Value=\"21\" />\n    <param2 Value=\"3\" />\n    <param3 Value=\"100\" />\n    <param4 Value=\"1\" />\n    <param5 Value=\"20000\" />\n    <param6 Value=\"0\" />\n  </Skill>\n  ",
+    "960": "<Skill ID=\"960\" Name=\"分担5\" Description=\"[ {cg color='108233255'}被动{/cg} ]受到物理攻击时{cg color='253237012'}80%{/cg}伤害由其他队友分担\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"分担\" Prototype=\"221\">\n    <param1 Value=\"80\" />\n    <param2 Value=\"0\" />\n  </Skill>\n  ",
+    "965": "<Skill ID=\"965\" Name=\"镜像5\" Description=\"[ {cg color='073213012'}主动{/cg} ]召唤1个自身镜像，镜像属性随技能等级提升（3回合冷却，最多同时存在2个镜像）\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"镜像\" Prototype=\"94\">\n    <param1 Value=\"103\" />\n    <param2 Value=\"700\" />\n    <param3 Value=\"5\" />\n    <param4 Value=\"60\" />\n    <param5 Value=\"21\" />\n    <param6 Value=\"0\" />\n  </Skill>\n  ",
+    "970": "<Skill ID=\"970\" Name=\"天狱5\" Description=\"[ {cg color='073213012'}主动{/cg} ]庞统专属技，使{cg color='253237012'}3{/cg}个敌人{cg color='253237012'}90%{/cg}几率封印被动1回合，并受到法术攻击时反弹{cg color='253237012'}50%{/cg}伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"天狱\" Prototype=\"69\">\n    <param1 Value=\"90\" />\n    <param2 Value=\"3\" />\n    <param3 Value=\"1\" />\n  </Skill>\n  ",
+    "1002": "<Skill ID=\"1002\" Name=\"匡城\" Description=\"[ {cg color='108233255'}被动{/cg} ]在场时代替城墙承受所有伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"匡城\" Prototype=\"342\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"0\" />\n  </Skill>\n  ",
+    "1003": "<Skill ID=\"1003\" Name=\"魔躯\" Description=\"[ {cg color='108233255'}特殊{/cg} ]受到百分比伤害时最多扣除生命={cg color='253237012'}70{/cg}*百分比系数，并抵抗{cg color='253237012'}昏迷、斩杀、送还、吞噬、沉默{/cg}类效果\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"魔躯\" Prototype=\"340\">\n    <param1 Value=\"7000\" />\n  </Skill>\n  ",
+    "1009": "<Skill ID=\"1009\" Name=\"狂刃\" Description=\"[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时{cg color='253237012'}100%{/cg}几率对敌方全体造成伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"狂刃\" Prototype=\"270\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"1\" />\n  </Skill>\n  ",
+    "1075": "<Skill ID=\"1075\" Name=\"坚韧\" Description=\"[ {cg color='108233255'}被动{/cg} ]受到物理攻击时减少{cg color='253237012'}75%{/cg}伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"坚韧\" Prototype=\"200\">\n    <param1 Value=\"75\" />\n    <param2 Value=\"100\" />\n  </Skill>\n  ",
+    "1108": "<Skill ID=\"1108\" Name=\"洛神5\" Description=\"[ {cg color='073213012'}主动{/cg} ]甄姬专属技，激活{cg color='253237012'}攻击最高{/cg}队友发动攻击，对敌人造成{cg color='253237012'}队友攻击*175%{/cg}真实伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"洛神\" Prototype=\"97\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"0\" />\n    <param3 Value=\"175\" />\n    <param4 Value=\"1\" />\n  </Skill>\n  ",
+    "1113": "<Skill ID=\"1113\" Name=\"星移5\" Description=\"[ {cg color='108233255'}被动{/cg} ]{cg color='253237012'}90%{/cg}将受到的负面状态反弹给施法者\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"星移\" Prototype=\"345\">\n    <param1 Value=\"90\" />\n  </Skill>\n  ",
+    "1118": "<Skill ID=\"1118\" Name=\"天韵5\" Description=\"[ {cg color='073213012'}主动{/cg} ]恢复场上2个己方卡牌{cg color='253237012'}33%{/cg}生命（与推拿铭文冲突，单次治疗上限值25000）\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"天韵\" Prototype=\"61\">\n    <param1 Value=\"33\" />\n    <param2 Value=\"2\" />\n    <param3 Value=\"100\" />\n    <param4 Value=\"1\" />\n    <param5 Value=\"25000\" />\n    <param6 Value=\"0\" />\n  </Skill>\n  ",
+    "1538": "<Skill ID=\"1538\" Name=\"狱火\" Description=\"[ {cg color='073213012'}主动{/cg} ]对全体敌人造成{cg color='253237012'}750{/cg}点法术伤害，并每回合受到{cg color='253237012'}1000{/cg}点真实伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"63\" EffectA=\"\" NE=\"狱火\" Prototype=\"3\">\n    <param1 Value=\"750\" />\n    <param2 Value=\"0\" />\n    <param3 Value=\"5\" />\n    <param4 Value=\"100\" />\n    <param5 Value=\"1000\" />\n    <param6 Value=\"1\" />\n  </Skill>\n  ",
+    "1539": "<Skill ID=\"1539\" Name=\"封印\" Description=\"[ {cg color='073213012'}主动{/cg} ]使全体敌人封印被动技能1回合\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"封印\" Prototype=\"69\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"5\" />\n    <param3 Value=\"1\" />\n  </Skill>\n  ",
+    "1621": "<Skill ID=\"1621\" Name=\"毒士5\" Description=\"[ {cg color='108233255'}光环{/cg} ]全体己方卡牌攻击会使敌人重伤，使其无法获得任何治疗效果（无视豪气技能）\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"毒士\" Prototype=\"302\">\n    <param1 Value=\"1616\" />\n    <param2 Value=\"1\" />\n    <param3 Value=\"100\" />\n    <param4 Value=\"1\" />\n    <param5 Value=\"0\" />\n  </Skill>\n  ",
+    "1626": "<Skill ID=\"1626\" Name=\"乱武5\" Description=\"[ {cg color='073213012'}主动{/cg} ]使2个敌人伤害其队友或城墙，造成{cg color='253237012'}65%敌人攻击{/cg}真实伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"乱武\" Prototype=\"10\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"1\" />\n    <param3 Value=\"2\" />\n    <param4 Value=\"65\" />\n    <param5 Value=\"0\" />\n  </Skill>\n  ",
+    "1631": "<Skill ID=\"1631\" Name=\"帷幕5\" Description=\"[ {cg color='073213012'}降临{/cg} ]贾诩专属技，上场时增加全体己方卡牌{cg color='253237012'}1400{/cg}点生命上限\" Summon=\"1\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"帷幕\" Prototype=\"43\">\n    <param1 Value=\"1400\" />\n    <param2 Value=\"0\" />\n    <param3 Value=\"1\" />\n    <param4 Value=\"5\" />\n    <param5 Value=\"1\" />\n  </Skill>\n  ",
+    "1670": "<Skill ID=\"1670\" Name=\"\" Description=\"\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"\" Prototype=\"252\">\n    <param1 Value=\"120\" />\n  </Skill>\n  ",
+    "1695": "<Skill ID=\"1695\" Name=\"\" Description=\"\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"反噬\" Prototype=\"232\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"50\" />\n    <param3 Value=\"1\" />\n  </Skill>\n  ",
+    "1720": "<Skill ID=\"1720\" Name=\"\" Description=\"\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"\" Prototype=\"200\">\n    <param1 Value=\"60\" />\n    <param2 Value=\"100\" />\n    <param3 Value=\"1\" />\n  </Skill>\n  ",
+    "1932": "<Skill ID=\"1932\" Name=\"\" Description=\"\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"天义\" Prototype=\"14\">\n    <param1 Value=\"33\" />\n    <param2 Value=\"1\" />\n    <param3 Value=\"0\" />\n  </Skill>\n  ",
+    "2052": "<Skill ID=\"2052\" Name=\"推拿3\" Description=\"[ {cg color='073213012'}主动{/cg} ]恢复3个己方卡牌{cg color='253237012'}450+8%攻击{/cg}点生命\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"推拿\" Prototype=\"61\">\n    <param1 Value=\"450\" />\n    <param2 Value=\"3\" />\n    <param3 Value=\"100\" />\n    <param4 Value=\"0\" />\n    <param5 Value=\"10000\" />\n    <param6 Value=\"8\" />\n  </Skill>\n  ",
+    "2053": "<Skill ID=\"2053\" Name=\"推拿4\" Description=\"[ {cg color='073213012'}主动{/cg} ]恢复3个己方卡牌{cg color='253237012'}600+8%攻击{/cg}点生命\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"推拿\" Prototype=\"61\">\n    <param1 Value=\"600\" />\n    <param2 Value=\"3\" />\n    <param3 Value=\"100\" />\n    <param4 Value=\"0\" />\n    <param5 Value=\"10000\" />\n    <param6 Value=\"8\" />\n  </Skill>\n  ",
+    "2093": "<Skill ID=\"2093\" Name=\"勇气4\" Description=\"[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时增加{cg color='253237012'}150{/cg}点攻击\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"勇气\" Prototype=\"252\">\n    <param1 Value=\"150\" />\n  </Skill>\n  ",
+    "2153": "<Skill ID=\"2153\" Name=\"净化4\" Description=\"[ {cg color='073213012'}主动{/cg} ]{cg color='253237012'}75%{/cg}几率清除2个己方卡牌所有负面状态（增伤类除外）\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"净化\" Prototype=\"54\">\n    <param1 Value=\"75\" />\n    <param2 Value=\"2\" />\n    <param3 Value=\"1\" />\n  </Skill>\n  ",
+    "2185": "<Skill ID=\"2185\" Name=\"潜行1\" Description=\"[ {cg color='073213012'}降临{/cg} ]上场时隐身1回合，无法攻击或被攻击，现形后攻击敌人获得{cg color='253237012'}180{/cg}点攻击加成\" Summon=\"1\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"潜行\" Prototype=\"77\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"180\" />\n    <param3 Value=\"0\" />\n  </Skill>\n  ",
+    "2200": "<Skill ID=\"2200\" Name=\"豪气\" Description=\"[ {cg color='108233255'}特殊{/cg} ]抵抗{cg color='253237012'}持续掉血和斩杀、送还、减攻、缓步、吞噬、沉默、昏迷、封印、缴械{/cg}类技能（镇魂、重伤效果除外）\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"豪气\" Prototype=\"240\">\n  </Skill>\n  ",
+    "2203": "<Skill ID=\"2203\" Name=\"冥阵\" Description=\"[ {cg color='108233255'}光环{/cg} ]全体己方卡牌获得镇魂效果，物理攻击将使敌人阵亡后无法重生或被复活\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"镇魂\" Prototype=\"302\">\n    <param1 Value=\"502\" />\n    <param2 Value=\"1\" />\n    <param3 Value=\"0\" />\n    <param4 Value=\"0\" />\n    <param5 Value=\"0\" />\n  </Skill>\n  ",
+    "2213": "<Skill ID=\"2213\" Name=\"战意\" Description=\"[ {cg color='073213012'}主动{/cg} ]自身每回合增加攻击={cg color='253237012'}20%{/cg}*基础攻击\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"战意\" Prototype=\"43\">\n    <param1 Value=\"20\" />\n    <param2 Value=\"1\" />\n    <param3 Value=\"0\" />\n    <param4 Value=\"1\" />\n    <param5 Value=\"0\" />\n  </Skill>\n  ",
+    "2241": "<Skill ID=\"2241\" Name=\"幻化!\" Description=\"[ {cg color='073213012'}降临{/cg} ]上场时复制1个{cg color='253237012'}队友{/cg}的当前生命和攻击（选择血量最高的目标，最多不超过自身5倍）\" Summon=\"1\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"幻化!\" Prototype=\"64\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"2\" />\n    <param3 Value=\"5\" />\n    <param4 Value=\"2\" />\n  </Skill>\n  ",
+    "2248": "<Skill ID=\"2248\" Name=\"白虎!\" Description=\"[ {cg color='073213012'}主动{/cg} ]每回合夺取1个敌人{cg color='253237012'}200{/cg}点攻击给自身\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"白虎!\" Prototype=\"85\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"200\" />\n    <param3 Value=\"1\" />\n    <param4 Value=\"0\" />\n    <param5 Value=\"100000\" />\n    <param6 Value=\"0\" />\n  </Skill>\n  ",
+    "2253": "<Skill ID=\"2253\" Name=\"悟法!\" Description=\"[ {cg color='108233255'}被动{/cg} ]{cg color='253237012'}45%{/cg}几率再次激活自身所有主动技能（每个主动按原有概率释放）\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"悟法!\" Prototype=\"344\">\n    <param1 Value=\"40\" />\n  </Skill>\n  ",
+    "2270": "<Skill ID=\"2270\" Name=\"贪婪\" Description=\"[ {cg color='108233255'}被动{/cg} ]法术攻击敌方武将时吸取{cg color='253237012'}60%{/cg}伤害值恢复生命\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"贪婪\" Prototype=\"236\">\n    <param1 Value=\"60\" />\n    <param2 Value=\"100\" />\n    <param3 Value=\"0\" />\n  </Skill>\n  ",
+    "2368": "<Skill ID=\"2368\" Name=\"长生5\" Description=\"[ {cg color='073213012'}主动{/cg} ]于吉专属技，为两个友方增加{cg color='253237012'}1400{/cg}点生命上限，同时自身获得50%效果\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"长生\" Prototype=\"43\">\n    <param1 Value=\"1400\" />\n    <param2 Value=\"0\" />\n    <param3 Value=\"1\" />\n    <param4 Value=\"2\" />\n    <param5 Value=\"1\" />\n  </Skill>\n  ",
+    "2373": "<Skill ID=\"2373\" Name=\"\" Description=\"\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"\" Prototype=\"43\">\n    <param1 Value=\"700\" />\n    <param2 Value=\"0\" />\n    <param3 Value=\"1\" />\n    <param4 Value=\"1\" />\n    <param5 Value=\"0\" />\n  </Skill>\n  ",
+    "2378": "<Skill ID=\"2378\" Name=\"鬼符5\" Description=\"[ {cg color='073213012'}主动{/cg} ]于吉专属技，随机复活1个敌方墓地的卡牌为自己战斗（1回合冷却）；自身进入墓地时将额外触发一次\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"1001\" EffectA=\"\" NE=\"鬼符\" Prototype=\"99\">\n    <param1 Value=\"101\" />\n    <param2 Value=\"0\" />\n  </Skill>\n  ",
+    "2383": "<Skill ID=\"2383\" Name=\"天道5\" Description=\"[ {cg color='108233255'}特殊{/cg} ]于吉专属技，队友的降临技{cg color='253237012'}100%{/cg}几率生效2次；自身进入墓地时将随机杀死1个敌人（100%生命真实伤害）\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"\" Prototype=\"311\">\n    <param1 Value=\"100\" />\n  </Skill>\n  ",
+    "2384": "<Skill ID=\"2384\" Name=\"\" Description=\"\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"\" Prototype=\"346\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"2385\" />\n  </Skill>\n  ",
+    "2386": "<Skill ID=\"2386\" Name=\"\" Description=\"\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"\" Prototype=\"346\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"2387\" />\n  </Skill>\n  ",
+    "2533": "<Skill ID=\"2533\" Name=\"破胆\" Description=\"[ {cg color='073213012'}主动{/cg} ]每回合降低全体敌人{cg color='253237012'}1500{/cg}点攻击\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"破胆\" Prototype=\"7\">\n    <param1 Value=\"1500\" />\n    <param2 Value=\"5\" />\n    <param3 Value=\"1\" />\n    <param4 Value=\"100\" />\n    <param5 Value=\"0\" />\n  </Skill>\n  ",
+    "2534": "<Skill ID=\"2534\" Name=\"勇气\" Description=\"[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时增加{cg color='253237012'}500{/cg}点攻击\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"勇气\" Prototype=\"252\">\n    <param1 Value=\"500\" />\n  </Skill>\n  ",
+    "2535": "<Skill ID=\"2535\" Name=\"反击\" Description=\"[ {cg color='108233255'}被动{/cg} ]被物理攻击时反击敌人，造成{cg color='253237012'}150%{/cg}*自身攻击真实伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"反击\" Prototype=\"204\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"150\" />\n    <param3 Value=\"2\" />\n  </Skill>\n  ",
+    "2574": "<Skill ID=\"2574\" Name=\"鸠毒5\" Description=\"[ {cg color='108233255'}光环{/cg} ]全体己方卡牌获得毒刃效果，物理攻击将使敌人每回合受到{cg color='253237012'}800{/cg}点真实伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"鸠毒\" Prototype=\"302\">\n    <param1 Value=\"450\" />\n    <param2 Value=\"1\" />\n    <param3 Value=\"800\" />\n    <param4 Value=\"2\" />\n    <param5 Value=\"0\" />\n  </Skill>\n  ",
+    "2579": "<Skill ID=\"2579\" Name=\"迁都5\" Description=\"[ {cg color='108233255'}特殊{/cg} ]减少{cg color='253237012'}80%{/cg}己方城墙受到的伤害，且进入墓地时对敌方城墙造成{cg color='253237012'}2500{/cg}点伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"迁都\" Prototype=\"310\">\n    <param1 Value=\"80\" />\n  </Skill>\n  ",
+    "2584": "<Skill ID=\"2584\" Name=\"焚城5\" Description=\"[ {cg color='073213012'}主动{/cg} ]李儒专属技，对2个敌人造成{cg color='253237012'}600+30%攻击{/cg}点法术伤害，并每回合受到{cg color='253237012'}800{/cg}点真实伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"焚城\" Prototype=\"3\">\n    <param1 Value=\"600\" />\n    <param2 Value=\"30\" />\n    <param3 Value=\"2\" />\n    <param4 Value=\"100\" />\n    <param5 Value=\"800\" />\n    <param6 Value=\"1\" />\n  </Skill>\n  ",
+    "2589": "<Skill ID=\"2589\" Name=\"\" Description=\"\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"\" Prototype=\"346\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"2594\" />\n  </Skill>\n  ",
+    "2868": "<Skill ID=\"2868\" Name=\"化身\" Description=\"[ {cg color='073213012'}降临{/cg} ]左慈专属技，{cg color='253237012'}上场和阵亡{/cg}时触发，在己方空位复制对方场上1张卡牌（复制的卡牌攻击生命为1，包括魔王）\" Summon=\"1\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"化身\" Prototype=\"100\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"1\" />\n    <param3 Value=\"1\" />\n  </Skill>\n  ",
+    "2869": "<Skill ID=\"2869\" Name=\"\" Description=\"\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"\" Prototype=\"346\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"2886\" />\n  </Skill>\n  ",
+    "2872": "<Skill ID=\"2872\" Name=\"仙指3\" Description=\"[ {cg color='073213012'}主动{/cg} ]左慈专属技，对生命最低的敌人造成{cg color='253237012'}130%*攻击{/cg}点真实伤害，且自身拥有{cg color='253237012'}豪气{/cg}和免疫法术伤害效果\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"601\" EffectA=\"\" NE=\"仙指\" Prototype=\"71\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"1\" />\n    <param3 Value=\"130\" />\n    <param4 Value=\"2\" />\n  </Skill>\n  ",
+    "2877": "<Skill ID=\"2877\" Name=\"新生3\" Description=\"[ {cg color='108233255'}特殊{/cg} ]左慈专属技，被物理攻击时只承受{cg color='253237012'}300{/cg}点伤害，且进入墓地时{cg color='253237012'}85%{/cg}几率重生到准备区\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"\" Prototype=\"207\">\n    <param1 Value=\"300\" />\n    <param2 Value=\"100\" />\n  </Skill>\n  ",
+    "2882": "<Skill ID=\"2882\" Name=\"\" Description=\"\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"新生\" Prototype=\"202\">\n    <param1 Value=\"85\" />\n  </Skill>\n  ",
+    "2943": "<Skill ID=\"2943\" Name=\"嗜血5\" Description=\"[ {cg color='108233255'}被动{/cg} ]攻击敌方武将时吸取{cg color='253237012'}80%{/cg}伤害值恢复生命，50%几率额外触发1次\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"嗜血\" Prototype=\"250\">\n    <param1 Value=\"80\" />\n    <param2 Value=\"100\" />\n    <param3 Value=\"0\" />\n  </Skill>\n  ",
+    "2948": "<Skill ID=\"2948\" Name=\"\" Description=\"\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"嗜血\" Prototype=\"250\">\n    <param1 Value=\"80\" />\n    <param2 Value=\"50\" />\n    <param3 Value=\"0\" />\n  </Skill>\n  ",
+    "3221": "<Skill ID=\"3221\" Name=\"\" Description=\"\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"豪气\" Prototype=\"240\">\n  </Skill>\n  ",
+    "6020": "<Skill ID=\"6020\" Name=\"恃傲\" Description=\"[ {cg color='073213012'}降临{/cg} ]上场时获得嘲讽状态，使全体敌人直接普通攻击自己\" Summon=\"1\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"恃傲\" Prototype=\"17\">\n    <param1 Value=\"10\" />\n    <param2 Value=\"1\" />\n    <param3 Value=\"0\" />\n    <param4 Value=\"1\" />\n    <param5 Value=\"0\" />\n    <param6 Value=\"1\" />\n    <param7 Value=\"100\" />\n  </Skill>\n  ",
+    "6034": "<Skill ID=\"6034\" Name=\"\" Description=\"\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"免疫\" Prototype=\"233\">\n    <param1 Value=\"9999999\" />\n  </Skill>\n  ",
+    "6712": "<Skill ID=\"6712\" Name=\"防缓\" Description=\"[ {cg color='108233255'}被动{/cg} ]抵抗{cg color='253237012'}送还、缓步{/cg}类技能\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"防缓\" Prototype=\"230\">\n    <param1 Value=\"11\" />\n    <param2 Value=\"63\" />\n  </Skill>\n  ",
+    "6758": "<Skill ID=\"6758\" Name=\"假死\" Description=\"[ {cg color='108233255'}被动{/cg} ]受到致死伤害时立即恢复{cg color='253237012'}3000{/cg}点生命，并该回合不会死亡（每次上场只能触发1次）\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"假死\" Prototype=\"338\">\n    <param1 Value=\"3000\" />\n  </Skill>\n  ",
+    "6763": "<Skill ID=\"6763\" Name=\"剑魂\" Description=\"[ {cg color='108233255'}被动{/cg} ]忽视敌人所有物理减伤和闪避技能，并攻击该类敌人时攻击额外提升{cg color='253237012'}100%{/cg}\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"剑魂\" Prototype=\"95\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"1\" />\n  </Skill>\n  ",
+    "7026": "<Skill ID=\"7026\" Name=\"噬魂\" Description=\"[ {cg color='108233255'}被动{/cg} ]每当有敌人阵亡时，自身增加攻击力{cg color='253237012'}10000{/cg}点\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"70\" EffectA=\"\" NE=\"噬魂\" Prototype=\"341\">\n    <param1 Value=\"10000\" />\n    <param2 Value=\"0\" />\n    <param3 Value=\"0\" />\n  </Skill>\n  ",
+    "7067": "<Skill ID=\"7067\" Name=\"英魂\" Description=\"[ {cg color='108233255'}被动{/cg} ]受到物理伤害时随机召唤继承铭文符文的{cg color='253237012'}徐盛{/cg}出战\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"英魂\" Prototype=\"347\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"7068\" />\n  </Skill>\n  ",
+    "7068": "<Skill ID=\"7068\" Name=\"\" Description=\"\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"\" Prototype=\"94\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"691\" />\n    <param3 Value=\"5\" />\n    <param4 Value=\"90\" />\n    <param5 Value=\"41\" />\n    <param6 Value=\"2\" />\n  </Skill>\n  ",
+    "7069": "<Skill ID=\"7069\" Name=\"武烈\" Description=\"[ {cg color='073213012'}主动{/cg} ]每回合自身恢复{cg color='253237012'}5%{/cg}生命\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"武烈\" Prototype=\"52\">\n    <param1 Value=\"5\" />\n    <param2 Value=\"100\" />\n    <param3 Value=\"1\" />\n  </Skill>\n  ",
+    "7070": "<Skill ID=\"7070\" Name=\"破虏\" Description=\"[ {cg color='073213012'}主动{/cg} ]对全部敌人造成{cg color='253237012'}100%{/cg}攻击力的真实伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"601\" EffectA=\"\" NE=\"破虏\" Prototype=\"12\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"1\" />\n    <param3 Value=\"5\" />\n    <param4 Value=\"2\" />\n    <param5 Value=\"0\" />\n    <param6 Value=\"0\" />\n    <param7 Value=\"100\" />\n  </Skill>\n  ",
+    "7071": "<Skill ID=\"7071\" Name=\"惧魔\" Description=\"[ {cg color='108233255'}被动{/cg} ]额外受到{cg color='253237012'}100%{/cg}法术伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"惧魔\" Prototype=\"235\">\n    <param1 Value=\"100\" />\n    <param2 Value=\"2\" />\n  </Skill>\n  ",
+    "7072": "<Skill ID=\"7072\" Name=\"盾阵\" Description=\"[ {cg color='108233255'}特殊{/cg} ]同势力己方卡牌受到敌人物攻时反弹{cg color='253237012'}敌人伤害*50%{/cg}真实伤害\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"\" EffectA=\"\" NE=\"盾阵\" Prototype=\"304\">\n    <param1 Value=\"7073\" />\n    <param2 Value=\"2\" />\n    <param3 Value=\"1\" />\n  </Skill>\n  ",
+    "8001": "<Skill ID=\"8001\" Name=\"俱灭\" Description=\"[ {cg color='073213012'}主动{/cg} ]上场{cg color='253237012'}25{/cg}回合时，对所有敌人造成199999点伤害（真实伤害，该技能不可复制）\" Summon=\"\" Condition=\"\" ConditionStar=\"\" Effect=\"70\" EffectA=\"\" NE=\"俱灭\" Prototype=\"60\">\n    <param1 Value=\"199999\" />\n    <param2 Value=\"5\" />\n    <param3 Value=\"224\" />\n    <param4 Value=\"0\" />\n    <param5 Value=\"1\" />\n    <param6 Value=\"0\" />\n  </Skill>\n  "
+  },
+  "source_claims": [
+    {
+      "id": "taunt_precedes_attack_replacement",
+      "status": "confirmed_selected_static_source",
+      "statement": "execBattlePhaseAttack 先findCardOfTaunt；找到即doAttackCard並離開，沒有走type7替代攻擊。法術主動技不取消這次普攻。",
+      "anchors": [
+        "0x9dc0b4..0x9dc0c8",
+        "0x9dc12c..0x9dc14c"
+      ]
+    },
+    {
+      "id": "zero_damage_not_general_summon_stop",
+      "status": "confirmed_selected_static_source",
+      "statement": "正常未被護盾全吸收的receiveNormalDamage對type3被動沒有amount>0門檻；P347 constructor的type為3，exec亦無傷害值條件。isCardCanAttack本體無攻擊值門檻。",
+      "anchors": [
+        "0x9dd6a0..0x9dd73c",
+        "0xa05d84..0xa05d9c",
+        "0xa05da4..0xa05f3c",
+        "0x9db5b0..0x9db604"
+      ],
+      "exception": "duringReceiveNormalDamage護盾全吸收分支只處理P204/208，不能把該特例推成所有0傷普攻。"
+    },
+    {
+      "id": "seal_rejected_by_magic_body",
+      "status": "confirmed_existing_bounded_native_plus_static",
+      "statement": "970/P69申請type8封被動；beginReceiveAffliction的property>0與0x138遮罩拒絕type8。既存1003/P340原生回歸已確認此property路徑，故不安排龐統封王作為本批候選。",
+      "anchors": [
+        "0x9f0bcc..0x9f0be0",
+        "0x9deb34..0x9deb58",
+        "0x9debd4..0x9debf8"
+      ],
+      "prior_evidence": {
+        "file": "evidence/native-interactions-affliction-0433-20261031.json",
+        "bytes": 48116,
+        "sha256": "924aeab031f9b390fef643a56e21837782fcfe37adbbb9d3a8a8b5fc46980068"
+      }
+    },
+    {
+      "id": "current_enemy_identity",
+      "status": "confirmed_configuration",
+      "statement": "1004/1014皆為598孫堅與549周瑜，王598有7067英魂，子技能7068召691徐盛；兩場銘文符文與兵法不同，須分開比較。",
+      "xml_rows": [
+        "<BossInfo id=\"1004\" name=\"魔*孙坚\" limitTurn=\"40\" baseHP=\"500000000\" bossPos=\"0\" effectParam=\"5\">\n\t\t\t\n\t\t\t<SpecialForce id=\"2\" />\n\t\t\t<Battle name=\"魔*孙坚\" icon=\"598\" level=\"80\" HP=\"9999999\" StrategyID=\"14\" StrategyLevel=\"60\" AI=\"7\" effectParam=\"5\">\n\t\t\t\t<Card id=\"598\" level=\"90\" star=\"5\" ins=\"2248\" rune=\"6763\" />\n\t\t\t\t<Card id=\"549\" level=\"90\" star=\"5\" ins=\"2203\" />\n\t\t\t</Battle>\n\t\t</BossInfo>\n\t\t",
+        "<BossInfo id=\"1014\" name=\"魔*孙坚\" limitTurn=\"40\" baseHP=\"500000000\" bossPos=\"0\" effectParam=\"8\">\n\t\t\t<SpecialForce id=\"2\" />\n\t\t\t<Battle name=\"魔*孙坚\" icon=\"598\" level=\"80\" HP=\"9999999\" StrategyID=\"15\" StrategyLevel=\"60\" AI=\"7\" effectParam=\"8\">\n\t\t\t\t<Card id=\"598\" level=\"90\" star=\"5\" ins=\"2213\" rune=\"6758\" />\n\t\t\t\t<Card id=\"549\" level=\"90\" star=\"5\" ins=\"2203\" />\n\t\t\t</Battle>\n\t\t</BossInfo>\n\t\t"
+      ]
+    }
+  ],
+  "historical_baseline": {
+    "source": {
+      "file": "outputs/mech-u-1004/results.jsonl",
+      "bytes": 3129,
+      "sha256": "802420916ef4fb702798b8b7050f802720ea908d049eae4d40f50d4b385b94d9"
+    },
+    "rows": [
+      {
+        "lineup": [
+          "card48+2259",
+          "card87",
+          "card112~70",
+          "card227",
+          "card212"
+        ],
+        "seed": 2003,
+        "cost": 99,
+        "primary_known": 64128,
+        "ui_round": 11,
+        "steps": 606,
+        "curve": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12740,
+          23238,
+          35400,
+          49354,
+          64128
+        ],
+        "seconds": 3.52,
+        "stage": "hyp"
+      },
+      {
+        "lineup": [
+          "card48+2259",
+          "card87",
+          "card112~70",
+          "card227",
+          "card212"
+        ],
+        "seed": 2000,
+        "cost": 99,
+        "primary_known": 75806,
+        "ui_round": 13,
+        "steps": 758,
+        "curve": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16292,
+          25894,
+          36264,
+          49690,
+          61852,
+          75806,
+          75806
+        ],
+        "seconds": 4.45,
+        "stage": "hyp"
+      },
+      {
+        "lineup": [
+          "card48+2259",
+          "card87",
+          "card112~70",
+          "card227",
+          "card212"
+        ],
+        "seed": 2002,
+        "cost": 99,
+        "primary_known": 78668,
+        "ui_round": 11,
+        "steps": 624,
+        "curve": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20668,
+          33326,
+          43392,
+          57714,
+          78668
+        ],
+        "seconds": 3.64,
+        "stage": "hyp"
+      },
+      {
+        "lineup": [
+          "card48+2259",
+          "card87",
+          "card112~70",
+          "card227",
+          "card212"
+        ],
+        "seed": 2004,
+        "cost": 99,
+        "primary_known": 61954,
+        "ui_round": 11,
+        "steps": 608,
+        "curve": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          17690,
+          29756,
+          38926,
+          48992,
+          61954
+        ],
+        "seconds": 3.62,
+        "stage": "hyp"
+      },
+      {
+        "lineup": [
+          "card48+2259",
+          "card87",
+          "card112~70",
+          "card227",
+          "card212"
+        ],
+        "seed": 2001,
+        "cost": 99,
+        "primary_known": 96084,
+        "ui_round": 14,
+        "steps": 913,
+        "curve": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          13926,
+          23992,
+          34826,
+          43196,
+          54462,
+          66320,
+          82434,
+          96084
+        ],
+        "seconds": 5.3,
+        "stage": "hyp"
+      },
+      {
+        "lineup": [
+          "card48+2259",
+          "card87",
+          "card112~70",
+          "card227",
+          "card212"
+        ],
+        "seed": 2005,
+        "cost": 99,
+        "primary_known": 70850,
+        "ui_round": 12,
+        "steps": 703,
+        "curve": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15608,
+          24010,
+          33180,
+          45342,
+          57200,
+          70850
+        ],
+        "seconds": 4.16,
+        "stage": "hyp"
+      },
+      {
+        "lineup": [
+          "card227",
+          "card48+2259",
+          "card87",
+          "card212",
+          "card112~70"
+        ],
+        "seed": 2003,
+        "cost": 99,
+        "primary_known": 9501,
+        "ui_round": 11,
+        "steps": 523,
+        "curve": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3787,
+          5577,
+          6639,
+          7701,
+          9501
+        ],
+        "seconds": 3.19,
+        "stage": "hyp"
+      },
+      {
+        "lineup": [
+          "card227",
+          "card48+2259",
+          "card87",
+          "card212",
+          "card112~70"
+        ],
+        "seed": 2000,
+        "cost": 99,
+        "primary_known": 16365,
+        "ui_round": 12,
+        "steps": 613,
+        "curve": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3787,
+          5577,
+          6901,
+          9963,
+          12763,
+          16365
+        ],
+        "seconds": 3.72,
+        "stage": "hyp"
+      },
+      {
+        "lineup": [
+          "card227",
+          "card48+2259",
+          "card87",
+          "card212",
+          "card112~70"
+        ],
+        "seed": 2002,
+        "cost": 99,
+        "primary_known": 22248,
+        "ui_round": 12,
+        "steps": 619,
+        "curve": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3686,
+          5476,
+          8800,
+          14022,
+          16822,
+          22248
+        ],
+        "seconds": 3.74,
+        "stage": "hyp"
+      },
+      {
+        "lineup": [
+          "card227",
+          "card48+2259",
+          "card87",
+          "card212",
+          "card112~70"
+        ],
+        "seed": 2001,
+        "cost": 99,
+        "primary_known": 19399,
+        "ui_round": 13,
+        "steps": 715,
+        "curve": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7147,
+          12297,
+          13359,
+          14421,
+          17221,
+          19083,
+          19399
+        ],
+        "seconds": 4.27,
+        "stage": "hyp"
+      },
+      {
+        "lineup": [
+          "card227",
+          "card48+2259",
+          "card87",
+          "card212",
+          "card112~70"
+        ],
+        "seed": 2005,
+        "cost": 99,
+        "primary_known": 20038,
+        "ui_round": 12,
+        "steps": 619,
+        "curve": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7046,
+          8836,
+          9898,
+          12960,
+          15760,
+          20038
+        ],
+        "seconds": 3.66,
+        "stage": "hyp"
+      },
+      {
+        "lineup": [
+          "card227",
+          "card48+2259",
+          "card87",
+          "card212",
+          "card112~70"
+        ],
+        "seed": 2004,
+        "cost": 99,
+        "primary_known": 16526,
+        "ui_round": 13,
+        "steps": 708,
+        "curve": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3686,
+          5476,
+          6538,
+          7862,
+          12022,
+          13084,
+          16526
+        ],
+        "seconds": 4.09,
+        "stage": "hyp"
+      }
+    ],
+    "interpretation": "74581.6667只屬1004早場5卡第一牌序、seed2000..2005六條；另一5卡牌序17346.1667。不是8卡或1014結果。"
+  },
+  "historical_enemy_entry": {
+    "source": {
+      "file": "outputs/boss-target-native-root-20261102/batch001/special1004-native001/native/main.raw.json.gz",
+      "bytes": 322062,
+      "sha256": "76e8a5cfef80012e01d4b02fa6fa10c3b6a84b4b7cf3a76cf3c45352868e960a"
+    },
+    "first_observed_field_skill": {
+      "598": {
+        "event_id": 143,
+        "step": 94,
+        "UI_round": 6,
+        "skill_id": 7072
+      }
+    },
+    "terminal": {
+      "598": {
+        "state": 2,
+        "remaining_wait": 0,
+        "position": 0,
+        "hp": 500000000,
+        "attack_total": 60000
+      },
+      "549": {
+        "state": 1,
+        "remaining_wait": 0,
+        "position": -1,
+        "hp": 500000000,
+        "attack_total": 800
+      }
+    },
+    "limits": "另一份舊6卡基準，僅作敵方來源時序參考。598最先觀察在UI6；549終局仍state1手牌，不能把配置存在當作每局均有實際周瑜封印。新隊須重新觀察。"
+  },
+  "candidate_spec": {
+    "A_full_owned_control": [
+      "card48",
+      "card87",
+      "card112",
+      "card227",
+      "card212",
+      "card230",
+      "card51",
+      "card104"
+    ],
+    "B_active_healing": [
+      "card48",
+      "card201",
+      "card112",
+      "card227",
+      "card212",
+      "card230",
+      "card51",
+      "card104"
+    ],
+    "C_earlier_zuoci": [
+      "card227",
+      "card201",
+      "card112",
+      "card48",
+      "card230",
+      "card212",
+      "card51",
+      "card104"
+    ]
+  },
+  "spec_source": {
+    "file": "outputs/friday-spec-20261103.json",
+    "bytes": 335,
+    "sha256": "50777d5a45fc0aa0800578c244c753968848ee420126ec4a5a8077054d63edc7"
+  },
+  "pure_preflight": {
+    "1004": {
+      "status": "pure_preflight_passed",
+      "rules": {
+        "boss": "1004",
+        "abandon_cards": [],
+        "abandon_forces": [],
+        "restriction_scope": "選定 Boss XML 的 AbandonCard／AbandonForce；未宣稱實服合法性",
+        "special_cards": [],
+        "special_forces": [
+          2
+        ],
+        "special_sexes": [],
+        "effect_param": 5.0,
+        "score_supported": false,
+        "source": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+          "bytes": 18949,
+          "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+        }
+      },
+      "lineups": {
+        "A_full_owned_control": [
+          {
+            "slot": 1,
+            "gene": "card48",
+            "card_id": 12,
+            "name": "张飞",
+            "stars": 5,
+            "level": 70,
+            "cost": 20,
+            "inscription": 2200,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 1,
+            "female_attribute": ""
+          },
+          {
+            "slot": 2,
+            "gene": "card87",
+            "card_id": 20,
+            "name": "太史慈",
+            "stars": 5,
+            "level": 60,
+            "cost": 19,
+            "inscription": 2052,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 2,
+            "female_attribute": ""
+          },
+          {
+            "slot": 3,
+            "gene": "card112",
+            "card_id": 73,
+            "name": "李儒",
+            "stars": 5,
+            "level": 60,
+            "cost": 19,
+            "inscription": 2185,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 3,
+            "female_attribute": ""
+          },
+          {
+            "slot": 4,
+            "gene": "card227",
+            "card_id": 69,
+            "name": "于吉",
+            "stars": 5,
+            "level": 70,
+            "cost": 21,
+            "inscription": 2093,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 2,
+            "female_attribute": ""
+          },
+          {
+            "slot": 5,
+            "gene": "card212",
+            "card_id": 35,
+            "name": "甄姬",
+            "stars": 5,
+            "level": 70,
+            "cost": 20,
+            "inscription": 2253,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": "1"
+          },
+          {
+            "slot": 6,
+            "gene": "card230",
+            "card_id": 64,
+            "name": "左慈",
+            "stars": 3,
+            "level": 70,
+            "cost": 22,
+            "inscription": 2241,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          },
+          {
+            "slot": 7,
+            "gene": "card51",
+            "card_id": 8,
+            "name": "司马懿",
+            "stars": 5,
+            "level": 60,
+            "cost": 21,
+            "inscription": 2270,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          },
+          {
+            "slot": 8,
+            "gene": "card104",
+            "card_id": 49,
+            "name": "贾诩",
+            "stars": 5,
+            "level": 60,
+            "cost": 21,
+            "inscription": 2053,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          }
+        ],
+        "B_active_healing": [
+          {
+            "slot": 1,
+            "gene": "card48",
+            "card_id": 12,
+            "name": "张飞",
+            "stars": 5,
+            "level": 70,
+            "cost": 20,
+            "inscription": 2200,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 1,
+            "female_attribute": ""
+          },
+          {
+            "slot": 2,
+            "gene": "card201",
+            "card_id": 26,
+            "name": "华佗",
+            "stars": 5,
+            "level": 60,
+            "cost": 18,
+            "inscription": 2153,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 3,
+            "female_attribute": ""
+          },
+          {
+            "slot": 3,
+            "gene": "card112",
+            "card_id": 73,
+            "name": "李儒",
+            "stars": 5,
+            "level": 60,
+            "cost": 19,
+            "inscription": 2185,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 3,
+            "female_attribute": ""
+          },
+          {
+            "slot": 4,
+            "gene": "card227",
+            "card_id": 69,
+            "name": "于吉",
+            "stars": 5,
+            "level": 70,
+            "cost": 21,
+            "inscription": 2093,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 2,
+            "female_attribute": ""
+          },
+          {
+            "slot": 5,
+            "gene": "card212",
+            "card_id": 35,
+            "name": "甄姬",
+            "stars": 5,
+            "level": 70,
+            "cost": 20,
+            "inscription": 2253,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": "1"
+          },
+          {
+            "slot": 6,
+            "gene": "card230",
+            "card_id": 64,
+            "name": "左慈",
+            "stars": 3,
+            "level": 70,
+            "cost": 22,
+            "inscription": 2241,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          },
+          {
+            "slot": 7,
+            "gene": "card51",
+            "card_id": 8,
+            "name": "司马懿",
+            "stars": 5,
+            "level": 60,
+            "cost": 21,
+            "inscription": 2270,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          },
+          {
+            "slot": 8,
+            "gene": "card104",
+            "card_id": 49,
+            "name": "贾诩",
+            "stars": 5,
+            "level": 60,
+            "cost": 21,
+            "inscription": 2053,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          }
+        ],
+        "C_earlier_zuoci": [
+          {
+            "slot": 1,
+            "gene": "card227",
+            "card_id": 69,
+            "name": "于吉",
+            "stars": 5,
+            "level": 70,
+            "cost": 21,
+            "inscription": 2093,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 2,
+            "female_attribute": ""
+          },
+          {
+            "slot": 2,
+            "gene": "card201",
+            "card_id": 26,
+            "name": "华佗",
+            "stars": 5,
+            "level": 60,
+            "cost": 18,
+            "inscription": 2153,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 3,
+            "female_attribute": ""
+          },
+          {
+            "slot": 3,
+            "gene": "card112",
+            "card_id": 73,
+            "name": "李儒",
+            "stars": 5,
+            "level": 60,
+            "cost": 19,
+            "inscription": 2185,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 3,
+            "female_attribute": ""
+          },
+          {
+            "slot": 4,
+            "gene": "card48",
+            "card_id": 12,
+            "name": "张飞",
+            "stars": 5,
+            "level": 70,
+            "cost": 20,
+            "inscription": 2200,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 1,
+            "female_attribute": ""
+          },
+          {
+            "slot": 5,
+            "gene": "card230",
+            "card_id": 64,
+            "name": "左慈",
+            "stars": 3,
+            "level": 70,
+            "cost": 22,
+            "inscription": 2241,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          },
+          {
+            "slot": 6,
+            "gene": "card212",
+            "card_id": 35,
+            "name": "甄姬",
+            "stars": 5,
+            "level": 70,
+            "cost": 20,
+            "inscription": 2253,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": "1"
+          },
+          {
+            "slot": 7,
+            "gene": "card51",
+            "card_id": 8,
+            "name": "司马懿",
+            "stars": 5,
+            "level": 60,
+            "cost": 21,
+            "inscription": 2270,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          },
+          {
+            "slot": 8,
+            "gene": "card104",
+            "card_id": 49,
+            "name": "贾诩",
+            "stars": 5,
+            "level": 60,
+            "cost": 21,
+            "inscription": 2053,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          }
+        ]
+      },
+      "costs": {
+        "A_full_owned_control": 163,
+        "B_active_healing": 162,
+        "C_earlier_zuoci": 162
+      },
+      "sources": {
+        "scenario": {
+          "file": "models/boss-rotation-special1004-scenario-20261102-v2.json",
+          "bytes": 12581,
+          "sha256": "d4bd6429a2327b03f14e795a1994d2dceda6892c8d60be80842a0f6cbeddd509"
+        },
+        "tool": {
+          "file": "handoff/gpt-20261103/tools/hyp.py",
+          "bytes": 14459,
+          "sha256": "139ba4fbb84d1d992ade604422979e7a162b0caa8c094c40428568691b694609"
+        },
+        "cards": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+          "bytes": 487862,
+          "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+        },
+        "inscriptions": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Inscription.xml",
+          "bytes": 17251,
+          "sha256": "7989d4885fbf58a16c59cc0739c328a5bbad19f6e67cf26f85f89c4c253b1df2"
+        },
+        "acquisition_scope": {
+          "file": "models/user-card-access-20261101-v2.json",
+          "bytes": 34148,
+          "sha256": "0ff893be12eb92295638ad927f71b9adb843404046f55963f3a17f76d5df1f0c"
+        },
+        "roster": {
+          "file": "models/owned-roster-current-frozen-profile-20261101.json",
+          "bytes": 996140,
+          "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+        },
+        "costs": {
+          "file": "evidence/live-player-current-cost-and-ui-limits-20261101.json",
+          "bytes": 233057,
+          "sha256": "0d12ff62e30745306ed0c3c8a0b0bc49c7829db9305f2a0e03a76d78ee0eed12"
+        },
+        "enemy_index": {
+          "file": "models/boss-rotation-enemy-inputs-20261102-v2.json",
+          "bytes": 225358,
+          "sha256": "c4317de9f1e0ad6c26fee39076c70dc2edf0290092348e9171b5cb5af075c73b"
+        },
+        "rotation_sources": {
+          "file": "models/boss-rotation-source-refs-20261102-v2.json",
+          "bytes": 5800,
+          "sha256": "93d11965ce8f90a31543d50e2476e482e30796cd999a6d72972b5dc95e5d4acd"
+        },
+        "rotation_roster": {
+          "file": "models/owned-roster-current-frozen-profile-20261101.json",
+          "bytes": 996140,
+          "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+        },
+        "rotation_costs": {
+          "file": "evidence/live-player-current-cost-and-ui-limits-20261101.json",
+          "bytes": 233057,
+          "sha256": "0d12ff62e30745306ed0c3c8a0b0bc49c7829db9305f2a0e03a76d78ee0eed12"
+        },
+        "rotation_control": {
+          "file": "models/guild-boss1101-scenario-v2-control.json",
+          "bytes": 13092,
+          "sha256": "25db3c407f3166b35bdbe89c50133eb113359dc3d3e4ac745628d521f5ed73a9"
+        },
+        "rotation_guild_index": {
+          "file": "models/guild-boss1101-enemy-index-20261101.json",
+          "bytes": 31957,
+          "sha256": "1d0d79bf79931725abcd3cf9242ba95172ca70b2b2502a8257b5dd571984943a"
+        },
+        "rotation_base": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+          "bytes": 487862,
+          "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+        },
+        "rotation_skills": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+          "bytes": 1584964,
+          "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9"
+        },
+        "rotation_pool": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardPool.xml",
+          "bytes": 15640,
+          "sha256": "eec5ad4b1081051308919326c1e5be9ea70510d664a8a0551266f78269c7db74"
+        },
+        "rotation_guild": {
+          "file": "evidence/client-resources/boss-google-0.43.3/assets/config/GuildBossLevelInfo.xml",
+          "bytes": 4552,
+          "sha256": "ff249a6094849f2caa064804b84c8ade26d01249a97d9be4a2340623f9d37a22"
+        },
+        "rotation_special": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+          "bytes": 18949,
+          "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+        },
+        "rotation_old_special": {
+          "file": "evidence/client-resources/boss-google-0.43.3/assets/config/SpecialBossLevelInfo.xml",
+          "bytes": 20188,
+          "sha256": "3471c9ae13a066f88d77d9ac30f65eb20b8cc740c69282cca9dfac228e20756e"
+        },
+        "rotation_trial": {
+          "file": "models/native-live-boss-trial001-20261031.json",
+          "bytes": 11119,
+          "sha256": "fa2efbbe8af2c6e87b3a0f338d90a396c1080909bccdcb71fef24d5f8663e85f"
+        },
+        "rotation_forecast": {
+          "file": "models/native-live-boss-trial002-forecast-20261031.json",
+          "bytes": 17410,
+          "sha256": "f2d19e6ee7e69322a07c8ae7b3782c106c56355f48b5f95d04e96311741b9ce3"
+        },
+        "rotation_manifest": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+          "bytes": 31908,
+          "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+        },
+        "rotation_native_boss": {
+          "file": "src/sanguo/native_boss.py",
+          "bytes": 14441,
+          "sha256": "60f045d298fe1332a5ea5f904f0725bbc85ded4622851970eaf7c99734532c6a"
+        },
+        "rotation_native_replay": {
+          "file": "src/sanguo/native_replay.py",
+          "bytes": 27653,
+          "sha256": "273541f051d2a3d1c3bce2ff83966fa092a7d22bfc66c286bd6c2acdeb1dc75b"
+        },
+        "rotation_native_battle": {
+          "file": "src/sanguo/native_battle.py",
+          "bytes": 70273,
+          "sha256": "f62857e2de69347d4535cd2f2725175fe81976b51baf6e48c172945184b87dd8"
+        },
+        "rotation_initializer_evidence": {
+          "file": "evidence/native-boss-initialization-0433-20261031.json",
+          "bytes": 139739,
+          "sha256": "1e215a3a65b98f6f568888ab6441c257a52ce660c1cbc6c0038e907e3313cff7"
+        },
+        "rotation_boss_callback": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "rotation_guild_callback": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "rotation_practice_mode": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "rotation_challenge_mode": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "rotation_context": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "rotation_mechanics": {
+          "file": "evidence/native-mechanics-complete-0433-20261031.json",
+          "bytes": 423697,
+          "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+        },
+        "rotation_expanded_enemy_index": {
+          "file": "models/boss-rotation-enemy-inputs-20261102-v2.json",
+          "bytes": 225358,
+          "sha256": "c4317de9f1e0ad6c26fee39076c70dc2edf0290092348e9171b5cb5af075c73b"
+        },
+        "rotation_rotation_targets_registry": {
+          "file": "src/sanguo/_guild_boss/targets.py",
+          "bytes": 2250,
+          "sha256": "4bdf41e301feb1f9e15de4043e180a662ba82aa9f6fa8aabb8be90abcf675e0d"
+        }
+      }
+    },
+    "1014": {
+      "status": "pure_preflight_passed",
+      "rules": {
+        "boss": "1014",
+        "abandon_cards": [],
+        "abandon_forces": [],
+        "restriction_scope": "選定 Boss XML 的 AbandonCard／AbandonForce；未宣稱實服合法性",
+        "special_cards": [],
+        "special_forces": [
+          2
+        ],
+        "special_sexes": [],
+        "effect_param": 8.0,
+        "score_supported": false,
+        "source": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+          "bytes": 18949,
+          "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+        }
+      },
+      "lineups": {
+        "A_full_owned_control": [
+          {
+            "slot": 1,
+            "gene": "card48",
+            "card_id": 12,
+            "name": "张飞",
+            "stars": 5,
+            "level": 70,
+            "cost": 20,
+            "inscription": 2200,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 1,
+            "female_attribute": ""
+          },
+          {
+            "slot": 2,
+            "gene": "card87",
+            "card_id": 20,
+            "name": "太史慈",
+            "stars": 5,
+            "level": 60,
+            "cost": 19,
+            "inscription": 2052,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 2,
+            "female_attribute": ""
+          },
+          {
+            "slot": 3,
+            "gene": "card112",
+            "card_id": 73,
+            "name": "李儒",
+            "stars": 5,
+            "level": 60,
+            "cost": 19,
+            "inscription": 2185,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 3,
+            "female_attribute": ""
+          },
+          {
+            "slot": 4,
+            "gene": "card227",
+            "card_id": 69,
+            "name": "于吉",
+            "stars": 5,
+            "level": 70,
+            "cost": 21,
+            "inscription": 2093,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 2,
+            "female_attribute": ""
+          },
+          {
+            "slot": 5,
+            "gene": "card212",
+            "card_id": 35,
+            "name": "甄姬",
+            "stars": 5,
+            "level": 70,
+            "cost": 20,
+            "inscription": 2253,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": "1"
+          },
+          {
+            "slot": 6,
+            "gene": "card230",
+            "card_id": 64,
+            "name": "左慈",
+            "stars": 3,
+            "level": 70,
+            "cost": 22,
+            "inscription": 2241,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          },
+          {
+            "slot": 7,
+            "gene": "card51",
+            "card_id": 8,
+            "name": "司马懿",
+            "stars": 5,
+            "level": 60,
+            "cost": 21,
+            "inscription": 2270,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          },
+          {
+            "slot": 8,
+            "gene": "card104",
+            "card_id": 49,
+            "name": "贾诩",
+            "stars": 5,
+            "level": 60,
+            "cost": 21,
+            "inscription": 2053,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          }
+        ],
+        "B_active_healing": [
+          {
+            "slot": 1,
+            "gene": "card48",
+            "card_id": 12,
+            "name": "张飞",
+            "stars": 5,
+            "level": 70,
+            "cost": 20,
+            "inscription": 2200,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 1,
+            "female_attribute": ""
+          },
+          {
+            "slot": 2,
+            "gene": "card201",
+            "card_id": 26,
+            "name": "华佗",
+            "stars": 5,
+            "level": 60,
+            "cost": 18,
+            "inscription": 2153,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 3,
+            "female_attribute": ""
+          },
+          {
+            "slot": 3,
+            "gene": "card112",
+            "card_id": 73,
+            "name": "李儒",
+            "stars": 5,
+            "level": 60,
+            "cost": 19,
+            "inscription": 2185,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 3,
+            "female_attribute": ""
+          },
+          {
+            "slot": 4,
+            "gene": "card227",
+            "card_id": 69,
+            "name": "于吉",
+            "stars": 5,
+            "level": 70,
+            "cost": 21,
+            "inscription": 2093,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 2,
+            "female_attribute": ""
+          },
+          {
+            "slot": 5,
+            "gene": "card212",
+            "card_id": 35,
+            "name": "甄姬",
+            "stars": 5,
+            "level": 70,
+            "cost": 20,
+            "inscription": 2253,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": "1"
+          },
+          {
+            "slot": 6,
+            "gene": "card230",
+            "card_id": 64,
+            "name": "左慈",
+            "stars": 3,
+            "level": 70,
+            "cost": 22,
+            "inscription": 2241,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          },
+          {
+            "slot": 7,
+            "gene": "card51",
+            "card_id": 8,
+            "name": "司马懿",
+            "stars": 5,
+            "level": 60,
+            "cost": 21,
+            "inscription": 2270,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          },
+          {
+            "slot": 8,
+            "gene": "card104",
+            "card_id": 49,
+            "name": "贾诩",
+            "stars": 5,
+            "level": 60,
+            "cost": 21,
+            "inscription": 2053,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          }
+        ],
+        "C_earlier_zuoci": [
+          {
+            "slot": 1,
+            "gene": "card227",
+            "card_id": 69,
+            "name": "于吉",
+            "stars": 5,
+            "level": 70,
+            "cost": 21,
+            "inscription": 2093,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 2,
+            "female_attribute": ""
+          },
+          {
+            "slot": 2,
+            "gene": "card201",
+            "card_id": 26,
+            "name": "华佗",
+            "stars": 5,
+            "level": 60,
+            "cost": 18,
+            "inscription": 2153,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 3,
+            "female_attribute": ""
+          },
+          {
+            "slot": 3,
+            "gene": "card112",
+            "card_id": 73,
+            "name": "李儒",
+            "stars": 5,
+            "level": 60,
+            "cost": 19,
+            "inscription": 2185,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 3,
+            "female_attribute": ""
+          },
+          {
+            "slot": 4,
+            "gene": "card48",
+            "card_id": 12,
+            "name": "张飞",
+            "stars": 5,
+            "level": 70,
+            "cost": 20,
+            "inscription": 2200,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 1,
+            "female_attribute": ""
+          },
+          {
+            "slot": 5,
+            "gene": "card230",
+            "card_id": 64,
+            "name": "左慈",
+            "stars": 3,
+            "level": 70,
+            "cost": 22,
+            "inscription": 2241,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          },
+          {
+            "slot": 6,
+            "gene": "card212",
+            "card_id": 35,
+            "name": "甄姬",
+            "stars": 5,
+            "level": 70,
+            "cost": 20,
+            "inscription": 2253,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": "1"
+          },
+          {
+            "slot": 7,
+            "gene": "card51",
+            "card_id": 8,
+            "name": "司马懿",
+            "stars": 5,
+            "level": 60,
+            "cost": 21,
+            "inscription": 2270,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          },
+          {
+            "slot": 8,
+            "gene": "card104",
+            "card_id": 49,
+            "name": "贾诩",
+            "stars": 5,
+            "level": 60,
+            "cost": 21,
+            "inscription": 2053,
+            "rune": 0,
+            "hypothetical": false,
+            "force": 0,
+            "female_attribute": ""
+          }
+        ]
+      },
+      "costs": {
+        "A_full_owned_control": 163,
+        "B_active_healing": 162,
+        "C_earlier_zuoci": 162
+      },
+      "sources": {
+        "scenario": {
+          "file": "models/boss-rotation-special1014-scenario-20261102-v2.json",
+          "bytes": 12581,
+          "sha256": "b9ca37a58e1bad4e61919e99b1ed0d9b34e97cbb77aa2475171e22c326c4cfe3"
+        },
+        "tool": {
+          "file": "handoff/gpt-20261103/tools/hyp.py",
+          "bytes": 14459,
+          "sha256": "139ba4fbb84d1d992ade604422979e7a162b0caa8c094c40428568691b694609"
+        },
+        "cards": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+          "bytes": 487862,
+          "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+        },
+        "inscriptions": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Inscription.xml",
+          "bytes": 17251,
+          "sha256": "7989d4885fbf58a16c59cc0739c328a5bbad19f6e67cf26f85f89c4c253b1df2"
+        },
+        "acquisition_scope": {
+          "file": "models/user-card-access-20261101-v2.json",
+          "bytes": 34148,
+          "sha256": "0ff893be12eb92295638ad927f71b9adb843404046f55963f3a17f76d5df1f0c"
+        },
+        "roster": {
+          "file": "models/owned-roster-current-frozen-profile-20261101.json",
+          "bytes": 996140,
+          "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+        },
+        "costs": {
+          "file": "evidence/live-player-current-cost-and-ui-limits-20261101.json",
+          "bytes": 233057,
+          "sha256": "0d12ff62e30745306ed0c3c8a0b0bc49c7829db9305f2a0e03a76d78ee0eed12"
+        },
+        "enemy_index": {
+          "file": "models/boss-rotation-enemy-inputs-20261102-v2.json",
+          "bytes": 225358,
+          "sha256": "c4317de9f1e0ad6c26fee39076c70dc2edf0290092348e9171b5cb5af075c73b"
+        },
+        "rotation_sources": {
+          "file": "models/boss-rotation-source-refs-20261102-v2.json",
+          "bytes": 5800,
+          "sha256": "93d11965ce8f90a31543d50e2476e482e30796cd999a6d72972b5dc95e5d4acd"
+        },
+        "rotation_roster": {
+          "file": "models/owned-roster-current-frozen-profile-20261101.json",
+          "bytes": 996140,
+          "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+        },
+        "rotation_costs": {
+          "file": "evidence/live-player-current-cost-and-ui-limits-20261101.json",
+          "bytes": 233057,
+          "sha256": "0d12ff62e30745306ed0c3c8a0b0bc49c7829db9305f2a0e03a76d78ee0eed12"
+        },
+        "rotation_control": {
+          "file": "models/guild-boss1101-scenario-v2-control.json",
+          "bytes": 13092,
+          "sha256": "25db3c407f3166b35bdbe89c50133eb113359dc3d3e4ac745628d521f5ed73a9"
+        },
+        "rotation_guild_index": {
+          "file": "models/guild-boss1101-enemy-index-20261101.json",
+          "bytes": 31957,
+          "sha256": "1d0d79bf79931725abcd3cf9242ba95172ca70b2b2502a8257b5dd571984943a"
+        },
+        "rotation_base": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+          "bytes": 487862,
+          "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+        },
+        "rotation_skills": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+          "bytes": 1584964,
+          "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9"
+        },
+        "rotation_pool": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardPool.xml",
+          "bytes": 15640,
+          "sha256": "eec5ad4b1081051308919326c1e5be9ea70510d664a8a0551266f78269c7db74"
+        },
+        "rotation_guild": {
+          "file": "evidence/client-resources/boss-google-0.43.3/assets/config/GuildBossLevelInfo.xml",
+          "bytes": 4552,
+          "sha256": "ff249a6094849f2caa064804b84c8ade26d01249a97d9be4a2340623f9d37a22"
+        },
+        "rotation_special": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+          "bytes": 18949,
+          "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+        },
+        "rotation_old_special": {
+          "file": "evidence/client-resources/boss-google-0.43.3/assets/config/SpecialBossLevelInfo.xml",
+          "bytes": 20188,
+          "sha256": "3471c9ae13a066f88d77d9ac30f65eb20b8cc740c69282cca9dfac228e20756e"
+        },
+        "rotation_trial": {
+          "file": "models/native-live-boss-trial001-20261031.json",
+          "bytes": 11119,
+          "sha256": "fa2efbbe8af2c6e87b3a0f338d90a396c1080909bccdcb71fef24d5f8663e85f"
+        },
+        "rotation_forecast": {
+          "file": "models/native-live-boss-trial002-forecast-20261031.json",
+          "bytes": 17410,
+          "sha256": "f2d19e6ee7e69322a07c8ae7b3782c106c56355f48b5f95d04e96311741b9ce3"
+        },
+        "rotation_manifest": {
+          "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+          "bytes": 31908,
+          "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+        },
+        "rotation_native_boss": {
+          "file": "src/sanguo/native_boss.py",
+          "bytes": 14441,
+          "sha256": "60f045d298fe1332a5ea5f904f0725bbc85ded4622851970eaf7c99734532c6a"
+        },
+        "rotation_native_replay": {
+          "file": "src/sanguo/native_replay.py",
+          "bytes": 27653,
+          "sha256": "273541f051d2a3d1c3bce2ff83966fa092a7d22bfc66c286bd6c2acdeb1dc75b"
+        },
+        "rotation_native_battle": {
+          "file": "src/sanguo/native_battle.py",
+          "bytes": 70273,
+          "sha256": "f62857e2de69347d4535cd2f2725175fe81976b51baf6e48c172945184b87dd8"
+        },
+        "rotation_initializer_evidence": {
+          "file": "evidence/native-boss-initialization-0433-20261031.json",
+          "bytes": 139739,
+          "sha256": "1e215a3a65b98f6f568888ab6441c257a52ce660c1cbc6c0038e907e3313cff7"
+        },
+        "rotation_boss_callback": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "rotation_guild_callback": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "rotation_practice_mode": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "rotation_challenge_mode": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "rotation_context": {
+          "file": "evidence/boss-rotation-callback-support-20261101.json",
+          "bytes": 126355,
+          "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+        },
+        "rotation_mechanics": {
+          "file": "evidence/native-mechanics-complete-0433-20261031.json",
+          "bytes": 423697,
+          "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+        },
+        "rotation_expanded_enemy_index": {
+          "file": "models/boss-rotation-enemy-inputs-20261102-v2.json",
+          "bytes": 225358,
+          "sha256": "c4317de9f1e0ad6c26fee39076c70dc2edf0290092348e9171b5cb5af075c73b"
+        },
+        "rotation_rotation_targets_registry": {
+          "file": "src/sanguo/_guild_boss/targets.py",
+          "bytes": 2250,
+          "sha256": "4bdf41e301feb1f9e15de4043e180a662ba82aa9f6fa8aabb8be90abcf675e0d"
+        }
+      }
+    }
+  },
+  "hypotheses": [
+    {
+      "candidate": "A_full_owned_control",
+      "role": "完整8卡現況比較基準，不沿用5卡74582作同實驗基準。",
+      "prediction": "張飛生命成長/雙刃、李儒護牆、於吉加生命、甄姬治療、左慈複製與司馬懿/JiaXu輸出形成完整隊；仍預期普攻會餵徐盛。"
+    },
+    {
+      "candidate": "B_active_healing",
+      "contrast": "B-A僅太史慈換華佗，同牌序其他槽不改。",
+      "prediction": "徐盛降攻與周瑜封被動下，主動百分比治療能提高有效在場窗口，讓張飛/司馬懿以生命支付的法傷多運作；不預測英魂會停止。",
+      "falsification": "若主動治療沒有提高關鍵輸出存活或本體累積傷害，或減攻已不影響原控制隊，就不保留此路線。"
+    },
+    {
+      "candidate": "C_earlier_zuoci",
+      "contrast": "C與B同八張/裝備，只改牌序：於吉移第1、張飛移第4，左慈移第5、甄姬移第6。是一組時序方案，非單一槽位效果。",
+      "prediction": "以原Pre推算於吉/華佗/李儒先入場，左慈約UI7作第四張，留下複製空位；張飛Pre4置第4約UI8才入場。舊原生598最先場上事件為UI6，故預期左慈有機會複製尚未生徐盛的孫堅。複製體有自己的回血/英魂潛力，華佗在場供治療。實際排序、入場與複製後存活仍以新事件為準。",
+      "falsification": "若時序使左慈早於敵王、因場滿而晚入、複製周瑜/徐盛、複製體未能存活，或死亡額外餵原王10000攻且總傷下降，就拒絕此時序假設。"
+    }
+  ],
+  "planned_experiment": {
+    "status": "not_executed",
+    "primary_metric": "原孫堅598本體的已知HP扣除累積，不含徐盛/周瑜傷害",
+    "comparison_targets": [
+      "1004",
+      "1014"
+    ],
+    "screening_seeds": [
+      7400,
+      7401,
+      7402,
+      7403,
+      7404,
+      7405,
+      7406,
+      7407,
+      7408,
+      7409,
+      7410,
+      7411,
+      7412,
+      7413,
+      7414
+    ],
+    "validation_seeds": [
+      7900,
+      7901,
+      7902,
+      7903,
+      7904,
+      7905,
+      7906,
+      7907,
+      7908,
+      7909,
+      7910,
+      7911,
+      7912,
+      7913,
+      7914,
+      7915,
+      7916,
+      7917,
+      7918,
+      7919,
+      7920,
+      7921,
+      7922,
+      7923,
+      7924,
+      7925,
+      7926,
+      7927,
+      7928,
+      7929,
+      7930,
+      7931
+    ],
+    "seed_note": "建議保留的未見範圍，主代理先確認未與其他實驗混用並在執行前凍結；兩關分表。",
+    "normal_main_and_coldcp_required": true,
+    "mechanism_events": [
+      "598每回合新691數與原王攻擊",
+      "主要輸出首次離場與復活",
+      "原王7067/7068與複製體7067/7068分開",
+      "左慈首次複製目標、複製體當前/上限HP、首次回血及首次死亡",
+      "城牆HP、終局原因、UI25以後存活窗口"
+    ],
+    "decision_rule": "探索優勢須由新種子成對複驗；報mean/p10/min/endround/reach40、逐seed成對差，不報未支持積分。機制不成立即停止該假設，即使偶然總傷較高。"
+  },
+  "discarded_before_native": [
+    {
+      "candidate": "龐統970封印英魂",
+      "reason": "1003/P340低層拒絕type8，見source_claim seal_rejected_by_magic_body",
+      "native_runs": 0
+    },
+    {
+      "candidate": "龐統現有銘文完整八卡草稿",
+      "reason": "純預檢成本167超166，移除銘文後165合法，但隨後因封王機制不成立全部撤回。",
+      "native_runs": 0
+    }
+  ],
+  "execution": {
+    "new_native_battles": 0,
+    "native_workers": 0,
+    "account_or_game_actions": 0,
+    "commit_or_push": 0
+  },
+  "limits": [
+    "來源審核尚未另由獨立審者確認；沒有新native結果或配隊勝出結論。",
+    "三隊全用現有實例/星級/等級/銘文；僅離線重新排序或替換隊員。",
+    "P347/P69只核指定分支，未提升完整族接受。",
+    "既存本體傷害小計是累積扣除，不是王末血淨降；王5%回血及己方重傷互動需事件核對。"
+  ]
+}

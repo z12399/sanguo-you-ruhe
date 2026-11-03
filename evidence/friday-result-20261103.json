@@ -1,0 +1,4372 @@
+{
+  "schema_version": 1,
+  "kind": "friday_paired_screen_and_three_selected_full_raw_review",
+  "date": "2026-11-03",
+  "reviewer_task": "prototype96",
+  "status": "bounded_screen_and_selected_replays_reviewed_no_new_seed_holdout",
+  "platform": "Google international Android",
+  "APK_version": "0.43.3/102",
+  "configuration": "runtime-cache-google-20261031",
+  "owned_source_date": "2026-11-01",
+  "reviewer_new_native_executions": 0,
+  "new_live_actions": 0,
+  "sample_accounting": {
+    "screen_fast_executions": 90,
+    "lineups_per_target": 3,
+    "common_seed_tapes_per_target": 15,
+    "normal_main_executions": 3,
+    "cold_CP_executions": 3,
+    "normal_and_CP_replay_three_already_counted_screen_inputs": true,
+    "new_seed_holdout_executions": 0,
+    "early_and_late_never_pooled": true
+  },
+  "seed_epoch": {
+    "original_preregistration_proposal": [
+      7400,
+      7414
+    ],
+    "actual_root_execution": [
+      7800,
+      7814
+    ],
+    "actual_run_requests_and_authorizations_preserved": true,
+    "original_proposal_not_rewritten": true,
+    "future_holdout_only_proposed": [
+      7900,
+      7931
+    ]
+  },
+  "metric": "Original primary object known positive native receiveDamage return subtotal; neither certified total gross damage, net HP decrease nor server score.",
+  "statistics_conventions": {
+    "P10": "ascending zero-based index n//10; at n=15 this is the second smallest observation",
+    "same_seed_pairing": "each fixed lineup consumes the same 256-value tape under its own event order; this does not guarantee each semantic action draws the same value",
+    "sample_UI40_proportion": "descriptive for this selected conditional screen, not a live success probability"
+  },
+  "candidate_spec": {
+    "A_full_owned_control": [
+      "card48",
+      "card87",
+      "card112",
+      "card227",
+      "card212",
+      "card230",
+      "card51",
+      "card104"
+    ],
+    "B_active_healing": [
+      "card48",
+      "card201",
+      "card112",
+      "card227",
+      "card212",
+      "card230",
+      "card51",
+      "card104"
+    ],
+    "C_earlier_zuoci": [
+      "card227",
+      "card201",
+      "card112",
+      "card48",
+      "card230",
+      "card212",
+      "card51",
+      "card104"
+    ]
+  },
+  "datasets": {
+    "1004": {
+      "seeds": [
+        7800,
+        7801,
+        7802,
+        7803,
+        7804,
+        7805,
+        7806,
+        7807,
+        7808,
+        7809,
+        7810,
+        7811,
+        7812,
+        7813,
+        7814
+      ],
+      "fast_executions": 45,
+      "lineups": {
+        "A": {
+          "n": 15,
+          "mean": 109921.73333333334,
+          "median": 75257,
+          "P10_original_order_statistic": 61184,
+          "min": 61155,
+          "max": 603782,
+          "cost": 163,
+          "end_UI_round": {
+            "n": 15,
+            "mean": 13.933333333333334,
+            "median": 12,
+            "P10_original_order_statistic": 11,
+            "min": 11,
+            "max": 40
+          },
+          "reached_UI40_count": 1,
+          "per_seed_primary_known": [
+            603782,
+            69098,
+            63916,
+            67684,
+            96171,
+            61184,
+            67497,
+            77298,
+            86530,
+            81539,
+            67270,
+            78050,
+            75257,
+            92395,
+            61155
+          ],
+          "per_seed_UI_round": [
+            40,
+            12,
+            12,
+            11,
+            14,
+            11,
+            12,
+            12,
+            11,
+            12,
+            13,
+            12,
+            12,
+            13,
+            12
+          ]
+        },
+        "B": {
+          "n": 15,
+          "mean": 139386,
+          "median": 142934,
+          "P10_original_order_statistic": 87301,
+          "min": 59694,
+          "max": 217131,
+          "cost": 162,
+          "end_UI_round": {
+            "n": 15,
+            "mean": 14.6,
+            "median": 15,
+            "P10_original_order_statistic": 12,
+            "min": 11,
+            "max": 17
+          },
+          "reached_UI40_count": 0,
+          "per_seed_primary_known": [
+            59694,
+            157502,
+            174733,
+            123477,
+            142934,
+            168407,
+            145991,
+            125966,
+            149593,
+            138251,
+            114695,
+            217131,
+            140118,
+            144997,
+            87301
+          ],
+          "per_seed_UI_round": [
+            11,
+            15,
+            16,
+            14,
+            15,
+            16,
+            15,
+            14,
+            15,
+            15,
+            14,
+            17,
+            15,
+            15,
+            12
+          ]
+        },
+        "C": {
+          "n": 15,
+          "mean": 108640.2,
+          "median": 67754,
+          "P10_original_order_statistic": 32149,
+          "min": 27503,
+          "max": 789566,
+          "cost": 162,
+          "end_UI_round": {
+            "n": 15,
+            "mean": 17.666666666666668,
+            "median": 17,
+            "P10_original_order_statistic": 12,
+            "min": 12,
+            "max": 40
+          },
+          "reached_UI40_count": 1,
+          "per_seed_primary_known": [
+            78893,
+            27503,
+            67754,
+            47529,
+            46103,
+            48264,
+            76964,
+            76264,
+            75851,
+            77268,
+            32149,
+            57626,
+            789566,
+            72067,
+            55802
+          ],
+          "per_seed_UI_round": [
+            20,
+            12,
+            20,
+            13,
+            13,
+            13,
+            18,
+            18,
+            17,
+            21,
+            12,
+            16,
+            40,
+            18,
+            14
+          ]
+        }
+      },
+      "paired_comparisons": {
+        "B-A": {
+          "n": 15,
+          "mean": 29464.266666666666,
+          "median": 56712,
+          "P10_original_order_statistic": 26146,
+          "min": -544088,
+          "max": 139081,
+          "wins": 14,
+          "ties": 0,
+          "losses": 1,
+          "per_seed_differences": [
+            -544088,
+            88404,
+            110817,
+            55793,
+            46763,
+            107223,
+            78494,
+            48668,
+            63063,
+            56712,
+            47425,
+            139081,
+            64861,
+            52602,
+            26146
+          ]
+        },
+        "C-A": {
+          "n": 15,
+          "mean": -1281.5333333333333,
+          "median": -12920,
+          "P10_original_order_statistic": -50068,
+          "min": -524889,
+          "max": 714309,
+          "wins": 3,
+          "ties": 0,
+          "losses": 12,
+          "per_seed_differences": [
+            -524889,
+            -41595,
+            3838,
+            -20155,
+            -50068,
+            -12920,
+            9467,
+            -1034,
+            -10679,
+            -4271,
+            -35121,
+            -20424,
+            714309,
+            -20328,
+            -5353
+          ]
+        },
+        "C-B": {
+          "n": 15,
+          "mean": -30745.8,
+          "median": -73742,
+          "P10_original_order_statistic": -129999,
+          "min": -159505,
+          "max": 649448,
+          "wins": 2,
+          "ties": 0,
+          "losses": 13,
+          "per_seed_differences": [
+            19199,
+            -129999,
+            -106979,
+            -75948,
+            -96831,
+            -120143,
+            -69027,
+            -49702,
+            -73742,
+            -60983,
+            -82546,
+            -159505,
+            649448,
+            -72930,
+            -31499
+          ]
+        }
+      },
+      "summary_source_refs_checked": 34,
+      "all_reported_summaries_match": true
+    },
+    "1014": {
+      "seeds": [
+        7800,
+        7801,
+        7802,
+        7803,
+        7804,
+        7805,
+        7806,
+        7807,
+        7808,
+        7809,
+        7810,
+        7811,
+        7812,
+        7813,
+        7814
+      ],
+      "fast_executions": 45,
+      "lineups": {
+        "A": {
+          "n": 15,
+          "mean": 88587.73333333334,
+          "median": 86125,
+          "P10_original_order_statistic": 62170,
+          "min": 58127,
+          "max": 140100,
+          "cost": 163,
+          "end_UI_round": {
+            "n": 15,
+            "mean": 13.333333333333334,
+            "median": 13,
+            "P10_original_order_statistic": 12,
+            "min": 11,
+            "max": 17
+          },
+          "reached_UI40_count": 0,
+          "per_seed_primary_known": [
+            112800,
+            74586,
+            100548,
+            58127,
+            140100,
+            86890,
+            102557,
+            71693,
+            112288,
+            73978,
+            74002,
+            62170,
+            85096,
+            87856,
+            86125
+          ],
+          "per_seed_UI_round": [
+            17,
+            12,
+            14,
+            11,
+            15,
+            13,
+            13,
+            12,
+            14,
+            13,
+            12,
+            12,
+            13,
+            13,
+            16
+          ]
+        },
+        "B": {
+          "n": 15,
+          "mean": 97181.46666666666,
+          "median": 94092,
+          "P10_original_order_statistic": 80775,
+          "min": 75533,
+          "max": 122564,
+          "cost": 162,
+          "end_UI_round": {
+            "n": 15,
+            "mean": 13.666666666666666,
+            "median": 14,
+            "P10_original_order_statistic": 13,
+            "min": 13,
+            "max": 15
+          },
+          "reached_UI40_count": 0,
+          "per_seed_primary_known": [
+            106155,
+            122564,
+            90798,
+            107979,
+            93507,
+            118723,
+            99999,
+            88977,
+            87910,
+            83011,
+            100386,
+            107313,
+            94092,
+            75533,
+            80775
+          ],
+          "per_seed_UI_round": [
+            14,
+            14,
+            14,
+            14,
+            13,
+            14,
+            13,
+            13,
+            13,
+            13,
+            14,
+            15,
+            15,
+            13,
+            13
+          ]
+        },
+        "C": {
+          "n": 15,
+          "mean": 55292.86666666667,
+          "median": 58137,
+          "P10_original_order_statistic": 32811,
+          "min": 30611,
+          "max": 82505,
+          "cost": 162,
+          "end_UI_round": {
+            "n": 15,
+            "mean": 14.466666666666667,
+            "median": 14,
+            "P10_original_order_statistic": 14,
+            "min": 13,
+            "max": 16
+          },
+          "reached_UI40_count": 0,
+          "per_seed_primary_known": [
+            58137,
+            58368,
+            45613,
+            59586,
+            53266,
+            67437,
+            30611,
+            71267,
+            40689,
+            51089,
+            32811,
+            63021,
+            82505,
+            73536,
+            41457
+          ],
+          "per_seed_UI_round": [
+            14,
+            15,
+            14,
+            15,
+            14,
+            14,
+            15,
+            15,
+            16,
+            14,
+            13,
+            14,
+            15,
+            15,
+            14
+          ]
+        }
+      },
+      "paired_comparisons": {
+        "B-A": {
+          "n": 15,
+          "mean": 8593.733333333334,
+          "median": 8996,
+          "P10_original_order_statistic": -24378,
+          "min": -46593,
+          "max": 49852,
+          "wins": 8,
+          "ties": 0,
+          "losses": 7,
+          "per_seed_differences": [
+            -6645,
+            47978,
+            -9750,
+            49852,
+            -46593,
+            31833,
+            -2558,
+            17284,
+            -24378,
+            9033,
+            26384,
+            45143,
+            8996,
+            -12323,
+            -5350
+          ]
+        },
+        "C-A": {
+          "n": 15,
+          "mean": -33294.86666666667,
+          "median": -22889,
+          "P10_original_order_statistic": -71946,
+          "min": -86834,
+          "max": 1459,
+          "wins": 2,
+          "ties": 0,
+          "losses": 13,
+          "per_seed_differences": [
+            -54663,
+            -16218,
+            -54935,
+            1459,
+            -86834,
+            -19453,
+            -71946,
+            -426,
+            -71599,
+            -22889,
+            -41191,
+            851,
+            -2591,
+            -14320,
+            -44668
+          ]
+        },
+        "C-B": {
+          "n": 15,
+          "mean": -41888.6,
+          "median": -45185,
+          "P10_original_order_statistic": -67575,
+          "min": -69388,
+          "max": -1997,
+          "wins": 0,
+          "ties": 0,
+          "losses": 15,
+          "per_seed_differences": [
+            -48018,
+            -64196,
+            -45185,
+            -48393,
+            -40241,
+            -51286,
+            -69388,
+            -17710,
+            -47221,
+            -31922,
+            -67575,
+            -44292,
+            -11587,
+            -1997,
+            -39318
+          ]
+        }
+      },
+      "summary_source_refs_checked": 34,
+      "all_reported_summaries_match": true
+    }
+  },
+  "three_selected_full_raw_reviews": {
+    "C7801": {
+      "group": "C",
+      "seed": 7801,
+      "target": 1004,
+      "base_path": "outputs/1004-c-low-CP-20261103-run001",
+      "main_CP_gzip_bytes_equal": true,
+      "main_CP_decompressed_bytes_equal": true,
+      "decompressed_bytes": 40383335,
+      "decompressed_sha256": "309501666dedab9547345e8987056b4683b5457a2745c9b8886a9d854d4e87ce",
+      "full_views": 772,
+      "events": 3562,
+      "exec_calls": 771,
+      "primary_instance": "guest-card-0009",
+      "primary_known": 27503,
+      "primary_positive_base_calls": 36,
+      "primary_damage_stores": 53,
+      "terminal": {
+        "turn_internal": 24,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": false,
+        "player_died": true
+      },
+      "terminal_wall_HP": 0,
+      "original_cards": [
+        {
+          "instance": "guest-card-0001",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0001",
+            "card_id": 69,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 7830,
+            "max_hp": 7830,
+            "attack_total": 99
+          },
+          "final": {
+            "instance": "guest-card-0001",
+            "card_id": 69,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -13770,
+            "max_hp": 26030,
+            "attack_total": 150
+          },
+          "first_field": {
+            "id": 48,
+            "UI_round": 3
+          },
+          "grave_entries": [
+            {
+              "id": 3488,
+              "UI_round": 12
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0002",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0002",
+            "card_id": 26,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 4400,
+            "max_hp": 4400,
+            "attack_total": 450
+          },
+          "final": {
+            "instance": "guest-card-0002",
+            "card_id": 26,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -1845,
+            "max_hp": 7200,
+            "attack_total": 0
+          },
+          "first_field": {
+            "id": 104,
+            "UI_round": 5
+          },
+          "grave_entries": [
+            {
+              "id": 2888,
+              "UI_round": 11
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0003",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0003",
+            "card_id": 73,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 4920,
+            "max_hp": 4920,
+            "attack_total": 720
+          },
+          "final": {
+            "instance": "guest-card-0003",
+            "card_id": 73,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -1321,
+            "max_hp": 7720,
+            "attack_total": 0
+          },
+          "first_field": {
+            "id": 105,
+            "UI_round": 5
+          },
+          "grave_entries": [
+            {
+              "id": 2967,
+              "UI_round": 11
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0004",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0004",
+            "card_id": 12,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 6830,
+            "max_hp": 6830,
+            "attack_total": 1070
+          },
+          "final": {
+            "instance": "guest-card-0004",
+            "card_id": 12,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -29759,
+            "max_hp": 8230,
+            "attack_total": 1190
+          },
+          "first_field": {
+            "id": 3148,
+            "UI_round": 12
+          },
+          "grave_entries": [
+            {
+              "id": 3489,
+              "UI_round": 12
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0005",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0005",
+            "card_id": 64,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 3000,
+            "max_hp": 3000,
+            "attack_total": 1500
+          },
+          "final": {
+            "instance": "guest-card-0005",
+            "card_id": 64,
+            "owner_side": "down",
+            "state": 1,
+            "position": -1,
+            "hp": 3000,
+            "max_hp": 3000,
+            "attack_total": 1500
+          },
+          "first_field": {
+            "id": 246,
+            "UI_round": 7
+          },
+          "grave_entries": [
+            {
+              "id": 3049,
+              "UI_round": 11
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0006",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0006",
+            "card_id": 35,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 6950,
+            "max_hp": 6950,
+            "attack_total": 866
+          },
+          "final": {
+            "instance": "guest-card-0006",
+            "card_id": 35,
+            "owner_side": "down",
+            "state": 1,
+            "position": -1,
+            "hp": 6950,
+            "max_hp": 6950,
+            "attack_total": 866
+          },
+          "first_field": null,
+          "grave_entries": []
+        },
+        {
+          "instance": "guest-card-0007",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0007",
+            "card_id": 8,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 2000,
+            "max_hp": 2000,
+            "attack_total": 330
+          },
+          "final": {
+            "instance": "guest-card-0007",
+            "card_id": 8,
+            "owner_side": "down",
+            "state": 1,
+            "position": -1,
+            "hp": 2000,
+            "max_hp": 2000,
+            "attack_total": 330
+          },
+          "first_field": null,
+          "grave_entries": []
+        },
+        {
+          "instance": "guest-card-0008",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0008",
+            "card_id": 49,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 3600,
+            "max_hp": 3600,
+            "attack_total": 455
+          },
+          "final": {
+            "instance": "guest-card-0008",
+            "card_id": 49,
+            "owner_side": "down",
+            "state": 1,
+            "position": -1,
+            "hp": 3600,
+            "max_hp": 3600,
+            "attack_total": 455
+          },
+          "first_field": null,
+          "grave_entries": []
+        },
+        {
+          "instance": "guest-card-0009",
+          "role": "primary",
+          "initial": {
+            "instance": "guest-card-0009",
+            "card_id": 598,
+            "owner_side": "up",
+            "state": 0,
+            "position": -1,
+            "hp": 500000000,
+            "max_hp": 500000000,
+            "attack_total": 600
+          },
+          "final": {
+            "instance": "guest-card-0009",
+            "card_id": 598,
+            "owner_side": "up",
+            "state": 2,
+            "position": 0,
+            "hp": 500000000,
+            "max_hp": 500000000,
+            "attack_total": 58000
+          },
+          "first_field": {
+            "id": 198,
+            "UI_round": 6
+          },
+          "grave_entries": []
+        },
+        {
+          "instance": "guest-card-0010",
+          "role": "add",
+          "initial": {
+            "instance": "guest-card-0010",
+            "card_id": 549,
+            "owner_side": "up",
+            "state": 0,
+            "position": -1,
+            "hp": 500000000,
+            "max_hp": 500000000,
+            "attack_total": 800
+          },
+          "final": {
+            "instance": "guest-card-0010",
+            "card_id": 549,
+            "owner_side": "up",
+            "state": 1,
+            "position": -1,
+            "hp": 500000000,
+            "max_hp": 500000000,
+            "attack_total": 800
+          },
+          "first_field": null,
+          "grave_entries": []
+        }
+      ],
+      "friendly_P100_attempts": [
+        {
+          "id": 249,
+          "return_id": 255,
+          "UI_round": 7,
+          "skill_id": 2868,
+          "owner_state": 2,
+          "produced": [
+            {
+              "instance": "guest-card-0011",
+              "card_id": 598,
+              "owner_side": "down",
+              "state": 2,
+              "position": 4,
+              "hp": 1,
+              "max_hp": 500000000,
+              "attack_total": 1
+            }
+          ]
+        },
+        {
+          "id": 265,
+          "return_id": 266,
+          "UI_round": 7,
+          "skill_id": 2868,
+          "owner_state": 2,
+          "produced": []
+        },
+        {
+          "id": 3052,
+          "return_id": 3059,
+          "UI_round": 11,
+          "skill_id": 2886,
+          "owner_state": 3,
+          "produced": [
+            {
+              "instance": "guest-card-0016",
+              "card_id": 691,
+              "owner_side": "down",
+              "state": 2,
+              "position": 1,
+              "hp": 1,
+              "max_hp": 150000,
+              "attack_total": 1
+            }
+          ]
+        }
+      ],
+      "primary_damage_buckets": [
+        {
+          "prototype": null,
+          "skill_id": null,
+          "exact_matching_skill_owner": null,
+          "owner_card_id": null,
+          "subtotal": 25002,
+          "calls": 30,
+          "first_round": 7,
+          "last_round": 12
+        },
+        {
+          "prototype": 12,
+          "skill_id": 7070,
+          "exact_matching_skill_owner": "guest-card-0011",
+          "owner_card_id": 598,
+          "subtotal": 1,
+          "calls": 1,
+          "first_round": 7,
+          "last_round": 7
+        },
+        {
+          "prototype": 205,
+          "skill_id": 7073,
+          "exact_matching_skill_owner": "guest-card-0001",
+          "owner_card_id": 69,
+          "subtotal": 2500,
+          "calls": 5,
+          "first_round": 7,
+          "last_round": 11
+        }
+      ],
+      "large_primary_damage": [],
+      "first_wall_damage": {
+        "id": 3556,
+        "step": 771,
+        "UI_round": 12,
+        "HP_before": 45000,
+        "HP_after": 0,
+        "request": 58000,
+        "caller_lr": "0x109dc5d4",
+        "direct_caller": {
+          "method": null,
+          "prototype": null,
+          "skill_id": null,
+          "reason": "unknown_direct_method; outer stack is context only"
+        },
+        "parent_skill_context": [],
+        "previous_full_view_fields": {
+          "down": [
+            {
+              "card_id": 691,
+              "position": 1,
+              "hp": 111725,
+              "attack": 1250,
+              "state": 2
+            },
+            {
+              "card_id": 598,
+              "position": 2,
+              "hp": 150039067,
+              "attack": 10000,
+              "state": 2
+            }
+          ],
+          "up": [
+            {
+              "card_id": 598,
+              "position": 0,
+              "hp": 500000000,
+              "attack": 58000,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 1,
+              "hp": 130398,
+              "attack": 0,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 3,
+              "hp": 145599,
+              "attack": 0,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 4,
+              "hp": 142114,
+              "attack": 50,
+              "state": 2
+            }
+          ]
+        }
+      },
+      "last_wall_damage": {
+        "id": 3556,
+        "step": 771,
+        "UI_round": 12,
+        "HP_before": 45000,
+        "HP_after": 0,
+        "request": 58000,
+        "caller_lr": "0x109dc5d4",
+        "direct_caller": {
+          "method": null,
+          "prototype": null,
+          "skill_id": null,
+          "reason": "unknown_direct_method; outer stack is context only"
+        },
+        "parent_skill_context": [],
+        "previous_full_view_fields": {
+          "down": [
+            {
+              "card_id": 691,
+              "position": 1,
+              "hp": 111725,
+              "attack": 1250,
+              "state": 2
+            },
+            {
+              "card_id": 598,
+              "position": 2,
+              "hp": 150039067,
+              "attack": 10000,
+              "state": 2
+            }
+          ],
+          "up": [
+            {
+              "card_id": 598,
+              "position": 0,
+              "hp": 500000000,
+              "attack": 58000,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 1,
+              "hp": 130398,
+              "attack": 0,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 3,
+              "hp": 145599,
+              "attack": 0,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 4,
+              "hp": 142114,
+              "attack": 50,
+              "state": 2
+            }
+          ]
+        }
+      },
+      "wall_damage_events": 1,
+      "selected_after_screening": true,
+      "adds_independent_seed_samples": 0,
+      "full_per_round_curve_matches_fast_run": true,
+      "request_source_refs_checked": 29,
+      "friendly_P100_copies": {
+        "guest-card-0011": {
+          "producer": {
+            "id": 250,
+            "return_id": 254,
+            "UI_round": 7,
+            "source": {
+              "instance": "guest-card-0005",
+              "card_id": 64,
+              "owner_side": "down",
+              "state": 2,
+              "position": 3,
+              "hp": 3000,
+              "max_hp": 3000,
+              "attack_total": 1500
+            },
+            "input_Card_id": 598,
+            "direct_caller": {
+              "method": "ActiveSkillConjureRandomEnemyField::exec(BattleLogic*)",
+              "prototype": 100,
+              "skill_id": 2868,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "new_card": {
+              "instance": "guest-card-0011",
+              "card_id": 598,
+              "owner_side": "down",
+              "state": 2,
+              "position": 4,
+              "hp": 1,
+              "max_hp": 500000000,
+              "attack_total": 1
+            },
+            "field_count_before": 4
+          },
+          "final": {
+            "instance": "guest-card-0011",
+            "card_id": 598,
+            "owner_side": "down",
+            "state": 2,
+            "position": 2,
+            "hp": 150039067,
+            "max_hp": 500005600,
+            "attack_total": 10000
+          },
+          "first_positive_heal": {
+            "id": 331,
+            "return_id": 333,
+            "UI_round": 7,
+            "request": 1072,
+            "native_return": null,
+            "HP_before": 1,
+            "HP_after": 1073,
+            "direct_caller": {
+              "method": "ActiveSkillSingleHeal::exec(BattleLogic*)",
+              "prototype": 50,
+              "skill_id": 346,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "parent_skill_context": [
+              {
+                "skill_id": 346,
+                "prototype": 50,
+                "owner": "guest-card-0002",
+                "card_id": 26
+              }
+            ],
+            "source_card_instance": null,
+            "caller_lr": "0x109eb0b8"
+          },
+          "first_base_damage": {
+            "id": 576,
+            "return_id": 578,
+            "UI_round": 7,
+            "request": 100,
+            "native_return": 100,
+            "HP_before": 25021073,
+            "HP_after": 25020973,
+            "direct_caller": {
+              "method": "PassiveSkillRevengeReflect::exec(BattleLogic*)",
+              "prototype": 205,
+              "skill_id": 7073,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "parent_skill_context": [
+              {
+                "skill_id": 7073,
+                "prototype": 205,
+                "owner": "guest-card-0009",
+                "card_id": 598
+              }
+            ],
+            "source_card_instance": null,
+            "caller_lr": "0x109fa618"
+          },
+          "HP_writers_before_first_damage": [
+            {
+              "id": 332,
+              "UI_round": 7,
+              "before": 1,
+              "after": 1073,
+              "writer_pc": "0x9dd408",
+              "context": [
+                {
+                  "skill_id": 346,
+                  "prototype": 50,
+                  "owner": "guest-card-0002"
+                }
+              ]
+            },
+            {
+              "id": 350,
+              "UI_round": 7,
+              "before": 1073,
+              "after": 21073,
+              "writer_pc": "0x9dd408",
+              "context": [
+                {
+                  "skill_id": 356,
+                  "prototype": 61,
+                  "owner": "guest-card-0002"
+                }
+              ]
+            },
+            {
+              "id": 519,
+              "UI_round": 7,
+              "before": 21073,
+              "after": 25021073,
+              "writer_pc": "0x9dd408",
+              "context": [
+                {
+                  "skill_id": 7069,
+                  "prototype": 52,
+                  "owner": "guest-card-0011"
+                }
+              ]
+            }
+          ],
+          "heal_summary": [
+            {
+              "skill_id": 346,
+              "calls": 4,
+              "actual_HP_gain": 4072,
+              "first_UI_round": 7,
+              "last_UI_round": 10
+            },
+            {
+              "skill_id": 356,
+              "calls": 4,
+              "actual_HP_gain": 80000,
+              "first_UI_round": 7,
+              "last_UI_round": 11
+            },
+            {
+              "skill_id": 7069,
+              "calls": 6,
+              "actual_HP_gain": 150000844,
+              "first_UI_round": 7,
+              "last_UI_round": 12
+            }
+          ],
+          "field_zone_history": [
+            {
+              "id": 253,
+              "UI_round": 7,
+              "before": [],
+              "after": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 4
+                }
+              ]
+            },
+            {
+              "id": 2891,
+              "UI_round": 11,
+              "before": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 4
+                }
+              ],
+              "after": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 3
+                }
+              ]
+            },
+            {
+              "id": 2969,
+              "UI_round": 11,
+              "before": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 3
+                }
+              ],
+              "after": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 2
+                }
+              ]
+            },
+            {
+              "id": 3050,
+              "UI_round": 11,
+              "before": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 2
+                }
+              ],
+              "after": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 1
+                }
+              ]
+            },
+            {
+              "id": 3056,
+              "UI_round": 11,
+              "before": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 1
+                }
+              ],
+              "after": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 2
+                }
+              ]
+            },
+            {
+              "id": 3129,
+              "UI_round": 11,
+              "before": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 2
+                }
+              ],
+              "after": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 3
+                }
+              ]
+            },
+            {
+              "id": 3255,
+              "UI_round": 12,
+              "before": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 3
+                }
+              ],
+              "after": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 2
+                }
+              ]
+            },
+            {
+              "id": 3490,
+              "UI_round": 12,
+              "before": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 2
+                }
+              ],
+              "after": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 1
+                }
+              ]
+            }
+          ],
+          "unique_friendly_598_full_view_position_changes": [
+            {
+              "microstep": 128,
+              "turn_internal": 13,
+              "UI_round": 7,
+              "position": 4,
+              "hp": 1,
+              "wall_HP": 45000,
+              "all_friendly_positions": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "microstep": 694,
+              "turn_internal": 22,
+              "UI_round": 11,
+              "position": 3,
+              "hp": 125075187,
+              "wall_HP": 45000,
+              "all_friendly_positions": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "microstep": 749,
+              "turn_internal": 23,
+              "UI_round": 12,
+              "position": 2,
+              "hp": 150076867,
+              "wall_HP": 45000,
+              "all_friendly_positions": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "unique_friendly_598_birth_snapshot": {
+            "position": 4,
+            "card_id": 598,
+            "level": 90,
+            "stars": 5,
+            "blessing1": 2248,
+            "blessing2": 0,
+            "skin": 0,
+            "remaining_wait": 5,
+            "evolve": 0,
+            "attack": 1,
+            "attack_base": 600,
+            "hp": 1,
+            "hp_base": 500000000,
+            "max_hp": 500000000,
+            "state": 2
+          },
+          "unique_friendly_598_birth_metadata": {
+            "card_id": 598,
+            "position": 4,
+            "runtime_current_country_raw": 2,
+            "typed_equipment_slots": {
+              "inscription": 2248,
+              "rune": 0,
+              "skin": 0
+            },
+            "skill_vector_slot_count": 11,
+            "ordered_skills": [
+              {
+                "ordinal": 0,
+                "skill_id": 6020,
+                "prototype": 17,
+                "priority": 0
+              },
+              {
+                "ordinal": 1,
+                "skill_id": 7067,
+                "prototype": 347,
+                "priority": 0
+              },
+              {
+                "ordinal": 2,
+                "skill_id": 7069,
+                "prototype": 52,
+                "priority": 0
+              },
+              {
+                "ordinal": 3,
+                "skill_id": 7070,
+                "prototype": 12,
+                "priority": 0
+              },
+              {
+                "ordinal": 4,
+                "skill_id": 7072,
+                "prototype": 304,
+                "priority": 0
+              },
+              {
+                "ordinal": 5,
+                "skill_id": 7026,
+                "prototype": 341,
+                "priority": 0
+              },
+              {
+                "ordinal": 6,
+                "skill_id": 6712,
+                "prototype": 230,
+                "priority": 0
+              },
+              {
+                "ordinal": 7,
+                "skill_id": 1003,
+                "prototype": 340,
+                "priority": 0
+              },
+              {
+                "ordinal": 8,
+                "skill_id": 8001,
+                "prototype": 60,
+                "priority": 0
+              },
+              {
+                "ordinal": 9,
+                "skill_id": 2248,
+                "prototype": 85,
+                "priority": 0
+              },
+              {
+                "ordinal": 10,
+                "skill_id": 7071,
+                "prototype": 235,
+                "priority": 200
+              }
+            ]
+          },
+          "6020_exec_events": [],
+          "successful_P94_XuSheng_count": 1,
+          "first_successful_P94_XuSheng": {
+            "id": 3125,
+            "return_id": 3131,
+            "UI_round": 11,
+            "source": {
+              "instance": "guest-card-0011",
+              "card_id": 598,
+              "owner_side": "down",
+              "state": 2,
+              "position": 4,
+              "hp": 125075187,
+              "max_hp": 500004200,
+              "attack_total": 0
+            },
+            "input_Card_id": 691,
+            "direct_caller": {
+              "method": "ActiveSkillConjure::exec(BattleLogic*)",
+              "prototype": 94,
+              "skill_id": 7068,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "new_card": {
+              "instance": "guest-card-0017",
+              "card_id": 691,
+              "owner_side": "down",
+              "state": 2,
+              "position": 2,
+              "hp": 150000,
+              "max_hp": 150000,
+              "attack_total": 750
+            },
+            "field_count_before": 3
+          }
+        },
+        "guest-card-0016": {
+          "producer": {
+            "id": 3053,
+            "return_id": 3058,
+            "UI_round": 11,
+            "source": {
+              "instance": "guest-card-0005",
+              "card_id": 64,
+              "owner_side": "down",
+              "state": 3,
+              "position": -1,
+              "hp": -3770,
+              "max_hp": 17630,
+              "attack_total": 1500
+            },
+            "input_Card_id": 691,
+            "direct_caller": {
+              "method": "ActiveSkillConjureRandomEnemyField::exec(BattleLogic*)",
+              "prototype": 100,
+              "skill_id": 2886,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "new_card": {
+              "instance": "guest-card-0016",
+              "card_id": 691,
+              "owner_side": "down",
+              "state": 2,
+              "position": 1,
+              "hp": 1,
+              "max_hp": 150000,
+              "attack_total": 1
+            },
+            "field_count_before": 2
+          },
+          "final": {
+            "instance": "guest-card-0016",
+            "card_id": 691,
+            "owner_side": "down",
+            "state": 4,
+            "position": -1,
+            "hp": -99,
+            "max_hp": 150000,
+            "attack_total": 200
+          },
+          "first_positive_heal": null,
+          "first_base_damage": {
+            "id": 3245,
+            "return_id": 3251,
+            "UI_round": 12,
+            "request": 100,
+            "native_return": 1,
+            "HP_before": 1,
+            "HP_after": -99,
+            "direct_caller": {
+              "method": "PassiveSkillRevengeReflect::exec(BattleLogic*)",
+              "prototype": 205,
+              "skill_id": 7073,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "parent_skill_context": [
+              {
+                "skill_id": 7073,
+                "prototype": 205,
+                "owner": "guest-card-0009",
+                "card_id": 598
+              }
+            ],
+            "source_card_instance": null,
+            "caller_lr": "0x109fa618"
+          },
+          "HP_writers_before_first_damage": [],
+          "heal_summary": [],
+          "field_zone_history": [
+            {
+              "id": 3057,
+              "UI_round": 11,
+              "before": [],
+              "after": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 1
+                }
+              ]
+            },
+            {
+              "id": 3256,
+              "UI_round": 12,
+              "before": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 1
+                }
+              ],
+              "after": []
+            }
+          ],
+          "unique_friendly_598_full_view_position_changes": [],
+          "unique_friendly_598_birth_snapshot": null,
+          "unique_friendly_598_birth_metadata": null,
+          "6020_exec_events": [],
+          "successful_P94_XuSheng_count": 0,
+          "first_successful_P94_XuSheng": null
+        }
+      },
+      "all_producer_counts": [
+        {
+          "side": "down",
+          "input_card_id": 598,
+          "prototype": 100,
+          "calls": 1,
+          "successful": 1
+        },
+        {
+          "side": "down",
+          "input_card_id": 691,
+          "prototype": 94,
+          "calls": 1,
+          "successful": 1
+        },
+        {
+          "side": "down",
+          "input_card_id": 691,
+          "prototype": 100,
+          "calls": 1,
+          "successful": 1
+        },
+        {
+          "side": "up",
+          "input_card_id": 691,
+          "prototype": 94,
+          "calls": 4,
+          "successful": 4
+        }
+      ],
+      "primary_7026_attack_increases": {
+        "count": 6,
+        "sum_positive_increases": 60000,
+        "all_increases_are_10000": true,
+        "first": {
+          "id": 2900,
+          "return_id": 2903,
+          "UI_round": 11,
+          "method": "PassiveSkillPowerupDie::exec(BattleLogic*)",
+          "skill_id": 7026,
+          "prototype": 341,
+          "attack_before": 1000,
+          "attack_after": 11000
+        },
+        "last": {
+          "id": 3528,
+          "return_id": 3531,
+          "UI_round": 12,
+          "method": "PassiveSkillPowerupDie::exec(BattleLogic*)",
+          "skill_id": 7026,
+          "prototype": 341,
+          "attack_before": 47800,
+          "attack_after": 57800
+        }
+      }
+    },
+    "C7812": {
+      "group": "C",
+      "seed": 7812,
+      "target": 1004,
+      "base_path": "outputs/1004-c-high-CP-20261103-run001",
+      "main_CP_gzip_bytes_equal": true,
+      "main_CP_decompressed_bytes_equal": true,
+      "decompressed_bytes": 209900279,
+      "decompressed_sha256": "f9500130c5e6b45c696670e45f42c78da6b949c9453a352bde3d65953f052a28",
+      "full_views": 3301,
+      "events": 15701,
+      "exec_calls": 3300,
+      "primary_instance": "guest-card-0009",
+      "primary_known": 789566,
+      "primary_positive_base_calls": 135,
+      "primary_damage_stores": 209,
+      "terminal": {
+        "turn_internal": 80,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": true,
+        "player_died": false
+      },
+      "terminal_wall_HP": 30350,
+      "original_cards": [
+        {
+          "instance": "guest-card-0001",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0001",
+            "card_id": 69,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 7830,
+            "max_hp": 7830,
+            "attack_total": 99
+          },
+          "final": {
+            "instance": "guest-card-0001",
+            "card_id": 69,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -25520,
+            "max_hp": 23230,
+            "attack_total": 0
+          },
+          "first_field": {
+            "id": 48,
+            "UI_round": 3
+          },
+          "grave_entries": [
+            {
+              "id": 3527,
+              "UI_round": 12
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0002",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0002",
+            "card_id": 26,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 4400,
+            "max_hp": 4400,
+            "attack_total": 450
+          },
+          "final": {
+            "instance": "guest-card-0002",
+            "card_id": 26,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -6475,
+            "max_hp": 10000,
+            "attack_total": 0
+          },
+          "first_field": {
+            "id": 104,
+            "UI_round": 5
+          },
+          "grave_entries": [
+            {
+              "id": 3453,
+              "UI_round": 12
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0003",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0003",
+            "card_id": 73,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 4920,
+            "max_hp": 4920,
+            "attack_total": 720
+          },
+          "final": {
+            "instance": "guest-card-0003",
+            "card_id": 73,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -5472,
+            "max_hp": 11920,
+            "attack_total": 0
+          },
+          "first_field": {
+            "id": 105,
+            "UI_round": 5
+          },
+          "grave_entries": [
+            {
+              "id": 3454,
+              "UI_round": 12
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0004",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0004",
+            "card_id": 12,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 6830,
+            "max_hp": 6830,
+            "attack_total": 1070
+          },
+          "final": {
+            "instance": "guest-card-0004",
+            "card_id": 12,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -39620,
+            "max_hp": 9630,
+            "attack_total": 1190
+          },
+          "first_field": {
+            "id": 3705,
+            "UI_round": 13
+          },
+          "grave_entries": [
+            {
+              "id": 4156,
+              "UI_round": 13
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0005",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0005",
+            "card_id": 64,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 3000,
+            "max_hp": 3000,
+            "attack_total": 1500
+          },
+          "final": {
+            "instance": "guest-card-0005",
+            "card_id": 64,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -742,
+            "max_hp": 14830,
+            "attack_total": 1500
+          },
+          "first_field": {
+            "id": 246,
+            "UI_round": 7
+          },
+          "grave_entries": [
+            {
+              "id": 3021,
+              "UI_round": 11
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0006",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0006",
+            "card_id": 35,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 6950,
+            "max_hp": 6950,
+            "attack_total": 866
+          },
+          "final": {
+            "instance": "guest-card-0006",
+            "card_id": 35,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -40900,
+            "max_hp": 8350,
+            "attack_total": 866
+          },
+          "first_field": {
+            "id": 3706,
+            "UI_round": 13
+          },
+          "grave_entries": [
+            {
+              "id": 4157,
+              "UI_round": 13
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0007",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0007",
+            "card_id": 8,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 2000,
+            "max_hp": 2000,
+            "attack_total": 330
+          },
+          "final": {
+            "instance": "guest-card-0007",
+            "card_id": 8,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -44350,
+            "max_hp": 4900,
+            "attack_total": 330
+          },
+          "first_field": {
+            "id": 3707,
+            "UI_round": 13
+          },
+          "grave_entries": [
+            {
+              "id": 4158,
+              "UI_round": 13
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0008",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0008",
+            "card_id": 49,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 3600,
+            "max_hp": 3600,
+            "attack_total": 455
+          },
+          "final": {
+            "instance": "guest-card-0008",
+            "card_id": 49,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -44477,
+            "max_hp": 5000,
+            "attack_total": 455
+          },
+          "first_field": {
+            "id": 3708,
+            "UI_round": 13
+          },
+          "grave_entries": [
+            {
+              "id": 4159,
+              "UI_round": 13
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0009",
+          "role": "primary",
+          "initial": {
+            "instance": "guest-card-0009",
+            "card_id": 598,
+            "owner_side": "up",
+            "state": 0,
+            "position": -1,
+            "hp": 500000000,
+            "max_hp": 500000000,
+            "attack_total": 600
+          },
+          "final": {
+            "instance": "guest-card-0009",
+            "card_id": 598,
+            "owner_side": "up",
+            "state": 2,
+            "position": 0,
+            "hp": 499232705,
+            "max_hp": 500000000,
+            "attack_total": 304050
+          },
+          "first_field": {
+            "id": 198,
+            "UI_round": 6
+          },
+          "grave_entries": []
+        },
+        {
+          "instance": "guest-card-0010",
+          "role": "add",
+          "initial": {
+            "instance": "guest-card-0010",
+            "card_id": 549,
+            "owner_side": "up",
+            "state": 0,
+            "position": -1,
+            "hp": 500000000,
+            "max_hp": 500000000,
+            "attack_total": 800
+          },
+          "final": {
+            "instance": "guest-card-0010",
+            "card_id": 549,
+            "owner_side": "up",
+            "state": 2,
+            "position": 3,
+            "hp": 499804200,
+            "max_hp": 500000000,
+            "attack_total": 0
+          },
+          "first_field": {
+            "id": 11899,
+            "UI_round": 31
+          },
+          "grave_entries": []
+        }
+      ],
+      "friendly_P100_attempts": [
+        {
+          "id": 249,
+          "return_id": 255,
+          "UI_round": 7,
+          "skill_id": 2868,
+          "owner_state": 2,
+          "produced": [
+            {
+              "instance": "guest-card-0011",
+              "card_id": 598,
+              "owner_side": "down",
+              "state": 2,
+              "position": 4,
+              "hp": 1,
+              "max_hp": 500000000,
+              "attack_total": 1
+            }
+          ]
+        },
+        {
+          "id": 265,
+          "return_id": 266,
+          "UI_round": 7,
+          "skill_id": 2868,
+          "owner_state": 2,
+          "produced": []
+        },
+        {
+          "id": 3024,
+          "return_id": 3031,
+          "UI_round": 11,
+          "skill_id": 2886,
+          "owner_state": 3,
+          "produced": [
+            {
+              "instance": "guest-card-0016",
+              "card_id": 691,
+              "owner_side": "down",
+              "state": 2,
+              "position": 3,
+              "hp": 1,
+              "max_hp": 150000,
+              "attack_total": 1
+            }
+          ]
+        }
+      ],
+      "primary_damage_buckets": [
+        {
+          "prototype": null,
+          "skill_id": null,
+          "exact_matching_skill_owner": null,
+          "owner_card_id": null,
+          "subtotal": 347991,
+          "calls": 115,
+          "first_round": 7,
+          "last_round": 40
+        },
+        {
+          "prototype": 12,
+          "skill_id": 7070,
+          "exact_matching_skill_owner": "guest-card-0011",
+          "owner_card_id": 598,
+          "subtotal": 200901,
+          "calls": 11,
+          "first_round": 7,
+          "last_round": 40
+        },
+        {
+          "prototype": 205,
+          "skill_id": 7073,
+          "exact_matching_skill_owner": "guest-card-0001",
+          "owner_card_id": 69,
+          "subtotal": 22125,
+          "calls": 6,
+          "first_round": 7,
+          "last_round": 12
+        },
+        {
+          "prototype": 97,
+          "skill_id": 1108,
+          "exact_matching_skill_owner": "guest-card-0006",
+          "owner_card_id": 35,
+          "subtotal": 18550,
+          "calls": 2,
+          "first_round": 13,
+          "last_round": 13
+        },
+        {
+          "prototype": 60,
+          "skill_id": 8001,
+          "exact_matching_skill_owner": "guest-card-0011",
+          "owner_card_id": 598,
+          "subtotal": 199999,
+          "calls": 1,
+          "first_round": 31,
+          "last_round": 31
+        }
+      ],
+      "large_primary_damage": [
+        {
+          "id": 11722,
+          "return_id": 11724,
+          "UI_round": 31,
+          "request": 199999,
+          "native_return": 199999,
+          "HP_before": 499912504,
+          "HP_after": 499712505,
+          "direct_caller": {
+            "method": "ActiveSkillMultiDamageEx::exec(BattleLogic*)",
+            "prototype": 60,
+            "skill_id": 8001,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "parent_skill_context": [
+            {
+              "skill_id": 8001,
+              "prototype": 60,
+              "owner": "guest-card-0011",
+              "card_id": 598
+            }
+          ],
+          "source_card_instance": null,
+          "caller_lr": "0x109ee0a0"
+        }
+      ],
+      "first_wall_damage": {
+        "id": 3610,
+        "step": 780,
+        "UI_round": 12,
+        "HP_before": 45000,
+        "HP_after": 43250,
+        "request": 1750,
+        "caller_lr": "0x109dc5d4",
+        "direct_caller": {
+          "method": null,
+          "prototype": null,
+          "skill_id": null,
+          "reason": "unknown_direct_method; outer stack is context only"
+        },
+        "parent_skill_context": [],
+        "previous_full_view_fields": {
+          "down": [
+            {
+              "card_id": 598,
+              "position": 4,
+              "hp": 150083331,
+              "attack": 8500,
+              "state": 2
+            }
+          ],
+          "up": [
+            {
+              "card_id": 598,
+              "position": 0,
+              "hp": 499978575,
+              "attack": 49450,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 1,
+              "hp": 130338,
+              "attack": 1750,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 2,
+              "hp": 140983,
+              "attack": 1350,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 3,
+              "hp": 144999,
+              "attack": 1750,
+              "state": 2
+            }
+          ]
+        }
+      },
+      "last_wall_damage": {
+        "id": 15696,
+        "step": 3297,
+        "UI_round": 40,
+        "HP_before": 30550,
+        "HP_after": 30350,
+        "request": 200,
+        "caller_lr": "0x109dc5d4",
+        "direct_caller": {
+          "method": null,
+          "prototype": null,
+          "skill_id": null,
+          "reason": "unknown_direct_method; outer stack is context only"
+        },
+        "parent_skill_context": [],
+        "previous_full_view_fields": {
+          "down": [
+            {
+              "card_id": 598,
+              "position": 0,
+              "hp": 499388600,
+              "attack": 22500,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 1,
+              "hp": 148850,
+              "attack": 0,
+              "state": 2
+            }
+          ],
+          "up": [
+            {
+              "card_id": 598,
+              "position": 0,
+              "hp": 499232705,
+              "attack": 304050,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 1,
+              "hp": 109700,
+              "attack": 700,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 2,
+              "hp": 109700,
+              "attack": 0,
+              "state": 2
+            },
+            {
+              "card_id": 549,
+              "position": 3,
+              "hp": 499804200,
+              "attack": 0,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 4,
+              "hp": 150000,
+              "attack": 200,
+              "state": 2
+            }
+          ]
+        }
+      },
+      "wall_damage_events": 17,
+      "selected_after_screening": true,
+      "adds_independent_seed_samples": 0,
+      "full_per_round_curve_matches_fast_run": true,
+      "request_source_refs_checked": 29,
+      "friendly_P100_copies": {
+        "guest-card-0011": {
+          "producer": {
+            "id": 250,
+            "return_id": 254,
+            "UI_round": 7,
+            "source": {
+              "instance": "guest-card-0005",
+              "card_id": 64,
+              "owner_side": "down",
+              "state": 2,
+              "position": 3,
+              "hp": 3000,
+              "max_hp": 3000,
+              "attack_total": 1500
+            },
+            "input_Card_id": 598,
+            "direct_caller": {
+              "method": "ActiveSkillConjureRandomEnemyField::exec(BattleLogic*)",
+              "prototype": 100,
+              "skill_id": 2868,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "new_card": {
+              "instance": "guest-card-0011",
+              "card_id": 598,
+              "owner_side": "down",
+              "state": 2,
+              "position": 4,
+              "hp": 1,
+              "max_hp": 500000000,
+              "attack_total": 1
+            },
+            "field_count_before": 4
+          },
+          "final": {
+            "instance": "guest-card-0011",
+            "card_id": 598,
+            "owner_side": "down",
+            "state": 2,
+            "position": 0,
+            "hp": 499388600,
+            "max_hp": 500002800,
+            "attack_total": 22500
+          },
+          "first_positive_heal": {
+            "id": 331,
+            "return_id": 333,
+            "UI_round": 7,
+            "request": 1040,
+            "native_return": null,
+            "HP_before": 1,
+            "HP_after": 1041,
+            "direct_caller": {
+              "method": "ActiveSkillSingleHeal::exec(BattleLogic*)",
+              "prototype": 50,
+              "skill_id": 346,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "parent_skill_context": [
+              {
+                "skill_id": 346,
+                "prototype": 50,
+                "owner": "guest-card-0002",
+                "card_id": 26
+              }
+            ],
+            "source_card_instance": null,
+            "caller_lr": "0x109eb0b8"
+          },
+          "first_base_damage": {
+            "id": 563,
+            "return_id": 565,
+            "UI_round": 7,
+            "request": 100,
+            "native_return": 100,
+            "HP_before": 25021041,
+            "HP_after": 25020941,
+            "direct_caller": {
+              "method": "PassiveSkillRevengeReflect::exec(BattleLogic*)",
+              "prototype": 205,
+              "skill_id": 7073,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "parent_skill_context": [
+              {
+                "skill_id": 7073,
+                "prototype": 205,
+                "owner": "guest-card-0009",
+                "card_id": 598
+              }
+            ],
+            "source_card_instance": null,
+            "caller_lr": "0x109fa618"
+          },
+          "HP_writers_before_first_damage": [
+            {
+              "id": 332,
+              "UI_round": 7,
+              "before": 1,
+              "after": 1041,
+              "writer_pc": "0x9dd408",
+              "context": [
+                {
+                  "skill_id": 346,
+                  "prototype": 50,
+                  "owner": "guest-card-0002"
+                }
+              ]
+            },
+            {
+              "id": 350,
+              "UI_round": 7,
+              "before": 1041,
+              "after": 21041,
+              "writer_pc": "0x9dd408",
+              "context": [
+                {
+                  "skill_id": 356,
+                  "prototype": 61,
+                  "owner": "guest-card-0002"
+                }
+              ]
+            },
+            {
+              "id": 506,
+              "UI_round": 7,
+              "before": 21041,
+              "after": 25021041,
+              "writer_pc": "0x9dd408",
+              "context": [
+                {
+                  "skill_id": 7069,
+                  "prototype": 52,
+                  "owner": "guest-card-0011"
+                }
+              ]
+            }
+          ],
+          "heal_summary": [
+            {
+              "skill_id": 346,
+              "calls": 4,
+              "actual_HP_gain": 4040,
+              "first_UI_round": 7,
+              "last_UI_round": 10
+            },
+            {
+              "skill_id": 356,
+              "calls": 5,
+              "actual_HP_gain": 100000,
+              "first_UI_round": 7,
+              "last_UI_round": 12
+            },
+            {
+              "skill_id": 7069,
+              "calls": 34,
+              "actual_HP_gain": 509855322,
+              "first_UI_round": 7,
+              "last_UI_round": 40
+            },
+            {
+              "skill_id": 1118,
+              "calls": 2,
+              "actual_HP_gain": 50000,
+              "first_UI_round": 13,
+              "last_UI_round": 13
+            },
+            {
+              "skill_id": 2053,
+              "calls": 1,
+              "actual_HP_gain": 636,
+              "first_UI_round": 13,
+              "last_UI_round": 13
+            }
+          ],
+          "field_zone_history": [
+            {
+              "id": 253,
+              "UI_round": 7,
+              "before": [],
+              "after": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 4
+                }
+              ]
+            },
+            {
+              "id": 3022,
+              "UI_round": 11,
+              "before": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 4
+                }
+              ],
+              "after": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 3
+                }
+              ]
+            },
+            {
+              "id": 3028,
+              "UI_round": 11,
+              "before": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 3
+                }
+              ],
+              "after": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 4
+                }
+              ]
+            },
+            {
+              "id": 3455,
+              "UI_round": 12,
+              "before": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 4
+                }
+              ],
+              "after": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 1
+                }
+              ]
+            },
+            {
+              "id": 3528,
+              "UI_round": 12,
+              "before": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 1
+                }
+              ],
+              "after": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 0
+                }
+              ]
+            }
+          ],
+          "unique_friendly_598_full_view_position_changes": [
+            {
+              "microstep": 128,
+              "turn_internal": 13,
+              "UI_round": 7,
+              "position": 4,
+              "hp": 1,
+              "wall_HP": 45000,
+              "all_friendly_positions": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "microstep": 805,
+              "turn_internal": 24,
+              "UI_round": 12,
+              "position": 0,
+              "hp": 150083331,
+              "wall_HP": 39750,
+              "all_friendly_positions": [
+                0
+              ]
+            }
+          ],
+          "unique_friendly_598_birth_snapshot": {
+            "position": 4,
+            "card_id": 598,
+            "level": 90,
+            "stars": 5,
+            "blessing1": 2248,
+            "blessing2": 0,
+            "skin": 0,
+            "remaining_wait": 5,
+            "evolve": 0,
+            "attack": 1,
+            "attack_base": 600,
+            "hp": 1,
+            "hp_base": 500000000,
+            "max_hp": 500000000,
+            "state": 2
+          },
+          "unique_friendly_598_birth_metadata": {
+            "card_id": 598,
+            "position": 4,
+            "runtime_current_country_raw": 2,
+            "typed_equipment_slots": {
+              "inscription": 2248,
+              "rune": 0,
+              "skin": 0
+            },
+            "skill_vector_slot_count": 11,
+            "ordered_skills": [
+              {
+                "ordinal": 0,
+                "skill_id": 6020,
+                "prototype": 17,
+                "priority": 0
+              },
+              {
+                "ordinal": 1,
+                "skill_id": 7067,
+                "prototype": 347,
+                "priority": 0
+              },
+              {
+                "ordinal": 2,
+                "skill_id": 7069,
+                "prototype": 52,
+                "priority": 0
+              },
+              {
+                "ordinal": 3,
+                "skill_id": 7070,
+                "prototype": 12,
+                "priority": 0
+              },
+              {
+                "ordinal": 4,
+                "skill_id": 7072,
+                "prototype": 304,
+                "priority": 0
+              },
+              {
+                "ordinal": 5,
+                "skill_id": 7026,
+                "prototype": 341,
+                "priority": 0
+              },
+              {
+                "ordinal": 6,
+                "skill_id": 6712,
+                "prototype": 230,
+                "priority": 0
+              },
+              {
+                "ordinal": 7,
+                "skill_id": 1003,
+                "prototype": 340,
+                "priority": 0
+              },
+              {
+                "ordinal": 8,
+                "skill_id": 8001,
+                "prototype": 60,
+                "priority": 0
+              },
+              {
+                "ordinal": 9,
+                "skill_id": 2248,
+                "prototype": 85,
+                "priority": 0
+              },
+              {
+                "ordinal": 10,
+                "skill_id": 7071,
+                "prototype": 235,
+                "priority": 200
+              }
+            ]
+          },
+          "6020_exec_events": [],
+          "successful_P94_XuSheng_count": 28,
+          "first_successful_P94_XuSheng": {
+            "id": 4227,
+            "return_id": 4232,
+            "UI_round": 13,
+            "source": {
+              "instance": "guest-card-0011",
+              "card_id": 598,
+              "owner_side": "down",
+              "state": 2,
+              "position": 0,
+              "hp": 174994159,
+              "max_hp": 500002800,
+              "attack_total": 5100
+            },
+            "input_Card_id": 691,
+            "direct_caller": {
+              "method": "ActiveSkillConjure::exec(BattleLogic*)",
+              "prototype": 94,
+              "skill_id": 7068,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "new_card": {
+              "instance": "guest-card-0018",
+              "card_id": 691,
+              "owner_side": "down",
+              "state": 2,
+              "position": 1,
+              "hp": 150000,
+              "max_hp": 150000,
+              "attack_total": 750
+            },
+            "field_count_before": 1
+          }
+        },
+        "guest-card-0016": {
+          "producer": {
+            "id": 3025,
+            "return_id": 3030,
+            "UI_round": 11,
+            "source": {
+              "instance": "guest-card-0005",
+              "card_id": 64,
+              "owner_side": "down",
+              "state": 3,
+              "position": -1,
+              "hp": -742,
+              "max_hp": 14830,
+              "attack_total": 1500
+            },
+            "input_Card_id": 691,
+            "direct_caller": {
+              "method": "ActiveSkillConjureRandomEnemyField::exec(BattleLogic*)",
+              "prototype": 100,
+              "skill_id": 2886,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "new_card": {
+              "instance": "guest-card-0016",
+              "card_id": 691,
+              "owner_side": "down",
+              "state": 2,
+              "position": 3,
+              "hp": 1,
+              "max_hp": 150000,
+              "attack_total": 1
+            },
+            "field_count_before": 4
+          },
+          "final": {
+            "instance": "guest-card-0016",
+            "card_id": 691,
+            "owner_side": "down",
+            "state": 4,
+            "position": -1,
+            "hp": -6999,
+            "max_hp": 151400,
+            "attack_total": 700
+          },
+          "first_positive_heal": {
+            "id": 3158,
+            "return_id": 3160,
+            "UI_round": 12,
+            "request": 1000,
+            "native_return": null,
+            "HP_before": 1401,
+            "HP_after": 2401,
+            "direct_caller": {
+              "method": "ActiveSkillSingleHeal::exec(BattleLogic*)",
+              "prototype": 50,
+              "skill_id": 346,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "parent_skill_context": [
+              {
+                "skill_id": 346,
+                "prototype": 50,
+                "owner": "guest-card-0002",
+                "card_id": 26
+              }
+            ],
+            "source_card_instance": null,
+            "caller_lr": "0x109eb0b8"
+          },
+          "first_base_damage": {
+            "id": 3310,
+            "return_id": 3312,
+            "UI_round": 12,
+            "request": 100,
+            "native_return": 100,
+            "HP_before": 2401,
+            "HP_after": 2301,
+            "direct_caller": {
+              "method": "PassiveSkillRevengeReflect::exec(BattleLogic*)",
+              "prototype": 205,
+              "skill_id": 7073,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "parent_skill_context": [
+              {
+                "skill_id": 7073,
+                "prototype": 205,
+                "owner": "guest-card-0009",
+                "card_id": 598
+              }
+            ],
+            "source_card_instance": null,
+            "caller_lr": "0x109fa618"
+          },
+          "HP_writers_before_first_damage": [
+            {
+              "id": 3121,
+              "UI_round": 12,
+              "before": 1,
+              "after": 1401,
+              "writer_pc": "0x9de968",
+              "context": [
+                {
+                  "skill_id": 2368,
+                  "prototype": 43,
+                  "owner": "guest-card-0001"
+                }
+              ]
+            },
+            {
+              "id": 3159,
+              "UI_round": 12,
+              "before": 1401,
+              "after": 2401,
+              "writer_pc": "0x9dd408",
+              "context": [
+                {
+                  "skill_id": 346,
+                  "prototype": 50,
+                  "owner": "guest-card-0002"
+                }
+              ]
+            }
+          ],
+          "heal_summary": [
+            {
+              "skill_id": 346,
+              "calls": 1,
+              "actual_HP_gain": 1000,
+              "first_UI_round": 12,
+              "last_UI_round": 12
+            }
+          ],
+          "field_zone_history": [
+            {
+              "id": 3029,
+              "UI_round": 11,
+              "before": [],
+              "after": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 3
+                }
+              ]
+            },
+            {
+              "id": 3456,
+              "UI_round": 12,
+              "before": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 3
+                }
+              ],
+              "after": []
+            }
+          ],
+          "unique_friendly_598_full_view_position_changes": [],
+          "unique_friendly_598_birth_snapshot": null,
+          "unique_friendly_598_birth_metadata": null,
+          "6020_exec_events": [],
+          "successful_P94_XuSheng_count": 0,
+          "first_successful_P94_XuSheng": null
+        }
+      },
+      "all_producer_counts": [
+        {
+          "side": "down",
+          "input_card_id": 598,
+          "prototype": 100,
+          "calls": 1,
+          "successful": 1
+        },
+        {
+          "side": "down",
+          "input_card_id": 691,
+          "prototype": 94,
+          "calls": 28,
+          "successful": 28
+        },
+        {
+          "side": "down",
+          "input_card_id": 691,
+          "prototype": 100,
+          "calls": 1,
+          "successful": 1
+        },
+        {
+          "side": "up",
+          "input_card_id": 691,
+          "prototype": 94,
+          "calls": 11,
+          "successful": 11
+        }
+      ],
+      "primary_7026_attack_increases": {
+        "count": 36,
+        "sum_positive_increases": 360000,
+        "all_increases_are_10000": true,
+        "first": {
+          "id": 3045,
+          "return_id": 3048,
+          "UI_round": 11,
+          "method": "PassiveSkillPowerupDie::exec(BattleLogic*)",
+          "skill_id": 7026,
+          "prototype": 341,
+          "attack_before": 800,
+          "attack_after": 10800
+        },
+        "last": {
+          "id": 15464,
+          "return_id": 15467,
+          "UI_round": 40,
+          "method": "PassiveSkillPowerupDie::exec(BattleLogic*)",
+          "skill_id": 7026,
+          "prototype": 341,
+          "attack_before": 293850,
+          "attack_after": 303850
+        }
+      }
+    },
+    "A7800": {
+      "group": "A",
+      "seed": 7800,
+      "target": 1004,
+      "base_path": "outputs/1004-a-high-CP-20261103-run001",
+      "main_CP_gzip_bytes_equal": true,
+      "main_CP_decompressed_bytes_equal": true,
+      "decompressed_bytes": 198734417,
+      "decompressed_sha256": "da2a73c4ba0a8ed66e9417e4160b0dc7e677f32ce7dce127421895be0268f180",
+      "full_views": 3175,
+      "events": 14711,
+      "exec_calls": 3174,
+      "primary_instance": "guest-card-0009",
+      "primary_known": 603782,
+      "primary_positive_base_calls": 128,
+      "primary_damage_stores": 202,
+      "terminal": {
+        "turn_internal": 80,
+        "battle_end": true,
+        "player_down_win": false,
+        "time_over": true,
+        "player_died": false
+      },
+      "terminal_wall_HP": 25100,
+      "original_cards": [
+        {
+          "instance": "guest-card-0001",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0001",
+            "card_id": 12,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 6830,
+            "max_hp": 6830,
+            "attack_total": 1070
+          },
+          "final": {
+            "instance": "guest-card-0001",
+            "card_id": 12,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -24997,
+            "max_hp": 16630,
+            "attack_total": 1670
+          },
+          "first_field": {
+            "id": 63,
+            "UI_round": 5
+          },
+          "grave_entries": [
+            {
+              "id": 2622,
+              "UI_round": 11
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0002",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0002",
+            "card_id": 20,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 6350,
+            "max_hp": 6350,
+            "attack_total": 1051
+          },
+          "final": {
+            "instance": "guest-card-0002",
+            "card_id": 20,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -1931,
+            "max_hp": 9150,
+            "attack_total": 0
+          },
+          "first_field": {
+            "id": 64,
+            "UI_round": 5
+          },
+          "grave_entries": [
+            {
+              "id": 2170,
+              "UI_round": 10
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0003",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0003",
+            "card_id": 73,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 4920,
+            "max_hp": 4920,
+            "attack_total": 720
+          },
+          "final": {
+            "instance": "guest-card-0003",
+            "card_id": 73,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -8410,
+            "max_hp": 6320,
+            "attack_total": 0
+          },
+          "first_field": {
+            "id": 65,
+            "UI_round": 5
+          },
+          "grave_entries": [
+            {
+              "id": 2572,
+              "UI_round": 11
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0004",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0004",
+            "card_id": 69,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 7830,
+            "max_hp": 7830,
+            "attack_total": 99
+          },
+          "final": {
+            "instance": "guest-card-0004",
+            "card_id": 69,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -39784,
+            "max_hp": 23930,
+            "attack_total": 150
+          },
+          "first_field": {
+            "id": 110,
+            "UI_round": 6
+          },
+          "grave_entries": [
+            {
+              "id": 3152,
+              "UI_round": 12
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0005",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0005",
+            "card_id": 35,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 6950,
+            "max_hp": 6950,
+            "attack_total": 866
+          },
+          "final": {
+            "instance": "guest-card-0005",
+            "card_id": 35,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -3566,
+            "max_hp": 12550,
+            "attack_total": 0
+          },
+          "first_field": {
+            "id": 226,
+            "UI_round": 7
+          },
+          "grave_entries": [
+            {
+              "id": 2574,
+              "UI_round": 11
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0006",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0006",
+            "card_id": 64,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 3000,
+            "max_hp": 3000,
+            "attack_total": 1500
+          },
+          "final": {
+            "instance": "guest-card-0006",
+            "card_id": 64,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -3170,
+            "max_hp": 13880,
+            "attack_total": 1500
+          },
+          "first_field": {
+            "id": 2320,
+            "UI_round": 11
+          },
+          "grave_entries": [
+            {
+              "id": 2776,
+              "UI_round": 11
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0007",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0007",
+            "card_id": 8,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 2000,
+            "max_hp": 2000,
+            "attack_total": 330
+          },
+          "final": {
+            "instance": "guest-card-0007",
+            "card_id": 8,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -43100,
+            "max_hp": 7700,
+            "attack_total": 330
+          },
+          "first_field": {
+            "id": 2816,
+            "UI_round": 12
+          },
+          "grave_entries": [
+            {
+              "id": 3153,
+              "UI_round": 12
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0008",
+          "role": "friendly_original",
+          "initial": {
+            "instance": "guest-card-0008",
+            "card_id": 49,
+            "owner_side": "down",
+            "state": 0,
+            "position": -1,
+            "hp": 3600,
+            "max_hp": 3600,
+            "attack_total": 455
+          },
+          "final": {
+            "instance": "guest-card-0008",
+            "card_id": 49,
+            "owner_side": "down",
+            "state": 3,
+            "position": -1,
+            "hp": -44627,
+            "max_hp": 6400,
+            "attack_total": 455
+          },
+          "first_field": {
+            "id": 2817,
+            "UI_round": 12
+          },
+          "grave_entries": [
+            {
+              "id": 3154,
+              "UI_round": 12
+            }
+          ]
+        },
+        {
+          "instance": "guest-card-0009",
+          "role": "primary",
+          "initial": {
+            "instance": "guest-card-0009",
+            "card_id": 598,
+            "owner_side": "up",
+            "state": 0,
+            "position": -1,
+            "hp": 500000000,
+            "max_hp": 500000000,
+            "attack_total": 600
+          },
+          "final": {
+            "instance": "guest-card-0009",
+            "card_id": 598,
+            "owner_side": "up",
+            "state": 2,
+            "position": 0,
+            "hp": 499463214,
+            "max_hp": 500000000,
+            "attack_total": 302600
+          },
+          "first_field": {
+            "id": 171,
+            "UI_round": 6
+          },
+          "grave_entries": []
+        },
+        {
+          "instance": "guest-card-0010",
+          "role": "add",
+          "initial": {
+            "instance": "guest-card-0010",
+            "card_id": 549,
+            "owner_side": "up",
+            "state": 0,
+            "position": -1,
+            "hp": 500000000,
+            "max_hp": 500000000,
+            "attack_total": 800
+          },
+          "final": {
+            "instance": "guest-card-0010",
+            "card_id": 549,
+            "owner_side": "up",
+            "state": 2,
+            "position": 3,
+            "hp": 499882400,
+            "max_hp": 500000000,
+            "attack_total": 0
+          },
+          "first_field": {
+            "id": 12927,
+            "UI_round": 36
+          },
+          "grave_entries": []
+        }
+      ],
+      "friendly_P100_attempts": [
+        {
+          "id": 2323,
+          "return_id": 2324,
+          "UI_round": 11,
+          "skill_id": 2868,
+          "owner_state": 2,
+          "produced": []
+        },
+        {
+          "id": 2330,
+          "return_id": 2331,
+          "UI_round": 11,
+          "skill_id": 2868,
+          "owner_state": 2,
+          "produced": []
+        },
+        {
+          "id": 2778,
+          "return_id": 2785,
+          "UI_round": 11,
+          "skill_id": 2886,
+          "owner_state": 3,
+          "produced": [
+            {
+              "instance": "guest-card-0015",
+              "card_id": 598,
+              "owner_side": "down",
+              "state": 2,
+              "position": 0,
+              "hp": 1,
+              "max_hp": 500000000,
+              "attack_total": 1
+            }
+          ]
+        }
+      ],
+      "primary_damage_buckets": [
+        {
+          "prototype": null,
+          "skill_id": null,
+          "exact_matching_skill_owner": null,
+          "owner_card_id": null,
+          "subtotal": 264170,
+          "calls": 115,
+          "first_round": 7,
+          "last_round": 40
+        },
+        {
+          "prototype": 97,
+          "skill_id": 1108,
+          "exact_matching_skill_owner": "guest-card-0005",
+          "owner_card_id": 35,
+          "subtotal": 15012,
+          "calls": 6,
+          "first_round": 7,
+          "last_round": 11
+        },
+        {
+          "prototype": 12,
+          "skill_id": 7070,
+          "exact_matching_skill_owner": "guest-card-0015",
+          "owner_card_id": 598,
+          "subtotal": 117601,
+          "calls": 5,
+          "first_round": 12,
+          "last_round": 40
+        },
+        {
+          "prototype": 12,
+          "skill_id": 2385,
+          "exact_matching_skill_owner": "guest-card-0004",
+          "owner_card_id": 69,
+          "subtotal": 7000,
+          "calls": 1,
+          "first_round": 12,
+          "last_round": 12
+        },
+        {
+          "prototype": 60,
+          "skill_id": 8001,
+          "exact_matching_skill_owner": "guest-card-0015",
+          "owner_card_id": 598,
+          "subtotal": 199999,
+          "calls": 1,
+          "first_round": 36,
+          "last_round": 36
+        }
+      ],
+      "large_primary_damage": [
+        {
+          "id": 12744,
+          "return_id": 12746,
+          "UI_round": 36,
+          "request": 199999,
+          "native_return": 199999,
+          "HP_before": 499947213,
+          "HP_after": 499747214,
+          "direct_caller": {
+            "method": "ActiveSkillMultiDamageEx::exec(BattleLogic*)",
+            "prototype": 60,
+            "skill_id": 8001,
+            "reason": "exact method range; SkillID only matching guest entry"
+          },
+          "parent_skill_context": [
+            {
+              "skill_id": 8001,
+              "prototype": 60,
+              "owner": "guest-card-0015",
+              "card_id": 598
+            }
+          ],
+          "source_card_instance": null,
+          "caller_lr": "0x109ee0a0"
+        }
+      ],
+      "first_wall_damage": {
+        "id": 2661,
+        "step": 633,
+        "UI_round": 11,
+        "HP_before": 45000,
+        "HP_after": 42250,
+        "request": 2750,
+        "caller_lr": "0x109dc5d4",
+        "direct_caller": {
+          "method": null,
+          "prototype": null,
+          "skill_id": null,
+          "reason": "unknown_direct_method; outer stack is context only"
+        },
+        "parent_skill_context": [],
+        "previous_full_view_fields": {
+          "down": [
+            {
+              "card_id": 69,
+              "position": 2,
+              "hp": 8230,
+              "attack": 0,
+              "state": 2
+            },
+            {
+              "card_id": 64,
+              "position": 4,
+              "hp": 2330,
+              "attack": 1500,
+              "state": 2
+            }
+          ],
+          "up": [
+            {
+              "card_id": 598,
+              "position": 0,
+              "hp": 499998400,
+              "attack": 40800,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 1,
+              "hp": 71851,
+              "attack": 2750,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 2,
+              "hp": 144784,
+              "attack": 2750,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 3,
+              "hp": 77400,
+              "attack": 2750,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 4,
+              "hp": 148600,
+              "attack": 2750,
+              "state": 2
+            }
+          ]
+        }
+      },
+      "last_wall_damage": {
+        "id": 14616,
+        "step": 3152,
+        "UI_round": 40,
+        "HP_before": 25300,
+        "HP_after": 25100,
+        "request": 200,
+        "caller_lr": "0x109dc5d4",
+        "direct_caller": {
+          "method": null,
+          "prototype": null,
+          "skill_id": null,
+          "reason": "unknown_direct_method; outer stack is context only"
+        },
+        "parent_skill_context": [],
+        "previous_full_view_fields": {
+          "down": [
+            {
+              "card_id": 598,
+              "position": 0,
+              "hp": 499395750,
+              "attack": 18700,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 1,
+              "hp": 150000,
+              "attack": 0,
+              "state": 2
+            }
+          ],
+          "up": [
+            {
+              "card_id": 598,
+              "position": 0,
+              "hp": 499463214,
+              "attack": 302600,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 1,
+              "hp": 32400,
+              "attack": 500,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 2,
+              "hp": 32400,
+              "attack": 200,
+              "state": 2
+            },
+            {
+              "card_id": 549,
+              "position": 3,
+              "hp": 499882400,
+              "attack": 0,
+              "state": 2
+            },
+            {
+              "card_id": 691,
+              "position": 4,
+              "hp": 69200,
+              "attack": 0,
+              "state": 2
+            }
+          ]
+        }
+      },
+      "wall_damage_events": 12,
+      "selected_after_screening": true,
+      "adds_independent_seed_samples": 0,
+      "full_per_round_curve_matches_fast_run": true,
+      "request_source_refs_checked": 29,
+      "friendly_P100_copies": {
+        "guest-card-0015": {
+          "producer": {
+            "id": 2779,
+            "return_id": 2784,
+            "UI_round": 11,
+            "source": {
+              "instance": "guest-card-0006",
+              "card_id": 64,
+              "owner_side": "down",
+              "state": 3,
+              "position": -1,
+              "hp": -3170,
+              "max_hp": 13880,
+              "attack_total": 1500
+            },
+            "input_Card_id": 598,
+            "direct_caller": {
+              "method": "ActiveSkillConjureRandomEnemyField::exec(BattleLogic*)",
+              "prototype": 100,
+              "skill_id": 2886,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "new_card": {
+              "instance": "guest-card-0015",
+              "card_id": 598,
+              "owner_side": "down",
+              "state": 2,
+              "position": 0,
+              "hp": 1,
+              "max_hp": 500000000,
+              "attack_total": 1
+            },
+            "field_count_before": 1
+          },
+          "final": {
+            "instance": "guest-card-0015",
+            "card_id": 598,
+            "owner_side": "down",
+            "state": 2,
+            "position": 0,
+            "hp": 499394250,
+            "max_hp": 500002800,
+            "attack_total": 17200
+          },
+          "first_positive_heal": {
+            "id": 2849,
+            "return_id": 2851,
+            "UI_round": 12,
+            "request": 25000142,
+            "native_return": null,
+            "HP_before": 2801,
+            "HP_after": 25002943,
+            "direct_caller": {
+              "method": "ActiveSkillHealSelf::exec(BattleLogic*)",
+              "prototype": 52,
+              "skill_id": 7069,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "parent_skill_context": [
+              {
+                "skill_id": 7069,
+                "prototype": 52,
+                "owner": "guest-card-0015",
+                "card_id": 598
+              }
+            ],
+            "source_card_instance": null,
+            "caller_lr": "0x109ebc2c"
+          },
+          "first_base_damage": {
+            "id": 2907,
+            "return_id": 2909,
+            "UI_round": 12,
+            "request": 100,
+            "native_return": 100,
+            "HP_before": 25002943,
+            "HP_after": 25002843,
+            "direct_caller": {
+              "method": "PassiveSkillRevengeReflect::exec(BattleLogic*)",
+              "prototype": 205,
+              "skill_id": 7073,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "parent_skill_context": [
+              {
+                "skill_id": 7073,
+                "prototype": 205,
+                "owner": "guest-card-0009",
+                "card_id": 598
+              }
+            ],
+            "source_card_instance": null,
+            "caller_lr": "0x109fa618"
+          },
+          "HP_writers_before_first_damage": [
+            {
+              "id": 2822,
+              "UI_round": 12,
+              "before": 1,
+              "after": 1401,
+              "writer_pc": "0x9de968",
+              "context": [
+                {
+                  "skill_id": 1631,
+                  "prototype": 43,
+                  "owner": "guest-card-0008"
+                }
+              ]
+            },
+            {
+              "id": 2836,
+              "UI_round": 12,
+              "before": 1401,
+              "after": 2801,
+              "writer_pc": "0x9de968",
+              "context": [
+                {
+                  "skill_id": 1631,
+                  "prototype": 43,
+                  "owner": "guest-card-0008"
+                }
+              ]
+            },
+            {
+              "id": 2850,
+              "UI_round": 12,
+              "before": 2801,
+              "after": 25002943,
+              "writer_pc": "0x9dd408",
+              "context": [
+                {
+                  "skill_id": 7069,
+                  "prototype": 52,
+                  "owner": "guest-card-0015"
+                }
+              ]
+            }
+          ],
+          "heal_summary": [
+            {
+              "skill_id": 7069,
+              "calls": 29,
+              "actual_HP_gain": 509994612,
+              "first_UI_round": 12,
+              "last_UI_round": 40
+            },
+            {
+              "skill_id": 2053,
+              "calls": 1,
+              "actual_HP_gain": 636,
+              "first_UI_round": 12,
+              "last_UI_round": 12
+            }
+          ],
+          "field_zone_history": [
+            {
+              "id": 2783,
+              "UI_round": 11,
+              "before": [],
+              "after": [
+                {
+                  "side": "down",
+                  "zone": "field",
+                  "slot": 0
+                }
+              ]
+            }
+          ],
+          "unique_friendly_598_full_view_position_changes": [
+            {
+              "microstep": 660,
+              "turn_internal": 22,
+              "UI_round": 11,
+              "position": 0,
+              "hp": 1,
+              "wall_HP": 39500,
+              "all_friendly_positions": [
+                0,
+                2
+              ]
+            }
+          ],
+          "unique_friendly_598_birth_snapshot": {
+            "position": 0,
+            "card_id": 598,
+            "level": 90,
+            "stars": 5,
+            "blessing1": 2248,
+            "blessing2": 0,
+            "skin": 0,
+            "remaining_wait": 5,
+            "evolve": 0,
+            "attack": 1,
+            "attack_base": 600,
+            "hp": 1,
+            "hp_base": 500000000,
+            "max_hp": 500000000,
+            "state": 2
+          },
+          "unique_friendly_598_birth_metadata": {
+            "card_id": 598,
+            "position": 0,
+            "runtime_current_country_raw": 2,
+            "typed_equipment_slots": {
+              "inscription": 2248,
+              "rune": 0,
+              "skin": 0
+            },
+            "skill_vector_slot_count": 11,
+            "ordered_skills": [
+              {
+                "ordinal": 0,
+                "skill_id": 6020,
+                "prototype": 17,
+                "priority": 0
+              },
+              {
+                "ordinal": 1,
+                "skill_id": 7067,
+                "prototype": 347,
+                "priority": 0
+              },
+              {
+                "ordinal": 2,
+                "skill_id": 7069,
+                "prototype": 52,
+                "priority": 0
+              },
+              {
+                "ordinal": 3,
+                "skill_id": 7070,
+                "prototype": 12,
+                "priority": 0
+              },
+              {
+                "ordinal": 4,
+                "skill_id": 7072,
+                "prototype": 304,
+                "priority": 0
+              },
+              {
+                "ordinal": 5,
+                "skill_id": 7026,
+                "prototype": 341,
+                "priority": 0
+              },
+              {
+                "ordinal": 6,
+                "skill_id": 6712,
+                "prototype": 230,
+                "priority": 0
+              },
+              {
+                "ordinal": 7,
+                "skill_id": 1003,
+                "prototype": 340,
+                "priority": 0
+              },
+              {
+                "ordinal": 8,
+                "skill_id": 8001,
+                "prototype": 60,
+                "priority": 0
+              },
+              {
+                "ordinal": 9,
+                "skill_id": 2248,
+                "prototype": 85,
+                "priority": 0
+              },
+              {
+                "ordinal": 10,
+                "skill_id": 7071,
+                "prototype": 235,
+                "priority": 200
+              }
+            ]
+          },
+          "6020_exec_events": [],
+          "successful_P94_XuSheng_count": 29,
+          "first_successful_P94_XuSheng": {
+            "id": 3227,
+            "return_id": 3232,
+            "UI_round": 12,
+            "source": {
+              "instance": "guest-card-0015",
+              "card_id": 598,
+              "owner_side": "down",
+              "state": 2,
+              "position": 0,
+              "hp": 24871679,
+              "max_hp": 500002800,
+              "attack_total": 1
+            },
+            "input_Card_id": 691,
+            "direct_caller": {
+              "method": "ActiveSkillConjure::exec(BattleLogic*)",
+              "prototype": 94,
+              "skill_id": 7068,
+              "reason": "exact method range; SkillID only matching guest entry"
+            },
+            "new_card": {
+              "instance": "guest-card-0016",
+              "card_id": 691,
+              "owner_side": "down",
+              "state": 2,
+              "position": 1,
+              "hp": 150000,
+              "max_hp": 150000,
+              "attack_total": 750
+            },
+            "field_count_before": 1
+          }
+        }
+      },
+      "all_producer_counts": [
+        {
+          "side": "down",
+          "input_card_id": 598,
+          "prototype": 100,
+          "calls": 1,
+          "successful": 1
+        },
+        {
+          "side": "down",
+          "input_card_id": 691,
+          "prototype": 94,
+          "calls": 29,
+          "successful": 29
+        },
+        {
+          "side": "up",
+          "input_card_id": 691,
+          "prototype": 94,
+          "calls": 7,
+          "successful": 7
+        }
+      ],
+      "primary_7026_attack_increases": {
+        "count": 36,
+        "sum_positive_increases": 360000,
+        "all_increases_are_10000": true,
+        "first": {
+          "id": 2180,
+          "return_id": 2183,
+          "UI_round": 10,
+          "method": "PassiveSkillPowerupDie::exec(BattleLogic*)",
+          "skill_id": 7026,
+          "prototype": 341,
+          "attack_before": 800,
+          "attack_after": 10800
+        },
+        "last": {
+          "id": 14486,
+          "return_id": 14489,
+          "UI_round": 40,
+          "method": "PassiveSkillPowerupDie::exec(BattleLogic*)",
+          "skill_id": 7026,
+          "prototype": 341,
+          "attack_before": 292400,
+          "attack_after": 302400
+        }
+      }
+    }
+  },
+  "early_tail_sensitivity": {
+    "A": {
+      "excluded_highest_seed": 7800,
+      "remaining_n": 14,
+      "remaining_mean": 74646,
+      "highest_sample_share_of_sum": 0.3661890338944194,
+      "posthoc_diagnostic_only": true
+    },
+    "C": {
+      "excluded_highest_seed": 7812,
+      "remaining_n": 14,
+      "remaining_mean": 60002.642857142855,
+      "highest_sample_share_of_sum": 0.4845143264954716,
+      "posthoc_diagnostic_only": true
+    }
+  },
+  "confirmed_findings": [
+    "Both C7801 and C7812 produce friendly Card598 at UI7 from P100/2868 with current HP1, maxHP500000000, attack1, and four occupied friendly field slots before production. Both receive HuaTuo healing and own7069 self-heal before first observed damage.",
+    "All three friendly598 copies have6020 in their actual skill vectors but no6020 exec event in their complete traces. Only the original enemy598 executes6020. Do not assume the copy has activated taunt merely from its skill list. The copied card is level90/star5 with inscription2248 and rune0 in these traces.",
+    "C7801 is therefore not a failure to copy or heal. At step770 its friendly field positions are1 and2, while enemy original598 is position0 with attack58000. Step771 wallDamage3556 requests58000, wall45000 falls to0; clone still has150039067HP.",
+    "The wall event raw caller LR109dc5d4 maps to doAttackPlayer call at9dc5d0 in saved source009dc50c. This source mapping is recorded separately from the observer original unknown_direct_method label.",
+    "C7812 clone reaches position0 at UI12 and survives to UI40; A7800 initial P100/2868 attempts make no card, but after Zuoci enters grave, P100/2886 produces598 at UI11 directly in position0. A has no HuaTuo; JiaXu1631 first raises clone HP1->1401->2801, then own7069 heals before first damage.",
+    "C7812 UI31 and A7800 UI36 each have one original-primary199999 damage call from clone8001/P60. Their known-primary subtotals also include clone7070 damage200901 and117601 respectively. Unresolved direct base callers are preserved, not assigned wholesale to the clone.",
+    "Original enemy ZhouYu549 remains in hand in C7801, first enters UI31 in C7812 andUI36 in A7800. Configuration presence alone does not prove early passive sealing."
+  ],
+  "decisions": {
+    "C_reorder": "Not supported as a stable improvement: early C loses to B13/15 and to A12/15; late C loses to B15/15. The successful mechanism is real in selected traces but the complete-lineup objective fails in this screen.",
+    "B_healer": "1004 B beats A14/15 with higher median and P10, but sample minimum59694 is slightly below A61155 and B never reachesUI40. 1014 B wins8/15 only. Retain as an early-screen candidate, no definitive recommendation or cross-target transfer.",
+    "next_mechanism": "If continuing the copy route, preregister a full-team way to preserve/fill front position0 through the first allied-death wave and prevent wall bypass. More healing alone does not address observed low-tail failure. No new route or extra native execution is authorized by this receipt."
+  },
+  "unknown": [
+    "Frequency of copy success and field-gap failure across all90 fast runs, which lack full per-event raw here.",
+    "Stable mechanism and new-seed advantage of B; no B normal CP selected in this batch.",
+    "Whether a newly designed front-position plan can improve mean and lower tail simultaneously.",
+    "Complete attribution of primary base-damage calls whose direct caller is unresolved.",
+    "Live input equivalence, all-mode legality and server score formula."
+  ],
+  "limits": [
+    "Three traces were selected as extrema after screening; they diagnose mechanisms and add no independent samples.",
+    "Raw gzip and decompressed observation bytes match main versus cold CP; all guest memory bytes were not compared.",
+    "No full-family acceptance or global A-H/C counters promoted.",
+    "All candidates preserve observed owned star/level/inscriptions; no account edits or resource costs executed."
+  ],
+  "source_pins": [
+    {
+      "file": "docs/friday-hypotheses-20261103.md",
+      "bytes": 7422,
+      "sha256": "ef3f3295196441bbd2c63a142bf91d94c40aa3b5855e2d67ad96c77bacb38a12"
+    },
+    {
+      "file": "evidence/friday-prereg-20261103.json",
+      "bytes": 152829,
+      "sha256": "fc4bb1410c777702f4628021ef7d0d79316869adc7e2c683bb452fa8fa3a4df0"
+    },
+    {
+      "file": "outputs/friday-spec-20261103.json",
+      "bytes": 335,
+      "sha256": "50777d5a45fc0aa0800578c244c753968848ee420126ec4a5a8077054d63edc7"
+    },
+    {
+      "file": "outputs/read-friday-traces-20261103.py",
+      "bytes": 12293,
+      "sha256": "5fbe1ff90747a044960cff533ef794a2efacde1afba63645ea0fd063f7b99a91"
+    },
+    {
+      "file": "outputs/build-friday-result-20261103.py",
+      "bytes": 14251,
+      "sha256": "68d99f1462b26673b9db34404bd436ec2ca2ce9cc2626f9d955981d178d97313"
+    },
+    {
+      "file": "outputs/boss-terminal-bottlenecks-independent-20261102/saved-source/009dc50c.txt",
+      "bytes": 5186,
+      "sha256": "814794b42def044a5275be151704ce48f993b604242e70dd1344a722a2525bb3"
+    },
+    {
+      "file": "outputs/1004-mechanism-20261103-run001/summary.json",
+      "bytes": 24716,
+      "sha256": "7b0fb1c48f136cd7560e268030c96ec4c1c17cb17f80be0b2f607dd8b578daa9"
+    },
+    {
+      "file": "outputs/1004-mechanism-20261103-run001/results.jsonl",
+      "bytes": 14107,
+      "sha256": "de5ee04795876f792dc4a0eab63c82db2d81744c0b4d7c6e3994ac0df5a23565"
+    },
+    {
+      "file": "outputs/1004-mechanism-20261103-run001/scenario.json",
+      "bytes": 12338,
+      "sha256": "f73d09ece372b70fc0b3edd27d8d0cba014f50c7e6104d5b2ede440119cd9d60"
+    },
+    {
+      "file": "outputs/1004-mechanism-20261103-run001/request.json",
+      "bytes": 33516,
+      "sha256": "8edc3b6966eeb4b3030279bea611e952a8219d1ee8f5ae2c49c306a905af4f6a"
+    },
+    {
+      "file": "outputs/1004-mechanism-20261103-run001/plan.json",
+      "bytes": 41975,
+      "sha256": "03be6b559bcb93668ff62e479e5b89d7c17fb723654a20a0f6283ad16da5943b"
+    },
+    {
+      "file": "outputs/1004-mechanism-20261103-run001/authorization.json",
+      "bytes": 41823,
+      "sha256": "0f6d0f8f36eb4b0cf4aa8d98706f1b9284df210c6dc84d99149080caaa1f5041"
+    },
+    {
+      "file": "outputs/1014-mechanism-20261103-run001/summary.json",
+      "bytes": 24717,
+      "sha256": "3f0196a4112146d79b98b48bd2e626068b1660375aebb6bd4308f6acdcabbc26"
+    },
+    {
+      "file": "outputs/1014-mechanism-20261103-run001/results.jsonl",
+      "bytes": 13534,
+      "sha256": "f22a13f2409705e1149a51c3466255bb13c2a8ce7b3e7661a06cf8dd7346f830"
+    },
+    {
+      "file": "outputs/1014-mechanism-20261103-run001/scenario.json",
+      "bytes": 12338,
+      "sha256": "71a0d9e663369b69e2c497618fe754be063dfb8aa0183e108e4afc9a2a75a877"
+    },
+    {
+      "file": "outputs/1014-mechanism-20261103-run001/request.json",
+      "bytes": 33261,
+      "sha256": "b2aad068f54812b0f653d64769a68792c5a63cac6cc1bf05bcacf8b40b6072f8"
+    },
+    {
+      "file": "outputs/1014-mechanism-20261103-run001/plan.json",
+      "bytes": 41975,
+      "sha256": "05d3422392cb62568627d2a030e76ce2c52de5e4d53263b0752718976d8942b1"
+    },
+    {
+      "file": "outputs/1014-mechanism-20261103-run001/authorization.json",
+      "bytes": 41823,
+      "sha256": "0c4b24f61f10f2b0a1f456793c59fec87380f4bf5f797e19cd53de619c4b5a7d"
+    },
+    {
+      "file": "outputs/friday-trace-review-C7801-20261103.json",
+      "bytes": 63633,
+      "sha256": "2b003adcdb24cb0683de9d720cdda62c29a96d50d78b3926decaede3fca7f3c5"
+    },
+    {
+      "file": "outputs/1004-c-low-CP-20261103-run001/request.json",
+      "bytes": 34698,
+      "sha256": "07379e66c09422542886bef934b4a61d9024acdf1ebfc47ed8023bea34adcb0d"
+    },
+    {
+      "file": "outputs/1004-c-low-CP-20261103-run001/scenario.json",
+      "bytes": 12853,
+      "sha256": "bf5a2dcd1591ce81bbfac99846f2c047f759e1eee01b68ed76c99aad26ab41b3"
+    },
+    {
+      "file": "outputs/1004-c-low-CP-20261103-run001/preregistration.json",
+      "bytes": 8680,
+      "sha256": "678c6e68d373381a298dfae2e9d1c060a4c500de6573e691a77cb6e676246927"
+    },
+    {
+      "file": "outputs/1004-c-low-CP-20261103-run001/plan.json",
+      "bytes": 42208,
+      "sha256": "8a57004627ebfd7c06cf077f732322de4ae34922630626d495faee32a0ca0139"
+    },
+    {
+      "file": "outputs/1004-c-low-CP-20261103-run001/authorization.json",
+      "bytes": 42020,
+      "sha256": "26114abae96303eaf2d5a4e5beaa08ffd73e62e60b242d25fffcc4ed0d0fe779"
+    },
+    {
+      "file": "outputs/1004-c-low-CP-20261103-run001/summary.json",
+      "bytes": 23189,
+      "sha256": "3b538fcec41a5017537867baf1c0527f325c571f39dd150335da54f431f684c2"
+    },
+    {
+      "file": "outputs/1004-c-low-CP-20261103-run001/curve.json",
+      "bytes": 5942,
+      "sha256": "58df0395ef3ca389f9f84791db65e5824bf2a2b29760ac3514cd003147d1c485"
+    },
+    {
+      "file": "outputs/1004-c-low-CP-20261103-run001/native/main.raw.json.gz",
+      "bytes": 1768050,
+      "sha256": "3d60e875519e6fb77b654afec004edfda536d18caef8e4839cdd26e5fc10997f"
+    },
+    {
+      "file": "outputs/1004-c-low-CP-20261103-run001/native/CP.raw.json.gz",
+      "bytes": 1768050,
+      "sha256": "3d60e875519e6fb77b654afec004edfda536d18caef8e4839cdd26e5fc10997f"
+    },
+    {
+      "file": "outputs/1004-c-low-CP-20261103-run001/native/result.public.json",
+      "bytes": 833,
+      "sha256": "9c34c8664cad42fef4348cb5a487620609a518a240ca89caad1be8e52cc6ddf7"
+    },
+    {
+      "file": "outputs/1004-c-low-CP-20261103-run001/native/metrics.public.json",
+      "bytes": 942621,
+      "sha256": "3b887db0e283394cbc11373eb474cbfdc126cc07d8fd75bc0f8f0a6a0ec8002d"
+    },
+    {
+      "file": "outputs/1004-c-low-CP-20261103-run001/native/raw-progress.public.jsonl",
+      "bytes": 97876887,
+      "sha256": "9ec460544cff3bdd6472b23281aa749ae4c0c2588d2d84e391e1a7548e8739ba"
+    },
+    {
+      "file": "outputs/friday-trace-review-C7812-20261103.json",
+      "bytes": 251021,
+      "sha256": "9b3065c34b9fa62af9187955361ddbef87dc1616caff477461d2aa41ab11d44b"
+    },
+    {
+      "file": "outputs/1004-c-high-CP-20261103-run001/request.json",
+      "bytes": 34688,
+      "sha256": "f1d9936d26eb92f96ab4878112ae64737d8808b057535348df744e2e57efac15"
+    },
+    {
+      "file": "outputs/1004-c-high-CP-20261103-run001/scenario.json",
+      "bytes": 12842,
+      "sha256": "283887fa9e29885e35da5cf9398eace6f33eb5c7d8be75de8c247a16c22b369c"
+    },
+    {
+      "file": "outputs/1004-c-high-CP-20261103-run001/preregistration.json",
+      "bytes": 8684,
+      "sha256": "c4e0b87dc144c7563e309ad0c3e197b161693f53df7f4d06e2ffa804fbac8378"
+    },
+    {
+      "file": "outputs/1004-c-high-CP-20261103-run001/plan.json",
+      "bytes": 42211,
+      "sha256": "54de0eea3f6003d821068806f2c43152cfbbf557385fbf762f651be2963ccd16"
+    },
+    {
+      "file": "outputs/1004-c-high-CP-20261103-run001/authorization.json",
+      "bytes": 42024,
+      "sha256": "0a54eb48774540d09abd15d80d1817464c8f6fd4ef0f16c69257b95805782927"
+    },
+    {
+      "file": "outputs/1004-c-high-CP-20261103-run001/summary.json",
+      "bytes": 47041,
+      "sha256": "92e6245950d5b1ea0ba3d81f24fb09bcf65c1394bb3a337149170c2a6938c713"
+    },
+    {
+      "file": "outputs/1004-c-high-CP-20261103-run001/curve.json",
+      "bytes": 18109,
+      "sha256": "49a784d7804a3b025121053f1c56487a000687e576c327ce16f1787043f5aa1c"
+    },
+    {
+      "file": "outputs/1004-c-high-CP-20261103-run001/native/main.raw.json.gz",
+      "bytes": 9158065,
+      "sha256": "02112325a4e47e27ff2e83449b41edba423c5af9b805318b15cb011d6bcb59d7"
+    },
+    {
+      "file": "outputs/1004-c-high-CP-20261103-run001/native/CP.raw.json.gz",
+      "bytes": 9158065,
+      "sha256": "02112325a4e47e27ff2e83449b41edba423c5af9b805318b15cb011d6bcb59d7"
+    },
+    {
+      "file": "outputs/1004-c-high-CP-20261103-run001/native/result.public.json",
+      "bytes": 837,
+      "sha256": "4526efc63fb1084f4c9220711ed84f388f7d83fc053c2a4d9185d8d4b202bcf7"
+    },
+    {
+      "file": "outputs/1004-c-high-CP-20261103-run001/native/metrics.public.json",
+      "bytes": 4072847,
+      "sha256": "ceee829832383275924cdac0a86c4ce8d62946e5d5f353995e83e99c7d62b20b"
+    },
+    {
+      "file": "outputs/1004-c-high-CP-20261103-run001/native/raw-progress.public.jsonl",
+      "bytes": 476152746,
+      "sha256": "37db288ec6203ed14ecead89a6f4e4eea2daaa3a1c47a4d319f63d36c6963016"
+    },
+    {
+      "file": "outputs/friday-trace-review-A7800-20261103.json",
+      "bytes": 207737,
+      "sha256": "45c153092a0185532660111a1f38ad1c87d45faac74e72fa9d74e00127a62e59"
+    },
+    {
+      "file": "outputs/1004-a-high-CP-20261103-run001/request.json",
+      "bytes": 34701,
+      "sha256": "8473649777631aac9f5591e1f3dedef635c8a38e43d486aa5394790e47afcac5"
+    },
+    {
+      "file": "outputs/1004-a-high-CP-20261103-run001/scenario.json",
+      "bytes": 12853,
+      "sha256": "d8788a0746536cae3bf09749da79a3040871f4ae34785df121ebc05591f347dc"
+    },
+    {
+      "file": "outputs/1004-a-high-CP-20261103-run001/preregistration.json",
+      "bytes": 8683,
+      "sha256": "8146d388016381ca94fee296cf03fed8439852d211c6dc41fd532a719f65b6b2"
+    },
+    {
+      "file": "outputs/1004-a-high-CP-20261103-run001/plan.json",
+      "bytes": 42211,
+      "sha256": "907616b17c49f4e71ce65a3adbac90a01413414f23c639c50f0a24480b1f363d"
+    },
+    {
+      "file": "outputs/1004-a-high-CP-20261103-run001/authorization.json",
+      "bytes": 42024,
+      "sha256": "977c67e19851339bb3c0060511e2371159c26afed4044d415710be0c9b1ccd12"
+    },
+    {
+      "file": "outputs/1004-a-high-CP-20261103-run001/summary.json",
+      "bytes": 44871,
+      "sha256": "644d77e50ee81948f4dd469d61fac5c43b07d0f0d9675c68bc54e81316125aa1"
+    },
+    {
+      "file": "outputs/1004-a-high-CP-20261103-run001/curve.json",
+      "bytes": 18114,
+      "sha256": "cf590bbaf7c292a18ca9f7f8c405fdb012b7037a59cec15ad7f73ccbe1e041a5"
+    },
+    {
+      "file": "outputs/1004-a-high-CP-20261103-run001/native/main.raw.json.gz",
+      "bytes": 7737843,
+      "sha256": "45a5183683e99dc8525320e8e893e9bb99e73e1a1eea003de6e8de5eafc77736"
+    },
+    {
+      "file": "outputs/1004-a-high-CP-20261103-run001/native/CP.raw.json.gz",
+      "bytes": 7737843,
+      "sha256": "45a5183683e99dc8525320e8e893e9bb99e73e1a1eea003de6e8de5eafc77736"
+    },
+    {
+      "file": "outputs/1004-a-high-CP-20261103-run001/native/result.public.json",
+      "bytes": 837,
+      "sha256": "1c04261a2164a7438c7dce121b972b68ebdcd9765c53b0a5f0b1e0e8f53be2fa"
+    },
+    {
+      "file": "outputs/1004-a-high-CP-20261103-run001/native/metrics.public.json",
+      "bytes": 3716756,
+      "sha256": "662adbb1a68ffdc04073ad4458d8194816393b6308afe5c30fb2b4e383fdb3d1"
+    },
+    {
+      "file": "outputs/1004-a-high-CP-20261103-run001/native/raw-progress.public.jsonl",
+      "bytes": 454206619,
+      "sha256": "7b45d27b6170e8ba92ac8507d93a236a5f5959f09f74437c6b990bca0d80a825"
+    }
+  ]
+}
