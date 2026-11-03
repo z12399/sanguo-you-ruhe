@@ -1,0 +1,58 @@
+{
+  "kind": "1001_selected_grade6_double_skill_source",
+  "date": "2026-11-03",
+  "platform": "Google international Android 0.43.3 / 102",
+  "library": {
+    "file": "libMyGame.so",
+    "bytes": 19307264,
+    "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+  },
+  "functions": [
+    {
+      "va": "0xa04d74",
+      "symbols": [
+        "_ZN23PassiveSkillDoubleSkillC1EP10BattleCard",
+        "_ZN23PassiveSkillDoubleSkillC2EP10BattleCard"
+      ],
+      "bytes_hex": "882800b009008012008142fd28008052091c00b909c001911f4001f81f0403a91f2400b91fa000391ffc04a91f2000f909fc07a9084000791f5000f91f3000f91f6800b91f100179093800f9894200b0291545f908400291082009a968028052085800b9082b805229410091080800b9090000f900c000fc1fa00239c0035fd6",
+      "size_bytes": 128,
+      "sha256": "48bae2f09a71c06fcd20e7fd7e7f0ccd0a5722c6ce8941f6c677a1ccbc1f8d8b",
+      "disassembly": "Disassembly of section .text:\n\n0000000000a04d74 <PassiveSkillDoubleSkill::PassiveSkillDoubleSkill(BattleCard*)>:\n  a04d74:      \tadrp\tx8, 0xf15000 <rapidjson::internal::Pow10(int)::e+0x980>\n  a04d78:      \tmov\tw9, #-0x1               // =-1\n  a04d7c:      \tldr\td0, [x8, #0x500]\n  a04d80:      \tmov\tw8, #0x1                // =1\n  a04d84:      \tstr\tw9, [x0, #0x1c]\n  a04d88:      \tadd\tx9, x0, #0x70\n  a04d8c:      \tstur\txzr, [x0, #0x14]\n  a04d90:      \tstp\txzr, x1, [x0, #0x30]\n  a04d94:      \tstr\twzr, [x0, #0x24]\n  a04d98:      \tstrb\twzr, [x0, #0x28]\n  a04d9c:      \tstp\txzr, xzr, [x0, #0x48]\n  a04da0:      \tstr\txzr, [x0, #0x40]\n  a04da4:      \tstp\tx9, xzr, [x0, #0x78]\n  a04da8:      \tstrh\tw8, [x0, #0x20]\n  a04dac:      \tstr\txzr, [x0, #0xa0]\n  a04db0:      \tstr\txzr, [x0, #0x60]\n  a04db4:      \tstr\twzr, [x0, #0x68]\n  a04db8:      \tstrh\twzr, [x0, #0x88]\n  a04dbc:      \tstr\tx9, [x0, #0x70]\n  a04dc0:      \tadrp\tx9, 0x1255000\n  a04dc4:      \tldr\tx9, [x9, #0xa28]\n  a04dc8:      \tadd\tx8, x0, #0x90\n  a04dcc:      \tstp\tx8, x8, [x0, #0x90]\n  a04dd0:      \tmov\tw8, #0x13               // =19\n  a04dd4:      \tstr\tw8, [x0, #0x58]\n  a04dd8:      \tmov\tw8, #0x158              // =344\n  a04ddc:      \tadd\tx9, x9, #0x10\n  a04de0:      \tstr\tw8, [x0, #0x8]\n  a04de4:      \tstr\tx9, [x0]\n  a04de8:      \tstur\td0, [x0, #0xc]\n  a04dec:      \tstrb\twzr, [x0, #0xa8]\n  a04df0:      \tret\n",
+      "source": {
+        "file": "outputs/tuesday-grade6-source-20261103/0xa04d74.txt",
+        "bytes": 1406,
+        "sha256": "9c7210b0186e08f0c4756a43412f55e06fd3cf52401ea43847f7f8d8453e68a2"
+      }
+    },
+    {
+      "va": "0xa04df4",
+      "symbols": [
+        "_ZN23PassiveSkillDoubleSkill4execEP11BattleLogic"
+      ],
+      "bytes_hex": "f44fbea9fd7b01a9fd430091092844a92b0080520b2402393f010aeba00000540aa04239f30300aaaa0000347fa20239fd7b41a9f44fc2a8c0035fd6340140b9899201712c010054e80301aa810c805222008052e00308aa6539f2971f00146b8cfeff54250000149f1e03716c000054681240b90d0000149fae0471cc010054681240b9c9d390522900a0721f01096b89220351ad0000544a2c8f52caffbf7208010a0b681200b91f01096b2dfcff5412000014681240b9c9d390522900a0721f01096b89b20451ad0000544a2c8f52caffbf7208010a0b681200b91f01096b8d0000542800805268a200390300001468a24039e8f9ff34e00313aa0809f2972800805268a20239601e40f9fd7b41a9f44fc2a8ea60f217",
+      "size_bytes": 280,
+      "sha256": "846308781eca83814056ad0e27067be2cc0e87bcc1cb73e5c9b95ddc05c4b100",
+      "disassembly": "Disassembly of section .text:\n\n0000000000a04df4 <PassiveSkillDoubleSkill::exec(BattleLogic*)>:\n  a04df4:      \tstp\tx20, x19, [sp, #-0x20]!\n  a04df8:      \tstp\tx29, x30, [sp, #0x10]\n  a04dfc:      \tadd\tx29, sp, #0x10\n  a04e00:      \tldp\tx9, x10, [x0, #0x40]\n  a04e04:      \tmov\tw11, #0x1               // =1\n  a04e08:      \tstrb\tw11, [x0, #0x89]\n  a04e0c:      \tcmp\tx9, x10\n  a04e10:      \tb.eq\t0xa04e24 <PassiveSkillDoubleSkill::exec(BattleLogic*)+0x30>\n  a04e14:      \tldrb\tw10, [x0, #0xa8]\n  a04e18:      \tmov\tx19, x0\n  a04e1c:      \tcbz\tw10, 0xa04e30 <PassiveSkillDoubleSkill::exec(BattleLogic*)+0x3c>\n  a04e20:      \tstrb\twzr, [x19, #0xa8]\n  a04e24:      \tldp\tx29, x30, [sp, #0x10]\n  a04e28:      \tldp\tx20, x19, [sp], #0x20\n  a04e2c:      \tret\n  a04e30:      \tldr\tw20, [x9]\n  a04e34:      \tsubs\tw9, w20, #0x64\n  a04e38:      \tb.gt\t0xa04e5c <PassiveSkillDoubleSkill::exec(BattleLogic*)+0x68>\n  a04e3c:      \tmov\tx8, x1\n  a04e40:      \tmov\tw1, #0x64               // =100\n  a04e44:      \tmov\tw2, #0x1                // =1\n  a04e48:      \tmov\tx0, x8\n  a04e4c:      \tbl\t0x6933e0 <_ZN11BattleLogic14getRandomValueEii@plt>\n  a04e50:      \tcmp\tw0, w20\n  a04e54:      \tb.gt\t0xa04e24 <PassiveSkillDoubleSkill::exec(BattleLogic*)+0x30>\n  a04e58:      \tb\t0xa04eec <PassiveSkillDoubleSkill::exec(BattleLogic*)+0xf8>\n  a04e5c:      \tcmp\tw20, #0xc7\n  a04e60:      \tb.gt\t0xa04e6c <PassiveSkillDoubleSkill::exec(BattleLogic*)+0x78>\n  a04e64:      \tldr\tw8, [x19, #0x10]\n  a04e68:      \tb\t0xa04e9c <PassiveSkillDoubleSkill::exec(BattleLogic*)+0xa8>\n  a04e6c:      \tcmp\tw20, #0x12b\n  a04e70:      \tb.gt\t0xa04ea8 <PassiveSkillDoubleSkill::exec(BattleLogic*)+0xb4>\n  a04e74:      \tldr\tw8, [x19, #0x10]\n  a04e78:      \tmov\tw9, #0x869e             // =34462\n  a04e7c:      \tmovk\tw9, #0x1, lsl #16\n  a04e80:      \tcmp\tw8, w9\n  a04e84:      \tsub\tw9, w20, #0xc8\n  a04e88:      \tb.le\t0xa04e9c <PassiveSkillDoubleSkill::exec(BattleLogic*)+0xa8>\n  a04e8c:      \tmov\tw10, #0x7962            // =31074\n  a04e90:      \tmovk\tw10, #0xfffe, lsl #16\n  a04e94:      \tadd\tw8, w8, w10\n  a04e98:      \tstr\tw8, [x19, #0x10]\n  a04e9c:      \tcmp\tw8, w9\n  a04ea0:      \tb.le\t0xa04e24 <PassiveSkillDoubleSkill::exec(BattleLogic*)+0x30>\n  a04ea4:      \tb\t0xa04eec <PassiveSkillDoubleSkill::exec(BattleLogic*)+0xf8>\n  a04ea8:      \tldr\tw8, [x19, #0x10]\n  a04eac:      \tmov\tw9, #0x869e             // =34462\n  a04eb0:      \tmovk\tw9, #0x1, lsl #16\n  a04eb4:      \tcmp\tw8, w9\n  a04eb8:      \tsub\tw9, w20, #0x12c\n  a04ebc:      \tb.le\t0xa04ed0 <PassiveSkillDoubleSkill::exec(BattleLogic*)+0xdc>\n  a04ec0:      \tmov\tw10, #0x7962            // =31074\n  a04ec4:      \tmovk\tw10, #0xfffe, lsl #16\n  a04ec8:      \tadd\tw8, w8, w10\n  a04ecc:      \tstr\tw8, [x19, #0x10]\n  a04ed0:      \tcmp\tw8, w9\n  a04ed4:      \tb.le\t0xa04ee4 <PassiveSkillDoubleSkill::exec(BattleLogic*)+0xf0>\n  a04ed8:      \tmov\tw8, #0x1                // =1\n  a04edc:      \tstrb\tw8, [x19, #0x28]\n  a04ee0:      \tb\t0xa04eec <PassiveSkillDoubleSkill::exec(BattleLogic*)+0xf8>\n  a04ee4:      \tldrb\tw8, [x19, #0x28]\n  a04ee8:      \tcbz\tw8, 0xa04e24 <PassiveSkillDoubleSkill::exec(BattleLogic*)+0x30>\n  a04eec:      \tmov\tx0, x19\n  a04ef0:      \tbl\t0x687310 <_ZN14PrototypeSkill19playSkillNameEffectEv@plt>\n  a04ef4:      \tmov\tw8, #0x1                // =1\n  a04ef8:      \tstrb\tw8, [x19, #0xa8]\n  a04efc:      \tldr\tx0, [x19, #0x38]\n  a04f00:      \tldp\tx29, x30, [sp, #0x10]\n  a04f04:      \tldp\tx20, x19, [sp], #0x20\n  a04f08:      \tb\t0x69d2b0 <_ZN10BattleCard15resetSkillPhaseEv@plt>\n",
+      "source": {
+        "file": "outputs/tuesday-grade6-source-20261103/0xa04df4.txt",
+        "bytes": 3564,
+        "sha256": "ca2af7dc73a3bdb4692811baa24f127a430c10e739482409d2295b3fd3269f90"
+      }
+    },
+    {
+      "va": "0xa04f0c",
+      "symbols": [
+        "_ZN23PassiveSkillDoubleSkill9onTriggerEP10BattleCard"
+      ],
+      "bytes_hex": "f657bda9f44f01a9fd7b02a9fd830091085040f9f30300aaf40301aa080200b4680249a975420291090540f90a0040f91f0015eb490500f9080540f90a0100f97f5200f9c0000054160440f93e03f297df0215ebe00316aa81ffff54743200f9fd7b42a9f44f41a9f657c3a8c0035fd6",
+      "size_bytes": 112,
+      "sha256": "31d3bb7dd08c228775db169a3a39059f40585592d86a1fd586f67136450c61a3",
+      "disassembly": "Disassembly of section .text:\n\n0000000000a04f0c <PassiveSkillDoubleSkill::onTrigger(BattleCard*)>:\n  a04f0c:      \tstp\tx22, x21, [sp, #-0x30]!\n  a04f10:      \tstp\tx20, x19, [sp, #0x10]\n  a04f14:      \tstp\tx29, x30, [sp, #0x20]\n  a04f18:      \tadd\tx29, sp, #0x20\n  a04f1c:      \tldr\tx8, [x0, #0xa0]\n  a04f20:      \tmov\tx19, x0\n  a04f24:      \tmov\tx20, x1\n  a04f28:      \tcbz\tx8, 0xa04f68 <PassiveSkillDoubleSkill::onTrigger(BattleCard*)+0x5c>\n  a04f2c:      \tldp\tx8, x0, [x19, #0x90]\n  a04f30:      \tadd\tx21, x19, #0x90\n  a04f34:      \tldr\tx9, [x8, #0x8]\n  a04f38:      \tldr\tx10, [x0]\n  a04f3c:      \tcmp\tx0, x21\n  a04f40:      \tstr\tx9, [x10, #0x8]\n  a04f44:      \tldr\tx8, [x8, #0x8]\n  a04f48:      \tstr\tx10, [x8]\n  a04f4c:      \tstr\txzr, [x19, #0xa0]\n  a04f50:      \tb.eq\t0xa04f68 <PassiveSkillDoubleSkill::onTrigger(BattleCard*)+0x5c>\n  a04f54:      \tldr\tx22, [x0, #0x8]\n  a04f58:      \tbl\t0x685c50 <_ZdlPv@plt>\n  a04f5c:      \tcmp\tx22, x21\n  a04f60:      \tmov\tx0, x22\n  a04f64:      \tb.ne\t0xa04f54 <PassiveSkillDoubleSkill::onTrigger(BattleCard*)+0x48>\n  a04f68:      \tstr\tx20, [x19, #0x60]\n  a04f6c:      \tldp\tx29, x30, [sp, #0x20]\n  a04f70:      \tldp\tx20, x19, [sp, #0x10]\n  a04f74:      \tldp\tx22, x21, [sp], #0x30\n  a04f78:      \tret\n",
+      "source": {
+        "file": "outputs/tuesday-grade6-source-20261103/0xa04f0c.txt",
+        "bytes": 1270,
+        "sha256": "7d52370e192ae80451096c87d8bc263dad008333d1f057d2f8bfb472393f5fdc"
+      }
+    }
+  ]
+}
