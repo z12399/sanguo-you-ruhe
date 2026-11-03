@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-11-03 跨關養成與實例第一版
+
+按 338 持有快照分開現裝可用、額外養成與同一卡在不同關卡的銘文衝突，涵蓋 14 個焦點目標。此版截止於週五華佗／法術前排結果，新樣本另按日期及版本更新。[養成對照](boss-investment-guide-20261103.md) · [逐帶效果與持有核對](../evidence/boss-investment-guide-20261103.json)
+
 ## 2026-11-03 週五早場華佗保留帶與法術前排
 
 新 32 帶中，華佗隊 23 帶較高且 P10 上升，均值仍低於太史慈隊；原隊 7 條到 UI40 的高尾決定均值差異。中位 7904 的華佗實補 58,514。另一次固定 11400 的三個完整重播中，兩支法術隊能清徐盛，周瑜因此提早於 UI8 入場，兩隊首死和終局也提前。原王傷害與擊殺徐盛分開計算。[華佗結果](friday-huatuo-validation-result-20261103.md) · [華佗根審](../evidence/friday-huatuo-root-review-20261103.json) · [法術隊診斷](friday-caster-diagnostic-result-20261103.md) · [法術隊根審](../evidence/friday-caster-root-review-20261103.json)
