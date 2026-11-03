@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-11-03 邪張遼甄姬防護與悟法對照
+
+兩條舊低例的物防支援完整重播。根重算 54 筆直接普通傷及 112 筆獠牙、神聖分攤，直接普攻確實減量，神聖傷害全額實扣。三隊新 16 帶都撐滿，甄姬帶格擋或堅韌每一帶王傷均低於悟法，停止兩個換裝方案。[歷史診斷](guild-boss1101-defense-regression-result-20261103.md) · [根審](../evidence/guild-boss1101-defense-regression-root-review-20261103.json) · [新16帶結果](guild-boss1101-defense-screen-result-20261103.md)
+
 ## 2026-11-03 週四保法正與減攻時序
 
 早場 9400 三案各一組完整 main／cold CP。保法正方案的恩怨實補 24,005，童淵新推拿實補 34,417；提前曹仁仍於 UI8 才減到鏡像。早晚各 16 帶，保法正方案均值及 P10 皆低於現有曹仁隊。根直接核三份原王 HP 曲線、治療接收值與同帶篩選。[結果](thursday-support-result-20261103.md) · [原件審核](../evidence/thursday-support-diagnostic-root-review-20261103.json) · [逐帶重算](../evidence/thursday-support-screen-result-20261103.json)
