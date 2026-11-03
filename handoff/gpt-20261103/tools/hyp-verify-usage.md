@@ -67,3 +67,6 @@ $env:SANGUO_NATIVE_LIBRARY = 'E:/sanguo-you-ruhe-local/apk-resources/native-stat
 ```
 
 測試涵蓋來源與所有有效輸入竄改拒絕、三種基因組裝與快通道一致、實際持有來源未變、獨立 permit 與原 permit 互不接受、整份 main／CP 原件保存及 CP 失敗不產生成功結果。執行流程測試使用明示測試替身，不建立 VM；真正 native 的 B／D 驗證另列於上方收據，不計入這 13 項純測。
+
+
+後續[原始byte欄位邊界查核](../../../docs/native-observer-raw-fields-20261103.md)已將B控制中六類的兩欄差異定位到技能配置物件之外。使用結果時不得把這兩欄當該六類旗標；舊raw與工具來源不改，其他類型需各自核對。

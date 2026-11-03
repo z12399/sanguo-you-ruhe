@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "id": "observer-raw-field-boundary-review-20261103",
+  "date": "2026-11-03",
+  "status": "accepted_selected_six_classes_static_source_and_saved_raw_audit",
+  "scope": "僅P7／10／12／42／92／98在此B對照原件；不外推其他Prototype或實服。",
+  "review_method": "直接讀固定ELF的dynsym、PT_LOAD bytes與Prototype跳表；重新反組譯完整factory、六個完整constructor、共同收尾、返回及vector::assign。從兩份保存raw重新遞迴全量diff，不執行原生對局。",
+  "library": {
+    "file": "E:/sanguo-you-ruhe-local/apk-resources/native-static-20261031-2m6aobg0/libMyGame.so",
+    "bytes": 19307264,
+    "sha256": "31ee9c660dfabc1e324d89e23dcdbf4e2c4cb44eb49e5c0cd6c2079c2c0a1e4a"
+  },
+  "selected_classes": [
+    {
+      "prototype": 7,
+      "class_name": "ActiveSkillAttackDown",
+      "jump_table_entry_va": "0xf16f22",
+      "jump_table_value": 42,
+      "factory_case_va": "0xa3a33c",
+      "allocation_bytes": 88,
+      "constructor_symbol": "_ZN21ActiveSkillAttackDownC1EP10BattleCard",
+      "constructor": {
+        "va": "0x9e644c",
+        "bytes": 80,
+        "sha256": "fc38726db345c0a04b07e5f64badb6e4fdf4b447e38b8564f02c6c146a234b0e",
+        "saved_disassembly": {
+          "file": "outputs/observer-raw-boundary-independent-20261103/constructor-P7.txt",
+          "bytes": 929,
+          "sha256": "ee760494de2be725f83658cfc4d6c76351ab74211124eb478be7acbb47e8f5bb"
+        }
+      },
+      "constructor_calls": 0,
+      "constructor_object_pointer_unchanged": true,
+      "constructor_write_max_exclusive": 88,
+      "common_finish_va": "0xa3af20",
+      "returned_pointer": "original operator new result retained in x20"
+    },
+    {
+      "prototype": 10,
+      "class_name": "ActiveSkillAlienate",
+      "jump_table_entry_va": "0xf16f28",
+      "jump_table_value": 54,
+      "factory_case_va": "0xa3a36c",
+      "allocation_bytes": 88,
+      "constructor_symbol": "_ZN19ActiveSkillAlienateC1EP10BattleCard",
+      "constructor": {
+        "va": "0x9e6ea0",
+        "bytes": 80,
+        "sha256": "7ed63f7df13172cf15ad36ffa7e6e03def9c5a313d206e49f908de66b5a3b439",
+        "saved_disassembly": {
+          "file": "outputs/observer-raw-boundary-independent-20261103/constructor-P10.txt",
+          "bytes": 927,
+          "sha256": "b82f094ea9c25fa8c1ba9a0131161f5c6119a2fa18f6bcd6f7ae611c1ee5ff2e"
+        }
+      },
+      "constructor_calls": 0,
+      "constructor_object_pointer_unchanged": true,
+      "constructor_write_max_exclusive": 88,
+      "common_finish_va": "0xa3af20",
+      "returned_pointer": "original operator new result retained in x20"
+    },
+    {
+      "prototype": 12,
+      "class_name": "ActiveSkillDivineDamage",
+      "jump_table_entry_va": "0xf16f2c",
+      "jump_table_value": 66,
+      "factory_case_va": "0xa3a39c",
+      "allocation_bytes": 88,
+      "constructor_symbol": "_ZN23ActiveSkillDivineDamageC1EP10BattleCard",
+      "constructor": {
+        "va": "0x9e792c",
+        "bytes": 80,
+        "sha256": "182dcc7cf82b2dbddd44241d88423901ef1213db97b057f3979329585eb890c6",
+        "saved_disassembly": {
+          "file": "outputs/observer-raw-boundary-independent-20261103/constructor-P12.txt",
+          "bytes": 935,
+          "sha256": "d13b970af6b6c3e4674c5b73105e73ef3fd43072cf7a467c678093001d7cb1cf"
+        }
+      },
+      "constructor_calls": 0,
+      "constructor_object_pointer_unchanged": true,
+      "constructor_write_max_exclusive": 88,
+      "common_finish_va": "0xa3af20",
+      "returned_pointer": "original operator new result retained in x20"
+    },
+    {
+      "prototype": 42,
+      "class_name": "ActiveSkillSuppress",
+      "jump_table_entry_va": "0xf16f68",
+      "jump_table_value": 120,
+      "factory_case_va": "0xa3a474",
+      "allocation_bytes": 88,
+      "constructor_symbol": "_ZN19ActiveSkillSuppressC1EP10BattleCard",
+      "constructor": {
+        "va": "0x9e9f74",
+        "bytes": 80,
+        "sha256": "0f56a328fa60442328025b57e6f04c8dc561b2697d6cf82aad3ce333ef2b2150",
+        "saved_disassembly": {
+          "file": "outputs/observer-raw-boundary-independent-20261103/constructor-P42.txt",
+          "bytes": 925,
+          "sha256": "f28f17e58295a7767bcbf8aef6b06ff0b9c6eda5a4198c26d332bbf46ed82604"
+        }
+      },
+      "constructor_calls": 0,
+      "constructor_object_pointer_unchanged": true,
+      "constructor_write_max_exclusive": 88,
+      "common_finish_va": "0xa3af20",
+      "returned_pointer": "original operator new result retained in x20"
+    },
+    {
+      "prototype": 92,
+      "class_name": "ActiveSkillCriticalByMale",
+      "jump_table_entry_va": "0xf16fcc",
+      "jump_table_value": 330,
+      "factory_case_va": "0xa3a7bc",
+      "allocation_bytes": 88,
+      "constructor_symbol": "_ZN25ActiveSkillCriticalByMaleC1EP10BattleCard",
+      "constructor": {
+        "va": "0x9f4930",
+        "bytes": 80,
+        "sha256": "6570062157666bae9c16217fd1f11cc3e84dfd5942aa29d0223b2b67d3e44af5",
+        "saved_disassembly": {
+          "file": "outputs/observer-raw-boundary-independent-20261103/constructor-P92.txt",
+          "bytes": 938,
+          "sha256": "20e29063dc129f973c6458646c54a86926a5f332cc6f97be0994bf374caa380d"
+        }
+      },
+      "constructor_calls": 0,
+      "constructor_object_pointer_unchanged": true,
+      "constructor_write_max_exclusive": 88,
+      "common_finish_va": "0xa3af20",
+      "returned_pointer": "original operator new result retained in x20"
+    },
+    {
+      "prototype": 98,
+      "class_name": "ActiveSkillConjureRandom",
+      "jump_table_entry_va": "0xf16fd8",
+      "jump_table_value": 366,
+      "factory_case_va": "0xa3a84c",
+      "allocation_bytes": 88,
+      "constructor_symbol": "_ZN24ActiveSkillConjureRandomC1EP10BattleCard",
+      "constructor": {
+        "va": "0x9f6de4",
+        "bytes": 80,
+        "sha256": "654cb78a2bd5b0a3d6cdc54d5bcf7d3c09b9813198ab8fd0b888d49b8b571675",
+        "saved_disassembly": {
+          "file": "outputs/observer-raw-boundary-independent-20261103/constructor-P98.txt",
+          "bytes": 937,
+          "sha256": "5cacb0a9feb741b66f21fe47dac80d9ad387b810525d0e2d1d894b99bbc7c7db"
+        }
+      },
+      "constructor_calls": 0,
+      "constructor_object_pointer_unchanged": true,
+      "constructor_write_max_exclusive": 88,
+      "common_finish_va": "0xa3af20",
+      "returned_pointer": "original operator new result retained in x20"
+    }
+  ],
+  "common_finish": {
+    "source": {
+      "va": "0xa3af20",
+      "bytes": 72,
+      "sha256": "cd8b08888203cf083867aa13d363b7142c4124b49bdfe2f57ef0c138822d622e",
+      "saved_disassembly": {
+        "file": "outputs/observer-raw-boundary-independent-20261103/common-finish.txt",
+        "bytes": 1101,
+        "sha256": "322899dde0846b4cab40bb02379deeb6b88350cc8c898f5148d9e0761fb861dc"
+      }
+    },
+    "factory_return": {
+      "va": "0xa3a2b0",
+      "bytes": 20,
+      "sha256": "521522b150b4d30c56664e3496a39625c3ee081fe06e83de89f4f267fa5f5253",
+      "saved_disassembly": {
+        "file": "outputs/observer-raw-boundary-independent-20261103/factory-return.txt",
+        "bytes": 278,
+        "sha256": "2d6276ad37861bd1009947d302cf5ab809a91064439526688180cb6aa595be8c"
+      }
+    },
+    "vector_assign": {
+      "va": "0x6fcc2c",
+      "bytes": 348,
+      "sha256": "7c5ed88d8d141a3a68c2d3a277393a8021d5c05e737ed0bdb5b1840bcbab3830",
+      "saved_disassembly": {
+        "file": "outputs/observer-raw-boundary-independent-20261103/full-vector-assign.txt",
+        "bytes": 6257,
+        "sha256": "6d1fcf18f3e123c65ccadef74149c77cc1fa7a40d265f7c25cf54af0da69a444"
+      }
+    },
+    "vector_subobject_at_parent_offset": 64,
+    "vector_header_bytes": 24,
+    "vector_parent_byte_range": [
+      64,
+      87
+    ],
+    "vector_buffer_may_allocate_separately": true,
+    "parent_object_reallocated": false,
+    "parent_pointer_changed": false,
+    "explanation": "assign的this為x20+0x40；其new/delete處理獨立元素緩衝，寫回的是+0x40/+0x48/+0x50三個指標。callee保存還原x20，factory最終mov x0,x20返回原88byte物件。"
+  },
+  "factory_complete_source": {
+    "va": "0xa3a214",
+    "bytes": 3960,
+    "sha256": "b165ae28d4ad15760821e86fae0e7de8dfb873732aa29b7c7a8256177fb1cd22",
+    "saved_disassembly": {
+      "file": "outputs/observer-raw-boundary-independent-20261103/complete-factory.txt",
+      "bytes": 55290,
+      "sha256": "336eb6e3d21958d4ffd5e79cdb2c5a45dd9de82e9ea5c2a6b3ee687216900c6e"
+    }
+  },
+  "observer_read": {
+    "source": {
+      "file": "src/sanguo/_guild_boss/observer.py",
+      "bytes": 19787,
+      "sha256": "6ff005f9f9cf3d11a7570589e729bcd174966772d24fd25c1ce72c031ae091e3"
+    },
+    "active_offset": 136,
+    "executed_offset": 137,
+    "requested_parent_object_range_inclusive": [
+      0,
+      87
+    ],
+    "out_of_bounds_for_selected_classes": true,
+    "actual_occupant_at_read_address": null
+  },
+  "fresh_diff": {
+    "count": 54670,
+    "saved_full_diff_exactly_reproduced": true,
+    "all_raw_field_differences": 1398,
+    "counts": [
+      {
+        "prototype": 7,
+        "skill_id": 1433,
+        "field": "active_byte_raw",
+        "count": 122,
+        "first_sample": {
+          "path": "/readonly_observer/events/181/skill/active_byte_raw",
+          "normal_value": 16,
+          "hypothesis_value": 96,
+          "normal_skill_pointer": "0x20d03710",
+          "hypothesis_skill_pointer": "0x20d03c60",
+          "normal_read_address": "0x20d03798",
+          "hypothesis_read_address": "0x20d03ce8",
+          "object_size_bytes": 88,
+          "read_offset": 136
+        }
+      },
+      {
+        "prototype": 7,
+        "skill_id": 1433,
+        "field": "executed_byte_raw",
+        "count": 122,
+        "first_sample": {
+          "path": "/readonly_observer/events/181/skill/executed_byte_raw",
+          "normal_value": 55,
+          "hypothesis_value": 60,
+          "normal_skill_pointer": "0x20d03710",
+          "hypothesis_skill_pointer": "0x20d03c60",
+          "normal_read_address": "0x20d03799",
+          "hypothesis_read_address": "0x20d03ce9",
+          "object_size_bytes": 88,
+          "read_offset": 137
+        }
+      },
+      {
+        "prototype": 10,
+        "skill_id": 3294,
+        "field": "active_byte_raw",
+        "count": 145,
+        "first_sample": {
+          "path": "/readonly_observer/events/69/skill/active_byte_raw",
+          "normal_value": 80,
+          "hypothesis_value": 160,
+          "normal_skill_pointer": "0x20d02b20",
+          "hypothesis_skill_pointer": "0x20d03070",
+          "normal_read_address": "0x20d02ba8",
+          "hypothesis_read_address": "0x20d030f8",
+          "object_size_bytes": 88,
+          "read_offset": 136
+        }
+      },
+      {
+        "prototype": 10,
+        "skill_id": 3294,
+        "field": "executed_byte_raw",
+        "count": 145,
+        "first_sample": {
+          "path": "/readonly_observer/events/69/skill/executed_byte_raw",
+          "normal_value": 42,
+          "hypothesis_value": 47,
+          "normal_skill_pointer": "0x20d02b20",
+          "hypothesis_skill_pointer": "0x20d03070",
+          "normal_read_address": "0x20d02ba9",
+          "hypothesis_read_address": "0x20d030f9",
+          "object_size_bytes": 88,
+          "read_offset": 137
+        }
+      },
+      {
+        "prototype": 12,
+        "skill_id": 7025,
+        "field": "active_byte_raw",
+        "count": 210,
+        "first_sample": {
+          "path": "/readonly_observer/events/191/skill/active_byte_raw",
+          "normal_value": 64,
+          "hypothesis_value": 144,
+          "normal_skill_pointer": "0x20d04c40",
+          "hypothesis_skill_pointer": "0x20d05190",
+          "normal_read_address": "0x20d04cc8",
+          "hypothesis_read_address": "0x20d05218",
+          "object_size_bytes": 88,
+          "read_offset": 136
+        }
+      },
+      {
+        "prototype": 12,
+        "skill_id": 7025,
+        "field": "executed_byte_raw",
+        "count": 210,
+        "first_sample": {
+          "path": "/readonly_observer/events/191/skill/executed_byte_raw",
+          "normal_value": 76,
+          "hypothesis_value": 81,
+          "normal_skill_pointer": "0x20d04c40",
+          "hypothesis_skill_pointer": "0x20d05190",
+          "normal_read_address": "0x20d04cc9",
+          "hypothesis_read_address": "0x20d05219",
+          "object_size_bytes": 88,
+          "read_offset": 137
+        }
+      },
+      {
+        "prototype": 42,
+        "skill_id": 1816,
+        "field": "active_byte_raw",
+        "count": 114,
+        "first_sample": {
+          "path": "/readonly_observer/events/43/skill/active_byte_raw",
+          "normal_value": 96,
+          "hypothesis_value": 176,
+          "normal_skill_pointer": "0x20d003d0",
+          "hypothesis_skill_pointer": "0x20d00920",
+          "normal_read_address": "0x20d00458",
+          "hypothesis_read_address": "0x20d009a8",
+          "object_size_bytes": 88,
+          "read_offset": 136
+        }
+      },
+      {
+        "prototype": 42,
+        "skill_id": 1816,
+        "field": "executed_byte_raw",
+        "count": 114,
+        "first_sample": {
+          "path": "/readonly_observer/events/43/skill/executed_byte_raw",
+          "normal_value": 4,
+          "hypothesis_value": 9,
+          "normal_skill_pointer": "0x20d003d0",
+          "hypothesis_skill_pointer": "0x20d00920",
+          "normal_read_address": "0x20d00459",
+          "hypothesis_read_address": "0x20d009a9",
+          "object_size_bytes": 88,
+          "read_offset": 137
+        }
+      },
+      {
+        "prototype": 92,
+        "skill_id": 7027,
+        "field": "active_byte_raw",
+        "count": 105,
+        "first_sample": {
+          "path": "/readonly_observer/events/198/skill/active_byte_raw",
+          "normal_value": 96,
+          "hypothesis_value": 176,
+          "normal_skill_pointer": "0x20d04cd0",
+          "hypothesis_skill_pointer": "0x20d05220",
+          "normal_read_address": "0x20d04d58",
+          "hypothesis_read_address": "0x20d052a8",
+          "object_size_bytes": 88,
+          "read_offset": 136
+        }
+      },
+      {
+        "prototype": 92,
+        "skill_id": 7027,
+        "field": "executed_byte_raw",
+        "count": 105,
+        "first_sample": {
+          "path": "/readonly_observer/events/198/skill/executed_byte_raw",
+          "normal_value": 77,
+          "hypothesis_value": 82,
+          "normal_skill_pointer": "0x20d04cd0",
+          "hypothesis_skill_pointer": "0x20d05220",
+          "normal_read_address": "0x20d04d59",
+          "hypothesis_read_address": "0x20d052a9",
+          "object_size_bytes": 88,
+          "read_offset": 137
+        }
+      },
+      {
+        "prototype": 98,
+        "skill_id": 1438,
+        "field": "active_byte_raw",
+        "count": 3,
+        "first_sample": {
+          "path": "/readonly_observer/events/128/skill/active_byte_raw",
+          "normal_value": 16,
+          "hypothesis_value": 96,
+          "normal_skill_pointer": "0x20d037a0",
+          "hypothesis_skill_pointer": "0x20d03cf0",
+          "normal_read_address": "0x20d03828",
+          "hypothesis_read_address": "0x20d03d78",
+          "object_size_bytes": 88,
+          "read_offset": 136
+        }
+      },
+      {
+        "prototype": 98,
+        "skill_id": 1438,
+        "field": "executed_byte_raw",
+        "count": 3,
+        "first_sample": {
+          "path": "/readonly_observer/events/128/skill/executed_byte_raw",
+          "normal_value": 55,
+          "hypothesis_value": 60,
+          "normal_skill_pointer": "0x20d037a0",
+          "hypothesis_skill_pointer": "0x20d03cf0",
+          "normal_read_address": "0x20d03829",
+          "hypothesis_read_address": "0x20d03d79",
+          "object_size_bytes": 88,
+          "read_offset": 137
+        }
+      }
+    ],
+    "numeric_changes": [
+      {
+        "field": "active_byte_raw",
+        "delta": 80,
+        "count": 699
+      },
+      {
+        "field": "executed_byte_raw",
+        "delta": 5,
+        "count": 699
+      }
+    ],
+    "full_views_initialization_terminal_equal": true,
+    "complete_raw_equal": false,
+    "fresh_full_diff": {
+      "file": "outputs/observer-raw-boundary-independent-20261103/fresh-full-diff.json",
+      "bytes": 4506425,
+      "sha256": "01e89accddc2bbdb49a16ad79511f62871d0043903b042796374699b992589bc"
+    }
+  },
+  "decision": [
+    "根診斷的六類配置88byte邊界成立，建構與共同收尾沒有擴大或替換父物件。",
+    "這1398個讀值位於六類skill配置範圍之外，不能命名為其active/executed語義旗標；保留原raw並明示觀測欄位邊界。",
+    "+80／+5只是兩欄差值觀察；未確定該地址實際所屬物件或完整分配器因果。"
+  ],
+  "limits": [
+    "對其他Prototype沒有作此邊界結論，既有原件與frozen observer均未修改。",
+    "不能由單條B戰鬥view相同推廣為全輸入或伺服器等價。",
+    "此處的越界指超出requested技能物件，不把讀值來源假定為未映射頁、隨機值或已知鄰接物件。"
+  ],
+  "execution": {
+    "new_VM": 0,
+    "new_native_battles": 0,
+    "guest_or_account_writes": 0,
+    "frozen_observer_modified": false
+  },
+  "sources": [
+    {
+      "file": "evidence/observer-raw-field-boundary-20261103.json",
+      "bytes": 86801,
+      "sha256": "d934841f506250d939132f50f75c520e3ed546534947870eea404195ebced1d8"
+    },
+    {
+      "file": "outputs/audit-observer-raw-boundary-20261103.py",
+      "bytes": 4842,
+      "sha256": "e094872fa14360c880fb744eb957e79709fa6630b8fcee0345f4a1a89002f5fa"
+    },
+    {
+      "file": "outputs/review-observer-raw-boundary-20261103.py",
+      "bytes": 12972,
+      "sha256": "e9e3d9b86a828582942c1ae868e6b2dc6c1dc1a8ca38a654859b3edbcdda9aed"
+    },
+    {
+      "file": "outputs/hyp-verify-B-normal-complete-diff-20261103.json",
+      "bytes": 6474561,
+      "sha256": "4ce166483b0269efd2a6950d30cf0109fa2280005ef19227c5c369efa9842d58"
+    },
+    {
+      "file": "outputs/1100-B-owned-CP-20261103-run002/native/main.raw.json.gz",
+      "bytes": 1189819,
+      "sha256": "2243f6f62a5e004c1ae421d08000fcf5c0e544dcbe55f235581b2acd8b3cfd9c"
+    },
+    {
+      "file": "outputs/hyp-verify-B-control-20261103-run001/native/main.raw.json.gz",
+      "bytes": 1188708,
+      "sha256": "7bf95e494ac0892f287aece247572b8430d611b15d8f68825ae68584aaddb2b8"
+    }
+  ]
+}

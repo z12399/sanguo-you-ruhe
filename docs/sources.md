@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-11-03：六類observer raw欄位配置邊界
+
+[來源診斷](../evidence/observer-raw-field-boundary-20261103.json)與[獨立全量重算](../evidence/observer-raw-field-boundary-review-20261103.json)核原factory、六constructor、共同尾段及兩份完整raw。P7／10／12／42／92／98都配置88bytes，而通用observer兩raw欄讀+136／+137；本次1398欄差異全部屬這六類，故不能作其active／executed旗標。原54670差異逐path／值重現、原raw與frozen程式不變；鄰接物件身分及其他類型仍未知。[可讀說明](native-observer-raw-fields-20261103.md)明列影響範圍，未新增native或提升接受數。
+
 ## 2026-11-03：週三四組負結果、花蠱實際時點與復活缺口
 
 [週三來源／預註冊](wednesday-hypotheses-20261103.md)及[結果](wednesday-result-20261103.md)分開保存，禁卡36／65／72均排除。[獨立收據](../evidence/wednesday-result-20261103.json)重算120場與兩條正常main／完整coldCP：初位0／1／2／3及張郃對朵思請求接上，但沒有穩定隊或升星結論。花蠱7051在UI6入場後，自身counter到16的UI21才放行；早場六連吸收轉攻造成高尾，晚場則實受21933法傷並全空終局。朵思未復活不外推全隊封復活；晚場孟獲／兀突骨仍被涅盤送回牌庫，異常slot實值未直接保存，重傷也不宣稱永久斷療。40原件pin、摘要與request來源均核，原始raw留本機，沒有新帳號操作或實服升格。

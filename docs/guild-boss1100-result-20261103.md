@@ -112,3 +112,6 @@ UI6–40 每回合各一次，共 35 條 `7025 → receiveDamagePercent(50) → 
 本頁先前把 D CP 列為 pending 的文字及收據已逐位元組另存 `outputs/guild-boss1100-result-pending-20261103/`。新假設入口兩組的完整 raw／journal 各留在 `outputs/hyp-verify-B-control-20261103-run001/`、`outputs/hyp-verify-D-fazheng5-20261103-run001/`；雜湊供核對，不能代替本機原件備份。
 
 目前可採用的是 **固定情境中的 B 完整八卡現有配裝方案**。實服絕對傷害、積分、其他王或輸入的收益，以及需要資源的養成比較仍待驗證；本批不提高正式模型、技能族或實服接受分子。
+
+
+後續[六類raw欄位來源查核](native-observer-raw-fields-20261103.md)已確認上述1,398個byte差異都位於各自88-byte技能物件配置範圍之外，不能解讀為它們的active／executed旗標。原本結果時期的未知紀錄與完整diff保持；這項解釋修正沒有改寫原件或宣稱跨通路raw相等。
