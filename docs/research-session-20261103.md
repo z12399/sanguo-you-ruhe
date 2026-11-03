@@ -29,7 +29,7 @@
 | 6 | 週四 1003／1013 | [曹仁各32帶](thursday-result-20261103.md)、[保法正](thursday-support-result-20261103.md)、[左慈兩層出生](thursday-countercopy-diagnostic-result-20261103.md)、[晚場新16帶](thursday-countercopy-screen-result-20261103.md)與[于吉新序獨立32及四條原件](thursday-KR-validation-result-20261103.md) | 晚場現裝新序29／32勝曹仁，王傷均值約39.85萬，仍未撐滿 |
 | 7 | 邪張遼 1101 | [推拿5新32](guild-boss1101-result-20261103.md)、[甄姬物防](guild-boss1101-defense-screen-result-20261103.md)與[趙雲、陸遜升級](guild-boss1101-level-result-20261103.md)均已核 | 雙升新32帶平均+0.39%、P10下降，維持原60級；甄姬維持悟法 |
 | 8 | 左慈複製與百分比回血 | [週五三條已確認](friday-result-20261103.md)複製與早於受傷的有效回血；未跨王外推 | 複製體 1／5 億可救活，但不能自動保牆 |
-| 9 | 跨關卡養成表與資料入口 | [跨關養成第一版](boss-investment-guide-20261103.md)、[新32帶養成更新](boss-investment-guide-addendum-20261103.md)與[可攜研究查詢 v2](boss-research-query-v2-20261103.md) | 週二晚三人各配豪氣，週三晚于吉用勇氣4，邪張遼雙升未過門檻 |
+| 9 | 跨關卡養成表與資料入口 | [跨關養成第一版](boss-investment-guide-20261103.md)、[新32帶養成更新](boss-investment-guide-addendum-20261103.md)與[可攜研究查詢 v3](boss-research-query-v3-20261103.md) | 查詢按佩戴者列需求，87項階段記錄、32份精確重播；獨審驗42個配置及跨目標拒絕 |
 
 ## 適用來源與未知
 

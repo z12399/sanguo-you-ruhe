@@ -1,0 +1,183 @@
+{
+  "id": "boss-research-index-20261103-v3",
+  "schema_version": 3,
+  "platform": "Google international Android 0.43.3/102; runtime-cache 2026-10-31, owned 2026-11-01",
+  "v2_index": {
+    "file": "models/boss-research-index-20261103-v2.json",
+    "bytes": 112787,
+    "sha256": "09dd1b0f9b3e704cb029dfef08e27117914fb862a083cfc47cc95c8fcade4042"
+  },
+  "sources": {
+    "tuesday_old": {
+      "file": "evidence/tuesday-evening-1011-brief-20261103.json",
+      "bytes": 24829,
+      "sha256": "2a3b40e05ad90125fb3a5bdd3bd58f9851d50b059a52a3eb2e0b9122cd6099b1"
+    },
+    "tuesday_plan": {
+      "file": "evidence/tuesday-evening-1011-holdout-prereg-20261103.json",
+      "bytes": 13169,
+      "sha256": "ec3a810ffaaf9171d2c92e66e2fd33ae0591879fa8113b1c1f1064ad329482ab"
+    },
+    "tuesday_new": {
+      "file": "evidence/tuesday-evening-1011-holdout-result-20261103.json",
+      "bytes": 49244,
+      "sha256": "011ad61a9402a442c1e12fb24cb07d8969aaafdaf7f61fdf620d76bbb81943d0"
+    },
+    "wed_support_prereg": {
+      "file": "evidence/wednesday-survival-prereg-20261103.json",
+      "bytes": 40776,
+      "sha256": "22ed124d5bc6230e2caae5775be4384fb6d1abc7c6b40a90c0ffaf53ab2b5fcc"
+    },
+    "wed_support_historical": {
+      "file": "evidence/wednesday-survival-diagnostic-result-20261103.json",
+      "bytes": 161157,
+      "sha256": "667b9af0a1ca52d90c5aafe9048549d67cf0481c486c81a26eb303e80a69a929"
+    },
+    "wed_support_screen": {
+      "file": "evidence/wednesday-survival-screen-result-20261103.json",
+      "bytes": 28764,
+      "sha256": "51a3341ef8fbb16a168bc7c91b365d23094dfaba43d388bbaa57fab48afcdc8c"
+    },
+    "wed_support_validation": {
+      "file": "evidence/wednesday-survival-validation-result-20261103.json",
+      "bytes": 54455,
+      "sha256": "b7c2cefdcb276393ffd1b538646a2ff341c90799f3af6f5315f26e85691af8be"
+    },
+    "wed_support_CP": {
+      "file": "evidence/wednesday-survival-validation-replays-20261103.json",
+      "bytes": 123692,
+      "sha256": "946260db8f7ecb43d7352f65cadf42d413b25f94440bbcc6ba571ee8fe3f1b5c"
+    },
+    "level_plan": {
+      "file": "evidence/guild-boss1101-level-prereg-20261103.json",
+      "bytes": 16406,
+      "sha256": "af0d10a9f654579c63a500048d62b6234193173eaa87cadaac025704f9dbcd93"
+    },
+    "level_result": {
+      "file": "evidence/guild-boss1101-level-result-20261103.json",
+      "bytes": 87455,
+      "sha256": "eb4d6603225ec08594cf94fc73f37b6e1597e2061fa180c87211562b14b571dc"
+    },
+    "friday_heal": {
+      "file": "evidence/friday-huatuo-validation-result-20261103.json",
+      "bytes": 65692,
+      "sha256": "4cfc8983d47d8cf0b0dc68a42c452040e6c8752bc8918751ab15aa3901425d80"
+    },
+    "user_policy_source": {
+      "file": "evidence/user-inscription-planning-report-20261103.json",
+      "bytes": 5058,
+      "sha256": "f2b6d68b890c6550f26cca7a157f5e22e64c27a129bbd0f976cf94c94038a392"
+    },
+    "policy": {
+      "file": "models/user-inscription-planning-20261103-v1.json",
+      "bytes": 2869,
+      "sha256": "96dd6af6dc02c6c3f121b2f062a5a623704fcc8a8bfd4afb3c9a8af83591010e"
+    }
+  },
+  "equipment_XML": {
+    "inscriptions": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Inscription.xml",
+      "bytes": 17251,
+      "sha256": "7989d4885fbf58a16c59cc0739c328a5bbad19f6e67cf26f85f89c4c253b1df2"
+    },
+    "skills": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+      "bytes": 1584964,
+      "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9"
+    }
+  },
+  "studies": {
+    "1011": {
+      "study": "dual_haoqi",
+      "status": "heldout-dual-positive-single-yuji",
+      "note": "雙豪氣新32帶31/32高於原裝；單豪氣于吉相對太史慈27/32較高。張飛原已有豪氣。",
+      "accepted_configuration": "dual_haoqi_D",
+      "phase_sources": {
+        "prior-eight": {
+          "source": "tuesday_old",
+          "pointer": "/summaries"
+        },
+        "preregistration": {
+          "source": "tuesday_plan",
+          "pointer": ""
+        },
+        "validation": {
+          "source": "tuesday_new",
+          "pointer": "/groups"
+        },
+        "selected-CP": {
+          "source": "tuesday_new",
+          "pointer": "/selected_full_replays"
+        }
+      }
+    },
+    "1012": {
+      "study": "yuji_second",
+      "status": "heldout-yuji-owned-improvement",
+      "note": "第二張現有于吉比田豐平均、P10提高，21/32較高，兩組仍各0/32打滿。",
+      "accepted_configuration": "yuji_second_B",
+      "phase_sources": {
+        "historical-diagnostic": {
+          "source": "wed_support_historical",
+          "pointer": "/targets/1012"
+        },
+        "screening": {
+          "source": "wed_support_screen",
+          "pointer": "/screen"
+        },
+        "validation": {
+          "source": "wed_support_validation",
+          "pointer": "/validation"
+        },
+        "selected-CP": {
+          "source": "wed_support_CP",
+          "pointer": "/representatives"
+        }
+      }
+    },
+    "1101": {
+      "study": "level70",
+      "status": "heldout-joint-level70-not-supported",
+      "note": "趙雲與陸遜雙升70在新32帶18/32較高，但區間跨零、P10下降，留下原等級。",
+      "accepted_configuration": null,
+      "phase_sources": {
+        "original-diagnostic": {
+          "source": "level_plan",
+          "pointer": "/historical_context"
+        },
+        "screening": {
+          "source": "level_result",
+          "pointer": "/screen"
+        },
+        "validation": {
+          "source": "level_result",
+          "pointer": "/heldout"
+        },
+        "selected-CP": {
+          "source": "level_result",
+          "pointer": "/full_selected_pair"
+        }
+      }
+    },
+    "1004": {
+      "study": "huatuo",
+      "status": "heldout-huatuo-lower-tail-only",
+      "note": "華佗B在23/32帶較高、P10提高，但平均低於太史慈A；不採為平均傷害升級。",
+      "accepted_configuration": null,
+      "phase_sources": {
+        "screening": {
+          "source": "friday_result",
+          "pointer": "/datasets/1004"
+        },
+        "validation": {
+          "source": "friday_heal",
+          "pointer": "/lineups"
+        },
+        "selected-CP": {
+          "source": "friday_heal",
+          "pointer": "/selected_B7904_CP"
+        }
+      }
+    }
+  }
+}

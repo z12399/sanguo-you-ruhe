@@ -1,0 +1,76 @@
+{
+  "commit": "d6b68eb308c4c7754a845a4391f4b96b8768bdd6",
+  "contains_outputs_dir": false,
+  "head_blob_files": 43,
+  "candidate_normalized_files": 4,
+  "observed_original_cells_verified": 975,
+  "configuration_count": 42,
+  "gene_modifiers": [
+    "+",
+    "@",
+    "~"
+  ],
+  "bad_input_and_changed_file_rejections": {
+    "seed 1012 7904": "研究查詢拒絕：該目標無此 v3 階段 seed：7904",
+    "seed 1004 0": "研究查詢拒絕：該目標無此 v3 階段 seed：0",
+    "target 9999": "研究查詢拒絕：未知目標：9999",
+    "card 35": "研究查詢拒絕：請用持有alias如card212，或明示圖鑑CardID:35；裸數字不作猜測",
+    "card card227+2200": "研究查詢拒絕：請用持有alias如card212，或明示圖鑑CardID:35；裸數字不作猜測",
+    "json_source_changed": "研究查詢拒絕：來源漂移：evidence/wednesday-survival-validation-result-20261103.json",
+    "XML_changed": "研究查詢拒絕：銘文 XML 來源漂移"
+  },
+  "alternate_manifest_tamper_probes": {
+    "cross_target_acceptance": {
+      "exit": 2,
+      "stderr": "研究查詢拒絕：接受配置未綁定本目標的保留帶決定",
+      "returned": {},
+      "study": {}
+    },
+    "cross_target_validation_source": {
+      "exit": 2,
+      "stderr": "研究查詢拒絕：階段來源未綁定本目標及研究",
+      "returned": {},
+      "study": {}
+    },
+    "traversal": {
+      "exit": 2,
+      "stderr": "研究查詢拒絕：來源只允許docs/evidence/models",
+      "returned": {},
+      "study": {}
+    }
+  },
+  "fixed_extra_rejections": {
+    "wrong arm": "研究查詢拒絕：接受配置未綁定本目標的保留帶決定",
+    "same target other phase": "研究查詢拒絕：階段來源未綁定本目標及研究",
+    "wrong id": "研究查詢拒絕：研究與目標不符",
+    "extra phase": "研究查詢拒絕：階段來源未綁定本目標及研究"
+  },
+  "kind": "boss_research_query_v3_portability_and_scope_checks",
+  "date": "2026-11-03",
+  "root_public_tests": {
+    "command": "python -X utf8 -m unittest discover -s tests -p 'test_boss_research_query*.py' -q",
+    "total_passed": 17
+  },
+  "raw_review": {
+    "file": "outputs/independent-v3-query-fixed-review-20261103.json",
+    "bytes": 17672,
+    "sha256": "5f32f1fd12762a93fd1d0c1e8645778bfce07578c1a2711422b2fe0fbeec056f"
+  },
+  "public_sources": [
+    {
+      "file": "tools/boss_research_query_v3.py",
+      "bytes": 24093,
+      "sha256": "ab7d24b6ee925a201ae6ac979c860864d94a3d4fc65c4e3b615878511d0e41bd"
+    },
+    {
+      "file": "models/boss-research-index-20261103-v3.json",
+      "bytes": 6408,
+      "sha256": "029523098e2f18e7f2d75eb98244b910b4d97c322b0676f66359e5cf5186b5ed"
+    },
+    {
+      "file": "tests/test_boss_research_query_v3.py",
+      "bytes": 7011,
+      "sha256": "6873d0229fbc8ac532745a7ed44c656eb0fb5e69c0e24b4b9c4faac207c752c9"
+    }
+  ]
+}
