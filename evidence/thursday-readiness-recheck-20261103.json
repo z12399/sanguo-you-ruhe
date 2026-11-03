@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "kind": "thursday_source_content_recheck_and_pure_preflight",
+  "date": "2026-11-03",
+  "reviewer_task": "prototype96",
+  "scope": "Recheck of selected Thursday plan content, not a full prototype-family or live acceptance",
+  "status": "ready_for_root_small_paired_screen",
+  "new_native_executions": 0,
+  "new_live_actions": 0,
+  "pure_preflight": [
+    {
+      "target": 1003,
+      "four_teams_match_preregistration_exactly": true,
+      "eight_distinct_owned_cards_each": true,
+      "all_costs": 160,
+      "cap": 166,
+      "new_upgrades_or_loadout_changes": false
+    },
+    {
+      "target": 1013,
+      "four_teams_match_preregistration_exactly": true,
+      "eight_distinct_owned_cards_each": true,
+      "all_costs": 160,
+      "cap": 166,
+      "new_upgrades_or_loadout_changes": false
+    }
+  ],
+  "source_ref_occurrences_checked": 93,
+  "all_resolve_to_pinned_epoch": true,
+  "temporal_resolution": {
+    "original_ref": {
+      "file": "docs/boss-combo-roadmap.md",
+      "bytes": 2963,
+      "sha256": "2ebf3c72561b0993e188bd2b9396a443833fcba9090ea02dddd979aae9487386"
+    },
+    "source_commit": "c180c60a7def5d8dca0e25819b4e7913e715ecdf",
+    "archived_ref": {
+      "file": "outputs/thursday-source-roadmap-c180c60-20261103.md",
+      "bytes": 2963,
+      "sha256": "2ebf3c72561b0993e188bd2b9396a443833fcba9090ea02dddd979aae9487386"
+    },
+    "reason": "docs/boss-combo-roadmap.md was subsequently updated in e839a72 for guild boss 1100; this preregistration retains the previously read c180c60 bytes and original reference unchanged.",
+    "historical_git_path": "c180c60:docs/boss-combo-roadmap.md",
+    "current_file_is_not_the_pinned_epoch": true
+  },
+  "content_checked": [
+    {
+      "name": "P94 full saved exec",
+      "source": {
+        "file": "outputs/guild1101-npc9-source-20261101/conjure94-0x9f537c.txt",
+        "bytes": 21180,
+        "sha256": "f2c65616876ba43e4bba98b2b535b4a1b65ad8b76dac80177d7d5b8d40af50ab"
+      },
+      "anchors": [
+        "0x9f53d4..0x9f5444",
+        "0x9f5550..0x9f5638"
+      ],
+      "conclusion": "p5=21 permits min(2-existing same-source same-ID conjures,1,5-field_count). makeInfo uses owner level and p3 star, not p4 level; p6=2 separately checks both equipment slots. No 1-HP reset occurs in this selected function."
+    },
+    {
+      "name": "P99 full saved exec",
+      "source": {
+        "file": "outputs/boss-prototype346-complete-source-author-20261102/saved-source/0x9f7444.txt",
+        "bytes": 10334,
+        "sha256": "b0b80e37d088208722ffac21db9d5910c88ef820d78e5ed38180be20063daa5a"
+      },
+      "anchors": [
+        "0x9f748c..0x9f7498",
+        "0x9f755c..0x9f75b8"
+      ],
+      "conclusion": "Field capacity guard precedes execution; selected p2=0 chooses enemy grave, then reconstructs Card from selected original attributes and conjures. Original LuKang after grave entry is the justified hypothesis; mirrored LuXun is not supported as a normal-grave target."
+    },
+    {
+      "name": "Death and summon separation",
+      "source": {
+        "file": "evidence/native-mechanics-0433-20261031.json",
+        "bytes": 120100,
+        "sha256": "92476f61d034f326534e3435e12daa63262f8da7574735ededd2e5f31aff94fb"
+      },
+      "anchors": [
+        "BattlePlayer::dieCard 0xa0ac08",
+        "BattlePlayer::checkCardOnField 0xa0b574",
+        "native:conjure"
+      ],
+      "conclusion": "Existing bounded native source receipt distinguishes non-conjure grave transfer from conjure disposal; no new full death-family claim."
+    },
+    {
+      "name": "Control limits",
+      "source": {
+        "file": "evidence/native-interactions-affliction-0433-20261031.json",
+        "bytes": 48116,
+        "sha256": "924aeab031f9b390fef643a56e21837782fcfe37adbbb9d3a8a8b5fc46980068"
+      },
+      "anchors": [
+        "interaction:340_lower_level_control_mask"
+      ],
+      "conclusion": "P340 positive attribute rejects type3/4/5/8 through 0x138 in both landing APIs. XML 6712/P230=[11,63] rejects normal return/slow routes. No generic control bypass assumed."
+    },
+    {
+      "name": "Selected XML and owned configuration",
+      "conclusion": "Enemy7056=[100,597,5,60,21,2]; base597 AT1500 HP500000000; 2281/P341=2000 on enemy death; YuJi2378/P99=[101,0]; CaoRen2673=[750,4,1,101,1]; LuSu1428=400 maxHP and1433=2000 one-target reduction. All candidate genes are bare observed owned aliases."
+    }
+  ],
+  "limits": [
+    "Cost/preflight is pure data validation, not complete server legality.",
+    "A-D effectiveness and all new native execution outcomes remain unknown.",
+    "TongYuan devour, enemy use of friendly high attack, absence of LuKang grave, and reserve cards never entering are preserved falsifiers."
+  ],
+  "source_pins": [
+    {
+      "file": "docs/thursday-hypotheses-20261103.md",
+      "bytes": 10403,
+      "sha256": "b3700efdfc78a000da9c9d22f94176504b73c89aeb9d64e6e3c848559c87eb6e"
+    },
+    {
+      "file": "evidence/thursday-prereg-20261103.json",
+      "bytes": 201507,
+      "sha256": "d87d3ef1360ab0f5f432426ebfd89451d6e09d9ecb205df8107a5a1fb7903484"
+    },
+    {
+      "file": "outputs/thursday-spec-20261103.json",
+      "bytes": 655,
+      "sha256": "81bae4639ca0afaa814e9c5a1ff135e043af0aa19c03519a027322feaed25887"
+    }
+  ],
+  "author_task": "dongbai_plan",
+  "review_identity_note": "原撰寫者為dongbai_plan，本次來源內容與純預檢複核者為prototype96；已讀作者摘要，因此不是盲審。先前上下文恢復時誤標作者自審，僅更正審查身分，不更動檢查結果。"
+}
