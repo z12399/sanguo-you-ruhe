@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-11-03 週六城主的承傷與隊伍代價
+
+三個新城主輸入與三個原配控制各完成 main／完整 cold CP。44 次攔牆可回算牆傷率、城主折扣與佩戴者實際扣血。早于吉只攔一次；晚宋朝在舊低例延命、舊高例提早死亡。晚場新 16 帶城主均值 1,004,240、原配 1,374,388，5／16 帶較高，P10 也下降。依事前門檻停止城主方案。[診斷](saturday-city-diagnostic-result-20261103.md) · [新16帶](saturday-city-screen-result-20261103.md) · [根審](../evidence/saturday-city-root-review-20261103.json)
+
 ## 2026-11-03 週三鎮魂、重傷與敵方淨化
 
 追加唯讀追蹤後，早晚兩案各四份正常 raw 與兩份狀態 raw 的壓縮、解壓 bytes 逐組相同。獨立審者核對 2,918 步、49,353 張次與 350 筆治療。朵思重生實讀鎮魂 1，晚場孟獲及兀突骨被涅盤選中時讀 0；敵方兵法淨化依原源碼與同微步槽清除定位。兩案是原種子診斷。[人讀結果](wednesday-status-result-20261103.md) · [逐事件收據](../evidence/wednesday-status-actual-review-20261103.json) · [淨化來源](../evidence/wednesday-status-cleanse-source-20261103.json) · [根審](../evidence/wednesday-status-root-review-20261103.json)
