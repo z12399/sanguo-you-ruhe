@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-11-04 週三早場分數最大化
+
+改以董白對女性花曼為主力，加華佗冥陣、于吉、鞠義、甄姬、樂進，15 帶平均 1,178,001（舊袁紹隊 77,497），15／15 同帶較高。俱滅約第 30 回合封頂，終局主因是花蠱。後三張由局部突變搜尋找到，該方法已依使用者指示停用。快速通道 main 3,015 場，未做 coldCP、新種子或實戰。[結果與機制](wednesday-morning-score-20261104.md) · [逐帶數值](../evidence/wednesday-morning-score-20261104/results.json) · [腳本](../scripts/wednesday_morning_score/)
+
 ## 2026-11-03 邪董白貪婪換明道
 
 紅魔粽或青州兵單換明道，種子 6000 原王分別降到 1,210,356、968,263（B 1,518,442），被換卡施放次數從 37／35 降到 4／5 並提早陣亡。兩組 main／完整 cold CP 原件相同。未進篩選。[結果](guild-boss1100-mingdao-diagnostic-result-20261103.md) · [事前條件](guild-boss1100-mingdao-prereg-20261103.md) · [機讀結果](../evidence/guild-boss1100-mingdao-diagnostic-result-20261103.json)
