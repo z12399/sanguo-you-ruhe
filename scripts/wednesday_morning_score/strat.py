@@ -2,7 +2,8 @@
 import json,sys,multiprocessing
 sys.path.insert(0,'src')
 from sanguo._guild_boss import search as S
-SCEN='models/boss-rotation-special1002-scenario-20261102-v2.json'
+import os
+SCEN=os.environ.get('SCEN','models/boss-rotation-special1002-scenario-20261102-v2.json')
 def case(job):
     lineup,seed,sid,lvl,gate,turns=job
     try:
