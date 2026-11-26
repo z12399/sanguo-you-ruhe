@@ -5,7 +5,7 @@
  "owned_source": "models/owned-roster-20261031.json",
  "tool": "handoff/gpt-20261103/tools/hyp.py（只跑 main，未做完整 cold CP）",
  "seeds": "6000-6029",
- "strategy_note": "使用者指定兵法附身第三回合施放；附身在本專案無技能編號，本批沿用情境預設兵法11淨化 Lv60 gate0，未模擬附身",
+ "strategy_note": "第一批（無兵法）情境的我方 strategystartturn=0，兵法不施放；第二批改為複生第 3 回合起施放",
  "local_summary": {
   "path": "outputs/1100-user-six-wenyuan-20261126/summary.json",
   "bytes": 21936,
@@ -486,5 +486,192 @@
     }
    ]
   }
+ },
+ "fusheng_run": {
+  "date": "2026-11-26",
+  "scenario_change": "down_bp.strategy.id 11→8（複生 Lv60），strategystartturn 0→3；其餘與原情境相同",
+  "strategy_source": "runtime-cache-google-20261031 Strategy.xml ID=8 Name=复生",
+  "user_term": "使用者說「附身」，Strategy.xml 18 項中無此名，依讀音判讀為複生（待使用者確認）",
+  "local_summary": {
+   "path": "outputs/1100-user-six-fusheng-20261126/summary.json",
+   "bytes": 21934,
+   "sha256": "daf82f4a58b82a38ae3333ec871196b6b8c645e33b0a6fbe379d20543a63cf43"
+  },
+  "damage": {
+   "n": 30,
+   "mean": 37691563,
+   "min": 19844598,
+   "p10": 23797473,
+   "median": 37390626,
+   "max": 59766881,
+   "reach_round40_rate": 1.0,
+   "mean_end_round": 40.0
+  },
+  "paired_vs_B": {
+   "n": 30,
+   "mean": 36116069,
+   "half_width": 4279173,
+   "wins": 30,
+   "win_rate": 1.0,
+   "interval_method": "normal_approximation_1.96_SE_not_multiple_comparison_corrected"
+  },
+  "paired_vs_no_strategy": {
+   "mean": 19100789,
+   "half_width": 5112272,
+   "wins": 28,
+   "losses": 2
+  },
+  "per_seed": [
+   {
+    "seed": 6000,
+    "primary_known": 59766881,
+    "ui_round": 40
+   },
+   {
+    "seed": 6001,
+    "primary_known": 19844598,
+    "ui_round": 40
+   },
+   {
+    "seed": 6002,
+    "primary_known": 59766881,
+    "ui_round": 40
+   },
+   {
+    "seed": 6003,
+    "primary_known": 35580255,
+    "ui_round": 40
+   },
+   {
+    "seed": 6004,
+    "primary_known": 38467050,
+    "ui_round": 40
+   },
+   {
+    "seed": 6005,
+    "primary_known": 50416626,
+    "ui_round": 40
+   },
+   {
+    "seed": 6006,
+    "primary_known": 35868490,
+    "ui_round": 40
+   },
+   {
+    "seed": 6007,
+    "primary_known": 46033406,
+    "ui_round": 40
+   },
+   {
+    "seed": 6008,
+    "primary_known": 29998396,
+    "ui_round": 40
+   },
+   {
+    "seed": 6009,
+    "primary_known": 23816860,
+    "ui_round": 40
+   },
+   {
+    "seed": 6010,
+    "primary_known": 24893276,
+    "ui_round": 40
+   },
+   {
+    "seed": 6011,
+    "primary_known": 49320823,
+    "ui_round": 40
+   },
+   {
+    "seed": 6012,
+    "primary_known": 44108240,
+    "ui_round": 40
+   },
+   {
+    "seed": 6013,
+    "primary_known": 44937603,
+    "ui_round": 40
+   },
+   {
+    "seed": 6014,
+    "primary_known": 22482779,
+    "ui_round": 40
+   },
+   {
+    "seed": 6015,
+    "primary_known": 34250632,
+    "ui_round": 40
+   },
+   {
+    "seed": 6016,
+    "primary_known": 59766881,
+    "ui_round": 40
+   },
+   {
+    "seed": 6017,
+    "primary_known": 40491523,
+    "ui_round": 40
+   },
+   {
+    "seed": 6018,
+    "primary_known": 29935724,
+    "ui_round": 40
+   },
+   {
+    "seed": 6019,
+    "primary_known": 37390626,
+    "ui_round": 40
+   },
+   {
+    "seed": 6020,
+    "primary_known": 23797473,
+    "ui_round": 40
+   },
+   {
+    "seed": 6021,
+    "primary_known": 39143712,
+    "ui_round": 40
+   },
+   {
+    "seed": 6022,
+    "primary_known": 31106394,
+    "ui_round": 40
+   },
+   {
+    "seed": 6023,
+    "primary_known": 54856373,
+    "ui_round": 40
+   },
+   {
+    "seed": 6024,
+    "primary_known": 25989087,
+    "ui_round": 40
+   },
+   {
+    "seed": 6025,
+    "primary_known": 47129209,
+    "ui_round": 40
+   },
+   {
+    "seed": 6026,
+    "primary_known": 26599382,
+    "ui_round": 40
+   },
+   {
+    "seed": 6027,
+    "primary_known": 35179625,
+    "ui_round": 40
+   },
+   {
+    "seed": 6028,
+    "primary_known": 20940401,
+    "ui_round": 40
+   },
+   {
+    "seed": 6029,
+    "primary_known": 38867672,
+    "ui_round": 40
+   }
+  ]
  }
 }
