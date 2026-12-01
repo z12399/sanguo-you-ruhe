@@ -1,0 +1,1358 @@
+{
+  "schema_version": 1,
+  "kind": "paired_hypothesis_summary",
+  "boss": "1001",
+  "created_at_utc": "2026-12-01T04:49:30.571148+00:00",
+  "baseline_name": "R_現役",
+  "seeds": [
+    6300,
+    6301,
+    6302,
+    6303,
+    6304,
+    6305,
+    6306,
+    6307
+  ],
+  "processes": 3,
+  "sources": {
+    "scenario": {
+      "file": "models/boss-rotation-special1001-scenario-20261102-v2.json",
+      "bytes": 12283,
+      "sha256": "5d4dda452501ac42b2dfb9f75e4a14fd09269d7c83624f8ada2ff0ba45b34058"
+    },
+    "tool": {
+      "file": "handoff/gpt-20261103/tools/hyp.py",
+      "bytes": 14459,
+      "sha256": "139ba4fbb84d1d992ade604422979e7a162b0caa8c094c40428568691b694609"
+    },
+    "cards": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+      "bytes": 487862,
+      "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+    },
+    "inscriptions": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/Inscription.xml",
+      "bytes": 17251,
+      "sha256": "7989d4885fbf58a16c59cc0739c328a5bbad19f6e67cf26f85f89c4c253b1df2"
+    },
+    "acquisition_scope": {
+      "file": "models/user-card-access-20261101-v2.json",
+      "bytes": 34148,
+      "sha256": "0ff893be12eb92295638ad927f71b9adb843404046f55963f3a17f76d5df1f0c"
+    },
+    "roster": {
+      "file": "models/owned-roster-current-frozen-profile-20261101.json",
+      "bytes": 996140,
+      "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+    },
+    "costs": {
+      "file": "evidence/live-player-current-cost-and-ui-limits-20261101.json",
+      "bytes": 233057,
+      "sha256": "0d12ff62e30745306ed0c3c8a0b0bc49c7829db9305f2a0e03a76d78ee0eed12"
+    },
+    "enemy_index": {
+      "file": "models/boss-rotation-enemy-inputs-20261102-v2.json",
+      "bytes": 225358,
+      "sha256": "c4317de9f1e0ad6c26fee39076c70dc2edf0290092348e9171b5cb5af075c73b"
+    },
+    "rotation_sources": {
+      "file": "models/boss-rotation-source-refs-20261102-v2.json",
+      "bytes": 5800,
+      "sha256": "93d11965ce8f90a31543d50e2476e482e30796cd999a6d72972b5dc95e5d4acd"
+    },
+    "rotation_roster": {
+      "file": "models/owned-roster-current-frozen-profile-20261101.json",
+      "bytes": 996140,
+      "sha256": "14ef48a56fd3101eb9e701f0f9f816310cd9d9cfd584af6f1d0a6e81b94b34ec"
+    },
+    "rotation_costs": {
+      "file": "evidence/live-player-current-cost-and-ui-limits-20261101.json",
+      "bytes": 233057,
+      "sha256": "0d12ff62e30745306ed0c3c8a0b0bc49c7829db9305f2a0e03a76d78ee0eed12"
+    },
+    "rotation_control": {
+      "file": "models/guild-boss1101-scenario-v2-control.json",
+      "bytes": 13092,
+      "sha256": "25db3c407f3166b35bdbe89c50133eb113359dc3d3e4ac745628d521f5ed73a9"
+    },
+    "rotation_guild_index": {
+      "file": "models/guild-boss1101-enemy-index-20261101.json",
+      "bytes": 31957,
+      "sha256": "1d0d79bf79931725abcd3cf9242ba95172ca70b2b2502a8257b5dd571984943a"
+    },
+    "rotation_base": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardBaseInfo.xml",
+      "bytes": 487862,
+      "sha256": "6d51e248e11e1810af4cb87c1cb88550e2aebcde26be93e18ed1000cae540764"
+    },
+    "rotation_skills": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardSkill.xml",
+      "bytes": 1584964,
+      "sha256": "0f4a6754d7540ca2ae8ae317104bfe8347fc032bb109cbda06fe4c1cb6099ed9"
+    },
+    "rotation_pool": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/CardPool.xml",
+      "bytes": 15640,
+      "sha256": "eec5ad4b1081051308919326c1e5be9ea70510d664a8a0551266f78269c7db74"
+    },
+    "rotation_guild": {
+      "file": "evidence/client-resources/boss-google-0.43.3/assets/config/GuildBossLevelInfo.xml",
+      "bytes": 4552,
+      "sha256": "ff249a6094849f2caa064804b84c8ade26d01249a97d9be4a2340623f9d37a22"
+    },
+    "rotation_special": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+      "bytes": 18949,
+      "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+    },
+    "rotation_old_special": {
+      "file": "evidence/client-resources/boss-google-0.43.3/assets/config/SpecialBossLevelInfo.xml",
+      "bytes": 20188,
+      "sha256": "3471c9ae13a066f88d77d9ac30f65eb20b8cc740c69282cca9dfac228e20756e"
+    },
+    "rotation_trial": {
+      "file": "models/native-live-boss-trial001-20261031.json",
+      "bytes": 11119,
+      "sha256": "fa2efbbe8af2c6e87b3a0f338d90a396c1080909bccdcb71fef24d5f8663e85f"
+    },
+    "rotation_forecast": {
+      "file": "models/native-live-boss-trial002-forecast-20261031.json",
+      "bytes": 17410,
+      "sha256": "f2d19e6ee7e69322a07c8ae7b3782c106c56355f48b5f95d04e96311741b9ce3"
+    },
+    "rotation_manifest": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/manifest.json",
+      "bytes": 31908,
+      "sha256": "ab00122a0cd62afd6d3d4a5c3010a95b12029d46fd210cbca15d063ab94abfaf"
+    },
+    "rotation_native_boss": {
+      "file": "src/sanguo/native_boss.py",
+      "bytes": 14441,
+      "sha256": "60f045d298fe1332a5ea5f904f0725bbc85ded4622851970eaf7c99734532c6a"
+    },
+    "rotation_native_replay": {
+      "file": "src/sanguo/native_replay.py",
+      "bytes": 27653,
+      "sha256": "273541f051d2a3d1c3bce2ff83966fa092a7d22bfc66c286bd6c2acdeb1dc75b"
+    },
+    "rotation_native_battle": {
+      "file": "src/sanguo/native_battle.py",
+      "bytes": 70273,
+      "sha256": "f62857e2de69347d4535cd2f2725175fe81976b51baf6e48c172945184b87dd8"
+    },
+    "rotation_initializer_evidence": {
+      "file": "evidence/native-boss-initialization-0433-20261031.json",
+      "bytes": 139739,
+      "sha256": "1e215a3a65b98f6f568888ab6441c257a52ce660c1cbc6c0038e907e3313cff7"
+    },
+    "rotation_boss_callback": {
+      "file": "evidence/boss-rotation-callback-support-20261101.json",
+      "bytes": 126355,
+      "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+    },
+    "rotation_guild_callback": {
+      "file": "evidence/boss-rotation-callback-support-20261101.json",
+      "bytes": 126355,
+      "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+    },
+    "rotation_practice_mode": {
+      "file": "evidence/boss-rotation-callback-support-20261101.json",
+      "bytes": 126355,
+      "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+    },
+    "rotation_challenge_mode": {
+      "file": "evidence/boss-rotation-callback-support-20261101.json",
+      "bytes": 126355,
+      "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+    },
+    "rotation_context": {
+      "file": "evidence/boss-rotation-callback-support-20261101.json",
+      "bytes": 126355,
+      "sha256": "b8e1bc521923799c655525e97d0d568043daea87f7807f54a9764707cbdb0c0e"
+    },
+    "rotation_mechanics": {
+      "file": "evidence/native-mechanics-complete-0433-20261031.json",
+      "bytes": 423697,
+      "sha256": "9ebd46afad8454573452166394100ba40fba0dccae979cd06c7bacfa64556e00"
+    },
+    "rotation_expanded_enemy_index": {
+      "file": "models/boss-rotation-enemy-inputs-20261102-v2.json",
+      "bytes": 225358,
+      "sha256": "c4317de9f1e0ad6c26fee39076c70dc2edf0290092348e9171b5cb5af075c73b"
+    },
+    "rotation_rotation_targets_registry": {
+      "file": "src/sanguo/_guild_boss/targets.py",
+      "bytes": 2250,
+      "sha256": "4bdf41e301feb1f9e15de4043e180a662ba82aa9f6fa8aabb8be90abcf675e0d"
+    }
+  },
+  "target_rules": {
+    "boss": "1001",
+    "abandon_cards": [],
+    "abandon_forces": [],
+    "restriction_scope": "選定 Boss XML 的 AbandonCard／AbandonForce；未宣稱實服合法性",
+    "special_cards": [
+      159,
+      172,
+      183,
+      186
+    ],
+    "special_forces": [
+      0
+    ],
+    "special_sexes": [],
+    "effect_param": 5.0,
+    "score_supported": true,
+    "source": {
+      "file": "evidence/client-resources/runtime-cache-google-20261031/assets/config/SpecialBossLevelInfo.xml",
+      "bytes": 18949,
+      "sha256": "f23a258f3195b54a94686fe71a872e0d337cff5bf1e82a2947530b4a1b71be16"
+    }
+  },
+  "status": "complete",
+  "assumptions": [
+    "採用指定情境、當次截取配置與固定原生庫，離線結果尚未實戰校準。",
+    "相同種子是成對亂數帶；不保證不同隊伍每個事件消耗相同亂數。",
+    "信賴半寬為常態近似；小樣本及多組挑選須使用新種子複驗。",
+    "失敗場次不當成零傷害；任何一側不完整時不提供成對比較或估分。",
+    "搜尋捷徑 main 結果；入選方案仍須正常 main＋完整 coldCP 驗證。",
+    "僅週一／週二提供歷史加算估分；其餘目標 score_estimate=null。"
+  ],
+  "lineups": {
+    "R_現役": {
+      "lineup": [
+        {
+          "slot": 1,
+          "gene": "card48",
+          "card_id": 12,
+          "name": "张飞",
+          "stars": 5,
+          "level": 70,
+          "cost": 20,
+          "inscription": 2200,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 1,
+          "female_attribute": ""
+        },
+        {
+          "slot": 2,
+          "gene": "card87",
+          "card_id": 20,
+          "name": "太史慈",
+          "stars": 5,
+          "level": 60,
+          "cost": 19,
+          "inscription": 2052,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        },
+        {
+          "slot": 3,
+          "gene": "card112",
+          "card_id": 73,
+          "name": "李儒",
+          "stars": 5,
+          "level": 60,
+          "cost": 19,
+          "inscription": 2185,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 3,
+          "female_attribute": ""
+        },
+        {
+          "slot": 4,
+          "gene": "card227",
+          "card_id": 69,
+          "name": "于吉",
+          "stars": 5,
+          "level": 70,
+          "cost": 21,
+          "inscription": 2093,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        },
+        {
+          "slot": 5,
+          "gene": "card212",
+          "card_id": 35,
+          "name": "甄姬",
+          "stars": 5,
+          "level": 70,
+          "cost": 20,
+          "inscription": 2253,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": "1"
+        },
+        {
+          "slot": 6,
+          "gene": "card230",
+          "card_id": 64,
+          "name": "左慈",
+          "stars": 3,
+          "level": 70,
+          "cost": 22,
+          "inscription": 2241,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 7,
+          "gene": "card51",
+          "card_id": 8,
+          "name": "司马懿",
+          "stars": 5,
+          "level": 60,
+          "cost": 21,
+          "inscription": 2270,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 8,
+          "gene": "card104",
+          "card_id": 49,
+          "name": "贾诩",
+          "stars": 5,
+          "level": 60,
+          "cost": 21,
+          "inscription": 2053,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        }
+      ],
+      "cost": 163,
+      "legality": "通過本工具預檢；非實服合法性認證",
+      "completed": 8,
+      "expected": 8,
+      "failures": [],
+      "status": "complete",
+      "damage": {
+        "n": 8,
+        "mean": 986823,
+        "min": 928522,
+        "p10": 928522,
+        "median": 996856,
+        "max": 1042132,
+        "reach_round40_rate": 0.0,
+        "mean_end_round": 35.0
+      },
+      "per_seed": [
+        {
+          "seed": 6300,
+          "primary_known": 928522,
+          "ui_round": 35
+        },
+        {
+          "seed": 6301,
+          "primary_known": 1018234,
+          "ui_round": 35
+        },
+        {
+          "seed": 6302,
+          "primary_known": 1042132,
+          "ui_round": 35
+        },
+        {
+          "seed": 6303,
+          "primary_known": 976276,
+          "ui_round": 35
+        },
+        {
+          "seed": 6304,
+          "primary_known": 996856,
+          "ui_round": 35
+        },
+        {
+          "seed": 6305,
+          "primary_known": 994462,
+          "ui_round": 35
+        },
+        {
+          "seed": 6306,
+          "primary_known": 940618,
+          "ui_round": 35
+        },
+        {
+          "seed": 6307,
+          "primary_known": 997486,
+          "ui_round": 35
+        }
+      ],
+      "paired_vs_base": {
+        "n": 8,
+        "mean": 0,
+        "half_width": 0,
+        "wins": 0,
+        "win_rate": 0.0,
+        "interval_method": "normal_approximation_1.96_SE_not_multiple_comparison_corrected"
+      },
+      "score_estimate": {
+        "hits": 4,
+        "multiplier": 1.55,
+        "estimated_points": 15296,
+        "status": "待驗證假設；非伺服器積分",
+        "legion_additive_assumption": 0.35
+      }
+    },
+    "B_全魏司馬懿70衛道": {
+      "lineup": [
+        {
+          "slot": 1,
+          "gene": "card51~70+2260",
+          "card_id": 8,
+          "name": "司马懿",
+          "stars": 5,
+          "level": 70,
+          "cost": 21,
+          "inscription": 2260,
+          "rune": 0,
+          "hypothetical": true,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 2,
+          "gene": "card124",
+          "card_id": 220,
+          "name": "青州兵",
+          "stars": 3,
+          "level": 70,
+          "cost": 12,
+          "inscription": 2270,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 3,
+          "gene": "card112",
+          "card_id": 73,
+          "name": "李儒",
+          "stars": 5,
+          "level": 60,
+          "cost": 19,
+          "inscription": 2185,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 3,
+          "female_attribute": ""
+        },
+        {
+          "slot": 4,
+          "gene": "card212",
+          "card_id": 35,
+          "name": "甄姬",
+          "stars": 5,
+          "level": 70,
+          "cost": 20,
+          "inscription": 2253,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": "1"
+        },
+        {
+          "slot": 5,
+          "gene": "card218",
+          "card_id": 1,
+          "name": "曹操",
+          "stars": 5,
+          "level": 60,
+          "cost": 22,
+          "inscription": 2054,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 6,
+          "gene": "card110",
+          "card_id": 57,
+          "name": "曹仁",
+          "stars": 5,
+          "level": 60,
+          "cost": 21,
+          "inscription": 2108,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 7,
+          "gene": "card104",
+          "card_id": 49,
+          "name": "贾诩",
+          "stars": 5,
+          "level": 60,
+          "cost": 21,
+          "inscription": 2053,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 8,
+          "gene": "card230",
+          "card_id": 64,
+          "name": "左慈",
+          "stars": 3,
+          "level": 70,
+          "cost": 22,
+          "inscription": 2241,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        }
+      ],
+      "cost": 158,
+      "legality": "通過本工具預檢；非實服合法性認證",
+      "completed": 8,
+      "expected": 8,
+      "failures": [],
+      "status": "complete",
+      "damage": {
+        "n": 8,
+        "mean": 1295670,
+        "min": 1286115,
+        "p10": 1286115,
+        "median": 1299978,
+        "max": 1304343,
+        "reach_round40_rate": 0.0,
+        "mean_end_round": 35.0
+      },
+      "per_seed": [
+        {
+          "seed": 6300,
+          "primary_known": 1302115,
+          "ui_round": 35
+        },
+        {
+          "seed": 6301,
+          "primary_known": 1300354,
+          "ui_round": 35
+        },
+        {
+          "seed": 6302,
+          "primary_known": 1299101,
+          "ui_round": 35
+        },
+        {
+          "seed": 6303,
+          "primary_known": 1286247,
+          "ui_round": 35
+        },
+        {
+          "seed": 6304,
+          "primary_known": 1286115,
+          "ui_round": 35
+        },
+        {
+          "seed": 6305,
+          "primary_known": 1299978,
+          "ui_round": 35
+        },
+        {
+          "seed": 6306,
+          "primary_known": 1287105,
+          "ui_round": 35
+        },
+        {
+          "seed": 6307,
+          "primary_known": 1304343,
+          "ui_round": 35
+        }
+      ],
+      "paired_vs_base": {
+        "n": 8,
+        "mean": 308846,
+        "half_width": 25413,
+        "wins": 8,
+        "win_rate": 1.0,
+        "interval_method": "normal_approximation_1.96_SE_not_multiple_comparison_corrected"
+      },
+      "score_estimate": {
+        "hits": 7,
+        "multiplier": 1.7000000000000002,
+        "estimated_points": 22026,
+        "status": "待驗證假設；非伺服器積分",
+        "legion_additive_assumption": 0.35
+      }
+    },
+    "B悟法_全魏司馬懿70悟法": {
+      "lineup": [
+        {
+          "slot": 1,
+          "gene": "card51~70+2253",
+          "card_id": 8,
+          "name": "司马懿",
+          "stars": 5,
+          "level": 70,
+          "cost": 21,
+          "inscription": 2253,
+          "rune": 0,
+          "hypothetical": true,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 2,
+          "gene": "card124",
+          "card_id": 220,
+          "name": "青州兵",
+          "stars": 3,
+          "level": 70,
+          "cost": 12,
+          "inscription": 2270,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 3,
+          "gene": "card112",
+          "card_id": 73,
+          "name": "李儒",
+          "stars": 5,
+          "level": 60,
+          "cost": 19,
+          "inscription": 2185,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 3,
+          "female_attribute": ""
+        },
+        {
+          "slot": 4,
+          "gene": "card212",
+          "card_id": 35,
+          "name": "甄姬",
+          "stars": 5,
+          "level": 70,
+          "cost": 20,
+          "inscription": 2253,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": "1"
+        },
+        {
+          "slot": 5,
+          "gene": "card218",
+          "card_id": 1,
+          "name": "曹操",
+          "stars": 5,
+          "level": 60,
+          "cost": 22,
+          "inscription": 2054,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 6,
+          "gene": "card110",
+          "card_id": 57,
+          "name": "曹仁",
+          "stars": 5,
+          "level": 60,
+          "cost": 21,
+          "inscription": 2108,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 7,
+          "gene": "card104",
+          "card_id": 49,
+          "name": "贾诩",
+          "stars": 5,
+          "level": 60,
+          "cost": 21,
+          "inscription": 2053,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 8,
+          "gene": "card230",
+          "card_id": 64,
+          "name": "左慈",
+          "stars": 3,
+          "level": 70,
+          "cost": 22,
+          "inscription": 2241,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        }
+      ],
+      "cost": 158,
+      "legality": "通過本工具預檢；非實服合法性認證",
+      "completed": 8,
+      "expected": 8,
+      "failures": [],
+      "status": "complete",
+      "damage": {
+        "n": 8,
+        "mean": 1370618,
+        "min": 1291707,
+        "p10": 1291707,
+        "median": 1381728,
+        "max": 1481181,
+        "reach_round40_rate": 0.0,
+        "mean_end_round": 35.0
+      },
+      "per_seed": [
+        {
+          "seed": 6300,
+          "primary_known": 1363460,
+          "ui_round": 35
+        },
+        {
+          "seed": 6301,
+          "primary_known": 1291707,
+          "ui_round": 35
+        },
+        {
+          "seed": 6302,
+          "primary_known": 1407156,
+          "ui_round": 35
+        },
+        {
+          "seed": 6303,
+          "primary_known": 1329732,
+          "ui_round": 35
+        },
+        {
+          "seed": 6304,
+          "primary_known": 1481181,
+          "ui_round": 35
+        },
+        {
+          "seed": 6305,
+          "primary_known": 1298667,
+          "ui_round": 35
+        },
+        {
+          "seed": 6306,
+          "primary_known": 1381728,
+          "ui_round": 35
+        },
+        {
+          "seed": 6307,
+          "primary_known": 1411313,
+          "ui_round": 35
+        }
+      ],
+      "paired_vs_base": {
+        "n": 8,
+        "mean": 383795,
+        "half_width": 50167,
+        "wins": 8,
+        "win_rate": 1.0,
+        "interval_method": "normal_approximation_1.96_SE_not_multiple_comparison_corrected"
+      },
+      "score_estimate": {
+        "hits": 7,
+        "multiplier": 1.7000000000000002,
+        "estimated_points": 23301,
+        "status": "待驗證假設；非伺服器積分",
+        "legion_additive_assumption": 0.35
+      }
+    },
+    "B明道_全魏司馬懿60明道": {
+      "lineup": [
+        {
+          "slot": 1,
+          "gene": "card51+2271",
+          "card_id": 8,
+          "name": "司马懿",
+          "stars": 5,
+          "level": 60,
+          "cost": 21,
+          "inscription": 2271,
+          "rune": 0,
+          "hypothetical": true,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 2,
+          "gene": "card124",
+          "card_id": 220,
+          "name": "青州兵",
+          "stars": 3,
+          "level": 70,
+          "cost": 12,
+          "inscription": 2270,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 3,
+          "gene": "card112",
+          "card_id": 73,
+          "name": "李儒",
+          "stars": 5,
+          "level": 60,
+          "cost": 19,
+          "inscription": 2185,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 3,
+          "female_attribute": ""
+        },
+        {
+          "slot": 4,
+          "gene": "card212",
+          "card_id": 35,
+          "name": "甄姬",
+          "stars": 5,
+          "level": 70,
+          "cost": 20,
+          "inscription": 2253,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": "1"
+        },
+        {
+          "slot": 5,
+          "gene": "card218",
+          "card_id": 1,
+          "name": "曹操",
+          "stars": 5,
+          "level": 60,
+          "cost": 22,
+          "inscription": 2054,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 6,
+          "gene": "card110",
+          "card_id": 57,
+          "name": "曹仁",
+          "stars": 5,
+          "level": 60,
+          "cost": 21,
+          "inscription": 2108,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 7,
+          "gene": "card104",
+          "card_id": 49,
+          "name": "贾诩",
+          "stars": 5,
+          "level": 60,
+          "cost": 21,
+          "inscription": 2053,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 8,
+          "gene": "card230",
+          "card_id": 64,
+          "name": "左慈",
+          "stars": 3,
+          "level": 70,
+          "cost": 22,
+          "inscription": 2241,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        }
+      ],
+      "cost": 158,
+      "legality": "通過本工具預檢；非實服合法性認證",
+      "completed": 8,
+      "expected": 8,
+      "failures": [],
+      "status": "complete",
+      "damage": {
+        "n": 8,
+        "mean": 1195589,
+        "min": 1186034,
+        "p10": 1186034,
+        "median": 1199897,
+        "max": 1204262,
+        "reach_round40_rate": 0.0,
+        "mean_end_round": 35.0
+      },
+      "per_seed": [
+        {
+          "seed": 6300,
+          "primary_known": 1202034,
+          "ui_round": 35
+        },
+        {
+          "seed": 6301,
+          "primary_known": 1200273,
+          "ui_round": 35
+        },
+        {
+          "seed": 6302,
+          "primary_known": 1199020,
+          "ui_round": 35
+        },
+        {
+          "seed": 6303,
+          "primary_known": 1186166,
+          "ui_round": 35
+        },
+        {
+          "seed": 6304,
+          "primary_known": 1186034,
+          "ui_round": 35
+        },
+        {
+          "seed": 6305,
+          "primary_known": 1199897,
+          "ui_round": 35
+        },
+        {
+          "seed": 6306,
+          "primary_known": 1187024,
+          "ui_round": 35
+        },
+        {
+          "seed": 6307,
+          "primary_known": 1204262,
+          "ui_round": 35
+        }
+      ],
+      "paired_vs_base": {
+        "n": 8,
+        "mean": 208766,
+        "half_width": 25413,
+        "wins": 8,
+        "win_rate": 1.0,
+        "interval_method": "normal_approximation_1.96_SE_not_multiple_comparison_corrected"
+      },
+      "score_estimate": {
+        "hits": 7,
+        "multiplier": 1.7000000000000002,
+        "estimated_points": 20325,
+        "status": "待驗證假設；非伺服器積分",
+        "legion_additive_assumption": 0.35
+      }
+    },
+    "D衛道_張飛加司馬懿70衛道": {
+      "lineup": [
+        {
+          "slot": 1,
+          "gene": "card48",
+          "card_id": 12,
+          "name": "张飞",
+          "stars": 5,
+          "level": 70,
+          "cost": 20,
+          "inscription": 2200,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 1,
+          "female_attribute": ""
+        },
+        {
+          "slot": 2,
+          "gene": "card87",
+          "card_id": 20,
+          "name": "太史慈",
+          "stars": 5,
+          "level": 60,
+          "cost": 19,
+          "inscription": 2052,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        },
+        {
+          "slot": 3,
+          "gene": "card112",
+          "card_id": 73,
+          "name": "李儒",
+          "stars": 5,
+          "level": 60,
+          "cost": 19,
+          "inscription": 2185,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 3,
+          "female_attribute": ""
+        },
+        {
+          "slot": 4,
+          "gene": "card51~70+2260",
+          "card_id": 8,
+          "name": "司马懿",
+          "stars": 5,
+          "level": 70,
+          "cost": 21,
+          "inscription": 2260,
+          "rune": 0,
+          "hypothetical": true,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 5,
+          "gene": "card212",
+          "card_id": 35,
+          "name": "甄姬",
+          "stars": 5,
+          "level": 70,
+          "cost": 20,
+          "inscription": 2253,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": "1"
+        },
+        {
+          "slot": 6,
+          "gene": "card218",
+          "card_id": 1,
+          "name": "曹操",
+          "stars": 5,
+          "level": 60,
+          "cost": 22,
+          "inscription": 2054,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 7,
+          "gene": "card104",
+          "card_id": 49,
+          "name": "贾诩",
+          "stars": 5,
+          "level": 60,
+          "cost": 21,
+          "inscription": 2053,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 8,
+          "gene": "card230",
+          "card_id": 64,
+          "name": "左慈",
+          "stars": 3,
+          "level": 70,
+          "cost": 22,
+          "inscription": 2241,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        }
+      ],
+      "cost": 164,
+      "legality": "通過本工具預檢；非實服合法性認證",
+      "completed": 8,
+      "expected": 8,
+      "failures": [],
+      "status": "complete",
+      "damage": {
+        "n": 8,
+        "mean": 1305890,
+        "min": 1305339,
+        "p10": 1305339,
+        "median": 1305969,
+        "max": 1306599,
+        "reach_round40_rate": 0.0,
+        "mean_end_round": 35.0
+      },
+      "per_seed": [
+        {
+          "seed": 6300,
+          "primary_known": 1305759,
+          "ui_round": 35
+        },
+        {
+          "seed": 6301,
+          "primary_known": 1306599,
+          "ui_round": 35
+        },
+        {
+          "seed": 6302,
+          "primary_known": 1305549,
+          "ui_round": 35
+        },
+        {
+          "seed": 6303,
+          "primary_known": 1305969,
+          "ui_round": 35
+        },
+        {
+          "seed": 6304,
+          "primary_known": 1305339,
+          "ui_round": 35
+        },
+        {
+          "seed": 6305,
+          "primary_known": 1305339,
+          "ui_round": 35
+        },
+        {
+          "seed": 6306,
+          "primary_known": 1306179,
+          "ui_round": 35
+        },
+        {
+          "seed": 6307,
+          "primary_known": 1306389,
+          "ui_round": 35
+        }
+      ],
+      "paired_vs_base": {
+        "n": 8,
+        "mean": 319067,
+        "half_width": 26166,
+        "wins": 8,
+        "win_rate": 1.0,
+        "interval_method": "normal_approximation_1.96_SE_not_multiple_comparison_corrected"
+      },
+      "score_estimate": {
+        "hits": 5,
+        "multiplier": 1.6,
+        "estimated_points": 20894,
+        "status": "待驗證假設；非伺服器積分",
+        "legion_additive_assumption": 0.35
+      }
+    },
+    "D雙衛道_張飛衛道加司馬懿70衛道": {
+      "lineup": [
+        {
+          "slot": 1,
+          "gene": "card48+2260",
+          "card_id": 12,
+          "name": "张飞",
+          "stars": 5,
+          "level": 70,
+          "cost": 20,
+          "inscription": 2260,
+          "rune": 0,
+          "hypothetical": true,
+          "force": 1,
+          "female_attribute": ""
+        },
+        {
+          "slot": 2,
+          "gene": "card87",
+          "card_id": 20,
+          "name": "太史慈",
+          "stars": 5,
+          "level": 60,
+          "cost": 19,
+          "inscription": 2052,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 2,
+          "female_attribute": ""
+        },
+        {
+          "slot": 3,
+          "gene": "card112",
+          "card_id": 73,
+          "name": "李儒",
+          "stars": 5,
+          "level": 60,
+          "cost": 19,
+          "inscription": 2185,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 3,
+          "female_attribute": ""
+        },
+        {
+          "slot": 4,
+          "gene": "card51~70+2260",
+          "card_id": 8,
+          "name": "司马懿",
+          "stars": 5,
+          "level": 70,
+          "cost": 21,
+          "inscription": 2260,
+          "rune": 0,
+          "hypothetical": true,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 5,
+          "gene": "card212",
+          "card_id": 35,
+          "name": "甄姬",
+          "stars": 5,
+          "level": 70,
+          "cost": 20,
+          "inscription": 2253,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": "1"
+        },
+        {
+          "slot": 6,
+          "gene": "card218",
+          "card_id": 1,
+          "name": "曹操",
+          "stars": 5,
+          "level": 60,
+          "cost": 22,
+          "inscription": 2054,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 7,
+          "gene": "card104",
+          "card_id": 49,
+          "name": "贾诩",
+          "stars": 5,
+          "level": 60,
+          "cost": 21,
+          "inscription": 2053,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        },
+        {
+          "slot": 8,
+          "gene": "card230",
+          "card_id": 64,
+          "name": "左慈",
+          "stars": 3,
+          "level": 70,
+          "cost": 22,
+          "inscription": 2241,
+          "rune": 0,
+          "hypothetical": false,
+          "force": 0,
+          "female_attribute": ""
+        }
+      ],
+      "cost": 164,
+      "legality": "通過本工具預檢；非實服合法性認證",
+      "completed": 8,
+      "expected": 8,
+      "failures": [],
+      "status": "complete",
+      "damage": {
+        "n": 8,
+        "mean": 1438453,
+        "min": 1437744,
+        "p10": 1437744,
+        "median": 1438584,
+        "max": 1439004,
+        "reach_round40_rate": 0.0,
+        "mean_end_round": 35.0
+      },
+      "per_seed": [
+        {
+          "seed": 6300,
+          "primary_known": 1438164,
+          "ui_round": 35
+        },
+        {
+          "seed": 6301,
+          "primary_known": 1438374,
+          "ui_round": 35
+        },
+        {
+          "seed": 6302,
+          "primary_known": 1438794,
+          "ui_round": 35
+        },
+        {
+          "seed": 6303,
+          "primary_known": 1437744,
+          "ui_round": 35
+        },
+        {
+          "seed": 6304,
+          "primary_known": 1438374,
+          "ui_round": 35
+        },
+        {
+          "seed": 6305,
+          "primary_known": 1438584,
+          "ui_round": 35
+        },
+        {
+          "seed": 6306,
+          "primary_known": 1439004,
+          "ui_round": 35
+        },
+        {
+          "seed": 6307,
+          "primary_known": 1438584,
+          "ui_round": 35
+        }
+      ],
+      "paired_vs_base": {
+        "n": 8,
+        "mean": 451630,
+        "half_width": 26101,
+        "wins": 8,
+        "win_rate": 1.0,
+        "interval_method": "normal_approximation_1.96_SE_not_multiple_comparison_corrected"
+      },
+      "score_estimate": {
+        "hits": 5,
+        "multiplier": 1.6,
+        "estimated_points": 23015,
+        "status": "待驗證假設；非伺服器積分",
+        "legion_additive_assumption": 0.35
+      }
+    }
+  }
+}
