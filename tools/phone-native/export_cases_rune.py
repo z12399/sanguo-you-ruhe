@@ -12,6 +12,7 @@
 - 符文要求卡為滿星（與 search.py 的 rune_requires_maxstar 相同）。
 符文表讀 10/31 執行期設定（與模擬器同一份）。
 """
+import os
 from pathlib import Path
 import re
 import sys
@@ -74,6 +75,21 @@ def apply_hypothetical_with_rune(lineup, roster, costs):
 
 
 S.apply_hypothetical = apply_hypothetical_with_rune
+
+# 上限模式（使用者 2026-12-03：最優解線不管持有、等級、統率）：
+# 環境變數 SANGUO_CEILING_COST_CAP=數字 時，改寫情境統率上限並允許 Lv90。
+# Lv90 對應進化 7（CommonConfig MaxEvolveTimes=7；docs/native-card-evolve.md 原生 getMaxLevel evolve7→90）。
+CEILING_CAP = os.environ.get('SANGUO_CEILING_COST_CAP')
+if CEILING_CAP:
+    S.LEVEL_EVOLVE = {**S.LEVEL_EVOLVE, 90: 7}
+    _read = S.io.read
+
+    def read_with_cap(name):
+        value = _read(name)
+        if isinstance(value, dict) and 'constraints' in value:
+            value['constraints']['cost_cap'] = int(CEILING_CAP)
+        return value
+    S.io.read = read_with_cap
 
 if __name__ == '__main__':
     E.main()
