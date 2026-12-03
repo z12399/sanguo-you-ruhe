@@ -86,14 +86,36 @@ code { font-size: .9em; }
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 @media (max-width: 900px) { .board { grid-template-columns: repeat(2, 1fr); } .week { grid-template-columns: 44px repeat(7, minmax(84px, 1fr)); overflow-x: auto; } }
 @media (max-width: 520px) { .board { grid-template-columns: 1fr; } }
+/* 佈陣需求＋兵法 */
+.setup { display: grid; grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr); gap: 12px; margin-bottom: 16px; align-items: start; }
+@media (max-width: 900px) { .setup { grid-template-columns: 1fr; } }
+.box h3 .sub { font-weight: 400; display: inline; margin-left: 6px; font-size: 12px; }
+.scroll-x { overflow-x: auto; }
+.reqt, .altt { width: 100%; border-collapse: collapse; font-size: 14px; }
+.reqt th, .altt th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 4px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.reqt td, .altt td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.reqt tr:last-child td, .altt tr:last-child td { border-bottom: 0; }
+.reqt td.no span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; }
+.reqt td.nm b { display: block; font-size: 16px; white-space: nowrap; }
+.reqt td.nm small { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.reqt td.sl { white-space: nowrap; }
+.reqt .star { color: var(--warn); font-weight: 700; }
+.reqt td.in { white-space: nowrap; }
+.reqt td.in .tier { display: block; color: var(--muted); font-size: 12px; }
+.reqt td.iu { min-width: 220px; }
+.reqt .use { font-weight: 600; }
+.reqt .eff { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.strat .sname { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.sec { font-size: 15px; margin: 4px 0 8px; }
+.alts { margin-top: 12px; }
+.altt td:first-child { white-space: nowrap; color: var(--muted); }
+.altt td:last-child { white-space: nowrap; }
+
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
 .card .top-row { display: flex; align-items: center; gap: 8px; }
 .card .no { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
 .card .nm { font-size: 17px; font-weight: 700; }
 .card .role { margin-left: auto; }
-.card .spec { font-size: 13px; color: var(--muted); }
-.card .ins { font-size: 14px; }
-.card .ins span { color: var(--muted); font-size: 12px; }
 .card .why { font-size: 13px; margin: 2px 0 0; }
 .card .basis { align-self: flex-start; }
 
@@ -110,3 +132,20 @@ code { font-size: .9em; }
 .src a { font-size: 13px; }
 .foot { color: var(--muted); font-size: 12px; margin: 28px auto 24px; }
 .loading { color: var(--muted); padding: 20px 0; }
+
+/* 窄螢幕：需求表每張卡改成兩行（卡＋星級等級／銘文＋用途），不需左右捲動 */
+@media (max-width: 640px) {
+  .reqt thead { display: none; }
+  .reqt tr { display: grid; grid-template-columns: 34px 1fr auto; column-gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .reqt tr:last-child { border-bottom: 0; }
+  .reqt td { border: 0; padding: 2px 0; }
+  .reqt td.no { grid-row: span 3; }
+  .reqt td.in { grid-column: 2 / 4; white-space: normal; }
+  .reqt td.in .tier { display: inline; margin-left: 6px; }
+  .reqt td.iu { grid-column: 2 / 4; min-width: 0; }
+  .altt thead { display: none; }
+  .altt tr { display: grid; grid-template-columns: 1fr auto; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .altt td { border: 0; padding: 2px 0; }
+  .altt td:nth-child(2), .altt td:nth-child(3) { grid-column: 1 / 3; }
+  .altt td:last-child { grid-row: 1; grid-column: 2; }
+}
