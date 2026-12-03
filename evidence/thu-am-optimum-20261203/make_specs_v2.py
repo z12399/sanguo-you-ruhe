@@ -103,3 +103,20 @@ VX={
  '恪于吉版(現行推薦)':V(["card146","card214","card212+2200","card216","card227+2200","card47+2200","card112","card67"],sid=3,gate=4),
 }
 spec('VX',VX,range(50000,51000),'恪于吉版(現行推薦)')
+# 第三輪：龐德星級與銘文、不帶龐德
+X1=Q9(b7=ZZJb)
+def R9(pd=P1,**kw):return Q9(b7=ZZJb,pd=pd,**kw)
+def noPD(ty=TL+JS,b8=ZX):
+    v=Q9(b7=ZZJb);lu=v['lineup'];lu=[lu[0].replace(TL,ty.split('#')[0]) if False else 'card146~90'+ty]+lu[2:]+[b8 if b8!=ZX else 'new48~90']
+    return dict(v,lineup=lu)
+R={'X1 激勵版':X1}
+for s in (2,3,4):R[f'R{s} 龐德{s}★幻化']=R9(pd=f'card214@{s}~90'+HH)
+R['R4b 龐德4★無銘文']=R9(pd='card214@4~90+0')
+R['R5 龐德無銘文']=R9(pd='card214~90+0')
+for code,nm in [('+2201','神速'),('+2254','開陽'),('+2251','命運'),('+1998','花魂'),('+2280','巨靈'),('+2301','司命'),('+1999','虎符'),('+2232','魏魂'),('+2245','七殺')]:
+    R[f'R龐德{nm}']=R9(pd='card214~90'+code)
+R['R20 不帶龐德 童淵貪狼']=noPD()
+R['R21 不帶龐德 童淵巨靈']=noPD(ty='+2280#6758')
+R['R22 不帶龐德 童淵神速']=noPD(ty='+2201#6758')
+R['R23 不帶龐德 童淵穷奇']=noPD(ty='+2281#6758')
+spec('R',R,range(40000,40300),'X1 激勵版')
