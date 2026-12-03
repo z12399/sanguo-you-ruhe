@@ -14,7 +14,7 @@ const FALLBACK = {
   "1100": ["未知", "邪神"], "1101": ["未知", "邪神"],
 };
 
-const state = { data: {}, lineupIndex: {}, ins: { items: {} } };
+const state = { data: {}, lineupIndex: {}, ins: { items: {} }, runes: { items: {} } };
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -36,13 +36,16 @@ function statusClass(s) {
 // 「推拿 5」「豪氣（五階）」「藍瞳!」→ 查表用的鍵「推拿5」「豪氣」「藍瞳」
 const insKey = (s) => String(s ?? "").replace(/（[^）]*）|\([^)]*\)/g, "").replace(/[\s!！]/g, "");
 function insInfo(text) { return state.ins.items[insKey(text)] || null; }
+function runeInfo(text) { return state.runes.items[insKey(text)] || null; }
 
 const VERDICT_CLASS = { "可用": "ok", "相近": "", "較差": "warn", "不可": "acc", "未確認": "" };
 
 async function load() {
   const insP = fetch("data/inscriptions.json", { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) state.ins = j; }).catch(() => {});
-  await insP;
+  const runeP = fetch("data/runes.json", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) state.runes = j; }).catch(() => {});
+  await Promise.all([insP, runeP]);
   await Promise.all(TARGET_IDS.map(async (id) => {
     try {
       const r = await fetch(`data/targets/${id}.json`, { cache: "no-cache" });
@@ -138,9 +141,10 @@ function renderTarget(id) {
   const p = placeOf(id);
 
   const tabs = d.lineups.map((x, i) =>
-    `<button data-i="${i}" class="${i === idx ? "sel" : ""}">${esc(x.name)}${x.recommended ? "　★建議" : ""}</button>`).join("");
+    `<button data-i="${i}" class="${i === idx ? "sel" : ""}">${esc(x.name)}${x.recommended ? "　★建議" : x.ceiling ? "　（上限測試）" : ""}</button>`).join("");
 
   const sorted = [...l.cards].sort((a, b) => a.order - b.order);
+  const hasRune = sorted.some((c) => c.rune && c.rune !== "無");
 
   // 佈陣需求表：每張卡的最終星級、等級、銘文與銘文用途
   const reqRows = sorted.map((c) => {
@@ -154,6 +158,7 @@ function renderTarget(id) {
       <td class="sl"><span class="star">${esc(c.star)}★</span> Lv${esc(c.level)}</td>
       <td class="in"><b>${esc(c.inscription)}</b>${tier}</td>
       <td class="iu">${use}${eff || (use ? "" : `<span class="sub">—</span>`)}</td>
+      ${hasRune ? runeCell(c) : ""}
     </tr>`;
   }).join("");
 
@@ -162,6 +167,8 @@ function renderTarget(id) {
       <div class="top-row"><span class="no">${esc(c.order)}</span><span class="nm">${esc(c.name)}</span>
         <span class="badge role">${esc(c.role)}</span></div>
       <p class="why">${esc(c.why)}</p>
+      ${c.skills && c.skills.length ? `<ul class="skills">${c.skills.map((k) =>
+        `<li><b>${esc(k.name)}</b>：${esc(k.effect)}</li>`).join("")}</ul>` : ""}
       <span class="badge basis ${basisClass(c.basis)}">${esc(c.basis)}</span>
     </div>`).join("");
 
@@ -182,7 +189,7 @@ function renderTarget(id) {
     </div>
     <div class="tabs">${tabs}</div>
     <div class="summary">
-      <p><span class="badge ${l.kind === "需養成" ? "warn" : "ok"}">${esc(l.kind)}</span>　${esc(l.summary)}</p>
+      <p><span class="badge ${l.ceiling ? "acc" : l.kind === "需養成" ? "warn" : "ok"}">${esc(l.kind)}</span>　${esc(l.summary)}</p>
       <p class="res">模擬結果：${esc(l.result)}</p>
     </div>
 
@@ -190,7 +197,7 @@ function renderTarget(id) {
       <section class="box req">
         <h3>佈陣需求 <span class="sub">依出牌順序；銘文用途先寫本隊作用，再附遊戲效果</span></h3>
         <div class="scroll-x"><table class="reqt">
-          <thead><tr><th>#</th><th>卡</th><th>星級・等級</th><th>銘文</th><th>銘文用途</th></tr></thead>
+          <thead><tr><th>#</th><th>卡</th><th>星級・等級</th><th>銘文</th><th>銘文用途</th>${hasRune ? "<th>符文</th>" : ""}</tr></thead>
           <tbody>${reqRows}</tbody></table></div>
       </section>
       <section class="box strat">
@@ -220,6 +227,15 @@ function renderTarget(id) {
     state.lineupIndex[id] = Number(b.dataset.i);
     renderTarget(id);
   }));
+}
+
+function runeCell(c) {
+  if (!c.rune || c.rune === "無") return `<td class="iu"><span class="sub">無</span></td>`;
+  const info = runeInfo(c.rune);
+  const tier = info ? `<small class="tier">${esc(info.tier)}</small>` : "";
+  const use = c.rune_use ? `<div class="use">${esc(c.rune_use)}</div>` : "";
+  const eff = info ? `<div class="eff">效果：${esc(info.effect)}</div>` : "";
+  return `<td class="iu"><b>${esc(c.rune)}</b>${tier}${use}${eff}</td>`;
 }
 
 function route() {
