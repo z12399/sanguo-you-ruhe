@@ -1,0 +1,35 @@
+RESULT 379931 round 15 cost 159 steps 1032
+faction [('童渊', '3', '3', 5), ('庞德', '3', '1', 1), ('甄姬', '0', '2', 5), ('董白', '3', '3', 5), ('华佗', '3', '3', 5), ('左慈', '0', '2', 3), ('李儒', '3', '2', 5), ('张星彩', '1', '2', 4)]
+curve rows 3 events 4390 kinds [('skill_entry', 990), ('skill_return', 990), ('api_entry', 966), ('api_return', 966), ('hp_store', 341), ('zone_change', 38), ('source_codepoint', 36), ('extra_entry', 26), ('extra_return', 26), ('conjure_producer_entry', 5), ('conjure_producer_return', 5), ('original_bind', 1)]
+R 0 {'down': 45000, 'up': 9999999} {}
+R 15 {'down': 0, 'up': 9949026} {"down/hand": ["左慈:3000/3000/a1500/w1"], "up/field": ["魔*孙坚:500000000/500000000/a80632", "徐盛:92899/150000/a2069", "徐盛:148200/150000/a2237", "徐盛:123120/150000/a3750", "徐盛:150000/150000/a2709"], "up/hand": ["魔*周瑜:500000000/500000000/a800/w0"]}
+Z 童渊 down [(0, None, 'deck'), (7, 'deck', 'field'), (14, 'field', 'grave')]
+Z 庞德 down [(0, None, 'deck'), (7, 'deck', 'grave')]
+Z 甄姬 down [(0, None, 'deck'), (7, 'deck', 'field'), (14, 'field', 'grave'), (15, 'grave', 'deck')]
+Z 董白 down [(0, None, 'deck'), (7, 'deck', 'field'), (14, 'field', 'grave')]
+Z 华佗 down [(0, None, 'deck'), (7, 'deck', 'hand'), (14, 'hand', 'grave')]
+Z 左慈 down [(0, None, 'deck'), (7, 'deck', 'hand'), (14, 'hand', 'grave'), (15, 'grave', 'hand')]
+Z 李儒 down [(0, None, 'deck'), (7, 'deck', 'hand'), (14, 'hand', 'field'), (15, 'field', 'grave')]
+Z 张星彩 down [(0, None, 'deck'), (14, 'deck', 'hand'), (15, 'hand', 'grave')]
+Z 魔*孙坚 up [(0, None, 'deck'), (7, 'deck', 'field')]
+Z 魔*周瑜 up [(0, None, 'deck'), (7, 'deck', 'hand')]
+Z 徐盛 up [(7, None, 'field')]
+Z 徐盛 up [(7, None, 'field')]
+Z 徐盛 up [(7, None, 'field')]
+Z 徐盛 up [(7, None, 'field')]
+Z 徐盛 down [(14, None, 'field'), (15, 'field', None)]
+pair keys ['api_entry_id', 'api_return_id', 'api', 'step', 'turn_internal', 'UI_round', 'target_instance', 'target_role', 'request_signed32', 'native_return_signed32', 'entry_HP_signed', 'return_HP_signed', 'transaction_signed_HP_net_decrease', 'bounded_transaction_net_debit_not_gross', 'own_native_source_stores', 'correction_stores', 'interleaved_other_writer_ids', 'direct_store_settled_raw_loss_candidate', 'direct_store_settled_available_HP_loss_candidate', 'caller_resolution', 'parent_skill_stack', 'parent_API_stack', 'source_route', 'gross_certified', 'note']
+PRIMARY by source
+   ('?', '?') 257520 hits 58
+   ('?', '洛神5') 255620 hits 20
+   ('?', '反击') 2 hits 2
+PRIMARY by 5-round [(5, 181716), (10, 329874), (15, 1552)]
+TAKEN 童渊 183750 [(('?', 'P205'), 167814), (('?', '破虏'), 9984), (('?', '?'), 5952), (('?', '固守1'), 0)]
+TAKEN 徐盛 171563 [(('?', '仙指3'), 107002), (('?', '洛神5'), 41160), (('?', '?'), 23401)]
+TAKEN 左慈 79904 [(('?', 'P205'), 41160), (('?', '破虏'), 36944), (('?', '?'), 1800)]
+TAKEN 董白 69591 [(('?', 'P205'), 32304), (('?', '破虏'), 22950), (('?', '?'), 14337)]
+TAKEN enemy_wall 50973 [(('?', '?'), 50973)]
+TAKEN not_an_enemy_target 45000 [(('?', '?'), 45000)]
+TAKEN 甄姬 40033 [(('?', '破虏'), 30884), (('?', '?'), 8283), (('?', 'P205'), 866)]
+TAKEN 华佗 23491 [(('?', '?'), 12889), (('?', '破虏'), 7602), (('?', 'P205'), 3000)]
+TAKEN 张星彩 11700 [(('?', '破虏'), 11048), (('?', 'P205'), 652)]
