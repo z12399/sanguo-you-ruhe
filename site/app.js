@@ -123,13 +123,17 @@ function renderOverview() {
     return `<tr class="go" data-id="${id}"><td class="t"><b>${esc(label)}</b><small>${esc(d.boss)}</small></td>${cols}<td class="c">${strat}</td></tr>`;
   }).join("");
   document.getElementById("view").innerHTML = `
-    <h2 style="margin:0 0 8px;font-size:18px">全部目標的建議隊（點一列看理由）</h2>
+    <h2 class="ovh">全部目標的建議隊</h2>
     <div class="scroll"><table class="overview">
       <thead><tr><th>目標</th>${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<th>${n}</th>`).join("")}<th>兵法</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
-    <p class="sub">數字＝出牌順序（第幾張上場）。卡下小字為星級、等級、銘文。兵法標「（推定）」的是模擬預設的淨化，結果檔沒有逐筆記錄施放，是依同設定的其他場推定有放；不是比較過的最佳兵法。</p>`;
+    <p class="sub">點一列看陣容思路與理由。數字是出牌順序；卡下小字是星級、等級、銘文。</p>`;
   document.querySelectorAll("tr.go").forEach((tr) =>
     tr.addEventListener("click", () => { location.hash = tr.dataset.id; }));
+}
+
+function shortResult(r) {
+  return String(r || "").split("；")[0].replace(/（[^）]*）/g, "");
 }
 
 function renderTarget(id) {
@@ -139,103 +143,81 @@ function renderTarget(id) {
   const idx = state.lineupIndex[id] ?? Math.max(0, d.lineups.findIndex((l) => l.recommended));
   const l = d.lineups[idx];
   const p = placeOf(id);
+  const list = (arr) => (arr && arr.length ? `<ul>${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "");
 
-  const tabs = d.lineups.map((x, i) =>
-    `<button data-i="${i}" class="${i === idx ? "sel" : ""}">${esc(x.name)}${x.recommended ? "　★建議" : x.ceiling ? "　（上限測試）" : ""}</button>`).join("");
+  const tabs = d.lineups.length < 2 ? "" : `<div class="tabs">${d.lineups.map((x, i) =>
+    `<button data-i="${i}" class="${i === idx ? "sel" : ""}">${x.recommended ? "★ " : ""}${esc(x.name)}${x.ceiling ? "（上限測試）" : ""}</button>`).join("")}</div>`;
 
   const sorted = [...l.cards].sort((a, b) => a.order - b.order);
   const hasRune = sorted.some((c) => c.rune && c.rune !== "無");
 
-  // 佈陣需求表：每張卡的最終星級、等級、銘文與銘文用途
-  const reqRows = sorted.map((c) => {
+  // 主表：一張卡一行，只放上場需要知道的
+  const rows = sorted.map((c) => {
     const info = insInfo(c.inscription);
-    const tier = info && !String(c.inscription).includes("階") ? `<small class="tier">${esc(info.tier)}</small>` : "";
-    const use = c.inscription_use ? `<div class="use">${esc(c.inscription_use)}</div>` : "";
-    const eff = info ? `<div class="eff">效果：${esc(info.effect)}</div>` : "";
+    const tip = [c.inscription_use, info ? `效果：${info.effect}` : ""].filter(Boolean).join("\n");
+    const rune = hasRune ? `<td class="in">${c.rune && c.rune !== "無" ? esc(c.rune) : "—"}</td>` : "";
     return `<tr>
       <td class="no"><span>${esc(c.order)}</span></td>
-      <td class="nm"><b>${esc(c.name)}</b><small>${esc(c.role)}</small></td>
-      <td class="sl"><span class="star">${esc(c.star)}★</span> Lv${esc(c.level)}</td>
-      <td class="in"><b>${esc(c.inscription)}</b>${tier}</td>
-      <td class="iu">${use}${eff || (use ? "" : `<span class="sub">—</span>`)}</td>
-      ${hasRune ? runeCell(c) : ""}
+      <td class="nm">${esc(c.name)}</td>
+      <td class="sl"><span class="star">${esc(c.star)}★</span> ${esc(c.level)}</td>
+      <td class="in"${tip ? ` title="${esc(tip)}"` : ""}>${esc(c.inscription)}</td>
+      ${rune}
+      <td class="rl">${esc(c.role)}</td>
     </tr>`;
   }).join("");
 
-  const cards = sorted.map((c) => `
-    <div class="card">
-      <div class="top-row"><span class="no">${esc(c.order)}</span><span class="nm">${esc(c.name)}</span>
-        <span class="badge role">${esc(c.role)}</span></div>
-      <p class="why">${esc(c.why)}</p>
-      ${c.skills && c.skills.length ? `<ul class="skills">${c.skills.map((k) =>
-        `<li><b>${esc(k.name)}</b>：${esc(k.effect)}</li>`).join("")}</ul>` : ""}
-      <span class="badge basis ${basisClass(c.basis)}">${esc(c.basis)}</span>
-    </div>`).join("");
+  const s = l.strategy || {};
+  const stTag = s.tested === true ? "" : s.tested ? `<span class="badge warn">推定</span>` : `<span class="badge">未測</span>`;
+  const strat = s.name ? `${esc(s.name)} ${esc(s.level)}・${esc(s.start_turn)}起・${esc(s.interval)} ${stTag}` : "未知";
+
+  // 理由：每張卡一段，銘文用途與效果附在下面
+  const reasons = sorted.map((c) => {
+    const info = insInfo(c.inscription);
+    const ins = [c.inscription_use, info ? `效果：${info.effect}` : ""].filter(Boolean).join("；");
+    const flag = c.basis && !c.basis.includes("已確認") ? ` <span class="badge ${basisClass(c.basis)}">${esc(c.basis)}</span>` : "";
+    const sk = c.skills && c.skills.length ? `<div class="eff">${c.skills.map((k) => `${esc(k.name)}：${esc(k.effect)}`).join("<br>")}</div>` : "";
+    return `<li><b>${esc(c.order)}. ${esc(c.name)}</b>${flag}　${esc(c.why)}
+      ${ins ? `<div class="eff">${esc(c.inscription)}：${esc(ins)}</div>` : ""}${sk}</li>`;
+  }).join("");
 
   const alts = (l.alternatives || []).map((a) => `<tr>
       <td>${esc(a.slot)}</td><td><b>${esc(a.option)}</b></td><td>${esc(a.result)}</td>
       <td><span class="badge ${VERDICT_CLASS[a.verdict] ?? ""}">${esc(a.verdict)}</span></td></tr>`).join("");
-
-  const s = l.strategy || {};
-  const list = (arr) => (arr && arr.length ? `<ul>${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="sub">無</p>`);
   const srcs = (l.sources || []).map((x) => `<a href="${REPO}${encodeURI(x)}" target="_blank" rel="noopener">${esc(x)}</a>`).join("<br>");
-  const tested = s.tested === true ? ["ok", "模擬有放"] : s.tested ? ["warn", "推定有放"] : ["", "未測"];
 
   view.innerHTML = `
     <div class="head">
       <h2>${esc(p.day === "未知" ? "" : p.day)}${esc(p.session)}｜${esc(d.boss)}</h2>
-      <span class="badge ${statusClass(d.status)}">${esc(d.status)}</span>
-      <span class="meta">結論日期 ${esc(d.updated)}・敵方兵法：${esc(d.enemy_strategy)}</span>
+      <span class="meta">更新 ${esc(d.updated)}</span>
     </div>
-    <div class="tabs">${tabs}</div>
-    <div class="summary">
-      <p><span class="badge ${l.ceiling ? "acc" : l.kind === "需養成" ? "warn" : "ok"}">${esc(l.kind)}</span>　${esc(l.summary)}</p>
-      <p class="res">模擬結果：${esc(l.result)}</p>
-    </div>
+    ${d.idea && d.idea.length ? `<section class="idea"><h3>陣容思路</h3>${list(d.idea)}</section>` : ""}
+    ${tabs}
+    ${!l.recommended || !d.idea ? `<p class="lsum">${esc(l.summary)}</p>` : ""}
+    <section class="box lineup">
+      <div class="scroll-x"><table class="lt">
+        <thead><tr><th>#</th><th>卡</th><th>星・級</th><th>銘文</th>${hasRune ? "<th>符文</th>" : ""}<th>作用</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+      <div class="facts">
+        <div><b>兵法</b>${strat}</div>
+        <div><b>模擬</b>${esc(shortResult(l.result))}</div>
+      </div>
+    </section>
 
-    <div class="setup">
-      <section class="box req">
-        <h3>佈陣需求 <span class="sub">依出牌順序；銘文用途先寫本隊作用，再附遊戲效果</span></h3>
-        <div class="scroll-x"><table class="reqt">
-          <thead><tr><th>#</th><th>卡</th><th>星級・等級</th><th>銘文</th><th>銘文用途</th>${hasRune ? "<th>符文</th>" : ""}</tr></thead>
-          <tbody>${reqRows}</tbody></table></div>
-      </section>
-      <section class="box strat">
-        <h3>兵法 <span class="badge ${tested[0]}">${tested[1]}</span></h3>
-        <div class="sname">${esc(s.name)}</div>
-        <dl><dt>等級</dt><dd>${esc(s.level)}</dd>
-        <dt>首次施放</dt><dd>${esc(s.start_turn)}</dd><dt>之後</dt><dd>${esc(s.interval)}</dd></dl>
-        <p>${esc(s.note)}</p>
-      </section>
-    </div>
-
-    <h3 class="sec">每張卡的理由</h3>
-    <div class="board">${cards}</div>
-
-    ${alts ? `<section class="box alts"><h3>替代選項 <span class="sub">這隊某一格改放別的卡或銘文時的模擬結果</span></h3>
-      <div class="scroll-x"><table class="altt"><thead><tr><th>位置</th><th>改放</th><th>模擬結果</th><th>判斷</th></tr></thead>
-      <tbody>${alts}</tbody></table></div></section>` : ""}
-
-    <div class="grid2">
-      <div class="box"><h3>注意事項</h3>${list(l.notes)}</div>
-      <div class="box"><h3>王的威脅</h3>${list(d.threats)}</div>
-      <div class="box"><h3>還沒驗證的地方</h3>${list(d.gaps)}</div>
-      <div class="box src"><h3>來源文件</h3>${srcs || "無"}</div>
-    </div>
-    <p class="sub" style="margin-top:14px"><a href="#">← 回到全部目標總覽</a></p>`;
+    <details><summary>每張卡為什麼這樣排</summary><ol class="why">${reasons}</ol></details>
+    ${alts ? `<details><summary>換卡、換銘文的結果（${(l.alternatives || []).length}）</summary>
+      <div class="scroll-x"><table class="altt"><tbody>${alts}</tbody></table></div></details>` : ""}
+    <details><summary>完整結果與注意事項</summary>
+      ${l.recommended && d.idea ? `<p>${esc(l.summary)}</p>` : ""}
+      <p><b>模擬：</b>${esc(l.result)}</p>
+      ${s.note ? `<p><b>兵法：</b>${esc(s.note)}</p>` : ""}
+      ${list(l.notes)}</details>
+    <details><summary>王的技能</summary>${list(d.threats)}<p><b>敵方兵法：</b>${esc(d.enemy_strategy)}</p></details>
+    <details><summary>還沒驗證的地方</summary>${list(d.gaps)}${srcs ? `<p class="src">來源：<br>${srcs}</p>` : ""}</details>
+    <p class="sub" style="margin-top:14px"><a href="#">← 回到總覽</a></p>`;
   view.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
     state.lineupIndex[id] = Number(b.dataset.i);
     renderTarget(id);
   }));
-}
-
-function runeCell(c) {
-  if (!c.rune || c.rune === "無") return `<td class="iu"><span class="sub">無</span></td>`;
-  const info = runeInfo(c.rune);
-  const tier = info ? `<small class="tier">${esc(info.tier)}</small>` : "";
-  const use = c.rune_use ? `<div class="use">${esc(c.rune_use)}</div>` : "";
-  const eff = info ? `<div class="eff">效果：${esc(info.effect)}</div>` : "";
-  return `<td class="iu"><b>${esc(c.rune)}</b>${tier}${use}${eff}</td>`;
 }
 
 function route() {
