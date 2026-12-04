@@ -37,12 +37,15 @@ $PY tools/phone-native/export_cases.py SPEC.json outputs/phone-native/<名稱> -
 # 3. 在手機執行（-j 平行程序數；-n 只跑前 N 場）
 sh tools/phone-native/run_phone.sh outputs/phone-native/<名稱> -j 6
 
+# 3b. 王會回血的關卡（如週五孫堅武烈）用淨扣血彙整：淨扣＝王原始生命 5 億 − 終局生命
+$PY tools/phone-native/summarize_net.py outputs/phone-native/<名稱> '對照變體'
+
 # 4.（有參考值時）逐場比對
 $PY tools/phone-native/compare.py outputs/phone-native/<名稱> outputs/phone-native/<名稱>/phone-results.jsonl 參考-results.jsonl
 ```
 
 手機端每場輸出一行 JSON：`primary_known`、`ui_round`（與 strat.py 同義）、`steps`（execTurn 次數）、
-`final_turn`、`primary_calls`（對王的 receiveDamage 次數）、`lethal_unverified`、`logic`/`cursor`（堆積位址，
+`final_turn`、`primary_calls`（對王的 receiveDamage 次數）、`lethal_unverified`、`primary_hp_end`（王終局生命）、`primary_hp_min`（王受傷後最低生命）、`logic`/`cursor`（堆積位址，
 可與 Python 對照）、`address_mirrored`、`ms`（單場耗時）。有 `error` 欄位的場次沒有結果。
 
 匯出目錄內容：`boot.txt`（冷啟動原生呼叫序列）、`cases.tsv`（每場一行）、`meta.jsonl`（index 對應變體/種子/兵法）、

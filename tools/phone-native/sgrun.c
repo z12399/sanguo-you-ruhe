@@ -155,6 +155,7 @@ static int g_primary_freed;
 static long long g_primary_known;
 static long long g_primary_calls;
 static long long g_lethal_unverified;
+static int32_t g_primary_min = 0x7fffffff;  /* 受傷後觀察到的最低 HP（回血前） */
 typedef int32_t (*rd_fn)(void *, int32_t);
 static rd_fn g_orig_receive_damage;
 
@@ -170,6 +171,7 @@ static int32_t my_receive_damage(void *card, int32_t dmg) {
     int32_t a4 = *(int32_t *)(c + 0xa4), old = *(int32_t *)(c + 0x84);
     g_primary_calls++;
     int32_t ret = g_orig_receive_damage(card, dmg);
+    { int32_t h = *(int32_t *)(c + 0x84); if (h < g_primary_min) g_primary_min = h; }
     if (a4 > 0 || dmg < 0) return ret;
     int32_t nw = (int32_t)((u32)old - (u32)dmg);
     if (nw > 0) {
@@ -742,14 +744,15 @@ static void run_case(struct kase *k) {
     }
     clock_gettime(CLOCK_MONOTONIC, &t1);
     int32_t turn = rd32s((u64)logic + 0x28);
-    char line[700];
+    char line[1000];
     snprintf(line, sizeof line,
              "{\"index\":%d,\"label\":\"%s\",\"primary_known\":%lld,\"ui_round\":%d,\"steps\":%d,\"final_turn\":%d,"
              "\"primary_calls\":%lld,\"lethal_unverified\":%lld,\"primary_freed\":%d,\"logic\":\"%#lx\",\"cursor\":\"%#lx\","
-             "\"address_mirrored\":%s,\"ms\":%.2f}\n",
+             "\"address_mirrored\":%s,\"primary_hp_end\":%d,\"primary_hp_min\":%d,\"ms\":%.2f}\n",
              k->index, k->label, g_primary_known, (turn + 1) / 2, steps, turn, g_primary_calls, g_lethal_unverified,
              g_primary_freed, (unsigned long)logic, (unsigned long)g_cursor,
              (g_lib_mirrored && g_heap_mirrored) ? "true" : "false",
+             g_primary_freed ? -1 : rd32s((u64)g_primary + 0x84), g_primary_min,
              (t1.tv_sec - t0.tv_sec) * 1e3 + (t1.tv_nsec - t0.tv_nsec) / 1e6);
     emit_line(line);
 }
