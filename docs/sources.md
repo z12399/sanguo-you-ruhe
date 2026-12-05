@@ -525,3 +525,8 @@ UI GuildConfig與原battle normalcallback不混一，沒有從表40推80或activ
 
 
 本批亦更正一份來源封裝的本機定位欄：[投影勘誤](../evidence/source-metadata-locator-projection-20261102/erratum001.json)保留原始metadata於本機ZIP；公開只另列同31ee、原常量及code引用的明示安全投影。回血來源保留144份完整原payload，另1份metadata為非原件投影；既有14基準的portable來源封裝同樣採15份原件＋1份投影。診斷資料、算法、計數與Git歷史不變。
+
+
+## 幻境寶庫與超級十連抽實機核對（2026-12-05）
+
+[人讀紀錄](phantom-vault-super-pack-20261205.md)：Google 國際版 0.43.3.23，研究模擬器只翻頁截圖，未轉、未刷新、未購買、未儲值。寶庫 12 格、超級十連抽卡包預覽機率（與 10/23 快取一致）、儲值活動各檔獎勵與兌換商店金禮券價格均為已確認；寶庫完整獎池、刷出時間與累領規則仍未知。截圖含帳號名稱，留本機 `E:/sanguo-you-ruhe-local/private/live-20261205/`。
