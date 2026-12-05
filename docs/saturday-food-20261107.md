@@ -1,5 +1,7 @@
 # 週六魔曹植：龐德當宋朝早期飼料，早場平均翻倍
 
+> 2026-12-05 更新：本頁已被取代。新隊改用華佗、王桃補血保于吉，兵法改復生／封印，見[週六重新整理](saturday-20261205.md)。
+
 2026-11-07。適用 Google 國際 Android 0.43.3／102 凍結原生庫與 `runtime-cache-google-20261031` 配置。
 - 場景：1005 為 `boss-rotation-special1005-scenario-20261102-v2.json`，1015 為 `boss-rotation-saturday1015-scenario-20261101-v1.json`。
 - 離線快速通道，持有卡現裝；于吉使用使用者目前的豪氣。

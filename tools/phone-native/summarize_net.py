@@ -1,8 +1,11 @@
-"""手機結果彙整（含王淨扣血）：python sum2.py <匯出目錄> [對照] ；net=5億-終局血量，dip=5億-最低血量"""
+"""手機結果彙整（含王淨扣血）：python summarize_net.py <匯出目錄> [對照] [--hp 王原始生命]
+net=原始生命-終局血量，dip=原始生命-最低血量；原始生命預設 5 億（週五），週六魔曹植為 10 億"""
 import json,sys,statistics as st,collections
-d=sys.argv[1];ctrl=sys.argv[2] if len(sys.argv)>2 else None
+args=sys.argv[1:];M=500000000
+if '--hp' in args:
+    i=args.index('--hp');M=int(args[i+1]);del args[i:i+2]
+d=args[0];ctrl=args[1] if len(args)>1 else None
 sys.stdout.reconfigure(encoding='utf-8')
-M=500000000
 meta=[json.loads(l) for l in open(d+'/meta.jsonl',encoding='utf-8')]
 res={}
 for l in open(d+'/phone-results.jsonl',encoding='utf-8'):
