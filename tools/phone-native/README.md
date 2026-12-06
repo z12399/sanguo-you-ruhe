@@ -94,6 +94,7 @@ $PY tools/phone-native/compare.py outputs/phone-native/<名稱> outputs/phone-na
 | `evidence/thursday-yuji-haoqi-20261104/t2`、`t3` | special1003、1013 | 96＋64 |
 | `evidence/wednesday-evening-1012-20261104/e2-results.jsonl` | special1012 | 128 |
 | `evidence/saturday-food-20261107/1005-*-results.jsonl` | special1005 | 96 |
+| `outputs/1101-level-validation-20261103-run001/results.jsonl`（原七卡，2026-12-06 比對）| 邪張遼 1101 條件情境 | 32 |
 
 另以 Python 重新跑 6 個沒有參考值的種子（週三早場兩隊，20001/20123/20456/20500/20777/20999），
 `primary_known`、`ui_round`、`steps`、`primary_calls`、`logic`、結束堆積游標全部相同。
@@ -103,7 +104,7 @@ $PY tools/phone-native/compare.py outputs/phone-native/<名稱> outputs/phone-na
 
 - 王 HP 降到 0 以下的致死路徑（`lethal_unverified>0`）；驗證過的情境王血 10 億，未發生。
 - 非空 SpecialInfo（額外卡、勝利條件）：匯出器直接拒絕。
-- 只支援 `conditional_BossRotation_native_request_v1`（輪替魔王）請求；Guild1101 錄製校準流程不支援。
+- 支援 `conditional_BossRotation_native_request_v1`（輪替魔王）與 `conditional_Guild_native_request_draft`（軍團邪神條件情境）請求；Guild1101 錄製校準流程不支援。
 - Python 端 Gate 的事件數上限（200000）與 600 秒上限不模擬：Python 若因預算中止，手機端仍會給出結果。
   本次驗證的參考檔皆無此類錯誤。
 - 沒有輸出 strat.py 的 `strategy_turns` 欄位。

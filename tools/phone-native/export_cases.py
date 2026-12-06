@@ -115,11 +115,16 @@ def clean(text):
     return ''.join(ch for ch in str(text) if ch not in '"\\\t\n\r')
 
 
+# 輪替魔王與軍團邪神（條件情境）走同一條原生初始化：C1 → initPlayers(tuple) → setMaxTurn → initPlayerInfos → Rand → start。
+# 邪神請求的 tuple 來自 guild_boss_response 欄位；2026-12-06 起逐場與 Python 比對（見 README）。
+KINDS = ('conditional_BossRotation_native_request_v1', 'conditional_Guild_native_request_draft')
+
+
 def export_case(scenario, lineup, seed, sid, lvl, gate, turns):
     """與 strat.py 的 case() 相同的輸入覆寫，回傳 sgrun 的一行與說明。"""
     request = S.compose_case(scenario, list(lineup), seed, 8)
-    if request['kind'] != 'conditional_BossRotation_native_request_v1':
-        raise ValueError('只支援 conditional_BossRotation_native_request_v1')
+    if request['kind'] not in KINDS:
+        raise ValueError('只支援 ' + '、'.join(KINDS))
     p = request['native_replay_json']['playerinfodown']
     if sid is not None:
         p['strategy'] = dict(p['strategy'], id=sid, level=lvl)
