@@ -1,4 +1,9 @@
-"""Offline lineup search: python -m sanguo.lineup_search --scenario ... --out ..."""
+"""Offline lineup search: python -m sanguo.lineup_search --scenario ... --out ...
+
+Validator only, not a recommender (docs/ai_review.md 修法 5): random draws and random order cannot find
+timing/combo lineups. Use it to pick a card for a slot whose role is already fixed by mechanism, or to
+check neighbours of the current lineup (--include). Keep --workers small on shared machines.
+"""
 import argparse
 import json
 from ._guild_boss.search import Search
@@ -9,7 +14,7 @@ def main(argv=None):
     parser.add_argument('--scenario',required=True)
     parser.add_argument('--out',required=True,help='New directory strictly under repository outputs/')
     parser.add_argument('--library',help='Exact frozen ELF; alternatively SANGUO_NATIVE_LIBRARY')
-    parser.add_argument('--workers',type=int,default=12)
+    parser.add_argument('--workers',type=int,default=4)
     parser.add_argument('--max-size',type=int,default=8)
     parser.add_argument('--seed',type=int,default=1)
     parser.add_argument('--screen',type=int,default=1200)
