@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import random
 import re
+import sys
 import time
 import xml.etree.ElementTree as ET
 
@@ -156,6 +157,36 @@ def check_unique_names(resolved,roster):
     if dups:raise ValueError('duplicate_card_name:'+','.join('%s(%d/%d)'%d for d in dups))
 
 
+CONFLICT_TABLE=Path(__file__).resolve().parents[3]/'models'/'inscription-conflicts-owned-20261208.json'
+
+
+@lru_cache(maxsize=None)
+def conflict_table():
+    """(CardID, stars) -> inscription IDs the original client conflict getter (0xA3B26C) rejects."""
+    if not CONFLICT_TABLE.exists():return {}
+    data=json.loads(CONFLICT_TABLE.read_text(encoding='utf-8'))
+    return {(r['card_id'],r['stars']):{c['id']for c in r['conflicts']}for r in data['cards']}
+
+
+_conflict_unknown_warned=set()
+
+
+def check_inscription_conflicts(resolved,roster):
+    """Each card can only carry inscriptions its own skills do not conflict with (e.g. 張飛 暴走 vs 斗魂)."""
+    rows={r['instance']:r for r in roster['cards']};table=conflict_table();bad=[]
+    for alias in resolved:
+        card=rows[alias]['observed_current_Card14']
+        if not card['inscription']:continue
+        key=(card['id'],card['stars'])
+        if key not in table:
+            if key not in _conflict_unknown_warned:
+                _conflict_unknown_warned.add(key)
+                print('warning: inscription conflict unknown for card %d @%d (not in %s)'%(key+(CONFLICT_TABLE.name,)),file=sys.stderr)
+            continue
+        if card['inscription']in table[key]:bad.append('%s(%d)+%d'%(card_name(card['id']),card['id'],card['inscription']))
+    if bad:raise ValueError('inscription_conflict:'+','.join(bad))
+
+
 def compose_case(scenario_name,lineup,seed,max_size=None):
     scenario=deepcopy(io.read(scenario_name))
     roster,index,costs,refs=io.load_sources(scenario)
@@ -163,6 +194,7 @@ def compose_case(scenario_name,lineup,seed,max_size=None):
     resolved=apply_hypothetical(lineup,roster,costs)
     # Cost cap and size are enforced by compose/compose_rotation; names are not.
     check_unique_names(resolved,roster)
+    check_inscription_conflicts(resolved,roster)
     apply_owned_lineup_override(scenario,resolved,roster,refs['roster'])
     replacement=tape(seed)
     if replacement is not None:scenario['random_tape']=replacement

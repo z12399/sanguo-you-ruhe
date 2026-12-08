@@ -20,6 +20,14 @@ ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / 'evidence/client-resources/runtime-cache-google-20261031/assets/config'
 ROSTER = ROOT / 'models/owned-roster-current-frozen-profile-20261101.json'
 ENEMY_INPUTS = ROOT / 'models/boss-rotation-enemy-inputs-20261102-v2.json'
+CONFLICTS = ROOT / 'models/inscription-conflicts-owned-20261208.json'  # 原遊戲衝突函式的結果（tools/combo/inscription_conflicts.py）
+
+
+def conflict_table():
+    if not CONFLICTS.exists():
+        return {}
+    data = json.load(open(CONFLICTS, encoding='utf-8'))
+    return {(r['card_id'], r['stars']): {str(c['id']) for c in r['conflicts']} for r in data['cards']}
 
 
 def clean(text):
@@ -317,7 +325,8 @@ def boosters(card, skill, pool, mods, env):
     def own_or_team(effect):
         own = [(card['label'], o['name'], o['source'], strength(o)) for o in card['skills'] if o is not skill and effect in o['effects']]
         team = [h for h in producers(pool, mods, effect, team_only=True) if h[0] != card['label']]
-        ins = [('（可換銘文）', m['name'], '銘文', 1) for m in mods if effect in m['effects']]
+        blocked = CONFLICT.get((card['id'], card['stars']), set())
+        ins = [('（可換銘文）', m['name'], '銘文', 1) for m in mods if effect in m['effects'] and m['id'] not in blocked]
         return own + ins + team
     out = {}
     if 'dmg_magic' in skill['effects']:
@@ -327,6 +336,9 @@ def boosters(card, skill, pool, mods, env):
         if env['silence']:
             out['抗沉默'] = own_or_team('resist')
     return {k: v for k, v in out.items() if v}
+
+
+CONFLICT = conflict_table()  # 只涵蓋持有卡；--all-cards 的卡查不到時不擋（待驗證）
 
 
 def analyse(cat, scenario, pool, mods):
@@ -341,8 +353,9 @@ def analyse(cat, scenario, pool, mods):
             own = [(card['label'], o['name'], o['source'], strength(o)) for o in card['skills']
                    if o is not s and set(o['effects']) & set(FEEDERS[s['scale']])]
             # 裝在引擎本卡的銘文：週二晚場實測，每回合固定 +800 上限的斗魂勝過 ×1.7 的衛道（見 docs/combo-graph.md）
+            blocked = CONFLICT.get((card['id'], card['stars']), set())
             ins = [('（可換銘文）', m['name'], '銘文', strength(m)) for m in mods
-                   if m['recipient'] == 'self' and set(m['effects']) & set(FEEDERS[s['scale']]) and 'turn' in m['triggers']]
+                   if m['id'] not in blocked and m['recipient'] == 'self' and set(m['effects']) & set(FEEDERS[s['scale']]) and 'turn' in m['triggers']]
             fuel = {'自身': own, '本卡銘文': ins}
             fuel.update({e: producers(pool, mods, e, team_only=True) for e in FEEDERS[s['scale']]})
             trig = {}
