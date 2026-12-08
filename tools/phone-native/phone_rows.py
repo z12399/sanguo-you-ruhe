@@ -29,7 +29,10 @@ def load(directory, hp_override=None):
     meta = [json.loads(line) for line in open(directory + '/meta.jsonl', encoding='utf-8')]
     results = {}
     for line in open(directory + '/phone-results.jsonl', encoding='utf-8'):
-        row = json.loads(line)
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue  # 截斷的行（例如手機中斷）：該場算 missing，不讓整份彙整失敗
         results[row['index']] = row
     start = card_hp_by_index(directory)
     rows, problems = [], {}
