@@ -324,7 +324,7 @@ class Search:
         plan,auth=seal_plan(scenario,self.out,library_path(library))
         self.pool=multiprocessing.Pool(processes,_init,(str(plan),str(auth)))
         self.stream=(self.out/'results.jsonl').open('x',encoding='utf-8')
-        self.scores={};self.rounds={};self.errors={};self.candidates=candidates(scenario)
+        self.scores={};self.rounds={};self.errors={};self.selection={};self.candidates=candidates(scenario)
         if new_cards:self.candidates.update(new_candidates(scenario))
         self.inscriptions=obtainable_inscriptions()if inscriptions else []
         self.rares=catalog()[1]
@@ -355,8 +355,10 @@ class Search:
             if 'error' in row:self.errors[key]=row['error']
             if i%100==0:self.log(stage,i,len(jobs),round(time.monotonic()-started))
 
-    def mean(self,lineup):
+    def mean(self,lineup,seeds=None):
+        """Mean over `seeds` only (all evaluated seeds when None); -1 when none were run."""
         values=self.scores.get(tuple(lineup),{})
+        if seeds is not None:values={k:v for k,v in values.items()if k in set(seeds)}
         return sum(values.values())/len(values)if values else -1
 
     def random_lineup(self,generator,names):
@@ -386,17 +388,20 @@ class Search:
             for gene in lineup:totals.setdefault(split_gene(gene)[0],[]).append(score)
         return sorted(((sum(v)/len(v),len(v),a)for a,v in totals.items()if len(v)>=3),reverse=True)
 
-    def report(self,lineup):
-        values=sorted(self.scores[tuple(lineup)].values());rounds=self.rounds[tuple(lineup)].values()
+    def report(self,lineup,seeds=None):
+        """Statistics over `seeds` (run() passes held-out seeds only; None = every evaluated seed)."""
+        row=self.scores[tuple(lineup)];turns=self.rounds[tuple(lineup)];held=set(seeds)if seeds is not None else set(row)
+        values=sorted(v for k,v in row.items()if k in held);rounds=[v for k,v in turns.items()if k in held]
         n=len(values);genes=[self.info(g)for g in lineup]
         return {'lineup':list(lineup),'cost':sum(g['cost']for g in genes),'ids':[g['id']for g in genes],'n':n,
             'mean':round(sum(values)/n),'min':values[0],'p10':values[n//10],'median':values[n//2],'p90':values[n*9//10],
             'max':values[-1],'reach_round40_rate':round(sum(r>=40 for r in rounds)/n,3),
-            'mean_end_round':round(sum(rounds)/n,1),'hypothetical_slots':sum('+'in g or g.startswith('new')for g in lineup)}
+            'mean_end_round':round(sum(rounds)/n,1),'hypothetical_slots':sum('+'in g or g.startswith('new')for g in lineup),
+            'selection_mean':round(sum(self.selection.get(tuple(lineup),[0]))/max(1,len(self.selection.get(tuple(lineup),[]))))}
 
     def ablate(self,lineup,seeds):
         """What each hypothetical inscription or new card adds to this lineup."""
-        rows=[];base=self.mean(lineup)
+        rows=[];base=self.mean(lineup,seeds)
         for i,gene in enumerate(lineup):
             alias,inscription=split_gene(gene)
             if alias.startswith('new'):kind,variant='drop_card',lineup[:i]+lineup[i+1:]
@@ -404,34 +409,56 @@ class Search:
             else:continue
             if not self.valid(variant):continue
             self.evaluate('ablate',[variant],seeds)
-            rows.append({'gene':gene,'replacement':kind,'mean_without':round(self.mean(variant)),'gain':round(base-self.mean(variant))})
+            rows.append({'gene':gene,'replacement':kind,'mean_without':round(self.mean(variant,seeds)),'gain':round(base-self.mean(variant,seeds))})
         return sorted(rows,key=lambda r:r['gain'],reverse=True)
 
     def run(self,*,seed=1,screen=1200,generations=8,children=60,keep=16,final=24,final_seeds=12,deep=3,deep_seeds=60,seeds=(0,1,2),seeds_lineups=()):
-        generator=random.Random(seed);names=sorted(self.candidates)
+        """Selection and scoring use disjoint seeds (ai_review 修法 3).
+
+        Screen: seeds[:2]. Elite and each generation: a fresh block of len(seeds) seeds, and parents are
+        re-run on it, so a lucky parent cannot keep its place on old luck. Finalists are chosen by the mean
+        of their per-generation means, then ranked and reported only on held-out seeds 100.. and 1000...
+        """
+        generator=random.Random(seed);names=sorted(self.candidates);width=len(seeds)
+        if not 1<=final_seeds<=200:raise ValueError('final_seeds_1_to_200')  # 100..299, below generation blocks
+        self.selection={}
+        def block(g):  # generation g (elite = -1) seeds, disjoint from screen, final and deep seeds
+            start=300+width*(g+1)
+            if start+width>1000:raise ValueError('too_many_generations_for_seed_blocks')
+            return list(range(start,start+width))
+        def judge(stage,lineups,g):
+            ids=block(g);self.evaluate(stage,lineups,ids)
+            for l in lineups:self.selection.setdefault(tuple(l),[]).append(self.mean(l,ids))
+            return sorted({tuple(l)for l in lineups},key=lambda l:self.mean(l,ids),reverse=True)
         self.log('candidates',len(names),'inscriptions',len(self.inscriptions),'cost_cap',self.cost_cap)
         self.evaluate('screen',[self.random_lineup(generator,names)for _ in range(screen)]+list(seeds_lineups),seeds[:2])
         strong=[a for _,_,a in self.card_effects()[:45]]or names
         strong=sorted(set(strong)|{split_gene(g)[0]for l in seeds_lineups for g in l})
-        population=sorted(self.scores,key=self.mean,reverse=True)[:keep]
-        self.evaluate('elite',population,seeds)
+        population=sorted(self.scores,key=lambda l:self.mean(l,seeds[:2]),reverse=True)[:keep]
+        population=judge('elite',population,-1)[:keep]
         for generation in range(generations):
-            parents=sorted(population,key=self.mean,reverse=True)[:keep]
-            offspring=[self.mutate(generator,generator.choice(parents),strong)for _ in range(children)]
-            self.evaluate('gen%d'%generation,offspring,seeds)
-            population=sorted(set(parents)|{tuple(c)for c in offspring},key=self.mean,reverse=True)[:keep]
-            self.log('generation',generation,round(self.mean(population[0])),population[0])
-        ranked=sorted((l for l,v in self.scores.items()if len(v)>=len(seeds)),key=self.mean,reverse=True)[:final]
-        final_set=list(seeds)+list(range(100,100+final_seeds))
+            parents=population
+            offspring=[tuple(self.mutate(generator,generator.choice(parents),strong))for _ in range(children)]
+            population=judge('gen%d'%generation,list(dict.fromkeys(list(parents)+offspring)),generation)[:keep]
+            self.log('generation',generation,round(self.mean(population[0],block(generation))),population[0])
+        score=lambda l:sum(self.selection[l])/len(self.selection[l])
+        ranked=sorted(self.selection,key=score,reverse=True)[:final]
+        final_set=list(range(100,100+final_seeds))
         self.evaluate('final',ranked,final_set)
-        ranked=sorted(ranked,key=self.mean,reverse=True)
-        self.evaluate('deep',ranked[:deep],list(range(1000,1000+deep_seeds)))
+        ranked=sorted(ranked,key=lambda l:self.mean(l,final_set),reverse=True)
+        deep_set=list(range(1000,1000+deep_seeds))
+        self.evaluate('deep',ranked[:deep],deep_set)
+        # Finalists are ranked on final_set, so only deep_set is untouched by any choice: the top `deep`
+        # report deep-set statistics; the rest can only report the ranking seeds (flagged).
+        stats_seeds=lambda l:deep_set if l in ranked[:deep]and deep_seeds else final_set
         ablation=self.ablate(tuple(ranked[0]),final_set)
         summary={'scenario':self.scenario,'objective':self.objective,'seeds':list(seeds),'final_seed_count':len(final_set),'deep_seed_count':len(final_set)+deep_seeds,
+            'seed_policy':'selection: screen 0..1, generation blocks 300..999; finalist ranking: 100..; top finalists report only 1000.. (never used for any choice)',
             'total_battles':sum(len(v)for v in self.scores.values()),'distinct_lineups':len(self.scores),
             'assumed_new_card':ASSUMED_NEW if any(a.startswith('new')for a in self.candidates)else None,
             'card_effects_top':[{'mean':round(m),'n':n,'instance':a,'id':self.candidates[a]['id'],'stars':self.candidates[a]['stars']}for m,n,a in self.card_effects()[:30]],
-            'finalists':[self.report(l)for l in ranked],'ablation_of_best':ablation,
+            'finalists':[dict(self.report(l,stats_seeds(l)),stats_seeds='deep_holdout'if stats_seeds(l)is deep_set else'final_ranking_seeds_biased_up')for l in ranked],
+            'ablation_of_best':ablation,
             'status':'unverified_search_ranking_finalists_need_normal_main_plus_CP'}
         (self.out/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
         self.stream.close();self.pool.close();self.pool.join()
