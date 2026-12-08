@@ -120,6 +120,17 @@ def clean(text):
 KINDS = ('conditional_BossRotation_native_request_v1', 'conditional_Guild_native_request_draft')
 
 
+_GATE0_WARNED = []
+
+
+def _warn_gate0():
+    # README 2026-12-01 更正：起始回合 0 時原生仍自第 3 回合起每 3 回合施放，不等於「不帶兵法」。
+    if not _GATE0_WARNED:
+        _GATE0_WARNED.append(True)
+        print('警告：gate=0 不會關掉兵法；原生仍從第 3 回合起每 3 回合施放。要比較「不帶兵法」請先查施放紀錄。',
+              file=sys.stderr, flush=True)
+
+
 def export_case(scenario, lineup, seed, sid, lvl, gate, turns):
     """與 strat.py 的 case() 相同的輸入覆寫，回傳 sgrun 的一行與說明。"""
     request = S.compose_case(scenario, list(lineup), seed, 8)
@@ -129,6 +140,8 @@ def export_case(scenario, lineup, seed, sid, lvl, gate, turns):
     if sid is not None:
         p['strategy'] = dict(p['strategy'], id=sid, level=lvl)
     if gate is not None:
+        if gate == 0:
+            _warn_gate0()
         p['strategystartturn'] = gate
     if turns is not None:
         request['native_replay_json']['turnofstrategy'] = turns

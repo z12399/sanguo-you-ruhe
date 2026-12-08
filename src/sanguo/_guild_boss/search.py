@@ -56,6 +56,12 @@ def split_gene(gene):
     return match.group(1),int(match.group(2))if match.group(2)else None
 
 
+def with_inscription(gene,inscription):
+    """Replace only the `+inscription` part; keep `@stars` and `~level` annotations."""
+    split_gene(gene)
+    return re.sub(r'\+\d+$','',gene)+'+'+str(inscription)
+
+
 def gene_stars(gene):
     match=re.search(r'@(\d)',gene)
     return int(match.group(1))if match else None
@@ -112,7 +118,7 @@ def apply_hypothetical(lineup,roster,costs):
             costs[alias]=dict(costs[alias],card=card,cost=costs[alias]['base_cost']+add+costs[alias].get('rune_delta',0),inscription_add=add)
         stars=gene_stars(gene)
         if stars is not None:
-            # Stars only select the skill list; panel attack/hp do not depend on them.
+            # Hypothesis (unverified): stars only select the skill list; panel attack/hp do not depend on them.
             card=rows[alias]['observed_current_Card14'];top=int(cards[card['id']].get('maxstar'))
             if stars>top:raise ValueError('stars_above_maxstar:'+gene)
             if card['rune']and stars<top:raise ValueError('rune_requires_maxstar:'+gene)
@@ -371,17 +377,18 @@ class Search:
         if seeds is not None:values={k:v for k,v in values.items()if k in set(seeds)}
         return sum(values.values())/len(values)if values else -1
 
-    def random_lineup(self,generator,names):
-        while True:
+    def random_lineup(self,generator,names,tries=100000):
+        for _ in range(tries):
             size=generator.randint(5,self.max_size);lineup=generator.sample(names,size)
             if self.valid(lineup):return lineup
+        raise ValueError('no_valid_random_lineup_after_%d_tries(cost_cap=%s)'%(tries,self.cost_cap))
 
     def mutate(self,generator,lineup,names):
         for _ in range(200):
             child=list(lineup);kind=generator.random()
             if self.inscriptions and kind<.45:
                 i=generator.randrange(len(child))
-                child[i]=split_gene(child[i])[0]+'+'+str(generator.choice(self.inscriptions))
+                child[i]=with_inscription(child[i],generator.choice(self.inscriptions))
             elif kind<.7:child[generator.randrange(len(child))]=generator.choice(names)
             elif kind<.85:
                 i,j=generator.sample(range(len(child)),2);child[i],child[j]=child[j],child[i]
