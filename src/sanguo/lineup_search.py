@@ -19,9 +19,10 @@ def main(argv=None):
     parser.add_argument('--new-cards',action='store_true',help='Also try obtainable cards as assumed Lv70 5-star copies')
     parser.add_argument('--from-summary',help='Seed the search with finalists of an earlier summary.json')
     parser.add_argument('--include',nargs='+',action='append',default=[],help='Known lineup to seed the screen; repeatable')
+    parser.add_argument('--objective',choices=('net','gross'),default='net',help='net: boss start HP minus terminal HP (default); gross: summed damage, ignores boss healing')
     args=parser.parse_args(argv)
     search=Search(args.scenario,args.out,library=args.library,processes=args.workers,max_size=args.max_size,
-        inscriptions=args.inscriptions,new_cards=args.new_cards,log=lambda *row:print(*row,flush=True))
+        inscriptions=args.inscriptions,new_cards=args.new_cards,objective=args.objective,log=lambda *row:print(*row,flush=True))
     include=list(args.include)
     if args.from_summary:
         with open(args.from_summary,encoding='utf-8')as stream:include+=[row['lineup']for row in json.load(stream)['finalists'][:8]]

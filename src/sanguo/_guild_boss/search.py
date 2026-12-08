@@ -193,6 +193,21 @@ def seal_plan(scenario_name,out,library):
     return out/'plan.json',out/'authorization.json'
 
 
+def boss_start_hp(request):
+    """The boss card_hp handed to the native initPlayers tuple (same value the phone exporter writes)."""
+    from ..native_boss import parse_boss_initialization
+    enemies=len(request['native_replay_json']['playerinfoup']['card'])
+    return parse_boss_initialization(request['boss_initialization'],enemy_count=enemies)['native_tuple']['card_hp']
+
+
+def primary_hp_end(state):
+    """Last observed HP of the original boss; None when it was never observed."""
+    rows=[r for r in state['registry'].values()if r.get('role')=='primary'and r.get('last')]
+    if len(rows)!=1:return None
+    hp=rows[0]['last'].get('hp')if 'hp'in rows[0]['last']else rows[0]['last'].get('last_observed',{}).get('hp')
+    return hp
+
+
 class Worker:
     def __init__(self,plan_path,auth_path):
         permit=authorize(plan_path,auth_path)
@@ -220,7 +235,10 @@ class Worker:
         metrics=measure(observer.state,request['scoring_assumption'])
         curve=metrics['UI_curve_candidates']
         last=curve[-1]if curve else None
+        end=primary_hp_end(observer.state)
+        start=boss_start_hp(request)
         return {'primary_known':(last or {}).get('candidate_cumulative_by_role',{}).get('primary',0),
+            'primary_hp_end':end,'primary_net':None if end is None else start-max(end,0),
             'ui_round':last['UI_round']if last else 0,'steps':steps,
             'curve':[row.get('candidate_cumulative_by_role',{}).get('primary',0)for row in curve],
             'seconds':round(time.monotonic()-started,2)}
@@ -296,8 +314,11 @@ def new_candidates(scenario_name):
 
 class Search:
     """Random screening, evolutionary refinement, seed-heavy final, then ablation."""
-    def __init__(self,scenario,out,*,library=None,processes=12,max_size=8,inscriptions=False,new_cards=False,log=print):
+    def __init__(self,scenario,out,*,library=None,processes=12,max_size=8,inscriptions=False,new_cards=False,log=print,objective='net'):
         import multiprocessing
+        if objective not in ('net','gross'):raise ValueError('objective_net_or_gross')
+        # net = boss start HP - terminal HP (user 2026-12-04: score follows net damage when the boss heals).
+        self.objective=objective
         self.scenario=scenario;self.max_size=max_size;self.log=log
         self.out=new_output(out);self.out.mkdir(parents=True,exist_ok=False)
         plan,auth=seal_plan(scenario,self.out,library_path(library))
@@ -328,7 +349,8 @@ class Search:
         for i,row in enumerate(self.pool.imap_unordered(_case,jobs,chunksize=1),1):
             row['stage']=stage;self.stream.write(json.dumps(row,ensure_ascii=False)+'\n');self.stream.flush()
             key=tuple(row['lineup'])
-            self.scores.setdefault(key,{})[row['seed']]=row.get('primary_known',0)
+            value=row.get('primary_net')if self.objective=='net'else row.get('primary_known')
+            self.scores.setdefault(key,{})[row['seed']]=value if value is not None else 0
             self.rounds.setdefault(key,{})[row['seed']]=row.get('ui_round',0)
             if 'error' in row:self.errors[key]=row['error']
             if i%100==0:self.log(stage,i,len(jobs),round(time.monotonic()-started))
@@ -405,7 +427,7 @@ class Search:
         ranked=sorted(ranked,key=self.mean,reverse=True)
         self.evaluate('deep',ranked[:deep],list(range(1000,1000+deep_seeds)))
         ablation=self.ablate(tuple(ranked[0]),final_set)
-        summary={'scenario':self.scenario,'seeds':list(seeds),'final_seed_count':len(final_set),'deep_seed_count':len(final_set)+deep_seeds,
+        summary={'scenario':self.scenario,'objective':self.objective,'seeds':list(seeds),'final_seed_count':len(final_set),'deep_seed_count':len(final_set)+deep_seeds,
             'total_battles':sum(len(v)for v in self.scores.values()),'distinct_lineups':len(self.scores),
             'assumed_new_card':ASSUMED_NEW if any(a.startswith('new')for a in self.candidates)else None,
             'card_effects_top':[{'mean':round(m),'n':n,'instance':a,'id':self.candidates[a]['id'],'stars':self.candidates[a]['stars']}for m,n,a in self.card_effects()[:30]],

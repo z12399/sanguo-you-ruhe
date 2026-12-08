@@ -37,9 +37,11 @@ $PY tools/phone-native/export_cases.py SPEC.json outputs/phone-native/<名稱> -
 # 3. 在手機執行（-j 平行程序數；-n 只跑前 N 場）
 sh tools/phone-native/run_phone.sh outputs/phone-native/<名稱> -j 6
 
-# 3b. 王會回血的關卡（如週五孫堅武烈）用淨扣血彙整：淨扣＝王原始生命 − 終局生命
-#     原始生命預設 5 億（週五）；其他關卡用 --hp 指定，例如週六魔曹植 10 億
-$PY tools/phone-native/summarize_net.py outputs/phone-native/<名稱> '對照變體' [--hp 1000000000]
+# 3b. 彙整：summarize.py 有王終局生命時預設以淨扣排序（並列毛扣）；summarize_net.py 列淨扣細項。
+#     淨扣＝王起始生命 − max(終局生命, 0)；起始生命逐場從 cases.tsv 第 6 欄讀（2026-12-08 起），
+#     --hp 只作手動覆寫。王被打死的場次照算，不丟掉；沒有結果的場次列在最後。
+$PY tools/phone-native/summarize.py outputs/phone-native/<名稱> '對照變體'
+$PY tools/phone-native/summarize_net.py outputs/phone-native/<名稱> '對照變體'
 
 # 4.（有參考值時）逐場比對
 $PY tools/phone-native/compare.py outputs/phone-native/<名稱> outputs/phone-native/<名稱>/phone-results.jsonl 參考-results.jsonl
