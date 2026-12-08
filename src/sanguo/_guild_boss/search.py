@@ -193,6 +193,15 @@ def seal_plan(scenario_name,out,library):
     return out/'plan.json',out/'authorization.json'
 
 
+def unknown_primary(metrics):
+    """Boss hits whose settled loss is Unknown (interleaved writes). measure() leaves them out of the
+    candidate curve, so primary_known treats them as 0; count them and keep the request as an upper bound.
+    Computed here because metrics.py is a hash-pinned accepted source (models/boss-rotation-cli-binding-v9.json)."""
+    rows=[p for p in metrics['API_pairs']if p['api']=='receiveDamage'and p['target_role']=='primary'
+          and p['direct_store_settled_available_HP_loss_candidate']is None]
+    return {'primary_unknown_calls':len(rows),'primary_unknown_request_upper':sum(max(0,p['request_signed32'])for p in rows)}
+
+
 def boss_start_hp(request):
     """The boss card_hp handed to the native initPlayers tuple (same value the phone exporter writes)."""
     from ..native_boss import parse_boss_initialization
@@ -239,6 +248,7 @@ class Worker:
         start=boss_start_hp(request)
         return {'primary_known':(last or {}).get('candidate_cumulative_by_role',{}).get('primary',0),
             'primary_hp_end':end,'primary_net':None if end is None else start-max(end,0),
+            **unknown_primary(metrics),
             'ui_round':last['UI_round']if last else 0,'steps':steps,
             'curve':[row.get('candidate_cumulative_by_role',{}).get('primary',0)for row in curve],
             'seconds':round(time.monotonic()-started,2)}
