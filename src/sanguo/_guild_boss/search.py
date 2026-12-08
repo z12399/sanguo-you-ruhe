@@ -6,6 +6,7 @@ another inscription or an assumed new card exist only in this search; the cards
 on the account are never changed and no live action happens here.
 """
 from copy import deepcopy
+from functools import lru_cache
 import json
 from pathlib import Path
 import random
@@ -66,7 +67,9 @@ def gene_level(gene):
     return int(match.group(1))if match else None
 
 
+@lru_cache(maxsize=None)
 def catalog():
+    """Read-only tables; callers must not mutate the returned rows."""
     root=ET.parse(ROOT/(CONFIG+'CardBaseInfo.xml')).getroot()
     cards={int(c.get('ID')):c for c in root.iter('Card')}
     rares={int(e.get('id')):int(e.get('rare'))for e in ET.parse(ROOT/(CONFIG+'Inscription.xml')).getroot().iter('Inscription')if e.get('rare')}
@@ -126,11 +129,34 @@ def apply_hypothetical(lineup,roster,costs):
     return resolved
 
 
+def card_name(card_id):
+    row=catalog()[0].get(card_id)
+    return row.get('Name')if row is not None else None
+
+
+def duplicate_names(card_ids):
+    """Same-name cards (not only the same CardID) cannot share one lineup (user rule 2026-12-07)."""
+    seen={};dups=[]
+    for card_id in card_ids:
+        name=card_name(card_id)or'id%d'%card_id
+        if name in seen:dups.append((name,seen[name],card_id))
+        else:seen[name]=card_id
+    return dups
+
+
+def check_unique_names(resolved,roster):
+    rows={r['instance']:r for r in roster['cards']}
+    dups=duplicate_names([rows[a]['observed_current_Card14']['id']for a in resolved])
+    if dups:raise ValueError('duplicate_card_name:'+','.join('%s(%d/%d)'%d for d in dups))
+
+
 def compose_case(scenario_name,lineup,seed,max_size=None):
     scenario=deepcopy(io.read(scenario_name))
     roster,index,costs,refs=io.load_sources(scenario)
     if max_size is not None:scenario['constraints']['max_lineup_size']=max_size
     resolved=apply_hypothetical(lineup,roster,costs)
+    # Cost cap and size are enforced by compose/compose_rotation; names are not.
+    check_unique_names(resolved,roster)
     apply_owned_lineup_override(scenario,resolved,roster,refs['roster'])
     replacement=tape(seed)
     if replacement is not None:scenario['random_tape']=replacement
@@ -246,7 +272,7 @@ def candidates(scenario_name,per_card=6):
 
 def legal(lineup,pool,cost_cap,size):
     ids=[pool[a]['id']for a in lineup]
-    return 1<=len(lineup)<=size and len(set(ids))==len(ids)and sum(pool[a]['cost']for a in lineup)<=cost_cap
+    return 1<=len(lineup)<=size and not duplicate_names(ids)and sum(pool[a]['cost']for a in lineup)<=cost_cap
 
 
 def new_candidates(scenario_name):
@@ -327,7 +353,7 @@ class Search:
                 i,j=generator.sample(range(len(child)),2);child[i],child[j]=child[j],child[i]
             elif kind<.93 and len(child)<self.max_size:child.insert(generator.randrange(len(child)+1),generator.choice(names))
             elif len(child)>5:child.pop(generator.randrange(len(child)))
-            if child!=list(lineup)and len({split_gene(g)[0]for g in child})==len(child)and self.valid(child):return child
+            if child!=list(lineup)and self.valid(child):return child
         return list(lineup)
 
     def card_effects(self):
