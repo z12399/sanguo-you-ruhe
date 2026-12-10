@@ -20,6 +20,14 @@ def _compose(*a, **k):
     for c in req['native_replay_json']['playerinfodown']['card']:
         if c['id'] in SKIN:
             c['skin'] = SKIN[c['id']]
+    import os
+    st = os.environ.get('STRAT')  # 例：STRAT=3,4 → 兵法 3、Lv60、第 4 回合起
+    if st:
+        sid, gate = (int(x) if x else None for x in st.split(','))
+        pd = req['native_replay_json']['playerinfodown']
+        pd['strategy'] = dict(pd['strategy'], id=sid, level=60)
+        if gate is not None:
+            pd['strategystartturn'] = gate
     print('cfg', NEW, 'skin', SKIN, flush=True)
     return req
 _S.compose_case = _compose
