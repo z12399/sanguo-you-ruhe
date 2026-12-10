@@ -1,0 +1,31 @@
+{
+  "kind": "smash_mode_client_facts",
+  "date": "2026-12-10",
+  "platform": "Google 國際包 0.43.3／102 凍結 ELF（libMyGame.so sha256 31ee9c66…1e4a）＋ 2026-10-31 runtime 快取設定檔",
+  "facts": [
+    {"claim": "闖天關＝客戶端內部 Smash 模式",
+     "status": "已確認（客戶端字串）",
+     "evidence": ["TextStrings.xml SMASH_RESET_TIP「是否要重置闯天关？」、SMASH_REFRESH_TIP「是否花费%d元宝刷新闯天关？」、SMASH_FLOOR「第%d关」",
+                  "VipReward.xml「重置/刷新闯天关次数」；Billboard.xml 0.43.0 更新「【闯天关】2000层后，每200关会完全隐藏阵容」",
+                  "ELF 類別 SmashLayer、SmashBattle、SmashManager、MessageSmashRefresh/Reset/Start"],
+     "not": "TowerInfo.xml（92 層，name=程远志…）是通天塔（TOWER_*、「免费重置通天塔次数」），不是闖天關"},
+    {"claim": "第 N 層的敵陣＝SmashInfo.xml 中涵蓋 N 的 Section 內 Level 清單抽一組",
+     "status": "已確認（客戶端程式）；伺服器是否用同一抽法：未知",
+     "evidence": ["SmashManager::randSmashId(int) 0xa1b12c：找 start<=N<=end 的 Section，pandora::util::random_int(0, size-1) 取清單索引（清單可重複 id）",
+                  "SmashManager::getSmashHide(int) 0xa1b1a8：回傳 Section 的 hide",
+                  "SmashSection::load 0xa1abb4 讀 start/end/hide 與子 Level id；SmashLevel::load 0xa1aab0 讀 id 後交 LevelDifficulty::load"]},
+    {"claim": "第 40～79 層 hide=2（兩張敵卡顯示為？？）；哪兩格被藏：未知",
+     "status": "設定已確認；格位待遊戲畫面驗證"},
+    {"claim": "CommonConfig：SmashLevel=55、SmashRefresh=100、SmashEnemyHP=3000、SmashExplore=true、SmashHideHeadLevels=200",
+     "status": "已確認（設定值）；各值語意：SmashRefresh=刷新元寶（與 SMASH_REFRESH_TIP %d 相符，待驗證）、SmashEnemyHP=敵方城牆（待驗證假設）、SmashLevel=開放等級（待驗證）",
+     "evidence": ["CommonConfig::Load 0xa47264..0xa4732c 寫入 +0x224 SmashLevel、+0x228 SmashEnemyHP、+0x22c SmashRefresh、+0x230 SmashExplore、+0x234 SmashHideHeadLevels",
+                  "Smash UI 函式（0x95a5bc–0x9622a8）讀 +0x22c（onRefreshClick）、+0x230、+0x234，沒有讀 +0x228：敵城牆由伺服器 response 帶入"]},
+    {"claim": "敵卡面板由伺服器開戰 response 的 Card（id/level/stars/evolve/inscription/rune）決定；一般路線 BattleCard(…, false) 的攻擊、生命由原生設定 getter 依等級星級計算，不讀 JSON 的 attack/hp",
+     "status": "已確認（docs/native-player-initialization.md、docs/native-response-producer.md smash_start 敵卡在 response +0x70）",
+     "implication": "「每往上一層，敵方面板越高」只能來自伺服器提高敵卡等級／進化／星級或城牆；客戶端看不到公式，屬未知"},
+    {"claim": "勝負：原生 end phase 依序判超時、牌空、城牆；牌庫＋手牌＋場上全空即敗，墓地不算",
+     "status": "已確認（docs/rules.md、docs/native-victory.md）"},
+    {"claim": "我方城牆＝玩家等級表 hp（ExpConfig lv 75-76 → 45000，與快照玩家等級 76 相符）",
+     "status": "設定已確認；闖天關是否沿用：待驗證"}
+  ]
+}

@@ -16,6 +16,7 @@
 | `build.sh` | 以 NDK 27 編譯，輸出 `outputs/phone-native/sgrun` |
 | `run_phone.sh` | adb 推送匯出目錄與 sgrun，執行並取回 `phone-results.jsonl` |
 | `dltest.c` | 早期可行性測試（dlopen） |
+| `export_smash.py`、`ref_smash.py`、`summarize_smash.py` | 闖天關等一般對戰：匯出（pos=-1）、電腦端原生參考、勝率彙整（見 docs/smash-floor43-20261210.md） |
 
 編譯產物、匯出目錄、結果都放在 `outputs/`（已被 .gitignore 排除）。
 `libMyGame.so` 只放在手機 `/data/local/tmp/sg/`，不進 Git。
@@ -101,6 +102,10 @@ $PY tools/phone-native/compare.py outputs/phone-native/<名稱> outputs/phone-na
 另以 Python 重新跑 6 個沒有參考值的種子（週三早場兩隊，20001/20123/20456/20500/20777/20999），
 `primary_known`、`ui_round`、`steps`、`primary_calls`、`logic`、結束堆積游標全部相同。
 同一批 2000 場以不同平行數重跑，輸出逐位元相同。
+
+## 一般對戰模式（2026-12-10）
+
+`cases.tsv` 的 pos 為 -1 時，sgrun 走一般對戰路線（鏡像 `NativeReplayBattle.initialize_from_replay` 不帶魔王 tuple：initPlayers(-1,-1,-1)、兩方城牆、setMaxTurn、亂數、SpecialInfo、兵法、start 前 initPlayerInfos），每場輸出 `mode:"normal"`、`down_win`、`time_over`、`ui_round`、`steps`、`wall_down`、`wall_up`。2026-12-10 以 27 場（7 組闖天關敵陣、敵卡 Lv70／80、敵城牆 3000／34000）與 `ref_smash.py` 逐場相同。
 
 ## 未驗證／不支援
 

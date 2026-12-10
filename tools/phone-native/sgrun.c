@@ -525,6 +525,7 @@ static u64 callv(u64 va, u64 a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
 #define CALL1(va, a) callv(va, (u64)(a), 0, 0, 0, 0, 0, 0)
 #define CALL2(va, a, b) callv(va, (u64)(a), (u64)(b), 0, 0, 0, 0, 0)
 #define CALL3(va, a, b, c) callv(va, (u64)(a), (u64)(b), (u64)(c), 0, 0, 0, 0)
+#define CALL4(va, a, b, c, d) callv(va, (u64)(a), (u64)(b), (u64)(c), (u64)(d), 0, 0, 0)
 #define CALL5(va, a, b, c, d, e) callv(va, (u64)(a), (u64)(b), (u64)(c), (u64)(d), (u64)(e), 0, 0)
 #define CALL6(va, a, b, c, d, e, f) callv(va, (u64)(a), (u64)(b), (u64)(c), (u64)(d), (u64)(e), (u64)(f), 0)
 #define CALL7(va, a, b, c, d, e, f, g) callv(va, (u64)(a), (u64)(b), (u64)(c), (u64)(d), (u64)(e), (u64)(f), (u64)(g))
@@ -661,6 +662,53 @@ static int strategy_param(u64 config_ptr) {
     return 0;
 }
 
+/* 一般對戰（闖天關等 smash_start／battle_start 路線，pos<0）：鏡像 NativeReplayBattle.initialize_from_replay
+   不帶魔王 tuple 時的原生呼叫順序（native_battle.initialize_battle + replay 的 start 前 initPlayerInfos）：
+   initPlayers(-1,-1,-1) → 兩方城牆 setter → setMaxTurn → setCardBattleRandInfo → SpecialInfo 套用 →
+   兩方兵法 setter → start 前 initPlayerInfos → start。輸出原生 isDownWin／isTimeOver 與雙方城牆。 */
+static void run_normal(struct kase *k, u8 *logic, u64 *vec, u8 *replay) {
+    struct timespec t0, t1;
+    clock_gettime(CLOCK_MONOTONIC, &t0);
+    CALL6(0x9D6C88, logic, vec[0], vec[1], -1, -1, -1);
+    for (int side = 0; side < 2; side++) {
+        u64 pi = (u64)replay + side * 0x68;
+        CALL2(0xA10570, rd64((u64)logic + side * 8), rd32s(pi + 0x24));
+    }
+    CALL2(0x9D91D8, logic, k->max_turns);
+    if (rd32s((u64)logic + 0x38) != k->max_turns) fatal("original_normal_maxTurn_readback");
+    CALL2(0x9D7010, logic, replay + 0xD0);
+    CALL2(0x9D70E4, logic, replay + 0xF0);
+    for (int side = 0; side < 2; side++) {
+        u64 pi = (u64)replay + side * 0x68, player = rd64((u64)logic + side * 8);
+        if (pointer_deque_size(player + 8) != (u64)k->n[side]) fatal("complete_original_deck_count");
+        if ((int32_t)CALL1(0xA0B8AC, player) != rd32s(pi + 0x24)) fatal("normal_wall_hp_readback");
+        int32_t sid = rd32s(pi + 0x38);
+        if (sid) CALL4(0xA1057C, player, sid, rd32s(pi + 0x3C), rd32s(pi + 0x28));
+    }
+    CALL3(0x9D6F98, logic, replay, replay + 0x68);
+    g_active = 1;
+    CALL1(0x9D71D8, logic);             /* original start */
+    int steps = 0;
+    while (!CALL1(0x9D70A4, logic)) {
+        if (++steps > MAX_STEPS) fatal("microstep budget exhausted");
+        CALL1(0x9D7424, logic);
+    }
+    clock_gettime(CLOCK_MONOTONIC, &t1);
+    int32_t turn = rd32s((u64)logic + 0x28);
+    u64 down = rd64((u64)logic), up = rd64((u64)logic + 8);
+    char line[1000];
+    snprintf(line, sizeof line,
+             "{\"index\":%d,\"label\":\"%s\",\"mode\":\"normal\",\"down_win\":%d,\"time_over\":%d,\"ui_round\":%d,"
+             "\"steps\":%d,\"final_turn\":%d,\"wall_down\":%d,\"wall_up\":%d,\"logic\":\"%#lx\",\"cursor\":\"%#lx\","
+             "\"address_mirrored\":%s,\"ms\":%.2f}\n",
+             k->index, k->label, (int)(CALL1(0x9D70AC, logic) & 1), (int)(CALL1(0x9D70BC, logic) & 1),
+             (turn + 1) / 2, steps, turn, (int32_t)CALL1(0xA0B8AC, down), (int32_t)CALL1(0xA0B8AC, up),
+             (unsigned long)logic, (unsigned long)g_cursor,
+             (g_lib_mirrored && g_heap_mirrored) ? "true" : "false",
+             (t1.tv_sec - t0.tv_sec) * 1e3 + (t1.tv_nsec - t0.tv_nsec) / 1e6);
+    emit_line(line);
+}
+
 static void run_case(struct kase *k) {
     struct timespec t0, t1;
     clock_gettime(CLOCK_MONOTONIC, &t0);
@@ -709,6 +757,7 @@ static void run_case(struct kase *k) {
         v[0] = (u64)data; v[1] = (u64)data + cnt * 0x40; v[2] = v[1];
         vec[side] = (u64)v;
     }
+    if (k->pos < 0) { run_normal(k, logic, vec, replay); return; }
     CALL6(0x9D6C88, logic, vec[0], vec[1], k->pos, k->gate, k->hp);
     CALL2(0x9D91D8, logic, k->max_turns);
     if (rd32s((u64)logic + 0x38) != k->max_turns) fatal("original_rotation_maxTurn_readback");
