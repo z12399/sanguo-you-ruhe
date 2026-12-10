@@ -172,9 +172,23 @@ def export_case(scenario, lineup, seed, sid, lvl, gate, turns, skins=()):
 SKIN_OF = {1: 2, 9: 3, 17: 4}
 
 
+def _nocap():
+    """環境變數 NOCAP=1：只在程序內把情境的統率上限設為無（上限線用，不代表實際可帶）。"""
+    if os.environ.get('NOCAP'):
+        from sanguo._guild_boss import io as gio
+        orig = gio.read
+        def read(name):
+            d = orig(name)
+            if isinstance(d, dict) and isinstance(d.get('constraints'), dict) and 'cost_cap' in d['constraints']:
+                d = deepcopy(d); d['constraints']['cost_cap'] = None
+            return d
+        gio.read = read
+
+
 def _memoize_file_pins():
     """匯出期間來源檔不變：快取 io.ref（檔案雜湊），每次回傳複本。只加速，不改輸出。"""
     from sanguo._guild_boss import io as gio
+    _nocap()
     original, cache = gio.ref, {}
 
     def ref(name):
