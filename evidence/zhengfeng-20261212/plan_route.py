@@ -1,13 +1,16 @@
 """爭鋒整條路線串接模擬：上一關打完的血量帶進下一關（sgrun_zf，原生 initPlayersExpedition）。
 
 每關比較：原陣容、少帶一張（讓受傷的卡休息）、以及（尚未用過時）全隊恢復後的原陣容。
+這些都低於門檻時，再把候選陣容檔（resolve_cards.py 產生的 .resolved.json）裡每套陣容
+（去掉已陣亡卡、帶著目前血量；全隊恢復未用時另加恢復版）一起比，換成最好的一套。
 選「勝且無陣亡」最高的方案，取該方案勝且無陣亡場次中「全隊剩血總和」居中的一場，當作下一關的延續狀態。
 
 延續規則（實機截圖核對，待更多驗證）：戰後值≤0 視為陣亡；存活卡延續 min(戰後值, 原始滿值)。
 陣亡卡從陣容移除且同名卡不能再用。全隊恢復第 1 次免費，本程式最多用 1 次。
 
 用法（專案根目錄，Git Bash）：
-  python evidence/zhengfeng-20261212/plan_route.py 名稱 路線(魏国路线/蜀国路线/吴国路线) 起關 迄關 陣容(card鍵,逗號) [場數=128] [門檻%=90]
+  python evidence/zhengfeng-20261212/plan_route.py 名稱 路線(魏国路线/蜀国路线/吴国路线) 起關 迄關 候選檔.resolved.json [場數=128] [門檻%=90]
+  候選檔第一套陣容當起始陣容；只有勝且無陣亡為 0 才停止（實戰可大退重打，低於門檻只標示）。
 結果：outputs/smash/plan-名稱.json 與螢幕表格。
 """
 import json, os, shutil, subprocess, sys
@@ -21,7 +24,10 @@ TH = float(sys.argv[7]) if len(sys.argv) > 7 else 90.0
 PY = 'E:/sanguo-you-ruhe-local/venv-native/Scripts/python.exe'
 ENV = dict(os.environ, MSYS_NO_PATHCONV='1', PYTHONPATH='src', PYTHONIOENCODING='utf-8', ANDROID_SERIAL='R5CT120ZJLY')
 LEVELS = json.load(open('evidence/zhengfeng-20261212/expedition-levels.json', encoding='utf-8'))
-lineup = lineup.split(',')
+CAND = json.load(open(lineup, encoding='utf-8'))
+LABEL = CAND['labels']
+lineup = list(CAND['lineups'].values())[0]
+cur_name = list(CAND['lineups'])[0]
 carry = {}          # 卡牌 id → [攻擊, 血量]（只記受損的）
 dead = set()        # 陣亡卡牌 id
 heal_left = 1
@@ -29,9 +35,9 @@ key_id = {}         # card 鍵 → 卡牌 id（第一次匯出後得知）
 log = []
 
 
-def simulate(stage, variants):
+def simulate(stage, variants, suffix=''):
     x = [y for y in LEVELS if y['route'] == route and y['stage'] == stage][0]
-    tag = f'zfp-{name}-{stage}'
+    tag = f'zfp-{name}-{stage}{suffix}'
     spec = {'level_ids': [int(x['level_id'])], 'seeds': list(range(9001, 9001 + NS)), 'enemy_level': None,
             'enemy_evolve': None, 'enemy_wall': int(x['wall']), 'player_wall': 45000, 'expedition': True,
             'variants': variants}
@@ -62,6 +68,10 @@ def simulate(stage, variants):
     return x, res
 
 
+def rate(v):
+    return len(v['clean']) / v['n'] * 100
+
+
 for stage in range(int(s0), int(s1) + 1):
     alive = [k for k in lineup if key_id.get(k) not in dead]
     cv = {str(key_id[k]): carry[key_id[k]] for k in alive if key_id.get(k) in carry}
@@ -75,22 +85,45 @@ for stage in range(int(s0), int(s1) + 1):
         if heal_left:
             variants['全隊恢復'] = {'lineup': alive, 'sid': 11, 'lvl': 60, 'gate': 0, 'carry': {}}
     x, res = simulate(stage, variants)
-    rank = sorted(res.items(), key=lambda kv: (-len(kv[1]['clean']), kv[0] == '全隊恢復'))
+    if max(rate(v) for v in res.values()) < TH:
+        extra = {}
+        for cname, keys in CAND['lineups'].items():
+            ks = [k for k in keys if key_id.get(k) not in dead]
+            if ks == alive:
+                continue
+            c2 = {str(key_id[k]): carry[key_id[k]] for k in ks if key_id.get(k) in carry}
+            extra[f'換{cname}'] = {'lineup': ks, 'sid': 11, 'lvl': 60, 'gate': 0, 'carry': c2}
+            if heal_left and c2:
+                extra[f'恢復換{cname}'] = {'lineup': ks, 'sid': 11, 'lvl': 60, 'gate': 0, 'carry': {}}
+        if extra:
+            _, res2 = simulate(stage, extra, '-c')
+            res.update(res2)
+            variants.update(extra)
+    rank = sorted(res.items(), key=lambda kv: (-len(kv[1]['clean']), '恢復' in kv[0], kv[0] != '原陣容'))
     best, r = rank[0]
-    # 原陣容已達門檻就不用恢復／休息
+    if '恢復' in best:
+        # 免費恢復只有一次：比不恢復的最佳方案多 5 個百分點以上才用
+        alt = [kv for kv in rank if '恢復' not in kv[0]]
+        if alt and rate(r) - rate(alt[0][1]) < 5:
+            best, r = alt[0]
     base = res['原陣容']
-    if len(base['clean']) / base['n'] * 100 >= TH:
+    if rate(base) >= TH:
         best, r = '原陣容', base
-    clean = len(r['clean']) / r['n'] * 100
-    row = {'stage': stage, 'enemy': x['name'], 'choice': best, 'win': round(r['win'] / r['n'] * 100, 1),
+    clean = rate(r)
+    used = variants[best]['lineup']
+    row = {'stage': stage, 'enemy': x['name'], 'wall': x['wall'], 'choice': best, 'win': round(r['win'] / r['n'] * 100, 1),
            'clean': round(clean, 1), 'death_rate': {str(c): round(n / r['n'] * 100, 1) for c, n in r['dead'].items()},
-           'others': {k: round(len(v['clean']) / v['n'] * 100, 1) for k, v in res.items() if k != best},
-           'carry_in': cv}
-    if best == '全隊恢復':
+           'others': {k: round(rate(v), 1) for k, v in res.items() if k != best},
+           'lineup': used, 'lineup_name': cur_name, 'carry_in': variants[best]['carry']}
+    if '恢復' in best:
         heal_left -= 1
         carry = {}
-    if not r['clean']:
-        row['stop'] = '沒有任何勝且無陣亡的場次；需要換陣容'
+    if best.lstrip('恢復').startswith('換'):
+        cur_name = best.split('換', 1)[1]
+        lineup = CAND['lineups'][cur_name]
+        row['lineup_name'] = cur_name
+    if clean < 10:
+        row['stop'] = '勝且無陣亡低於 10%，現有候選陣容過不了；需要研究新陣容'
         log.append(row)
         print(json.dumps(row, ensure_ascii=False), flush=True)
         break
@@ -100,9 +133,7 @@ for stage in range(int(s0), int(s1) + 1):
             {cid: v for cid, v in carry.items() if cid not in state}
     row['carry_out'] = {str(c): v for c, v in carry.items()}
     log.append(row)
-    print(f"第{stage}關 {x['name']}：{best} 勝{row['win']}% 勝且無陣亡{row['clean']}% 陣亡率{row['death_rate']} 其他{row['others']}", flush=True)
-    if clean < 50:
-        print('勝且無陣亡低於 50%，停止；這關需要換陣容或研究', flush=True)
-        break
-json.dump({'route': route, 'lineup': lineup, 'ns': NS, 'threshold': TH, 'stages': log,
+    warn = '' if clean >= TH else '（低於門檻）'
+    print(f"第{stage}關 {x['name']}：{best}[{cur_name}] 勝{row['win']}% 勝且無陣亡{row['clean']}%{warn} 陣亡率{row['death_rate']} 其他{row['others']}", flush=True)
+json.dump({'route': route, 'candidates': CAND, 'ns': NS, 'threshold': TH, 'stages': log, 'heal_left': heal_left,
            'card_ids': key_id}, open(f'outputs/smash/plan-{name}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

@@ -27,6 +27,8 @@ function starsDone(text) {
 async function showZf() {
   const d = await load("levels-zhengfeng");
   const r = d.routes[route];
+  const plans = await load("zhengfeng-plan").catch(() => []);
+  const plan = plans.find((p) => p.route === r.name.replace("国", "國").replace("线", "線").replace("吴", "吳"));
   const prog = d.progress.find((p) => p.route === r.name);
   // 依星數推算已過的關（前面的關星數累加）。
   let acc = 0, doneTo = 0;
@@ -45,6 +47,7 @@ async function showZf() {
         `<li>${esc(x.card)}：${esc(x.when)}</li>`).join("")}</ul></div>
       <div class="sec"><b>心得</b><ul class="plain">${d.lessons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
     </details>
+    ${plan ? planHtml(plan) : ""}
     <div class="filter"><input id="q" placeholder="搜尋卡名或主將" size="18"></div>
     <div class="scroll-x"><table class="lv"><thead><tr>
       <th>關</th><th>主將</th><th>星</th><th>城牆</th><th>兵法</th><th>敵卡（名 星★等級 銘文）</th></tr></thead>
@@ -56,6 +59,19 @@ async function showZf() {
     <p class="note">來源：${esc(d.source)}。「隨機：A／B」表示該格從列出的卡中抽一張。城牆 999,999 的關要消滅全部敵卡才算勝。</p>`;
   view.querySelectorAll("[data-r]").forEach((b) => b.onclick = () => { route = Number(b.dataset.r); showZf(); });
   bindFilter();
+}
+
+function planHtml(p) {
+  const last = p.stages[p.stages.length - 1];
+  return `<details open><summary>下週模擬計畫（帶血量串接，每關 ${p.ns} 場）</summary>
+    <p class="note">每關沿用上一關打完的血量；「勝且無陣亡」是贏而且沒有卡陣亡的比例，低於 ${p.threshold}% 標 ⚠，實戰掉卡就大退重打（會扣精力）。兵法一律淨化 Lv60。以上都是模擬結果，尚未實戰驗證。${last.stop ? `<b>第 ${last.stage} 關以後：${esc(last.stop)}。</b>` : ""}免費全隊恢復剩 ${p.heal_left} 次。</p>
+    <div class="sec"><b>陣容</b><ul class="plain">${Object.entries(p.lineups).map(([n, cs]) =>
+      `<li><b>${esc(n)}</b>：${esc(cs.join("、"))}</li>`).join("")}</ul></div>
+    <div class="scroll-x"><table class="lv"><thead><tr><th>關</th><th>敵將</th><th>陣容</th><th>打法</th><th>勝率</th><th>勝且無陣亡</th><th>可能陣亡</th></tr></thead>
+    <tbody>${p.stages.map((s) => `<tr class="${s.clean < p.threshold ? "hard" : ""}"><td class="n">${s.stage}</td><td class="n">${esc(s.enemy)}</td>
+      <td class="n">${esc(s.lineup)}</td><td class="n">${esc(s.action)}</td><td class="n">${s.win}%</td>
+      <td class="n">${s.clean}%${s.clean < p.threshold ? " ⚠" : ""}</td><td>${esc(s.deaths || "—")}</td></tr>`).join("")}</tbody></table></div>
+  </details>`;
 }
 
 async function showSm() {
