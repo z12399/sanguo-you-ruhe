@@ -21,6 +21,7 @@ os.chdir(ROOT)
 name, route, s0, s1, lineup = sys.argv[1:6]
 NS = int(sys.argv[6]) if len(sys.argv) > 6 else 128
 TH = float(sys.argv[7]) if len(sys.argv) > 7 else 90.0
+SID = int(os.environ.get('ZF_STRATEGY', '11'))  # 兵法 id：11 淨化（預設）、8 復生
 PY = 'E:/sanguo-you-ruhe-local/venv-native/Scripts/python.exe'
 ENV = dict(os.environ, MSYS_NO_PATHCONV='1', PYTHONPATH='src', PYTHONIOENCODING='utf-8', ANDROID_SERIAL='R5CT120ZJLY')
 LEVELS = json.load(open('evidence/zhengfeng-20261212/expedition-levels.json', encoding='utf-8'))
@@ -75,15 +76,15 @@ def rate(v):
 for stage in range(int(s0), int(s1) + 1):
     alive = [k for k in lineup if key_id.get(k) not in dead]
     cv = {str(key_id[k]): carry[key_id[k]] for k in alive if key_id.get(k) in carry}
-    variants = {'原陣容': {'lineup': alive, 'sid': 11, 'lvl': 60, 'gate': 0, 'carry': cv}}
+    variants = {'原陣容': {'lineup': alive, 'sid': SID, 'lvl': 60, 'gate': 0, 'carry': cv}}
     if cv and len(alive) > 1:
         for k in alive:
             if key_id.get(k) in carry:
                 rest = [y for y in alive if y != k]
-                variants[f'休{k}'] = {'lineup': rest, 'sid': 11, 'lvl': 60, 'gate': 0,
+                variants[f'休{k}'] = {'lineup': rest, 'sid': SID, 'lvl': 60, 'gate': 0,
                                       'carry': {a: b for a, b in cv.items() if a != str(key_id[k])}}
         if heal_left:
-            variants['全隊恢復'] = {'lineup': alive, 'sid': 11, 'lvl': 60, 'gate': 0, 'carry': {}}
+            variants['全隊恢復'] = {'lineup': alive, 'sid': SID, 'lvl': 60, 'gate': 0, 'carry': {}}
     x, res = simulate(stage, variants)
     if max(rate(v) for v in res.values()) < TH:
         extra = {}
@@ -92,9 +93,9 @@ for stage in range(int(s0), int(s1) + 1):
             if ks == alive:
                 continue
             c2 = {str(key_id[k]): carry[key_id[k]] for k in ks if key_id.get(k) in carry}
-            extra[f'換{cname}'] = {'lineup': ks, 'sid': 11, 'lvl': 60, 'gate': 0, 'carry': c2}
+            extra[f'換{cname}'] = {'lineup': ks, 'sid': SID, 'lvl': 60, 'gate': 0, 'carry': c2}
             if heal_left and c2:
-                extra[f'恢復換{cname}'] = {'lineup': ks, 'sid': 11, 'lvl': 60, 'gate': 0, 'carry': {}}
+                extra[f'恢復換{cname}'] = {'lineup': ks, 'sid': SID, 'lvl': 60, 'gate': 0, 'carry': {}}
         if extra:
             _, res2 = simulate(stage, extra, '-c')
             res.update(res2)
