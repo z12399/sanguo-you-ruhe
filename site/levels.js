@@ -61,7 +61,7 @@ async function showZf() {
 async function showSm() {
   const d = await load("levels-smash");
   view.innerHTML = `
-    <p class="note">每一層從該層段的候選敵陣抽一組；「隱藏」是開戰前看不到的卡張數。已確認（第 43～79 層實戰）：敵卡等級＝層數＋39，敵方城牆＝3,000×（層數−22），我方城牆 45,000。第 80 層以上未驗證。</p>
+    <p class="note">每一層從該層段的候選敵陣抽一組；「隱藏」是開戰前看不到的卡張數。<b>表中等級是設定檔寫的值，不是實戰等級</b>：大部分寫 70（佔位值），最後兩個層段有幾組寫 220～400。已確認（第 43～79 層實戰）：設定檔寫 70 的卡，實戰等級＝層數＋39；敵方城牆＝3,000×（層數−22）；我方城牆 45,000。第 80 層以上實戰等級未知：不知道公式是否一路適用、有沒有上限，也不知道寫 220～400 的卡會不會被覆蓋。</p>
     <details><summary>實戰紀錄（第 43～79 層，${d.live.length} 場）</summary>
       <div class="scroll-x"><table class="lv"><thead><tr><th>層</th><th>主將</th><th>敵陣 id</th><th>結果</th><th>備註</th></tr></thead>
       <tbody>${d.live.map((x) => `<tr><td class="n">${esc(x["層"])}</td><td class="n">${esc(x["主將"])}</td>
@@ -70,11 +70,11 @@ async function showSm() {
     <div class="filter"><input id="q" placeholder="搜尋卡名或主將" size="18"></div>
     ${d.sections.map((s) => `
       <h3 class="sec">第 ${s.start}～${s.end >= 100000 ? "∞" : s.end} 層 <small>（隱藏 ${s.hide} 張，候選 ${s.lineups.length} 組）</small></h3>
-      <div class="scroll-x"><table class="lv"><thead><tr><th>id</th><th>主將</th><th>兵法</th><th>敵卡（名 星★等級 銘文）</th></tr></thead>
+      <div class="scroll-x"><table class="lv"><thead><tr><th>id</th><th>主將</th><th>兵法</th><th>敵卡（名 星★設定檔等級 銘文）</th></tr></thead>
       <tbody>${s.lineups.map((l) => `<tr data-k="${esc(l.name + " " + (l.cards || []).map((c) => c.name).join(" "))}">
         <td class="n">${esc(l.id)}</td><td class="n">${esc(l.name)}${l.note ? `<br><small>${esc(l.note)}</small>` : ""}</td>
         <td class="n">${esc(l.strategy || "")}</td><td>${cardsHtml(l.cards || [])}</td></tr>`).join("")}</tbody></table></div>`).join("")}
-    <p class="note">來源：${esc(d.source)}。表中卡牌等級是設定檔原值，實戰會依層數覆蓋。</p>`;
+    <p class="note">來源：${esc(d.source)}（遊戲安裝包內的設定檔）。</p>`;
   bindFilter();
 }
 
