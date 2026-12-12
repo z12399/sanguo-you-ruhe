@@ -2,6 +2,8 @@
 
 調查日期：2026-10-31（Asia/Taipei）。本輪已在國際服0.43.3.18、116區擒孟達，以Lv3角色點探地牢並讀到「50級 開放」入口提示；尚未進入地牢，規則正文及同一輪連續兩層仍未取得。資料另包括公開來源與0.42.0／0.43.3安裝包內的Rog說明及配置，沒有Verified遊戲機制，地牢實戰observations仍為0；普通劇情另有2份觀測，見[本輪紀錄](international-session-20261031.md)。longs中國渠道／混服未完成實名及進服的情況保留為歷史觀測；國際Google套件已建立研究角色並進入新手流程，本輪註冊表沒有姓名／身分號欄位，詳見[國際服實機收據](../evidence/international-runtime-20261030.json)。
 
+> 2026-12-12～13 實戰（0.43.3.24）已打到最大關數 33、卡在第 34 關，確認的規則與敵陣見 [探地牢實戰紀錄](dungeon-live-20261212.md)。下方 10/31 文字保留為當時狀態。
+
 ## 2026-10-31入口實機提示
 
 在Android國際Google套件0.43.3.18、116區擒孟達，本輪主角Lv3點選探地牢後，101畫面出現「50級 開放」。圖像可見等級3及提示原文；入口操作由本輪操作紀錄關聯，不另猜讀被彈窗遮住的標籤。正式記錄為 `claim:international-ui-20261031:dungeon-entry-level-gate-text`，scope為 `dungeon_entry`，狀態Reported；原圖SHA-256、manifest時間與本機locator見[本輪sources](../data/sources/international-ui-20261031.json)，文字及限制見[本輪claims](../data/claims/international-ui-20261031.json)。原圖header含角色識別，僅在本機保存。
