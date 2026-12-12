@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "E:\sanguo-you-ruhe\evidence\thu-am-optimum-20261203\trace_rune.py", line 15, in <module>
+    runpy.run_path('handoff/gpt-20261103/tools/tr_fine.py',run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "handoff/gpt-20261103/tools/tr_fine.py", line 52, in <module>
+    main()
+  File "handoff/gpt-20261103/tools/tr_fine.py", line 18, in main
+    plan, auth = seal_plan(scenario, out, library_path(None))
+                                          ^^^^^^^^^^^^^^^^^^
+  File "E:\sanguo-you-ruhe\src\sanguo\_guild_boss\service.py", line 89, in library_path
+    need(type(value)is str and bool(value.strip()),'run_requires_library_argument_or_SANGUO_NATIVE_LIBRARY')
+  File "E:\sanguo-you-ruhe\src\sanguo\_guild_boss\scenario.py", line 18, in need
+    if not ok:raise ValueError(code)
+              ^^^^^^^^^^^^^^^^^^^^^^
+ValueError: run_requires_library_argument_or_SANGUO_NATIVE_LIBRARY
