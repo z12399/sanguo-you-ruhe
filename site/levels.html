@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三國又如何｜爭鋒與闖天關關卡資料</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .tabs { margin: 12px 0; }
+  .lv { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .lv th, .lv td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .lv th { background: var(--bg); color: var(--muted); font-weight: 600; position: sticky; top: 0; }
+  .lv td.n { white-space: nowrap; }
+  .lv .cards span { display: inline-block; margin: 0 8px 2px 0; white-space: nowrap; }
+  .lv .cards span.r { color: var(--warn); }
+  .lv .cards small { color: var(--muted); }
+  .lv tr.done td { background: var(--ok-soft); }
+  .lv tr.hard td.n b { color: var(--accent); }
+  .note { color: var(--muted); font-size: 13px; }
+  .filter { margin: 8px 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .filter input { padding: 4px 8px; font-size: 14px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  ul.plain { margin: 6px 0 12px 18px; padding: 0; }
+  ul.plain li { margin: 3px 0; }
+  .sec { margin-top: 18px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1><a href="levels.html">爭鋒與闖天關關卡資料</a></h1>
+    <p class="sub">敵陣取自遊戲設定檔，關卡固定。<a href="index.html">← 回魔王佈陣表</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" id="tabs">
+    <button data-t="zf" class="sel">亂世爭鋒</button>
+    <button data-t="sm">闖天關</button>
+  </nav>
+  <section id="view"><p>載入中…</p></section>
+</main>
+
+<footer class="wrap foot">
+  <p>產生方式：<code>tools/build_levels_site.py</code>。詳細證據見 <a href="https://github.com/z12399/sanguo-you-ruhe">GitHub 儲存庫</a> 的 <code>docs/zhengfeng-levels.md</code>、<code>docs/smash-levels.md</code>。</p>
+</footer>
+
+<script src="levels.js"></script>
+</body>
+</html>

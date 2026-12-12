@@ -6,7 +6,7 @@ n,r,st,vf=sys.argv[1:]
 L=json.load(open('evidence/zhengfeng-20261212/expedition-levels.json',encoding='utf-8'))
 for s in st.split(','):
     x=[y for y in L if y['route']==r and y['stage']==int(s)][0]
-    spec={'level_ids':[int(x['level_id'])],'seeds':list(range(9001,9129)),'enemy_level':None,'enemy_evolve':None,'enemy_wall':int(x['wall']),'player_wall':45000,'variants':json.load(open(vf,encoding='utf-8'))}
+    spec={'level_ids':[int(x['level_id'])],'seeds':list(range(9001,9001+int(__import__('os').environ.get('NS','128')))),'enemy_level':None,'enemy_evolve':None,'enemy_wall':int(x['wall']),'player_wall':45000,'variants':json.load(open(vf,encoding='utf-8'))}
     json.dump(spec,open(f'outputs/smash/zf-{n}-{s}.json','w',encoding='utf-8'),ensure_ascii=False)
 PY
 export MSYS_NO_PATHCONV=1 PYTHONPATH=src ANDROID_SERIAL=R5CT120ZJLY; PY=/e/sanguo-you-ruhe-local/venv-native/Scripts/python.exe

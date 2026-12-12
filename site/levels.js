@@ -1,0 +1,97 @@
+// 爭鋒與闖天關關卡資料：讀 data/levels-*.json 後組畫面，無建置步驟。
+"use strict";
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = (n) => Number(n).toLocaleString("en-US");
+const view = document.getElementById("view");
+const data = {};
+let tab = location.hash === "#smash" ? "sm" : "zf";
+let route = 0;
+
+async function load(name) {
+  if (!data[name]) data[name] = await (await fetch(`data/${name}.json`, { cache: "no-cache" })).json();
+  return data[name];
+}
+
+function cardsHtml(cards) {
+  return `<div class="cards">${cards.map((c) =>
+    `<span class="${c.random ? "r" : ""}">${esc(c.name)} ${c.star}★${c.level} <small>${esc(c.ins)}</small></span>`).join("")}</div>`;
+}
+
+function starsDone(text) {
+  const m = String(text).match(/(\d+)/);
+  return m ? Number(m[1]) : 0;
+}
+
+async function showZf() {
+  const d = await load("levels-zhengfeng");
+  const r = d.routes[route];
+  const prog = d.progress.find((p) => p.route === r.name);
+  // 依星數推算已過的關（前面的關星數累加）。
+  let acc = 0, doneTo = 0;
+  const got = prog ? starsDone(prog.stars) : 0;
+  for (const s of r.stages) { if (acc + s.star <= got) { acc += s.star; doneTo = s.stage; } else break; }
+  view.innerHTML = `
+    <div class="tabs">${d.routes.map((x, i) =>
+      `<button data-r="${i}" class="${i === route ? "sel" : ""}">${esc(x.name)}</button>`).join("")}</div>
+    <p class="note">目前進度（${esc(d.updated)}）：${d.progress.map((p) =>
+      `${esc(p.route)} <b>${esc(p.stars)}</b>`).join("、")}。底色綠＝已通過（依星數推算）。</p>
+    <details><summary>規則、陣容與陣亡紀錄</summary>
+      <div class="sec"><b>規則</b><ul class="plain">${d.rules.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+      <div class="sec"><b>用過的陣容</b><ul class="plain">${d.lineups.map((x) =>
+        `<li>${esc(x.route)} ${esc(x.stages)}：${esc(x.cards)}；兵法 ${esc(x.strategy)}（${esc(x.sim)}）</li>`).join("")}</ul></div>
+      <div class="sec"><b>已陣亡（本次活動不能再用）</b><ul class="plain">${d.deaths.map((x) =>
+        `<li>${esc(x.card)}：${esc(x.when)}</li>`).join("")}</ul></div>
+      <div class="sec"><b>心得</b><ul class="plain">${d.lessons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    </details>
+    <div class="filter"><input id="q" placeholder="搜尋卡名或主將" size="18"></div>
+    <div class="scroll-x"><table class="lv"><thead><tr>
+      <th>關</th><th>主將</th><th>星</th><th>城牆</th><th>兵法</th><th>敵卡（名 星★等級 銘文）</th></tr></thead>
+      <tbody>${r.stages.map((s) => `<tr class="${s.stage <= doneTo ? "done" : ""} ${s.wall >= 999999 ? "hard" : ""}" data-k="${esc(s.name + " " + s.cards.map((c) => c.name).join(" "))}">
+        <td class="n">${s.stage}</td><td class="n">${esc(s.name)}<br><small>Lv${s.level}</small></td>
+        <td class="n">${"★".repeat(s.star)}</td>
+        <td class="n">${s.wall >= 999999 ? "<b>全滅才勝</b>" : num(s.wall)}</td>
+        <td class="n">${esc(s.strategy)}</td><td>${cardsHtml(s.cards)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="note">來源：${esc(d.source)}。「隨機：A／B」表示該格從列出的卡中抽一張。城牆 999,999 的關要消滅全部敵卡才算勝。</p>`;
+  view.querySelectorAll("[data-r]").forEach((b) => b.onclick = () => { route = Number(b.dataset.r); showZf(); });
+  bindFilter();
+}
+
+async function showSm() {
+  const d = await load("levels-smash");
+  view.innerHTML = `
+    <p class="note">每一層從該層段的候選敵陣抽一組；「隱藏」是開戰前看不到的卡張數。已確認（第 43～79 層實戰）：敵卡等級＝層數＋39，敵方城牆＝3,000×（層數−22），我方城牆 45,000。第 80 層以上未驗證。</p>
+    <details><summary>實戰紀錄（第 43～79 層，${d.live.length} 場）</summary>
+      <div class="scroll-x"><table class="lv"><thead><tr><th>層</th><th>主將</th><th>敵陣 id</th><th>結果</th><th>備註</th></tr></thead>
+      <tbody>${d.live.map((x) => `<tr><td class="n">${esc(x["層"])}</td><td class="n">${esc(x["主將"])}</td>
+        <td class="n">${esc(x["對應關卡id"])}</td><td class="n">${esc(x["結果"])}</td><td>${esc(x["備註"])}</td></tr>`).join("")}</tbody></table></div>
+    </details>
+    <div class="filter"><input id="q" placeholder="搜尋卡名或主將" size="18"></div>
+    ${d.sections.map((s) => `
+      <h3 class="sec">第 ${s.start}～${s.end >= 100000 ? "∞" : s.end} 層 <small>（隱藏 ${s.hide} 張，候選 ${s.lineups.length} 組）</small></h3>
+      <div class="scroll-x"><table class="lv"><thead><tr><th>id</th><th>主將</th><th>兵法</th><th>敵卡（名 星★等級 銘文）</th></tr></thead>
+      <tbody>${s.lineups.map((l) => `<tr data-k="${esc(l.name + " " + (l.cards || []).map((c) => c.name).join(" "))}">
+        <td class="n">${esc(l.id)}</td><td class="n">${esc(l.name)}${l.note ? `<br><small>${esc(l.note)}</small>` : ""}</td>
+        <td class="n">${esc(l.strategy || "")}</td><td>${cardsHtml(l.cards || [])}</td></tr>`).join("")}</tbody></table></div>`).join("")}
+    <p class="note">來源：${esc(d.source)}。表中卡牌等級是設定檔原值，實戰會依層數覆蓋。</p>`;
+  bindFilter();
+}
+
+function bindFilter() {
+  const q = document.getElementById("q");
+  q.oninput = () => {
+    const v = q.value.trim();
+    view.querySelectorAll("tr[data-k]").forEach((tr) => {
+      tr.style.display = !v || tr.dataset.k.includes(v) ? "" : "none";
+    });
+  };
+}
+
+function show() {
+  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("sel", b.dataset.t === tab));
+  location.hash = tab === "sm" ? "smash" : "zhengfeng";
+  (tab === "sm" ? showSm() : showZf()).catch((e) => { view.innerHTML = `<p>載入失敗：${esc(e.message)}</p>`; });
+}
+document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => { tab = b.dataset.t; show(); });
+show();
