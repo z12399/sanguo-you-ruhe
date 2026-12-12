@@ -88,6 +88,12 @@ def build(spec, name, v, seed, level_id=None):
     if v.get('sid') is not None:
         down['strategy'] = dict(down['strategy'], id=v['sid'], level=v.get('lvl', 60))
     down['strategystartturn'] = v.get('gate', 0)
+    # 爭鋒延續：SPEC "expedition": true 走 sgrun_zf 的 pos=-2（原生 initPlayersExpedition，true-stats）。
+    # 變體 "carry": {"卡牌id": [攻擊, 血量]} 覆寫上一場留下的值；沒寫的卡用持有快照的滿值。
+    for c in down['card']:
+        carry = (v.get('carry') or {}).get(str(c['id']))
+        if carry:
+            c['attack'], c['hp'] = float(carry[0]), float(carry[1])
     node = smash_level(level_id)
     rng = random.Random(seed * 1000003 + 7)
     cards, picks = enemy_cards(node, rng, spec.get('pick', {}), spec.get('enemy_level'), spec.get('enemy_evolve'))
@@ -107,7 +113,7 @@ def build(spec, name, v, seed, level_id=None):
     raw = json.dumps(payload, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     path = 'attributed/replay/' + sha256(raw.encode('utf-8')).hexdigest() + '.json'
     max_turns = spec.get('max_turns', 80)
-    fields = [path, -1, 0, 0, max_turns]
+    fields = [path, -2 if spec.get('expedition') else -1, 0, 0, max_turns]
     for side in ('down', 'up'):
         side_cards = payload['playerinfo' + side]['card']
         fields.append(len(side_cards))
@@ -117,7 +123,8 @@ def build(spec, name, v, seed, level_id=None):
             'lvl': down['strategy']['level'], 'gate': down['strategystartturn'], 'level_id': level_id,
             'enemy_picks': picks, 'enemy': [[c['id'], c['level'], c['stars'], c['evolve'], c['inscription']] for c in cards],
             'player_wall': down['hp'], 'enemy_wall': payload['playerinfoup']['hp'], 'max_turns': max_turns,
-            'enemy_gate': payload['playerinfoup']['strategystartturn']}
+            'enemy_gate': payload['playerinfoup']['strategystartturn'], 'expedition': bool(spec.get('expedition')),
+            'down_start': [[c['id'], c['attack'], c['hp']] for c in down['card']]}
     return fields, raw, payload, excluded, meta
 
 
