@@ -651,7 +651,7 @@ struct kase {
     char path[200];
     int32_t pos, gate, hp, max_turns;
     int n[2];
-    struct card6 cards[2][16];
+    struct card6 cards[2][32];
     char *json;
     size_t json_len;
 };
@@ -700,12 +700,16 @@ static void run_normal(struct kase *k, u8 *logic, u64 *vec, u8 *replay) {
     snprintf(line, sizeof line,
              "{\"index\":%d,\"label\":\"%s\",\"mode\":\"normal\",\"down_win\":%d,\"time_over\":%d,\"ui_round\":%d,"
              "\"steps\":%d,\"final_turn\":%d,\"wall_down\":%d,\"wall_up\":%d,\"logic\":\"%#lx\",\"cursor\":\"%#lx\","
-             "\"address_mirrored\":%s,\"ms\":%.2f}\n",
+             "\"address_mirrored\":%s,\"ms\":%.2f,\"cond\":%d,"
+             "\"down_dhf\":[%ld,%ld,%ld],\"up_dhf\":[%ld,%ld,%ld]}\n",
              k->index, k->label, (int)(CALL1(0x9D70AC, logic) & 1), (int)(CALL1(0x9D70BC, logic) & 1),
              (turn + 1) / 2, steps, turn, (int32_t)CALL1(0xA0B8AC, down), (int32_t)CALL1(0xA0B8AC, up),
              (unsigned long)logic, (unsigned long)g_cursor,
              (g_lib_mirrored && g_heap_mirrored) ? "true" : "false",
-             (t1.tv_sec - t0.tv_sec) * 1e3 + (t1.tv_nsec - t0.tv_nsec) / 1e6);
+             (t1.tv_sec - t0.tv_sec) * 1e3 + (t1.tv_nsec - t0.tv_nsec) / 1e6,
+             (int)(CALL1(0x9D70B4, logic) & 1),
+             (long)rd64(down + 0x30), (long)rd64(down + 0x60), (long)rd64(down + 0x90),
+             (long)rd64(up + 0x30), (long)rd64(up + 0x60), (long)rd64(up + 0x90));
     emit_line(line);
 }
 
@@ -836,7 +840,7 @@ static struct kase *read_cases(const char *dir, int *count) {
         k->pos = atoi(f[i++]); k->gate = atoi(f[i++]); k->hp = atoi(f[i++]); k->max_turns = atoi(f[i++]);
         for (int s = 0; s < 2; s++) {
             k->n[s] = atoi(f[i++]);
-            if (k->n[s] > 16 || i + 6 * k->n[s] > nf) fatal("bad card count");
+            if (k->n[s] > 32 || i + 6 * k->n[s] > nf) fatal("bad card count");
             for (int c = 0; c < k->n[s]; c++) for (int j = 0; j < 6; j++) k->cards[s][c].f[j] = atoi(f[i++]);
         }
         if (i != nf - 1) fatal("bad case field count");
