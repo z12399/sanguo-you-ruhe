@@ -47,7 +47,11 @@ def build(spec, name, v, seed):
     request = S.compose_case(SCEN, list(v['lineup']), seed, 8)
     payload = deepcopy(request['native_replay_json'])
     down = payload['playerinfodown']
-    down['hp'] = spec.get('player_wall', 45000)
+    down['hp'] = v.get('player_wall', spec.get('player_wall', 45000))
+    if 'down_cards' in v:  # 直接指定我方卡（例如他人攻略回放的陣容），uid 依序重編
+        down['card'] = [dict(c, uid=i + 1) for i, c in enumerate(v['down_cards'])]
+        if 'player_level' in v:
+            down['level'] = v['player_level']
     down['strategy'] = dict(down['strategy'], id=v.get('sid', 11), level=v.get('lvl', 60))
     down['strategystartturn'] = v.get('gate', 0)
     node = tower_level(spec['floor'])
@@ -84,6 +88,7 @@ def build(spec, name, v, seed):
     payload['turnofstrategy'] = []
     excluded = deepcopy(request['excluded_fields'])
     excluded['card_u16_0x3a']['up'] = [0] * len(cards)
+    excluded['card_u16_0x3a']['down'] = [0] * len(down['card'])
     payload = validate_replay_json(payload, excluded)
     raw = json.dumps(payload, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     path = 'attributed/replay/' + sha256(raw.encode('utf-8')).hexdigest() + '.json'
