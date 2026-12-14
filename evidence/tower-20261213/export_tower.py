@@ -84,7 +84,7 @@ def build(spec, name, v, seed):
                 raise SystemExit('不支援的 SpecialInfo 子節點 %s' % row.tag)
     payload['specialinfo'] = {'listextracard': extra, 'listvictoryconditon': victory}
     tape_rng = random.Random(seed)
-    payload['randinfo'] = {'vectorrandom': [tape_rng.randint(1, 100) for _ in range(TAPE)]}
+    payload['randinfo'] = {'vectorrandom': list(v['tape']) if 'tape' in v else [tape_rng.randint(1, 100) for _ in range(TAPE)]}  # tape：實戰回放的亂數帶，用來對帳
     payload['turnofstrategy'] = []
     excluded = deepcopy(request['excluded_fields'])
     excluded['card_u16_0x3a']['up'] = [0] * len(cards)
