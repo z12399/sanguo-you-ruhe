@@ -34,6 +34,14 @@ dead = set()        # 陣亡卡牌 id
 heal_left = 1
 key_id = {}         # card 鍵 → 卡牌 id（第一次匯出後得知）
 log = []
+# 三線共用群雄卡血量與陣亡（使用者 2026-12-14）：ZF_STATE_IN 讀入前一條線結束時的狀態，ZF_STATE_OUT 寫出。
+STATE_IN, STATE_OUT = os.environ.get('ZF_STATE_IN'), os.environ.get('ZF_STATE_OUT')
+if STATE_IN:
+    st = json.load(open(STATE_IN, encoding='utf-8'))
+    carry = {int(k): v for k, v in st['carry'].items()}
+    dead = set(st['dead'])
+    key_id = st['key_id']
+    heal_left = st.get('heal_left', heal_left)
 
 
 def simulate(stage, variants, suffix=''):
@@ -136,5 +144,8 @@ for stage in range(int(s0), int(s1) + 1):
     log.append(row)
     warn = '' if clean >= TH else '（低於門檻）'
     print(f"第{stage}關 {x['name']}：{best}[{cur_name}] 勝{row['win']}% 勝且無陣亡{row['clean']}%{warn} 陣亡率{row['death_rate']} 其他{row['others']}", flush=True)
+if STATE_OUT:
+    json.dump({'carry': {str(k): v for k, v in carry.items()}, 'dead': sorted(dead), 'key_id': key_id,
+               'heal_left': heal_left}, open(STATE_OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 json.dump({'route': route, 'candidates': CAND, 'ns': NS, 'threshold': TH, 'stages': log, 'heal_left': heal_left,
            'card_ids': key_id}, open(f'outputs/smash/plan-{name}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
