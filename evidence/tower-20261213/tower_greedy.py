@@ -52,8 +52,8 @@ def cost(L):
 
 def evaluate(variants, tag):
     out = f'outputs/tower/g-{name}-{tag}'
-    spec = {'floor': floor, 'seeds': list(range(1000, 1000 + ns)), 'player_wall': 45000,
-            'variants': {k: {'lineup': L, 'sid': sid} for k, L in variants.items()}}
+    spec = {'floor': floor, 'seeds': list(range(1000, 1000 + ns)), 'player_wall': 45000, 'enemy_gate': int(os.environ.get('ENEMY_GATE', '0')),
+            'variants': {k: {'lineup': L, 'sid': sid, 'lvl': 0 if sid == 0 else 60} for k, L in variants.items()}}
     sp = out + '.json'
     json.dump(spec, open(sp, 'w', encoding='utf-8'), ensure_ascii=False)
     shutil.rmtree(out, ignore_errors=True)
