@@ -35,3 +35,22 @@ if len(sys.argv) > 3 and sys.argv[3] == 'r3':  # 第三輪：司馬徽城主換�
     V['司馬徽重生5＋陳到城主'] = lin([('card39', 'card175', '重生5'), ('card4', 'card167', '城主')])
     json.dump({'floor': 81, 'seeds': list(range(92000, 92000 + ns)), 'player_wall': 45000, 'enemy_gate': 3, 'variants': V}, open(spec_out, 'w', encoding='utf-8'), ensure_ascii=False)
     print('r3', len(V))
+if len(sys.argv) > 3 and sys.argv[3] == 'gate':  # 復生從第幾回合起可用（strategystartturn）：0、3、4、5、6
+    best = lin([('card39', 'card167', '重生5'), ('card4', 'card175', '城主')])
+    V = {f'復生第{g}回合起': dict(best, gate=g) for g in (0, 3, 4, 5, 6)}
+    json.dump({'floor': 81, 'seeds': list(range(93000, 93000 + ns)), 'player_wall': 45000, 'enemy_gate': 3, 'variants': V}, open(spec_out, 'w', encoding='utf-8'), ensure_ascii=False)
+    print('gate', len(V))
+if len(sys.argv) > 3 and sys.argv[3] == 'shensu':  # 陳到神速（同種子對照 gate 組的「復生第0回合起」）
+    V = {'陳到神速＋司馬徽城主': lin([('card39', 'card167', '神速'), ('card4', 'card175', '城主')])}
+    json.dump({'floor': 81, 'seeds': list(range(93000, 93000 + ns)), 'player_wall': 45000, 'enemy_gate': 3, 'variants': V}, open(spec_out, 'w', encoding='utf-8'), ensure_ascii=False)
+    print('shensu', len(V))
+if len(sys.argv) > 3 and sys.argv[3] == 'liao':  # 廖化冥陣 vs 還魂；陳到維持現有五階（離間5／毒咒5）是否還要洗。復生第4回合起。
+    INS.update({'離間5': 2024, '毒咒5': 2014})
+    def L(cd, liao='card98'):
+        v = lin([('card39', 'card167', cd), ('card4', 'card175', '城主')])
+        if liao != 'card98': v['down_cards'][1 + REST.index('card98')] = dict(K[liao])
+        return dict(v, gate=4)
+    V = {'陳到重生5 廖化還魂': L('重生5'), '陳到重生5 廖化冥陣': L('重生5', 'card142'),
+         '陳到離間5（不洗）': L('離間5'), '陳到毒咒5（不洗）': L('毒咒5'), '陳到神速': L('神速'), '陳到豪氣': L('豪氣')}
+    json.dump({'floor': 81, 'seeds': list(range(95000, 95000 + ns)), 'player_wall': 45000, 'enemy_gate': 3, 'variants': V}, open(spec_out, 'w', encoding='utf-8'), ensure_ascii=False)
+    print('liao', len(V))
