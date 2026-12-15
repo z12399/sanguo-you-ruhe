@@ -12,9 +12,13 @@ REF=Image.open(D+'zf/map_ref.jpg').convert('RGB')
 x,y,tag=sys.argv[1],sys.argv[2],sys.argv[3]
 g('tap',x,y,4); shot(); shutil.copy(D+'v.jpg',D+f'zf/{tag}-prep.jpg')
 g('tap',405,768,8); g('tap',455,857,2); g('tap',85,855,1); prev=shot(); shutil.copy(D+'v.jpg',D+f'zf/{tag}-start.jpg')
-t0=time.time(); still=0; n=0
+import os
+REC=os.environ.get('ZF_REC')  # 錄影：每張戰鬥截圖存到 REC 目錄，供死亡／復活畫面校準
+if REC: os.makedirs(REC,exist_ok=True)
+t0=time.time(); still=0; n=0; k=0
 while time.time()-t0<480:
-    time.sleep(3); im=shot()
+    time.sleep(0.3 if REC else 3); im=shot()
+    if REC: k+=1; im.save(f'{REC}/{k:04d}.jpg',quality=80)
     w=wall(im)
     if 0<w<LIMIT and 0<wall(prev)<LIMIT+0.05:
         shutil.copy(D+'v.jpg',D+f'zf/{tag}-abort.jpg')
@@ -26,7 +30,7 @@ while time.time()-t0<480:
         g('tap',455,857,2); g('tap',85,855,1) if im.getpixel((60,857))[2]>0 and False else None; continue
     if diff(im,prev,(0,180,540,820))<4: still+=1
     else: still=0
-    if still>=2:
-        n+=1; shutil.copy(D+'v.jpg',D+f'zf/{tag}-pop{n}.jpg'); g('tap',270,100,3); still=0
+    if still>=(8 if REC else 2):  # 結算、獲得令牌／龍鱗／卡牌等彈窗：點上方空白與彈窗中央關掉
+        n+=1; shutil.copy(D+'v.jpg',D+f'zf/{tag}-pop{n}.jpg'); g('tap',270,100,2); g('tap',270,465,2); still=0
     prev=im
 else: print(tag,'timeout')
