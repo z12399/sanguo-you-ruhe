@@ -54,7 +54,7 @@ def report(d):
         k = r['label'].rsplit('/', 1)[0].split('@')[0]
         g[k][0] += r['down_win']; g[k][1] += 1
     rate = {k: w / n for k, (w, n) in g.items()}
-    base = max(v for k, v in rate.items() if k.startswith('目前陣容'))
+    base = max([v for k, v in rate.items() if k.startswith('目前陣容')] or [0])
     best = {}
     for k, v in rate.items():
         opt, sid = k.rsplit('#', 1)
