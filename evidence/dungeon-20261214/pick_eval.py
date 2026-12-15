@@ -25,7 +25,7 @@ def enc(cards):
     return [[int(pool[n]['id']), int(pool[n]['星']), INS[i][0] if i else 0] for n, i in cards]
 
 def make(src, out):
-    st = src['stage']; cap = 124 + 2 * (st // 5)
+    st = src['stage']; cap = src.get('cap', 124 + 2 * ((st - 1) // 5))
     L = [tuple(x) for x in src['lineup']]
     opts = {'目前陣容': L}
     for c in list(src.get('offer', [])) + [b[0] for b in src.get('bench', [])]:
