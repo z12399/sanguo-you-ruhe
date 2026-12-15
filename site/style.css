@@ -130,3 +130,28 @@ ol.why li:first-child { border-top: 0; }
   .altt td:nth-child(2), .altt td:nth-child(3) { grid-column: 1 / 3; }
   .altt td:last-child { grid-row: 1; grid-column: 2; }
 }
+
+/* 全站頂部頁籤（nav.js 插入） */
+.site-nav { background: var(--ink); color: var(--bg); position: sticky; top: 0; z-index: 20; }
+.site-nav .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.site-nav .brand { color: var(--bg); text-decoration: none; font-weight: 700; font-size: 16px; padding: 10px 0; white-space: nowrap; }
+.site-tabs { display: flex; gap: 2px; overflow-x: auto; flex: 1 1 360px; min-width: 0; -webkit-overflow-scrolling: touch; }
+.site-tabs a {
+  color: var(--bg); opacity: .75; text-decoration: none; white-space: nowrap;
+  padding: 10px 14px; font-size: 14px; border-bottom: 3px solid transparent;
+}
+.site-tabs a:hover { opacity: 1; }
+.site-tabs a.sel { opacity: 1; font-weight: 700; border-bottom-color: var(--accent); }
+@media (max-width: 600px) {
+  .site-nav .wrap { gap: 0; }
+  .site-nav .brand { width: 100%; padding: 8px 0 0; font-size: 14px; }
+  .site-tabs a { padding: 8px 10px; }
+}
+
+/* 摘要頁（探地牢、通天塔與主線） */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.cards-grid .box h2 { margin: 0 0 6px; font-size: 17px; }
+.cards-grid .box p { margin: 4px 0; }
+.big { font-size: 26px; font-weight: 700; color: var(--accent); }
+.doclist { margin: 6px 0 0 18px; padding: 0; }
+.doclist li { margin: 3px 0; }

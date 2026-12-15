@@ -105,9 +105,14 @@ function bindFilter() {
 }
 
 function show() {
-  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("sel", b.dataset.t === tab));
+  const ttl = document.getElementById("ttl");
+  if (ttl) ttl.textContent = tab === "sm" ? "闖天關" : "亂世爭鋒";
+  document.title = `三國又如何｜${tab === "sm" ? "闖天關" : "亂世爭鋒"}`;
   location.hash = tab === "sm" ? "smash" : "zhengfeng";
   (tab === "sm" ? showSm() : showZf()).catch((e) => { view.innerHTML = `<p>載入失敗：${esc(e.message)}</p>`; });
 }
-document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => { tab = b.dataset.t; show(); });
+window.addEventListener("hashchange", () => {
+  const t = location.hash === "#smash" ? "sm" : "zf";
+  if (t !== tab) { tab = t; show(); }
+});
 show();

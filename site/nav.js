@@ -1,0 +1,37 @@
+// 全站頂部頁籤：每頁載入此檔，在 <body> 最前面插入並排頁籤，並標出目前所在頁籤。
+"use strict";
+(function () {
+  const TABS = [
+    { key: "boss", label: "魔王與邪神", href: "index.html" },
+    { key: "zf", label: "爭鋒", href: "levels.html#zhengfeng" },
+    { key: "sm", label: "闖天關", href: "levels.html#smash" },
+    { key: "dg", label: "探地牢", href: "dungeon.html" },
+    { key: "tw", label: "通天塔與主線", href: "tower.html" },
+  ];
+
+  function current() {
+    const page = location.pathname.split("/").pop() || "index.html";
+    if (page === "levels.html") return location.hash === "#smash" ? "sm" : "zf";
+    if (page === "dungeon.html") return "dg";
+    if (page === "tower.html") return "tw";
+    return "boss";
+  }
+
+  const nav = document.createElement("nav");
+  nav.className = "site-nav";
+  nav.setAttribute("aria-label", "遊戲模式");
+  nav.innerHTML = `<div class="wrap"><a class="brand" href="index.html">三國又如何</a><div class="site-tabs">${
+    TABS.map((t) => `<a data-k="${t.key}" href="${t.href}">${t.label}</a>`).join("")}</div></div>`;
+  document.body.prepend(nav);
+
+  function mark() {
+    const k = current();
+    nav.querySelectorAll(".site-tabs a").forEach((a) => {
+      const on = a.dataset.k === k;
+      a.classList.toggle("sel", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+  }
+  mark();
+  window.addEventListener("hashchange", mark);
+})();
