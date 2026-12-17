@@ -1,5 +1,7 @@
 # 主線補星紀錄（2026-12-14）
 
+[12/18 仙人入世簡單開路與兩關新隊](../evidence/story-easy-20261218/README.md)為離線預測。宴戲曹操、神遊四方先試同一套七張隊，詛咒孫策須留意勝而未拿星的風險。
+
 [五關補強與單卡升級效果](../evidence/upgrades-20261217/README.md) · [歷史陣容與戰績彙整](../evidence/story-archive-20261217/README.md)
 
 [第二輪搜尋與取得限制](second-wave-20261217.md)按 12/17 晚間進度重測尚缺的 14 星，含 4 項後續預排。[最新出牌表](../evidence/second-wave-20261217/README.md)列出 512 場新舊隊對照。
