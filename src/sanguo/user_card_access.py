@@ -158,7 +158,11 @@ class Profile:
         need(integer(card_id),'card_id must be a positive signed32 int, never bool')
         need(type(vip6)is bool,'vip6 must be an explicit bool')
         rare=self.rare.get(card_id);entry=None
-        if vip6 and card_id in self.vip:
+        # Dated exception outside the frozen 2026-11-01 Guide interval.
+        if card_id==77:
+            kind='currently_unobtainable'
+            condition='2026-12-17 user clarification (docs/user-card-access.md): no direct acquisition. Random Hua Hun summon only, odds unknown.'
+        elif vip6 and card_id in self.vip:
             kind='conditional_VIP6';entry=self.vip[card_id];condition='VIP6 scenario enabled; exact user-reported2888 offer candidate, current stock/odds Unknown'
         elif card_id in self.unavailable:
             kind='currently_unobtainable';condition='user-reported Guide88..119, except exact known VIP6 IDs in enabled scenario'

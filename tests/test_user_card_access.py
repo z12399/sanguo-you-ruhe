@@ -52,6 +52,13 @@ class AccessProfileTests(unittest.TestCase):
         self.assertEqual(answer['identity']['original_user_name'],'真姬')
         self.assertEqual(answer['identity']['config_name'],'甄姬')
 
+    def test_77_random_summon_does_not_permit_direct_acquisition(self):
+        for vip in (False,True):
+            layer=self.profile.query(77,vip)['user_acquisition_layer']
+            self.assertEqual(layer['kind'],'currently_unobtainable')
+            self.assertIn('Hua Hun',layer['condition'])
+            self.assertIsNone(layer['drop_rates'])
+
     def test_ordinary111_owned_refs_not_combat_permission(self):
         answer=self.profile.query(111)
         self.assertEqual(answer['user_acquisition_layer']['kind'],'ordinary')
