@@ -1,5 +1,9 @@
 # 主線補星紀錄（2026-12-14）
 
+## 2026-12-17｜Codex 補星更新
+
+使用者回報[姜維繼志普通五卡隊](../evidence/story157-20261217/README.md)已實戰通關，總星數待核對。下方群八連敗為先前紀錄。[其餘 20 個難度的出牌表](../evidence/story-wave-20261217/README.md)與[給 Claude Code 的交接](codex-handoff-20261217.md)已補上。舊排序批次的五個空輸出源於隊伍標籤漏讀，已另批補測。
+
 ## 來源與假設
 - 關卡資料：`LevelInfo.xml`（runtime-cache-google-20261031），已確認。
 - 星級條件（VictoryCondition）對照 `TextStrings.xml`；類型 1「墓地卡牌不超過 N 張」已在獨狼魏延 UI 確認，其餘為資料推定（待驗證假設）。
