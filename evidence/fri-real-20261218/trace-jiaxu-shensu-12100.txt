@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "E:\sanguo-you-ruhe\.claude\worktrees\zen-kepler-22f365\evidence\tue-am-wei-20261215\tr_sid.py", line 56, in <module>
+    main()
+  File "E:\sanguo-you-ruhe\.claude\worktrees\zen-kepler-22f365\evidence\tue-am-wei-20261215\tr_sid.py", line 18, in main
+    plan, auth = seal_plan(scenario, out, library_path(None))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\sanguo-you-ruhe\.claude\worktrees\zen-kepler-22f365\src\sanguo\_guild_boss\search.py", line 207, in seal_plan
+    binding=check_sources();out=Path(out)
+            ^^^^^^^^^^^^^^^
+  File "E:\sanguo-you-ruhe\.claude\worktrees\zen-kepler-22f365\src\sanguo\_guild_boss\service.py", line 19, in check_sources
+    need(io.ref(pin['file'])==pin,'immutable_source_changed:'+pin['file'])
+  File "E:\sanguo-you-ruhe\.claude\worktrees\zen-kepler-22f365\src\sanguo\_guild_boss\scenario.py", line 18, in need
+    if not ok:raise ValueError(code)
+              ^^^^^^^^^^^^^^^^^^^^^^
+ValueError: immutable_source_changed:src/sanguo/user_card_access.py
