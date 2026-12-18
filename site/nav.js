@@ -20,7 +20,7 @@
   const nav = document.createElement("nav");
   nav.className = "site-nav";
   nav.setAttribute("aria-label", "遊戲模式");
-  nav.innerHTML = `<div class="wrap"><a class="brand" href="index.html">三國又如何</a><div class="site-tabs">${
+  nav.innerHTML = `<div class="wrap"><a class="brand" href="index.html"><img src="icon-192.png" alt="" width="24" height="24">三國又如何</a><div class="site-tabs">${
     TABS.map((t) => `<a data-k="${t.key}" href="${t.href}">${t.label}</a>`).join("")}</div></div>`;
   document.body.prepend(nav);
 
