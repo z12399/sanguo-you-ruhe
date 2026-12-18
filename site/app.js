@@ -68,36 +68,30 @@ function nowSlot() {
   return { day, session };
 }
 
-function renderWeek(selId) {
-  const now = nowSlot();
-  const cells = {};
-  const unknownGods = [];
-  for (const id of TARGET_IDS) {
+function slotId(day, session) {
+  return TARGET_IDS.find(id => {
     const p = placeOf(id);
-    if (p.session === "邪神" && !DAYS.includes(p.day)) { unknownGods.push(id); continue; }
-    cells[`${p.day}|${p.session}`] = id;
-  }
-  // 星期未確認的邪神先放週六、週日空格，格內註明。
-  for (const id of unknownGods) {
-    const free = ["週六", "週日"].find((d) => !cells[`${d}|邪神`]);
-    if (free) cells[`${free}|邪神`] = id;
-  }
-  let html = `<div></div>` + DAYS.map((d) =>
-    `<div class="h${d === now.day ? " today" : ""}">${d}${d === now.day ? "（今天）" : ""}</div>`).join("");
-  for (const row of ROWS) {
-    html += `<div class="rowh">${row}</div>`;
-    for (const day of DAYS) {
-      const id = cells[`${day}|${row}`];
-      if (!id) { html += `<div class="empty"></div>`; continue; }
-      const d = state.data[id];
-      const cls = [id === selId ? "sel" : "", day === now.day && row === now.session ? "now" : "",
-                   d ? "" : "missing"].join(" ");
-      const name = d ? d.boss : "尚未整理";
-      const note = d && row === "邪神" && !DAYS.includes(d.day) ? "星期未確認" : (d ? d.status : "");
-      html += `<a class="${cls}" href="#${id}"><b>${esc(name)}</b><small>${esc(note)}</small></a>`;
-    }
-  }
-  document.getElementById("week").innerHTML = html;
+    return p.day === day && p.session === session;
+  });
+}
+
+function renderWeek(id) {
+  const now = nowSlot();
+  const current = id ? placeOf(id) : now;
+  const link = (key, label, active) =>
+    `<a href="#${key}" ${active ? 'aria-current="page"' : ''}>${label}</a>`;
+  const days = DAYS.map(day => {
+    const key = slotId(day, current.session) || slotId(day, now.session) ||
+      slotId(day, "早場") || slotId(day, "邪神");
+    return key ? link(key, day + (day === now.day ? '<i title="今天"></i>' : ''), id && current.day === day) : "";
+  });
+  const sessions = ROWS.map(session => {
+    const key = slotId(current.day, session);
+    return key ? link(key, session, key === id) : "";
+  });
+  document.getElementById("week").innerHTML =
+    `<div class="days">${days.join("")}</div><div class="sessions">${sessions.join("")}
+    ${link("all", "全週總覽", !id)}</div>`;
 }
 
 function recommended(d) {
@@ -105,7 +99,7 @@ function recommended(d) {
 }
 
 function renderOverview() {
-  const rows = TARGET_IDS.map((id) => {
+  const rows = DAYS.flatMap(day => ROWS.map(session => slotId(day, session))).filter(Boolean).map((id) => {
     const d = state.data[id];
     const p = placeOf(id);
     const label = `${p.day === "未知" ? "" : p.day}${p.session}`;
@@ -115,12 +109,12 @@ function renderOverview() {
     for (const c of l.cards) byOrder[c.order] = c;
     const cols = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => {
       const c = byOrder[n];
-      return c ? `<td class="c">${esc(c.name)}<small>${esc(c.star)}★ Lv${esc(c.level)}・${esc(c.inscription)}</small></td>` : `<td class="c">—</td>`;
+      return c ? `<td class="c">${esc(c.name)}<small>${esc(c.star)}★ Lv${esc(c.level)}<span class="ov-ins">${esc(c.inscription)}</span></small></td>` : `<td class="c">—</td>`;
     }).join("");
     const s = l.strategy || {};
     const strat = s.tested ? `${esc(s.name)} ${esc(s.level)}<small>${esc(s.start_turn)}・${esc(s.interval)}</small>`
                            : `<span class="badge">未知</span>`;
-    return `<tr class="go" data-id="${id}"><td class="t"><b>${esc(label)}</b><small>${esc(d.boss)}</small></td>${cols}<td class="c">${strat}</td></tr>`;
+    return `<tr class="go" data-id="${id}"><td class="t"><a href="#${id}">${esc(label)} ›</a><small>${esc(d.boss)}</small></td>${cols}<td class="c">${strat}</td></tr>`;
   }).join("");
   document.getElementById("view").innerHTML = `
     <h2 class="ovh">全部目標的建議隊</h2>
@@ -152,11 +146,20 @@ function renderTarget(id) {
   const hasRune = sorted.some((c) => c.rune && c.rune !== "無");
 
   // 主表：一張卡一行，只放上場需要知道的
+  const otherId = slotId(p.day, p.session === "晚場" ? "早場" : "晚場");
+  const other = p.session !== "邪神" && state.data[otherId] && recommended(state.data[otherId]);
+  const changed = other && l.recommended ? sorted.filter(c => {
+    const alt = other.cards.find(a => a.order === c.order);
+    return !alt || ["name", "star", "level", "inscription", "rune"].some(k => c[k] !== alt[k]);
+  }).map(c => c.order) : [];
+  const compare = !other || !l.recommended ? "" : changed.length === 0 && other.cards.length === sorted.length
+    ? "早晚出牌相同" : changed.length > 0 && changed.length <= 4
+    ? "早晚差在第 " + changed.join("、") + " 張" : "";
   const rows = sorted.map((c) => {
     const info = insInfo(c.inscription);
     const tip = [c.inscription_use, info ? `效果：${info.effect}` : ""].filter(Boolean).join("\n");
     const rune = hasRune ? `<td class="in">${c.rune && c.rune !== "無" ? esc(c.rune) : "—"}</td>` : "";
-    return `<tr>
+    return `<tr class="${compare && changed.includes(c.order) ? "swap" : ""}">
       <td class="no"><span>${esc(c.order)}</span></td>
       <td class="nm">${esc(c.name)}</td>
       <td class="sl"><span class="star">${esc(c.star)}★</span> ${esc(c.level)}</td>
@@ -186,23 +189,27 @@ function renderTarget(id) {
   const srcs = (l.sources || []).map((x) => `<a href="${REPO}${encodeURI(x)}" target="_blank" rel="noopener">${esc(x)}</a>`).join("<br>");
 
   view.innerHTML = `
-    <div class="head">
-      <h2>${esc(p.day === "未知" ? "" : p.day)}${esc(p.session)}｜${esc(d.boss)}</h2>
-      <span class="meta">更新 ${esc(d.updated)}</span>
+    <div class="banner">
+      <div class="eyebrow">${esc(p.day)}　${esc(p.session)}　·　${esc(d.status)}</div>
+      <h1>${esc(d.boss.split("（")[0])}</h1>
+      <div class="stamp">${esc(d.updated)} 更新${d.boss.includes("（") ? "　" + esc(d.boss.slice(d.boss.indexOf("（")+1).replace(/）$/, "")) : ""}</div>
     </div>
-    ${d.idea && d.idea.length ? `<section class="idea"><h3>陣容思路</h3>${list(d.idea)}</section>` : ""}
     ${tabs}
+    <div class="prep"><b>兵法</b><div>${strat}</div></div>
+    ${l.reminder ? `<div class="reminder">${esc(l.reminder)}</div>` : ""}
     ${!l.recommended || !d.idea ? `<p class="lsum">${esc(l.summary)}</p>` : ""}
+    <div class="order-heading"><h2>出牌順序</h2><span>${esc(compare)}</span></div>
     <section class="box lineup">
       <div class="scroll-x"><table class="lt">
         <thead><tr><th>#</th><th>卡</th><th>星・級</th><th>銘文</th>${hasRune ? "<th>符文</th>" : ""}<th>作用</th></tr></thead>
         <tbody>${rows}</tbody></table></div>
       <div class="facts">
-        <div><b>兵法</b>${strat}</div>
+
         <div><b>模擬</b>${esc(shortResult(l.result))}</div>
       </div>
     </section>
 
+    ${l.recommended && d.idea?.length ? `<details><summary>陣容思路與換場提醒</summary>${list(d.idea)}</details>` : ""}
     <details><summary>每張卡為什麼這樣排</summary><ol class="why">${reasons}</ol></details>
     ${alts ? `<details><summary>換卡、換銘文的結果（${(l.alternatives || []).length}）</summary>
       <div class="scroll-x"><table class="altt"><tbody>${alts}</tbody></table></div></details>` : ""}
@@ -213,7 +220,7 @@ function renderTarget(id) {
       ${list(l.notes)}</details>
     <details><summary>王的技能</summary>${list(d.threats)}<p><b>敵方兵法：</b>${esc(d.enemy_strategy)}</p></details>
     <details><summary>還沒驗證的地方</summary>${list(d.gaps)}${srcs ? `<p class="src">來源：<br>${srcs}</p>` : ""}</details>
-    <p class="sub" style="margin-top:14px"><a href="#">← 回到總覽</a></p>`;
+    <p class="sub" style="margin-top:14px"><a href="#all">← 全週總覽</a></p>`;
   view.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
     state.lineupIndex[id] = Number(b.dataset.i);
     renderTarget(id);
@@ -221,7 +228,9 @@ function renderTarget(id) {
 }
 
 function route() {
-  const id = location.hash.slice(1);
+  const now = nowSlot();
+  const key = location.hash.slice(1);
+  const id = TARGET_IDS.includes(key) ? key : key === "all" ? null : slotId(now.day, now.session);
   renderWeek(id);
   if (TARGET_IDS.includes(id)) renderTarget(id); else renderOverview();
   window.scrollTo({ top: 0 });
