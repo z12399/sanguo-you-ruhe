@@ -53,7 +53,17 @@
 .stage summary::-webkit-details-marker{display:none}
 .stage summary:after{content:"＋";margin-left:auto;color:var(--accent)}
 .stage[open] summary:after{content:"−"}
-.stage small{border-radius:6px;background:var(--warm);padding:2px 7px;margin-left:4px}
+.stage summary span{flex:1;min-width:0}
+.stage summary b{font-size:14px;text-align:right;color:var(--accent)}
+.stage summary em{display:block;font-size:13px;font-style:normal;color:var(--muted);font-weight:400}
+.stage summary b em{font-weight:700;color:var(--hot)}
+.stage summary:after{flex:none}
+.story-guide h3{font-size:15px;margin:16px 0 7px;color:var(--accent)}
+.story-guide .howto{margin:4px 0;color:var(--muted);font-size:14px}
+.pause-list{padding:0;list-style:none;font-size:14px}
+.pause-list li{margin:8px 0}
+.stage{scroll-margin-top:12px}
+#reserve .stage>p:not(.metric){display:none}
 .deck-head{display:grid;grid-template-columns:32px 1fr 1fr 1fr;align-items:center;margin:10px 0 4px}
 .deck-head strong{grid-column:span 2}
 .deck-head span{color:var(--muted);font-size:13px}
