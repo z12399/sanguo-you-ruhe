@@ -25,7 +25,8 @@ function starsDone(text) {
 }
 
 async function showZf() {
-  const d = await load("levels-zhengfeng");
+  const [levels, live] = await Promise.all([load("levels-zhengfeng"), load("levels-zhengfeng-live").catch(() => null)]);
+  const d = { ...levels, ...live };
   const r = d.routes[route];
   const plans = await load("zhengfeng-plan").catch(() => []);
   const plan = plans.find((p) => p.route === r.name.replace("国", "國").replace("线", "線").replace("吴", "吳"));
