@@ -1,0 +1,19 @@
+--- a/tools/phone-native/sgrun.c
++++ b/tools/phone-native/sgrun.c
+@@ -687,0 +688,4 @@
++    u64 initial_up[64], deck_up=rd64((u64)logic+8)+8;
++    int initial_count=(int)pointer_deque_size(deck_up);
++    if(initial_count>64) fatal("audit deck size");
++    for(int i=0;i<initial_count;i++) initial_up[i]=pointer_deque_at(deck_up,i);
+@@ -698,0 +703,5 @@
++    unsigned long grave_mask=0;
++    for(u64 i=0;i<pointer_deque_size(up+0x98);i++){
++        u64 entry=pointer_deque_at(up+0x98,i);
++        for(int j=0;j<initial_count;j++) if(entry==initial_up[j]) grave_mask|=1UL<<j;
++    }
+@@ -704 +713 @@
+-             "\"down_dhf\":[%ld,%ld,%ld],\"up_dhf\":[%ld,%ld,%ld]}\n",
++             "\"initial\":%d,\"grave_mask\":%lu,\"grave_size\":%lu,\"down_dhf\":[%ld,%ld,%ld],\"up_dhf\":[%ld,%ld,%ld]}\n",
+@@ -711 +720 @@
+-             (long)rd64(down + 0x30), (long)rd64(down + 0x60), (long)rd64(down + 0x90),
++             initial_count,grave_mask,(unsigned long)pointer_deque_size(up+0x98), (long)rd64(down + 0x30), (long)rd64(down + 0x60), (long)rd64(down + 0x90),
