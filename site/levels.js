@@ -75,10 +75,33 @@ function planHtml(p) {
   </details>`;
 }
 
+function showTeam(x) {
+  const tip = {
+    207: "董襲放最後，60 等就夠。也可改司馬徽 5★60 城主。",
+    206: "選勇氣 5 張郃。神速張郃會讓勝率大幅下降。",
+    304: "特別注意，這隊要用 1 等重生 5 于吉。",
+    202: "若有 Lv60 復生，可同隊改用復生，另批模擬 397/512。",
+    301: "若有 Lv60 復生，末三格改左慈、李儒、文鴦，另批模擬 189/512。若有刷新預算，優先在開戰前考慮。"
+  };
+  document.getElementById("sm-team").innerHTML = `
+    <p>第 ${x.floor} 關強度 · 模擬 <strong>${(100*x.wins/512).toFixed(1)}%</strong>（${x.wins}/512）</p>
+    淨化 Lv60 智能施放 · 統率 ${x.cost}/166
+    <ol>${x.team.map((c,i) => `<li><b>${i+1} ${esc(c.name)}</b><small>${c.star}★ Lv${c.level}</small>${esc(c.ins)}</li>`).join("")}</ol>
+    ${esc(tip[x.id] || "")}`;
+}
+
 async function showSm() {
-  const d = await load("levels-smash");
+  const [d, teams] = await Promise.all([load("levels-smash"), load("smash-prep")]);
+  if (tab !== "sm") return;
   view.innerHTML = `
-    <p class="note">每一層從該層段的候選敵陣抽一組；「隱藏」是開戰前看不到的卡張數。<b>表中等級是設定檔寫的值，不是實戰等級</b>：大部分寫 70（佔位值），最後兩個層段有幾組寫 220～400。已確認（第 43～79 層實戰）：設定檔寫 70 的卡，實戰等級＝層數＋39；敵方城牆＝3,000×（層數−22）；我方城牆 45,000。第 80 層以上實戰等級未知：不知道公式是否一路適用、有沒有上限，也不知道寫 220～400 的卡會不會被覆蓋。</p>
+    <section class="prep">
+      <label><b>80～149 關備戰</b> · 按主將和前四張選敵陣
+        <select id="sm-pick">${teams.map((x,i) => `<option value="${i}">${esc(x.name)} ｜ ${esc(x.visible.join("・"))} #${x.id}</option>`).join("")}</select>
+      </label>
+      <div id="sm-team" aria-live="polite"></div>
+      <p class="note">12/20 離線試算，依序從左上排。敵方隱藏卡與銘文會變動。只測指定強度，實戰勝率未知。<a href="https://github.com/z12399/sanguo-you-ruhe/blob/main/evidence/smash-20261220/next.md">練卡與洗銘文比較</a></p>
+    </section>
+    <p class="note">每一層從該層段的候選敵陣抽一組；「隱藏」是開戰前看不到的卡張數。<b>表中等級是設定檔寫的值，不是實戰等級</b>：大部分寫 70（佔位值），最後兩個層段有幾組寫 220～400。已確認（第 43～79 層實戰）：設定檔寫 70 的卡，實戰等級＝層數＋39；敵方城牆＝3,000×（層數−22）；我方城牆 45,000。12/20 實戰第 89 關為 Lv128、城牆 201,000。更高層仍按公式外推，上限未知。</p>
     <details><summary>實戰紀錄（第 43～79 層，${d.live.length} 場）</summary>
       <div class="scroll-x"><table class="lv"><thead><tr><th>層</th><th>主將</th><th>敵陣 id</th><th>結果</th><th>備註</th></tr></thead>
       <tbody>${d.live.map((x) => `<tr><td class="n">${esc(x["層"])}</td><td class="n">${esc(x["主將"])}</td>
@@ -92,6 +115,9 @@ async function showSm() {
         <td class="n">${esc(l.id)}</td><td class="n">${esc(l.name)}${l.note ? `<br><small>${esc(l.note)}</small>` : ""}</td>
         <td class="n">${esc(l.strategy || "")}</td><td>${cardsHtml(l.cards || [])}</td></tr>`).join("")}</tbody></table></div>`).join("")}
     <p class="note">來源：${esc(d.source)}（遊戲安裝包內的設定檔）。</p>`;
+  const pick = document.getElementById("sm-pick");
+  pick.onchange = () => showTeam(teams[pick.value]);
+  pick.onchange();
   bindFilter();
 }
 
