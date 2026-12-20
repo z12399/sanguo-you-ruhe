@@ -81,12 +81,16 @@ function showTeam(x) {
     207: "董襲放最後，60 等就夠。也可改司馬徽 5★60 城主。",
     114: "于吉保留豪氣。第八格補緩速鮑三娘。城主陳武不適合這組。",
     206: "張郃保留勇氣 5。第五格用 60 等神速董襲，無須升級。",
-    304: "第六格用 1 等重生 5 于吉。仍有較高風險。",
+    300: "優先改復生，末位補緩速鮑三娘。沒有復生 60 時，原七張用淨化 60 為 1742/2048。",
+    302: "小喬吳魂、徐庶重生 5 配城主陳武僅 75%，暫不建議專洗。",
+    303: "保留文鴦。末段改城主陳武加呂布，再升董襲只到 70.3%。",
+    304: "華佗提前到第二格，于吉第七。另隊兩處洗練配陸抗可到 82.6%，仍未達九成。",
+    305: "預計使用備用陳武練成的城主版。未備妥時，第一格用豪氣于吉為 520/640。",
     202: "華佗第四、緩速鮑三娘第八。兩張都不用洗。",
-    301: "先留住 1 等重生 5 于吉。若無復生 60，同隊淨化 60 試算 244/512。"
+    301: "先保留李儒。第六格改城主陳武未穩定改善。若無復生 60，同隊淨化 60 另批試算 244/512。"
   };
   document.getElementById("sm-team").innerHTML = `
-    <p>現卡 · 第 ${x.floor} 關強度 · 模擬 <strong>${(100*x.wins/samples).toFixed(1)}%</strong>（${x.wins}/${samples}）</p>
+    <p>${x.planned ? "預計可用" : "現卡"} · 第 ${x.floor} 關強度 · 模擬 <strong>${(100*x.wins/samples).toFixed(1)}%</strong>（${x.wins}/${samples}）</p>
     ${x.revive ? "復生（假設 Lv60）" : "淨化 Lv60"} 智能施放 · 統率 ${x.cost}/166
     <ol>${x.team.map((c,i) => `<li><b>${i+1} ${esc(c.name)}</b><small>${c.star}★ Lv${c.level}</small>${esc(c.ins)}</li>`).join("")}</ol>
     ${esc(tip[x.id] || "")}
@@ -102,7 +106,7 @@ async function showSm() {
         <select id="sm-pick">${teams.map((x,i) => `<option value="${i}">${esc(x.name)} ｜ ${esc(x.visible.join("・"))} #${x.id}</option>`).join("")}</select>
       </label>
       <div id="sm-team" aria-live="polite"></div>
-      <p class="note">12/20 離線試算，依序從左上排。敵方隱藏卡與銘文會變動。只測指定強度，實戰勝率未知。<a href="https://github.com/z12399/sanguo-you-ruhe/blob/main/evidence/smash-20261220/claude-handoff.md">現卡調整與陳武養成對照</a></p>
+      <p class="note">12/20 離線試算，依序從左上排。敵方隱藏卡與銘文會變動。只測指定強度，實戰勝率未知。<a href="https://github.com/z12399/sanguo-you-ruhe/blob/main/evidence/smash-20261220/multi-handoff.md">五組難陣與養成對照</a></p>
     </section>
     <p class="note">每一層從該層段的候選敵陣抽一組；「隱藏」是開戰前看不到的卡張數。<b>表中等級是設定檔寫的值，不是實戰等級</b>：大部分寫 70（佔位值），最後兩個層段有幾組寫 220～400。已確認（第 43～79 層實戰）：設定檔寫 70 的卡，實戰等級＝層數＋39；敵方城牆＝3,000×（層數−22）；我方城牆 45,000。12/20 實戰第 89 關為 Lv128、城牆 201,000。更高層仍按公式外推，上限未知。</p>
     <details><summary>實戰紀錄（第 43～79 層，${d.live.length} 場）</summary>
