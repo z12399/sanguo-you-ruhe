@@ -76,18 +76,20 @@ function planHtml(p) {
 }
 
 function showTeam(x) {
+  const samples = x.samples || 512;
   const tip = {
     207: "董襲放最後，60 等就夠。也可改司馬徽 5★60 城主。",
-    206: "選勇氣 5 張郃。神速張郃會讓勝率大幅下降。",
-    304: "特別注意，這隊要用 1 等重生 5 于吉。",
-    202: "若有 Lv60 復生，可同隊改用復生，另批模擬 397/512。",
-    301: "若有 Lv60 復生，末三格改左慈、李儒、文鴦，另批模擬 189/512。若有刷新預算，優先在開戰前考慮。"
+    206: "張郃選勇氣 5。70 等神速另有魔王與邪神用途，建議保留。",
+    304: "注意第五格要用 1 等重生 5 于吉。仍有較高風險。",
+    202: "華佗提前到第四格，不用換銘文。",
+    301: "先留住 1 等重生 5 于吉。若無復生 60，同隊淨化 60 試算 244/512。"
   };
   document.getElementById("sm-team").innerHTML = `
-    <p>第 ${x.floor} 關強度 · 模擬 <strong>${(100*x.wins/512).toFixed(1)}%</strong>（${x.wins}/512）</p>
-    淨化 Lv60 智能施放 · 統率 ${x.cost}/166
+    <p>現卡 · 第 ${x.floor} 關強度 · 模擬 <strong>${(100*x.wins/samples).toFixed(1)}%</strong>（${x.wins}/${samples}）</p>
+    ${x.revive ? "復生（假設 Lv60）" : "淨化 Lv60"} 智能施放 · 統率 ${x.cost}/166
     <ol>${x.team.map((c,i) => `<li><b>${i+1} ${esc(c.name)}</b><small>${c.star}★ Lv${c.level}</small>${esc(c.ins)}</li>`).join("")}</ol>
-    ${esc(tip[x.id] || "")}`;
+    ${esc(tip[x.id] || "")}
+    ${x.training ? `<p><b>養成試算</b> · ${esc(x.training)}</p>` : ""}`;
 }
 
 async function showSm() {
@@ -99,7 +101,7 @@ async function showSm() {
         <select id="sm-pick">${teams.map((x,i) => `<option value="${i}">${esc(x.name)} ｜ ${esc(x.visible.join("・"))} #${x.id}</option>`).join("")}</select>
       </label>
       <div id="sm-team" aria-live="polite"></div>
-      <p class="note">12/20 離線試算，依序從左上排。敵方隱藏卡與銘文會變動。只測指定強度，實戰勝率未知。<a href="https://github.com/z12399/sanguo-you-ruhe/blob/main/evidence/smash-20261220/next.md">練卡與洗銘文比較</a></p>
+      <p class="note">12/20 離線試算，依序從左上排。敵方隱藏卡與銘文會變動。只測指定強度，實戰勝率未知。<a href="https://github.com/z12399/sanguo-you-ruhe/blob/main/evidence/smash-20261220/training.md">練卡與洗銘文比較</a></p>
     </section>
     <p class="note">每一層從該層段的候選敵陣抽一組；「隱藏」是開戰前看不到的卡張數。<b>表中等級是設定檔寫的值，不是實戰等級</b>：大部分寫 70（佔位值），最後兩個層段有幾組寫 220～400。已確認（第 43～79 層實戰）：設定檔寫 70 的卡，實戰等級＝層數＋39；敵方城牆＝3,000×（層數−22）；我方城牆 45,000。12/20 實戰第 89 關為 Lv128、城牆 201,000。更高層仍按公式外推，上限未知。</p>
     <details><summary>實戰紀錄（第 43～79 層，${d.live.length} 場）</summary>
