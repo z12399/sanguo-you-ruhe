@@ -156,3 +156,51 @@ def _no_cap_quantiles(seed=20261221):
 
 if __name__ == "__main__" and "--nocap" in sys.argv:
     _no_cap_quantiles()
+
+
+# ---- 12/21 使用者補充：寶箱不定期開，平均約每週 30 箱 ----
+def _week30(seed=20261221, runs=3000, weeks=104, N=30):
+    import random
+    P = [(6/29, 1), (2/29, 3), (1/29, 7), (20/29, -1)]
+    yb = 1000 * 10 / 29
+    def p_complete(k):
+        dist = {k: 1.0}
+        for _ in range(N):
+            nd = {}
+            for b, pr in dist.items():
+                if b <= 0:
+                    continue
+                for p, d in P:
+                    nd[b + d] = nd.get(b + d, 0) + pr * p
+            dist = nd
+        return sum(pr for b, pr in dist.items() if b >= 0)
+    print("單週開滿機率:", ", ".join(f"k={k}:{p_complete(k):.0%}" for k in (5, 10, 15, 18, 20, 25)))
+    random.seed(seed)
+    def season(k, dungeon):
+        b, opens, full, paid, short = k, 0, 0, 0, None
+        for w in range(weeks):
+            if dungeon and b >= 1:
+                b -= 1; paid += 1
+            n = 0
+            while n < N and b > 0:
+                u = random.random() * 29
+                b += 1 if u < 6 else 3 if u < 8 else 7 if u < 9 else -1
+                n += 1
+            opens += n
+            if n == N:
+                full += 1
+            elif short is None:
+                short = w
+        return opens * yb / 1e4, full, paid, short
+    for k in (18, 36, 90):
+        for dg in (False, True):
+            R = sorted(season(k, dg) for _ in range(runs))
+            v = sorted(x[0] for x in R)
+            q = lambda p: v[min(runs - 1, int(p * runs))]
+            alive = sum(1 for x in R if x[3] is None or x[3] >= 52) / runs
+            print(f"起始{k}張{'＋地牢' if dg else ''}: 兩年元寶平均 {sum(v)/runs:.1f} 萬 P10 {q(.1):.1f} 中位 {q(.5):.1f} "
+                  f"P90 {q(.9):.1f}; 一年不斷券 {alive:.0%}")
+
+
+if __name__ == "__main__" and "--week30" in sys.argv:
+    _week30()
