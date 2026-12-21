@@ -20,8 +20,156 @@
 <div class="banner">
   <div class="eyebrow">主線　·　上次回報</div>
   <h1>一代宗師 <small>9 / 31 ★</small></h1>
-  <div class="stamp">12/21 · 仙人入世 22 / 31 ★　臥龍鳳雛簡單 12/21 第 4 戰拿星，人仙之間已開（未模擬）；神秘隱士只缺困難（吳國 8 張，待新模擬）</div>
+  <div class="stamp">12/22 · 仙人入世 23 / 31 ★（群仙共舞使用者通關）　霸王大陸 30 / 31 ★（霸王的大陸使用者通關）　人仙之間已開（未模擬）</div>
 </div>
+<h2>章節地圖</h2>
+<style>
+.gm{--wood:#3b2414;--wood2:#5a3a20;--parch:#f3e3bf;--parch2:#e6cf9c;--goldl:#ffe08a;--goldd:#b9852b;margin:0 0 22px;color:#2a1a0e}
+.gm-tabs{display:flex;gap:6px;overflow-x:auto;padding:8px;background:linear-gradient(#4a2e18,#2e1c0f);border-radius:14px 14px 0 0;border:2px solid #7a5428;border-bottom:0;scrollbar-width:none}
+.gm-tab{flex:0 0 auto;min-width:104px;border:2px solid #8b6a3a;border-radius:10px;background:linear-gradient(#6b4a2a,#3d2715);color:#f5e6c4;padding:6px 10px;font:inherit;cursor:pointer;text-align:center;line-height:1.25}
+.gm-tab b{display:block;font-size:15px;letter-spacing:1px}
+.gm-tab span{font-size:13px;color:var(--goldl)}
+.gm-tab span:before{content:"★ "}
+.gm-tab.sel{background:linear-gradient(#f7d77a,#c98d2c);border-color:#fff2c0;color:#3b2010;box-shadow:0 0 10px #ffd86a88}
+.gm-tab.sel span{color:#5a2a00}
+.gm-tab.done span{color:#9fe3a0}
+.gm-map{position:relative;border:2px solid #7a5428;border-top:0;border-radius:0 0 14px 14px;background:radial-gradient(circle at 20% 15%,#fff6dc 0,transparent 40%),radial-gradient(circle at 85% 70%,#e9d3a0 0,transparent 45%),linear-gradient(#efdcb2,#dcc08a);overflow:hidden}
+.gm-map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gm-note{position:relative;margin:0;padding:10px 14px 0;font-size:14px;color:#5a3d22}
+.gm-node{position:absolute;width:96px;transform:translateX(-50%);text-align:center;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit}
+.gm-node .nm{display:inline-block;font-weight:800;font-size:15px;color:#2a1608;text-shadow:0 0 3px #fff8e6,0 0 6px #fff8e6;white-space:nowrap}
+.gm-node .fr{width:72px;height:72px;margin:2px auto 0;border-radius:12px;border:4px solid var(--goldd);background:linear-gradient(135deg,#2c5a52,#163632);box-shadow:inset 0 0 0 2px var(--goldl),0 3px 6px #0006;display:grid;place-items:center;color:var(--goldl);font-size:30px;font-weight:900}
+.gm-node.hid .fr{border-color:#a33a2a;background:linear-gradient(135deg,#6a2a3a,#3a1420);box-shadow:inset 0 0 0 2px #ff9b7a,0 3px 6px #0006}
+.gm-node.full .fr{background:linear-gradient(135deg,#3f7a4a,#1d4a2a)}
+.gm-node.lock{cursor:default;opacity:.55}
+.gm-node.lock .fr{filter:grayscale(1);color:#ddd}
+.gm-node.cur .fr{animation:gmglow 1.6s ease-in-out infinite}
+@keyframes gmglow{50%{box-shadow:inset 0 0 0 2px var(--goldl),0 0 16px 4px #ffd24a}}
+.gm-st{display:flex;justify-content:center;gap:1px;margin-top:2px;font-size:20px;line-height:1}
+.gm-st i{font-style:normal;color:#6b5236;text-shadow:0 1px 0 #0004}
+.gm-st i.on{color:#ffcc2e;text-shadow:0 0 2px #8a5a00,0 1px 0 #6a3d00}
+.gm-node .tag{display:inline-block;margin-top:2px;font-size:12px;padding:0 6px;border-radius:8px;background:#7a1f12;color:#fff}
+.gm-node .tag.g{background:#1f6b3a}.gm-node .tag.y{background:#8a5a00}.gm-node .tag.n{background:#555}
+.gm-leg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 2px 0;font-size:13px;color:var(--muted)}
+.gm-leg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.gm-dlg{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+.gm-dlg.open{display:flex}
+.gm-box{width:min(460px,100%);max-height:92vh;overflow:auto;background:linear-gradient(var(--parch),var(--parch2));border:4px solid #8b5a2b;border-radius:16px;box-shadow:0 0 0 3px #3b2414,0 10px 30px #000;color:#2a1a0e}
+.gm-top{display:flex;align-items:center;gap:8px;padding:10px}
+.gm-ttl{flex:1;text-align:center;background:linear-gradient(#2a6fd0,#173f8a);color:#fff;font-size:24px;font-weight:900;letter-spacing:2px;border:3px solid #0d2550;border-radius:12px;padding:4px 6px;text-shadow:0 2px 0 #0008}
+.gm-x{border:2px solid #8b6a3a;background:linear-gradient(#f6dfae,#d1aa66);border-radius:10px;font:inherit;font-weight:800;padding:6px 12px;cursor:pointer;color:#3b2010}
+.gm-sum{margin:0 12px 8px;padding:6px 10px;background:#0000000f;border-radius:8px;font-size:14px}
+.gm-row{display:flex;gap:10px;margin:8px 10px;padding:10px;border-radius:12px;border:2px solid #0003;color:#fff;align-items:flex-start}
+.gm-row.e{background:linear-gradient(#c79b5f,#a8783e)}
+.gm-row.n{background:linear-gradient(#2f62a8,#1d4178)}
+.gm-row.h{background:linear-gradient(#b8432f,#8a2416)}
+.gm-row.s{background:linear-gradient(#7a3a8a,#4a1e5a)}
+.gm-lv{flex:0 0 52px;height:52px;border-radius:50%;background:#1d130b;display:grid;place-items:center;font-weight:900;font-size:16px;color:#ffd75a;text-shadow:0 1px 0 #000}
+.gm-row.n .gm-lv{color:#8fd0ff}.gm-row.h .gm-lv{color:#ff8a7a}
+.gm-bd{flex:1;min-width:0}
+.gm-cd{font-weight:800;font-size:15px;text-shadow:0 1px 1px #0008}
+.gm-tx{font-size:14px;margin-top:3px;line-height:1.45;text-shadow:0 1px 1px #0006}
+.gm-tx a{color:#fff3b0;font-weight:700}
+.gm-chip{display:inline-block;font-size:13px;font-weight:800;padding:1px 8px;border-radius:9px;margin-right:4px;background:#fff;color:#222}
+.gm-chip.ok{background:#ffd44a;color:#4a2a00}.gm-chip.go{background:#7cf0a0;color:#0a3a1a}.gm-chip.low{background:#ffb08a;color:#4a1a00}.gm-chip.no{background:#ddd;color:#333}
+@media (max-width:520px){.gm-node{width:84px}.gm-node .fr{width:62px;height:62px;font-size:26px}.gm-node .nm{font-size:13px}.gm-st{font-size:17px}}
+</style>
+
+<div class="gm" id="gamemap">
+  <div class="gm-tabs" role="tablist"></div>
+  <div class="gm-map"></div>
+  <div class="gm-leg">
+    <span><b style="background:#ffcc2e"></b>已拿星</span>
+    <span><b style="background:#6b5236"></b>未拿星</span>
+    <span><b style="background:#1f6b3a"></b>可以打（模擬 ≥25%）</span>
+    <span><b style="background:#8a5a00"></b>機率低，暫緩</span>
+    <span><b style="background:#7a1f12"></b>模擬打不過／缺模擬</span>
+    <span>點關卡看三個難度的條件與卡在哪裡</span>
+  </div>
+</div>
+<div class="gm-dlg" id="gm-dlg" role="dialog" aria-modal="true"><div class="gm-box"></div></div>
+
+<script>
+(() => {
+// st: ok 已拿星；go 可打；low 機率低；no 打不過或缺模擬；lock 未開放
+const E='簡單',N='普通',H='困難';
+const CH=[
+ {name:'仙人入世',stars:23,note:'簡單全拿；普通缺 2、困難缺 6。困難多為「同陣營 8 張」，模擬都很低。',stages:[
+  {n:'宴戲曹操',d:[[E,'—','ok','12/18 第 1 戰'],[N,'不裝備兵法獲勝','ok','12/18 第 2 戰'],[H,'上陣魏國卡 8 張','low','模擬 1.4%（14/1,024），太低先不打','s176_3']]},
+  {n:'神遊四方',d:[[E,'—','ok','12/18 第 1 戰'],[N,'不裝備兵法獲勝','ok','12/18 第 3 戰'],[H,'上陣蜀國卡 8 張','ok','12/19 第 5 戰（復生）']]},
+  {n:'蠱惑孫吳',d:[[E,'—','ok','12/18 第 2 戰'],[N,'不裝備兵法獲勝','ok','12/18 第 2 戰'],[H,'上陣吳國卡 8 張','low','模擬 0.9%（9/1,024），吳國卡不夠強','s178_3']]},
+  {n:'玩弄群雄',d:[[E,'—','ok','12/18'],[N,'不裝備兵法獲勝','ok','12/18 第 8 戰'],[H,'上陣群雄卡 8 張','no','實戰 8 戰全敗，模擬也沒有勝局']]},
+  {n:'神棍于吉',d:[[E,'—','ok','12/18'],[N,'上陣魏國卡 8 張','ok','12/18 第 2 戰','s180_2'],[H,'我方墓地最多 4 張','ok','12/18 第 1 戰','s180_3']]},
+  {n:'幻惑人心',d:[[E,'—','ok','12/18'],[N,'上陣蜀國卡 8 張','ok','12/18 第 1 戰','s181_2'],[H,'我方墓地最多 4 張','ok','12/18 第 1 戰','s181_3']]},
+  {n:'詛咒孫策',d:[[E,'我方孫策必須存活','ok','12/18 第 3 戰'],[N,'必須保住孫策','no','兩隊共贏 715 場只有 1 場達標；孫策太早陣亡'],[H,'條件待確認（推定要破城）','low','模擬達標 15.8%，但勝 562 場裡只有 162 場達標，贏了沒星會扣次數','s182_3']]},
+  {n:'太平青領',d:[[E,'—','ok','12/18 第 1 戰'],[N,'不裝備兵法獲勝','ok','12/18 第 1 戰'],[H,'上陣女性卡 4 張','ok','12/18 第 4 戰']]},
+  {n:'百鳥朝鳳',d:[[E,'敵方卡牌全滅','ok','開打前已亮星'],[N,'不裝備兵法獲勝','ok','12/19 第 1 戰','s184_2'],[H,'上陣魏國卡 8 張','no','模擬沒有勝局']]},
+  {n:'蓬萊槍神',d:[[E,'敵方卡牌全滅','ok','12/19 第 2 戰','s185_1'],[N,'不裝備兵法獲勝','low','模擬 5.7%，太低暫緩','s185_2'],[H,'條件未記錄','no','模擬沒有勝局']]},
+  {n:'群仙共舞',hid:1,d:[['隱藏','上陣女性卡 8 張','ok','12/22 使用者自行通關（只能過一次）']]}
+ ]},
+ {name:'一代宗師',stars:9,cur:1,note:'新章。簡單＝敵方卡牌全滅、普通＝不裝兵法、困難＝同陣營 8 張。人仙之間之後的關名要打開才看得到。',stages:[
+  {n:'槍神傳人',d:[[E,'敵方卡牌全滅','ok','12/19 第 1 戰'],[N,'不裝備兵法獲勝','ok','12/19 第 1 戰'],[H,'上陣群雄卡 8 張','ok','12/19 晚第 1 戰','s187_3']]},
+  {n:'宗師童淵',d:[[E,'敵方卡牌全滅','ok','12/19 第 1 戰'],[N,'不裝備兵法獲勝','ok','12/19 第 2 戰'],[H,'上陣吳國卡 8 張','ok','12/19 Codex 拿星','s188_3']]},
+  {n:'神秘隱士',d:[[E,'敵方卡牌全滅','ok','12/19 第 2 戰','s189_1'],[N,'不裝備兵法獲勝','ok','12/19 第 1 戰','s189_2'],[H,'上陣吳國卡 8 張','no','宗師童淵那隊吳國八張實戰 0/10，要另排吳國隊再模擬']]},
+  {n:'臥龍鳳雛',d:[[E,'敵方卡牌全滅','ok','12/21 第 4 戰（模擬 26.3%）','s190_1'],[N,'不裝備兵法獲勝','no','未模擬'],[H,'上陣群雄卡 8 張','no','未模擬']]},
+  {n:'人仙之間',cur:1,d:[[E,'未記錄','no','12/21 新開放，未模擬'],[N,'未記錄','no','未模擬'],[H,'未記錄','no','未模擬']]},
+  {n:'？',lock:1},{n:'？',lock:1},{n:'？',lock:1},{n:'？',lock:1},{n:'？',lock:1},{n:'隱藏',hid:1,lock:1}
+ ]},
+ {name:'霸王大陸',stars:30,note:'只剩一顆。其餘關卡已滿星，地圖只列沒滿的關。',stages:[
+  {n:'率兵伐吳',d:[[E,'—','ok','已拿星'],[N,'—','ok','已拿星'],[H,'上陣女性卡至少 3 張','low','模擬 9.8%（201/2,048）；輸了不扣次數。隊伍在「舊章補星」']]},
+  {n:'霸王的大陸',hid:1,d:[['隱藏','敵方卡牌全滅','ok','使用者自行通關（只能過一次）']]}
+ ]},
+ {name:'星落秋風',stars:30,note:'只剩一顆。',stages:[
+  {n:'火熄上方谷',d:[[E,'—','ok','已拿星'],[N,'—','ok','已拿星'],[H,'上陣蜀國卡 8 張','low','模擬 7.1%（145/2,048）；輸了不扣次數。隊伍在「舊章補星」']]}
+ ]},
+ {name:'南蠻動亂',stars:31,stages:[]},
+ {name:'六出祁山',stars:31,stages:[]}
+];
+const root=document.getElementById('gamemap'), tabs=root.querySelector('.gm-tabs'), map=root.querySelector('.gm-map');
+const dlg=document.getElementById('gm-dlg'), box=dlg.querySelector('.gm-box');
+const cnt=s=>s.d?s.d.filter(x=>x[2]==='ok').length:0;
+const best=s=>{if(s.lock||!s.d)return'';const t=s.d.filter(x=>x[2]!=='ok').map(x=>x[2]);if(!t.length)return'';return t.includes('go')?'go':t.includes('low')?'low':'no'};
+const TAG={go:['可打','g'],low:['暫緩','y'],no:['卡關','']};
+function draw(ci){
+  const c=CH[ci];
+  tabs.querySelectorAll('.gm-tab').forEach((b,i)=>b.classList.toggle('sel',i===ci));
+  const W=map.clientWidth||600, xs=[0.22,0.5,0.78,0.5], step=W<520?110:116;
+  const st=c.stages, H=Math.max(st.length,1)*step+(c.note?70:40);
+  map.style.height=H+'px';
+  const pts=st.map((s,i)=>[xs[i%4]*W, H-60-i*step]);
+  let html='';
+  if(c.note) html+=`<p class="gm-note">${c.note}</p>`;
+  if(!st.length) html+=`<p class="gm-note" style="text-align:center;padding-top:30px;font-size:18px;font-weight:800">★ ${c.stars} / 31　全部拿到 ★</p>`;
+  html+=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${pts.map(p=>p[0]+','+(p[1]+20)).join(' ')}" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-dasharray="3 12" stroke-linecap="round" opacity=".55"/></svg>`;
+  st.forEach((s,i)=>{
+    const k=cnt(s), tot=s.d?s.d.length:(s.hid?1:3), b=best(s);
+    const cls=['gm-node',s.hid?'hid':'',s.lock?'lock':'',(!s.lock&&k===tot)?'full':'',s.cur?'cur':''].join(' ');
+    const stars=Array.from({length:tot},(_,j)=>`<i class="${j<k?'on':''}">★</i>`).join('');
+    const tag=b?`<span class="tag ${TAG[b][1]}">${TAG[b][0]}</span>`:'';
+    html+=`<button class="${cls}" style="left:${pts[i][0]}px;top:${pts[i][1]-70}px" data-i="${i}" ${s.lock?'disabled':''}><span class="nm">${s.n}</span><div class="fr">${s.lock?'？':s.n[0]}</div><div class="gm-st">${stars}</div>${tag}</button>`;
+  });
+  map.innerHTML=html;
+  map.querySelectorAll('.gm-node:not(.lock)').forEach(el=>el.onclick=()=>open(c,st[+el.dataset.i]));
+}
+function open(c,s){
+  const CHIP={ok:['已拿星','ok'],go:['可以打','go'],low:['機率低','low'],no:['卡關','no']};
+  const rc={[E]:'e',[N]:'n',[H]:'h'};
+  box.innerHTML=`<div class="gm-top"><button class="gm-x" data-x>返回</button><div class="gm-ttl">${s.n}</div></div>
+  <div class="gm-sum">${c.name}　·　已拿 ${cnt(s)} / ${s.d.length} 星</div>`+
+  s.d.map(([lv,cd,stt,tx,id])=>`<div class="gm-row ${rc[lv]||'s'}"><div class="gm-lv">${lv}</div><div class="gm-bd"><div class="gm-cd">${cd}</div><div class="gm-tx"><span class="gm-chip ${CHIP[stt][1]}">${CHIP[stt][0]}</span>${tx}${id?`　<a href="#${id}" data-x>看出牌順序</a>`:''}</div></div></div>`).join('')+'<div style="height:6px"></div>';
+  dlg.classList.add('open');
+  box.querySelectorAll('[data-x]').forEach(e=>e.addEventListener('click',()=>dlg.classList.remove('open')));
+}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('open')});
+let cur=CH.findIndex(c=>c.cur);
+tabs.innerHTML=CH.map((c,i)=>`<button class="gm-tab ${c.stars>=31?'done':''}" role="tab" data-i="${i}"><b>${c.name}</b><span>${String(c.stars).padStart(2,'0')}/31</span></button>`).join('');
+tabs.querySelectorAll('.gm-tab').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;draw(cur)});
+draw(cur);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(cur),150)});
+})();
+</script>
+
 <h2>還沒拿星，先打哪關？</h2>
 <p class="howto">已拿星就跳過。點關名看出牌順序。右邊是兵法和模擬達標率，兵法均用 60 級。</p>
 <h3>一代宗師 · 先推新關</h3>
@@ -139,8 +287,8 @@
 </div>
 </section>
 <section id="story-search">
-<h2>舊章 · 尚缺 3 星</h2>
-<p>主線輸了不扣次數，打贏但未拿星會扣次數。霸王的大陸在 12/18 仍顯示 0/0。</p>
+<h2>舊章 · 尚缺 2 星</h2>
+<p>主線輸了不扣次數，打贏但未拿星會扣次數。霸王的大陸已由使用者通關。</p>
 <details><summary>率兵伐吳 困難 · 201/2048（9.8%） · 12/18 模擬</summary>
 <p>復生 Lv60，統率估計 163。董襲用淨化5，若使用神速版則為 192/2048。</p>
 <ol><li>文鴛 5★70 推拿5</li><li>孫堅 5★70 豪氣</li><li>貂蟬 5★70 神速</li><li>董襲 5★60 淨化5</li><li>呂布 1★70 幻化!</li><li>鞠義 5★70 還魂</li><li>甄姬 5★70 悟法!</li><li>王悅 4★70 豪氣</li></ol></details>
