@@ -101,7 +101,7 @@ const CH=[
   {n:'玩弄群雄',d:[[E,'—','ok','12/18'],[N,'不裝備兵法獲勝','ok','12/18 第 8 戰'],[H,'上陣群雄卡 8 張','no','實戰 8 戰全敗，模擬也沒有勝局']]},
   {n:'神棍于吉',d:[[E,'—','ok','12/18'],[N,'上陣魏國卡 8 張','ok','12/18 第 2 戰','s180_2'],[H,'我方墓地最多 4 張','ok','12/18 第 1 戰','s180_3']]},
   {n:'幻惑人心',d:[[E,'—','ok','12/18'],[N,'上陣蜀國卡 8 張','ok','12/18 第 1 戰','s181_2'],[H,'我方墓地最多 4 張','ok','12/18 第 1 戰','s181_3']]},
-  {n:'詛咒孫策',d:[[E,'我方孫策必須存活','ok','12/18 第 3 戰'],[N,'我方孫策必須存活','low','重找隊伍中：還魂隊配破魔初篩約 14%（18/128），未複驗'],[H,'攻破對方城池','low','未解鎖，要先拿普通那顆。模擬 65.4%','s182_3']]},
+  {n:'詛咒孫策',d:[[E,'我方孫策必須存活','ok','12/18 第 3 戰'],[N,'我方孫策必須存活','go','模擬 28.7%；贏了但孫策陣亡會扣 1 次','s182_2'],[H,'攻破對方城池','low','未解鎖，要先拿普通那顆。模擬 65.4%','s182_3']]},
   {n:'太平青領',d:[[E,'—','ok','12/18 第 1 戰'],[N,'不裝備兵法獲勝','ok','12/18 第 1 戰'],[H,'上陣女性卡 4 張','ok','12/18 第 4 戰']]},
   {n:'百鳥朝鳳',d:[[E,'敵方卡牌全滅','ok','開打前已亮星'],[N,'不裝備兵法獲勝','ok','12/19 第 1 戰','s184_2'],[H,'上陣魏國卡 8 張','no','模擬沒有勝局']]},
   {n:'蓬萊槍神',d:[[E,'敵方卡牌全滅','ok','12/19 第 2 戰','s185_1'],[N,'不裝備兵法獲勝','ok','12/22 已亮星（不是本工作階段打的；模擬 62.3%）','s185_2'],[H,'上陣蜀國卡 8 張','no','模擬沒有勝局']]},
@@ -191,6 +191,23 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(cu
 <li><strong>華佗</strong><span>5★70</span><b>冥陣</b></li>
 </ol>
 <p class="metric">12/22 新種子複驗：拿星 2,551/4,096（62.3%）。模擬用 10/31 設定檔，12/17 技能調整未核對。</p>
+</details>
+<details class="stage" id="s182_2">
+<summary><span>詛咒孫策 · 普通<em>可打，會扣次數 · 統率 160</em></span><b>破魔<em>28.7%</em></b></summary>
+<div class="prep"><b>兵法</b><div>破魔 Lv60，第 3 回合起自動施放，統率 160</div></div>
+<p>條件：我方孫策必須存活。贏了但孫策陣亡會扣 1 次。</p>
+<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
+<ol class="deck">
+<li><strong>左慈</strong><span>4★70</span><b>幻化!</b></li>
+<li><strong>王桃</strong><span>4★70</span><b>神速</b></li>
+<li><strong>諸葛恪</strong><span>5★70</span><b>鬥魂!</b></li>
+<li><strong>甄姬</strong><span>5★70</span><b>悟法!</b></li>
+<li><strong>賈詡</strong><span>5★60</span><b>神速</b></li>
+<li><strong>文鴦</strong><span>5★70</span><b>七殺!</b></li>
+<li><strong>張星彩</strong><span>4★60</span><b>還魂</b></li>
+<li><strong>高順</strong><span>5★60</span><b>還魂</b></li>
+</ol>
+<p class="metric">12/22 新種子複驗：拿星 587/2,048（28.7%），共勝 1,321 場。勝場約 44% 拿星，一天 5 次約 95% 能拿到。</p>
 </details>
 <details class="stage" id="s182_3">
 <summary><span>詛咒孫策 · 困難<em>未解鎖，先拿普通 · 統率 161</em></span><b>鼓舞<em>65.4%</em></b></summary>
@@ -330,7 +347,6 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(cu
 <p><a href="https://github.com/z12399/sanguo-you-ruhe/tree/main/evidence/story-187-20261219">看實戰星數與全滅比較</a></p>
 <h3>先別花次數</h3>
 <ul class="pause-list">
-<li><b>詛咒孫策普通</b>　必須保住孫策。舊隊共贏 715 場只有 1 場達標；正在用「還魂＋破魔」重找隊伍。</li>
 <li><b>玩弄群雄困難</b>　實戰 8 戰全敗。12/22 重新搜尋仍只有約 0.4%。百鳥朝鳳、蓬萊槍神的困難也還沒模擬出勝局。</li>
 </ul>
 <details id="reserve"><summary>備用隊伍 · 先確認能選關或有剩餘體力</summary>
