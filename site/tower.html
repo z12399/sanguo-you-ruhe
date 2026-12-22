@@ -19,8 +19,8 @@
 <section id="story">
 <div class="banner">
   <div class="eyebrow">主線　·　上次回報</div>
-  <h1>一代宗師 <small>9 / 31 ★</small></h1>
-  <div class="stamp">12/22 · 仙人入世 23 / 31 ★（群仙共舞使用者通關）　霸王大陸 30 / 31 ★（霸王的大陸使用者通關）　人仙之間已開（未模擬）</div>
+  <h1>一代宗師 <small>11 / 31 ★</small></h1>
+  <div class="stamp">12/22 · 仙人入世 23 / 31 ★（群仙共舞使用者通關）　霸王大陸 30 / 31 ★（霸王的大陸使用者通關）　人仙之間簡單、普通已拿星　水鏡先生已開</div>
 </div>
 <h2>章節地圖</h2>
 <style>
@@ -101,26 +101,27 @@ const CH=[
   {n:'玩弄群雄',d:[[E,'—','ok','12/18'],[N,'不裝備兵法獲勝','ok','12/18 第 8 戰'],[H,'上陣群雄卡 8 張','no','實戰 8 戰全敗，模擬也沒有勝局']]},
   {n:'神棍于吉',d:[[E,'—','ok','12/18'],[N,'上陣魏國卡 8 張','ok','12/18 第 2 戰','s180_2'],[H,'我方墓地最多 4 張','ok','12/18 第 1 戰','s180_3']]},
   {n:'幻惑人心',d:[[E,'—','ok','12/18'],[N,'上陣蜀國卡 8 張','ok','12/18 第 1 戰','s181_2'],[H,'我方墓地最多 4 張','ok','12/18 第 1 戰','s181_3']]},
-  {n:'詛咒孫策',d:[[E,'我方孫策必須存活','ok','12/18 第 3 戰'],[N,'必須保住孫策','no','兩隊共贏 715 場只有 1 場達標；孫策太早陣亡'],[H,'條件待確認（推定要破城）','low','模擬達標 15.8%，但勝 562 場裡只有 162 場達標，贏了沒星會扣次數','s182_3']]},
+  {n:'詛咒孫策',d:[[E,'我方孫策必須存活','ok','12/18 第 3 戰'],[N,'必須保住孫策','no','兩隊共贏 715 場只有 1 場達標；孫策太早陣亡'],[H,'攻破對方城池','go','模擬 65.4%（換鼓舞隊）；贏了沒破城會扣 1 次','s182_3']]},
   {n:'太平青領',d:[[E,'—','ok','12/18 第 1 戰'],[N,'不裝備兵法獲勝','ok','12/18 第 1 戰'],[H,'上陣女性卡 4 張','ok','12/18 第 4 戰']]},
   {n:'百鳥朝鳳',d:[[E,'敵方卡牌全滅','ok','開打前已亮星'],[N,'不裝備兵法獲勝','ok','12/19 第 1 戰','s184_2'],[H,'上陣魏國卡 8 張','no','模擬沒有勝局']]},
-  {n:'蓬萊槍神',d:[[E,'敵方卡牌全滅','ok','12/19 第 2 戰','s185_1'],[N,'不裝備兵法獲勝','low','模擬 5.7%，太低暫緩','s185_2'],[H,'條件未記錄','no','模擬沒有勝局']]},
+  {n:'蓬萊槍神',d:[[E,'敵方卡牌全滅','ok','12/19 第 2 戰','s185_1'],[N,'不裝備兵法獲勝','go','模擬 62.3%（重排後），平均不到 2 場','s185_2'],[H,'上陣蜀國卡 8 張','no','模擬沒有勝局']]},
   {n:'群仙共舞',hid:1,d:[['隱藏','上陣女性卡 8 張','ok','12/22 使用者自行通關（只能過一次）']]}
  ]},
- {name:'一代宗師',stars:9,cur:1,note:'新章。簡單＝敵方卡牌全滅、普通＝不裝兵法、困難＝同陣營 8 張。人仙之間之後的關名要打開才看得到。',stages:[
+ {name:'一代宗師',stars:11,cur:1,note:'簡單＝敵方卡牌全滅、普通＝不裝兵法、困難＝同陣營 8 張。水鏡先生卡住後面各關。',stages:[
   {n:'槍神傳人',d:[[E,'敵方卡牌全滅','ok','12/19 第 1 戰'],[N,'不裝備兵法獲勝','ok','12/19 第 1 戰'],[H,'上陣群雄卡 8 張','ok','12/19 晚第 1 戰','s187_3']]},
   {n:'宗師童淵',d:[[E,'敵方卡牌全滅','ok','12/19 第 1 戰'],[N,'不裝備兵法獲勝','ok','12/19 第 2 戰'],[H,'上陣吳國卡 8 張','ok','12/19 Codex 拿星','s188_3']]},
-  {n:'神秘隱士',d:[[E,'敵方卡牌全滅','ok','12/19 第 2 戰','s189_1'],[N,'不裝備兵法獲勝','ok','12/19 第 1 戰','s189_2'],[H,'上陣吳國卡 8 張','no','宗師童淵那隊吳國八張實戰 0/10，要另排吳國隊再模擬']]},
-  {n:'臥龍鳳雛',d:[[E,'敵方卡牌全滅','ok','12/21 第 4 戰（模擬 26.3%）','s190_1'],[N,'不裝備兵法獲勝','no','未模擬'],[H,'上陣群雄卡 8 張','no','未模擬']]},
-  {n:'人仙之間',cur:1,d:[[E,'未記錄','no','12/21 新開放，未模擬'],[N,'未記錄','no','未模擬'],[H,'未記錄','no','未模擬']]},
-  {n:'？',lock:1},{n:'？',lock:1},{n:'？',lock:1},{n:'？',lock:1},{n:'？',lock:1},{n:'隱藏',hid:1,lock:1}
+  {n:'神秘隱士',d:[[E,'敵方卡牌全滅','ok','12/19 第 2 戰','s189_1'],[N,'不裝備兵法獲勝','ok','12/19 第 1 戰','s189_2'],[H,'上陣吳國卡 8 張','no','重排後模擬只有 1.0%（43/4,096），先不打']]},
+  {n:'臥龍鳳雛',d:[[E,'敵方卡牌全滅','ok','12/21 第 4 戰（模擬 26.3%）','s190_1'],[N,'不裝備兵法獲勝','low','模擬 11.5%，平均約 9 場；輸了不扣次數','s190_2'],[H,'上陣群雄卡 8 張','no','模擬沒有勝局，約第 8 回合就輸']]},
+  {n:'人仙之間',d:[[E,'敵方卡牌全滅','ok','12/22 第 1 戰（模擬 63.5%）','s191_1'],[N,'不裝備兵法獲勝','ok','12/22 第 1 戰（模擬 33.0%）','s191_2'],[H,'上陣魏國卡 8 張','no','模擬約 0.4%，約第 9 回合就輸']]},
+  {n:'水鏡先生',cur:1,d:[[E,'敵方卡牌全滅','no','模擬約 0.8%；對方開場就有司馬徽在場，約第 8 回合破我方城牆'],[N,'不裝備兵法獲勝','no','要先過簡單'],[H,'上陣蜀國卡 8 張','no','要先過普通']]},
+  {n:'太平要術',lock:1},{n:'普救世人',lock:1},{n:'呼風喚雨',lock:1},{n:'南華真人',lock:1},{n:'代天宣化',hid:1,lock:1}
  ]},
  {name:'霸王大陸',stars:30,note:'只剩一顆。其餘關卡已滿星，地圖只列沒滿的關。',stages:[
-  {n:'率兵伐吳',d:[[E,'—','ok','已拿星'],[N,'—','ok','已拿星'],[H,'上陣女性卡至少 3 張','low','模擬 9.8%（201/2,048）；輸了不扣次數。隊伍在「舊章補星」']]},
+  {n:'率兵伐吳',d:[[E,'—','ok','已拿星'],[N,'—','ok','已拿星'],[H,'上陣女性卡至少 3 張','low','模擬 14.3%，平均約 7 場；輸了不扣次數','s173_3']]},
   {n:'霸王的大陸',hid:1,d:[['隱藏','敵方卡牌全滅','ok','使用者自行通關（只能過一次）']]}
  ]},
  {name:'星落秋風',stars:30,note:'只剩一顆。',stages:[
-  {n:'火熄上方谷',d:[[E,'—','ok','已拿星'],[N,'—','ok','已拿星'],[H,'上陣蜀國卡 8 張','low','模擬 7.1%（145/2,048）；輸了不扣次數。隊伍在「舊章補星」']]}
+  {n:'火熄上方谷',d:[[E,'—','ok','已拿星'],[N,'—','ok','已拿星'],[H,'上陣蜀國卡 8 張','low','模擬 23.3%，平均約 4 場；輸了不扣次數','s154_3']]}
  ]},
  {name:'南蠻動亂',stars:31,stages:[]},
  {name:'六出祁山',stars:31,stages:[]}
@@ -172,7 +173,128 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(cu
 
 <h2>還沒拿星，先打哪關？</h2>
 <p class="howto">已拿星就跳過。點關名看出牌順序。右邊是兵法和模擬達標率，兵法均用 60 級。</p>
-<h3>一代宗師 · 先推新關</h3>
+<h3>照順序打</h3>
+<p>輸了不扣次數和體力，所以拿星率低的也能一直試。</p>
+<details class="stage" id="s185_2">
+<summary><span>蓬萊槍神 · 普通<em>可打 · 統率 166</em></span><b>卸下兵法<em>62.3%</em></b></summary>
+<div class="prep"><b>兵法</b><div>卸下兵法，統率 166</div></div>
+<p>條件：不裝兵法獲勝</p>
+<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
+<ol class="deck">
+<li><strong>童淵</strong><span>5★80</span><b>貪狼!</b></li>
+<li><strong>呂布</strong><span>1★70</span><b>幻化!</b></li>
+<li><strong>龐德</strong><span>1★80</span><b>幻化!</b></li>
+<li><strong>左慈</strong><span>4★70</span><b>幻化!</b></li>
+<li><strong>辛憲英</strong><span>3★70</span><b>自愈5</b></li>
+<li><strong>王桃</strong><span>4★70</span><b>神速</b></li>
+<li><strong>曹仁</strong><span>5★60</span><b>冥陣</b></li>
+<li><strong>華佗</strong><span>5★70</span><b>冥陣</b></li>
+</ol>
+<p class="metric">12/22 新種子複驗：拿星 2,551/4,096（62.3%）。模擬用 10/31 設定檔，12/17 技能調整未核對。</p>
+</details>
+<details class="stage" id="s182_3">
+<summary><span>詛咒孫策 · 困難<em>可打 · 統率 161</em></span><b>鼓舞<em>65.4%</em></b></summary>
+<div class="prep"><b>兵法</b><div>鼓舞 Lv60，第 3 回合起自動施放，統率 161</div></div>
+<p>條件：攻破對方城池（設定檔，畫面未核對）；贏了沒破城會扣 1 次</p>
+<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
+<ol class="deck">
+<li><strong>左慈</strong><span>4★70</span><b>幻化!</b></li>
+<li><strong>王桃</strong><span>4★70</span><b>神速</b></li>
+<li><strong>辛憲英</strong><span>3★70</span><b>自愈5</b></li>
+<li><strong>甄姬</strong><span>5★70</span><b>悟法!</b></li>
+<li><strong>于吉</strong><span>5★70</span><b>豪氣</b></li>
+<li><strong>文鴦</strong><span>5★70</span><b>七殺!</b></li>
+<li><strong>張星彩</strong><span>4★60</span><b>還魂</b></li>
+<li><strong>高順</strong><span>5★60</span><b>還魂</b></li>
+</ol>
+<p class="metric">12/22 新種子複驗：拿星 2,677/4,096（65.4%），共勝 3,359 場。模擬用 10/31 設定檔，12/17 技能調整未核對。</p>
+</details>
+<details class="stage" id="s154_3">
+<summary><span>火熄上方谷 · 困難<em>可多試 · 統率 166</em></span><b>復生<em>23.3%</em></b></summary>
+<div class="prep"><b>兵法</b><div>復生 Lv60，第 3 回合起自動施放，統率 166</div></div>
+<p>條件：上陣蜀國卡 8 張</p>
+<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
+<ol class="deck">
+<li><strong>徐庶</strong><span>5★70</span><b>神速</b></li>
+<li><strong>法正</strong><span>4★70</span><b>藍瞳!</b></li>
+<li><strong>黃忠</strong><span>5★60</span><b>斬殺5</b></li>
+<li><strong>姜維</strong><span>5★60</span><b>神速</b></li>
+<li><strong>廖化</strong><span>5★60</span><b>冥陣</b></li>
+<li><strong>嚴顏</strong><span>5★60</span><b>自愈5</b></li>
+<li><strong>諸葛亮</strong><span>5★60</span><b>刃甲5</b></li>
+<li><strong>張星彩</strong><span>4★60</span><b>還魂</b></li>
+</ol>
+<p class="metric">12/22 新種子複驗：拿星 954/4,096（23.3%）。模擬用 10/31 設定檔，12/17 技能調整未核對。</p>
+</details>
+<details class="stage" id="s173_3">
+<summary><span>率兵伐吳 · 困難<em>可多試 · 統率 165</em></span><b>鼓舞<em>14.3%</em></b></summary>
+<div class="prep"><b>兵法</b><div>鼓舞 Lv60，第 3 回合起自動施放，統率 165</div></div>
+<p>條件：上陣女性卡至少 3 張</p>
+<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
+<ol class="deck">
+<li><strong>文鴛</strong><span>5★70</span><b>推拿5</b></li>
+<li><strong>董襲</strong><span>5★60</span><b>神速</b></li>
+<li><strong>孫堅</strong><span>5★70</span><b>豪氣</b></li>
+<li><strong>李儒</strong><span>5★70</span><b>修葺5</b></li>
+<li><strong>周瑜</strong><span>5★60</span><b>豪氣</b></li>
+<li><strong>曹仁</strong><span>5★60</span><b>冥陣</b></li>
+<li><strong>甄姬</strong><span>5★70</span><b>悟法!</b></li>
+<li><strong>王悅</strong><span>4★70</span><b>豪氣</b></li>
+</ol>
+<p class="metric">12/22 新種子複驗：拿星 587/4,096（14.3%）。模擬用 10/31 設定檔，12/17 技能調整未核對。</p>
+</details>
+<details class="stage" id="s190_2">
+<summary><span>臥龍鳳雛 · 普通<em>可多試 · 統率 166</em></span><b>卸下兵法<em>11.5%</em></b></summary>
+<div class="prep"><b>兵法</b><div>卸下兵法，統率 166</div></div>
+<p>條件：不裝兵法獲勝</p>
+<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
+<ol class="deck">
+<li><strong>于吉</strong><span>3★1</span><b>重生5</b></li>
+<li><strong>童淵</strong><span>5★80</span><b>貪狼!</b></li>
+<li><strong>鞠義</strong><span>5★70</span><b>還魂</b></li>
+<li><strong>陳武</strong><span>4★70</span><b>神速</b></li>
+<li><strong>董襲</strong><span>5★60</span><b>神速</b></li>
+<li><strong>徐庶</strong><span>5★70</span><b>神速</b></li>
+<li><strong>華佗</strong><span>5★70</span><b>冥陣</b></li>
+<li><strong>左慈</strong><span>4★70</span><b>幻化!</b></li>
+</ol>
+<p class="metric">12/22 新種子複驗：拿星 472/4,096（11.5%）。模擬用 10/31 設定檔，12/17 技能調整未核對。</p>
+</details>
+<h3>一代宗師 · 已拿星</h3>
+<details class="stage" id="s191_2">
+<summary><span>✅ 人仙之間 · 普通<em>已拿星 · 統率 166</em></span><b>卸下兵法<em>33.0%</em></b></summary>
+<div class="prep"><b>兵法</b><div>卸下兵法，統率 166</div></div>
+<p>條件：不裝兵法獲勝</p>
+<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
+<ol class="deck">
+<li><strong>童淵</strong><span>5★80</span><b>貪狼!</b></li>
+<li><strong>龐德</strong><span>1★80</span><b>幻化!</b></li>
+<li><strong>甄姬</strong><span>5★70</span><b>悟法!</b></li>
+<li><strong>太史慈</strong><span>5★60</span><b>冥陣</b></li>
+<li><strong>鮑三娘</strong><span>4★70</span><b>緩速</b></li>
+<li><strong>左慈</strong><span>4★70</span><b>幻化!</b></li>
+<li><strong>徐庶</strong><span>5★70</span><b>神速</b></li>
+<li><strong>于吉</strong><span>3★1</span><b>重生5</b></li>
+</ol>
+<p class="metric">12/22 新種子複驗：拿星 1,353/4,096（33.0%）。模擬用 10/31 設定檔，12/17 技能調整未核對。</p>
+</details>
+<details class="stage" id="s191_1">
+<summary><span>✅ 人仙之間 · 簡單<em>已拿星 · 統率 159</em></span><b>復生<em>63.5%</em></b></summary>
+<div class="prep"><b>兵法</b><div>復生 Lv60，第 3 回合起自動施放，統率 159</div></div>
+<p>條件：敵方卡牌全滅</p>
+<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
+<ol class="deck">
+<li><strong>童淵</strong><span>5★80</span><b>貪狼!</b></li>
+<li><strong>龐德</strong><span>1★80</span><b>幻化!</b></li>
+<li><strong>甄姬</strong><span>5★70</span><b>悟法!</b></li>
+<li><strong>徐庶</strong><span>5★70</span><b>神速</b></li>
+<li><strong>鮑三娘</strong><span>4★70</span><b>緩速</b></li>
+<li><strong>左慈</strong><span>4★70</span><b>幻化!</b></li>
+<li><strong>陳武</strong><span>4★70</span><b>神速</b></li>
+<li><strong>郭嘉</strong><span>5★60</span><b>花魂</b></li>
+</ol>
+<p class="metric">12/22 新種子複驗：拿星 2,602/4,096（63.5%），共勝 2,608 場。模擬用 10/31 設定檔，12/17 技能調整未核對。</p>
+</details>
 <details class="stage" id="s190_1">
 <summary><span>✅ 臥龍鳳雛 · 簡單<em>已拿星（12/21 第 4 戰全滅，統率 165）</em></span><b>復生<em>26.3%</em></b></summary>
 <div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
@@ -191,44 +313,10 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(cu
 <p><a href="https://github.com/z12399/sanguo-you-ruhe/tree/main/evidence/story-187-20261219">看實戰星數與全滅比較</a></p>
 <h3>先別花次數</h3>
 <ul class="pause-list">
-<li><b>蓬萊槍神普通</b>　舊隊 5.7%，新隊 28/768（3.6%）。先保留體力。</li>
 <li><b>詛咒孫策普通</b>　必須保住孫策。兩隊共贏 715 場，只有 1 場達標。</li>
-<li><b>玩弄群雄困難</b>　實戰 8 戰全敗。百鳥朝鳳、蓬萊槍神的困難也還沒模擬出勝局。</li>
+<li><b>玩弄群雄困難</b>　實戰 8 戰全敗。12/22 重新搜尋仍只有約 0.4%。百鳥朝鳳、蓬萊槍神的困難也還沒模擬出勝局。</li>
 </ul>
 <details id="reserve"><summary>備用隊伍 · 先確認能選關或有剩餘體力</summary>
-<details class="stage" id="s182_3">
-<summary><span>詛咒孫策 · 困難<em>已解鎖且畫面要求破城才試</em></span><b>復生<em>15.8%</em></b></summary>
-<div class="prep"><b>兵法</b><div>復生 Lv60，統率估計 165</div></div>
-<p>已解鎖且畫面要求破城才試</p>
-<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
-<ol class="deck">
-<li><strong>左慈</strong><span>4★70</span><b>幻化!</b></li>
-<li><strong>龐德</strong><span>1★80</span><b>幻化!</b></li>
-<li><strong>童淵</strong><span>5★80</span><b>貪狼!</b></li>
-<li><strong>甄姬</strong><span>5★70</span><b>悟法!</b></li>
-<li><strong>高順</strong><span>5★60</span><b>還魂</b></li>
-<li><strong>于吉</strong><span>5★70</span><b>豪氣</b></li>
-<li><strong>鞠義</strong><span>5★70</span><b>還魂</b></li>
-<li><strong>張星彩</strong><span>4★60</span><b>還魂</b></li>
-</ol>
-<p class="metric">模擬拿星 162/1,024（15.8%） · 共勝 562 場</p>
-</details>
-<details class="stage" id="s185_2">
-<summary><span>蓬萊槍神 · 普通<em>不裝兵法，暫緩</em></span><b>卸下兵法<em>5.7%</em></b></summary>
-<div class="prep"><b>兵法</b><div>卸下兵法，統率估計 148</div></div>
-<p>不裝兵法，暫緩</p>
-<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
-<ol class="deck">
-<li><strong>童淵</strong><span>5★80</span><b>貪狼!</b></li>
-<li><strong>呂布</strong><span>1★70</span><b>幻化!</b></li>
-<li><strong>龐德</strong><span>1★80</span><b>幻化!</b></li>
-<li><strong>貂蟬</strong><span>5★70</span><b>神速</b></li>
-<li><strong>左慈</strong><span>4★70</span><b>幻化!</b></li>
-<li><strong>徐庶</strong><span>5★70</span><b>神速</b></li>
-<li><strong>華佗</strong><span>5★70</span><b>冥陣</b></li>
-</ol>
-<p class="metric">模擬拿星 58/1,024（5.7%） · 共勝 58 場</p>
-</details>
 <details class="stage" id="s176_3">
 <summary><span>宴戲曹操 · 困難<em>魏國 8 張 · 拿星率低</em></span><b>淨化<em>1.4%</em></b></summary>
 <div class="prep"><b>兵法</b><div>淨化 Lv60，統率估計 148</div></div>
@@ -288,13 +376,7 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(cu
 </section>
 <section id="story-search">
 <h2>舊章 · 尚缺 2 星</h2>
-<p>主線輸了不扣次數，打贏但未拿星會扣次數。霸王的大陸已由使用者通關。</p>
-<details><summary>率兵伐吳 困難 · 201/2048（9.8%） · 12/18 模擬</summary>
-<p>復生 Lv60，統率估計 163。董襲用淨化5，若使用神速版則為 192/2048。</p>
-<ol><li>文鴛 5★70 推拿5</li><li>孫堅 5★70 豪氣</li><li>貂蟬 5★70 神速</li><li>董襲 5★60 淨化5</li><li>呂布 1★70 幻化!</li><li>鞠義 5★70 還魂</li><li>甄姬 5★70 悟法!</li><li>王悅 4★70 豪氣</li></ol></details>
-<details><summary>火熄上方谷 困難 · 145/2048（7.1%） · 12/18 模擬</summary>
-<p>復生 Lv60，統率估計 164。廖化用 60 級冥陣。</p>
-<ol><li>徐庶 5★70 神速</li><li>龐統 5★60 還魂</li><li>法正 4★70 藍瞳!</li><li>黃忠 5★60 斬殺5</li><li>姜維 5★60 神速</li><li>廖化 5★60 冥陣</li><li>劉備 5★60 推拿5</li><li>劉禪 3★60 刃甲5</li></ol></details>
+<p>新隊見上方「<a href="#s154_3">火熄上方谷困難</a>」「<a href="#s173_3">率兵伐吳困難</a>」。霸王的大陸已由使用者通關。</p>
 <details><summary>霸王的大陸 簡單 · 439/512（85.7%） · 預排</summary>
 <p>勝利 · 統率估計 125 · 淨化 Lv60。採用隊勝 439 場，達標 439 場。新隊與參考隊分別達標 439、5 場。</p>
 <ol><li>童淵 5★Lv80 貪狼!</li><li>龐德 1★Lv80 幻化!</li><li>左慈 3★Lv70 幻化!</li><li>甄姬 5★Lv70 悟法!</li><li>趙雲 5★Lv60 推拿5</li><li>華佗 5★Lv70 冥陣</li></ol></details>
@@ -488,8 +570,7 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(cu
 </details>
 </details>
 <details><summary>章節進度與待核對星數</summary>
-    <p>12/18–19 遊戲畫面：南蠻動亂 31/31、六出祁山 31/31、星落秋風 30/31、霸王大陸 29/31、仙人入世 22/31（12/19 百鳥朝鳳普通、蓬萊槍神簡單、神遊四方困難拿星；隱藏關群仙共舞與一代宗師章節已出現）。</p>
-    <p><strong>還沒拿的星（12/18）</strong>　霸王大陸：率兵伐吳困難（女性至少 3 張，新隊模擬 9.8%，12/18 次數已用完）、隱藏關霸王的大陸（12/18 仍 0/0）。星落秋風：火熄上方谷困難（新隊模擬 7.1%）。主線輸了不扣次數，但打贏未達條件會扣。</p>
+    <p>12/22 遊戲畫面與使用者回報：南蠻動亂 31/31、六出祁山 31/31、星落秋風 30/31、霸王大陸 30/31、仙人入世 23/31、一代宗師 11/31。</p>
     <p>第 79 關起改用攻略回放的打法：低等級于吉＋復生兵法。</p>
 </details>
     <details><summary>已拿星 · 仙人入世簡單後兩關、普通與困難</summary>
