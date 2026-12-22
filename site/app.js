@@ -171,7 +171,7 @@ function renderTarget(id) {
 
   const s = l.strategy || {};
   const stTag = s.tested === true ? "" : s.tested ? `<span class="badge warn">推定</span>` : `<span class="badge">未測</span>`;
-  const strat = s.name ? `${esc(s.name)} ${esc(s.level)}・${esc(s.start_turn)}起・${esc(s.interval)} ${stTag}` : "未知";
+  const strat = s.name ? `${esc(s.name)} ${esc(s.level)}・${esc(s.start_turn)}${/起/.test(s.start_turn) ? "" : "起"}・${esc(s.interval)} ${stTag}` : "未知";
 
   // 理由：每張卡一段，銘文用途與效果附在下面
   const reasons = sorted.map((c) => {
