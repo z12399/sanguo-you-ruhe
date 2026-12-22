@@ -11,13 +11,16 @@
 
 | 檔案 | 內容 |
 |---|---|
-| `final-y-wu-g15.json`、`final-yw4-g15.json` | 第 1～5 關建議隊，復生第 3、第 4 回合起 |
-| `final-yw-stress.json`、`final-yw-alt.json` | 同一隊的壓力測試、換卡比較 |
+| `final-y-wu-g15.json`、`final-yw4-g15.json` | 第 1～5 關陳武版（原主推，現為備案），復生第 3、第 4 回合起 |
+| `final-yw-stress.json`、`final-yw-alt.json` | 同一隊的壓力測試、換卡比較；其中「敵 90 級、120 級」無效，這五關敵卡升級不加數值 |
 | `final-now-g15.json`、`final-tue-g15.json` | 現用隊、週二早場隊 |
 | `final-y-g15.json`、`x-a4.json` | 第 2 張用張郃的前一版、張郃版的起始回合 |
 | `final-g6w.json` | 第 6 關五隊複驗（主推、備案、對照） |
 | `final-g6w-sense.json`、`-alt`、`-up`、`-x` | 第 6 關敏感度、換卡與兵法、升級、陳武與王越星級 |
 | `final-g6w-ref.json`、`final-g6-cross.json` | 第 6 關隊打前五關、前五關隊打第 6 關 |
+| `recheck-and-sweep.json` | 獨立重跑（全新種子）；第 6 關主推隊逐格換全部持卡的補掃 |
+| `small-change-team.json` | 第 1～5 關主推「現用隊小改版」：兩種起始回合、換卡、壓力測試、對照隊；第 6 關敵方攻擊放大 |
+| `trace-small-change-win.txt`、`trace-now-early-loss.txt` | 小改版五關獲勝場次；現用隊第 3 關提早輸三場、第 5 關失敗三場（含一場獲勝） |
 | `trace-now-fail.txt` | 現用隊失敗場次逐回合 |
 | `trace-g1-g5-win.txt`、`trace-g6.txt` | 建議隊獲勝場次；第 6 關一勝、一場開場被滅、兩場時間到 |
 
