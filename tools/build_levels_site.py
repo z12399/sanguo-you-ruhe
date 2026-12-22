@@ -15,7 +15,12 @@ ROOT = Path(__file__).resolve().parents[1]
 RT = ROOT / 'evidence/client-resources/runtime-cache-google-20261031/assets/config'
 PKG = ROOT / 'evidence/client-resources/game-google-0.43.3/assets/config'
 cc = opencc.OpenCC('s2t')
-T = cc.convert
+
+
+def T(text):
+    """簡轉繁；「曹冲」的正體是曹沖，opencc 會轉成曹衝。"""
+    return cc.convert(text).replace('曹衝', '曹沖')
+
 
 CARD = {int(e.get('ID')): T(e.get('Name')) for e in ET.parse(RT / 'CardBaseInfo.xml').getroot().iter('Card')}
 SKILL = {}
