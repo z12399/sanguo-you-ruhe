@@ -95,7 +95,7 @@
 const E='簡單',N='普通',H='困難';
 const CH=[
  {name:'仙人入世',stars:23,note:'簡單全拿；普通缺 2、困難缺 6。困難多為「同陣營 8 張」，模擬都很低。',stages:[
-  {n:'宴戲曹操',d:[[E,'—','ok','12/18 第 1 戰'],[N,'不裝備兵法獲勝','ok','12/18 第 2 戰'],[H,'上陣魏國卡 8 張','low','模擬 1.4%（14/1,024），太低先不打','s176_3']]},
+  {n:'宴戲曹操',d:[[E,'—','ok','12/18 第 1 戰'],[N,'不裝備兵法獲勝','ok','12/18 第 2 戰'],[H,'上陣魏國卡 8 張','low','模擬 13.8%，平均約 7 場；輸了不扣次數','s176_3']]},
   {n:'神遊四方',d:[[E,'—','ok','12/18 第 1 戰'],[N,'不裝備兵法獲勝','ok','12/18 第 3 戰'],[H,'上陣蜀國卡 8 張','ok','12/19 第 5 戰（復生）']]},
   {n:'蠱惑孫吳',d:[[E,'—','ok','12/18 第 2 戰'],[N,'不裝備兵法獲勝','ok','12/18 第 2 戰'],[H,'上陣吳國卡 8 張','low','模擬 0.9%（9/1,024），吳國卡不夠強','s178_3']]},
   {n:'玩弄群雄',d:[[E,'—','ok','12/18'],[N,'不裝備兵法獲勝','ok','12/18 第 8 戰'],[H,'上陣群雄卡 8 張','no','實戰 8 戰全敗，模擬也沒有勝局']]},
@@ -117,7 +117,7 @@ const CH=[
   {n:'太平要術',lock:1},{n:'普救世人',lock:1},{n:'呼風喚雨',lock:1},{n:'南華真人',lock:1},{n:'代天宣化',hid:1,lock:1}
  ]},
  {name:'霸王大陸',stars:30,note:'只剩一顆。其餘關卡已滿星，地圖只列沒滿的關。',stages:[
-  {n:'率兵伐吳',d:[[E,'—','ok','已拿星'],[N,'—','ok','已拿星'],[H,'上陣女性卡至少 3 張','low','模擬 14.3%，平均約 7 場；輸了不扣次數','s173_3']]},
+  {n:'率兵伐吳',d:[[E,'—','ok','已拿星'],[N,'—','ok','已拿星'],[H,'上陣女性卡至少 3 張','low','模擬 18.5%，平均約 5 場；輸了不扣次數','s173_3']]},
   {n:'霸王的大陸',hid:1,d:[['隱藏','敵方卡牌全滅','ok','使用者自行通關（只能過一次）']]}
  ]},
  {name:'星落秋風',stars:30,note:'只剩一顆。',stages:[
@@ -227,21 +227,38 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(cu
 <p class="metric">12/22 新種子複驗：拿星 954/4,096（23.3%）。模擬用 10/31 設定檔，12/17 技能調整未核對。</p>
 </details>
 <details class="stage" id="s173_3">
-<summary><span>率兵伐吳 · 困難<em>可多試 · 統率 165</em></span><b>鼓舞<em>14.3%</em></b></summary>
-<div class="prep"><b>兵法</b><div>鼓舞 Lv60，第 3 回合起自動施放，統率 165</div></div>
+<summary><span>率兵伐吳 · 困難<em>可多試 · 統率 166</em></span><b>鼓舞<em>18.5%</em></b></summary>
+<div class="prep"><b>兵法</b><div>鼓舞 Lv60，第 5 回合起自動施放，統率 166</div></div>
 <p>條件：上陣女性卡至少 3 張</p>
 <div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
 <ol class="deck">
-<li><strong>文鴛</strong><span>5★70</span><b>推拿5</b></li>
+<li><strong>小喬</strong><span>5★70</span><b>神速</b></li>
 <li><strong>董襲</strong><span>5★60</span><b>神速</b></li>
 <li><strong>孫堅</strong><span>5★70</span><b>豪氣</b></li>
 <li><strong>李儒</strong><span>5★70</span><b>修葺5</b></li>
 <li><strong>周瑜</strong><span>5★60</span><b>豪氣</b></li>
-<li><strong>曹仁</strong><span>5★60</span><b>冥陣</b></li>
+<li><strong>司馬徽</strong><span>5★60</span><b>城主</b></li>
 <li><strong>甄姬</strong><span>5★70</span><b>悟法!</b></li>
-<li><strong>王悅</strong><span>4★70</span><b>豪氣</b></li>
+<li><strong>夏侯涓</strong><span>4★70</span><b>多重5</b></li>
 </ol>
-<p class="metric">12/22 新種子複驗：拿星 587/4,096（14.3%）。模擬用 10/31 設定檔，12/17 技能調整未核對。</p>
+<p class="metric">12/22 新種子複驗：拿星 759/4,096（18.5%）。模擬用 10/31 設定檔，12/17 技能調整未核對。</p>
+</details>
+<details class="stage" id="s176_3">
+<summary><span>宴戲曹操 · 困難<em>可多試 · 統率 163</em></span><b>淨化<em>13.8%</em></b></summary>
+<div class="prep"><b>兵法</b><div>淨化 Lv60，第 4 回合起自動施放，統率 163</div></div>
+<p>條件：上陣魏國卡 8 張</p>
+<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
+<ol class="deck">
+<li><strong>樂進</strong><span>5★60</span><b>推拿5</b></li>
+<li><strong>曹衝</strong><span>4★60</span><b>紅瞳!</b></li>
+<li><strong>于禁</strong><span>4★70</span><b>體魄5</b></li>
+<li><strong>賈詡</strong><span>5★60</span><b>神速</b></li>
+<li><strong>曹仁</strong><span>5★60</span><b>冥陣</b></li>
+<li><strong>左慈</strong><span>4★70</span><b>幻化!</b></li>
+<li><strong>文鴦</strong><span>5★70</span><b>七殺!</b></li>
+<li><strong>甄姬</strong><span>5★70</span><b>悟法!</b></li>
+</ol>
+<p class="metric">12/22 新種子複驗：拿星 567/4,096（13.8%）。模擬用 10/31 設定檔，12/17 技能調整未核對。</p>
 </details>
 <details class="stage" id="s190_2">
 <summary><span>臥龍鳳雛 · 普通<em>可多試 · 統率 166</em></span><b>卸下兵法<em>11.5%</em></b></summary>
@@ -317,23 +334,6 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(cu
 <li><b>玩弄群雄困難</b>　實戰 8 戰全敗。12/22 重新搜尋仍只有約 0.4%。百鳥朝鳳、蓬萊槍神的困難也還沒模擬出勝局。</li>
 </ul>
 <details id="reserve"><summary>備用隊伍 · 先確認能選關或有剩餘體力</summary>
-<details class="stage" id="s176_3">
-<summary><span>宴戲曹操 · 困難<em>魏國 8 張 · 拿星率低</em></span><b>淨化<em>1.4%</em></b></summary>
-<div class="prep"><b>兵法</b><div>淨化 Lv60，統率估計 148</div></div>
-<p>魏國 8 張 · 拿星率低</p>
-<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
-<ol class="deck">
-<li><strong>樂進</strong><span>5★60</span><b>推拿5</b></li>
-<li><strong>曹衝</strong><span>4★60</span><b>紅瞳!</b></li>
-<li><strong>于禁</strong><span>4★70</span><b>體魄5</b></li>
-<li><strong>曹丕</strong><span>5★60</span><b>修葺5</b></li>
-<li><strong>賈詡</strong><span>5★60</span><b>神速</b></li>
-<li><strong>王異</strong><span>5★60</span><b>推拿5</b></li>
-<li><strong>卞氏</strong><span>3★60</span><b>推拿5</b></li>
-<li><strong>甄姬</strong><span>5★70</span><b>悟法!</b></li>
-</ol>
-<p class="metric">模擬拿星 14/1,024（1.4%） · 共勝 14 場</p>
-</details>
 <details class="stage" id="s178_3">
 <summary><span>蠱惑孫吳 · 困難<em>吳國 8 張 · 于吉選 1 級重生5</em></span><b>復生<em>0.9%</em></b></summary>
 <div class="prep"><b>兵法</b><div>復生 Lv60，統率估計 164</div></div>
