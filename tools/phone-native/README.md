@@ -17,6 +17,8 @@
 | `run_phone.sh` | adb 推送匯出目錄與 sgrun，執行並取回 `phone-results.jsonl` |
 | `dltest.c` | 早期可行性測試（dlopen） |
 | `export_smash.py`、`ref_smash.py`、`summarize_smash.py` | 闖天關等一般對戰：匯出（pos=-1）、電腦端原生參考、勝率彙整（見 docs/smash-floor43-20261210.md） |
+| `guild_instance.py` | 軍團副本六關：組隊、匯出、手機批次、彙整（見 docs/guild-instance-20261222.md） |
+| `trace_guild.py` | 軍團副本單場逐回合追蹤（電腦端原生引擎，同一份輸入） |
 
 編譯產物、匯出目錄、結果都放在 `outputs/`（已被 .gitignore 排除）。
 `libMyGame.so` 只放在手機 `/data/local/tmp/sg/`，不進 Git。

@@ -3,6 +3,7 @@
 (function () {
   const TABS = [
     { key: "boss", label: "魔王與邪神", href: "index.html" },
+    { key: "gd", label: "軍團副本", href: "guild.html" },
     { key: "zf", label: "爭鋒", href: "levels.html#zhengfeng" },
     { key: "sm", label: "闖天關", href: "levels.html#smash" },
     { key: "dg", label: "探地牢", href: "dungeon.html" },
@@ -12,6 +13,7 @@
   function current() {
     const page = location.pathname.split("/").pop() || "index.html";
     if (page === "levels.html") return location.hash === "#smash" ? "sm" : "zf";
+    if (page === "guild.html") return "gd";
     if (page === "dungeon.html") return "dg";
     if (page === "tower.html") return "tw";
     return "boss";

@@ -1,12 +1,15 @@
-// 魔王與邪神佈陣表：讀 data/targets/<id>.json 後在前端組畫面，無建置步驟。
+// 魔王與邪神、軍團副本佈陣表：讀 data/targets/<id>.json 後在前端組畫面，無建置步驟。
 "use strict";
 
 const REPO = "https://github.com/z12399/sanguo-you-ruhe/blob/main/";
 const DAYS = ["週一", "週二", "週三", "週四", "週五", "週六", "週日"];
 const ROWS = ["早場", "晚場", "邪神"];
+// guild.html 用 <body data-set="guild"> 載入同一支程式，改讀軍團副本六關（g1～g6，和邪神 1100／1101 無關）。
+const GUILD = document.body.dataset.set === "guild";
 // 魔王固定編號；邪神依資料檔的 day 欄位擺放。
-const TARGET_IDS = ["1000", "1010", "1001", "1011", "1002", "1012", "1003", "1013",
-                    "1004", "1014", "1005", "1015", "1100", "1101"];
+const TARGET_IDS = GUILD ? ["g1", "g2", "g3", "g4", "g5", "g6"]
+                         : ["1000", "1010", "1001", "1011", "1002", "1012", "1003", "1013",
+                            "1004", "1014", "1005", "1015", "1100", "1101"];
 const FALLBACK = {
   "1000": ["週一", "早場"], "1010": ["週一", "晚場"], "1001": ["週二", "早場"], "1011": ["週二", "晚場"],
   "1002": ["週三", "早場"], "1012": ["週三", "晚場"], "1003": ["週四", "早場"], "1013": ["週四", "晚場"],
@@ -55,6 +58,7 @@ async function load() {
 }
 
 function placeOf(id) {
+  if (GUILD) return { day: `第 ${id.slice(1)} 關`, session: "軍團副本" };
   const d = state.data[id];
   const [fd, fs] = FALLBACK[id];
   return { day: d && DAYS.includes(d.day) ? d.day : fd, session: d?.session || fs };
@@ -80,6 +84,12 @@ function renderWeek(id) {
   const current = id ? placeOf(id) : now;
   const link = (key, label, active) =>
     `<a href="#${key}" ${active ? 'aria-current="page"' : ''}>${label}</a>`;
+  if (GUILD) {
+    document.getElementById("week").innerHTML =
+      `<div class="days">${TARGET_IDS.map((key) => link(key, placeOf(key).day, key === id)).join("")}</div>
+      <div class="sessions">${link("all", "六關總覽", !id)}</div>`;
+    return;
+  }
   const days = DAYS.map(day => {
     const key = slotId(day, current.session) || slotId(day, now.session) ||
       slotId(day, "早場") || slotId(day, "邪神");
@@ -99,10 +109,11 @@ function recommended(d) {
 }
 
 function renderOverview() {
-  const rows = DAYS.flatMap(day => ROWS.map(session => slotId(day, session))).filter(Boolean).map((id) => {
+  const ids = GUILD ? TARGET_IDS : DAYS.flatMap(day => ROWS.map(session => slotId(day, session))).filter(Boolean);
+  const rows = ids.map((id) => {
     const d = state.data[id];
     const p = placeOf(id);
-    const label = `${p.day === "未知" ? "" : p.day}${p.session}`;
+    const label = GUILD ? p.day : `${p.day === "未知" ? "" : p.day}${p.session}`;
     if (!d) return `<tr><td class="t"><b>${esc(label)}</b><small>尚未整理</small></td><td colspan="9"></td></tr>`;
     const l = recommended(d);
     const byOrder = {};
@@ -117,7 +128,7 @@ function renderOverview() {
     return `<tr class="go" data-id="${id}"><td class="t"><a href="#${id}">${esc(label)} ›</a><small>${esc(d.boss)}</small></td>${cols}<td class="c">${strat}</td></tr>`;
   }).join("");
   document.getElementById("view").innerHTML = `
-    <h2 class="ovh">全部目標的建議隊</h2>
+    <h2 class="ovh">${GUILD ? "軍團副本六關" : "全部目標"}的建議隊</h2>
     <div class="scroll"><table class="overview">
       <thead><tr><th>目標</th>${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<th>${n}</th>`).join("")}<th>兵法</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
@@ -152,7 +163,7 @@ function renderTarget(id) {
     const alt = other.cards.find(a => a.order === c.order);
     return !alt || ["name", "star", "level", "inscription", "rune"].some(k => c[k] !== alt[k]);
   }).map(c => c.order) : [];
-  const compare = !other || !l.recommended ? "" : changed.length === 0 && other.cards.length === sorted.length
+  const compare = l.compare ? l.compare : !other || !l.recommended ? "" : changed.length === 0 && other.cards.length === sorted.length
     ? "早晚出牌相同" : changed.length > 0 && changed.length <= 4
     ? "早晚差在第 " + changed.join("、") + " 張" : "";
   const rows = sorted.map((c) => {
@@ -220,7 +231,7 @@ function renderTarget(id) {
       ${list(l.notes)}</details>
     <details><summary>王的技能</summary>${list(d.threats)}<p><b>敵方兵法：</b>${esc(d.enemy_strategy)}</p></details>
     <details><summary>還沒驗證的地方</summary>${list(d.gaps)}${srcs ? `<p class="src">來源：<br>${srcs}</p>` : ""}</details>
-    <p class="sub" style="margin-top:14px"><a href="#all">← 全週總覽</a></p>`;
+    <p class="sub" style="margin-top:14px"><a href="#all">← ${GUILD ? "六關" : "全週"}總覽</a></p>`;
   view.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
     state.lineupIndex[id] = Number(b.dataset.i);
     renderTarget(id);
@@ -230,7 +241,7 @@ function renderTarget(id) {
 function route() {
   const now = nowSlot();
   const key = location.hash.slice(1);
-  const id = TARGET_IDS.includes(key) ? key : key === "all" ? null : slotId(now.day, now.session);
+  const id = TARGET_IDS.includes(key) ? key : key === "all" ? null : GUILD ? "g1" : slotId(now.day, now.session);
   renderWeek(id);
   if (TARGET_IDS.includes(id)) renderTarget(id); else renderOverview();
   window.scrollTo({ top: 0 });
