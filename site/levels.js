@@ -64,8 +64,8 @@ async function showZf() {
 
 function planHtml(p) {
   const last = p.stages[p.stages.length - 1];
-  return `<details open><summary>下週模擬計畫（帶血量串接，每關 ${p.ns} 場）</summary>
-    <p class="note">每關沿用上一關打完的血量；「勝且無陣亡」是贏而且沒有卡陣亡的比例，低於 ${p.threshold}% 標 ⚠，實戰掉卡就大退重打（會扣精力）。兵法一律淨化 Lv60。以上都是模擬結果，尚未實戰驗證。${last.stop ? `<b>第 ${last.stage} 關以後：${esc(last.stop)}。</b>` : ""}免費全隊恢復剩 ${p.heal_left} 次。</p>
+  return `<details open><summary>路線模擬計畫（帶血量串接，每關 ${p.ns} 場）</summary>
+    <p class="note">每關沿用上一關打完的血量；「勝且無陣亡」是贏而且沒有卡陣亡的比例，低於 ${p.threshold}% 標 ⚠，實戰掉卡就大退重打（會扣精力）。兵法一律淨化 Lv60。表中勝率都是模擬。${last.stop ? `<b>第 ${last.stage} 關以後：${esc(last.stop)}。</b>` : ""}免費全隊恢復剩 ${p.heal_left} 次。</p>
     <div class="sec"><b>陣容</b><ul class="plain">${Object.entries(p.lineups).map(([n, cs]) =>
       `<li><b>${esc(n)}</b>：${esc(cs.join("、"))}</li>`).join("")}</ul></div>
     <div class="scroll-x"><table class="lv"><thead><tr><th>關</th><th>敵將</th><th>陣容</th><th>打法</th><th>勝率</th><th>勝且無陣亡</th><th>可能陣亡</th></tr></thead>

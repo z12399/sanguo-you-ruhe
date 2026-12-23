@@ -7,7 +7,7 @@
     { key: "zf", label: "爭鋒", href: "levels.html#zhengfeng" },
     { key: "sm", label: "闖天關", href: "levels.html#smash" },
     { key: "dg", label: "探地牢", href: "dungeon.html" },
-    { key: "tw", label: "通天塔與主線", href: "tower.html" },
+    { key: "tw", label: "主線與通天塔", href: "tower.html" },
   ];
 
   function current() {
