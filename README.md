@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 魔王與邪神 | [每日佈陣](https://z12399.github.io/sanguo-you-ruhe/) | 週一到週六早晚場、週日邪張遼、邪董白都有推薦隊 | [整週換位](docs/menghuo-shamoke-20261222.md) |
 | 軍團副本 | [六關](https://z12399.github.io/sanguo-you-ruhe/guild.html) | 第 1～5 關共用一隊，第 6 關換一隊 | [六關研究](docs/guild-instance-20261222.md) |
-| 主線 | [還能打的關](https://z12399.github.io/sanguo-you-ruhe/tower.html) | 504 星（12/23） | [主線紀錄](docs/story-main-20261214.md) |
+| 主線 | [還能打的關](https://z12399.github.io/sanguo-you-ruhe/tower.html) | 505 星（12/23） | [主線紀錄](docs/story-main-20261214.md) |
 | 通天塔 | [第 84 關](https://z12399.github.io/sanguo-you-ruhe/tower.html#tower) | 83／92，第 84 關還沒有可用的隊 | [第 84 關](docs/tower-84-20261214.md) |
 | 亂世爭鋒 | [三條路線](https://z12399.github.io/sanguo-you-ruhe/levels.html#zhengfeng) | 進度看網站 | [路線計畫](docs/zhengfeng-plan.md) |
 | 闖天關 | [各層敵陣](https://z12399.github.io/sanguo-you-ruhe/levels.html#smash) | 第 80～149 關備戰 | [沙摩柯與換隊](docs/smash-shamoke-20261222.md) |

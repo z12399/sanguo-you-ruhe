@@ -19,8 +19,8 @@
 <section id="story">
 <div class="banner">
   <div class="eyebrow">主線進度　·　12/23 使用者回報</div>
-  <h1>504 <small>★ 全章合計</small></h1>
-  <div class="stamp">水鏡先生簡單、火熄上方谷困難已過。下一關是太平要術，過了它後面兩關機會都不小。</div>
+  <h1>505 <small>★ 全章合計</small></h1>
+  <div class="stamp">率兵伐吳困難已過，霸王大陸全滿。下一關是太平要術，過了它後面兩關機會都不小。</div>
 </div>
 <h2>還能試的關</h2>
 <p class="howto">輸了不扣次數和體力，打贏才扣 1 次、3 體力。右邊是模擬拿星率，都還沒實戰。點關名看出牌順序。</p>
@@ -40,23 +40,6 @@
 <li><strong>徐庶</strong><span>5★70</span><b>神速</b></li>
 </ol>
 <p class="metric">12/23 複驗：模擬 197/2,048。</p>
-</details>
-<details class="stage" id="s173_3">
-<summary><span>率兵伐吳 · 困難<em>霸王大陸最後一顆 · 平均約 5 場</em></span><b>鼓舞<em>18.5%</em></b></summary>
-<div class="prep"><b>兵法</b><div>鼓舞 Lv60，第 5 回合起自動，統率 166</div></div>
-<p>條件：上陣女性卡至少 3 張</p>
-<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
-<ol class="deck">
-<li><strong>小喬</strong><span>5★70</span><b>神速</b></li>
-<li><strong>董襲</strong><span>5★60</span><b>神速</b></li>
-<li><strong>孫堅</strong><span>5★70</span><b>豪氣</b></li>
-<li><strong>李儒</strong><span>5★70</span><b>修葺5</b></li>
-<li><strong>周瑜</strong><span>5★60</span><b>豪氣</b></li>
-<li><strong>司馬徽</strong><span>5★60</span><b>城主</b></li>
-<li><strong>甄姬</strong><span>5★70</span><b>悟法!</b></li>
-<li><strong>夏侯涓</strong><span>4★70</span><b>多重5</b></li>
-</ol>
-<p class="metric">模擬 759/4,096。</p>
 </details>
 <details class="stage" id="s176_3">
 <summary><span>宴戲曹操 · 困難<em>仙人入世 · 平均約 7 場</em></span><b>淨化<em>13.8%</em></b></summary>
@@ -254,8 +237,8 @@ const CH=[
   {n:'南華真人',d:[[E,'敵方卡牌全滅','no','模擬沒有勝局'],[N,'不裝備兵法獲勝','no','要先過簡單'],[H,'上陣女性卡 8 張','no','要先過普通']]},
   {n:'代天宣化',hid:1,lock:1}
  ]},
- {name:'霸王大陸',stars:30,note:'只剩率兵伐吳困難，其餘關卡滿星不列。',stages:[
-  {n:'率兵伐吳',d:[[E,'—','ok','已拿星'],[N,'—','ok','已拿星'],[H,'上陣女性卡至少 3 張','low','模擬 18.5%，平均約 5 場；輸了不扣次數','s173_3']]},
+ {name:'霸王大陸',stars:31,note:'全章滿星。最後一顆是率兵伐吳困難。',stages:[
+  {n:'率兵伐吳',d:[[E,'—','ok','已拿星'],[N,'—','ok','已拿星'],[H,'上陣女性卡至少 3 張','ok','12/23 使用者拿星（模擬 18.5%）','s173_3']]},
   {n:'霸王的大陸',hid:1,d:[['隱藏','敵方卡牌全滅','ok','使用者自行通關（只能過一次）']]}
  ]},
  {name:'星落秋風',stars:31,note:'全章滿星。最後一顆是火熄上方谷困難。',stages:[
@@ -649,6 +632,25 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(cu
 <li><strong>劉備</strong><span>5★60</span><b>推拿5</b></li>
 </ol>
 <p class="metric">實戰改用復生；當時的模擬是雷暴，數字不適用。</p>
+</details>
+</details>
+<details><summary>霸王大陸 · 1 隊</summary>
+<details class="stage" id="s173_3">
+<summary><span>✅ 率兵伐吳 · 困難<em>12/23 使用者拿星</em></span><b>鼓舞<em>18.5%</em></b></summary>
+<div class="prep"><b>兵法</b><div>鼓舞 Lv60，第 5 回合起自動，統率 166</div></div>
+<p>條件：上陣女性卡至少 3 張</p>
+<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
+<ol class="deck">
+<li><strong>小喬</strong><span>5★70</span><b>神速</b></li>
+<li><strong>董襲</strong><span>5★60</span><b>神速</b></li>
+<li><strong>孫堅</strong><span>5★70</span><b>豪氣</b></li>
+<li><strong>李儒</strong><span>5★70</span><b>修葺5</b></li>
+<li><strong>周瑜</strong><span>5★60</span><b>豪氣</b></li>
+<li><strong>司馬徽</strong><span>5★60</span><b>城主</b></li>
+<li><strong>甄姬</strong><span>5★70</span><b>悟法!</b></li>
+<li><strong>夏侯涓</strong><span>4★70</span><b>多重5</b></li>
+</ol>
+<p class="metric">模擬 759/4,096。</p>
 </details>
 </details>
 <details><summary>星落秋風 · 1 隊</summary>
