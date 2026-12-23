@@ -92,9 +92,9 @@ def smash():
                             'cards': card_list(l.find('Battle')), 'note': note})
         sections.append({'start': int(s.get('start')), 'end': int(s.get('end')), 'hide': int(s.get('hide')), 'lineups': lineups})
     live = []
-    with open(ROOT / 'evidence/smash-43-20261210/live-20261211/floors.tsv', encoding='utf-8') as f:
-        for row in csv.DictReader(f, delimiter='\t'):
-            live.append(row)
+    for p in ('smash-43-20261210/live-20261211', 'smash-20261223'):
+        with open(ROOT / 'evidence' / p / 'floors.tsv', encoding='utf-8') as f:
+            live += csv.DictReader(f, delimiter='\t')
     return {'source': 'SmashInfo.xml（遊戲包 0.43.3）', 'sections': sections, 'live': live}
 
 
@@ -121,7 +121,7 @@ def md_smash(d):
          '- 每一層從該層段的候選敵陣抽一組；「隱藏」是開戰前看不到的卡張數。',
          '- 已確認（第 43～79 層實戰）：設定檔寫 70 的敵卡，實戰等級＝層數＋39；敵方城牆＝3000×（層數−22）；我方城牆 45,000。第 80 層以上未驗證。',
          '- 表中等級是設定檔寫的值，不是實戰等級：大部分寫 70（佔位值），最後兩個層段有幾組寫 220～400。第 80 層以上實戰等級未知（公式是否一路適用、有無上限、寫 220～400 的卡會不會被覆蓋都未驗證）。',
-         '- 實戰逐層紀錄：`evidence/smash-43-20261210/live-20261211/floors.tsv`。']
+         '- 實戰逐層紀錄：`evidence/smash-43-20261210/live-20261211/floors.tsv`、`evidence/smash-20261223/floors.tsv`。']
     for s in d['sections']:
         end = '∞' if s['end'] >= 100000 else s['end']
         L += ['', f"## 第 {s['start']}～{end} 層（隱藏 {s['hide']} 張）", '', '| 敵陣 id | 主將 | 兵法 | 敵卡（名 星★等級 銘文） | 備註 |', '|---|---|---|---|---|']
