@@ -13,7 +13,7 @@
 | 主線 | [還能打的關](https://z12399.github.io/sanguo-you-ruhe/tower.html) | 510 星（12/23） | [主線紀錄](docs/story-main-20261214.md) |
 | 通天塔 | [第 84 關](https://z12399.github.io/sanguo-you-ruhe/tower.html#tower) | 83／92，第 84 關還沒有可用的隊 | [第 84 關](docs/tower-84-20261214.md) |
 | 亂世爭鋒 | [三條路線](https://z12399.github.io/sanguo-you-ruhe/levels.html#zhengfeng) | 進度看網站 | [路線計畫](docs/zhengfeng-plan.md) |
-| 闖天關 | [各層敵陣](https://z12399.github.io/sanguo-you-ruhe/levels.html#smash) | 第 80～149 關備戰 | [沙摩柯與換隊](docs/smash-shamoke-20261222.md) |
+| 闖天關 | [各層敵陣](https://z12399.github.io/sanguo-you-ruhe/levels.html#smash) | 第 40～149 關敵陣對照 | [對照表說明](docs/smash-matchup-20261223.md) |
 | 探地牢 | [打法](https://z12399.github.io/sanguo-you-ruhe/dungeon.html) | 12/16 打到 50 關 | [實戰紀錄](docs/dungeon-live-20261212.md) |
 
 ## 規則與資料

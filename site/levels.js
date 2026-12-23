@@ -75,41 +75,54 @@ function planHtml(p) {
   </details>`;
 }
 
-const smRate = (r) => (r[1] === r[2] ? "100" : (100 * r[1] / r[2]).toFixed(1)) + "%";
-const smRates = (rs) => rs.map((r) => `第 ${r[0]} 關 <strong>${smRate(r)}</strong>`).join("、");
-const smTeam = (x) => `兵法 ${esc(x.strategy)} Lv60 智能施放 · 統率 ${x.cost}/166
-    <ol>${x.team.map((c, i) => `<li><b>${i + 1} ${esc(c.name)}</b><small>${c.star}★ Lv${c.level}</small>${esc(c.ins)}</li>`).join("")}</ol>`;
+// 闖天關敵陣對照：敵方等級＝關數＋39
+const foeLv = (f) => f + 39;
+const cls = (r) => (r >= 95 ? "g" : r >= 80 ? "y" : "b");
+// 95% 以上能撐到哪一關；掉最多的是哪一段
+function dropInfo(fl, rates) {
+  let i = rates.findIndex((r) => r < 95);
+  const safe = i < 0 ? `到第 ${fl[fl.length - 1]} 關（Lv${foeLv(fl[fl.length - 1])}）都有 95% 以上`
+    : i === 0 ? `第 ${fl[0]} 關（Lv${foeLv(fl[0])}）就不到 95%`
+    : `95% 以上只到第 ${fl[i - 1]} 關（Lv${foeLv(fl[i - 1])}）`;
+  let k = 1;
+  for (let j = 2; j < fl.length; j++) if (rates[j - 1] - rates[j] > rates[k - 1] - rates[k]) k = j;
+  const d = rates[k - 1] - rates[k];
+  return safe + (d >= 10 ? `；掉最兇在第 ${fl[k - 1]}→${fl[k]} 關（Lv${foeLv(fl[k - 1])}→${foeLv(fl[k])}），${rates[k - 1]}% → ${rates[k]}%` : "");
+}
+const inRange = (x, f) => f >= x.from && f <= x.to + 1;   // 只看這組敵陣會出現的關數
+const smTeam = (t) => `<p>兵法 <b>${esc(t.strategy)}</b> Lv60 · <b>第 ${t.gate} 回合</b>起自動放，之後每 3 回合一次</p>
+    <ol>${t.team.map((c, i) => `<li><b>${i + 1} ${esc(c.name)}</b><small>${c.star}★ Lv${c.level}</small>${esc(c.ins)}</li>`).join("")}</ol>`;
+const smCurve = (x, fl, rates) => `<div class="curve">${fl.map((f, i) => !inRange(x, f) ? "" :
+    `<div class="${cls(rates[i])}"><b>${rates[i]}%</b><i style="height:${Math.max(2, rates[i] * 0.6)}px"></i><span>${f} 關<br>Lv${foeLv(f)}</span></div>`).join("")}</div>`;
+const smDrop = (x, fl, rates) => dropInfo(fl.filter((f) => inRange(x, f)), rates.filter((_, i) => inRange(x, fl[i])));
 
-function showTeam(x) {
+function showFoe(d, x) {
   document.getElementById("sm-team").innerHTML = `
-    <p>現卡 · 模擬勝率：${smRates(x.rates)}</p>
-    ${x.prev ? `<p class="note">原本的隊：${x.prev.map(smRate).join("、")}</p>` : ""}
-    ${smTeam(x)}
-    ${esc(x.tip || "")}
-    ${(x.alts || []).map((a) => `<details class="alt"><summary><b>${esc(a.title)}</b>：${smRates(a.rates)}</summary>
-      ${smTeam(a)}${esc(a.note || "")}</details>`).join("")}
-    ${x.training ? `<p><b>養成試算</b> · ${esc(x.training)}</p>` : ""}`;
+    <p class="note">敵方兵法 ${esc(x.enemy_strategy)}，第 5 回合起每 3 回合一次；這組出現在第 ${x.from}～${x.to} 關</p>
+    <ol class="foe">${x.enemy.map((c, i) => `<li><b>${i + 1} ${esc(c.name)}</b><small>${esc(c.ins)}</small></li>`).join("")}</ol>
+    <h3>我方陣容</h3>${smTeam(x.main)}
+    <h3>勝率隨敵方等級</h3>${smCurve(x, d.floors, x.main.rates)}
+    <p>${smDrop(x, d.floors, x.main.rates)}</p>
+    <details class="alt"><summary><b>第二選擇</b>：${smDrop(x, d.floors, x.alt.rates)}</summary>${smTeam(x.alt)}${smCurve(x, d.floors, x.alt.rates)}</details>`;
 }
 
 async function showSm() {
-  const [d, teams, smk] = await Promise.all([load("levels-smash"), load("smash-prep"), load("smash-shamoke")]);
+  const [d, m] = await Promise.all([load("levels-smash"), load("smash-matchup")]);
   if (tab !== "sm") return;
   view.innerHTML = `
     <section class="prep">
-      <label><b>80～149 關備戰</b> · 按主將和前四張選敵陣
-        <select id="sm-pick">${teams.map((x,i) => `<option value="${i}">${esc(x.name)} ｜ ${esc(x.visible.join("・"))} #${x.id}</option>`).join("")}</select>
+      <label><b>敵陣對照</b> · 按主將和前四張選敵陣
+        <select id="sm-pick">${m.groups.map((x, i) => `<option value="${i}">${esc(x.name)} ｜ ${esc(x.enemy.slice(0, 4).map((c) => c.name).join("・"))}（${x.from}～${x.to} 關）</option>`).join("")}</select>
       </label>
       <div id="sm-team" aria-live="polite"></div>
-      <p class="note">12/22 離線試算（第 100 關每隊 1,024 場，第 90、110 關各 512 場），依序從左上排。敵方隱藏卡與銘文會變動。只測指定強度，實戰勝率未知。<a href="https://github.com/z12399/sanguo-you-ruhe/blob/main/docs/smash-shamoke-20261222.md">完整報告</a></p>
+      <p class="note">${esc(m.date)} 離線模擬，每格 ${m.samples} 場（誤差最多約 ±4.4）；首次施放只比較第 3～5 回合（第 6 回合實機未驗證）；用 12/18 持卡，敵方兵法起始回合已用實戰畫面核對。敵方隱藏卡與銘文會變動。綠色 95% 以上、黃色 80～95%、紅色不到 80%。</p>
     </section>
-    <details class="prep" id="shamoke"><summary><b>${esc(smk.title)}</b></summary>
-      <ul class="plain">${smk.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-      <div class="scroll-x"><table class="lv"><thead><tr>${smk.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-      <tbody>${smk.rows.map((r) => `<tr>${r.map((c, i) => `<td class="n">${i ? esc(c) : `<b>${esc(c)}</b>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-      <p class="note">${esc(smk.note)}</p>
-    </details>
+    <h3 class="sec">全部敵陣總覽 <small>（橫向是關數，格內是主推隊勝率 %；點一列看陣容）</small></h3>
+    <div class="scroll-x"><table class="lv heat"><thead><tr><th>主將</th><th>兵法<br><small>首放回合</small></th>${m.floors.map((f) => `<th>${f}<br><small>Lv${foeLv(f)}</small></th>`).join("")}</tr></thead>
+    <tbody>${m.groups.map((x, i) => `<tr data-i="${i}" tabindex="0"><td class="n"><b>${esc(x.name)}</b><br><small>${esc(x.enemy.filter((c) => c.name !== x.name).slice(0, 2).map((c) => c.name).join("・"))}</small></td>
+      <td class="n">${esc(x.main.strategy)}<br><small>第 ${x.main.gate} 回合</small></td>${m.floors.map((f, k) => inRange(x, f) ? `<td class="n ${cls(x.main.rates[k])}">${x.main.rates[k]}</td>` : "<td>—</td>").join("")}</tr>`).join("")}</tbody></table></div>
     <p class="note">每一層從該層段的候選敵陣抽一組；「隱藏」是開戰前看不到的卡張數。<b>表中等級是設定檔寫的值，不是實戰等級</b>：大部分寫 70（佔位值），最後兩個層段有幾組寫 220～400。已確認（第 43～79 層實戰）：設定檔寫 70 的卡，實戰等級＝層數＋39；敵方城牆＝3,000×（層數−22）；我方城牆 45,000。12/20 實戰第 89 關為 Lv128、城牆 201,000。更高層仍按公式外推，上限未知。</p>
-    <details><summary>實戰紀錄（第 43～79 層，${d.live.length} 場）</summary>
+    <details><summary>實戰紀錄（${d.live.length} 場，最下面是最新的）</summary>
       <div class="scroll-x"><table class="lv"><thead><tr><th>層</th><th>主將</th><th>敵陣 id</th><th>結果</th><th>備註</th></tr></thead>
       <tbody>${d.live.map((x) => `<tr><td class="n">${esc(x["層"])}</td><td class="n">${esc(x["主將"])}</td>
         <td class="n">${esc(x["對應關卡id"])}</td><td class="n">${esc(x["結果"])}</td><td>${esc(x["備註"])}</td></tr>`).join("")}</tbody></table></div>
@@ -123,8 +136,13 @@ async function showSm() {
         <td class="n">${esc(l.strategy || "")}</td><td>${cardsHtml(l.cards || [])}</td></tr>`).join("")}</tbody></table></div>`).join("")}
     <p class="note">來源：${esc(d.source)}（遊戲安裝包內的設定檔）。</p>`;
   const pick = document.getElementById("sm-pick");
-  pick.onchange = () => showTeam(teams[pick.value]);
+  pick.onchange = () => showFoe(m, m.groups[pick.value]);
   pick.onchange();
+  view.querySelectorAll("tr[data-i]").forEach((tr) => {
+    const go = () => { pick.value = tr.dataset.i; pick.onchange(); pick.scrollIntoView({ block: "start" }); };
+    tr.onclick = go;
+    tr.onkeydown = (e) => { if (e.key === "Enter") go(); };
+  });
   bindFilter();
 }
 

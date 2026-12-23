@@ -19,6 +19,16 @@
   .prep strong { color: var(--accent); }
   .prep details.alt { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; }
   .prep summary { cursor: pointer; }
+  .curve { display: flex; gap: 4px; align-items: flex-end; text-align: center; font-size: 12px; }
+  .curve > div { flex: 1; min-width: 0; }
+  .curve i { display: block; margin: 2px auto; width: 70%; background: var(--ok); border-radius: 3px 3px 0 0; }
+  .curve .g i { background: #3f9a63; } .curve .y i { background: #d19a2a; } .curve .b i { background: #cf5442; }
+  .curve span { color: var(--muted); line-height: 1.3; display: block; }
+  .guide .curve b { font-size: 12px; }
+  .heat tr[data-i] { cursor: pointer; }
+  .heat th, .heat td { padding: 6px 5px; }
+  .heat td.g { background: #3f9a6340; } .heat td.y { background: #d19a2a55; } .heat td.b { background: #cf544266; }
+  .prep ol.foe li { padding: 5px 2px; font-size: 13px; }
   .tabs { margin: 12px 0; }
   .lv { width: 100%; border-collapse: collapse; font-size: 14px; }
   .lv th, .lv td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
