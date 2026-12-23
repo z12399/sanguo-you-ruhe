@@ -5,7 +5,7 @@ from collections import Counter
 from pathlib import Path
 R = Path(__file__).resolve().parents[2]; H = Path(__file__).resolve().parent
 sys.stdout.reconfigure(encoding='utf8')
-sys.path[:0] = [str(R / 'src')]   # 需要先設好環境變數 SANGUO_NATIVE_LIBRARY（本機的 libMyGame.so），用裝有 unicorn 的 Python 執行
+sys.path[:0] = [str(R / 'src')]   # 需要先設好環境變數 SANGUO_NATIVE_LIBRARY（本機的 libMyGame.so），用同時裝有 unicorn 和 opencc 的 Python 執行，約 1 分鐘
 def load(name, subs):
     src = (R / f'tools/phone-native/{name}.py').read_text('utf8')
     for a, b in subs: assert a in src, a; src = src.replace(a, b)
