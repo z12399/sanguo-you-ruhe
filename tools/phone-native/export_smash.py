@@ -11,7 +11,8 @@ initPlayers(-1,-1,-1)，見 sgrun.c run_normal），手機輸出原生 isDownWin
   enemy_level / enemy_evolve：伺服器下發的敵卡等級與進化（設定檔寫 70；每層面板成長未知）
   enemy_wall：敵方城牆（CommonConfig SmashEnemyHP=3000，是否即城牆待驗證）
   player_wall：我方城牆（預設沿用魔王情境的 45000）
-  enemy_gate：敵方兵法起始回合（預設 0＝原生自第 3 回合起每 3 回合）
+  enemy_gate：敵方兵法起始回合（預設取 SmashInfo 該組的 AI 欄位，闖天關第 40 關以上都是 5；2026-12-23 以 10 關實戰倒數確認。
+    舊預設 0＝第 3 回合起，是錯的）
   max_turns：原生回合上限（預設 80＝40 回合，待驗證）
 
 SPEC（level_ids 給多組敵陣時逐一展開）：
@@ -94,7 +95,7 @@ def build(spec, name, v, seed, level_id=None):
     sid, slv = int(node.get('StrategyID')), int(node.get('StrategyLevel'))
     payload['playerinfoup'] = {'name': 'smash-' + node.get('id'), 'playerid': 0, 'level': int(node.get('level')),
                                'icon': int(node.get('icon')), 'hp': spec.get('enemy_wall', 3000),
-                               'strategystartturn': spec.get('enemy_gate', 0), 'serverid': 0,
+                               'strategystartturn': spec.get('enemy_gate', int(node.get('AI') or 0)), 'serverid': 0,
                                'strategy': {'uid': 0, 'id': sid, 'level': slv, 'exp': 0, 'locked': 0}, 'card': cards}
     tape_rng = random.Random(seed)
     payload['randinfo'] = {'vectorrandom': [tape_rng.randint(1, 100) for _ in range(TAPE)]}
