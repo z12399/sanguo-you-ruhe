@@ -1,5 +1,7 @@
 # 匿名持有卡與活躍配置核對
 
+> 這是 10/31 的舊紀錄。現在的卡、兵法、銘文、道具看 [目前持有](owned-now.md)。
+
 日期：2026-10-31。本輪已把客戶端持有map中的327個實例轉為匿名、完整14欄Card輸入，並全部經真正原生JSON parser與normal BattleCard初始化。這批做的是實例重建與初始profile核對，完整對局次數為0；沒有據此提供勝率、配隊排名或實戰`Verified`。
 
 公開資料為[匿名持有卡](../models/owned-roster-20261031.json)、[原生初始化結果](../models/owned-roster-resolved-20261031.json)。[持有卡收據](../evidence/owned-roster-native-20261031.json)與[活躍配置收據](../evidence/live-active-config-match-20261031.json)保存來源整檔SHA、檢查範圍與失敗沿革；UID、帳號識別、程序位址及逐節點讀取雜湊留在本機私有來源，不公開。
