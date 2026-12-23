@@ -18,29 +18,12 @@
 <nav class="jump" aria-label="章節"><a href="#story">主線</a><a href="#map">地圖</a><a href="#tower">通天塔</a><a href="#cleared">已拿星</a></nav>
 <section id="story">
 <div class="banner">
-  <div class="eyebrow">主線進度　·　12/22 畫面確認</div>
-  <h1>502 <small>★ 全章合計</small></h1>
-  <div class="stamp">還能試的剩 4 關。其他沒拿的星目前打不過，或還沒開放。</div>
+  <div class="eyebrow">主線進度　·　12/23 使用者回報</div>
+  <h1>504 <small>★ 全章合計</small></h1>
+  <div class="stamp">水鏡先生簡單、火熄上方谷困難已過。後面的關正在找隊。</div>
 </div>
-<h2>還能試的 4 關</h2>
+<h2>還能試的關</h2>
 <p class="howto">輸了不扣次數和體力，打贏才扣 1 次、3 體力。右邊是模擬拿星率，都還沒實戰。點關名看出牌順序。</p>
-<details class="stage" id="s154_3">
-<summary><span>火熄上方谷 · 困難<em>星落秋風最後一顆 · 平均約 4 場</em></span><b>復生<em>23.3%</em></b></summary>
-<div class="prep"><b>兵法</b><div>復生 Lv60，第 3 回合起自動，統率 166</div></div>
-<p>條件：上陣蜀國卡 8 張</p>
-<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
-<ol class="deck">
-<li><strong>徐庶</strong><span>5★70</span><b>神速</b></li>
-<li><strong>法正</strong><span>4★70</span><b>藍瞳!</b></li>
-<li><strong>黃忠</strong><span>5★60</span><b>斬殺5</b></li>
-<li><strong>姜維</strong><span>5★60</span><b>神速</b></li>
-<li><strong>廖化</strong><span>5★60</span><b>冥陣</b></li>
-<li><strong>嚴顏</strong><span>5★60</span><b>自愈5</b></li>
-<li><strong>諸葛亮</strong><span>5★60</span><b>刃甲5</b></li>
-<li><strong>張星彩</strong><span>4★60</span><b>還魂</b></li>
-</ol>
-<p class="metric">模擬 954/4,096。</p>
-</details>
 <details class="stage" id="s173_3">
 <summary><span>率兵伐吳 · 困難<em>霸王大陸最後一顆 · 平均約 5 場</em></span><b>鼓舞<em>18.5%</em></b></summary>
 <div class="prep"><b>兵法</b><div>鼓舞 Lv60，第 5 回合起自動，統率 166</div></div>
@@ -75,23 +58,6 @@
 </ol>
 <p class="metric">模擬 567/4,096。</p>
 </details>
-<details class="stage" id="s192_1">
-<summary><span>水鏡先生 · 簡單<em>過了才會開後面的關 · 平均約 8～9 場</em></span><b>石膚<em>11.8%</em></b></summary>
-<div class="prep"><b>兵法</b><div>石膚 Lv60，第 3 回合起自動，統率 153</div></div>
-<p>條件：敵方卡牌全滅</p>
-<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
-<ol class="deck">
-<li><strong>虞翻</strong><span>3★1</span><b>火咒1</b></li>
-<li><strong>童淵</strong><span>5★80</span><b>貪狼!</b></li>
-<li><strong>呂布</strong><span>1★70</span><b>幻化!</b></li>
-<li><strong>龐德</strong><span>1★80</span><b>幻化!</b></li>
-<li><strong>董襲</strong><span>5★60</span><b>神速</b></li>
-<li><strong>左慈</strong><span>4★70</span><b>幻化!</b></li>
-<li><strong>袁術</strong><span>4★60</span><b>潛行4</b></li>
-<li><strong>司馬徽</strong><span>5★60</span><b>城主</b></li>
-</ol>
-<p class="metric">12/23 複驗：模擬 242/2,048，同批種子舊隊 8.3%。虞翻用 1 級就好，他上場有 85% 機率把正對的敵將送回手牌，少挨幾回合打。第 3 回合沒送走就幾乎不會贏（1/2,048），可以直接重來；有送走是 13.5%。</p>
-</details>
 <p class="howto">模擬用 10/31 設定檔，12/17 技能調整還沒核對，實戰可能有落差。</p>
 <h2>目前打不過</h2>
 <div class="box"><ul class="pause-list">
@@ -99,7 +65,7 @@
 <li><strong>神秘隱士 · 困難</strong>　1.0%</li>
 <li><strong>人仙之間、玩弄群雄 · 困難</strong>　約 0.4%</li>
 <li><strong>臥龍鳳雛、百鳥朝鳳、蓬萊槍神 · 困難</strong>　沒有勝局</li>
-<li><strong>水鏡先生之後 5 關</strong>　還沒開放</li>
+<li><strong>水鏡先生 · 普通</strong>　不裝兵法，上次搜尋只有 0.6%</li>
 </ul></div>
 </section>
 <section id="map">
@@ -187,20 +153,20 @@ const CH=[
   {n:'蓬萊槍神',d:[[E,'敵方卡牌全滅','ok','12/19 第 2 戰','s185_1'],[N,'不裝備兵法獲勝','ok','12/22 已亮星（模擬 62.3%）','s185_2'],[H,'上陣蜀國卡 8 張','no','模擬沒有勝局']]},
   {n:'群仙共舞',hid:1,d:[['隱藏','上陣女性卡 8 張','ok','12/22 使用者自行通關（只能過一次）']]}
  ]},
- {name:'一代宗師',stars:12,cur:1,note:'水鏡先生簡單沒過，後面 5 關都還沒開。',stages:[
+ {name:'一代宗師',stars:13,cur:1,note:'水鏡先生簡單已過，下一關是太平要術。',stages:[
   {n:'槍神傳人',d:[[E,'敵方卡牌全滅','ok','12/19 第 1 戰'],[N,'不裝備兵法獲勝','ok','12/19 第 1 戰'],[H,'上陣群雄卡 8 張','ok','12/19 晚第 1 戰','s187_3']]},
   {n:'宗師童淵',d:[[E,'敵方卡牌全滅','ok','12/19 第 1 戰'],[N,'不裝備兵法獲勝','ok','12/19 第 2 戰'],[H,'上陣吳國卡 8 張','ok','12/19 拿星','s188_3']]},
   {n:'神秘隱士',d:[[E,'敵方卡牌全滅','ok','12/19 第 2 戰','s189_1'],[N,'不裝備兵法獲勝','ok','12/19 第 1 戰','s189_2'],[H,'上陣吳國卡 8 張','no','重排後模擬只有 1.0%（43/4,096），先不打']]},
   {n:'臥龍鳳雛',d:[[E,'敵方卡牌全滅','ok','12/21 第 4 戰（模擬 26.3%）','s190_1'],[N,'不裝備兵法獲勝','ok','12/22 第 13 戰（模擬 11.5%）','s190_2'],[H,'上陣群雄卡 8 張','no','模擬沒有勝局，約第 8 回合就輸']]},
   {n:'人仙之間',d:[[E,'敵方卡牌全滅','ok','12/22 第 1 戰（模擬 63.5%）','s191_1'],[N,'不裝備兵法獲勝','ok','12/22 第 1 戰（模擬 33.0%）','s191_2'],[H,'上陣魏國卡 8 張','no','模擬約 0.4%，約第 9 回合就輸']]},
-  {n:'水鏡先生',cur:1,d:[[E,'敵方卡牌全滅','low','模擬 11.8%，平均約 8～9 場；輸了不扣次數','s192_1'],[N,'不裝備兵法獲勝','no','要先過簡單'],[H,'上陣蜀國卡 8 張','no','要先過普通']]}
+  {n:'水鏡先生',cur:1,d:[[E,'敵方卡牌全滅','ok','12/23 使用者拿星（模擬 11.8%）','s192_1'],[N,'不裝備兵法獲勝','no','模擬約 0.6%'],[H,'上陣蜀國卡 8 張','no','要先過普通']]}
  ]},
  {name:'霸王大陸',stars:30,note:'只剩率兵伐吳困難，其餘關卡滿星不列。',stages:[
   {n:'率兵伐吳',d:[[E,'—','ok','已拿星'],[N,'—','ok','已拿星'],[H,'上陣女性卡至少 3 張','low','模擬 18.5%，平均約 5 場；輸了不扣次數','s173_3']]},
   {n:'霸王的大陸',hid:1,d:[['隱藏','敵方卡牌全滅','ok','使用者自行通關（只能過一次）']]}
  ]},
- {name:'星落秋風',stars:30,note:'只剩火熄上方谷困難，其餘關卡滿星不列。',stages:[
-  {n:'火熄上方谷',d:[[E,'—','ok','已拿星'],[N,'—','ok','已拿星'],[H,'上陣蜀國卡 8 張','low','模擬 23.3%，平均約 4 場；輸了不扣次數','s154_3']]}
+ {name:'星落秋風',stars:31,note:'全章滿星。最後一顆是火熄上方谷困難。',stages:[
+  {n:'火熄上方谷',d:[[E,'—','ok','已拿星'],[N,'—','ok','已拿星'],[H,'上陣蜀國卡 8 張','ok','12/23 使用者拿星（模擬 23.3%）','s154_3']]}
  ]},
  {name:'南蠻動亂',stars:31,stages:[]},
  {name:'六出祁山',stars:31,stages:[]}
@@ -267,7 +233,24 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(cu
 <section id="cleared">
 <h2>已拿星的隊伍</h2>
 <p class="howto">最近兩章的打法，之後遇到類似條件可以參考。星級等級是當時的。</p>
-<details><summary>一代宗師 · 8 隊</summary>
+<details><summary>一代宗師 · 9 隊</summary>
+<details class="stage" id="s192_1">
+<summary><span>✅ 水鏡先生 · 簡單<em>12/23 使用者拿星</em></span><b>石膚<em>11.8%</em></b></summary>
+<div class="prep"><b>兵法</b><div>石膚 Lv60，第 3 回合起自動，統率 153</div></div>
+<p>條件：敵方卡牌全滅</p>
+<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
+<ol class="deck">
+<li><strong>虞翻</strong><span>3★1</span><b>火咒1</b></li>
+<li><strong>童淵</strong><span>5★80</span><b>貪狼!</b></li>
+<li><strong>呂布</strong><span>1★70</span><b>幻化!</b></li>
+<li><strong>龐德</strong><span>1★80</span><b>幻化!</b></li>
+<li><strong>董襲</strong><span>5★60</span><b>神速</b></li>
+<li><strong>左慈</strong><span>4★70</span><b>幻化!</b></li>
+<li><strong>袁術</strong><span>4★60</span><b>潛行4</b></li>
+<li><strong>司馬徽</strong><span>5★60</span><b>城主</b></li>
+</ol>
+<p class="metric">12/23 複驗：模擬 242/2,048，同批種子舊隊 8.3%。虞翻用 1 級就好，他上場有 85% 機率把正對的敵將送回手牌，少挨幾回合打。第 3 回合沒送走就幾乎不會贏（1/2,048），可以直接重來；有送走是 13.5%。</p>
+</details>
 <details class="stage" id="s191_1">
 <summary><span>✅ 人仙之間 · 簡單<em>12/22 第 1 戰拿星</em></span><b>復生<em>63.5%</em></b></summary>
 <div class="prep"><b>兵法</b><div>復生 Lv60，第 3 回合起自動，統率 159</div></div>
@@ -573,6 +556,25 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(cu
 <li><strong>劉備</strong><span>5★60</span><b>推拿5</b></li>
 </ol>
 <p class="metric">實戰改用復生；當時的模擬是雷暴，數字不適用。</p>
+</details>
+</details>
+<details><summary>星落秋風 · 1 隊</summary>
+<details class="stage" id="s154_3">
+<summary><span>✅ 火熄上方谷 · 困難<em>12/23 使用者拿星</em></span><b>復生<em>23.3%</em></b></summary>
+<div class="prep"><b>兵法</b><div>復生 Lv60，第 3 回合起自動，統率 166</div></div>
+<p>條件：上陣蜀國卡 8 張</p>
+<div class="deck-head"><strong>出牌順序</strong><span>星・級</span><span>銘文</span></div>
+<ol class="deck">
+<li><strong>徐庶</strong><span>5★70</span><b>神速</b></li>
+<li><strong>法正</strong><span>4★70</span><b>藍瞳!</b></li>
+<li><strong>黃忠</strong><span>5★60</span><b>斬殺5</b></li>
+<li><strong>姜維</strong><span>5★60</span><b>神速</b></li>
+<li><strong>廖化</strong><span>5★60</span><b>冥陣</b></li>
+<li><strong>嚴顏</strong><span>5★60</span><b>自愈5</b></li>
+<li><strong>諸葛亮</strong><span>5★60</span><b>刃甲5</b></li>
+<li><strong>張星彩</strong><span>4★60</span><b>還魂</b></li>
+</ol>
+<p class="metric">模擬 954/4,096。</p>
 </details>
 </details>
 <p class="howto">更早章節的實戰與配隊：<a href="https://github.com/z12399/sanguo-you-ruhe/blob/main/docs/story-main-20261214.md">主線完整紀錄</a></p>
