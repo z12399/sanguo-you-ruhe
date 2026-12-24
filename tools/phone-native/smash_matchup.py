@@ -19,16 +19,15 @@ WORK = Path('outputs/phone-native/matchup'); BASE = Path('outputs/phone-native/d
 GROUPS = [*range(107, 116), *range(200, 208), *range(300, 308)]
 FLOORS = [70, 80, 90, 100, 110, 120, 130, 140, 150]
 SIDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]   # 都有 Lv60
-CARDS = {x['instance']: x for x in json.load(open(G.ROSTER, encoding='utf-8'))['cards']}
-MING = G.INS_BY_NAME.get('冥陣') or G.INS_BY_NAME['冥阵']
+ROSTER = Path('evidence/roster-20261223/cards.json')   # 321 張，已含沙摩柯冥陣 Lv67、鞠義衛道! Lv64
+CARDS = {x['instance']: x for x in json.load(open(ROSTER, encoding='utf-8'))['cards']}
 
 
 def card(k):
-    """12/18 卡表＋12/23 已知變動：沙摩柯 1★67 冥陣、鞠義衛道! 64。"""
-    c = dict(CARDS[k]['card']); lv = {'card317': 67, 'card224': 64}.get(k)
-    if lv: c['level'] = lv; c['attack'], c['hp'] = G.panel(c['id'], lv)
-    if k == 'card317': c['inscription'] = MING
-    return c, CARDS[k]['cost']
+    return dict(CARDS[k]['card']), CARDS[k]['cost']
+
+
+LOSS = []   # 最近一批每個 job 的敗因：[城牆被打穿, 卡死光或超時, 敗場回合總和]
 
 
 def batch(jobs, n, seed0):
@@ -53,11 +52,13 @@ def batch(jobs, n, seed0):
     env = dict(os.environ, MSYS_NO_PATHCONV='1', ANDROID_SERIAL='R5CT120ZJLY', SGRUN='E:/sanguo-you-ruhe/outputs/phone-native/sgrun')
     sh = shutil.which('sh') or 'C:/Program Files/Git/usr/bin/sh.exe'
     subprocess.run([sh, 'tools/phone-native/run_phone.sh', d.as_posix(), '-j', '6'], env=env, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    w = [0] * len(jobs); r = [0] * len(jobs); c = [0] * len(jobs)
+    w = [0] * len(jobs); r = [0] * len(jobs); c = [0] * len(jobs); LOSS[:] = [[0, 0, 0] for _ in jobs]
     for l in open(d / 'phone-results.jsonl', encoding='utf-8'):
         if l[0] != '{': continue
         o = json.loads(l); assert 'error' not in o, o
         j = own[o['index']]; w[j] += o['down_win']; r[j] += o['ui_round']; c[j] += 1
+        if not o['down_win']:
+            x = LOSS[j]; x[0] += o['wall_down'] <= 0; x[1] += o['wall_down'] > 0; x[2] += o['ui_round']
     assert all(x == n for x in c), '場數不齊'
     return [(a, b / n) for a, b in zip(w, r)]
 
