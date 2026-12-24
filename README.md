@@ -22,7 +22,7 @@
 - [命運!會跳出哪些牌](docs/fate-cards.md)、[兌換商店可能的交易](docs/exchange-shop.md)
 - [遊戲規則與待確認事項](docs/rules.md)、[資料來源](docs/sources.md)
 - [協作規則](AGENTS.md)：開工前先看
-- 多一顆六階幻化!要給誰：[幻化報告](docs/huanhua-spare-20261222.md)
+- 六階幻化!要給誰：[12/24 五張候選（諸葛亮、法正、馬騰、沙摩柯、盧植）](docs/huanhua-candidates-20261224.md)、[12/22 報告](docs/huanhua-spare-20261222.md)
 
 ## 資料夾
 
