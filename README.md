@@ -19,7 +19,8 @@
 ## 規則與資料
 
 - **[目前持有](docs/owned-now.md)：卡的等級星級銘文、兵法、備用銘文、道具（12/23）。查等級先看這頁**
-- [命運!會跳出哪些牌](docs/fate-cards.md)、[兌換商店可能的交易](docs/exchange-shop.md)
+- [命運!會跳出哪些牌](docs/fate-cards.md)、[兌換商店與節日活動（12/25 更新）](docs/exchange-shop.md)
+- [寶庫這盤選法正還是程昱（12/25）](docs/chengyu-fazheng-vault-20261225.md)
 - [遊戲規則與待確認事項](docs/rules.md)、[資料來源](docs/sources.md)
 - [協作規則](AGENTS.md)：開工前先看
 - 六階幻化!要給誰：[12/24 五張候選（諸葛亮、法正、馬騰、沙摩柯、盧植）](docs/huanhua-candidates-20261224.md)、[12/22 報告](docs/huanhua-spare-20261222.md)
