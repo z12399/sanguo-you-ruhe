@@ -6,7 +6,7 @@ import json; d=json.load(open('$W/run.json',encoding='utf-8')); w=[e for e in d[
 old() { echo $(( $(date +%s) - $(stat -c %Y "$1" 2>/dev/null || echo 0) )); }
 s0="$(snap)"; r0="${s0#* }"
 while [ $(date +%s) -lt $END ]; do
-  grep -q "停止\|停在\|Traceback" $W/auto.log && { WHY=推關程式停下; break; }
+  grep -q "停止\|停在\|Traceback\|程式結束" $W/auto.log && { WHY=推關程式停下; break; }
   s="$(snap 2>/dev/null)"; [ -n "$s" ] && { [ "${s%% *}" -ge "$G" ] && { WHY=到指定關; break; }; [ "${s#* }" != "$r0" ] && { WHY=有輸或用掉刷新重置; break; }; }
   [ -e $W/charging-hard ] && { WHY="手機紅燈 $(cat $W/charging-hard)"; break; }
   [ $(old $W/guard.json) -gt 180 ] && { WHY=看門狗沒在跑; break; }

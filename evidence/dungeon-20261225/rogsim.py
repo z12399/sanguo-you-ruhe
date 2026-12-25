@@ -6,7 +6,7 @@
   我方等級＝50＋(關數−1)//5，上限 90；我方城牆＝ExpConfig hp[等級]；統率上限＝ExpConfig cost[等級]。
 卡名、銘文名一律簡體（與設定檔相同）。
 """
-import csv, json, os, random, subprocess, time, xml.etree.ElementTree as ET
+import csv, json, os, random, re, subprocess, time, xml.etree.ElementTree as ET
 import base64, gzip, threading
 from functools import lru_cache
 from pathlib import Path
@@ -174,7 +174,7 @@ def _call(tag, data, jobs_n):
                 if q[0] is None or q[0].poll() is not None:
                     q[0] = subprocess.Popen([*ADB, 'shell', '-T', 'sh'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=dict(os.environ, MSYS_NO_PATHCONV='1'), bufsize=0)
                 q[2] += 1; end = '==END%d==' % q[2]; p = q[0]
-                cmd = ('cd %s; echo ==RDY==; head -c %d | base64 -d | zcat > %s.tsv; ./sgbatch_p ../libMyGame.so base-live %s.tsv -j %d > %s.out 2> %s.err < /dev/null; echo rc=$?; tail -1 %s.err; grep -c error %s.err; echo ==OUT==; cat %s.out; rm %s.tsv; echo %s\n'
+                cmd = ('cd %s; echo ==RDY==; head -c %d | base64 -d | zcat > %s.tsv; ./sgbatch_p ../libMyGame.so base-live %s.tsv -j %d > %s.out 2> %s.err < /dev/null; echo rc=$?; tail -1 %s.err; grep error %s.err; echo ==OUT==; cat %s.out; rm %s.tsv; echo %s\n'
                        % (DEST, len(z), tag, tag, jobs_n, tag, tag, tag, tag, tag, tag, end)).encode()
                 p.stdin.write(cmd); p.stdin.flush(); buf = b''; e = end.encode()
                 while b'==RDY==' not in buf:                                  # 等對方準備好才送資料，免得 shell 把資料當指令先讀走
@@ -207,25 +207,32 @@ def run(jobs, n, seed0=1, tag='b', jobs_n=8, quiet=True):
             m = n // k + (1 if v < n % k else 0)
             lines.append(template(len(own), d, sid, gate, stage, lid, v, seed0 * 1000003 + lid * 1009 + v * 101, m))
             own.append(j)
-    t = time.time()
-    for go in range(4):                                   # 看門狗（guard.py）亮紅燈時先等；算到一半被它停掉的那批，解除後重跑
+    t = time.time(); got, todo, bad, r = {}, list(range(len(lines))), 0, ''
+    for go in range(14):                                  # 看門狗（guard.py）亮紅燈時先等；算到一半被它停掉的那批，解除後重跑
         while RED.exists(): time.sleep(10)
-        r, out = _call(tag, ('\n'.join(lines) + '\n').encode('utf-8'), jobs_n)
-        if 'rc=0' in r: break
-        time.sleep(3)
-        if go == 3 or not RED.exists(): raise SystemExit('手機端失敗：' + r[-1500:])
+        r, out = _call(tag, ('\n'.join(lines[i] for i in todo) + '\n').encode('utf-8'), jobs_n); O = {int(c[0]): c for c in (l.split('\t') for l in out.splitlines() if l)}
+        if 'rc=0' in r and len(O) == len(todo): got.update(O); break
+        hung = {int(x) for x in re.findall(r'"index":(\d+)[^\n]*microstep', r)}      # 互相反彈、召喚不停的隊：戰鬥跑不完，沒算完的場次當輸；同一個工作行程裡被牽連的別隊重跑
+        if hung and len(O) == len(todo):
+            for i in todo:
+                if i in hung or O[i][2] == O[i][3] or go >= 8: got[i] = O[i]
+            for i in hung:
+                q = jobs[own[i]]
+                with open(WORK / 'hang.txt', 'a', encoding='utf-8') as f: f.write('%s 第%d關 敵%d 兵法%d 少%d/%s場 %s\n' % (time.strftime('%m-%d %H:%M'), q[3], q[4], q[1], int(O[i][2]) - int(O[i][3]), O[i][2], show(q[0])))
+            todo = [i for i in todo if i not in got]
+            if not todo: break
+            continue
+        time.sleep(3); bad += 1
+        if bad > 3 or not RED.exists() and 'rc=0' not in r and bad > 1: raise SystemExit('手機端失敗：' + r[-1500:])
     if not quiet: print(r.split('\n')[1], '全程 %.1f 秒' % (time.time() - t), flush=True)
-    res = [dict(win=0, n=0, round=0., wall_down=0., wall_up=0., left_down=0., left_up=0., over=0, bits='') for _ in jobs]
-    seen = 0
-    for l in out.splitlines():
-        c = l.split('\t')
-        o = res[own[int(c[0])]]; g = int(c[3]); seen += 1
-        if int(c[2]) != g: raise SystemExit('場數不齊')
-        o['win'] += int(c[4]); o['over'] += int(c[5]); o['n'] += g; o['bits'] += c[11]
+    if len(got) != len(lines): raise SystemExit('範本不齊')
+    res = [dict(win=0, n=0, round=0., wall_down=0., wall_up=0., left_down=0., left_up=0., over=0, got=0, bits='') for _ in jobs]
+    for i, c in sorted(got.items()):
+        o = res[own[i]]; g = int(c[3])
+        o['win'] += int(c[4]); o['over'] += int(c[5]); o['n'] += int(c[2]); o['got'] += g; o['bits'] += c[11].replace('x', '0')
         for key, x in zip(('round', 'wall_down', 'wall_up', 'left_down', 'left_up'), c[6:11]): o[key] += float(x) * g
-    if seen != len(own): raise SystemExit('範本不齊')
     for o in res:
-        for key in ('round', 'wall_down', 'wall_up', 'left_down', 'left_up'): o[key] /= o['n']
+        for key in ('round', 'wall_down', 'wall_up', 'left_down', 'left_up'): o[key] /= max(1, o['got'])
     return res
 
 
