@@ -1,12 +1,12 @@
 """探地牢自動推關。用法：python auto.py <最多打幾關> <停在第幾關前> [找陣容秒數]
-只按：挑戰、佈陣、保存、自動、跳過、銘文確定、關閉獎勵視窗。
-不按刷新、重置、任何元寶或金券按鈕；選卡、戰敗、體力不足、不認得的畫面一律停下。"""
+只按：挑戰、佈陣、保存、自動、跳過、銘文確定、選卡確定、關閉獎勵視窗、免費的刷新與重置（各 10 次，視窗提到元寶或金券就取消並停下）。
+絕不按「重玩」、元寶或金券按鈕；不認得的畫面一律停下。"""
 import json, os, sys, time
 import numpy as np
-import ui, brain as B, rogsim as R, opt, libd, deepw, inswide, faces
+import ui, brain as B, rogsim as R, opt, libd, deepw, inswide, faces, decide
 
 SNAME = {1: '雷暴', 2: '援兵', 3: '石肤', 4: '破魔', 5: '鼓舞', 6: '骨刺', 7: '爆破', 8: '复生', 9: '毁灭', 10: '术镜', 11: '净化', 12: '修葺', 13: '禁言', 14: '缴械', 15: '封印', 16: '晕眩'}
-FLOOR = .75                               # 低於這個模擬勝率就停下，由人決定打或刷新
+FLOOR = .9                                # 低於這個模擬勝率才需要算「打還是刷新」
 INAMES = [R.INAME[i] for i in R.INS if i in R.INAME]
 
 
@@ -267,13 +267,14 @@ def enemy(im, stage):
 
 def fight(start=True, stage=None):
     if start: ui.tap(742, 1440, 2.5)
-    t = time.time()
+    t = time.time(); seen = not start
     while time.time() - t < 150:
         k, im, a = look()
         if k in ('win', 'lose'): return k, im
         if k == 'nostam': bail(im, '體力不足')
-        if k == 'battle': ui.tap(904, 1710, .8)
+        if k == 'battle': seen = True; ui.tap(904, 1710, .8)
         elif k == 'map' and stage and maxstage(im, stage) == stage: return 'win', im      # 勝利畫面被跳過鍵關掉了，用最大關數確認
+        elif k == 'map' and stage and seen and maxstage(im, stage - 1) == stage - 1: return 'lose', im      # 失敗畫面被跳過鍵關掉了
         elif k in ('stage', 'map') and time.time() - t > 12: bail(im, '沒有進入戰鬥')
         else: time.sleep(.4)
     bail(im, '戰鬥逾時')
@@ -287,6 +288,42 @@ def finish(d, res, im, n, t0):
     return res == 'win'
 
 
+def left_of(im, kind):
+    """讀地圖上「刷新(N)」「重置(N)」的剩餘免費次數；讀不到回 None。"""
+    c = im.crop((590, 540, 792, 600) if kind == '刷新' else (828, 540, 1032, 600)); g = []
+    for v in (c, c.resize((c.width * 2, c.height * 2)), ui.white(c, 2, 190), ui.white(c, 3, 170), ui.white(c, 4, 200)):
+        x = ''.join(ch for z in ui.ocr(v) for ch in z[0] if ch.isdigit())
+        if x and int(x) <= 10: g.append(int(x))
+    return max(set(g), key=g.count) if g else None
+
+
+def spend(kind, d, stage):
+    """在地圖上用一次免費的刷新或重置。次數要和紀錄相符，視窗文字要對，提到元寶或金券就取消。"""
+    left = d.setdefault('left', {'刷新': 10, '重置': 10}); im = ui.shot(); n = left_of(im, kind)
+    if n != left[kind] or n <= 0: bail(im, '%s 次數讀到 %s，紀錄是 %s' % (kind, n, left[kind]))
+    ui.tap(690 if kind == '刷新' else 928, 568, 1.6); k, im, a = look(); im.save(ui.OUT + '%s_popup.png' % ('refresh' if kind == '刷新' else 'reset'))
+    c = im.crop((120, 730, 960, 1190)); t = ''.join(ui.T2S(z[0]) for v in (c, c.resize((1680, 920)), ui.white(c, 2, 190), ui.white(c, 3, 170)) for z in ui.ocr(v))
+    want = '刷新当前关卡' if kind == '刷新' else '重置探地牢'                      # 免費時的視窗原文（2026-12-12 截圖）：確定刷新當前關卡？／是否要重置探地牢？
+    if k != 'confirm' or want not in t or any(w in t for w in ('元宝', '金券', '购买', '花费', '重玩')):
+        if k == 'confirm': ui.tap(728, 1094, 1.2)
+        bail(im, '%s 視窗不對（%s）：%s' % (kind, k, t[:80]))
+    if not (R.WORK / ('ok_refresh' if kind == '刷新' else 'ok_reset')).exists(): bail(im, '第一次用%s，視窗停在畫面上等人看：%s' % (kind, t[:80]))
+    ui.tap(350, 1094, 2.2); k, im, a = wait({'map'}, 8); n2 = left_of(im, kind)
+    if k != 'map' or n2 != n - 1: bail(im, '%s 之後畫面不對（%s，剩 %s）' % (kind, k, n2))
+    left[kind] = n - 1; d.setdefault('spent', []).append(dict(kind=kind, stage=stage, t=time.strftime('%m-%d %H:%M'))); B.save(d)
+    say('  用掉一次免費%s，剩 %d 次' % (kind, n - 1))
+
+
+def close_lose():
+    """關掉失敗畫面回到地圖。"""
+    for y in (1500, 1500, 1400, 1650, 1300):
+        k, im, a = look()
+        if k == 'map': return
+        ui.tap(540, y, 1.5)
+    k, im, a = wait({'map'}, 6)
+    if k != 'map': bail(im, '失敗後回不到地圖')
+
+
 def maxstage(im, want=None):
     """讀地圖上的「最大關數」；幾種讀法裡有一種等於 want 就算相符。"""
     g = []
@@ -297,6 +334,14 @@ def maxstage(im, want=None):
     return max(set(g), key=g.count) if g else None
 
 
+def again(d, im, stage):
+    """輸了：用一次免費重置，回到同一關。同一關勝率九成以上卻輸兩次就停下查原因。"""
+    bad = [e for e in d['log'] if e['stage'] == stage and not e.get('win') and e.get('p', 0) >= .9]
+    if len(bad) >= 2: bail(im, '第 %d 關模擬九成以上卻輸了 %d 次，停下查原因' % (stage, len(bad)))
+    if d.setdefault('left', {'刷新': 10, '重置': 10})['重置'] <= 0: bail(im, '重置用完了')
+    close_lose(); spend('重置', d, stage)
+
+
 def main(maxn, stop, secs):
     d = B.load(); n = 0; t0 = time.time()
     try:
@@ -305,7 +350,7 @@ def main(maxn, stop, secs):
             stage = 1 + max([e['stage'] for e in d['log'] if e.get('win')], default=0)
             if k in ('battle', 'win', 'lose') and 'pending' in d:        # 接手沒收尾的戰鬥
                 res, im = (k, im) if k != 'battle' else fight(False, d['pending']['stage']); n += 1
-                if not finish(d, res, im, n, t0): break
+                if not finish(d, res, im, n, t0): again(d, im, stage)
             elif k == 'map' and 'pending' in d and maxstage(im, d['pending']['stage']) == d['pending']['stage']: finish(d, 'win', im, n, t0)      # 已贏但還沒登記
             elif k == 'map':
                 if n >= maxn or stage >= stop: say('到達本次上限，停在第 %d 關前' % stage); break
@@ -334,11 +379,17 @@ def main(maxn, stop, secs):
                 finally: R.see()
                 p, c = rows[0]; deck = [x[0] for x in o.names(c)]
                 say('第%d關 %s(%d) %.1f%% %s' % (stage, name, lid, 100 * p, o.text(c)))
-                if p < FLOOR: bail(im, '勝率只有 %.1f%%，停下判斷要打還是刷新' % (100 * p))
+                if p < FLOOR:                               # 打還是刷新：比較期望還能過幾關
+                    left = d.setdefault('left', {'刷新': 10, '重置': 10}); a, b, th = decide.advise(stage, p, left['重置'], left['刷新'], .01)
+                    say('  打 → 期望再過 %.1f 關；刷新 → %.1f 關；門檻 %.0f%%（剩重置 %d、刷新 %d）→ %s' % (a, b, 100 * th, left['重置'], left['刷新'], '刷新' if b > a else '打'))
+                    if b > a:
+                        ui.tap(172, 440, 1.5); k, im, a = wait({'map'}, 8)
+                        if k != 'map': bail(im, '回不到地圖')
+                        d.setdefault('skipped', []).append(dict(stage=stage, lid=lid, p=round(p, 3))); spend('刷新', d, stage); continue
                 set_team(deck, c[1], [tuple(x) for x in d['owned']], stage)
                 d['pending'] = dict(stage=stage, lid=lid, p=round(p, 3), sid=c[1], deck=deck, ins=[x[1] for x in o.names(c)]); B.save(d)
                 res, im = fight(stage=stage); n += 1
-                if not finish(d, res, im, n, t0): break
+                if not finish(d, res, im, n, t0): again(d, im, stage)
             elif '获得' in a: say('  獎勵視窗', a[:60]); ui.tap(540, 1400, 1.2)      # 過關獎勵，點空白處關閉
             else: bail(im, '不認得的畫面：' + a[:120])
     except Stop as e: say('停止：', e)

@@ -1,7 +1,7 @@
 """背景陣容庫：針對目前持牌，輪流替接下來會遇到的每組敵陣找最佳隊，存 WORK/lib.d/<敵陣>.json。
 推關程式拿它當種子、挑銘文時也用它評估。用法：python libd.py <part> <parts> <最長秒數> [每組秒數]
 每次造訪：從庫裡的好隊出發加深，或（每三次一次）完全從頭找新路線；再把新舊陣容用同一組種子重打，留最好的 24 隊。"""
-import json, os, sys, time
+import json, os, subprocess, sys, time
 import rogsim as R, opt, brain as B
 
 D = R.WORK / 'lib.d'; D.mkdir(exist_ok=True)
@@ -44,13 +44,21 @@ def store(o, lid, cands, T, part=0, n=240, keep=24, same=3):
     return f(out[0], 62), out[0]
 
 
+def battery():
+    """手機電量百分比；讀不到當 100。USB 供電跟不上滿載，電量低就讓背景計算休息。"""
+    try: return int(next(x for x in subprocess.run([*R.ADB, 'shell', 'dumpsys', 'battery'], capture_output=True, text=True, timeout=20).stdout.splitlines() if ' level:' in x).split(':')[1])
+    except Exception: return 100
+
+
 if __name__ == '__main__':
     part, parts, limit = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3]); secs = float(sys.argv[4]) if len(sys.argv) > 4 else 7
     t0 = time.time(); done = {}; cnt = {}
     while time.time() - t0 < limit:
         f = R.WORK / 'busy'
         while f.exists() and time.time() - f.stat().st_mtime < 420: time.sleep(1)
-        d = B.load(); st = stage_now(d); T = st + (2 if st < 55 else 6); key = json.dumps(d['owned'])
+        lv = battery()
+        if lv < 30: time.sleep(120); continue
+        w0 = time.time(); d = B.load(); st = stage_now(d); T = st + (2 if st < 55 else 6); key = json.dumps(d['owned'])
         ids = R.level_ids(T)[part::parts]; H = hard(st)
         if H: ids = ids + [l for l in R.level_ids(H)[part::parts] if l not in ids]      # 同時準備下一段
         def cost(l):                                       # 越小越先排：弱的多排幾輪，已接近全勝的少排
@@ -64,3 +72,4 @@ if __name__ == '__main__':
         p, c = store(o, l, o.top(14), TT, part)
         done[(l, key)] = (done.get((l, key), (0, 0, 0))[0] + 1, time.time(), p)
         with open(R.WORK / 'lib.log', 'a', encoding='utf-8') as fh: fh.write('%s %d %d %s %.3f%s %s\n' % (time.strftime('%H:%M:%S'), TT, l, R.ROG[l].get('name'), p, ' 新' if fresh else '', o.text(c)))
+        time.sleep((time.time() - w0) * (0 if lv >= 65 else .5 if lv >= 50 else 1.5))      # 電量越低休息越久

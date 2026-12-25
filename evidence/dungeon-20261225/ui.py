@@ -166,18 +166,25 @@ def lineup(img, names):
     return out
 
 
-def pick(name, pages=7, wait=1.3):
-    """選擇卡牌頁：找到並上場。成功回傳 True。"""
-    for p in range(pages):
-        s, x, y = locate(shot(), name)
-        if s > .85 and y < 1470:
-            tap(x, y, wait)
+def pick(name, pages=8, wait=1.3):
+    """選擇卡牌頁：找到並上場。成功回傳 True。第一輪沒找到（多半是畫面還在動）就捲回最上面再找一次。"""
+    for go in range(2):
+        for _ in range(8):
             im = shot()
-            if same(im, (52, 402, 536, 1130), name) < .85 and same(im, (52, 394, 536, 1120), name) < .85:
-                time.sleep(1); im = shot()
-                if max(same(im, (52, 402, 536, 1130), name), same(im, (52, 394, 536, 1120), name)) < .85: im.save(OUT + 'err_pick.png'); return False
-            tap(540, 1615, wait + .4); return True
-        swipe(540, 1400, 540, 1400 - 2 * GDY, 700, .9)
+            if state(im) == 'list': break
+            time.sleep(.4)
+        for p in range(pages):
+            s, x, y = locate(im if p == 0 else shot(), name)
+            if s > .85 and y < 1470:
+                tap(x, y, wait)
+                im = shot()
+                if same(im, (52, 402, 536, 1130), name) < .85 and same(im, (52, 394, 536, 1120), name) < .85:
+                    time.sleep(1); im = shot()
+                    if max(same(im, (52, 402, 536, 1130), name), same(im, (52, 394, 536, 1120), name)) < .85: im.save(OUT + 'err_pick.png'); return False
+                tap(540, 1615, wait + .4); return True
+            swipe(540, 1400, 540, 1400 - 2 * GDY, 700, .9)
+        for _ in range(6): swipe(540, 700, 540, 1500, 350, .4)
+        time.sleep(.8)
     return False
 
 

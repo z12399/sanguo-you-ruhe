@@ -1,7 +1,7 @@
 """挑銘文（廣）：五個選項 × 每張能裝的卡，對後面關段的每組敵陣，
 把裝了新銘文的那張卡「原位更新」或「換進現有好陣容的任一位置」，看各敵陣最佳勝率的平均升多少。
 比 brain.choose_ins_lib 多看了目前沒上場的卡。用法：python inswide.py <關數> "<五個銘文>" [評估關數]"""
-import collections, sys, time
+import collections, json, sys, time
 import rogsim as R, libd, brain as B
 
 
@@ -69,7 +69,13 @@ def choose(owned, options, stage, T=None, tag='iw', teams=3, per=6, quiet=True):
     for k in top:
         w = {l: max(keepb(k, l), max((p for p, _ in C[(k, l)]), default=0)) for l in weak}
         w.update({l: max(keepb(k, l), D[(k, l)]) if k[1] in L[l][0][1] else base[l] for l in st}); rows.append((sum(w.values()) / len(L), k[0], k[1], have[k[1]], w))
-    rows.sort(key=lambda r: -(r[0] + (.003 if not r[3] else 0))); b = sum(base.values()) / len(L)      # 差不多時優先裝給還沒有銘文的卡，不浪費舊銘文
+    try: late = json.load(open(R.WORK / 'lateins.json', encoding='utf-8'))
+    except Exception: late = dict(own={}, gain={})
+    lam = 9 / max(9., 137. - stage)                      # 第 120 關後那 11 組敵陣的權重（相對於眼前這段每關）
+    far = lambda n, op: late['gain'].get(n, {}).get(op, 0) / 100 if late['own'].get(n) == have[n] else 0
+    # 差不多時優先裝給還沒有銘文的卡，不浪費舊銘文；也別弄壞後段要靠的卡
+    score = lambda r: r[0] + (.003 if not r[3] else 0) + lam * far(r[2], r[1])
+    rows.sort(key=lambda r: -score(r)); b = sum(base.values()) / len(L)
     if not quiet:
         print('第 %d 關 %d 組，基準 %.1f%%，弱勢 %d 組，%d 萬場 %.0f 秒' % (T, len(L), 100 * b, len(weak), fights // 10000, time.time() - t0))
         for p, op, n, old, w in rows:
