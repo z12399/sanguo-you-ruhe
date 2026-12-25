@@ -3,7 +3,7 @@ import collections, glob, json, shutil
 import rogsim as R
 W = R.WORK; old = W / 'late_old.json'
 if not old.exists(): shutil.copy(W / 'late.json', old)
-S = [json.loads(x) for g in glob.glob(str(W / 'clate-*.jsonl')) for x in open(g, encoding='utf-8')]; S = S[-70:]
+S = [json.loads(x) for g in glob.glob(str(W / '*clate*.jsonl')) for x in open(g, encoding='utf-8')]
 u, n = collections.Counter(), collections.Counter()
 for s in S:
     w = .2 + s['p']; c = collections.Counter(x[0] for t in s['teams'] for x in t[0])

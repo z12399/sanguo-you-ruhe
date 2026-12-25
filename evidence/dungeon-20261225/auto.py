@@ -3,6 +3,7 @@
 絕不按「重玩」、元寶或金券按鈕；不認得的畫面一律停下。"""
 import json, os, sys, time
 import numpy as np
+from PIL import Image
 import ui, brain as B, rogsim as R, opt, libd, deepw, inswide, faces, decide
 
 SNAME = {1: '雷暴', 2: '援兵', 3: '石肤', 4: '破魔', 5: '鼓舞', 6: '骨刺', 7: '爆破', 8: '复生', 9: '毁灭', 10: '术镜', 11: '净化', 12: '修葺', 13: '禁言', 14: '缴械', 15: '封印', 16: '晕眩'}
@@ -25,6 +26,9 @@ def look():
         elif '失败' in a: k = 'lose'
         elif '获得' in a: k = 'get'
         elif '体力' in a and ('不足' in a or '购买' in a): k = 'nostam'
+        if k == '?':                                        # 整頁辨識漏字時，單獨放大標題再讀一次
+            t = ''.join(ui.T2S(z[0]) for v in (im.crop((300, 700, 780, 790)), im.crop((300, 700, 780, 790)).resize((1440, 270))) for z in ui.ocr(v))
+            if '可选择' in t or '张卡' in t: k = 'cards'
     return k, im, a
 
 
@@ -44,14 +48,16 @@ def bail(im, why): im.save(ui.OUT + 'stop.png'); raise Stop(why)
 
 # ---- 體力 ----
 def stamina(im):
-    """左上角體力數字；讀不到回 None。"""
-    c = im.crop((258, 272, 420, 326))
-    for v in (c, c.resize((486, 162)), ui.white(c, 3, 170), ui.white(c, 4, 200)):
-        t = ''.join(z[0] for z in ui.ocr(v)).replace('O', '0').replace('o', '0').replace('／', '/')
-        if '/' in t:
-            a = ''.join(ch for ch in t.split('/')[0] if ch.isdigit())
-            if a and int(a) <= 200: return int(a)
-    return None
+    """左上角體力數字（上限 130）；幾種讀法投票，讀不到回 None。斜線常被讀掉，所以去掉結尾的 130／30 取前段。"""
+    g = []
+    for box, k, th in (((258, 272, 420, 326), 3, 200), ((258, 272, 420, 326), 2, 0), ((258, 272, 420, 326), 4, 0), ((258, 272, 420, 326), 4, 170), ((262, 278, 384, 322), 4, 170), ((262, 278, 384, 322), 3, 150), ((262, 276, 392, 326), 4, 210)):
+        c = im.crop(box)
+        if th: w = ui.white(c, k, th); v = Image.new('L', (w.width + 80, w.height + 80), 255); v.paste(w, (40, 40))
+        else: v = c.resize((c.width * k, c.height * k), Image.LANCZOS)
+        t = ''.join(z[0] for z in ui.ocr(v, 'one')).replace('O', '0').replace('o', '0').replace('／', '/'); x = ''.join(ch for ch in (t.split('/')[0] if '/' in t else t) if ch.isdigit())
+        if '/' not in t: x = x[:-3] if x.endswith('130') else x[:-2] if x.endswith('30') else ''
+        if x and int(x) <= 200: g.append(int(x))
+    return max(set(g), key=g.count) if g and max(g.count(q) for q in set(g)) >= 2 else None
 
 
 def goto_dungeon():
@@ -343,7 +349,7 @@ def again(d, im, stage):
 
 
 def main(maxn, stop, secs):
-    d = B.load(); n = 0; t0 = time.time()
+    d = B.load(); n = odd = 0; t0 = time.time()
     try:
         while True:
             k, im, a = wait({'map', 'ins', 'cards', 'stage', 'win', 'lose', 'battle', 'editor', 'strat', 'list', 'get', 'saved'}, 12)
@@ -355,7 +361,7 @@ def main(maxn, stop, secs):
             elif k == 'map':
                 if n >= maxn or stage >= stop: say('到達本次上限，停在第 %d 關前' % stage); break
                 f = stamina(im)
-                if f is not None and f < 6: refuel(3); continue
+                if f is not None and f < 20: refuel(3); continue
                 g = maxstage(im, stage - 1)
                 if g is not None and g != stage - 1: bail(im, '最大關數讀到 %s，與紀錄的第 %d 關不符' % (g, stage))
                 ui.tap(*((795, 1358) if stage % 2 else (278, 1364)), 1.3)
@@ -391,7 +397,11 @@ def main(maxn, stop, secs):
                 res, im = fight(stage=stage); n += 1
                 if not finish(d, res, im, n, t0): again(d, im, stage)
             elif '获得' in a: say('  獎勵視窗', a[:60]); ui.tap(540, 1400, 1.2)      # 過關獎勵，點空白處關閉
-            else: bail(im, '不認得的畫面：' + a[:120])
+            else:
+                odd += 1                                    # 可能是動畫途中，等一下再看
+                if odd >= 4: bail(im, '不認得的畫面：' + a[:120])
+                time.sleep(1.5); continue
+            odd = 0
     except Stop as e: say('停止：', e)
 
 

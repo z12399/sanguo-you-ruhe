@@ -12,7 +12,7 @@ def stage_now(d): return 1 + max([e['stage'] for e in d['log'] if e.get('win')],
 
 def hard(st):
     """眼前這段已接近全勝時，用來分高下的較難關卡（下一段敵陣）。"""
-    return 45 if st <= 24 else 66 if st <= 54 else 126 if 100 <= st <= 119 else None
+    return 45 if st <= 24 else 66 if st <= 54 else 126 if 81 <= st <= 119 else None
 
 
 def rows(lid):
@@ -58,7 +58,7 @@ if __name__ == '__main__':
         while f.exists() and time.time() - f.stat().st_mtime < 420: time.sleep(1)
         lv = battery()
         if lv < 30: time.sleep(120); continue
-        w0 = time.time(); d = B.load(); st = stage_now(d); T = st + (2 if st < 55 else 6); key = json.dumps(d['owned'])
+        w0 = time.time(); d = B.load(); st = stage_now(d); T = st + (2 if st < 55 else 8); key = json.dumps(d['owned'])
         ids = R.level_ids(T)[part::parts]; H = hard(st)
         if H: ids = ids + [l for l in R.level_ids(H)[part::parts] if l not in ids]      # 同時準備下一段
         def cost(l):                                       # 越小越先排：弱的多排幾輪，已接近全勝的少排
@@ -72,4 +72,4 @@ if __name__ == '__main__':
         p, c = store(o, l, o.top(14), TT, part)
         done[(l, key)] = (done.get((l, key), (0, 0, 0))[0] + 1, time.time(), p)
         with open(R.WORK / 'lib.log', 'a', encoding='utf-8') as fh: fh.write('%s %d %d %s %.3f%s %s\n' % (time.strftime('%H:%M:%S'), TT, l, R.ROG[l].get('name'), p, ' 新' if fresh else '', o.text(c)))
-        time.sleep((time.time() - w0) * (0 if lv >= 65 else .5 if lv >= 50 else 1.5))      # 電量越低休息越久
+        time.sleep((time.time() - w0) * (0 if lv >= 65 else .5 if lv >= 50 else 1.5 if lv >= 44 else 3))      # 電量越低休息越久

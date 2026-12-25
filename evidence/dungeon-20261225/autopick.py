@@ -8,7 +8,9 @@ from cards import pair_value
 def say(*a): print(time.strftime('%H:%M:%S'), *a, flush=True)
 
 
-def span(stage): return (max(68, stage + 20), max(84, stage + 40)) if stage <= 60 else (stage + 12, stage + 34)
+def span(stage):
+    """兩個評估關數：近的看眼前，遠的從第 86 關起固定看第 120 關以後那批難隊。"""
+    return (max(68, stage + 20), max(84, stage + 40)) if stage <= 60 else (stage + 12, stage + 34) if stage <= 81 else (stage + 12, 126) if stage <= 106 else (stage + 14, stage + 30)
 
 
 def evaluate(opts, stage, n=2, secs=12):
@@ -17,7 +19,7 @@ def evaluate(opts, stage, n=2, secs=12):
     ps = [subprocess.Popen(py + ['cards.py', str(t), ' '.join(opts), str(secs)], stdout=open(R.WORK / ('cards-%d.txt' % t), 'w', encoding='utf-8')) for t in T]
     if any(p.wait() for p in ps): raise SystemExit('選卡評估失敗')
     J = [json.load(open(R.WORK / ('cards-%d.json' % t), encoding='utf-8')) for t in T]
-    late = json.load(open(R.WORK / 'late.json', encoding='utf-8')); pre = lambda pr: (5 if stage > 50 else 3) * sum(late.get(o, .1) for o in pr)
+    late = json.load(open(R.WORK / 'late.json', encoding='utf-8')); pre = lambda pr: (3 if stage <= 50 else 5 if stage <= 81 else 3 if stage <= 100 else 2) * sum(late.get(o, .1) for o in pr)
     V = {pr: sum(100 * pair_value(rows, pr) for rows in J) / 2 + pre(pr) for pr in itertools.combinations(opts, n)}
     rk = sorted(V, key=lambda p: -V[p]); base = [100 * pair_value(rows, ()) for rows in J]
     loss = {o: sum(100 * sum(r['best'] - r['wo'][o] for r in rows) / len(rows) for rows in J) / 2 for o in opts}

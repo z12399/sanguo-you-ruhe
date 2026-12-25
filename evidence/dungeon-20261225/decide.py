@@ -6,23 +6,26 @@ sys.setrecursionlimit(100000)
 
 
 def future():
-    """第 120 關以後敵陣的估計勝率：condlate.py 抽樣（目前持牌＋隨機補牌）的平均，樣本少就往 35% 收。"""
-    import glob
-    S = [json.loads(x) for g in glob.glob(str(R.WORK / 'clt-*.jsonl')) for x in open(g, encoding='utf-8')]
-    out = {}
-    for l in {s['l'] for s in S if s['l'] >= 300}:
-        v = [s['p'] for s in S if s['l'] == l and s['T'] == 122]; out[l] = (sum(v) + .35 * 2) / (len(v) + 2)
-    return out
+    """第 120 關以後敵陣的估計勝率：clate.py（照實際選卡方式一路拿到第 120 關的持牌）抽樣平均；同名敵陣互相借一點，樣本少就往 40% 收。"""
+    import collections, glob
+    by = collections.defaultdict(list)
+    for g in glob.glob(str(R.WORK / '*clate*.jsonl')):
+        for s in map(json.loads, open(g, encoding='utf-8')): by[s['l']].append((s['p'], 1. if 'old' not in g else .5))
+    m = lambda v: sum(p * w for p, w in v); n = lambda v: sum(w for _, w in v); same = collections.defaultdict(list)
+    for l, v in by.items(): same[R.ROG[l].get('name')] += v
+    return {l: (m(v) + 1.5 * (m(same[R.ROG[l].get('name')]) + .4) / (n(same[R.ROG[l].get('name')]) + 1)) / (n(v) + 1.5) for l, v in by.items()}
 
 
-def dist(stage, drift=0.0):
-    """第 stage 關遇到各敵陣的 (機率, 勝率)。drift＝每關 logit 下降量（卡變強會抵銷）。沒有陣容庫資料的用 future()，再沒有就 35%。"""
+def dist(stage, drift=0.01):
+    """第 stage 關遇到各敵陣的 (機率, 勝率)。drift.py 實測同一隊每往後一關 logit 掉 0.035（200 系列）／0.012（300 系列）；
+    扣掉新卡新銘文的補強，淨下降取 drift×1.5／drift×1。沒有陣容庫資料的用 future()，再沒有就 40%。"""
     have = dict(B.load()['owned']); ids = R.level_ids(stage); P = {}; F = future()
     for l in ids:
         r = [x for x in libd.rows(l) if all(n in have for n in x[0])]
-        if r and l < 300 or r and max(x[3] for x in r) >= 110:
-            T = max(x[3] for x in r); p = min(.995, max(.005, max(x[2] for x in r if x[3] == T))); z = math.log(p / (1 - p)) - drift * max(0, stage - T); P[l] = 1 / (1 + math.exp(-z))
-    return tuple((1 / len(ids), round(P.get(l, F.get(l, .35)), 2)) for l in ids)
+        if r and l < 300 or r and max(x[3] for x in r) >= 110: T = max(x[3] for x in r); p, k = max(x[2] for x in r if x[3] == T), 1.5 if l < 300 else 1
+        else: T, p, k = 124, F.get(l, .4), 1
+        p = min(.995, max(.005, p)); P[l] = 1 / (1 + math.exp(-(math.log(p / (1 - p)) - drift * k * max(0, stage - T))))
+    return tuple((1 / len(ids), round(P[l], 2)) for l in ids)
 
 
 def build(start, drift=0.0, end=320, RM=10, FM=10):
