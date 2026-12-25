@@ -13,23 +13,23 @@ def nowfar():
     except Exception: c = {}
     if c.get('key') != key or time.time() - c.get('t', 0) > 3600:
         P = {}
-        for T in (200, 250, 290, 320, 350, 390):
+        for T in (170, 185, 200, 201, 216, 231, 246, 262):
             for l, p in draft.bases(own, 'dc', {l: T for l in R.level_ids(T)}, 6, 200).items(): P.setdefault(str(l), {})[str(T)] = p
         c = dict(key=key, t=time.time(), st=libd.stage_now(B.load()), p=P); json.dump(c, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
     return {int(l): {int(T): p for T, p in v.items()} for l, v in c['p'].items()}, c['st']
 
 
 def dist(stage, gain=0.01):
-    """第 stage 關遇到各敵陣的 (機率, 勝率)。勝率取實測的幾個關數在 logit 上內插；範圍外用最後兩點的斜率外推（每關 -0.005～-0.06）。
+    """第 stage 關遇到各敵陣的 (機率, 勝率)。勝率取實測的幾個關數在 logit 上內插；範圍外用最後兩點的斜率外推（每關 -0.01～-0.12）。
     gain＝之後拿到的新卡、新銘文每關讓 logit 進步多少。第 121 關前的 100 系列用陣容庫；第 300 關後的新敵陣用 300 系列平均。"""
     have = dict(B.load()['owned']); ids = R.level_ids(stage); P = {}; N, st = nowfar(); lg = lambda p: (lambda q: math.log(q / (1 - q)))(min(.995, max(.004, p)))
 
     def at(v, s):
         T = sorted(v); y = [lg(v[t]) for t in T]
-        if len(T) == 1: return y[0] - .03 * (s - T[0])
+        if len(T) == 1: return y[0] - .05 * (s - T[0])
         i = 0 if s <= T[0] else len(T) - 2 if s >= T[-1] else max(k for k in range(len(T) - 1) if T[k] <= s); k = (y[i + 1] - y[i]) / (T[i + 1] - T[i])
-        if s < T[0]: return y[0] + min(.06, max(0, -k)) * (T[0] - s)
-        if s > T[-1]: return y[-1] + min(-.005, max(-.06, k)) * (s - T[-1])
+        if s < T[0]: return y[0] + min(.12, max(0, -k)) * (T[0] - s)
+        if s > T[-1]: return y[-1] + min(-.01, max(-.12, k)) * (s - T[-1])
         return y[i] + k * (s - T[i])
     known = [l for l in N if l >= 300]
     for l in ids:

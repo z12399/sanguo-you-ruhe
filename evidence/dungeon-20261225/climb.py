@@ -10,15 +10,15 @@ def idle():
     if R.CORES == 'little': import deepown; deepown.idle()
 
 
-STEPS = (80, 110, 140, 170, 201, 225, 250, 275, 300, 320, 335, 355, 380)          # 第 201 關起我方固定 Lv90，只有敵方變強
+STEPS = (80, 105, 120, 135, 150, 163, 175, 186, 201, 212, 223, 235, 247, 260)          # 第 201 關起我方固定 Lv90，只有敵方變強
 
 
 def begin(own, l, tag):
-    """從第 201 關往下，找第一個「現有好隊互試有 55% 以上」的關數當起點。"""
-    for i in (4, 3, 2, 1, 0):
+    """從第 212 關往下，找第一個「現有好隊互試有 55% 以上」的關數當起點。"""
+    for i in (9, 7, 5, 3, 1, 0) if l >= 300 else (7, 5, 3, 1, 0):
         X = cross.cross(own, STEPS[i], l, tag=tag + 'x', keep=30)
         if X[0][0] >= .55: break
-    return STEPS[i:], X
+    return [s for s in STEPS[i:] if l >= 300 or s < 201], X      # 200 系列只到第 200 關
 
 
 def climb(own, l, secs, new=(), maxnew=0, tag='cl', say=print, steps=None, extra=()):
@@ -39,7 +39,7 @@ def climb(own, l, secs, new=(), maxnew=0, tag='cl', say=print, steps=None, extra
         mine = [list(dict.fromkeys([c for _, c in r] + o.top(20))) for o, r in V]; pops = [list(dict.fromkeys(mine[k] + [c for q in range(3) if q != k for c in mine[q][:8]])) for k in range(3)]      # 各島留自己的，別島的好隊也帶幾隊（不合限制的會自動剔除）
         o = V[0][0]; al_r = sorted(((p, c) for _, r in V for p, c in r), key=lambda x: -x[0]); p, c = al_r[0]; out.append((T, p, [list(al[q]) for q in c[0]], c[1]))
         say('  第%d關 %.0f%%（%s）%s' % (T, 100 * p, '/'.join('%.0f' % (100 * r[0][0]) for _, r in V), o.text(c)), flush=True)
-        if T >= 300: draft.save({l: [[[list(al[q]) for q in c[0]], c[1], round(p, 3)] for p, c in al_r[:8]]}, {l: T})
+        if T >= 186: draft.save({l: [[[list(al[q]) for q in c[0]], c[1], round(p, 3)] for p, c in al_r[:8]]}, {l: T})
         if p < .12:
             low += 1
             if low >= 2: break                                  # 同一關再給一次機會，還是不行就停

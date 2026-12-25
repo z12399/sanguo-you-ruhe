@@ -23,8 +23,8 @@ def one(own, l, T, secs, k, X, ban):
 
 
 def hope(p):
-    """再搜下去大概還能省多少：45% 以上照 (1-p)/p；低於 45% 反正會刷新，要跨過 45% 才有用，給很低的權重；0% 的幾乎不搜。"""
-    return (1 - p) / p if p >= .45 else .35 * (p / .45) ** 2 + .01
+    """再搜下去大概還能省多少次：50% 以上照 (1-p)/p；低於 50% 一律 0.8（爬坡常能整組解開，例如伏皇后隊 0→95%），搜過幾次還沒進展就靠 (1+次數)^1.5 往後排。"""
+    return (1 - p) / p if p >= .55 else .8
 
 
 def main(limit, secs, rest):
@@ -32,7 +32,8 @@ def main(limit, secs, rest):
     try: seen = collections.Counter({int(k): v for k, v in json.load(open(F, encoding='utf-8')).items()})
     except Exception: seen = collections.Counter()
     while time.time() - t0 < limit:
-        idle(); d = B.load(); own = [tuple(x) for x in d['owned']]; wt = draft.weights(libd.stage_now(d))
+        idle(); d = B.load(); own = [tuple(x) for x in d['owned']]; st = libd.stage_now(d); wt = {l: w * (2.5 if l < 311 and st <= 195 else 1) for l, w in draft.weights(st).items()}      # 第 200 關前會遇到的先補
+        if R.reload_levels(): last = None                    # 敵方等級公式被實測更正過：全部重評
         if bs is None or sorted(own) != last: bs = dict(draft.bases(own, 'dob')); last = sorted(own); seen = collections.Counter({k: v * .6 for k, v in seen.items()})
         l = max((l for l in wt if wt[l] > .05), key=lambda l: wt[l] * (max(hope(bs[l]), 3 * (1 - bs[l]) if bs[l] < .5 else .5 if bs[l] < .97 else 0) if not seen[l] else hope(bs[l])) / (1 + seen[l]) ** 1.5); seen[l] += 1; T = draft.TL(l); a = bs[l]; json.dump(seen, open(F, 'w', encoding='utf-8'))
         if a < .6 or a < .93 and seen[l] % 2 >= 1:          # 難隊都用爬坡，其他隊和直接搜尋輪流：從低關數一路爬上來（climb.py）

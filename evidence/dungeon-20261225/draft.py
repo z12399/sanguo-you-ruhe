@@ -1,11 +1,11 @@
 """後段（第 100 關後 5 選 1）的選卡規劃。
-run：對後段難隊（200 系列看第 190 關、300～328 看第 325 關、第 300 關後才出現的 329～338 看第 335 關）找「現有持牌＋最多 3 張後段卡（新卡不算銘文）」的好隊，存成隊庫 draft-<片>.jsonl。
+run：對後段難隊（200 系列看第 MID 關、300～328 看第 FAR 關；第 300 關後才出現的 329～338 目前不規劃）找「現有持牌＋最多 3 張後段卡（新卡不算銘文）」的好隊，存成隊庫 draft-<片>.jsonl。
 value：用隊庫模擬之後的 5 選 1，算這一次先拿哪張，之後整段的平均勝率最高。
 用法：python draft.py run <片> <秒數上限> [每組秒數] | value <現在關數> [候選 候選 …]"""
 import collections, glob, json, os, random, sys, time
 import numpy as np
 import rogsim as R, opt, brain as B, libd
-FAR, LAST, MID, MAXNEW, WAIT = 325, 335, 190, 3, False                # WAIT＝True：推關程式在算的時候也照跑
+FAR, LAST, MID, MAXNEW, WAIT = 235, 305, 186, 3, False                # WAIT＝True：推關程式在算的時候也照跑
 
 
 def TL(l): return MID if l < 300 else FAR if l < 329 else LAST
@@ -20,19 +20,20 @@ def use(p):
     return min((1 - p) / max(p, 1e-3), 1.2) + .02 * (1 - p) + SOFT * max(0, .45 - p)
 
 
-END = 375                                                  # 規劃看到第幾關
+END = 265                                                  # 規劃看到第幾關（2026-12-26 敵方等級公式更正後改的）
+TOP = 329                                                  # 規劃到哪個敵陣編號為止：329～338 第 301 關才出現，要推到那裡再改成 339
 
 
 def segs(stage):
-    """從現在到第 END 關：(第 199 關前還有幾關, 第 200～299 關還有幾關, 第 300 關後還有幾關)，前兩段乘上折扣。
-    敵陣一律用第 300 關後的難度評估（FAR／LAST），而 2026-12-26 實測第 200 關前每關只用掉 0.01 次、第 200～299 關約 0.03 次、第 325 關約 0.35 次，所以前兩段分別打 0.1、0.25 折。"""
-    return .1 * max(0, 200 - stage), .25 * max(0, 300 - max(stage, 200)), max(8, END + 1 - max(stage, 300))
+    """從現在到第 END 關：(第 200 關前還有幾關, 第 201～300 關還有幾關, 第 301 關後還有幾關)。
+    第 200 關前也會遇到 300～310，但那時比規劃關數 FAR 容易，所以前段打 0.6 折。"""
+    return .6 * max(0, 201 - stage), max(8, min(301, END + 1) - max(stage, 201)), max(0, END + 1 - max(stage, 301))
 
 
 def weights(stage):
     """到第 END 關前每組敵陣大約還會遇到幾次。"""
     a, b, c = segs(stage); a /= 25; b /= 29; c /= 39
-    return {l: (a if l < 311 else 0) + (b if 300 <= l < 329 else 0) + (c if l >= 300 else 0) for l in list(range(200, 214)) + list(range(300, 339))}
+    return {l: (a if l < 311 else 0) + (b if 300 <= l < 329 else 0) + (c if l >= 300 else 0) for l in list(range(200, 214)) + list(range(300, TOP))}
 
 
 LATE = json.load(open(R.WORK / 'late.json', encoding='utf-8'))
@@ -51,7 +52,7 @@ def lib(own, T=None):
     """隊庫：{敵陣: {新卡集合: (勝率, 隊伍, 兵法)}}；隊裡的舊卡都還在手上才算（銘文換過也算，影響小）。"""
     have = {n for n, _ in own}; G = collections.defaultdict(dict)
     for s in samples():
-        if s.get('T', 126) != (T or TL(s['l'])): continue
+        if s.get('T', 114) != (T or TL(s['l'])): continue
         for t, sid, p in s['teams']:
             u = frozenset(n for n, _ in t if n not in have)
             if p > G[s['l']].get(u, (0,))[0]: G[s['l']][u] = (p, t, sid)
@@ -82,12 +83,12 @@ def own_rows(own, l, k=16, T=None):
     have = {n for n, _ in own}; Q = {}; T = T or TL(l)
     for s in samples():
         if s['l'] == l:
-            t0 = s.get('T', 126)
+            t0 = s.get('T', 114)
             for t, sid, p in s['teams']:
                 if all(n in have for n, _ in t):
                     q = (tuple(n for n, _ in t), sid)
                     if (t0, p) > Q.get(q, (0, 0)): Q[q] = (t0, p)
-    return [[list(t), sid, p, t0] for (t, sid), (t0, p) in sorted(Q.items(), key=lambda z: (z[1][0] < T - 45, -(z[1][1] + .004 * min(0, z[1][0] - T))))[:k]]
+    return [[list(t), sid, p, t0] for (t, sid), (t0, p) in sorted(Q.items(), key=lambda z: (z[1][0] < T - 27, -(z[1][1] + .008 * min(0, z[1][0] - T))))[:k]]
 
 
 def own_teams(own, l, k=12): return [(tuple(t), sid) for t, sid, _, _ in own_rows(own, l, k)]
@@ -123,7 +124,7 @@ def run(part, limit, secs):
         A = []; q = {n: .12 + LATE.get(n, 0) for n in P}
         while len(A) < min(13, len(P)): n = rng.choices(list(q), list(q.values()))[0]; A.append(n); del q[n]
         import fast; o = fast.Few(own + [(n, '') for n in A], T, [l], tag='dr%d' % part, mix=.5); o.m0 = len(own); o.rng.seed(time.time_ns()); pos = {n: i for i, (n, _) in enumerate(o.owned)}; seeds = libd.seeds(o, l, 6)
-        Q = [(p, t, sid) for G in (lib(own), lib(own, 150), lib(own, 126)) for p, t, sid in G.get(l, {}).values()]
+        Q = [(p, t, sid) for G in (lib(own), lib(own, 213), lib(own, 186)) for p, t, sid in G.get(l, {}).values()]
         for g in glob.glob(str(R.WORK / ('ceil-%d-*.json' % l))): Q += [(p, [(R.NAME[x[0]], '') for x in c[0]], c[1]) for p, c in json.load(open(g, encoding='utf-8'))[str(l)]['good'][:25]]
         rng.shuffle(Q); Q.sort(key=lambda z: -z[0] * (.5 + .5 * sum(n in pos for n, _ in z[1]) / len(z[1]))); s2 = []
         for p, t, sid in Q[:60]:                                # 有的卡留下，缺的跳過
@@ -140,7 +141,7 @@ def run(part, limit, secs):
         bat = libd.battery() or 0; time.sleep(3 if bat > 50 else 8 if bat > 40 else 30 if bat > 32 else 120)
 
 
-def migrate(name='mig5', n=100, most=60, keep=16, old=(185, 270, 312)):
+def migrate(name='mig6', n=100, most=60, keep=16, old=(146, 213, 218)):
     """改了評估關數以後，把舊關數的隊庫拿到現在的評估關數重打，存成 draft-<name>.jsonl：現在就湊得齊的隊每組敵陣最多 keep 隊，
     需要新卡的隊每種新卡組合留最好的一隊（最多 most 種）。old＝舊的（200 系列、300～328、329～338）評估關數。"""
     own = [tuple(x) for x in B.load()['owned']]; ins = dict(own); K = {}

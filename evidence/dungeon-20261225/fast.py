@@ -7,7 +7,7 @@ def prior(own, T0=150):
     """每張持牌、每種兵法在各敵陣好隊裡出現的比例（各敵陣等權）。"""
     have = {n for n, _ in own}; best = {}; rows = collections.defaultdict(list)
     for s in draft.samples():
-        if s.get('T', 126) < T0: continue
+        if s.get('T', 114) < T0: continue
         for t, sid, p in s['teams']:
             if all(n in have for n, _ in t): rows[s['l']].append((p, [n for n, _ in t], sid)); best[s['l']] = max(best.get(s['l'], 0), p)
     C, S = collections.Counter(), collections.Counter()

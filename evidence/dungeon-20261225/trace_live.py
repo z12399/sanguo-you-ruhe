@@ -20,7 +20,7 @@ def manifest():
 
 
 def fight(deck, sid, stage, lid, seed, ver=0, gate=0):
-    b = NativeReplayBattle(LIB, ROOT, manifest=str(MAN)); b.load_combat_config(); req = deepcopy(SKEL); p = req['native_replay_json']; node = R.ROG[lid]; mv, ev = R.my_level(stage), stage + 39
+    b = NativeReplayBattle(LIB, ROOT, manifest=str(MAN)); b.load_combat_config(); req = deepcopy(SKEL); p = req['native_replay_json']; node = R.ROG[lid]; mv, ev = R.my_level(stage), R.enemy_level(stage)
     p['playerinfodown'].update(level=mv, hp=R.my_wall(stage), card=[X.card(i, mv, s, n, 0) for i, s, n in deck], strategy=dict(p['playerinfodown']['strategy'], id=sid, level=60), strategystartturn=gate)
     up = R.enemy_versions(lid)[ver]; p['playerinfoup'] = {'name': 'rog', 'playerid': 0, 'level': ev, 'icon': int(node.get('icon')), 'hp': R.enemy_wall(stage), 'strategystartturn': int(node.get('AI') or 0), 'serverid': 0,
                          'strategy': {'uid': 0, 'id': int(node.get('StrategyID')), 'level': int(node.get('StrategyLevel')), 'exp': 0, 'locked': 0}, 'card': [X.card(i, ev, s, n, 0) for i, s, n in up]}

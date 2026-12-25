@@ -61,7 +61,34 @@ PRE = {'big': ('taskset f0 ', 4), 'little': ('taskset 0f ', 4), 'all': ('', 8)}
 def my_level(stage): return min(LVCAP, 50 + (stage - 1) // 5)
 def my_wall(stage): return wall_index(my_level(stage))
 def cap(stage): return _EXPROW[min(my_level(stage), max(_EXPROW))][0]
-def enemy_wall(stage): return wall_index(stage + 38)
+
+
+def enemy_level(stage):
+    """敵方等級：第 101 關前每關 +1（關數＋39），第 102 關起每關 +2（2×關數－62）。2026-12-26 逐張勝利截圖核對第 60～165 關都相符
+    （設定檔裡一律寫 70，成長是伺服器算的）。第 200 關後可能再變陡：畫面讀到的等級記在 WORK/enemylv.json，用最後兩筆的斜率往後推。"""
+    if stage <= 101: return stage + 39
+    if ELV and stage > max(ELV):
+        a = max(ELV); k = ELV[a] - ELV[a - 1] if a - 1 in ELV else 2; return ELV[a] + max(2, k) * (stage - a)
+    return ELV.get(stage, 2 * stage - 62)
+
+
+ELV, _elv = {}, [None]
+
+
+def reload_levels():
+    """重讀實測的敵方等級（推關程式發現和公式不同時會寫進 enemylv.json）；有變就清掉暫存，回傳 True。"""
+    f = WORK / 'enemylv.json'; t = f.stat().st_mtime if f.exists() else None
+    if t == _elv[0]: return False
+    _elv[0] = t; ELV.clear(); ELV.update({int(k): v for k, v in json.loads(f.read_text()).items()} if t else {}); _enemy.cache_clear(); return True
+
+
+def saw_level(stage, lv):
+    """第 stage 關畫面上敵方是 Lv lv：和公式不同就連同前一關的等級一起記下，之後照新的斜率往後推。回傳有沒有改。"""
+    if lv == enemy_level(stage): return False
+    d = {**ELV, stage: lv}; d.setdefault(stage - 1, enemy_level(stage - 1)); (WORK / 'enemylv.json').write_text(json.dumps({str(k): d[k] for k in sorted(d)})); return reload_levels()
+
+
+def enemy_wall(stage): return wall_index(enemy_level(stage) - 1)
 
 
 ROG, SECTIONS = {}, []          # SECTIONS＝[(起, 訖, [敵陣 id])]，RogInfo 原文
@@ -126,12 +153,15 @@ def _fields(cards, lv):
 
 @lru_cache(None)
 def _enemy(lid, v, stage):
-    node, cards, lv = ROG[lid], enemy_versions(lid)[v], stage + 39
+    node, cards, lv = ROG[lid], enemy_versions(lid)[v], enemy_level(stage)
     js = ('"playerinfoup":{"name":"rog","playerid":0,"level":%d,"icon":%d,"hp":%d,"strategystartturn":%d,"serverid":0,'
           '"strategy":{"uid":0,"id":%d,"level":%d,"exp":0,"locked":0},"card":%s}' % (
               lv, int(node.get('icon')), enemy_wall(stage), int(node.get('AI') or 0), int(node.get('StrategyID')),
               int(node.get('StrategyLevel')), _cards_json(cards, lv)))
     return js, '\t'.join(_fields(cards, lv))
+
+
+reload_levels()
 
 
 TAIL = (',"randinfo":{"vectorrandom":[@TAPE@]},"specialinfo":{"listextracard":[],"listvictoryconditon":[]},'
@@ -262,6 +292,6 @@ def conflicts():
 if __name__ == '__main__':
     print('關 等級 城牆 統率 | 敵等 敵牆')
     for s in (1, 34, 36, 50, 60, 70, 80, 100, 120, 150, 200, 255):
-        print(s, my_level(s), my_wall(s), cap(s), '|', s + 39, enemy_wall(s))
+        print(s, my_level(s), my_wall(s), cap(s), '|', enemy_level(s), enemy_wall(s))
     print({k: len(v) for k, v in POOL.items()}, len(POOL_IDS), len(INS))
     c = conflicts(); print('衝突數', {NAME[i]: len(c[i]) for i in list(c)[:8]})
