@@ -12,4 +12,4 @@ for e in d['log']:
         ins = e.get('ins') or [''] * len(e['deck'])
         L.append('| %d | **%s** | %s（模擬 %.0f%%） | %s＋%s | %s |' % (e['stage'], '勝' if e.get('win') else '敗', t(R.ROG[e['lid']].get('name')), 100 * e['p'], '、'.join(t(n) + ('［%s］' % t(i) if i else '') for n, i in zip(e['deck'], ins)), SN[e['sid']], t(e.get('why', ''))))
     elif 'note' in e: L.append('| %s | %s | %s | | |' % (e.get('stage', ''), e.get('kind', '備註'), e['note']))
-print('| 關 | 結果 | 敵陣／選擇 | 出戰或候選 | 理由（第 128 關後才開始記） |\n|---|---|---|---|---|\n' + '\n'.join(L))
+print('| 關 | 結果 | 敵陣／選擇 | 出戰或候選 | 理由（第 128 關後才開始記；第 166 關前的理由是用偏弱的敵人算的，看相對差距就好） |\n|---|---|---|---|---|\n' + '\n'.join(L))
