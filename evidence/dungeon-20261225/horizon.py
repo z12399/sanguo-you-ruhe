@@ -4,7 +4,8 @@ import sys, json
 import rogsim as R, brain as B, draft, libd
 
 draft.SOFT = 0                                             # 這裡要純粹的次數
-TS = (168, 184, 200, 201, 215, 230, 245, 260, 280)
+TS = (188, 200, 201, 220, 240, 260, 280, 300, 301, 320, 340)
+draft.TOP = 339                                            # 第 301 關後新出現的 329～338 也算進來
 
 
 def table(n=120, tag='hz', TS=TS):
@@ -24,7 +25,7 @@ if __name__ == '__main__':
     L, P = table(int(sys.argv[1]) if len(sys.argv) > 1 else 120)
     json.dump([[l, T, p] for (l, T), p in P.items()], open(R.WORK / 'horizon.json', 'w')); st = libd.stage_now(B.load()); left = 20 if 'left' not in B.load() else sum(B.load()['left'].values())
     ids = lambda T: [l for l in L if l in R.level_ids(T)]; U = {T: sum(draft.use(P[(l, T)]) for l in ids(T)) / len(ids(T)) for T in TS}
-    for T in TS: print('第%d關 平均勝率 %.1f%% 每關用掉 %.2f 次｜最低' % (T, 100 * sum(P[(l, T)] for l in ids(T)) / len(ids(T)), U[T]), ' '.join('%s%d:%.0f' % (R.ROG[l].get('name'), l, 100 * P[(l, T)]) for l in sorted(ids(T), key=lambda l: P[(l, T)])[:9]))
+    for T in TS: print('第%d關 平均勝率 %.1f%% 每關用掉 %.2f 次｜最低' % (T, 100 * sum(P[(l, T)] for l in ids(T)) / len(ids(T)), U[T]), ' '.join('%s%d:%.0f' % (R.ROG[l].get('name'), l, 100 * P[(l, T)]) for l in sorted(ids(T), key=lambda l: P[(l, T)])[:12]))
     def at(s):
         a = max([T for T in TS if T <= s], default=TS[0]); b = min([T for T in TS if T >= s], default=TS[-1]); return U[a] if a == b else U[a] + (U[b] - U[a]) * (s - a) / (b - a)
     s, u = st, 0

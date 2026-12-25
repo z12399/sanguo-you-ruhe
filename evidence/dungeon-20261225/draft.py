@@ -5,7 +5,7 @@ value：用隊庫模擬之後的 5 選 1，算這一次先拿哪張，之後整�
 import collections, glob, json, os, random, sys, time
 import numpy as np
 import rogsim as R, opt, brain as B, libd
-FAR, LAST, MID, MAXNEW, WAIT = 260, 310, 186, 3, False                # WAIT＝True：推關程式在算的時候也照跑
+FAR, LAST, MID, MAXNEW, WAIT = 295, 312, 186, 3, False                # WAIT＝True：推關程式在算的時候也照跑
 
 
 def TL(l): return MID if l < 300 else FAR if l < 329 else LAST
@@ -20,20 +20,20 @@ def use(p):
     return min((1 - p) / max(p, 1e-3), 1.2) + .02 * (1 - p) + SOFT * max(0, .45 - p)
 
 
-END = 300                                                  # 規劃看到第幾關（2026-12-26 敵方等級公式更正後改的）
-TOP = 329                                                  # 規劃到哪個敵陣編號為止：329～338 第 301 關才出現，要推到那裡再改成 339
+END = 340                                                  # 規劃看到第幾關（2026-12-26 07:20：現有的牌估計可到第 321 關，改看第 301 關後）
+TOP = 339                                                  # 規劃到哪個敵陣編號為止（329～338 第 301 關才出現）
 
 
 def segs(stage):
     """從現在到第 END 關：(第 200 關前還有幾關, 第 201～300 關還有幾關, 第 301 關後還有幾關)。
     第 200 關前也會遇到 300～310，但那時比規劃關數 FAR 容易，所以前段打 0.6 折。"""
-    return .6 * max(0, 201 - stage), max(8, min(301, END + 1) - max(stage, 201)), max(0, END + 1 - max(stage, 301))
+    return .6 * max(0, 201 - stage), .45 * max(0, 301 - max(stage, 201)), max(0, END + 1 - max(stage, 301))      # 第 201～300 關平均只有第 295 關的 0.45 倍難
 
 
 def weights(stage):
     """到第 END 關前每組敵陣大約還會遇到幾次。"""
     a, b, c = segs(stage); a /= 25; b /= 29; c /= 39
-    return {l: (a if l < 311 else 0) + (b if 300 <= l < 329 else 0) + (c if l >= 300 else 0) for l in list(range(200, 214)) + list(range(300, TOP))}
+    return {l: (a if l < 300 else .1 * a if l < 311 else 0) + (b if 300 <= l < 329 else 0) + (c * (1.4 if l < 329 else 1) if l >= 300 else 0) for l in list(range(200, 214)) + list(range(300, TOP))}
 
 
 LATE = json.load(open(R.WORK / 'late.json', encoding='utf-8'))
@@ -124,7 +124,7 @@ def run(part, limit, secs):
         A = []; q = {n: .12 + LATE.get(n, 0) for n in P}
         while len(A) < min(13, len(P)): n = rng.choices(list(q), list(q.values()))[0]; A.append(n); del q[n]
         import fast; o = fast.Few(own + [(n, '') for n in A], T, [l], tag='dr%d' % part, mix=.5); o.m0 = len(own); o.rng.seed(time.time_ns()); pos = {n: i for i, (n, _) in enumerate(o.owned)}; seeds = libd.seeds(o, l, 6)
-        Q = [(p, t, sid) for G in (lib(own), lib(own, 235), lib(own, 213)) for p, t, sid in G.get(l, {}).values()]
+        Q = [(p, t, sid) for G in (lib(own), lib(own, 260), lib(own, 235)) for p, t, sid in G.get(l, {}).values()]
         for g in glob.glob(str(R.WORK / ('ceil-%d-*.json' % l))): Q += [(p, [(R.NAME[x[0]], '') for x in c[0]], c[1]) for p, c in json.load(open(g, encoding='utf-8'))[str(l)]['good'][:25]]
         rng.shuffle(Q); Q.sort(key=lambda z: -z[0] * (.5 + .5 * sum(n in pos for n, _ in z[1]) / len(z[1]))); s2 = []
         for p, t, sid in Q[:60]:                                # 有的卡留下，缺的跳過
@@ -141,12 +141,15 @@ def run(part, limit, secs):
         bat = libd.battery() or 0; time.sleep(3 if bat > 50 else 8 if bat > 40 else 30 if bat > 32 else 120)
 
 
-def migrate(name='mig7', n=100, most=60, keep=16, old=(186, 235, 218)):
+def migrate(name='mig8', n=100, most=60, keep=16, old=(186, 260, 218)):
     """改了評估關數以後，把舊關數的隊庫拿到現在的評估關數重打，存成 draft-<name>.jsonl：現在就湊得齊的隊每組敵陣最多 keep 隊，
     需要新卡的隊每種新卡組合留最好的一隊（最多 most 種）。old＝舊的（200 系列、300～328、329～338）評估關數。"""
     own = [tuple(x) for x in B.load()['owned']]; ins = dict(own); K = {}
     for l in weights(150):
-        src = old[0] if l < 300 else old[1] if l < 329 else old[2]; g = lib(own, src).get(l, {}); b = max((q[0] for u, q in g.items() if not u), default=0)
+        src = old[0] if l < 300 else old[1] if l < 329 else old[2]; g = dict(lib(own, src).get(l, {}))
+        for u, q in (lib(own, 207).get(l, {}) if l >= 329 else {}).items():
+            if u not in g or q[0] > g[u][0]: g[u] = q
+        b = max((q[0] for u, q in g.items() if not u), default=0)
         C = [(t, sid) for t, sid, _, _ in own_rows(own, l, keep, src)] + [([a for a, _ in t], sid) for u, (p, t, sid) in sorted(g.items(), key=lambda z: -z[1][0])[:most] if u and p >= max(.1, b - .06)]
         for t, sid in C:
             t = [(a, ins.get(a, '')) for a in t]

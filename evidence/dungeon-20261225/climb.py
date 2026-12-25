@@ -1,21 +1,21 @@
 """爬坡找隊：0% 的敵陣在規劃關數搜不出方向，先在較低關數找到打得贏的隊，再一段一段提高關數、拿上一段的好隊當起點繼續改。
 2026-12-26：伏皇后隊（330）直接搜第 335 關是 0%，爬坡找到 95%。三個搜尋各走各的（島）：不限制／不准用目前好隊都有的某張關鍵卡／不准用目前最好的兵法，免得全部卡在同一種打法。
 用法：python climb.py <敵陣,敵陣> <每段秒數> [最多幾張還沒拿到的卡，預設 0] [新卡名單，逗號分隔]"""
-import collections, random, sys, time
+import collections, os, random, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import rogsim as R, brain as B, draft, fast, cross
 
 
 def idle():
-    if R.CORES == 'little': import deepown; deepown.idle()
+    if R.CORES == 'little' or os.environ.get('SG_BG'): import deepown; deepown.idle()      # 背景搜尋每一段之間讓路；推關程式自己呼叫時不等
 
 
-STEPS = (80, 105, 120, 135, 150, 163, 175, 186, 201, 218, 235, 248, 260, 275)          # 第 201 關起我方固定 Lv90，只有敵方變強
+STEPS = (80, 105, 120, 135, 150, 163, 175, 186, 201, 218, 235, 250, 265, 280, 295, 312)          # 第 201 關起我方固定 Lv90，只有敵方變強
 
 
 def begin(own, l, tag):
-    """從第 212 關往下，找第一個「現有好隊互試有 55% 以上」的關數當起點。"""
-    for i in (9, 7, 5, 3, 1, 0) if l >= 300 else (7, 5, 3, 1, 0):
+    """從第 265 關往下，找第一個「現有好隊互試有 55% 以上」的關數當起點。"""
+    for i in (12, 10, 8, 6, 4, 2, 0) if l >= 300 else (7, 5, 3, 1, 0):
         X = cross.cross(own, STEPS[i], l, tag=tag + 'x', keep=30)
         if X[0][0] >= .55: break
     return [s for s in STEPS[i:] if l >= 300 or s < 201], X      # 200 系列只到第 200 關

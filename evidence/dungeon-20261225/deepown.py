@@ -1,5 +1,5 @@
 """背景深搜：只用現有持牌，對後段最耗次數的敵陣（draft.use × 還會遇到幾次）從 3 個起點各搜一段時間，好隊存進規劃隊庫。
-推關程式在算的時候（busy 檔）讓它先跑；電量低於 30% 就停，只用推關剩下的電（libd.power）。用法：SG_CORES=little python deepown.py <總秒數上限> <每組秒數> [每組之後休息秒數]（只用省電核心，邊算邊充，可以整天跑）"""
+推關程式在算的時候（busy 檔）讓它先跑；電量低於 30% 就停，只用推關剩下的電（libd.power）。用法：SG_CORES=little python deepown.py <總秒數上限> <每組秒數> [每組之後休息秒數] [敵陣範圍 300-328]（只用省電核心，邊算邊充，可以整天跑）"""
 import collections, json, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import rogsim as R, brain as B, libd, draft, fast, cross, climb
@@ -11,7 +11,7 @@ def idle():
         while (R.WORK / 'charging').exists() or not libd.power(21, 24, '-bg'): time.sleep(15)
         return
     b = R.WORK / 'busy'
-    while (b.exists() and time.time() - b.stat().st_mtime < 420) or not libd.power(30, 34, '-bg'): time.sleep(5)
+    while (b.exists() and time.time() - b.stat().st_mtime < 420) or not libd.power(26, 28, '-bg2'): time.sleep(5)
 
 
 def one(own, l, T, secs, k, X, ban):
@@ -27,12 +27,12 @@ def hope(p):
     return (1 - p) / p if p >= .55 else .8
 
 
-def main(limit, secs, rest):
-    t0 = time.time(); last = None; bs = None; F = R.WORK / 'deepown-seen.json'                 # 每組搜過幾次，重開程式也記得
+def main(limit, secs, rest, lo=200, hi=999):
+    t0 = time.time(); last = None; bs = None; F = R.WORK / ('deepown-seen%s.json' % ('' if lo == 200 else lo))                 # 每組搜過幾次，重開程式也記得
     try: seen = collections.Counter({int(k): v for k, v in json.load(open(F, encoding='utf-8')).items()})
     except Exception: seen = collections.Counter()
     while time.time() - t0 < limit:
-        idle(); d = B.load(); own = [tuple(x) for x in d['owned']]; st = libd.stage_now(d); wt = {l: w * (6 if l < 300 and st <= 190 else 2.5 if l < 311 and st <= 190 else 1) for l, w in draft.weights(st).items()}      # 第 200 關前會遇到的先補
+        idle(); d = B.load(); own = [tuple(x) for x in d['owned']]; st = libd.stage_now(d); wt = {l: w for l, w in draft.weights(st).items() if lo <= l <= hi}
         if R.reload_levels(): last = None                    # 敵方等級公式被實測更正過：全部重評
         if bs is None or sorted(own) != last: bs = dict(draft.bases(own, 'dob')); last = sorted(own); seen = collections.Counter({k: v * .6 for k, v in seen.items()})
         l = max((l for l in wt if wt[l] > .05), key=lambda l: wt[l] * (max(hope(bs[l]), 3 * (1 - bs[l]) if bs[l] < .5 else .5 if bs[l] < .97 else 0) if not seen[l] else hope(bs[l])) / (1 + seen[l]) ** 1.5); seen[l] += 1; T = draft.TL(l); a = bs[l]; json.dump(seen, open(F, 'w', encoding='utf-8'))
@@ -46,4 +46,4 @@ def main(limit, secs, rest):
         print(time.strftime('%H:%M:%S'), '%s%d 第%d關 %.0f%% → %.0f%%（各起點 %s）' % (R.ROG[l].get('name'), l, T, 100 * a, 100 * r[0][0], '/'.join('%.0f' % (100 * v[0][0]) for v in V)), r[0][3], flush=True); time.sleep(rest)
 
 
-if __name__ == '__main__': main(float(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else 0)
+if __name__ == '__main__': main(float(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else 0, *(map(int, sys.argv[4].split('-')) if len(sys.argv) > 4 else ()))

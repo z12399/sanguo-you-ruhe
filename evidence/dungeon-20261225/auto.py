@@ -410,6 +410,22 @@ def again(d, im, stage):
     close_lose(); spend('重置', d, stage)
 
 
+def pace(d, stage):
+    """照時間表放慢：WORK/pace.json＝{"end": "2026-12-27 19:30", "last": 335}，把剩下的時間平均分給剩下的關數，還沒輪到就在地圖頁等，
+    讓背景搜尋多算一點。回傳有沒有等過（等完要重看畫面）。沒有這個檔就不等。"""
+    f = R.WORK / 'pace.json'; told = False
+    while f.exists() and not (R.WORK / 'pause').exists():
+        try:
+            c = json.load(open(f, encoding='utf-8')); end = time.mktime(time.strptime(c['end'], '%Y-%m-%d %H:%M'))
+            t = max(time.mktime(time.strptime(c['end'][:5] + e['t'], '%Y-%m-%d %H:%M')) for e in d['log'][-12:] if 'win' in e)
+        except Exception as x: say('  時間表讀不到，不等：', x); return told
+        left = t + (end - t) / max(1, c['last'] - stage + 2) - 150 - time.time()      # 找陣容加打一場大約 150 秒
+        if left <= 0: return told
+        if not told: say('  照時間表在地圖頁等 %.0f 分鐘，讓背景搜尋多算（這關分到 %.0f 分鐘）' % (left / 60, (end - t) / max(1, c['last'] - stage + 2) / 60)); told = True
+        time.sleep(min(20, left + 1))
+    return told
+
+
 def main(maxn, stop, secs):
     d = B.load(); n = odd = 0; t0 = time.time()
     try:
@@ -431,6 +447,7 @@ def main(maxn, stop, secs):
                     say('  手機電量 %s%%，先停下來充電' % libd.battery())
                     while not libd.power(): time.sleep(60)
                     say('  手機電量 %s%%，繼續' % libd.battery()); continue
+                if stage > 100 and pace(d, stage): continue
                 g = maxstage(im, stage - 1)
                 if g is not None and g != stage - 1: bail(im, '最大關數讀到 %s，與紀錄的第 %d 關不符' % (g, stage))
                 ui.tap(*((795, 1358) if stage % 2 else (278, 1364)), 1.3)
