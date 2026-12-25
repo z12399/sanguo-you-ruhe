@@ -34,6 +34,7 @@ def sure_tiles(im, names):
         if t[1] > .99: continue
         ui.tap(t[2], t[3], 1.5); c = ui.shot(); h, n, x = by_detail(c, [z for z in names if z not in known])
         ui.tap(171, 298, 1.3)
+        if n is None and t[4].startswith('文') and '蜀' in x and '文鸳' in names: n = '文鸳'          # 「鴛」字讀不出來；文鴦是魏、文醜是群
         if n is None: raise SystemExit('認不出候選（%s）：%s' % (t[4], x[:120]))
         t[0], t[1] = n, 1.0; known.append(n)
     return ts

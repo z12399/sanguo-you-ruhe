@@ -2,13 +2,13 @@
 按「之後大約會遇到幾次」加權，只對勝率在中間、會被銘文影響的敵陣細算。
 每個（銘文, 卡, 位置）都同時打一隊「同樣位置但用舊銘文」當對照，排隊帶來的進步不會算成銘文的功勞。
 用法：python inslate.py <關數> "<五個銘文>" """
-import collections, sys, time
+import collections, json, sys, time
 import rogsim as R, libd, brain as B, draft
 
 
 def choose(owned, options, stage, tag='il', nw=11, quiet=True):
-    t0 = time.time(); have = dict(owned); T2, T3 = min(199, max(185, stage + 14)), max(210, stage + 15); wt = {l: w for l, w in draft.weights(stage).items() if w > .05}
-    TL = {l: T2 if l < 300 else T3 for l in wt}; CAP = {l: R.cap(TL[l]) for l in wt}; mean = lambda q: sum(wt[l] * q[l] for l in q) / sum(wt[l] for l in q); fights = 0
+    t0 = time.time(); have = dict(owned); T2, T3 = min(199, max(draft.MID, stage + 14)), max(draft.FAR, stage + 15); wt = {l: w for l, w in draft.weights(stage).items() if w > .05}
+    TL = {l: T2 if l < 300 else T3 for l in wt}; CAP = {l: R.cap(TL[l]) for l in wt}; mean = lambda q: 1 - sum(wt[l] * draft.use(q[l]) for l in q) / sum(wt[l] for l in q); fights = 0      # 1－平均每關消耗次數
     enc = {n: R.deck([(n, i)])[0] for n, i in owned}; cost = {n: R.cost([enc[n]]) for n in enc}; dk = lambda t: tuple(enc[n] for n in t)
 
     def run(items, k, seed0):
@@ -55,7 +55,7 @@ def choose(owned, options, stage, tag='il', nw=11, quiet=True):
         for i, (k, l, v, s) in enumerate(A):
             a, b = x[i], x[i + len(A)]; D[(k, l)][(v, s)] = (a[0] + (.02 * a[1] if q < 100 else 0), b[0]); found[(l, v[0], s)] = (a[0], k)
             if q >= 200: ctl[l] = max(ctl[l], b[0]); found[(l, v[1], s)] = (b[0], None)
-        C = D; val = {k: sum(wt[l] * max(keep(k, l), max((p for p, _ in C[(k, l)].values()), default=0)) for l in weak) for k in top}; top = sorted(top, key=lambda k: -val[k])[:n]
+        C = D; f = (lambda p: p) if q < 200 else (lambda p: -draft.use(p)); val = {k: sum(wt[l] * f(max(keep(k, l), max((p for p, _ in C[(k, l)].values()), default=0))) for l in weak) for k in top}; top = sorted(top, key=lambda k: -val[k])[:n]
     # 4. 其他敵陣：隊裡有這張卡時，換掉舊銘文會不會變差
     st = [l for l in L if l not in weak]; A = [(k, l, v, s) for k in top for l in st for _, t, s in L[l][:3] if k[1] in t for v in variants(*k, t, CAP[l])[:2]]; D = collections.defaultdict(float)
     for (k, l, v, s), z in zip(A, run([(v[0], s, l) for k, l, v, s in A], 200, 12)): D[(k, l)] = max(D[(k, l)], z[0])
@@ -63,7 +63,12 @@ def choose(owned, options, stage, tag='il', nw=11, quiet=True):
     for k in top:
         w = {l: max(ctl[l] if not any(k[1] in t for _, t, _ in L[l][:1]) else keep(k, l), max((p for p, _ in C[(k, l)].values()), default=0)) for l in weak}
         w.update({l: base[l] if k[1] not in L[l][0][1] else max(keep(k, l), D[(k, l)]) for l in st}); rows.append((mean(w), k[0], k[1], have[k[1]], w))
-    rows.sort(key=lambda r: -(r[0] + (.002 if not r[3] else 0)))                                # 差不多時優先給還沒有銘文的卡
+    # 5. 五個都沒有明顯幫助（進步在誤差內）時，丟給沒在用的卡，不蓋掉主力的銘文；優先給還沒有銘文、而且這個銘文在好隊裡常配給它的卡
+    try: ins = json.load(open(R.WORK / 'fp125ins.json', encoding='utf-8'))
+    except Exception: ins = {}
+    idle = [(op, n) for op in dict.fromkeys(options) for n in have if not use[n] and op != have[n] and R.IID[op] not in B.C[R.CID[n]] and B.ALLOW[0](op, n)]
+    if idle: k = max(idle, key=lambda k: (not have[k[1]], ins.get(k[1], {}).get(k[0], 0) + .02 * draft.LATE.get(k[1], 0))); rows.append((b + .004, k[0], k[1], have[k[1]], {}))
+    rows.sort(key=lambda r: -(r[0] + (.002 if not r[3] and r[4] and r[0] >= b else 0)))                       # 差不多時優先給還沒有銘文的主力
     nm = {i: n for n, i in R.CID.items()}; T = collections.defaultdict(list); win = rows[0][1:3] if rows else None
     for (l, d, s), (p, k) in found.items():                                                     # 好隊存進規劃隊庫（新銘文的只存這次選中的）
         if (k is None or k == win) and p >= base[l] - .02: T[l].append([[[R.NAME[c[0]], R.INAME.get(c[2], '')] for c in d], s, round(p, 3)])

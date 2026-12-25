@@ -1,0 +1,75 @@
+"""5 選 1 的評估：把每張候選卡放進「各敵陣目前最強隊」的每個位置，好的再往下局部搜尋（隊裡一定要有這張卡），
+比較加了它之後各敵陣的最佳勝率。評估關數同 draft.py（200 系列第 185 關、300 系列第 210 關）。
+用法：python pickone.py <關數> 候選 候選 …（只印結果，不點選）"""
+import collections, json, sys, time
+from concurrent.futures import ThreadPoolExecutor
+import rogsim as R, opt, libd, brain as B, draft
+
+
+class Must(opt.Opt):
+    """隊裡一定要有第 must 張卡。"""
+    must = 0
+    def ok(s, t): return s.must in t and super().ok(t)
+    def rand(s):
+        r = s.rng; idx = [i for i in range(len(s.owned)) if i != s.must]; r.shuffle(idx); t = [s.must]
+        for i in idx:
+            if opt.Opt.ok(s, tuple(t + [i])): t.append(i)
+        r.shuffle(t); return (tuple(t), r.choice(s.sids[:6]), r.choice(s.gates))
+
+
+def gains(cards, stage, secs=5., nw=13, tag='po', quiet=True):
+    """回傳 (現有各敵陣勝率, {卡: {敵陣: 勝率}}, 權重)；找到的隊存進規劃隊庫。"""
+    own = [tuple(x) for x in B.load()['owned']]; have = dict(own); cards = [c for c in cards if c not in have]; wt = {l: w for l, w in draft.weights(stage).items() if w > .05}; TL = {l: draft.TL(l) for l in wt}
+    al = own + [(c, '') for c in cards]; enc = {n: R.deck([(n, i)])[0] for n, i in al}; cost = {n: R.cost([enc[n]]) for n in enc}; dk = lambda t: tuple(enc[n] for n in t); pos = {n: i for i, (n, _) in enumerate(al)}
+
+    def run(items, k, seed0):                              # items＝[(卡名順序, 兵法, 敵陣)]
+        u = list(dict.fromkeys(items)); m = dict(zip(u, R.run([(dk(t), s, 0, TL[l], l) for t, s, l in u], k, seed0=seed0, tag=tag))) if u else {}
+        return [(m[x]['win'] / m[x]['n'], m[x]['left_down'] - m[x]['left_up']) for x in items]
+    J = []
+    for l in wt:
+        for r in draft.own_rows(own, l, 9) + [r for r in libd.rows(l) if all(n in have for n in r[0])][:4]:
+            t = list(r[0])
+            while sum(cost[n] for n in t) > R.cap(TL[l]): t.pop()
+            J.append((tuple(t), r[1], l))
+    J = list(dict.fromkeys(J)); by = collections.defaultdict(list)
+    for x, z in zip(J, run(J, 50, 11)): by[x[2]].append((z[0] + .02 * z[1], x))
+    K = [x for l in by for _, x in sorted(by[l], key=lambda z: -z[0])[:4]]; L = collections.defaultdict(list)
+    for x, z in zip(K, run(K, 250, 12)): L[x[2]].append((z[0], x))
+    for l in L: L[l].sort(key=lambda z: -z[0])
+    base = {l: L[l][0][0] for l in L}; ids = [l for l in L if base[l] < .985]
+
+    def slots(t, c, cap):
+        c0 = sum(cost[x] for x in t); a = [t[:i] + (c,) + t[i + 1:] for i in range(len(t)) if c0 - cost[t[i]] + cost[c] <= cap]
+        return a + ([t[:i] + (c,) + t[i:] for i in range(len(t) + 1)] if len(t) < 8 and c0 + cost[c] <= cap else [])
+    C = {(c, l): [(v, s, l) for _, (t, s, _) in L[l][:3] for v in slots(t, c, R.cap(TL[l]))] for c in cards for l in ids}
+    for m, q, sd in ((10, 6, 21), (3, 50, 31), (2, 250, 41)):
+        A = [(k, x) for k, v in C.items() for x in v]; D = collections.defaultdict(list)
+        for (k, x), z in zip(A, run([x for _, x in A], q, sd)): D[k].append((z[0] + (.02 * z[1] if q < 100 else 0), x))
+        S = {k: sorted(set(v), key=lambda z: -z[0]) for k, v in D.items()}; C = {k: [x for _, x in v[:m]] for k, v in S.items()}
+        if q == 6: seeds = dict(C)
+    G = {c: {l: max([S[(c, l)][0][0]] if S.get((c, l)) else [0.]) for l in ids} for c in cards}; found = collections.defaultdict(list)
+    for (c, l), v in S.items(): found[l] += [[[[n, have.get(n, '')] for n in x[0]], x[1], round(p, 3)] for p, x in v[:1]]
+    # 局部搜尋：最有價值的弱勢敵陣，每張卡各搜幾秒
+    hard = sorted((l for l in ids if base[l] < .95), key=lambda l: -wt[l] * draft.use(base[l]))[:nw]
+
+    def one(j):                                             # c＝None 是對照組：不拿任何新卡，用同樣時間搜
+        i, (c, l) = j; g = '%s%d' % (tag, i % 3); o = Must(own + [(c, '')], TL[l], [l], tag=g) if c else opt.Opt(own, TL[l], [l], tag=g); o.must = len(own); ix = {n: q for q, (n, _) in enumerate(o.owned)}
+        sd = [(tuple(ix[n] for n in x[0]), x[1], 0) for x in seeds.get((c, l), [])] + [(tuple(ix[n] for n in x[0]), x[1], 0) for x in C.get((c, l), [])] + ([(tuple(ix[n] for n in x[0]), x[1], 0) for _, x in L[l]] if not c else [])
+        r = o.search(seeds=[x for x in dict.fromkeys(sd) if o.ok(x[0])], iters=99, wide=60, per0=6, secs=secs, final=250, quiet=True); return c, l, r[0][0], [[list(o.owned[q]) for q in r[0][1][0]], r[0][1][1], round(r[0][0], 3)]
+    W = list(enumerate((c, l) for l in hard for c in [None] + list(cards)))
+    for i in range(0, len(W), 3):
+        with ThreadPoolExecutor(3) as ex:
+            for c, l, p, row in ex.map(one, W[i:i + 3]):
+                found[l].append(row)
+                if c: G[c][l] = max(G[c][l], p)
+                else: base[l] = max(base[l], p)
+    for l in L: found[l] += [[[[n, have[n]] for n in x[0]], x[1], round(p, 3)] for p, x in L[l][:2]]
+    draft.save(found, TL)
+    if not quiet:
+        cost = lambda c: sum(wt[l] * draft.use(max(base[l], G[c].get(l, 0) if c else 0)) for l in L); b0 = cost(None); print('現有：平均勝率 %.1f%%，到第 %d 關預期用 %.1f 次' % (100 * sum(wt[l] * base[l] for l in L) / sum(wt.values()), draft.END, b0))
+        for c in sorted(cards, key=cost): print('  %s 少用 %.1f 次' % (c, b0 - cost(c)), ' '.join('%s%d %.0f→%.0f' % (R.ROG[l].get('name'), l, 100 * base[l], 100 * G[c][l]) for l in sorted(ids, key=lambda l: base[l] - G[c][l]) if G[c][l] > base[l] + .03)[:260])
+    return base, G, wt
+
+
+if __name__ == '__main__':
+    t0 = time.time(); gains(sys.argv[2:], int(sys.argv[1]), quiet=False); print('%.0f 秒' % (time.time() - t0))

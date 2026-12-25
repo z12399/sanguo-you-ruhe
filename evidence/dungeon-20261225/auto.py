@@ -204,10 +204,12 @@ def equip(d, stage, i, n, opts):
         cand = max(locals().get('cand', (0,)), (s, q, x, y))
         ui.swipe(*((540, 1400, 540, 1400 - 2 * ui.GDY) if q < m else (540, 800, 540, 800 + 2 * ui.GDY)), 700, .9)
     else: bail(a, '裝銘文時找不到 %s（最像的 %.2f）' % (n, cand[0]))
-    ui.tap(x, y, 1.3); a = ui.shot(); t = ''.join(ui.T2S(z[0]) for z in ui.ocr(ui.white(a.crop((120, 850, 960, 960)), 2, 190)))
+    b0 = a; ui.tap(x, y, 1.3); a = ui.shot(); t = ''.join(ui.T2S(z[0]) for z in ui.ocr(ui.white(a.crop((120, 850, 960, 960)), 2, 190)))
     if '确定' not in t and '装上' not in t: bail(a, '沒有出現裝銘文確認：%s' % t)
     rr, nn = ui.match(t.replace('确定为', '').split('装上')[0], [z for z, _ in d['owned']])
-    if nn != n: bail(a, '確認視窗卡名不符：要 %s，讀到 %s' % (n, t))
+    if nn != n:                                         # 名字只讀出一部分時：讀到的字要都在卡名裡，而且卡面比其他同樣符合的持牌更像
+        z = t.replace('确定为', '').split('装上')[0]; ok = lambda q: z and all(ch in q for ch in z); f = lambda q: ui.same(b0, (x - 94, y - 142, x + 94, y + 142), q)
+        if not (ok(n) and f(n) > .85 and all(f(q) < f(n) - .15 for q, _ in d['owned'] if q != n and ok(q))): bail(a, '確認視窗卡名不符：要 %s，讀到 %s' % (n, t))
     ui.tap(350, 1094, 1.8)
     for z in d['owned']:
         if z[0] == n: z[1] = i

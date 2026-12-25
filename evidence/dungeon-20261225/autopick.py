@@ -41,14 +41,17 @@ def evaluate(opts, stage, n=2, secs=12):
     say('  補搜：', '、'.join('%s %.1f／%.1f%%' % ('+'.join(p), *final(p)) for p in sorted(P, key=lambda p: -F[p]))); return list(b), rk
 
 
-def single(opts, stage, secs=12):
-    """第 100 關後 5 選 1：直接搜每張候選在後段的隊（200 系列看第 185 關、300 系列看第 210 關），再用 draft.py 的隊庫模擬之後的 5 選 1，選長期平均最高的。"""
-    import draft
-    py = [sys.executable, '-X', 'utf8']; ps = [subprocess.Popen(py + ['cards.py', str(t), ' '.join(opts), str(secs)], env={**os.environ, **({'ONLY200': '1'} if t < 200 else {})}, stdout=open(R.WORK / ('cards-%d.txt' % t), 'w', encoding='utf-8')) for t in (draft.MID, draft.FAR)]
-    if any(p.wait() for p in ps): raise SystemExit('選卡評估失敗')
-    J = [r for t in (draft.MID, draft.FAR) for r in json.load(open(R.WORK / ('cards-%d.json' % t), encoding='utf-8'))]
-    v, bs, G = draft.value(stage, opts, 400, extra=J); rk = sorted(opts, key=lambda o: -v[o][0])
-    say('  5 選 1：不拿的話之後平均 %.2f%%；' % (100 * v['（不拿）'][0]), '、'.join('%s %.2f%%（只加它 %.2f%%）' % (o, 100 * v[o][0], 100 * v[o][1]) for o in rk))
+def single(opts, stage):
+    """第 100 關後 5 選 1：pickone.py 把每張候選放進各敵陣目前最強隊再局部搜尋（隊伍會存進規劃隊庫），
+    再用 draft.py 模擬之後的 5 選 1，選長期平均最高的。"""
+    import draft, pickone
+    busy = R.WORK / 'busy'; busy.write_text('pick')
+    try: base, G, wt = pickone.gains(opts, stage)
+    finally: busy.unlink(missing_ok=True)
+    cost = lambda o: sum(wt[l] * draft.use(max(p, G[o].get(l, 0) if o else 0)) for l, p in base.items()); b0 = cost(None)
+    extra = [dict(l=l, pool=[[[], base[l]]] + [[[o], G[o][l]] for o in opts if l in G[o]]) for l in base]; v, bs, _ = draft.value(stage, opts, 400, extra=extra); rk = sorted(opts, key=lambda o: v[o][0])
+    say('  5 選 1：現有平均勝率 %.1f%%；到第 %d 關預期用掉的次數：不拿 %.1f、' % (100 * sum(wt[l] * p for l, p in base.items()) / sum(wt.values()), draft.END, v['（不拿）'][0]), '、'.join('%s %.1f（馬上少 %.1f）' % (o, v[o][0], b0 - cost(o)) for o in rk))
+    say('  最好的一張幫到：', ' '.join('%s%d %.0f→%.0f' % (R.ROG[l].get('name'), l, 100 * base[l], 100 * p) for l, p in sorted(G[rk[0]].items(), key=lambda z: base[z[0]] - z[1])[:8] if p > base[l] + .02))
     return rk[:1], rk
 
 
