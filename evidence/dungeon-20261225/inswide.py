@@ -2,10 +2,10 @@
 把裝了新銘文的那張卡「原位更新」或「換進現有好陣容的任一位置」，看各敵陣最佳勝率的平均升多少。
 比 brain.choose_ins_lib 多看了目前沒上場的卡。用法：python inswide.py <關數> "<五個銘文>" [評估關數]"""
 import collections, json, sys, time
-import rogsim as R, libd, brain as B
+import rogsim as R, libd, brain as B, draft
 
 
-def horizon(stage): return max(66, stage + 14) if stage < 60 else stage + 14
+def horizon(stage): return max(66, stage + 14) if stage < 60 else stage + 14 if stage < 107 else max(145, stage + 14)      # 第 107 關起眼前都很穩，改看真正會卡住的那段
 
 
 FAR = 126
@@ -27,7 +27,7 @@ def choose(owned, options, stage, T=None, tag='iw', teams=3, per=6, quiet=True):
     # 1. 每組敵陣目前最好的幾隊（在評估關重打一次）
     J = []
     for l in ids:
-        x = [r for r in libd.rows(l) if all(n in have for n in r[0])]; x = sorted(x, key=lambda r: (r[3] < TL[l] - 14, -r[2])); hi = [r for r in x if r[3] >= TL[l] - 14]; x = hi[:9] + [r for r in x if r not in hi[:9]][:14 - min(9, len(hi))]      # 在相近關數評估過的優先
+        x = [r for r in libd.rows(l) if all(n in have for n in r[0])] + (draft.own_rows(owned, l) if stage > 100 else []); x = sorted(x, key=lambda r: (r[3] < TL[l] - 14, -r[2])); hi = [r for r in x if r[3] >= TL[l] - 14]; x = hi[:9] + [r for r in x if r not in hi[:9]][:14 - min(9, len(hi))]      # 在相近關數評估過的優先
         for r in x:
             t = list(r[0])
             while sum(cost[n] for n in t) > CAP[l]: t.pop()

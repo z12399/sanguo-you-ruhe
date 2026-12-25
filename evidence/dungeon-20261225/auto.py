@@ -197,11 +197,13 @@ def do_ins(im, d, stage, secs):
 def equip(d, stage, i, n, opts):
     """選卡清單（已鎖定銘文 i）裡把它裝給卡 n。"""
     old = dict((x, y) for x, y in d['owned'])[n]
-    for q in range(14):                                 # 先往下找，再回頭往上找一輪
+    m = 4 + len(d['owned']) // 8                          # 一次捲兩排（8 張）
+    for q in range(2 * m):                              # 先往下找，再回頭往上找一輪
         a = ui.shot(); s, x, y = ui.locate(a, n)
         if s > .85 and 600 < y < 1480: break
-        ui.swipe(*((540, 1400, 540, 1400 - 2 * ui.GDY) if q < 7 else (540, 800, 540, 800 + 2 * ui.GDY)), 700, .9)
-    else: bail(a, '裝銘文時找不到 %s' % n)
+        cand = max(locals().get('cand', (0,)), (s, q, x, y))
+        ui.swipe(*((540, 1400, 540, 1400 - 2 * ui.GDY) if q < m else (540, 800, 540, 800 + 2 * ui.GDY)), 700, .9)
+    else: bail(a, '裝銘文時找不到 %s（最像的 %.2f）' % (n, cand[0]))
     ui.tap(x, y, 1.3); a = ui.shot(); t = ''.join(ui.T2S(z[0]) for z in ui.ocr(ui.white(a.crop((120, 850, 960, 960)), 2, 190)))
     if '确定' not in t and '装上' not in t: bail(a, '沒有出現裝銘文確認：%s' % t)
     rr, nn = ui.match(t.replace('确定为', '').split('装上')[0], [z for z, _ in d['owned']])
@@ -219,6 +221,9 @@ def lib_seeds(d, o, lid):
     for e in d['log'][::-1]:
         if 'deck' in e and (e.get('lid') == lid or len(out) < 12):
             t = tuple(pos[n] for n in e['deck'] if n in pos); out.append((t, e['sid'], 0))
+    if o.stage > 100:
+        import draft
+        out = [(tuple(pos[n] for n in t), sid, 0) for t, sid in draft.own_teams(d['owned'], lid)] + out
     return [c for c in dict.fromkeys(out) if o.ok(c[0])][:30]
 
 
@@ -335,7 +340,7 @@ def close_lose():
 def maxstage(im, want=None):
     """讀地圖上的「最大關數」；幾種讀法裡有一種等於 want 就算相符。"""
     g = []
-    for v in (im.crop((40, 545, 260, 600)), ui.white(im.crop((40, 545, 260, 600)), 2, 190), ui.white(im.crop((40, 545, 260, 600)), 3, 160), im.crop((150, 540, 300, 605)).resize((450, 195))):
+    for v in (im.crop((40, 545, 320, 600)), ui.white(im.crop((40, 545, 320, 600)), 2, 190), ui.white(im.crop((40, 545, 320, 600)), 3, 160), im.crop((150, 540, 330, 605)).resize((540, 195))):
         x = ''.join(ch for z in ui.ocr(v) for ch in z[0] if ch.isdigit())
         if x: g.append(int(x))
         if want is not None and int(x or -1) == want: return want
@@ -367,6 +372,11 @@ def main(maxn, stop, secs):
                     f = stamina(im)
                     if f is not None and f < 14: refuel(3); d['fuel'] = dict(v=f + 60, n=len(d['log'])); B.save(d); continue
                     if f is not None: d['fuel'] = dict(v=f, n=len(d['log'])); B.save(d)
+                b = libd.battery()
+                if stage > 100 and b < 22:                  # 模擬用的手機電量太低就停下來充電，免得它自己降速或關機
+                    say('  手機電量 %d%%，先停下來充電' % b)
+                    while libd.battery() < 34: time.sleep(60)
+                    say('  手機電量 %d%%，繼續' % libd.battery()); continue
                 g = maxstage(im, stage - 1)
                 if g is not None and g != stage - 1: bail(im, '最大關數讀到 %s，與紀錄的第 %d 關不符' % (g, stage))
                 ui.tap(*((795, 1358) if stage % 2 else (278, 1364)), 1.3)

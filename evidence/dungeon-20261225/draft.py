@@ -1,11 +1,11 @@
 """後段（第 100 關後 5 選 1）的選卡規劃。
-run：對第 126 關的難隊找「現有持牌＋最多 3 張後段卡（新卡不算銘文）」的好隊，存成隊庫 draft-<片>.jsonl。
+run：對第 FAR 關（現在 150）的難隊找「現有持牌＋最多 3 張後段卡（新卡不算銘文）」的好隊，存成隊庫 draft-<片>.jsonl。
 value：用隊庫模擬之後的 5 選 1，算這一次先拿哪張，之後整段的平均勝率最高。
 用法：python draft.py run <片> <秒數上限> [每組秒數] | value <現在關數> [候選 候選 …]"""
 import collections, glob, json, random, sys, time
 import numpy as np
 import rogsim as R, opt, brain as B, libd
-FAR, MAXNEW, WAIT = 126, 3, True                          # WAIT：推關程式在算的時候也照跑
+FAR, MAXNEW, WAIT = 150, 3, True                          # WAIT：推關程式在算的時候也照跑
 LATE = json.load(open(R.WORK / 'late.json', encoding='utf-8'))
 
 
@@ -18,16 +18,39 @@ class New(opt.Opt):
 def pool(have): return [R.NAME[i] for i in sorted(R.POOL[3]) if R.NAME[i] not in have]
 
 
-def lib(own):
+def lib(own, T=FAR):
     """隊庫：{敵陣: {新卡集合: (勝率, 隊伍, 兵法)}}；隊裡的舊卡都還在手上才算（銘文換過也算，影響小）。"""
     have = {n for n, _ in own}; G = collections.defaultdict(dict)
     for g in glob.glob(str(R.WORK / 'draft-*.jsonl')):
         for x in open(g, encoding='utf-8'):
             s = json.loads(x)
+            if T and s.get('T', 126) != T: continue
             for t, sid, p in s['teams']:
                 u = frozenset(n for n, _ in t if n not in have)
                 if p > G[s['l']].get(u, (0,))[0]: G[s['l']][u] = (p, t, sid)
     return G
+
+
+def own_teams(own, l, k=12):
+    """隊庫（含 cards.py 沒存的除外）裡，現在手上的牌就湊得齊的好隊：[(卡名順序, 兵法)]。實戰找隊時當起點。"""
+    have = {n for n, _ in own}; T = []
+    for g in glob.glob(str(R.WORK / 'draft-*.jsonl')):
+        for x in open(g, encoding='utf-8'):
+            s = json.loads(x)
+            if s['l'] == l: T += [(p, tuple(n for n, _ in t), sid) for t, sid, p in s['teams'] if all(n in have for n, _ in t)]
+    return list(dict.fromkeys((t, sid) for p, t, sid in sorted(T, reverse=True)))[:k]
+
+
+def own_rows(own, l, k=16):
+    """同 libd.rows 的格式 [[卡名順序, 兵法, 勝率, 評估關數]]：隊庫裡現在就湊得齊、而且是第 FAR 關實測的隊。"""
+    have = {n for n, _ in own}; T = {}
+    for g in glob.glob(str(R.WORK / 'draft-*.jsonl')):
+        for x in open(g, encoding='utf-8'):
+            s = json.loads(x)
+            if s['l'] == l and s.get('T', 126) == FAR:
+                for t, sid, p in s['teams']:
+                    if all(n in have for n, _ in t): T[(tuple(n for n, _ in t), sid)] = p
+    return [[list(t), sid, p, FAR] for (t, sid), p in sorted(T.items(), key=lambda z: -z[1])[:k]]
 
 
 BASE = {}
@@ -37,10 +60,10 @@ def bases(own, tag='drb'):
     """只用手上的牌：把背景隊庫與隊庫裡不靠新卡的隊拿到第 126 關重打，回傳 {敵陣: 勝率}。"""
     key = json.dumps(sorted(own))
     if key in BASE: return BASE[key]
-    have = {n for n, _ in own}; G = lib(own); enc = {n: R.deck([(n, i)])[0] for n, i in own}; J = []
+    have = {n for n, _ in own}; enc = {n: R.deck([(n, i)])[0] for n, i in own}; J = []
     for l in R.level_ids(FAR):
         L = [(r[0], r[1]) for r in libd.rows(l) if all(n in have for n in r[0])][:14]
-        L += [([n for n, _ in t], sid) for u, (p, t, sid) in G.get(l, {}).items() if not u]
+        L += [(list(t), sid) for t, sid in own_teams(own, l, 14)]
         for t, sid in L:
             t = list(t)
             while R.cost(tuple(enc[n] for n in t)) > R.cap(FAR): t.pop()
@@ -61,7 +84,7 @@ def run(part, limit, secs):
         A = []; q = {n: .12 + LATE.get(n, 0) for n in P}
         while len(A) < 13: n = rng.choices(list(q), list(q.values()))[0]; A.append(n); del q[n]
         o = New(own + [(n, '') for n in A], FAR, [l], tag='dr%d' % part); o.m0 = len(own); o.rng.seed(time.time_ns()); pos = {n: i for i, (n, _) in enumerate(o.owned)}; seeds = libd.seeds(o, l, 8)
-        G = lib(own).get(l, {}); T = [(p, t, sid) for p, t, sid in G.values()]
+        T = [(p, t, sid) for G in (lib(own).get(l, {}), lib(own, 126).get(l, {})) for p, t, sid in G.values()]
         for g in glob.glob(str(R.WORK / ('ceil-%d-*.json' % l))): T += [(p, [(R.NAME[x[0]], '') for x in c[0]], c[1]) for p, c in json.load(open(g, encoding='utf-8'))[str(l)]['good'][:25]]
         rng.shuffle(T); T.sort(key=lambda z: -z[0] * (.5 + .5 * sum(n in pos for n, _ in z[1]) / len(z[1]))); s2 = []
         for p, t, sid in T[:60]:                                # 有的卡留下，缺的跳過
@@ -72,9 +95,26 @@ def run(part, limit, secs):
             u = frozenset(i for i in c[0] if i >= o.m0)
             if u not in best and o.stat[c][1] >= 40: best[u] = c
         L = list(best.values())[:24]; o.eval(L, 250, 17); rows = [[[list(o.owned[i]) for i in c[0]], c[1], round(o.stat[(c, 17)][0] / o.stat[(c, 17)][1], 3)] for c in L]
-        f.write(json.dumps(dict(l=l, A=A, teams=rows), ensure_ascii=False) + '\n'); f.flush(); z = max(rows, key=lambda z: z[2]); have = {n for n, _ in own}
+        if not rows: time.sleep(5); continue
+        f.write(json.dumps(dict(l=l, T=FAR, A=A, teams=rows), ensure_ascii=False) + '\n'); f.flush(); z = max(rows, key=lambda z: z[2]); have = {n for n, _ in own}
         print(time.strftime('%H:%M:%S'), l, R.ROG[l].get('name'), '現有 %.0f%%' % (100 * bs[l]), '最好 %.0f%%' % (100 * z[2]), '＋'.join(n for n, _ in z[0] if n not in have) or '（只用現有）', flush=True)
         bat = libd.battery(); time.sleep(3 if bat > 50 else 8 if bat > 36 else 30 if bat > 30 else 120)
+
+
+def migrate(src=126, n=150):
+    """把另一個評估關數的隊庫（每組敵陣、每種新卡組合的最好一隊）拿到第 FAR 關重打，存成 draft-mig.jsonl。"""
+    own = [tuple(x) for x in B.load()['owned']]; ins = dict(own); G = lib(own, src); K = []
+    for l, g in G.items():
+        for u, (p, t, sid) in g.items():
+            if p < .25: continue
+            t = [(a, ins.get(a, b)) for a, b in t]
+            while R.cost(R.deck(t)) > R.cap(FAR): t.pop()
+            K.append((l, t, sid))
+    w = R.run([(R.deck(t), sid, 0, FAR, l) for l, t, sid in K], n, seed0=7700, tag='mig'); by = collections.defaultdict(list)
+    for (l, t, sid), r in zip(K, w): by[l].append([[list(x) for x in t], sid, round(r['win'] / r['n'], 3)])
+    with open(R.WORK / 'draft-mig.jsonl', 'w', encoding='utf-8') as f:
+        for l, v in by.items(): f.write(json.dumps(dict(l=l, T=FAR, A=[], teams=v), ensure_ascii=False) + '\n')
+    print('搬了 %d 隊' % len(K), {l: (len(v), round(max(x[2] for x in v), 2)) for l, v in sorted(by.items())})
 
 
 def value(stage, opts, sims=400, last=155, extra=()):
@@ -110,7 +150,8 @@ def value(stage, opts, sims=400, last=155, extra=()):
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == 'run': run(int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]) if len(sys.argv) > 4 else 16)
+    if sys.argv[1] == 'migrate': migrate()
+    elif sys.argv[1] == 'run': run(int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]) if len(sys.argv) > 4 else 16)
     else:
         st = int(sys.argv[2]); own = B.load()['owned']; opts = sys.argv[3:] or sorted(pool({n for n, _ in own}), key=lambda n: -LATE.get(n, 0))[:30]; t0 = time.time(); r, b, G = value(st, opts, 400 if len(sys.argv) > 3 else 120)
         print('隊庫 %s；現有 %s' % (' '.join('%d:%d' % (l, len(G[l])) for l in sorted(G)), ' '.join('%s%d %.0f' % (R.ROG[l].get('name'), l, 100 * p) for l, p in sorted(b.items(), key=lambda z: z[1])[:10])))
