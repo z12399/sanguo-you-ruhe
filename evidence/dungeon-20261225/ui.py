@@ -10,10 +10,21 @@ OUT = 'E:/sanguo-you-ruhe-local/private/dungeon-20261225/'
 _ps = None
 
 
+def emu(*args, secs=25):
+    """對模擬器下一個指令。連線卡死時（2026-12-26 03:58 停了 10 分鐘，遊戲本身沒事）只重接模擬器這條連線，不動別的裝置。
+    逾時回傳 None：指令可能已經送到，所以這裡絕不重送，由呼叫端看畫面決定。"""
+    try: return subprocess.run([*ADB, *args], capture_output=True, timeout=secs).stdout
+    except subprocess.TimeoutExpired:
+        print(time.strftime('%H:%M:%S'), '  模擬器連線卡住，重接（%s）' % ' '.join(args[:3]), flush=True)
+        try: subprocess.run([*ADB, 'reconnect'], capture_output=True, timeout=20)
+        except subprocess.TimeoutExpired: pass
+        time.sleep(5); return None
+
+
 def shot(name=None):
     """原始像素截圖（比 PNG 快三倍）。"""
-    for _ in range(5):
-        b = subprocess.run([*ADB, 'exec-out', 'screencap'], capture_output=True).stdout
+    for _ in range(8):
+        b = emu('exec-out', 'screencap') or b''
         if len(b) >= 16:
             w, h = int.from_bytes(b[:4], 'little'), int.from_bytes(b[4:8], 'little')
             if len(b) - w * h * 4 in (12, 16):
@@ -25,11 +36,11 @@ def shot(name=None):
 
 
 def tap(x, y, wait=1.0):
-    subprocess.run([*ADB, 'shell', 'input', 'tap', str(int(x)), str(int(y))]); time.sleep(wait)
+    emu('shell', 'input', 'tap', str(int(x)), str(int(y))); time.sleep(wait)
 
 
 def swipe(x1, y1, x2, y2, ms=500, wait=1.0):
-    subprocess.run([*ADB, 'shell', 'input', 'swipe', *map(str, (int(x1), int(y1), int(x2), int(y2), ms))]); time.sleep(wait)
+    emu('shell', 'input', 'swipe', *map(str, (int(x1), int(y1), int(x2), int(y2), ms))); time.sleep(wait)
 
 
 def ocr(img, tag='t'):

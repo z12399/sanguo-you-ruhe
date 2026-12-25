@@ -170,6 +170,7 @@ _SH, _LK = {}, threading.Lock()
 
 def _call(tag, data, jobs_n):
     """用常駐的 adb shell 跑一批（每個 tag 一條連線），省掉每次重開 adb 的半秒。回傳 (狀態文字, 結果)。連線斷了就重開再試一次。"""
+    tag = '%s_%d' % (tag, os.getpid())                                     # 檔名帶行程編號：不同程式就算用同一個 tag 也不會互相蓋掉（2026-12-26 04:02 發生過）
     z = base64.b64encode(gzip.compress(data, 1))                          # Windows 的 adb 標準輸入遇到 0x1A 會斷，所以轉成 base64
     with _LK: q = _SH.setdefault(tag, [None, threading.Lock(), 0])
     with q[1]:
@@ -177,9 +178,10 @@ def _call(tag, data, jobs_n):
             try:
                 if q[0] is None or q[0].poll() is not None:
                     q[0] = subprocess.Popen([*ADB, 'shell', '-T', 'sh'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=dict(os.environ, MSYS_NO_PATHCONV='1'), bufsize=0)
-                q[2] += 1; end = '==END%d==' % q[2]; p = q[0]
-                cmd = ('cd %s; echo ==RDY==; head -c %d | base64 -d | zcat > %s.tsv; %s./sgbatch_p ../libMyGame.so base-live %s.tsv -j %d > %s.out 2> %s.err < /dev/null; echo rc=$?; tail -1 %s.err; grep error %s.err; echo ==OUT==; cat %s.out; rm %s.tsv; echo %s\n'
-                       % (DEST, len(z), tag, PRE[CORES][0], tag, min(jobs_n, PRE[CORES][1]), tag, tag, tag, tag, tag, tag, end)).encode()
+                q[2] += 1; end = '==END%d==' % q[2]; p = q[0]; f = '%s_%d' % (tag, q[2])      # 每次都用新檔名，斷線留下的舊程式寫不到這次的檔
+                w = threading.Timer(1500, p.kill); w.daemon = True; w.start()                 # 25 分鐘還沒回來就當連線卡死，砍掉重連
+                cmd = ('cd %s; echo ==RDY==; head -c %d | base64 -d | zcat > %s.tsv; %s./sgbatch_p ../libMyGame.so base-live %s.tsv -j %d > %s.out 2> %s.err < /dev/null; echo rc=$?; tail -1 %s.err; grep error %s.err; echo ==OUT==; cat %s.out; rm -f %s.tsv %s.out %s.err; echo %s\n'
+                       % (DEST, len(z), f, PRE[CORES][0], f, min(jobs_n, PRE[CORES][1]), f, f, f, f, f, f, f, f, end)).encode()
                 p.stdin.write(cmd); p.stdin.flush(); buf = b''; e = end.encode()
                 while b'==RDY==' not in buf:                                  # 等對方準備好才送資料，免得 shell 把資料當指令先讀走
                     b = p.stdout.read(4096)
@@ -192,7 +194,7 @@ def _call(tag, data, jobs_n):
                     b = p.stdout.read(1 << 16)
                     if not b: raise OSError('連線中斷')
                     buf += b
-                a, o = buf.decode('utf-8', 'replace').replace('\r', '').split('==OUT==\n', 1); return a, o[:o.rindex(end)]
+                w.cancel(); a, o = buf.decode('utf-8', 'replace').replace('\r', '').split('==OUT==\n', 1); return a, o[:o.rindex(end)]
             except (OSError, ValueError) as x:
                 if q[0] is not None: q[0].kill()
                 q[0] = None
