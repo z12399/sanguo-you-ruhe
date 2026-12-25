@@ -1,11 +1,15 @@
 """背景深搜：只用現有持牌，對後段最耗次數的敵陣（draft.use × 還會遇到幾次）從 3 個起點各搜一段時間，好隊存進規劃隊庫。
-推關程式在算的時候（busy 檔）讓它先跑；電量低於 30% 就停，只用推關剩下的電（libd.power）。用法：python deepown.py <總秒數上限> <每組秒數> [每組之後休息秒數]"""
+推關程式在算的時候（busy 檔）讓它先跑；電量低於 30% 就停，只用推關剩下的電（libd.power）。用法：SG_CORES=little python deepown.py <總秒數上限> <每組秒數> [每組之後休息秒數]（只用省電核心，邊算邊充，可以整天跑）"""
 import collections, json, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import rogsim as R, brain as B, libd, draft, fast
 
 
 def idle():
+    """只用省電核心（SG_CORES=little）時邊算邊充，不必讓路：推關程式停下來充電、或電量低於 21% 才等。用大核心時照舊：讓推關程式先算，電量低於 30% 停、34% 續。"""
+    if R.CORES == 'little':
+        while (R.WORK / 'charging').exists() or not libd.power(21, 24, '-bg'): time.sleep(15)
+        return
     b = R.WORK / 'busy'
     while (b.exists() and time.time() - b.stat().st_mtime < 420) or not libd.power(30, 34, '-bg'): time.sleep(5)
 
@@ -17,6 +21,11 @@ def one(own, l, T, secs, k):
     r = o.search(seeds=s, wide=(120, 200, 300)[k], secs=secs, final=500); return [(p, [list(o.owned[i]) for i in c[0]], c[1], o.text(c)) for p, c in r[:5]]
 
 
+def hope(p):
+    """再搜下去大概還能省多少：45% 以上照 (1-p)/p；低於 45% 反正會刷新，要跨過 45% 才有用，給很低的權重；0% 的幾乎不搜。"""
+    return (1 - p) / p if p >= .45 else .35 * (p / .45) ** 2 + .01
+
+
 def main(limit, secs, rest):
     t0 = time.time(); last = None; bs = None; F = R.WORK / 'deepown-seen.json'                 # 每組搜過幾次，重開程式也記得
     try: seen = collections.Counter({int(k): v for k, v in json.load(open(F, encoding='utf-8')).items()})
@@ -24,7 +33,7 @@ def main(limit, secs, rest):
     while time.time() - t0 < limit:
         idle(); d = B.load(); own = [tuple(x) for x in d['owned']]; wt = draft.weights(libd.stage_now(d))
         if bs is None or sorted(own) != last: bs = dict(draft.bases(own, 'dob')); last = sorted(own); seen = collections.Counter({k: v * .6 for k, v in seen.items()})
-        l = max(wt, key=lambda l: wt[l] * draft.use(bs[l]) / (1 + seen[l]) ** 1.5); seen[l] += 1; T = draft.TL(l); a = bs[l]; json.dump(seen, open(F, 'w', encoding='utf-8'))
+        l = max(wt, key=lambda l: wt[l] * hope(bs[l]) / (1 + seen[l]) ** 1.5); seen[l] += 1; T = draft.TL(l); a = bs[l]; json.dump(seen, open(F, 'w', encoding='utf-8'))
         with ThreadPoolExecutor(3) as ex: V = list(ex.map(lambda k: one(own, l, T, secs, k), range(3)))
         r = sorted((x for v in V for x in v), key=lambda z: -z[0]); bs[l] = max(a, r[0][0] - .01)
         with open(R.WORK / 'draft-9.jsonl', 'a', encoding='utf-8') as f: f.write(json.dumps(dict(l=l, T=T, A=[], teams=[[t, sid, round(p, 3)] for p, t, sid, _ in r[:8]]), ensure_ascii=False) + '\n')

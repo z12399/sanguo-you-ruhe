@@ -54,6 +54,10 @@ def wall_index(i):
 
 RED = WORK / 'charging-hard'
 LVCAP = int((WORK / 'lvcap').read_text()) if (WORK / 'lvcap').exists() else 90      # 遊戲程式裡的上限是 90；實機若發現停在別的等級，把數字寫進 WORK/lvcap 就會整套改用
+CORES = os.environ.get('SG_CORES', 'big')                 # 手機核心分工（2026-12-26 量測）：big＝4 顆大核心 5,500 場／秒、淨電流 -480 mA；little＝4 顆省電核心 1,830 場／秒、+365 mA（邊算邊充）；all＝8 核 6,000 場／秒、-660 mA
+PRE = {'big': ('taskset f0 ', 4), 'little': ('taskset 0f ', 4), 'all': ('', 8)}
+
+
 def my_level(stage): return min(LVCAP, 50 + (stage - 1) // 5)
 def my_wall(stage): return wall_index(my_level(stage))
 def cap(stage): return _EXPROW[min(my_level(stage), max(_EXPROW))][0]
@@ -174,8 +178,8 @@ def _call(tag, data, jobs_n):
                 if q[0] is None or q[0].poll() is not None:
                     q[0] = subprocess.Popen([*ADB, 'shell', '-T', 'sh'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=dict(os.environ, MSYS_NO_PATHCONV='1'), bufsize=0)
                 q[2] += 1; end = '==END%d==' % q[2]; p = q[0]
-                cmd = ('cd %s; echo ==RDY==; head -c %d | base64 -d | zcat > %s.tsv; ./sgbatch_p ../libMyGame.so base-live %s.tsv -j %d > %s.out 2> %s.err < /dev/null; echo rc=$?; tail -1 %s.err; grep error %s.err; echo ==OUT==; cat %s.out; rm %s.tsv; echo %s\n'
-                       % (DEST, len(z), tag, tag, jobs_n, tag, tag, tag, tag, tag, tag, end)).encode()
+                cmd = ('cd %s; echo ==RDY==; head -c %d | base64 -d | zcat > %s.tsv; %s./sgbatch_p ../libMyGame.so base-live %s.tsv -j %d > %s.out 2> %s.err < /dev/null; echo rc=$?; tail -1 %s.err; grep error %s.err; echo ==OUT==; cat %s.out; rm %s.tsv; echo %s\n'
+                       % (DEST, len(z), tag, PRE[CORES][0], tag, min(jobs_n, PRE[CORES][1]), tag, tag, tag, tag, tag, tag, end)).encode()
                 p.stdin.write(cmd); p.stdin.flush(); buf = b''; e = end.encode()
                 while b'==RDY==' not in buf:                                  # 等對方準備好才送資料，免得 shell 把資料當指令先讀走
                     b = p.stdout.read(4096)

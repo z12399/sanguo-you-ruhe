@@ -271,6 +271,7 @@ def find_team(d, stage, lid, secs):
             o2, q = (fast if stage > 100 else deepw).deep(o.owned, stage, lid, b, seeds=[c for _, c in r] + seeds)
             say('  加深 %d 秒 %.1f%% → %.1f%%（%s）' % (b, 100 * r[0][0], 100 * q[0][0], o2.info)); up = q[0][0] - r[0][0]; r = q if up > 0 else sorted(r + q, key=lambda x: -x[0])
             if up < .006 and r[0][0] >= FLOOR: break                 # 幾個起點都到頂了，再加深也沒用
+            if stage > 100 and r[0][0] < {40: .06, 100: .2}.get(b, 0): break      # 差太多，再搜也到不了該打的勝率，省下電力直接考慮刷新
         # 下一關前要裝銘文：上陣的卡加統率不能超上限，所以勝率差不多時選留 2 點空位的隊
         if stage % 5 and sum(o.c[i] for i in r[0][1][0]) > o.cap - 2 and r[0][0] >= .9:
             ks = [c for c in o.top(400) if sum(o.c[i] for i in c[0]) <= o.cap - 2 and o.stat[c][1] >= 10][:24]
