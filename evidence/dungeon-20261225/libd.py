@@ -50,7 +50,7 @@ def battery():
     except Exception: return 100
 
 
-def power(lo=22, hi=36):
+def power(lo=20, hi=27):
     """模擬手機能不能繼續算：低於 lo% 就停下充電，充到 hi% 才恢復。推關和背景搜尋共用同一個狀態檔，避免一邊充一邊被另一邊用掉。"""
     f = R.WORK / 'charging'; b = battery()
     if f.exists():

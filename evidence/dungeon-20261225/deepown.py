@@ -1,5 +1,5 @@
 """背景深搜：只用現有持牌，對後段最耗次數的敵陣（draft.use × 還會遇到幾次）從 3 個起點各搜一段時間，好隊存進規劃隊庫。
-推關程式在算的時候（busy 檔）讓它先跑；電量太低就和推關程式一起停下充電（libd.power）。用法：python deepown.py <總秒數上限> <每組秒數>"""
+推關程式在算的時候（busy 檔）讓它先跑；電量太低就和推關程式一起停下充電（libd.power）。用法：python deepown.py <總秒數上限> <每組秒數> [每組之後休息秒數]"""
 import collections, json, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import rogsim as R, brain as B, libd, draft, fast
@@ -17,7 +17,7 @@ def one(own, l, T, secs, k):
     r = o.search(seeds=s, wide=(120, 200, 300)[k], secs=secs, final=500); return [(p, [list(o.owned[i]) for i in c[0]], c[1], o.text(c)) for p, c in r[:5]]
 
 
-def main(limit, secs):
+def main(limit, secs, rest):
     t0 = time.time(); seen = collections.Counter(); last = None; bs = None
     while time.time() - t0 < limit:
         idle(); d = B.load(); own = [tuple(x) for x in d['owned']]; wt = draft.weights(libd.stage_now(d))
@@ -26,7 +26,7 @@ def main(limit, secs):
         with ThreadPoolExecutor(3) as ex: V = list(ex.map(lambda k: one(own, l, T, secs, k), range(3)))
         r = sorted((x for v in V for x in v), key=lambda z: -z[0]); bs[l] = max(a, r[0][0] - .01)
         with open(R.WORK / 'draft-9.jsonl', 'a', encoding='utf-8') as f: f.write(json.dumps(dict(l=l, T=T, A=[], teams=[[t, sid, round(p, 3)] for p, t, sid, _ in r[:8]]), ensure_ascii=False) + '\n')
-        print(time.strftime('%H:%M:%S'), '%s%d 第%d關 %.0f%% → %.0f%%（各起點 %s）' % (R.ROG[l].get('name'), l, T, 100 * a, 100 * r[0][0], '/'.join('%.0f' % (100 * v[0][0]) for v in V)), r[0][3], flush=True)
+        print(time.strftime('%H:%M:%S'), '%s%d 第%d關 %.0f%% → %.0f%%（各起點 %s）' % (R.ROG[l].get('name'), l, T, 100 * a, 100 * r[0][0], '/'.join('%.0f' % (100 * v[0][0]) for v in V)), r[0][3], flush=True); time.sleep(rest)
 
 
-if __name__ == '__main__': main(float(sys.argv[1]), float(sys.argv[2]))
+if __name__ == '__main__': main(float(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else 0)
