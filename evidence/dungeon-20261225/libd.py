@@ -50,6 +50,16 @@ def battery():
     except Exception: return 100
 
 
+def power(lo=22, hi=36):
+    """模擬手機能不能繼續算：低於 lo% 就停下充電，充到 hi% 才恢復。推關和背景搜尋共用同一個狀態檔，避免一邊充一邊被另一邊用掉。"""
+    f = R.WORK / 'charging'; b = battery()
+    if f.exists():
+        if b < hi: return False
+        f.unlink(missing_ok=True); return True
+    if b < lo: f.write_text(str(b)); return False
+    return True
+
+
 if __name__ == '__main__':
     part, parts, limit = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3]); secs = float(sys.argv[4]) if len(sys.argv) > 4 else 7
     t0 = time.time(); done = {}; cnt = {}
@@ -64,7 +74,7 @@ if __name__ == '__main__':
         def cost(l):                                       # 越小越先排：弱的多排幾輪，已接近全勝的少排
             v, t, p = done.get((l, key), (0, 0, None))
             if p is None: r = rows(l); p = r[0][2] if r else .3
-            return (v + 1) * (.25 + p * p) * (4 if p >= .985 else 1), t
+            return (v + 1) * (.25 + p * p) * (4 if p >= .985 else 6 if p < .03 and v >= 2 else 1), t      # 找過幾次還是全敗的，等拿到新卡再說
         ids.sort(key=cost)
         l = ids[0]; TT = T if l in R.level_ids(T) else H; cnt[l] = cnt.get(l, 0) + 1; fresh = cnt[l] % 3 == 0 and done.get((l, key), (0, 0, 0))[2] < .97
         o = opt.Opt([tuple(x) for x in d['owned']], TT, [l], tag='lib%d' % part); o.rng.seed(time.time_ns())

@@ -374,10 +374,9 @@ def main(maxn, stop, secs):
                     f = stamina(im)
                     if f is not None and f < 14: refuel(3); d['fuel'] = dict(v=f + 60, n=len(d['log'])); B.save(d); continue
                     if f is not None: d['fuel'] = dict(v=f, n=len(d['log'])); B.save(d)
-                b = libd.battery()
-                if stage > 100 and b < 22:                  # 模擬用的手機電量太低就停下來充電，免得它自己降速或關機
-                    say('  手機電量 %d%%，先停下來充電' % b)
-                    while libd.battery() < 34: time.sleep(60)
+                if stage > 100 and not libd.power():        # 模擬用的手機電量太低就停下來充電，免得它自己降速或關機
+                    say('  手機電量 %d%%，先停下來充電' % libd.battery())
+                    while not libd.power(): time.sleep(60)
                     say('  手機電量 %d%%，繼續' % libd.battery()); continue
                 g = maxstage(im, stage - 1)
                 if g is not None and g != stage - 1: bail(im, '最大關數讀到 %s，與紀錄的第 %d 關不符' % (g, stage))
