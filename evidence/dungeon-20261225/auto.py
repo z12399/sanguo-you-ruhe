@@ -149,20 +149,25 @@ def set_team(want, sid, own, stage):
 
 
 # ---- 銘文 ----
+def off_names(stage):
+    """這一段會出現的銘文：{畫面上認得的字（去掉六階的驚嘆號）: 正式名稱}。"""
+    tier = {3, 4} if stage <= 20 else {5} if stage <= 50 else {5, 6}
+    return {R.INAME[i].rstrip('!'): R.INAME[i] for i, r in R.INS.items() if r in tier and i in R.INAME}
+
+
 def do_ins(im, d, stage, secs):
-    opts = []
+    opts, M = [], off_names(stage); K = list(M)
     for k in range(5):
-        x = 62 + 194 * k; r, n, t = ui.read_name(im.crop((x + 6, 975, x + 168, 1038)), INAMES)
-        opts.append(n if r > .99 else None)
+        x = 62 + 194 * k; r, n, t = ui.read_name(im.crop((x + 6, 975, x + 168, 1038)), K)
+        opts.append(M[n] if r > .99 else None)
     for k in range(5):
         if opts[k] is None:                             # 小字讀不準就點開看
             ui.tap(148 + 194 * k, 1006, 1.3); a = ui.shot(); t = [ui.T2S(z[0]) for z in ui.ocr(a.crop((160, 900, 960, 1200)))]
-            r, n, _ = ui.read_name(a.crop((440, 948, 640, 1000)), INAMES)
-            if r < .99:
-                c = [q for q in INAMES if any(q in z for z in t)]; n = c[0] if len(c) == 1 else None
+            r, n, _ = ui.read_name(a.crop((440, 948, 640, 1000)), K)
+            if r < .99: n = max((q for q in K if any(q in z for z in t)), key=len, default=None)
             ui.tap(716, 1370, 1.2)
             if n is None: bail(a, '第 %d 個銘文讀不出：%s' % (k + 1, t))
-            opts[k] = n
+            opts[k] = M[n]
     ow, op5 = [tuple(x) for x in d['owned']], list(dict.fromkeys(opts)); B.limit(d, stage)
     q = None
     if stage >= 36:                                     # 後段：連沒上場的卡一起考慮
@@ -176,8 +181,8 @@ def do_ins(im, d, stage, secs):
     say('第%d關前銘文' % stage, '、'.join(opts), '→ 選', i, '給', n, '（原%s）' % (old or '無'), '第%d關池 %.1f%%→%.1f%%' % (T, 100 * base, 100 * p),
         '次選 ' + '；'.join('%s→%s %.1f%%' % (x[1], x[2], 100 * x[0]) for x in r[1:3]))
     ui.tap(148 + 194 * opts.index(i), 1006, 1.4); a = ui.shot(); t = ''.join(ui.T2S(z[0]) for z in ui.ocr(a.crop((160, 900, 960, 1200))))
-    r2, n2, _ = ui.read_name(a.crop((440, 948, 640, 1000)), INAMES)
-    if not (n2 == i and r2 > .99 or i in t): bail(a, '銘文詳情不符：要 %s，讀到 %s / %s' % (i, n2, t))
+    r2, n2, _ = ui.read_name(a.crop((440, 948, 640, 1000)), K)
+    if not (M.get(n2) == i and r2 > .99 or i.rstrip('!') in t): bail(a, '銘文詳情不符：要 %s，讀到 %s / %s' % (i, n2, t))
     ui.tap(362, 1370, 1.8); equip(d, stage, i, n, opts)
 
 
@@ -221,7 +226,8 @@ def find_team(d, stage, lid, secs):
         for b in ((40,) if stage < 30 else (45, 110) if stage < 60 else (60, 180)):
             if r[0][0] >= (.93 if stage < 30 else .965): break
             o2, q = deepw.deep(o.owned, stage, lid, b, seeds=[c for _, c in r] + seeds)
-            say('  加深 %d 秒 %.1f%% → %.1f%%（%s）' % (b, 100 * r[0][0], 100 * q[0][0], o2.info)); r = q
+            say('  加深 %d 秒 %.1f%% → %.1f%%（%s）' % (b, 100 * r[0][0], 100 * q[0][0], o2.info)); up = q[0][0] - r[0][0]; r = q if up > 0 else sorted(r + q, key=lambda x: -x[0])
+            if up < .006 and r[0][0] >= FLOOR: break                 # 幾個起點都到頂了，再加深也沒用
         # 下一關前要裝銘文：上陣的卡加統率不能超上限，所以勝率差不多時選留 2 點空位的隊
         if stage % 5 and sum(o.c[i] for i in r[0][1][0]) > o.cap - 2 and r[0][0] >= .9:
             ks = [c for c in o.top(400) if sum(o.c[i] for i in c[0]) <= o.cap - 2 and o.stat[c][1] >= 10][:24]
@@ -259,7 +265,7 @@ def enemy(im, stage):
     return lid, ids, why
 
 
-def fight(start=True):
+def fight(start=True, stage=None):
     if start: ui.tap(742, 1440, 2.5)
     t = time.time()
     while time.time() - t < 150:
@@ -267,6 +273,7 @@ def fight(start=True):
         if k in ('win', 'lose'): return k, im
         if k == 'nostam': bail(im, '體力不足')
         if k == 'battle': ui.tap(904, 1710, .8)
+        elif k == 'map' and stage and maxstage(im, stage) == stage: return 'win', im      # 勝利畫面被跳過鍵關掉了，用最大關數確認
         elif k in ('stage', 'map') and time.time() - t > 12: bail(im, '沒有進入戰鬥')
         else: time.sleep(.4)
     bail(im, '戰鬥逾時')
@@ -297,8 +304,9 @@ def main(maxn, stop, secs):
             k, im, a = wait({'map', 'ins', 'cards', 'stage', 'win', 'lose', 'battle', 'editor', 'strat', 'list', 'get', 'saved'}, 12)
             stage = 1 + max([e['stage'] for e in d['log'] if e.get('win')], default=0)
             if k in ('battle', 'win', 'lose') and 'pending' in d:        # 接手沒收尾的戰鬥
-                res, im = (k, im) if k != 'battle' else fight(False); n += 1
+                res, im = (k, im) if k != 'battle' else fight(False, d['pending']['stage']); n += 1
                 if not finish(d, res, im, n, t0): break
+            elif k == 'map' and 'pending' in d and maxstage(im, d['pending']['stage']) == d['pending']['stage']: finish(d, 'win', im, n, t0)      # 已贏但還沒登記
             elif k == 'map':
                 if n >= maxn or stage >= stop: say('到達本次上限，停在第 %d 關前' % stage); break
                 f = stamina(im)
@@ -329,7 +337,7 @@ def main(maxn, stop, secs):
                 if p < FLOOR: bail(im, '勝率只有 %.1f%%，停下判斷要打還是刷新' % (100 * p))
                 set_team(deck, c[1], [tuple(x) for x in d['owned']], stage)
                 d['pending'] = dict(stage=stage, lid=lid, p=round(p, 3), sid=c[1], deck=deck, ins=[x[1] for x in o.names(c)]); B.save(d)
-                res, im = fight(); n += 1
+                res, im = fight(stage=stage); n += 1
                 if not finish(d, res, im, n, t0): break
             elif '获得' in a: say('  獎勵視窗', a[:60]); ui.tap(540, 1400, 1.2)      # 過關獎勵，點空白處關閉
             else: bail(im, '不認得的畫面：' + a[:120])

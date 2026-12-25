@@ -5,15 +5,24 @@ import rogsim as R, libd, brain as B
 sys.setrecursionlimit(100000)
 
 
+def future():
+    """第 120 關以後敵陣的估計勝率：condlate.py 抽樣（目前持牌＋隨機補牌）的平均，樣本少就往 35% 收。"""
+    import glob
+    S = [json.loads(x) for g in glob.glob(str(R.WORK / 'clt-*.jsonl')) for x in open(g, encoding='utf-8')]
+    out = {}
+    for l in {s['l'] for s in S if s['l'] >= 300}:
+        v = [s['p'] for s in S if s['l'] == l and s['T'] == 122]; out[l] = (sum(v) + .35 * 2) / (len(v) + 2)
+    return out
+
+
 def dist(stage, drift=0.0):
-    """第 stage 關遇到各敵陣的 (機率, 勝率)。沒資料的敵陣用有資料的平均再打八折；drift＝每關 logit 下降量（卡變強會抵銷）。"""
-    have = dict(B.load()['owned']); ids = R.level_ids(stage); P = {}
+    """第 stage 關遇到各敵陣的 (機率, 勝率)。drift＝每關 logit 下降量（卡變強會抵銷）。沒有陣容庫資料的用 future()，再沒有就 35%。"""
+    have = dict(B.load()['owned']); ids = R.level_ids(stage); P = {}; F = future()
     for l in ids:
         r = [x for x in libd.rows(l) if all(n in have for n in x[0])]
-        if r:
+        if r and l < 300 or r and max(x[3] for x in r) >= 110:
             T = max(x[3] for x in r); p = min(.995, max(.005, max(x[2] for x in r if x[3] == T))); z = math.log(p / (1 - p)) - drift * max(0, stage - T); P[l] = 1 / (1 + math.exp(-z))
-    m = .8 * sum(P.values()) / len(P) if P else .6
-    return tuple((1 / len(ids), round(P.get(l, m), 2)) for l in ids)
+    return tuple((1 / len(ids), round(P.get(l, F.get(l, .35)), 2)) for l in ids)
 
 
 def build(start, drift=0.0, end=320, RM=10, FM=10):

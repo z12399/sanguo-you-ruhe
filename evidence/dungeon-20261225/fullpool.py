@@ -6,7 +6,8 @@ import rogsim as R, opt
 st, part, k, secs = (int(x) for x in sys.argv[1:5])
 INSC = ['神速', '还魂', '冥阵', '豪气', '重生5', '假死5', '多重5', '缓速', '天罡', '花魂', '城主']
 if st > 55: INSC += ['幻化!', '贪狼!', '悟法!', '七杀!', '神农!']
-pools = {0, 1} if st <= 50 else ({0, 1, 2} if st <= 100 else {0, 1, 2, 3})
+POOLS = sys.argv[6] if len(sys.argv) > 6 else ''          # 指定只用哪些卡池（例如 012）
+pools = {int(x) for x in POOLS} if POOLS else {0, 1} if st <= 50 else ({0, 1, 2} if st <= 100 else {0, 1, 2, 3})
 C = R.conflicts()
 ids = sorted(set().union(*(R.POOL[p] for p in pools)))
 prior = {}
@@ -71,4 +72,4 @@ for l in ([int(x) for x in sys.argv[5].split(',')] if len(sys.argv) > 5 else R.l
     out[l] = dict(best=best, top=[[p, c] for p, c in r], good=[[o.stat[c][0] / o.stat[c][1], c] for c in good[:120]])
     print('%d %d %s 最佳 %.0f%% %s\n      常見（%d 隊）：%s' % (st, l, R.ROG[l].get('name'), 100 * best, o.text(r[0][1]), len(good),
           ' '.join('%s%d' % (n, 100 * v / len(good)) for n, v in cnt.most_common(12))), flush=True)
-    json.dump(out, open(R.WORK / (('fp%d-%d%s.json' % (st, part, 'x' if len(sys.argv) > 5 else ''))), 'w'))
+    json.dump(out, open(R.WORK / ('fp%d-%d%s%s.json' % (st, part, 'x' if len(sys.argv) > 5 else '', POOLS)), 'w'))

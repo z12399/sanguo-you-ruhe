@@ -17,15 +17,17 @@ def evaluate(opts, stage, n=2, secs=12):
     ps = [subprocess.Popen(py + ['cards.py', str(t), ' '.join(opts), str(secs)], stdout=open(R.WORK / ('cards-%d.txt' % t), 'w', encoding='utf-8')) for t in T]
     if any(p.wait() for p in ps): raise SystemExit('選卡評估失敗')
     J = [json.load(open(R.WORK / ('cards-%d.json' % t), encoding='utf-8')) for t in T]
-    late = json.load(open(R.WORK / 'late.json', encoding='utf-8')); pre = lambda pr: 3 * sum(late.get(o, .1) for o in pr)
+    late = json.load(open(R.WORK / 'late.json', encoding='utf-8')); pre = lambda pr: (5 if stage > 50 else 3) * sum(late.get(o, .1) for o in pr)
     V = {pr: sum(100 * pair_value(rows, pr) for rows in J) / 2 + pre(pr) for pr in itertools.combinations(opts, n)}
     rk = sorted(V, key=lambda p: -V[p]); base = [100 * pair_value(rows, ()) for rows in J]
     loss = {o: sum(100 * sum(r['best'] - r['wo'][o] for r in rows) / len(rows) for rows in J) / 2 for o in opts}
     say('  第 %d／%d 關：都不拿 %.1f／%.1f%%，全拿 %.1f／%.1f%%；少了它掉多少：' % (*T, *base, *(100 * sum(r['best'] for r in rows) / len(rows) for rows in J)), '、'.join('%s %.1f' % (o, loss[o]) for o in sorted(opts, key=lambda o: -loss[o])))
     f = lambda pr: '／'.join('%.1f' % (100 * pair_value(rows, pr)) for rows in J)
     say('  初步：', '、'.join('%s %s' % ('+'.join(p), f(p)) for p in rk[:6]))
-    if n == 1 or V[rk[0]] - V[rk[1]] > 3: return list(rk[0]), rk
-    P = rk[:5]; weak = [r['l'] for r in sorted(J[1], key=lambda r: r['best']) if r['best'] < .97][:9]
+    gain = sum(sum(r['best'] for r in rows) / len(rows) - pair_value(rows, ()) for rows in J) / 2
+    few = sum(loss[o] >= .15 for o in opts) <= n and all(loss[o] < .15 or o in rk[0] for o in opts)      # 有用的不超過能拿的張數，而且都已在首選裡
+    if n == 1 or V[rk[0]] - V[rk[1]] > 3 or gain < .006 or few: return list(rk[0]), rk      # 明顯領先，或全拿也幾乎沒差（改看長期價值）
+    P = rk[:4]; weak = [r['l'] for r in sorted(J[1], key=lambda r: r['best']) if r['best'] < .97 and len({round(pair_value([r], p), 2) for p in rk[:8]}) > 1][:7]      # 只補搜會因選法不同而有差的敵陣
     if not weak: return list(rk[0]), rk
     subprocess.run(py + ['pairs.py', '%d:%s' % (T[1], ','.join(map(str, weak))), ' '.join('+'.join(p) for p in P), str(secs)], check=True, stdout=open(R.WORK / 'pairs.txt', 'w', encoding='utf-8'))
     q = {(r[2], r[1]): r[3] for r in json.load(open(R.WORK / 'pairs.json', encoding='utf-8'))}

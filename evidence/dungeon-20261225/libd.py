@@ -1,5 +1,6 @@
-"""背景陣容庫：針對目前持牌，輪流替接下來會遇到的每組敵陣找最佳隊，存 WORK/lib.d/<敵陣>-<part>.json。
-推關程式拿它當種子、挑銘文時也用它評估。用法：python libd.py <part> <parts> <最長秒數> [每組秒數]"""
+"""背景陣容庫：針對目前持牌，輪流替接下來會遇到的每組敵陣找最佳隊，存 WORK/lib.d/<敵陣>.json。
+推關程式拿它當種子、挑銘文時也用它評估。用法：python libd.py <part> <parts> <最長秒數> [每組秒數]
+每次造訪：從庫裡的好隊出發加深，或（每三次一次）完全從頭找新路線；再把新舊陣容用同一組種子重打，留最好的 24 隊。"""
 import json, os, sys, time
 import rogsim as R, opt, brain as B
 
@@ -15,7 +16,7 @@ def hard(st):
 
 
 def rows(lid):
-    """某敵陣的陣容庫：[[卡名順序, 兵法, 勝率, 評估關數]]，新的在前。"""
+    """某敵陣的陣容庫：[[卡名順序, 兵法, 勝率, 評估關數]]，好的在前。"""
     p = D / ('%d.json' % lid)
     try: return json.load(open(p, encoding='utf-8'))
     except Exception: return []
@@ -32,21 +33,34 @@ def seeds(o, lid, k=12):
     return [c for c in dict.fromkeys(out) if o.ok(c[0])]
 
 
+def store(o, lid, cands, T, part=0, n=240, keep=24, same=3):
+    """新找到的 cands 與庫裡舊隊一起重打，同一組卡最多留 same 種排法，存前 keep 隊。回傳最好的 (勝率, 候選)。"""
+    P = list(dict.fromkeys(list(cands) + seeds(o, lid, 40))); o.eval(P, 80, 61); f = lambda c, b: o.stat[(c, b)][0] / o.stat[(c, b)][1]
+    P = sorted(P, key=lambda c: -f(c, 61))[:keep + 8]; o.eval(P, n, 62); P.sort(key=lambda c: -f(c, 62)); out, cnt = [], {}
+    for c in P:
+        k = frozenset(c[0]); cnt[k] = cnt.get(k, 0) + 1
+        if cnt[k] <= same and len(out) < keep: out.append(c)
+    tmp = D / ('%d.tmp%d' % (lid, part)); tmp.write_text(json.dumps([[[o.owned[i][0] for i in c[0]], c[1], round(f(c, 62), 3), T] for c in out], ensure_ascii=False), encoding='utf-8'); os.replace(tmp, D / ('%d.json' % lid))
+    return f(out[0], 62), out[0]
+
+
 if __name__ == '__main__':
     part, parts, limit = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3]); secs = float(sys.argv[4]) if len(sys.argv) > 4 else 7
-    t0 = time.time(); done = {}
+    t0 = time.time(); done = {}; cnt = {}
     while time.time() - t0 < limit:
         f = R.WORK / 'busy'
         while f.exists() and time.time() - f.stat().st_mtime < 420: time.sleep(1)
-        d = B.load(); st = stage_now(d); T = st + 2; key = json.dumps(d['owned'])
+        d = B.load(); st = stage_now(d); T = st + (2 if st < 55 else 6); key = json.dumps(d['owned'])
         ids = R.level_ids(T)[part::parts]; H = hard(st)
         if H: ids = ids + [l for l in R.level_ids(H)[part::parts] if l not in ids]      # 同時準備下一段
-        ids.sort(key=lambda l: (lambda z: (z[0] * (.35 + z[2]), z[1]))(done.get((l, key), (0, 0, 0))))      # 勝率低的多排幾輪
-        l = ids[0]; TT = T if l in R.level_ids(T) else H
-        o = opt.Opt([tuple(x) for x in d['owned']], TT, [l], tag='lib%d' % part)
-        r = o.search(seeds=seeds(o, l), iters=7, wide=220 if (l, key) not in done else 120, per0=8, secs=secs, final=240, quiet=True)
-        new = [[[o.owned[i][0] for i in c[0]], c[1], round(p, 3), TT] for p, c in r]
-        old = [x for x in rows(l) if [x[0], x[1]] not in [[y[0], y[1]] for y in new]]
-        tmp = D / ('%d.tmp%d' % (l, part)); tmp.write_text(json.dumps(new + old[:16], ensure_ascii=False), encoding='utf-8'); os.replace(tmp, D / ('%d.json' % l))
-        done[(l, key)] = (done.get((l, key), (0, 0, 0))[0] + 1, time.time(), r[0][0])
-        with open(R.WORK / 'lib.log', 'a', encoding='utf-8') as fh: fh.write('%s %d %d %s %.3f %s\n' % (time.strftime('%H:%M:%S'), TT, l, R.ROG[l].get('name'), r[0][0], o.text(r[0][1])))
+        def cost(l):                                       # 越小越先排：弱的多排幾輪，已接近全勝的少排
+            v, t, p = done.get((l, key), (0, 0, None))
+            if p is None: r = rows(l); p = r[0][2] if r else .3
+            return (v + 1) * (.25 + p * p) * (4 if p >= .985 else 1), t
+        ids.sort(key=cost)
+        l = ids[0]; TT = T if l in R.level_ids(T) else H; cnt[l] = cnt.get(l, 0) + 1; fresh = cnt[l] % 3 == 0 and done.get((l, key), (0, 0, 0))[2] < .97
+        o = opt.Opt([tuple(x) for x in d['owned']], TT, [l], tag='lib%d' % part); o.rng.seed(time.time_ns())
+        o.search(seeds=() if fresh else seeds(o, l, 24), iters=99, wide=220 if fresh or (l, key) not in done else 120, per0=8, secs=secs * (1.6 if fresh else 1), final=100, quiet=True)
+        p, c = store(o, l, o.top(14), TT, part)
+        done[(l, key)] = (done.get((l, key), (0, 0, 0))[0] + 1, time.time(), p)
+        with open(R.WORK / 'lib.log', 'a', encoding='utf-8') as fh: fh.write('%s %d %d %s %.3f%s %s\n' % (time.strftime('%H:%M:%S'), TT, l, R.ROG[l].get('name'), p, ' 新' if fresh else '', o.text(c)))
