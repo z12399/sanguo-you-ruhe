@@ -3,21 +3,23 @@
 用法：python pickone.py <關數> 候選 候選 …（只印結果，不點選）"""
 import collections, json, sys, time
 from concurrent.futures import ThreadPoolExecutor
-import rogsim as R, opt, libd, brain as B, draft
+import rogsim as R, libd, brain as B, draft, fast
 
 
-class Must(opt.Opt):
+class Must(fast.Fast):
     """隊裡一定要有第 must 張卡。"""
-    must = 0
-    def ok(s, t): return s.must in t and super().ok(t)
+    must = None
+    def ok(s, t): return (s.must is None or s.must in t) and super().ok(t)
     def rand(s):
-        r = s.rng; idx = [i for i in range(len(s.owned)) if i != s.must]; r.shuffle(idx); t = [s.must]
-        for i in idx:
-            if opt.Opt.ok(s, tuple(t + [i])): t.append(i)
-        r.shuffle(t); return (tuple(t), r.choice(s.sids[:6]), r.choice(s.gates))
+        if s.must is None: return super().rand()
+        r = s.rng; w = {i: s.pw[i] for i in range(len(s.owned)) if i != s.must}; t = [s.must]
+        while w and len(t) < 8:
+            i = r.choices(list(w), list(w.values()))[0]; del w[i]
+            if s.ok(tuple(t + [i])): t.append(i)
+        r.shuffle(t); return (tuple(t), r.choices(s.sids, s.sw)[0], s.gates[0])
 
 
-def gains(cards, stage, secs=5., nw=13, tag='po', quiet=True):
+def gains(cards, stage, secs=9., nw=16, tag='po', quiet=True):
     """回傳 (現有各敵陣勝率, {卡: {敵陣: 勝率}}, 權重)；找到的隊存進規劃隊庫。"""
     own = [tuple(x) for x in B.load()['owned']]; have = dict(own); cards = [c for c in cards if c not in have]; wt = {l: w for l, w in draft.weights(stage).items() if w > .05}; TL = {l: draft.TL(l) for l in wt}
     al = own + [(c, '') for c in cards]; enc = {n: R.deck([(n, i)])[0] for n, i in al}; cost = {n: R.cost([enc[n]]) for n in enc}; dk = lambda t: tuple(enc[n] for n in t); pos = {n: i for i, (n, _) in enumerate(al)}
@@ -53,9 +55,9 @@ def gains(cards, stage, secs=5., nw=13, tag='po', quiet=True):
     hard = sorted((l for l in ids if base[l] < .95), key=lambda l: -wt[l] * draft.use(base[l]))[:nw]
 
     def one(j):                                             # c＝None 是對照組：不拿任何新卡，用同樣時間搜
-        i, (c, l) = j; g = '%s%d' % (tag, i % 3); o = Must(own + [(c, '')], TL[l], [l], tag=g) if c else opt.Opt(own, TL[l], [l], tag=g); o.must = len(own); ix = {n: q for q, (n, _) in enumerate(o.owned)}
+        i, (c, l) = j; o = Must(own + ([(c, '')] if c else []), TL[l], [l], tag='%s%d' % (tag, i % 3)); o.must = len(own) if c else None; ix = {n: q for q, (n, _) in enumerate(o.owned)}
         sd = [(tuple(ix[n] for n in x[0]), x[1], 0) for x in seeds.get((c, l), [])] + [(tuple(ix[n] for n in x[0]), x[1], 0) for x in C.get((c, l), [])] + ([(tuple(ix[n] for n in x[0]), x[1], 0) for _, x in L[l]] if not c else [])
-        r = o.search(seeds=[x for x in dict.fromkeys(sd) if o.ok(x[0])], iters=99, wide=60, per0=6, secs=secs, final=250, quiet=True); return c, l, r[0][0], [[list(o.owned[q]) for q in r[0][1][0]], r[0][1][1], round(r[0][0], 3)]
+        r = o.search(seeds=[x for x in dict.fromkeys(sd) if o.ok(x[0])], wide=60, secs=secs, final=400); return c, l, r[0][0], [[list(o.owned[q]) for q in r[0][1][0]], r[0][1][1], round(r[0][0], 3)]
     W = list(enumerate((c, l) for l in hard for c in [None] + [c for c in sorted(cards, key=lambda c: -G[c][l])[:3] if G[c][l] > base[l] - .15]))      # 每組只深搜對照組和最有希望的 3 張
     for i in range(0, len(W), 3):
         with ThreadPoolExecutor(3) as ex:

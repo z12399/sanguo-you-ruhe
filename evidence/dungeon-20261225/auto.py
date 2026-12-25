@@ -4,7 +4,7 @@
 import json, os, sys, time
 import numpy as np
 from PIL import Image
-import ui, brain as B, rogsim as R, opt, libd, deepw, inswide, inslate, faces, decide
+import ui, brain as B, rogsim as R, opt, libd, deepw, inswide, inslate, faces, decide, fast
 
 SNAME = {1: '雷暴', 2: '援兵', 3: '石肤', 4: '破魔', 5: '鼓舞', 6: '骨刺', 7: '爆破', 8: '复生', 9: '毁灭', 10: '术镜', 11: '净化', 12: '修葺', 13: '禁言', 14: '缴械', 15: '封印', 16: '晕眩'}
 FLOOR = .9                                # 低於這個模擬勝率才需要算「打還是刷新」
@@ -236,11 +236,11 @@ def find_team(d, stage, lid, secs):
     """先用陣容庫當種子快搜；不夠穩就加深。回傳 (Opt, [(勝率, 候選)...])。"""
     BUSY.write_text(str(time.time()))
     try:
-        o = opt.Opt([tuple(x) for x in d['owned']], stage, [lid], tag='ft'); seeds = list(dict.fromkeys(libd.seeds(o, lid) + lib_seeds(d, o, lid)))
-        r = o.search(seeds=seeds, iters=12, wide=260, per0=10, secs=secs, final=400, quiet=True)
-        for b in ((40,) if stage < 30 else (45, 110) if stage < 60 else (60, 180) if stage < 101 else (60, 180, 300)):
+        o = (fast.Fast if stage > 100 else opt.Opt)([tuple(x) for x in d['owned']], stage, [lid], tag='ft'); seeds = list(dict.fromkeys(libd.seeds(o, lid) + lib_seeds(d, o, lid)))
+        r = o.search(seeds=seeds, wide=200, secs=secs, final=400) if stage > 100 else o.search(seeds=seeds, iters=12, wide=260, per0=10, secs=secs, final=400, quiet=True)
+        for b in ((40,) if stage < 30 else (45, 110) if stage < 60 else (60, 180) if stage < 101 else (40, 100, 200, 300)):
             if r[0][0] >= (.93 if stage < 30 else .965): break
-            o2, q = deepw.deep(o.owned, stage, lid, b, seeds=[c for _, c in r] + seeds)
+            o2, q = (fast if stage > 100 else deepw).deep(o.owned, stage, lid, b, seeds=[c for _, c in r] + seeds)
             say('  加深 %d 秒 %.1f%% → %.1f%%（%s）' % (b, 100 * r[0][0], 100 * q[0][0], o2.info)); up = q[0][0] - r[0][0]; r = q if up > 0 else sorted(r + q, key=lambda x: -x[0])
             if up < .006 and r[0][0] >= FLOOR: break                 # 幾個起點都到頂了，再加深也沒用
         # 下一關前要裝銘文：上陣的卡加統率不能超上限，所以勝率差不多時選留 2 點空位的隊

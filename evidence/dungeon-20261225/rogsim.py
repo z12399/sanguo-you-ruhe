@@ -7,6 +7,7 @@
 卡名、銘文名一律簡體（與設定檔相同）。
 """
 import csv, json, os, random, subprocess, time, xml.etree.ElementTree as ET
+import base64, gzip, threading
 from functools import lru_cache
 from pathlib import Path
 
@@ -158,6 +159,41 @@ def template(idx, d, sid, gate, stage, lid, v, seed0, n):
     return '\t'.join(['%d\t%d\t%d\t-\t%s\t-1\t0\t0\t%d' % (seed0, n, idx, PATH, TURNS), *_fields(d, lv), ef, js])
 
 
+_SH, _LK = {}, threading.Lock()
+
+
+def _call(tag, data, jobs_n):
+    """用常駐的 adb shell 跑一批（每個 tag 一條連線），省掉每次重開 adb 的半秒。回傳 (狀態文字, 結果)。連線斷了就重開再試一次。"""
+    z = base64.b64encode(gzip.compress(data, 1))                          # Windows 的 adb 標準輸入遇到 0x1A 會斷，所以轉成 base64
+    with _LK: q = _SH.setdefault(tag, [None, threading.Lock(), 0])
+    with q[1]:
+        for go in range(3):
+            try:
+                if q[0] is None or q[0].poll() is not None:
+                    q[0] = subprocess.Popen([*ADB, 'shell', '-T', 'sh'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=dict(os.environ, MSYS_NO_PATHCONV='1'), bufsize=0)
+                q[2] += 1; end = '==END%d==' % q[2]; p = q[0]
+                cmd = ('cd %s; echo ==RDY==; head -c %d | base64 -d | zcat > %s.tsv; ./sgbatch_p ../libMyGame.so base-live %s.tsv -j %d > %s.out 2> %s.err < /dev/null; echo rc=$?; tail -1 %s.err; grep -c error %s.err; echo ==OUT==; cat %s.out; rm %s.tsv; echo %s\n'
+                       % (DEST, len(z), tag, tag, jobs_n, tag, tag, tag, tag, tag, tag, end)).encode()
+                p.stdin.write(cmd); p.stdin.flush(); buf = b''; e = end.encode()
+                while b'==RDY==' not in buf:                                  # 等對方準備好才送資料，免得 shell 把資料當指令先讀走
+                    b = p.stdout.read(4096)
+                    if not b: raise OSError('連線中斷')
+                    buf += b
+                buf = b''; m = memoryview(z)
+                while m: m = m[p.stdin.write(m[:1 << 16]):]
+                p.stdin.flush()
+                while e not in buf[-64:]:
+                    b = p.stdout.read(1 << 16)
+                    if not b: raise OSError('連線中斷')
+                    buf += b
+                a, o = buf.decode('utf-8', 'replace').replace('\r', '').split('==OUT==\n', 1); return a, o[:o.rindex(end)]
+            except (OSError, ValueError) as x:
+                if q[0] is not None: q[0].kill()
+                q[0] = None
+                if go == 2: raise SystemExit('手機連線失敗：%s' % x)
+                time.sleep(2)
+
+
 def run(jobs, n, seed0=1, tag='b', jobs_n=8, quiet=True):
     """jobs＝[(deck, sid, gate, stage, lid)]；每個 job 共 n 場（有隨機格的敵陣把 n 分給各版本）。
     回傳 [{win, n, round, wall_down, wall_up, left_down, left_up, bits}]，同 lid 用同一組種子。"""
@@ -169,20 +205,13 @@ def run(jobs, n, seed0=1, tag='b', jobs_n=8, quiet=True):
             m = n // k + (1 if v < n % k else 0)
             lines.append(template(len(own), d, sid, gate, stage, lid, v, seed0 * 1000003 + lid * 1009 + v * 101, m))
             own.append(j)
-    f = WORK / (tag + '.tsv')
-    f.write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
-    _adb('push', str(f), DEST + '/' + tag + '.tsv', stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    t = time.time()
-    r = subprocess.run([*ADB, 'shell', 'cd %s && ./sgbatch_p ../libMyGame.so base-live %s.tsv -j %d > %s.out 2> %s.err; echo rc=$?; tail -1 %s.err; grep -c error %s.err; rm %s.tsv'
-                        % (DEST, tag, jobs_n, tag, tag, tag, tag, tag)], capture_output=True, text=True, encoding='utf-8', errors='replace')
-    if 'rc=0' not in r.stdout: raise SystemExit('手機端失敗：' + r.stdout[-1500:] + r.stderr[-500:])
-    _adb('pull', DEST + '/' + tag + '.out', str(WORK / (tag + '.out')), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    if not quiet: print(r.stdout.split('\n')[1], '全程 %.1f 秒' % (time.time() - t), flush=True)
-    f.unlink()
+    t = time.time(); r, out = _call(tag, ('\n'.join(lines) + '\n').encode('utf-8'), jobs_n)
+    if 'rc=0' not in r: raise SystemExit('手機端失敗：' + r[-1500:])
+    if not quiet: print(r.split('\n')[1], '全程 %.1f 秒' % (time.time() - t), flush=True)
     res = [dict(win=0, n=0, round=0., wall_down=0., wall_up=0., left_down=0., left_up=0., over=0, bits='') for _ in jobs]
     seen = 0
-    for l in open(WORK / (tag + '.out'), encoding='utf-8'):
-        c = l.rstrip('\n').split('\t')
+    for l in out.splitlines():
+        c = l.split('\t')
         o = res[own[int(c[0])]]; g = int(c[3]); seen += 1
         if int(c[2]) != g: raise SystemExit('場數不齊')
         o['win'] += int(c[4]); o['over'] += int(c[5]); o['n'] += g; o['bits'] += c[11]

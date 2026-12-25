@@ -2,7 +2,7 @@
 推關程式在算的時候（busy 檔）讓它先跑；電量低於下限就等。用法：python deepown.py <總秒數上限> <每組秒數> [電量下限]"""
 import collections, json, sys, time
 from concurrent.futures import ThreadPoolExecutor
-import rogsim as R, opt, brain as B, libd, draft
+import rogsim as R, brain as B, libd, draft, fast
 
 
 def idle(floor):
@@ -11,10 +11,10 @@ def idle(floor):
 
 
 def one(own, l, T, secs, k):
-    o = opt.Opt(own, T, [l], tag='do%d' % k); o.rng.seed(time.time_ns() + k); pos = {n: i for i, (n, _) in enumerate(own)}
+    o = fast.Fast(own, T, [l], tag='do%d' % k); o.rng.seed(time.time_ns() + k); pos = {n: i for i, (n, _) in enumerate(own)}
     s = [(tuple(pos[n] for n in t), sid, 0) for t, sid in draft.own_teams(own, l, 16)] + libd.seeds(o, l, 10); s = [c for c in dict.fromkeys(s) if o.ok(c[0])]
     s = s if k == 0 else s[1::2][:6] if k == 1 else []                                   # 全部種子／只給一部分／完全從零開始
-    r = o.search(seeds=s, iters=99, wide=300, per0=8, secs=secs, final=500, quiet=True); return [(p, [list(o.owned[i]) for i in c[0]], c[1], o.text(c)) for p, c in r[:5]]
+    r = o.search(seeds=s, wide=(120, 200, 300)[k], secs=secs, final=500); return [(p, [list(o.owned[i]) for i in c[0]], c[1], o.text(c)) for p, c in r[:5]]
 
 
 def main(limit, secs, floor):

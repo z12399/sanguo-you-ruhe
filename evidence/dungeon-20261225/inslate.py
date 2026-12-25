@@ -6,7 +6,7 @@ import collections, json, sys, time
 import rogsim as R, libd, brain as B, draft
 
 
-def choose(owned, options, stage, tag='il', nw=11, quiet=True):
+def choose(owned, options, stage, tag='il', nw=16, quiet=True):
     t0 = time.time(); have = dict(owned); T2, T3 = min(199, max(draft.MID, stage + 14)), max(draft.FAR, stage + 15); wt = {l: w for l, w in draft.weights(stage).items() if w > .05}
     TL = {l: T2 if l < 300 else T3 for l in wt}; CAP = {l: R.cap(TL[l]) for l in wt}; mean = lambda q: 1 - sum(wt[l] * draft.use(q[l]) for l in q) / sum(wt[l] for l in q); fights = 0      # 1－平均每關消耗次數
     enc = {n: R.deck([(n, i)])[0] for n, i in owned}; cost = {n: R.cost([enc[n]]) for n in enc}; dk = lambda t: tuple(enc[n] for n in t)
@@ -43,13 +43,13 @@ def choose(owned, options, stage, tag='il', nw=11, quiet=True):
     keep = lambda k, l: max((p for p, t, s in L[l] if k[1] not in t), default=0.)              # 不含這張卡的舊隊照樣能用
     rough = lambda k: sum(wt[l] * max(keep(k, l), min(1, max((q for q, _ in C[(k, l)].values()), default=0) - .2)) for l in weak)
     top = keys
-    for q, cut in ((0, 40), (1, 20)):
+    for q, cut in ((0, 50), (1, 20)):
         A = [(k, l, v, L[l][q][2]) for k in top for l in weak if len(L[l]) > q for v in variants(*k, L[l][q][1], CAP[l])]
         for (k, l, v, s), z in zip(A, run([(v[0], s, l) for k, l, v, s in A], 5, 21)): C[(k, l)][(v, s)] = (z[0] + .02 * z[1], 0)
         top = sorted(top, key=lambda k: -rough(k))[:cut]
     # 3. 複篩與定案：新舊銘文用同一組種子對打
     ctl = dict(base); found = {}
-    for m, q, n, sd in ((4, 40, 8, 31), (2, 200, 4, 41), (1, 600, 4, 71)):
+    for m, q, n, sd in ((4, 50, 10, 31), (2, 300, 5, 41), (1, 1000, 5, 71)):
         A = [(k, l, v, s) for k in top for l in weak for (v, s), _ in sorted(C[(k, l)].items(), key=lambda z: -z[1][0])[:m]]
         x = run([(v[0], s, l) for k, l, v, s in A] + [(v[1], s, l) for k, l, v, s in A], q, sd); D = collections.defaultdict(dict)
         for i, (k, l, v, s) in enumerate(A):
@@ -67,7 +67,7 @@ def choose(owned, options, stage, tag='il', nw=11, quiet=True):
     try: ins = json.load(open(R.WORK / 'fp125ins.json', encoding='utf-8'))
     except Exception: ins = {}
     idle = [(op, n) for op in dict.fromkeys(options) for n in have if not use[n] and op != have[n] and R.IID[op] not in B.C[R.CID[n]] and B.ALLOW[0](op, n)]
-    if idle: k = max(idle, key=lambda k: (not have[k[1]], ins.get(k[1], {}).get(k[0], 0) + .02 * draft.LATE.get(k[1], 0))); rows.append((b + .004, k[0], k[1], have[k[1]], {}))
+    if idle: k = max(idle, key=lambda k: (not have[k[1]], ins.get(k[1], {}).get(k[0], 0) + .02 * draft.LATE.get(k[1], 0))); rows.append((b + .002, k[0], k[1], have[k[1]], {}))
     rows.sort(key=lambda r: -(r[0] + (.002 if not r[3] and r[4] and r[0] >= b else 0)))                       # 差不多時優先給還沒有銘文的主力
     nm = {i: n for n, i in R.CID.items()}; T = collections.defaultdict(list); win = rows[0][1:3] if rows else None
     for (l, d, s), (p, k) in found.items():                                                     # 好隊存進規劃隊庫（新銘文的只存這次選中的）

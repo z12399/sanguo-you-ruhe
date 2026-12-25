@@ -118,14 +118,14 @@ def run(part, limit, secs):
         l = max(wt, key=lambda l: wt[l] * use(bs[l]) / (1 + seen[l])); seen[l] += 1; T = TL(l)      # 越難、越常遇到的多找
         A = []; q = {n: .12 + LATE.get(n, 0) for n in P}
         while len(A) < min(13, len(P)): n = rng.choices(list(q), list(q.values()))[0]; A.append(n); del q[n]
-        o = New(own + [(n, '') for n in A], T, [l], tag='dr%d' % part); o.m0 = len(own); o.rng.seed(time.time_ns()); pos = {n: i for i, (n, _) in enumerate(o.owned)}; seeds = libd.seeds(o, l, 6)
+        import fast; o = fast.Few(own + [(n, '') for n in A], T, [l], tag='dr%d' % part, mix=.5); o.m0 = len(own); o.rng.seed(time.time_ns()); pos = {n: i for i, (n, _) in enumerate(o.owned)}; seeds = libd.seeds(o, l, 6)
         Q = [(p, t, sid) for G in (lib(own), lib(own, 150), lib(own, 126)) for p, t, sid in G.get(l, {}).values()]
         for g in glob.glob(str(R.WORK / ('ceil-%d-*.json' % l))): Q += [(p, [(R.NAME[x[0]], '') for x in c[0]], c[1]) for p, c in json.load(open(g, encoding='utf-8'))[str(l)]['good'][:25]]
         rng.shuffle(Q); Q.sort(key=lambda z: -z[0] * (.5 + .5 * sum(n in pos for n, _ in z[1]) / len(z[1]))); s2 = []
         for p, t, sid in Q[:60]:                                # 有的卡留下，缺的跳過
             c = (tuple(pos[n] for n, _ in t if n in pos), sid, 0)
             if len(c[0]) >= 3: s2.append(c)
-        o.search(seeds=[c for c in dict.fromkeys(seeds + s2)], iters=99, wide=220, per0=8, secs=secs, final=200, quiet=True); best = {}
+        o.search(seeds=[c for c in dict.fromkeys(seeds + s2)], wide=150, secs=secs, final=200); best = {}
         for c in o.top(400):                                    # 每種新卡組合留最好的一隊，再補打一次定勝率
             u = frozenset(i for i in c[0] if i >= o.m0)
             if u not in best and o.stat[c][1] >= 40: best[u] = c
