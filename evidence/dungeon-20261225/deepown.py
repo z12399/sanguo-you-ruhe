@@ -2,7 +2,7 @@
 推關程式在算的時候（busy 檔）讓它先跑；電量低於 30% 就停，只用推關剩下的電（libd.power）。用法：SG_CORES=little python deepown.py <總秒數上限> <每組秒數> [每組之後休息秒數]（只用省電核心，邊算邊充，可以整天跑）"""
 import collections, json, sys, time
 from concurrent.futures import ThreadPoolExecutor
-import rogsim as R, brain as B, libd, draft, fast, cross
+import rogsim as R, brain as B, libd, draft, fast, cross, climb
 
 
 def idle():
@@ -34,7 +34,10 @@ def main(limit, secs, rest):
     while time.time() - t0 < limit:
         idle(); d = B.load(); own = [tuple(x) for x in d['owned']]; wt = draft.weights(libd.stage_now(d))
         if bs is None or sorted(own) != last: bs = dict(draft.bases(own, 'dob')); last = sorted(own); seen = collections.Counter({k: v * .6 for k, v in seen.items()})
-        l = max(wt, key=lambda l: wt[l] * hope(bs[l]) / (1 + seen[l]) ** 1.5); seen[l] += 1; T = draft.TL(l); a = bs[l]; json.dump(seen, open(F, 'w', encoding='utf-8'))
+        l = max((l for l in wt if wt[l] > .05), key=lambda l: wt[l] * (max(hope(bs[l]), .5 if bs[l] < .97 else 0) if not seen[l] else hope(bs[l])) / (1 + seen[l]) ** 1.5); seen[l] += 1; T = draft.TL(l); a = bs[l]; json.dump(seen, open(F, 'w', encoding='utf-8'))
+        if a < .5:                                          # 直接在高關數搜沒有方向的難隊：從低關數一路爬上來（climb.py）
+            o = climb.climb(own, l, secs * .6, say=lambda *x, **k: None, extra=draft.own_teams(own, l, 6)); q = [x for x in o if x[0] == T] or [(T, 0., [], 0)]; bs[l] = max(a, q[0][1] - .01)
+            print(time.strftime('%H:%M:%S'), '%s%d 爬坡 %s｜第%d關 %.0f%% → %.0f%%' % (R.ROG[l].get('name'), l, ' '.join('%d:%.0f' % (x[0], 100 * x[1]) for x in o), T, 100 * a, 100 * q[0][1]), '兵法%d ' % q[0][3] + '、'.join(n + ('[%s]' % i if i else '') for n, i in q[0][2]), flush=True); continue
         ban = next((r[1] for r in draft.own_rows(own, l, 1)), None); X = cross.cross(own, T, l, tag='dox', keep=24)
         with ThreadPoolExecutor(3) as ex: V = list(ex.map(lambda k: one(own, l, T, secs, k, X, ban), range(3)))
         r = sorted((x for v in V for x in v), key=lambda z: -z[0]); bs[l] = max(a, r[0][0] - .01)

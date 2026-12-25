@@ -1,28 +1,32 @@
 """後段（第 100 關後 5 選 1）的選卡規劃。
-run：對後段難隊（200 系列看第 185 關、300～328 看第 270 關、第 300 關後才出現的 329～338 看第 312 關）找「現有持牌＋最多 3 張後段卡（新卡不算銘文）」的好隊，存成隊庫 draft-<片>.jsonl。
+run：對後段難隊（200 系列看第 190 關、300～328 看第 325 關、第 300 關後才出現的 329～338 看第 335 關）找「現有持牌＋最多 3 張後段卡（新卡不算銘文）」的好隊，存成隊庫 draft-<片>.jsonl。
 value：用隊庫模擬之後的 5 選 1，算這一次先拿哪張，之後整段的平均勝率最高。
 用法：python draft.py run <片> <秒數上限> [每組秒數] | value <現在關數> [候選 候選 …]"""
 import collections, glob, json, os, random, sys, time
 import numpy as np
 import rogsim as R, opt, brain as B, libd
-FAR, LAST, MID, MAXNEW, WAIT = 270, 312, 185, 3, False                # WAIT＝True：推關程式在算的時候也照跑
+FAR, LAST, MID, MAXNEW, WAIT = 325, 335, 190, 3, False                # WAIT＝True：推關程式在算的時候也照跑
 
 
 def TL(l): return MID if l < 300 else FAR if l < 329 else LAST
 
 
+SOFT = .4                                                  # 低於 45% 的敵陣：每進步 1% 記一點分數（累積潛力）。曹節隊就是「絕殺!」26→53%、再拿卑彌呼 →81%，分兩步解開的
+
+
 def use(p):
     """勝率 p 的敵陣平均要用掉幾次重置或刷新：直接打是 (1-p)/p 次，太低就刷新（約 1.2 次）。比平均勝率更貼近「還能過幾關」：
-    30%→50% 幾乎沒幫助（反正會刷新），50%→90% 幫助最大。"""
-    return min((1 - p) / max(p, 1e-3), 1.2) + .02 * (1 - p)
+    30%→50% 眼前幾乎沒幫助（反正會刷新），50%→90% 幫助最大。SOFT＝0 就是純粹的次數。"""
+    return min((1 - p) / max(p, 1e-3), 1.2) + .02 * (1 - p) + SOFT * max(0, .45 - p)
 
 
-END = 330                                                  # 規劃看到第幾關
+END = 375                                                  # 規劃看到第幾關
 
 
 def segs(stage):
-    """從現在到第 END 關：(第 199 關前還有幾關×難度折扣, 第 200～299 關還有幾關, 第 300 關後還有幾關)。第 170 關前敵人比評估關數弱，打六折。"""
-    return sum(.6 if s < 170 else .9 for s in range(stage, 200)), max(0, 300 - max(stage, 200)), max(8, END + 1 - max(stage, 300))
+    """從現在到第 END 關：(第 199 關前還有幾關, 第 200～299 關還有幾關, 第 300 關後還有幾關)，前兩段乘上折扣。
+    敵陣一律用第 300 關後的難度評估（FAR／LAST），而 2026-12-26 實測第 200 關前每關只用掉 0.01 次、第 200～299 關約 0.03 次、第 325 關約 0.35 次，所以前兩段分別打 0.1、0.25 折。"""
+    return .1 * max(0, 200 - stage), .25 * max(0, 300 - max(stage, 200)), max(8, END + 1 - max(stage, 300))
 
 
 def weights(stage):
@@ -136,22 +140,22 @@ def run(part, limit, secs):
         bat = libd.battery() or 0; time.sleep(3 if bat > 50 else 8 if bat > 40 else 30 if bat > 32 else 120)
 
 
-def migrate(src=225, n=120, name='mig3', most=90):
-    """改了評估關數以後，把舊關數的隊庫（每組敵陣、每種新卡組合的最好一隊）拿到現在的評估關數重打，存成 draft-<name>.jsonl。"""
+def migrate(name='mig5', n=100, most=60, keep=16, old=(185, 270, 312)):
+    """改了評估關數以後，把舊關數的隊庫拿到現在的評估關數重打，存成 draft-<name>.jsonl：現在就湊得齊的隊每組敵陣最多 keep 隊，
+    需要新卡的隊每種新卡組合留最好的一隊（最多 most 種）。old＝舊的（200 系列、300～328、329～338）評估關數。"""
     own = [tuple(x) for x in B.load()['owned']]; ins = dict(own); K = {}
-    for l, g in lib(own, src).items():
-        if TL(l) == src: continue
-        b = max((q[0] for u, q in g.items() if not u), default=0)
-        for u, (p, t, sid) in sorted(g.items(), key=lambda z: -z[1][0])[:most]:
-            if p < max(.15, b - .04) and u: continue
-            t = [(a, ins.get(a, b)) for a, b in t]
+    for l in weights(150):
+        src = old[0] if l < 300 else old[1] if l < 329 else old[2]; g = lib(own, src).get(l, {}); b = max((q[0] for u, q in g.items() if not u), default=0)
+        C = [(t, sid) for t, sid, _, _ in own_rows(own, l, keep, src)] + [([a for a, _ in t], sid) for u, (p, t, sid) in sorted(g.items(), key=lambda z: -z[1][0])[:most] if u and p >= max(.1, b - .06)]
+        for t, sid in C:
+            t = [(a, ins.get(a, '')) for a in t]
             while R.cost(R.deck(t)) > R.cap(TL(l)): t.pop()
             K[(l, tuple(t), sid)] = 1
     K = list(K); w = R.run([(R.deck(t), sid, 0, TL(l), l) for l, t, sid in K], n, seed0=7700, tag='mig'); by = collections.defaultdict(list)
     for (l, t, sid), r in zip(K, w): by[l].append([[list(x) for x in t], sid, round(r['win'] / r['n'], 3)])
     with open(R.WORK / ('draft-%s.jsonl' % name), 'w', encoding='utf-8') as f:
         for l, v in by.items(): f.write(json.dumps(dict(l=l, T=TL(l), A=[], teams=v), ensure_ascii=False) + '\n')
-    print('搬了 %d 隊' % len(K), {l: (len(v), round(max(x[2] for x in v), 2)) for l, v in sorted(by.items())})
+    print('搬了 %d 隊' % len(K), ' '.join('%s%d:%.0f' % (R.ROG[l].get('name'), l, 100 * max(x[2] for x in v)) for l, v in sorted(by.items(), key=lambda z: max(x[2] for x in z[1]))))
 
 
 def value(stage, opts, sims=400, extra=()):

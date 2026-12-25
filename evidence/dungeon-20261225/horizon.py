@@ -3,7 +3,8 @@
 import sys, json
 import rogsim as R, brain as B, draft, libd
 
-TS = (185, 200, 225, 250, 275, 300, 330)
+draft.SOFT = 0                                             # 這裡要純粹的次數
+TS = (200, 250, 275, 300, 330, 360, 400)
 
 
 def table(n=120, tag='hz', TS=TS):
@@ -27,5 +28,5 @@ if __name__ == '__main__':
     def at(s):
         a = max([T for T in TS if T <= s], default=TS[0]); b = min([T for T in TS if T >= s], default=TS[-1]); return U[a] if a == b else U[a] + (U[b] - U[a]) * (s - a) / (b - a)
     s, u = st, 0
-    while u < left and s < 400: u += at(s); s += 1
+    while u < left and s < 600: u += at(s); s += 1
     print('從第 %d 關起，剩 %d 次，只靠現有的牌大約停在第 %d 關' % (st, left, s))
