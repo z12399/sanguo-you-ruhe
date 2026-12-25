@@ -35,7 +35,7 @@ def main(limit, secs, rest):
         idle(); d = B.load(); own = [tuple(x) for x in d['owned']]; wt = draft.weights(libd.stage_now(d))
         if bs is None or sorted(own) != last: bs = dict(draft.bases(own, 'dob')); last = sorted(own); seen = collections.Counter({k: v * .6 for k, v in seen.items()})
         l = max((l for l in wt if wt[l] > .05), key=lambda l: wt[l] * (max(hope(bs[l]), 3 * (1 - bs[l]) if bs[l] < .5 else .5 if bs[l] < .97 else 0) if not seen[l] else hope(bs[l])) / (1 + seen[l]) ** 1.5); seen[l] += 1; T = draft.TL(l); a = bs[l]; json.dump(seen, open(F, 'w', encoding='utf-8'))
-        if a < .5:                                          # 直接在高關數搜沒有方向的難隊：從低關數一路爬上來（climb.py）
+        if a < .6 or a < .93 and seen[l] % 2 >= 1:          # 難隊都用爬坡，其他隊和直接搜尋輪流：從低關數一路爬上來（climb.py）
             o = climb.climb(own, l, secs * .6, say=lambda *x, **k: None, extra=draft.own_teams(own, l, 6)); q = [x for x in o if x[0] == T] or [(T, 0., [], 0)]; bs[l] = max(a, q[0][1] - .01)
             print(time.strftime('%H:%M:%S'), '%s%d 爬坡 %s｜第%d關 %.0f%% → %.0f%%' % (R.ROG[l].get('name'), l, ' '.join('%d:%.0f' % (x[0], 100 * x[1]) for x in o), T, 100 * a, 100 * q[0][1]), '兵法%d ' % q[0][3] + '、'.join(n + ('[%s]' % i if i else '') for n, i in q[0][2]), flush=True); continue
         ban = next((r[1] for r in draft.own_rows(own, l, 1)), None); X = cross.cross(own, T, l, tag='dox', keep=24)

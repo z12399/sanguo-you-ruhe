@@ -71,8 +71,8 @@ class Fast(opt.Opt):
 
 class Few(Fast):
     """第 m0 張以後是還沒拿到的卡，一隊最多用 maxnew 張。"""
-    m0, maxnew = 0, 3
-    def ok(s, t): return sum(i >= s.m0 for i in t) <= s.maxnew and super().ok(t)
+    m0, maxnew, out = 0, 3, frozenset()                      # out＝不准用的卡（逼它找別的結構）
+    def ok(s, t): return sum(i >= s.m0 for i in t) <= s.maxnew and not any(i in s.out for i in t) and super().ok(t)
 
 
 def other(o, sid):
