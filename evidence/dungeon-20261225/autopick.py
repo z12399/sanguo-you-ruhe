@@ -52,6 +52,7 @@ def single(opts, stage):
     extra = [dict(l=l, pool=[[[], base[l]]] + [[[o], G[o][l]] for o in opts if l in G[o]]) for l in base]; v, bs, _ = draft.value(stage, opts, 400, extra=extra); rk = sorted(opts, key=lambda o: v[o][0] - .5 * (b0 - cost(o)))      # 長期模擬的差距多半在誤差內，馬上的幫助也算一半
     say('  5 選 1：現有平均勝率 %.1f%%；到第 %d 關預期用掉的次數：不拿 %.1f、' % (100 * sum(wt[l] * p for l, p in base.items()) / sum(wt.values()), draft.END, v['（不拿）'][0]), '、'.join('%s %.1f（馬上少 %.1f）' % (o, v[o][0], b0 - cost(o)) for o in rk))
     say('  最好的一張幫到：', ' '.join('%s%d %.0f→%.0f' % (R.ROG[l].get('name'), l, 100 * base[l], 100 * p) for l, p in sorted(G[rk[0]].items(), key=lambda z: base[z[0]] - z[1])[:8] if p > base[l] + .02))
+    up = sorted(((p - base[l], l, p) for l, p in G[rk[0]].items() if p - base[l] >= .02), reverse=True)[:4]; single.why = '馬上少用 %.1f 次刷新或重置（其他候選 %s）；' % (b0 - cost(rk[0]), '、'.join('%s %.1f' % (o, b0 - cost(o)) for o in rk[1:])) + '、'.join('%s隊 %.0f→%.0f%%' % (R.ROG[l].get('name'), 100 * base[l], 100 * p) for _, l, p in up)
     return rk[:1], rk
 
 

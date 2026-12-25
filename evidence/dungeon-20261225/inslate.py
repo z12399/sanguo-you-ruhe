@@ -70,6 +70,8 @@ def choose(owned, options, stage, tag='il', nw=16, quiet=True):
     if idle: k = max(idle, key=lambda k: (not have[k[1]], ins.get(k[1], {}).get(k[0], 0) + .02 * draft.LATE.get(k[1], 0))); rows.append((b + .002, k[0], k[1], have[k[1]], {}))
     rows.sort(key=lambda r: -(r[0] + (.002 if not r[3] and r[4] and r[0] >= b else 0)))                       # 差不多時優先給還沒有銘文的主力
     nm = {i: n for n, i in R.CID.items()}; T = collections.defaultdict(list); win = rows[0][1:3] if rows else None
+    b0 = {**base, **ctl}; up = sorted(((w - b0[l], l, w) for l, w in rows[0][4].items() if w - b0[l] >= .015), reverse=True)[:4] if rows else []
+    choose.why = '五個都沒有明顯幫助，先給沒在用的卡，不蓋掉主力的銘文' if rows and not rows[0][4] else '幫到' + '、'.join('%s隊 %.0f→%.0f%%' % (R.ROG[l].get('name'), 100 * b0[l], 100 * w) for _, l, w in up) if up else '各隊差不多，選平均略好的'
     for (l, d, s), (p, k) in found.items():                                                     # 好隊存進規劃隊庫（新銘文的只存這次選中的）
         if (k is None or k == win) and p >= base[l] - .02: T[l].append([[[R.NAME[c[0]], R.INAME.get(c[2], '')] for c in d], s, round(p, 3)])
     draft.save(T, TL)

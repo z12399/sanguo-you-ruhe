@@ -4,7 +4,7 @@
 import json, os, sys, time
 import numpy as np
 from PIL import Image
-import ui, brain as B, rogsim as R, opt, libd, deepw, inswide, inslate, faces, decide, fast
+import ui, brain as B, rogsim as R, opt, libd, deepw, inswide, inslate, faces, decide, fast, why
 
 SNAME = {1: '雷暴', 2: '援兵', 3: '石肤', 4: '破魔', 5: '鼓舞', 6: '骨刺', 7: '爆破', 8: '复生', 9: '毁灭', 10: '术镜', 11: '净化', 12: '修葺', 13: '禁言', 14: '缴械', 15: '封印', 16: '晕眩'}
 FLOOR = .9                                # 低於這個模擬勝率才需要算「打還是刷新」
@@ -188,10 +188,13 @@ def do_ins(im, d, stage, secs):
     r = [x for x in r if x[1] != '-']; p, i, n, old = r[0]
     say('第%d關前銘文' % stage, '、'.join(opts), '→ 選', i, '給', n, '（原%s）' % (old or '無'), '第%d關池 %.1f%%→%.1f%%' % (T, 100 * base, 100 * p),
         '次選 ' + '；'.join('%s→%s %.1f%%' % (x[1], x[2], 100 * x[0]) for x in r[1:3]))
+    do_ins.why = getattr(inslate.choose, 'why', '') if q and stage >= 107 else ''
+    if do_ins.why: say('  理由：', do_ins.why)
     ui.tap(148 + 194 * opts.index(i), 1006, 1.4); a = ui.shot(); t = ''.join(ui.T2S(z[0]) for z in ui.ocr(a.crop((160, 900, 960, 1200))))
     r2, n2, _ = ui.read_name(a.crop((440, 948, 640, 1000)), K)
     if not (M.get(n2) == i and r2 > .99 or i.rstrip('!') in t): bail(a, '銘文詳情不符：要 %s，讀到 %s / %s' % (i, n2, t))
     ui.tap(362, 1370, 1.8); equip(d, stage, i, n, opts)
+    if do_ins.why and 'ins' in d['log'][-1] and 'to' in d['log'][-1]: d['log'][-1]['why'] = do_ins.why; B.save(d)
 
 
 def equip(d, stage, i, n, opts):
@@ -387,6 +390,7 @@ def main(maxn, stop, secs):
                 stage, ts, im = K.read_offer(d); f = [t[0] for t in ts]
                 if (len(ts) == 5) != (stage > 100): bail(im, '候選張數 %d 與第 %d 關不符' % (len(ts), stage))
                 w, rk = autopick.single(f, stage) if len(ts) == 5 else autopick.evaluate(f, stage); say('  選卡：', '、'.join(w)); K.take(d, stage, ts, w)
+                if len(ts) == 5: say('  理由：', autopick.single.why); d['log'][-1]['why'] = autopick.single.why; B.save(d)
             elif k == 'win': ui.tap(540, 1500, 1.5)
             elif k == 'saved': ui.tap(540, 1650, .8)
             elif k == 'editor': ui.tap(172, 384, 1.5)
@@ -409,8 +413,12 @@ def main(maxn, stop, secs):
                         ui.tap(172, 440, 1.5); k, im, a = wait({'map'}, 8)
                         if k != 'map': bail(im, '回不到地圖')
                         d.setdefault('skipped', []).append(dict(stage=stage, lid=lid, p=round(p, 3))); spend('刷新', d, stage); continue
+                note = ''
+                try: note = why.text(o.names(c), c[1], stage, lid) if stage > 100 else ''
+                except (SystemExit, Exception) as e: say('  理由算不出來', e)
+                if note: say('  理由：', note)
                 set_team(deck, c[1], [tuple(x) for x in d['owned']], stage)
-                d['pending'] = dict(stage=stage, lid=lid, p=round(p, 3), sid=c[1], deck=deck, ins=[x[1] for x in o.names(c)]); B.save(d)
+                d['pending'] = dict(stage=stage, lid=lid, p=round(p, 3), sid=c[1], deck=deck, ins=[x[1] for x in o.names(c)], why=note); B.save(d)
                 res, im = fight(stage=stage); n += 1
                 if not finish(d, res, im, n, t0): again(d, im, stage)
             elif '获得' in a: say('  獎勵視窗', a[:60]); ui.tap(540, 1400, 1.2)      # 過關獎勵，點空白處關閉
