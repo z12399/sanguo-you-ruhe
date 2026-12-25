@@ -131,7 +131,7 @@ def chk_level(im, stage, used):
     """佈陣頁的「已用／上限」：上限跟著我方等級走，和算出來的不符代表等級沒照規則升（例如停在 76 級），要停下來重新模擬。"""
     want, bad, m = R.cap(stage), [], None
     for _ in range(4):
-        t = ''.join(z[0] for z in ui.ocr(im.crop((690, 1395, 960, 1465)))).replace(' ', ''); m = re.search(r'(\d{1,3})/(\d{3})$', t)
+        t = ''.join(z[0] for z in ui.ocr(im.crop((690, 1395, 960, 1465)))).replace(' ', ''); m = re.search(r'(\d{1,3})/(\d{3})$', t) or re.search(r'(\d{1,3})/(%d)\d$' % want, t)      # 邊框偶爾被讀成多一位數（171 → 1714）
         if m and int(m.group(2)) == want: break
         if m: bad.append(m.group(2))
         if len(bad) >= 2 and bad[-1] == bad[-2]: bail(im, '等級不符：第 %d 關應是 Lv%d、統率上限 %d，畫面是 %s' % (stage, R.my_level(stage), want, bad[-1]))
