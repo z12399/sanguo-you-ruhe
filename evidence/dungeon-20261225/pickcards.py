@@ -5,7 +5,7 @@ import ui, auto as A, brain as B, rogsim as R
 
 def tiles(im, names):
     """候選圖示（5 欄）。回傳 [(卡名, 相似度, x, y)]；找每格左上角亮框的列位置。"""
-    n = 8 if ui.np.asarray(im.crop((62, 1010, 236, 1190)).convert('L')).std() > 30 else 5
+    n = 8 if ui.np.asarray(im.crop((74, 1106, 226, 1142)).convert('L')).std() > 15 else 5          # 5 張時這裡是空白底板
     y0 = 826 if n == 8 else 920
     return [(r[0], r[1], r[3], r[4], r[2]) for r in ui.read_tiles(im, y0, n, names)]
 

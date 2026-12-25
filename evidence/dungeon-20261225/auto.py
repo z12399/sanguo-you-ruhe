@@ -72,6 +72,8 @@ def goto_dungeon():
 def refuel(n=3):
     """地圖頁 → 首頁背包吃 n 顆體力丸（每顆 +20，使用者同意）→ 回地圖。不碰元寶補體力。"""
     ui.tap(108, 1680, 2.0); ui.tap(93, 1290, 2.0); im = ui.shot(); t = text(im)
+    f = stamina(im)
+    if f is None or f >= 20: bail(im, '背包頁體力讀到 %s，不需要吃體力丸' % f)
     if '体力丸' not in t: bail(im, '背包沒看到體力丸')
     ui.tap(903, 690, 1.5); im = ui.shot(); t = text(im)
     if '使用' not in t or '最大' not in t: bail(im, '沒有出現使用數量視窗')
@@ -229,7 +231,7 @@ def find_team(d, stage, lid, secs):
     try:
         o = opt.Opt([tuple(x) for x in d['owned']], stage, [lid], tag='ft'); seeds = list(dict.fromkeys(libd.seeds(o, lid) + lib_seeds(d, o, lid)))
         r = o.search(seeds=seeds, iters=12, wide=260, per0=10, secs=secs, final=400, quiet=True)
-        for b in ((40,) if stage < 30 else (45, 110) if stage < 60 else (60, 180)):
+        for b in ((40,) if stage < 30 else (45, 110) if stage < 60 else (60, 180) if stage < 101 else (60, 180, 300)):
             if r[0][0] >= (.93 if stage < 30 else .965): break
             o2, q = deepw.deep(o.owned, stage, lid, b, seeds=[c for _, c in r] + seeds)
             say('  加深 %d 秒 %.1f%% → %.1f%%（%s）' % (b, 100 * r[0][0], 100 * q[0][0], o2.info)); up = q[0][0] - r[0][0]; r = q if up > 0 else sorted(r + q, key=lambda x: -x[0])
@@ -360,16 +362,20 @@ def main(maxn, stop, secs):
             elif k == 'map' and 'pending' in d and maxstage(im, d['pending']['stage']) == d['pending']['stage']: finish(d, 'win', im, n, t0)      # 已贏但還沒登記
             elif k == 'map':
                 if n >= maxn or stage >= stop: say('到達本次上限，停在第 %d 關前' % stage); break
-                f = stamina(im)
-                if f is not None and f < 20: refuel(3); continue
+                u = d.setdefault('fuel', dict(v=191, n=len(d['log']))); est = u['v'] - 2 * sum('win' in e for e in d['log'][u['n']:])      # 帳面體力（不計自然恢復，只會低估）
+                if est < 10:                                # 帳面快沒了，而且畫面也讀到很低，才吃體力丸
+                    f = stamina(im)
+                    if f is not None and f < 14: refuel(3); d['fuel'] = dict(v=f + 60, n=len(d['log'])); B.save(d); continue
+                    if f is not None: d['fuel'] = dict(v=f, n=len(d['log'])); B.save(d)
                 g = maxstage(im, stage - 1)
                 if g is not None and g != stage - 1: bail(im, '最大關數讀到 %s，與紀錄的第 %d 關不符' % (g, stage))
                 ui.tap(*((795, 1358) if stage % 2 else (278, 1364)), 1.3)
             elif k == 'ins': do_ins(im, d, stage, 11)
             elif k == 'cards':
-                if stage > 100: say('第 %d 關前要選卡' % stage); break
                 import autopick, pickcards as K
-                stage, ts, im = K.read_offer(d); w, rk = autopick.evaluate([t[0] for t in ts], stage); say('  選卡：', '、'.join(w)); K.take(d, stage, ts, w)
+                stage, ts, im = K.read_offer(d); f = [t[0] for t in ts]
+                if (len(ts) == 5) != (stage > 100): bail(im, '候選張數 %d 與第 %d 關不符' % (len(ts), stage))
+                w, rk = autopick.single(f, stage) if len(ts) == 5 else autopick.evaluate(f, stage); say('  選卡：', '、'.join(w)); K.take(d, stage, ts, w)
             elif k == 'win': ui.tap(540, 1500, 1.5)
             elif k == 'saved': ui.tap(540, 1650, .8)
             elif k == 'editor': ui.tap(172, 384, 1.5)

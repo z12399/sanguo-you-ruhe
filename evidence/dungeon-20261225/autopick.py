@@ -41,7 +41,19 @@ def evaluate(opts, stage, n=2, secs=12):
     say('  補搜：', '、'.join('%s %.1f／%.1f%%' % ('+'.join(p), *final(p)) for p in sorted(P, key=lambda p: -F[p]))); return list(b), rk
 
 
+def single(opts, stage, secs=14):
+    """第 100 關後 5 選 1：直接搜每張候選在眼前與後段的隊，再用 draft.py 的隊庫模擬之後幾次 5 選 1，選長期平均最高的。"""
+    import draft
+    T0 = stage + 12; py = [sys.executable, '-X', 'utf8']; ps = [subprocess.Popen(py + ['cards.py', str(t), ' '.join(opts), str(secs)], stdout=open(R.WORK / ('cards-%d.txt' % t), 'w', encoding='utf-8')) for t in sorted({T0, draft.FAR})]
+    if any(p.wait() for p in ps): raise SystemExit('選卡評估失敗')
+    J = {t: json.load(open(R.WORK / ('cards-%d.json' % t), encoding='utf-8')) for t in {T0, draft.FAR}}
+    v, bs, G = draft.value(stage, opts, 500, extra=J[draft.FAR]); near = {o: 100 * (pair_value(J[T0], (o,)) - pair_value(J[T0], ())) for o in opts}
+    S = {o: 100 * v[o][0] + .3 * near[o] for o in opts}; rk = sorted(opts, key=lambda o: -S[o])
+    say('  5 選 1：不拿的話之後平均 %.1f%%；' % (100 * v['（不拿）'][0]), '、'.join('%s %.2f%%（只加它 %.1f%%，第 %d 關 %+.1f）' % (o, 100 * v[o][0], 100 * v[o][1], T0, near[o]) for o in rk))
+    return rk[:1], rk
+
+
 if __name__ == '__main__':
     import pickcards as K
-    d = B.load(); stage, ts, im = K.read_offer(d); w, rk = evaluate([t[0] for t in ts], stage, 2 if len(ts) == 8 else 1); say('  選：', '、'.join(w))
+    d = B.load(); stage, ts, im = K.read_offer(d); w, rk = evaluate([t[0] for t in ts], stage, 2) if len(ts) == 8 else single([t[0] for t in ts], stage); say('  選：', '、'.join(w))
     if len(sys.argv) < 2: K.take(d, stage, ts, w)
