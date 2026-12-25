@@ -89,7 +89,7 @@ def see(lid=None, ids=None):
 def enemy_versions(lid, k=8):
     """回傳 [(cards)]；有隨機卡或隨機銘文的敵陣依 rate 抽 k 個版本（固定種子，所有隊伍共用）。"""
     node, seen = ROG[lid], SEEN.get(lid)
-    rnd = any(c.findall('Inscription') or (c.findall('RandomCard') and (not seen or any(x.findall('Inscription') for x in c.findall('RandomCard')))) for c in node.find('Battle'))
+    rnd = any(c.findall('Inscription') or (c.findall('RandomCard') and (not seen or seen[q] not in {int(x.get('id')) for x in c.findall('RandomCard')} or any(x.findall('Inscription') for x in c.findall('RandomCard')))) for q, c in enumerate(node.find('Battle')))      # seen 是 0 表示畫面上是「？」
     out = []
     for v in range(k if rnd else 1):
         rng = random.Random(lid * 1000 + v)

@@ -265,11 +265,11 @@ def find_team(d, stage, lid, secs):
 def enemy(im, stage):
     """關卡頁 → (敵陣編號, 8 個實際卡牌編號, 說明)。頭像比對為主，標題的敵將名當核對。"""
     L = R.level_ids(stage); S = {l: R.slot_ids(l) for l in L}
-    f = faces.read(im, {str(i) for v in S.values() for q in v for i in q}); ids = [int(k) for _, k in f]
+    f = faces.read(im, {str(i) for v in S.values() for q in v for i in q}); Q = faces.unknown(im); ids = [0 if Q[q] else int(k) for q, (_, k) in enumerate(f)]      # 0＝畫面上是「？」
     NOART = {150}                                       # 魔*王越 在安裝檔裡沒有頭像：那格比不出來就當作是它
-    one = lambda v, q: ids[q] in v[q] and f[q][0] > .8 or f[q][0] <= .8 and bool(v[q] & NOART)
+    one = lambda v, q: len(v[q]) > 1 if Q[q] else ids[q] in v[q] and f[q][0] > .8 or f[q][0] <= .8 and bool(v[q] & NOART)
     hit = {l: sum(one(v, q) for q in range(len(v))) / len(v) for l, v in S.items()}; lid = max(hit, key=lambda l: hit[l])
-    ids = [150 if f[q][0] <= .8 and 150 in S[lid][q] else ids[q] for q in range(len(S[lid]))]
+    ids = [150 if not Q[q] and f[q][0] <= .8 and 150 in S[lid][q] else ids[q] for q in range(len(S[lid]))]
     c = im.crop((385, 385, 695, 475)); best = (0, '', '')
     for v in (c, ui.white(c, 2, 200), ui.white(c, 3, 180), c.resize((620, 180)), ui.white(c, 1, 200)):
         t = ''.join(ui.T2S(z[0]) for z in ui.ocr(v)).replace('屛', '屏'); r, n = ui.match(t, list(dict.fromkeys(R.ROG[l].get('name') for l in L))); best = max(best, (r, n or '', t))
@@ -398,7 +398,7 @@ def main(maxn, stop, secs):
                 lid, seen, why = enemy(im, stage)
                 if lid is None: bail(im, '認不出敵陣：' + why)
                 name = R.ROG[lid].get('name'); rnd = [q for q, c in enumerate(R.ROG[lid].find('Battle')) if c.findall('RandomCard')]
-                if rnd: say('  隨機卡：', '、'.join(R.NAME[seen[q]] for q in rnd)); R.see(lid, seen)      # 只針對這次實際出現的卡
+                if rnd: say('  隨機卡：', '、'.join(R.NAME.get(seen[q], '？') for q in rnd)); R.see(lid, seen)      # 只針對這次實際出現的卡
                 try: o, rows = find_team(d, stage, lid, secs)
                 finally: R.see()
                 p, c = rows[0]; deck = [x[0] for x in o.names(c)]

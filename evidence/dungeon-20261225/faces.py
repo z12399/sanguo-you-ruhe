@@ -8,7 +8,7 @@ APK = 'E:/sanguo-you-ruhe-local/downloads/sgyrh_0.43.3-taptap.apk'
 F = ui.OUT + 'small.npz'
 SL = [(208 + 186 * (q % 4), 940 + 202 * (q // 4)) for q in range(8)]        # 每格左上角
 W, H = 174, 172
-_t = {}
+_t, _q = {}, {}
 
 
 def _vec(im): return np.asarray(im.convert('RGB').resize((24, 20), Image.BOX)).astype(np.float32)
@@ -41,6 +41,18 @@ def read(im, cands=None):
                 for k, r in ref.items():
                     b = r - r.mean(); c = float((a * b).sum() / (np.sqrt((a * a).sum() * (b * b).sum()) + 1e-6)); best = max(best, (c, k))
         out.append(best)
+    return out
+
+
+def unknown(im):
+    """第 120 關後隨機卡格只顯示「？」：回傳 8 個 True/False。樣板取自第 122 關呂布隊的第 3 格。"""
+    if 'q' not in _q:
+        f = ui.OUT + 'quest.png'
+        if not os.path.exists(f): x, y = SL[2]; Image.open(ui.OUT + 's122.png').convert('RGB').crop((x, y, x + W, y + H)).save(f)
+        _q['q'] = Image.open(f).convert('RGB')
+    r = _vec(_q['q'].crop(BOX)); r = r - r.mean(); out = []
+    for x, y in SL:
+        a = _vec(im.crop((x + BOX[0], y + BOX[1], x + BOX[2], y + BOX[3]))); a = a - a.mean(); out.append(float((a * r).sum() / (np.sqrt((a * a).sum() * (r * r).sum()) + 1e-6)) > .93)
     return out
 
 

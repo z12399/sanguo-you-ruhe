@@ -56,7 +56,7 @@ def gains(cards, stage, secs=5., nw=13, tag='po', quiet=True):
         i, (c, l) = j; g = '%s%d' % (tag, i % 3); o = Must(own + [(c, '')], TL[l], [l], tag=g) if c else opt.Opt(own, TL[l], [l], tag=g); o.must = len(own); ix = {n: q for q, (n, _) in enumerate(o.owned)}
         sd = [(tuple(ix[n] for n in x[0]), x[1], 0) for x in seeds.get((c, l), [])] + [(tuple(ix[n] for n in x[0]), x[1], 0) for x in C.get((c, l), [])] + ([(tuple(ix[n] for n in x[0]), x[1], 0) for _, x in L[l]] if not c else [])
         r = o.search(seeds=[x for x in dict.fromkeys(sd) if o.ok(x[0])], iters=99, wide=60, per0=6, secs=secs, final=250, quiet=True); return c, l, r[0][0], [[list(o.owned[q]) for q in r[0][1][0]], r[0][1][1], round(r[0][0], 3)]
-    W = list(enumerate((c, l) for l in hard for c in [None] + list(cards)))
+    W = list(enumerate((c, l) for l in hard for c in [None] + [c for c in sorted(cards, key=lambda c: -G[c][l])[:3] if G[c][l] > base[l] - .15]))      # 每組只深搜對照組和最有希望的 3 張
     for i in range(0, len(W), 3):
         with ThreadPoolExecutor(3) as ex:
             for c, l, p, row in ex.map(one, W[i:i + 3]):
