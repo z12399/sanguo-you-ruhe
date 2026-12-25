@@ -107,13 +107,21 @@ def set_strategy(sid):
     if label(im) == SNAME[sid]: return
     m, y = ((0, 677 + 257 * (sid - 1)) if sid <= 3 else (1, 677 + 257 * (sid - 1) - 832) if sid <= 7 else (2, 677 + 257 * (sid - 1) - 1664) if sid <= 10
             else (3, 677 + 257 * (sid - 1) - 2496) if sid <= 12 else (5, 1399 - 257 * (16 - sid)))
-    for _ in range(3):
+    def seek():                                         # 找到兵法名字（在左邊），回傳它旁邊按鈕的高度；按鈕中心約在名字下方 73 點
+        a = [(ui.T2S(z[0]), *z[1:]) for z in ui.ocr(ui.shot())]; mid = lambda t: t[2] + t[4] // 2
+        bt = [mid(t) for t in a if t[1] > 700 and any(w in t[0] for w in ('选择', '更换', '更換', '選擇'))]; nm = [mid(t) + 73 for t in a if SNAME[sid] in t[0] and t[1] < 520]
+        for v in nm:
+            if 600 < v < 1500: return min(bt, key=lambda b: abs(b - v)) if bt and min(abs(b - v) for b in bt) < 60 else v
+        return None if nm or not bt or min(abs(b - y) for b in bt) > 90 else -min(bt, key=lambda b: abs(b - y))      # 名字讀不出來才用固定位置附近的按鈕（負號表示沒把握）
+    for go in range(3):
+        if look()[0] == 'strat': ui.tap(172, 440, 1.4)      # 上次沒點到，清單還開著：先關掉再開，捲動位置才會歸零
         ui.tap(176, 1496, 1.6)
-        for _ in range(m): ui.swipe(400, 1450, 400, 600, 900, .9)
-        rows = [t for t in ((ui.T2S(z[0]), *z[1:]) for z in ui.ocr(ui.shot())) if '选择' in t[0] and t[1] > 700]
-        yy = min((t[2] + t[4] // 2 for t in rows), key=lambda v: abs(v - y), default=y)
-        ui.tap(905, yy if abs(yy - y) < 110 else y, 1.5)
-        im = ui.shot()
+        for _ in range(m if go < 2 else 0): ui.swipe(400, 1450, 400, 600, 900, .9)
+        v = seek()
+        for _ in range(0 if go < 1 else 3 if go < 2 else 9):      # 前面沒找到就一段一段往下捲著找
+            if v and v > 0: break
+            ui.swipe(400, 1300, 400, 850, 900, .9); v = seek()
+        ui.tap(905, abs(v) if v else y, 1.5); im = ui.shot()
         if label(im) == SNAME[sid]: return
     bail(im, '兵法選不到 %s（目前 %s）' % (SNAME[sid], label(im)))
 
