@@ -32,7 +32,7 @@ def main(limit, secs, rest):
     try: seen = collections.Counter({int(k): v for k, v in json.load(open(F, encoding='utf-8')).items()})
     except Exception: seen = collections.Counter()
     while time.time() - t0 < limit:
-        idle(); d = B.load(); own = [tuple(x) for x in d['owned']]; st = libd.stage_now(d); wt = {l: w * (2.5 if l < 311 and st <= 195 else 1) for l, w in draft.weights(st).items()}      # 第 200 關前會遇到的先補
+        idle(); d = B.load(); own = [tuple(x) for x in d['owned']]; st = libd.stage_now(d); wt = {l: w * (6 if l < 300 and st <= 190 else 2.5 if l < 311 and st <= 190 else 1) for l, w in draft.weights(st).items()}      # 第 200 關前會遇到的先補
         if R.reload_levels(): last = None                    # 敵方等級公式被實測更正過：全部重評
         if bs is None or sorted(own) != last: bs = dict(draft.bases(own, 'dob')); last = sorted(own); seen = collections.Counter({k: v * .6 for k, v in seen.items()})
         l = max((l for l in wt if wt[l] > .05), key=lambda l: wt[l] * (max(hope(bs[l]), 3 * (1 - bs[l]) if bs[l] < .5 else .5 if bs[l] < .97 else 0) if not seen[l] else hope(bs[l])) / (1 + seen[l]) ** 1.5); seen[l] += 1; T = draft.TL(l); a = bs[l]; json.dump(seen, open(F, 'w', encoding='utf-8'))

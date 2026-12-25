@@ -5,7 +5,7 @@ value：用隊庫模擬之後的 5 選 1，算這一次先拿哪張，之後整�
 import collections, glob, json, os, random, sys, time
 import numpy as np
 import rogsim as R, opt, brain as B, libd
-FAR, LAST, MID, MAXNEW, WAIT = 235, 305, 186, 3, False                # WAIT＝True：推關程式在算的時候也照跑
+FAR, LAST, MID, MAXNEW, WAIT = 260, 310, 186, 3, False                # WAIT＝True：推關程式在算的時候也照跑
 
 
 def TL(l): return MID if l < 300 else FAR if l < 329 else LAST
@@ -20,7 +20,7 @@ def use(p):
     return min((1 - p) / max(p, 1e-3), 1.2) + .02 * (1 - p) + SOFT * max(0, .45 - p)
 
 
-END = 265                                                  # 規劃看到第幾關（2026-12-26 敵方等級公式更正後改的）
+END = 300                                                  # 規劃看到第幾關（2026-12-26 敵方等級公式更正後改的）
 TOP = 329                                                  # 規劃到哪個敵陣編號為止：329～338 第 301 關才出現，要推到那裡再改成 339
 
 
@@ -124,7 +124,7 @@ def run(part, limit, secs):
         A = []; q = {n: .12 + LATE.get(n, 0) for n in P}
         while len(A) < min(13, len(P)): n = rng.choices(list(q), list(q.values()))[0]; A.append(n); del q[n]
         import fast; o = fast.Few(own + [(n, '') for n in A], T, [l], tag='dr%d' % part, mix=.5); o.m0 = len(own); o.rng.seed(time.time_ns()); pos = {n: i for i, (n, _) in enumerate(o.owned)}; seeds = libd.seeds(o, l, 6)
-        Q = [(p, t, sid) for G in (lib(own), lib(own, 213), lib(own, 186)) for p, t, sid in G.get(l, {}).values()]
+        Q = [(p, t, sid) for G in (lib(own), lib(own, 235), lib(own, 213)) for p, t, sid in G.get(l, {}).values()]
         for g in glob.glob(str(R.WORK / ('ceil-%d-*.json' % l))): Q += [(p, [(R.NAME[x[0]], '') for x in c[0]], c[1]) for p, c in json.load(open(g, encoding='utf-8'))[str(l)]['good'][:25]]
         rng.shuffle(Q); Q.sort(key=lambda z: -z[0] * (.5 + .5 * sum(n in pos for n, _ in z[1]) / len(z[1]))); s2 = []
         for p, t, sid in Q[:60]:                                # 有的卡留下，缺的跳過
@@ -141,7 +141,7 @@ def run(part, limit, secs):
         bat = libd.battery() or 0; time.sleep(3 if bat > 50 else 8 if bat > 40 else 30 if bat > 32 else 120)
 
 
-def migrate(name='mig6', n=100, most=60, keep=16, old=(146, 213, 218)):
+def migrate(name='mig7', n=100, most=60, keep=16, old=(186, 235, 218)):
     """改了評估關數以後，把舊關數的隊庫拿到現在的評估關數重打，存成 draft-<name>.jsonl：現在就湊得齊的隊每組敵陣最多 keep 隊，
     需要新卡的隊每種新卡組合留最好的一隊（最多 most 種）。old＝舊的（200 系列、300～328、329～338）評估關數。"""
     own = [tuple(x) for x in B.load()['owned']]; ins = dict(own); K = {}

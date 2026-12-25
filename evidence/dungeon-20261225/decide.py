@@ -13,7 +13,7 @@ def nowfar():
     except Exception: c = {}
     if c.get('key') != key or time.time() - c.get('t', 0) > 3600:
         P = {}
-        for T in (170, 185, 200, 201, 216, 231, 246, 262):
+        for T in (170, 186, 200, 201, 220, 240, 260, 280, 300, 302):
             for l, p in draft.bases(own, 'dc', {l: T for l in R.level_ids(T)}, 6, 200).items(): P.setdefault(str(l), {})[str(T)] = p
         c = dict(key=key, t=time.time(), st=libd.stage_now(B.load()), p=P); json.dump(c, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
     return {int(l): {int(T): p for T, p in v.items()} for l, v in c['p'].items()}, c['st']
