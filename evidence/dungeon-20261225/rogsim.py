@@ -1,0 +1,202 @@
+"""探地牢模擬（2026-12-25 版）。範本在電腦組好，亂數帶與彙整在手機端（sgbatch）做。
+
+本版更正的設定（依據見 docs/dungeon-eval-20261214.md）：
+  敵方等級＝關數＋39；敵城牆＝ExpConfig hp[等級−1]，90 級後 87000＋3000×(等級−90)；
+  敵方兵法首次回合取 RogInfo 的 AI 欄位（舊版用 0，太早）；雙方 evolve＝0（與實戰紀錄相同）；
+  我方等級＝50＋(關數−1)//5，上限 90；我方城牆＝ExpConfig hp[等級]；統率上限＝ExpConfig cost[等級]。
+卡名、銘文名一律簡體（與設定檔相同）。
+"""
+import csv, json, os, random, subprocess, time, xml.etree.ElementTree as ET
+from functools import lru_cache
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+LIVE = Path('E:/sanguo-you-ruhe/outputs/live-config-20261225/config')
+WORK = Path('E:/sanguo-you-ruhe/outputs/phone-native/rog')
+EXP = HERE.parents[0] / 'client-resources/game-google-0.43.3/assets/config/ExpConfig.xml'
+ADB = ['C:/Users/DefaultUser/AppData/Local/Android/Sdk/platform-tools/adb.exe', '-s', 'R5CT120ZJLY']
+DEST = '/data/local/tmp/sg/rog'
+TURNS = 80
+INS_COST = {1: 0, 2: 0, 3: 1, 4: 1, 5: 2, 6: 2}
+
+_card = {}
+for c in ET.parse(LIVE / 'CardBaseInfo.xml').getroot().iter('Card'):
+    _card[int(c.get('ID'))] = c.attrib
+_skill = {}
+for s in ET.parse(LIVE / 'CardSkill.xml').getroot().iter('Skill'):
+    _skill.setdefault(int(s.get('ID')), s.attrib)
+_root = ET.parse(LIVE / 'Inscription.xml').getroot()
+INS = {int(x.get('id')): int(x.get('rare')) for x in _root.find('InscriptionList') if x.get('id') != '0'}
+INAME = {i: _skill[i]['Name'] for i in INS if i in _skill}
+IID = {}
+for i, n in INAME.items(): IID.setdefault(n, i)
+POOL = {int(p.get('type')): [int(x.get('id')) for x in p] for p in ET.parse(LIVE / 'CardPool.xml').getroot().findall('Rog')}
+POOL_IDS = sorted({i for v in POOL.values() for i in v})
+NAME = {i: _card[i]['Name'] for i in _card}
+CID = {}
+for i in POOL_IDS: CID.setdefault(NAME[i], i)
+STAR = {i: int(_card[i].get('maxstar') or 5) for i in _card}
+COST = {i: int(_card[i]['cost']) for i in _card}
+
+# ExpConfig：row 'i-(i+1)' → cost/hp，索引＝等級
+_EXPROW = {}
+for e in ET.parse(EXP).getroot().iter():
+    a = e.attrib
+    if 'hp' in a and 'cost' in a:
+        key = a.get('lv')
+        if key: _EXPROW[int(str(key).split('-')[0])] = (int(a['cost']), int(a['hp']))
+
+
+def wall_index(i):
+    return _EXPROW[i][1] if i <= 89 and i in _EXPROW else 87000 + 3000 * (i - 89)
+
+
+def my_level(stage): return min(90, 50 + (stage - 1) // 5)
+def my_wall(stage): return wall_index(my_level(stage))
+def cap(stage): return _EXPROW[min(my_level(stage), max(_EXPROW))][0]
+def enemy_wall(stage): return wall_index(stage + 38)
+
+
+ROG, SECTIONS = {}, []          # SECTIONS＝[(起, 訖, [敵陣 id])]，RogInfo 原文
+_rr = ET.parse(LIVE / 'RogInfo.xml').getroot()
+for n in _rr.iter('Level'):
+    if n.find('Battle') is not None: ROG[int(n.get('id'))] = n
+for sec in _rr.findall('Section'):
+    SECTIONS.append((int(sec.get('start')), int(sec.get('end')), [int(n.get('id')) for n in sec.findall('Level')]))
+
+
+def level_ids(stage):
+    """第 stage 關會遇到的敵陣。設定的區段是用「已過關數」算：2026-12-25 第 10 關實際遇到第一段的公孫瓚。"""
+    return next(v for a, b, v in SECTIONS if a <= max(1, stage - 1) <= b)
+
+
+@lru_cache(None)
+def enemy_versions(lid, k=8):
+    """回傳 [(cards)]；有隨機卡或隨機銘文的敵陣依 rate 抽 k 個版本（固定種子，所有隊伍共用）。"""
+    node = ROG[lid]
+    rnd = any(c.findall('RandomCard') or c.findall('Inscription') for c in node.find('Battle'))
+    out = []
+    for v in range(k if rnd else 1):
+        rng = random.Random(lid * 1000 + v)
+        cards = []
+        for c in node.find('Battle'):
+            src, ins = c, int(c.get('ins') or 0)
+            rc = c.findall('RandomCard')
+            if rc:
+                src = rng.choices(rc, [int(x.get('rate')) for x in rc])[0]
+                ins = int(src.get('ins') or 0)
+            opts = src.findall('Inscription')
+            if opts: ins = int(rng.choices(opts, [int(x.get('rate')) for x in opts])[0].get('id'))
+            cards.append((int(src.get('id')), int(src.get('star')), ins))
+        out.append(tuple(cards))
+    return tuple(out)
+
+
+def _cards_json(cards, lv):
+    return '[' + ','.join('{"uid":0,"id":%d,"attack":0.0,"hp":0.0,"level":%d,"exp":0,"stars":%d,"locked":0,"bless":0,"lucky":0,'
+                          '"evolve":0,"inscription":%d,"rune":0,"skin":0}' % (i, lv, s, n) for i, s, n in cards) + ']'
+
+
+def _fields(cards, lv):
+    return [str(len(cards))] + ['%d\t%d\t%d\t%d\t0\t0' % (i, lv, s, n) for i, s, n in cards]
+
+
+@lru_cache(None)
+def _enemy(lid, v, stage):
+    node, cards, lv = ROG[lid], enemy_versions(lid)[v], stage + 39
+    js = ('"playerinfoup":{"name":"rog","playerid":0,"level":%d,"icon":%d,"hp":%d,"strategystartturn":%d,"serverid":0,'
+          '"strategy":{"uid":0,"id":%d,"level":%d,"exp":0,"locked":0},"card":%s}' % (
+              lv, int(node.get('icon')), enemy_wall(stage), int(node.get('AI') or 0), int(node.get('StrategyID')),
+              int(node.get('StrategyLevel')), _cards_json(cards, lv)))
+    return js, '\t'.join(_fields(cards, lv))
+
+
+TAIL = (',"randinfo":{"vectorrandom":[@TAPE@]},"specialinfo":{"listextracard":[],"listvictoryconditon":[]},'
+        '"time":{"year":0,"month":0,"day":0,"hour":0,"minute":0,"second":0},"turnofstrategy":[]}')
+PATH = 'attributed/replay/' + '0' * 64 + '.json'
+
+
+def deck(cards):
+    """[(卡名或id, 銘文名或id或空)] → ((id, 星, 銘文id), ...)"""
+    out = []
+    for c in cards:
+        n, i = (c if isinstance(c, (tuple, list)) else (c, 0))[:2]
+        cid = n if isinstance(n, int) else CID[n]
+        out.append((cid, STAR[cid], (i if isinstance(i, int) else IID[i]) if i else 0))
+    return tuple(out)
+
+
+def cost(d): return sum(COST[i] + (INS_COST[INS[n]] if n else 0) for i, _, n in d)
+def show(d): return '、'.join(NAME[i] + ('[%s]' % INAME[n] if n else '') for i, _, n in d)
+
+
+def _adb(*a, **k): return subprocess.run([*ADB, *a], check=True, env=dict(os.environ, MSYS_NO_PATHCONV='1'), **k)
+
+
+def template(idx, d, sid, gate, stage, lid, v, seed0, n):
+    lv = my_level(stage)
+    ej, ef = _enemy(lid, v, stage)
+    js = ('{"playerinfodown":{"name":"anonymous-down","playerid":0,"level":%d,"icon":4,"hp":%d,"strategystartturn":%d,"serverid":0,'
+          '"strategy":{"uid":1,"id":%d,"level":60,"exp":0,"locked":0},"card":%s},%s%s' % (
+              lv, my_wall(stage), gate, sid, _cards_json(d, lv), ej, TAIL))
+    return '\t'.join(['%d\t%d\t%d\t-\t%s\t-1\t0\t0\t%d' % (seed0, n, idx, PATH, TURNS), *_fields(d, lv), ef, js])
+
+
+def run(jobs, n, seed0=1, tag='b', jobs_n=8, quiet=True):
+    """jobs＝[(deck, sid, gate, stage, lid)]；每個 job 共 n 場（有隨機格的敵陣把 n 分給各版本）。
+    回傳 [{win, n, round, wall_down, wall_up, left_down, left_up, bits}]，同 lid 用同一組種子。"""
+    lines, own = [], []
+    for j, (d, sid, gate, stage, lid) in enumerate(jobs):
+        vs = enemy_versions(lid)
+        k = min(len(vs), n)
+        for v in range(k):
+            m = n // k + (1 if v < n % k else 0)
+            lines.append(template(len(own), d, sid, gate, stage, lid, v, seed0 * 1000003 + lid * 1009 + v * 101, m))
+            own.append(j)
+    f = WORK / (tag + '.tsv')
+    f.write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
+    _adb('push', str(f), DEST + '/' + tag + '.tsv', stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    t = time.time()
+    r = subprocess.run([*ADB, 'shell', 'cd %s && ./sgbatch_p ../libMyGame.so base-live %s.tsv -j %d > %s.out 2> %s.err; echo rc=$?; tail -1 %s.err; grep -c error %s.err; rm %s.tsv'
+                        % (DEST, tag, jobs_n, tag, tag, tag, tag, tag)], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if 'rc=0' not in r.stdout: raise SystemExit('手機端失敗：' + r.stdout[-1500:] + r.stderr[-500:])
+    _adb('pull', DEST + '/' + tag + '.out', str(WORK / (tag + '.out')), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if not quiet: print(r.stdout.split('\n')[1], '全程 %.1f 秒' % (time.time() - t), flush=True)
+    f.unlink()
+    res = [dict(win=0, n=0, round=0., wall_down=0., wall_up=0., left_down=0., left_up=0., over=0, bits='') for _ in jobs]
+    seen = 0
+    for l in open(WORK / (tag + '.out'), encoding='utf-8'):
+        c = l.rstrip('\n').split('\t')
+        o = res[own[int(c[0])]]; g = int(c[3]); seen += 1
+        if int(c[2]) != g: raise SystemExit('場數不齊')
+        o['win'] += int(c[4]); o['over'] += int(c[5]); o['n'] += g; o['bits'] += c[11]
+        for key, x in zip(('round', 'wall_down', 'wall_up', 'left_down', 'left_up'), c[6:11]): o[key] += float(x) * g
+    if seen != len(own): raise SystemExit('範本不齊')
+    for o in res:
+        for key in ('round', 'wall_down', 'wall_up', 'left_down', 'left_up'): o[key] /= o['n']
+    return res
+
+
+def conflicts():
+    """卡池每張卡（最高星）× 全部銘文的原生衝突表，快取在 WORK/conflict.json。"""
+    p = WORK / 'conflict.json'
+    if not p.exists():
+        q = WORK / 'pairs.txt'
+        q.write_text('\n'.join('%d %d %s' % (i, STAR[i], ' '.join(map(str, INS))) for i in POOL_IDS) + '\n', newline='\n')
+        _adb('push', str(q), DEST + '/pairs.txt', stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        r = _adb('shell', 'cd %s && ./sgbatch ../libMyGame.so base-live conflict pairs.txt' % DEST, capture_output=True, text=True)
+        out = {}
+        for l in r.stdout.split('\n'):
+            w = l.split()
+            if len(w) >= 2: out[w[0]] = [int(x) for x in w[2:]]
+        assert len(out) == len(POOL_IDS), len(out)
+        p.write_text(json.dumps(out))
+    return {int(k): set(v) for k, v in json.loads(p.read_text()).items()}
+
+
+if __name__ == '__main__':
+    print('關 等級 城牆 統率 | 敵等 敵牆')
+    for s in (1, 34, 36, 50, 60, 70, 80, 100, 120, 150, 200, 255):
+        print(s, my_level(s), my_wall(s), cap(s), '|', s + 39, enemy_wall(s))
+    print({k: len(v) for k, v in POOL.items()}, len(POOL_IDS), len(INS))
+    c = conflicts(); print('衝突數', {NAME[i]: len(c[i]) for i in list(c)[:8]})

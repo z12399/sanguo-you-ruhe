@@ -1,0 +1,311 @@
+"""探地牢自動推關。用法：python auto.py <最多打幾關> <停在第幾關前> [找陣容秒數]
+只按：挑戰、佈陣、保存、自動、跳過、銘文確定、關閉獎勵視窗。
+不按刷新、重置、任何元寶或金券按鈕；選卡、戰敗、體力不足、不認得的畫面一律停下。"""
+import json, os, sys, time
+import numpy as np
+import ui, brain as B, rogsim as R, opt, libd, deepw
+
+SNAME = {1: '雷暴', 2: '援兵', 3: '石肤', 4: '破魔', 5: '鼓舞', 6: '骨刺', 7: '爆破', 8: '复生', 9: '毁灭', 10: '术镜', 11: '净化', 12: '修葺', 13: '禁言', 14: '缴械', 15: '封印', 16: '晕眩'}
+FLOOR = .75                               # 低於這個模擬勝率就停下，由人決定打或刷新
+INAMES = [R.INAME[i] for i in R.INS if i in R.INAME]
+
+
+def say(*a): print(time.strftime('%H:%M:%S'), *a, flush=True)
+
+
+def text(im): return ' '.join(ui.T2S(z[0]) for z in ui.ocr(im))
+
+
+def look():
+    """看一次畫面：(代號, 圖, 文字)。固定圖樣認不出才用文字辨識。"""
+    im = ui.shot(); k = ui.state(im); a = ''
+    if k == '?':
+        a = text(im)
+        if '可选择' in a or ('张卡' in a and '选择' in a): k = 'cards'
+        elif '失败' in a: k = 'lose'
+        elif '获得' in a: k = 'get'
+        elif '体力' in a and ('不足' in a or '购买' in a): k = 'nostam'
+    return k, im, a
+
+
+def wait(kinds, timeout=12, gap=.25):
+    t = time.time()
+    while True:
+        k, im, a = look()
+        if k in kinds or time.time() - t > timeout: return k, im, a
+        time.sleep(gap)
+
+
+class Stop(Exception): pass
+
+
+def bail(im, why): im.save(ui.OUT + 'stop.png'); raise Stop(why)
+
+
+# ---- 體力 ----
+def stamina(im):
+    """左上角體力數字；讀不到回 None。"""
+    c = im.crop((258, 272, 420, 326))
+    for v in (c, c.resize((486, 162)), ui.white(c, 3, 170), ui.white(c, 4, 200)):
+        t = ''.join(z[0] for z in ui.ocr(v)).replace('O', '0').replace('o', '0').replace('／', '/')
+        if '/' in t:
+            a = ''.join(ch for ch in t.split('/')[0] if ch.isdigit())
+            if a and int(a) <= 200: return int(a)
+    return None
+
+
+def goto_dungeon():
+    """從任何主頁籤回到探地牢地圖。"""
+    ui.tap(540, 1680, 2.0)
+    for _ in range(2): ui.swipe(540, 1400, 540, 600, 700, 1.0)
+    ui.tap(540, 740, 2.0); k, im, a = wait({'map'}, 8)
+    if k != 'map': bail(im, '回不到探地牢地圖')
+    return im
+
+
+def refuel(n=3):
+    """地圖頁 → 首頁背包吃 n 顆體力丸（每顆 +20，使用者同意）→ 回地圖。不碰元寶補體力。"""
+    ui.tap(108, 1680, 2.0); ui.tap(93, 1290, 2.0); im = ui.shot(); t = text(im)
+    if '体力丸' not in t: bail(im, '背包沒看到體力丸')
+    ui.tap(903, 690, 1.5); im = ui.shot(); t = text(im)
+    if '使用' not in t or '最大' not in t: bail(im, '沒有出現使用數量視窗')
+    for _ in range(n - 1): ui.tap(540, 969, .8)
+    c = ui.shot().crop((180, 800, 900, 895)); q = [z[0] for v in (c, c.resize((1440, 190))) for z in ui.ocr(v)]
+    if not any(str(n) == ''.join(ch for ch in x if ch.isdigit()) for x in q): ui.tap(735, 1192, 1.0); bail(ui.shot(), '體力丸數量不對 %s' % q)
+    ui.tap(365, 1192, 2.0); im = goto_dungeon(); say('  吃體力丸 %d 顆，體力 %s' % (n, stamina(im)))
+
+
+# ---- 兵法 ----
+_SID = {}
+
+
+def label(im):
+    """佈陣頁兵法名：先比對存過的字樣圖，比不出再用文字辨識，讀準了就存起來。"""
+    f = ui.OUT + 'sid.npz'; c = im.crop((330, 1412, 462, 1474)); v = np.asarray(c.convert('L')).astype(np.float32)
+    if not _SID and os.path.exists(f): _SID.update({k: np.load(f)[k] for k in np.load(f).files})
+    z = [(float(np.corrcoef(v.ravel(), r.ravel())[0, 1]), k) for k, r in _SID.items()]
+    if z and max(z)[0] > .97: return SNAME[int(max(z)[1])]
+    best = (0, '')
+    for u in (c, c.resize((264, 124)), *(ui.white(c, k, th) for k, th in ((2, 170), (4, 170), (6, 200), (2, 200)))):
+        t = ''.join(ui.T2S(q[0]) for q in ui.ocr(u)); r = ui.match(t, list(SNAME.values())); best = max(best, (r[0], r[1] or ''))
+        if best[0] > .99: break
+    if best[0] > .99: _SID[str(next(k for k, n in SNAME.items() if n == best[1]))] = v; np.savez(f, **_SID)
+    return best[1]
+
+
+def set_strategy(sid):
+    im = ui.shot()
+    if label(im) == SNAME[sid]: return
+    m, y = ((0, 677 + 257 * (sid - 1)) if sid <= 3 else (1, 677 + 257 * (sid - 1) - 832) if sid <= 7 else (2, 677 + 257 * (sid - 1) - 1664) if sid <= 10
+            else (3, 677 + 257 * (sid - 1) - 2496) if sid <= 12 else (5, 1399 - 257 * (16 - sid)))
+    for _ in range(3):
+        ui.tap(176, 1496, 1.6)
+        for _ in range(m): ui.swipe(400, 1450, 400, 600, 900, .9)
+        rows = [t for t in ((ui.T2S(z[0]), *z[1:]) for z in ui.ocr(ui.shot())) if '选择' in t[0] and t[1] > 700]
+        yy = min((t[2] + t[4] // 2 for t in rows), key=lambda v: abs(v - y), default=y)
+        ui.tap(905, yy if abs(yy - y) < 110 else y, 1.5)
+        im = ui.shot()
+        if label(im) == SNAME[sid]: return
+    bail(im, '兵法選不到 %s（目前 %s）' % (SNAME[sid], label(im)))
+
+
+# ---- 佈陣 ----
+def set_team(want, sid, own, stage):
+    """在關卡頁：把陣容改成 want（卡名依上場順序）與兵法 sid，保存後回到關卡頁。"""
+    ui.tap(302, 1440, 1.0); k, im, a = wait({'editor'})
+    if k != 'editor': bail(im, '進不了佈陣')
+    cost = dict((n, R.cost(R.deck([(n, i)]))) for n, i in own); names = [n for n, _ in own]
+    cur = ui.lineup(im, names); chg = False
+    out = sorted((n for n in cur if n and n not in want), key=lambda n: -cost[n]); add = sorted((n for n in want if n not in cur), key=lambda n: cost[n]); cap = R.cap(stage)
+    while out or add:
+        chg = True; room = cap - sum(cost[n] for n in cur if n)
+        pair = next(((o, n) for o in out for n in add if cost[n] - cost[o] <= room), None) if len(out) <= len(add) else None      # 換上去不會超統率的一對
+        if pair:
+            o, n = pair; out.remove(o); add.remove(n); s = cur.index(o); ui.tap(*ui.SLOT[s], 1.2); ui.tap(195, 1615, 1.5)
+        elif out:                                                # 要拿掉的比較多，或直接換會超統率：先卸下最貴的
+            o, n = out.pop(0), None; s = cur.index(o); ui.tap(*ui.SLOT[s], 1.2); ui.tap(875, 1615, 1.5)
+        else:
+            n = add.pop(0); s = cur.index(None); ui.tap(*ui.SLOT[s], 1.5)
+        if n and not ui.pick(n): bail(ui.shot('err_list'), '清單裡找不到 %s' % n)
+        time.sleep(.3); im = ui.shot(); now = ui.lineup(im, names)
+        if now[s] != n:
+            time.sleep(1); im = ui.shot(); now = ui.lineup(im, names)
+            if now[s] != n: bail(im, '第 %d 格應為 %s，實際 %s' % (s + 1, n, now))
+        cur = now
+    occ = [i for i in range(8) if cur[i]]
+    for j, i in enumerate(occ):
+        if cur[i] != want[j]:
+            q = cur.index(want[j]); chg = True; ui.swipe(*ui.SLOT[q], *ui.SLOT[i], 600, .9); im = ui.shot(); cur = ui.lineup(im, names)
+            if cur[i] != want[j]: bail(im, '換位失敗 %s' % cur)
+    if label(im) != SNAME[sid]: set_strategy(sid); chg = True
+    im = ui.shot(); cur = [n for n in ui.lineup(im, names) if n]
+    if cur != list(want) or label(im) != SNAME[sid]: bail(im, '佈陣核對不符 %s' % cur)
+    if chg:
+        ui.tap(810, 1527, 1.0); k, im, a = wait({'saved'}, 6)
+        if k != 'saved': bail(im, '保存沒有成功訊息')
+        ui.tap(540, 1650, .8)
+    ui.tap(172, 384, 1.0); k, im, a = wait({'stage'})
+    if k != 'stage': bail(im, '佈陣後回不到關卡頁')
+
+
+# ---- 銘文 ----
+def do_ins(im, d, stage, secs):
+    opts = []
+    for k in range(5):
+        x = 62 + 194 * k; r, n, t = ui.read_name(im.crop((x + 6, 975, x + 168, 1038)), INAMES)
+        opts.append(n if r > .99 else None)
+    for k in range(5):
+        if opts[k] is None:                             # 小字讀不準就點開看
+            ui.tap(148 + 194 * k, 1006, 1.3); a = ui.shot(); t = [ui.T2S(z[0]) for z in ui.ocr(a.crop((160, 900, 960, 1200)))]
+            r, n, _ = ui.read_name(a.crop((440, 948, 640, 1000)), INAMES)
+            if r < .99:
+                c = [q for q in INAMES if any(q in z for z in t)]; n = c[0] if len(c) == 1 else None
+            ui.tap(716, 1370, 1.2)
+            if n is None: bail(a, '第 %d 個銘文讀不出：%s' % (k + 1, t))
+            opts[k] = n
+    ow, op5 = [tuple(x) for x in d['owned']], list(dict.fromkeys(opts)); B.limit(d, stage)
+    T, r = (B.choose_ins_lib(ow, op5, stage) if stage >= 11 else None) or B.choose_ins(ow, op5, stage, secs)
+    base = next(p for p, i, n, o in r if i == '-')
+    r = [x for x in r if x[1] != '-']; p, i, n, old = r[0]
+    say('第%d關前銘文' % stage, '、'.join(opts), '→ 選', i, '給', n, '（原%s）' % (old or '無'), '第%d關池 %.1f%%→%.1f%%' % (T, 100 * base, 100 * p),
+        '次選 ' + '；'.join('%s→%s %.1f%%' % (x[1], x[2], 100 * x[0]) for x in r[1:3]))
+    ui.tap(148 + 194 * opts.index(i), 1006, 1.4); a = ui.shot(); t = ''.join(ui.T2S(z[0]) for z in ui.ocr(a.crop((160, 900, 960, 1200))))
+    r2, n2, _ = ui.read_name(a.crop((440, 948, 640, 1000)), INAMES)
+    if not (n2 == i and r2 > .99 or i in t): bail(a, '銘文詳情不符：要 %s，讀到 %s / %s' % (i, n2, t))
+    ui.tap(362, 1370, 1.8); equip(d, stage, i, n, opts)
+
+
+def equip(d, stage, i, n, opts):
+    """選卡清單（已鎖定銘文 i）裡把它裝給卡 n。"""
+    old = dict((x, y) for x, y in d['owned'])[n]
+    for q in range(14):                                 # 先往下找，再回頭往上找一輪
+        a = ui.shot(); s, x, y = ui.locate(a, n)
+        if s > .85 and 600 < y < 1480: break
+        ui.swipe(*((540, 1400, 540, 1400 - 2 * ui.GDY) if q < 7 else (540, 800, 540, 800 + 2 * ui.GDY)), 700, .9)
+    else: bail(a, '裝銘文時找不到 %s' % n)
+    ui.tap(x, y, 1.3); a = ui.shot(); t = ''.join(ui.T2S(z[0]) for z in ui.ocr(ui.white(a.crop((120, 850, 960, 960)), 2, 190)))
+    if '确定' not in t and '装上' not in t: bail(a, '沒有出現裝銘文確認：%s' % t)
+    rr, nn = ui.match(t.replace('确定为', '').split('装上')[0], [z for z, _ in d['owned']])
+    if nn != n: bail(a, '確認視窗卡名不符：要 %s，讀到 %s' % (n, t))
+    ui.tap(350, 1094, 1.8)
+    for z in d['owned']:
+        if z[0] == n: z[1] = i
+    d['log'].append(dict(stage=stage, ins=i, to=n, old=old, opts=opts)); B.save(d)
+
+
+# ---- 找陣容 ----
+def lib_seeds(d, o, lid):
+    out = []
+    pos = {n: k for k, (n, _) in enumerate(o.owned)}
+    for e in d['log'][::-1]:
+        if 'deck' in e and (e.get('lid') == lid or len(out) < 12):
+            t = tuple(pos[n] for n in e['deck'] if n in pos); out.append((t, e['sid'], 0))
+    return [c for c in dict.fromkeys(out) if o.ok(c[0])][:30]
+
+
+BUSY = R.WORK / 'busy'                    # 有這個檔時背景陣容庫暫停，讓出手機
+
+
+def find_team(d, stage, lid, secs):
+    """先用陣容庫當種子快搜；不夠穩就加深。回傳 (Opt, [(勝率, 候選)...])。"""
+    BUSY.write_text(str(time.time()))
+    try:
+        o = opt.Opt([tuple(x) for x in d['owned']], stage, [lid], tag='ft'); seeds = list(dict.fromkeys(libd.seeds(o, lid) + lib_seeds(d, o, lid)))
+        r = o.search(seeds=seeds, iters=12, wide=260, per0=10, secs=secs, final=400, quiet=True)
+        for b in ((40,) if stage < 30 else (45, 110) if stage < 60 else (60, 180)):
+            if r[0][0] >= (.93 if stage < 30 else .965): break
+            o2, q = deepw.deep(o.owned, stage, lid, b, seeds=[c for _, c in r] + seeds)
+            say('  加深 %d 秒 %.1f%% → %.1f%%（%s）' % (b, 100 * r[0][0], 100 * q[0][0], o2.info)); r = q
+        # 下一關前要裝銘文：上陣的卡加統率不能超上限，所以勝率差不多時選留 2 點空位的隊
+        if stage % 5 and sum(o.c[i] for i in r[0][1][0]) > o.cap - 2 and r[0][0] >= .9:
+            ks = [c for c in o.top(400) if sum(o.c[i] for i in c[0]) <= o.cap - 2 and o.stat[c][1] >= 10][:24]
+            ks += [(c[0][:j] + c[0][j + 1:], c[1], c[2]) for _, c in r[:3] for j in range(len(c[0]))]
+            ks = [c for c in dict.fromkeys(ks) if o.ok(c[0])]; o.eval(ks, 200, 41); z = sorted(ks, key=lambda c: -o.stat[(c, 41)][0])[:4]
+            o.eval(z + [r[0][1]], 1000, 42); f = lambda c: o.stat[(c, 42)][0] / o.stat[(c, 42)][1]
+            if z:
+                b = max(z, key=f)
+                if f(b) >= f(r[0][1]) - .008: r = [(f(b), b)] + r
+        return o, r
+    finally: BUSY.unlink(missing_ok=True)
+
+
+def enemy(im, stage):
+    """關卡頁標題的敵將名 → 敵陣編號。"""
+    cand = {}
+    for l in R.level_ids(stage): cand.setdefault(R.ROG[l].get('name'), []).append(l)
+    c = im.crop((385, 385, 695, 475)); best = (0, '', '')
+    for v in (c, ui.white(c, 2, 200), ui.white(c, 3, 180), c.resize((620, 180)), ui.white(c, 1, 200)):
+        t = ''.join(ui.T2S(z[0]) for z in ui.ocr(v)).replace('屛', '屏'); r, n = ui.match(t, list(cand)); best = max(best, (r, n or '', t))
+        if best[0] > .99: break
+    return best, cand.get(best[1], [])
+
+
+def fight(start=True):
+    if start: ui.tap(742, 1440, 2.5)
+    t = time.time()
+    while time.time() - t < 150:
+        k, im, a = look()
+        if k in ('win', 'lose'): return k, im
+        if k == 'nostam': bail(im, '體力不足')
+        if k == 'battle': ui.tap(904, 1710, .8)
+        elif k in ('stage', 'map') and time.time() - t > 12: bail(im, '沒有進入戰鬥')
+        else: time.sleep(.4)
+    bail(im, '戰鬥逾時')
+
+
+def finish(d, res, im, n, t0):
+    e = d.pop('pending'); e.update(win=int(res == 'win'), t=time.strftime('%m-%d %H:%M')); d['log'].append(e); B.save(d)
+    im.save(ui.OUT + 'r%03d_%s.png' % (e['stage'], res))
+    say('  →', '勝' if res == 'win' else '敗', '（本次第 %d 場，%.0f 秒）' % (n, time.time() - t0))
+    if res == 'win': ui.tap(540, 1500, 1.8)
+    return res == 'win'
+
+
+def maxstage(im, want=None):
+    """讀地圖上的「最大關數」；幾種讀法裡有一種等於 want 就算相符。"""
+    g = []
+    for v in (im.crop((40, 545, 260, 600)), ui.white(im.crop((40, 545, 260, 600)), 2, 190), ui.white(im.crop((40, 545, 260, 600)), 3, 160), im.crop((150, 540, 300, 605)).resize((450, 195))):
+        x = ''.join(ch for z in ui.ocr(v) for ch in z[0] if ch.isdigit())
+        if x: g.append(int(x))
+        if want is not None and int(x or -1) == want: return want
+    return max(set(g), key=g.count) if g else None
+
+
+def main(maxn, stop, secs):
+    d = B.load(); n = 0; t0 = time.time()
+    try:
+        while True:
+            k, im, a = wait({'map', 'ins', 'cards', 'stage', 'win', 'lose', 'battle', 'editor', 'strat', 'list', 'get'}, 12)
+            stage = 1 + max([e['stage'] for e in d['log'] if e.get('win')], default=0)
+            if k in ('battle', 'win', 'lose') and 'pending' in d:        # 接手沒收尾的戰鬥
+                res, im = (k, im) if k != 'battle' else fight(False); n += 1
+                if not finish(d, res, im, n, t0): break
+            elif k == 'map':
+                if n >= maxn or stage >= stop: say('到達本次上限，停在第 %d 關前' % stage); break
+                f = stamina(im)
+                if f is not None and f < 6: refuel(3); continue
+                g = maxstage(im, stage - 1)
+                if g is not None and g != stage - 1: bail(im, '最大關數讀到 %s，與紀錄的第 %d 關不符' % (g, stage))
+                ui.tap(*((795, 1358) if stage % 2 else (278, 1364)), 1.3)
+            elif k == 'ins': do_ins(im, d, stage, 11)
+            elif k == 'cards': say('第 %d 關前要選卡' % stage); break
+            elif k == 'win': ui.tap(540, 1500, 1.5)
+            elif k == 'editor': ui.tap(172, 384, 1.5)
+            elif k in ('strat', 'list'): ui.tap(172, 440, 1.5)
+            elif k == 'stage':
+                (r, name, raw), lids = enemy(im, stage)
+                if r < .5: bail(im, '認不出敵將：%s' % raw)
+                if len(lids) > 1: bail(im, '%s 有多組同名敵陣 %s，要看頭像' % (name, lids))
+                lid = lids[0]; o, rows = find_team(d, stage, lid, secs); p, c = rows[0]; deck = [x[0] for x in o.names(c)]
+                say('第%d關 %s(%d) %.1f%% %s' % (stage, name, lid, 100 * p, o.text(c)))
+                if p < FLOOR: bail(im, '勝率只有 %.1f%%，停下判斷要打還是刷新' % (100 * p))
+                set_team(deck, c[1], [tuple(x) for x in d['owned']], stage)
+                d['pending'] = dict(stage=stage, lid=lid, p=round(p, 3), sid=c[1], deck=deck, ins=[x[1] for x in o.names(c)]); B.save(d)
+                res, im = fight(); n += 1
+                if not finish(d, res, im, n, t0): break
+            elif '获得' in a: say('  獎勵視窗', a[:60]); ui.tap(540, 1400, 1.2)      # 過關獎勵，點空白處關閉
+            else: bail(im, '不認得的畫面：' + a[:120])
+    except Stop as e: say('停止：', e)
+
+
+if __name__ == '__main__': main(int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else 9)

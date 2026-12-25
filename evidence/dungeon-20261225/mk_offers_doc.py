@@ -1,0 +1,36 @@
+"""把今天的實機 CardPool.xml／Inscription.xml 整理成 docs/dungeon-offers-20261225.md。"""
+import collections, re, opencc
+import rogsim as R
+T = lambda s: opencc.OpenCC('s2tw').convert(s or '').replace('纹', '紋')
+RK = {4: 'S', 3: 'A', 2: 'B', 1: 'C', 0: 'D'}
+DESC = {}
+for l in open(R.HERE.parent / 'dungeon-20261212/inscriptions.txt', encoding='utf-8'):
+    p = l.rstrip('\n').split(' ', 3)
+    if len(p) == 4: DESC[p[2]] = p[3]
+def names(ids): return '、'.join(T(R.NAME[i]) for i in ids)
+def by_rank(t):
+    g = collections.OrderedDict((k, []) for k in 'SABCD')
+    for i in R.POOL[t]: g[RK[int(R._card[i]['Rare'])]].append(i)
+    return {k: v for k, v in g.items() if v}
+band = {0: '開局 20 選 8，過第 5、10、15 關後', 1: '過第 20、25、…、45 關後', 2: '過第 50、55、…、95 關後', 3: '過第 100 關後（之後幾關換池 4 待驗證）', 4: '更後面（分界待驗證）'}
+o = ['# 探地牢：每一段會出現哪些卡和銘文（2026-12-25）', '',
+     '來源：今天從實機抓的 `CardPool.xml`、`Inscription.xml`、`RogInfo.xml`（0.43.3.26）。', '',
+     '- **已確認：** 每個卡池的名單、每階銘文的名單、每段的敵陣名單。',
+     '- **推定：** 哪個卡池對應哪一段關數。依據是遊戲「活動說明」寫的稀有度，加上上週過第 20、25、30 關後實際開出的卡只有池 1 全都有；池 2 以後是照同樣規律推的，還沒實際看過。',
+     '- **未知：** 每張卡、每個銘文的出現機率。設定檔的池子只有名單，沒有權重，所以先當作平均。', '',
+     '## 時間表', '',
+     '| 時機 | 拿到什麼 |', '|---|---|',
+     '| 開局 | 20 張選 8 張 |', '| 過 5 的倍數關（100 關以前） | 8 張卡選 2 張 |', '| 過 5 的倍數關（100 關以後） | 5 張卡選 1 張 |',
+     '| 其他每一關 | 5 個銘文選 1 個，裝給一張卡（一張卡只有一格，新的會蓋掉舊的） |', '', '## 卡池', '']
+for t in range(5):
+    g = by_rank(t)
+    o += ['### 池 %d：%s（%d 張）' % (t, band[t], len(R.POOL[t])), '']
+    o += ['- **%s（%d）：** %s' % (k, len(v), names(v)) for k, v in g.items()] + ['']
+o += ['## 銘文', '', '五階 68 個、六階 35 個。第 1～20 關是四階，第 21～50 關是五階，50 關以後五、六階混出（活動說明原文）。', '']
+for tier in (4, 5, 6):
+    o += ['### %d 階' % tier, '', '| 銘文 | 效果 |', '|---|---|']
+    for i, r in R.INS.items():
+        if r == tier and i in R.INAME: o.append('| %s | %s |' % (T(R.INAME[i]), T(re.sub(r'\s+', ' ', DESC.get(R.INAME[i], '（設定檔無說明）')))))
+    o.append('')
+(R.HERE.parents[1] / 'docs/dungeon-offers-20261225.md').write_text('\n'.join(o), encoding='utf-8', newline='\n')
+print(len(o), '行'); print('\n'.join(o[:22])[:1800])
