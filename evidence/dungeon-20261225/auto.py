@@ -3,7 +3,7 @@
 不按刷新、重置、任何元寶或金券按鈕；選卡、戰敗、體力不足、不認得的畫面一律停下。"""
 import json, os, sys, time
 import numpy as np
-import ui, brain as B, rogsim as R, opt, libd, deepw
+import ui, brain as B, rogsim as R, opt, libd, deepw, inswide, faces
 
 SNAME = {1: '雷暴', 2: '援兵', 3: '石肤', 4: '破魔', 5: '鼓舞', 6: '骨刺', 7: '爆破', 8: '复生', 9: '毁灭', 10: '术镜', 11: '净化', 12: '修葺', 13: '禁言', 14: '缴械', 15: '封印', 16: '晕眩'}
 FLOOR = .75                               # 低於這個模擬勝率就停下，由人決定打或刷新
@@ -164,7 +164,13 @@ def do_ins(im, d, stage, secs):
             if n is None: bail(a, '第 %d 個銘文讀不出：%s' % (k + 1, t))
             opts[k] = n
     ow, op5 = [tuple(x) for x in d['owned']], list(dict.fromkeys(opts)); B.limit(d, stage)
-    T, r = (B.choose_ins_lib(ow, op5, stage) if stage >= 11 else None) or B.choose_ins(ow, op5, stage, secs)
+    q = None
+    if stage >= 36:                                     # 後段：連沒上場的卡一起考慮
+        BUSY.write_text('ins')
+        try: q = inswide.choose(ow, op5, stage)
+        finally: BUSY.unlink(missing_ok=True)
+        if q: say('  銘文：第 %d 關%s' % (q[0], inswide.choose.info))
+    T, r = q or (B.choose_ins_lib(ow, op5, stage) if stage >= 11 else None) or B.choose_ins(ow, op5, stage, secs)
     base = next(p for p, i, n, o in r if i == '-')
     r = [x for x in r if x[1] != '-']; p, i, n, old = r[0]
     say('第%d關前銘文' % stage, '、'.join(opts), '→ 選', i, '給', n, '（原%s）' % (old or '無'), '第%d關池 %.1f%%→%.1f%%' % (T, 100 * base, 100 * p),
@@ -225,19 +231,32 @@ def find_team(d, stage, lid, secs):
             if z:
                 b = max(z, key=f)
                 if f(b) >= f(r[0][1]) - .008: r = [(f(b), b)] + r
+        # 幾隊一樣穩時，挑跟目前佈陣差最少的，省換卡時間
+        e = next((x for x in d['log'][::-1] if 'deck' in x), None)
+        if e and r[0][0] >= .99:
+            nm = lambda c: [o.owned[i][0] for i in c[0]]; full = sum(o.c[i] for i in r[0][1][0]) > o.cap - 2
+            z = [x for x in r if x[0] >= r[0][0] - .004 and (full or stage % 5 == 0 or sum(o.c[i] for i in x[1][0]) <= o.cap - 2)]
+            b = min(z, key=lambda x: (len(set(nm(x[1])) ^ set(e['deck'])), -x[0])); r = [b] + [x for x in r if x is not b]
         return o, r
     finally: BUSY.unlink(missing_ok=True)
 
 
 def enemy(im, stage):
-    """關卡頁標題的敵將名 → 敵陣編號。"""
-    cand = {}
-    for l in R.level_ids(stage): cand.setdefault(R.ROG[l].get('name'), []).append(l)
+    """關卡頁 → (敵陣編號, 8 個實際卡牌編號, 說明)。頭像比對為主，標題的敵將名當核對。"""
+    L = R.level_ids(stage); S = {l: R.slot_ids(l) for l in L}
+    f = faces.read(im, {str(i) for v in S.values() for q in v for i in q}); ids = [int(k) for _, k in f]
+    NOART = {150}                                       # 魔*王越 在安裝檔裡沒有頭像：那格比不出來就當作是它
+    one = lambda v, q: ids[q] in v[q] and f[q][0] > .8 or f[q][0] <= .8 and bool(v[q] & NOART)
+    hit = {l: sum(one(v, q) for q in range(len(v))) / len(v) for l, v in S.items()}; lid = max(hit, key=lambda l: hit[l])
+    ids = [150 if f[q][0] <= .8 and 150 in S[lid][q] else ids[q] for q in range(len(S[lid]))]
     c = im.crop((385, 385, 695, 475)); best = (0, '', '')
     for v in (c, ui.white(c, 2, 200), ui.white(c, 3, 180), c.resize((620, 180)), ui.white(c, 1, 200)):
-        t = ''.join(ui.T2S(z[0]) for z in ui.ocr(v)).replace('屛', '屏'); r, n = ui.match(t, list(cand)); best = max(best, (r, n or '', t))
+        t = ''.join(ui.T2S(z[0]) for z in ui.ocr(v)).replace('屛', '屏'); r, n = ui.match(t, list(dict.fromkeys(R.ROG[l].get('name') for l in L))); best = max(best, (r, n or '', t))
         if best[0] > .99: break
-    return best, cand.get(best[1], [])
+    why = '頭像 %d%% 符合 %s(%d)，標題讀到「%s」' % (100 * hit[lid], R.ROG[lid].get('name'), lid, best[2])
+    if hit[lid] < .99 and not (hit[lid] >= .7 and best[1] == R.ROG[lid].get('name') and best[0] > .5): return None, ids, why
+    if sum(h == hit[lid] for h in hit.values()) > 1: return None, ids, why + '，有兩組以上同樣符合'
+    return lid, ids, why
 
 
 def fight(start=True):
@@ -275,7 +294,7 @@ def main(maxn, stop, secs):
     d = B.load(); n = 0; t0 = time.time()
     try:
         while True:
-            k, im, a = wait({'map', 'ins', 'cards', 'stage', 'win', 'lose', 'battle', 'editor', 'strat', 'list', 'get'}, 12)
+            k, im, a = wait({'map', 'ins', 'cards', 'stage', 'win', 'lose', 'battle', 'editor', 'strat', 'list', 'get', 'saved'}, 12)
             stage = 1 + max([e['stage'] for e in d['log'] if e.get('win')], default=0)
             if k in ('battle', 'win', 'lose') and 'pending' in d:        # 接手沒收尾的戰鬥
                 res, im = (k, im) if k != 'battle' else fight(False); n += 1
@@ -288,15 +307,24 @@ def main(maxn, stop, secs):
                 if g is not None and g != stage - 1: bail(im, '最大關數讀到 %s，與紀錄的第 %d 關不符' % (g, stage))
                 ui.tap(*((795, 1358) if stage % 2 else (278, 1364)), 1.3)
             elif k == 'ins': do_ins(im, d, stage, 11)
-            elif k == 'cards': say('第 %d 關前要選卡' % stage); break
+            elif k == 'cards':
+                if stage > 100: say('第 %d 關前要選卡' % stage); break
+                import autopick, pickcards as K
+                stage, ts, im = K.read_offer(d); w, rk = autopick.evaluate([t[0] for t in ts], stage); say('  選卡：', '、'.join(w)); K.take(d, stage, ts, w)
             elif k == 'win': ui.tap(540, 1500, 1.5)
+            elif k == 'saved': ui.tap(540, 1650, .8)
             elif k == 'editor': ui.tap(172, 384, 1.5)
             elif k in ('strat', 'list'): ui.tap(172, 440, 1.5)
             elif k == 'stage':
-                (r, name, raw), lids = enemy(im, stage)
-                if r < .5: bail(im, '認不出敵將：%s' % raw)
-                if len(lids) > 1: bail(im, '%s 有多組同名敵陣 %s，要看頭像' % (name, lids))
-                lid = lids[0]; o, rows = find_team(d, stage, lid, secs); p, c = rows[0]; deck = [x[0] for x in o.names(c)]
+                if (R.WORK / 'pause').exists(): say('停在第 %d 關的關卡頁（有暫停檔）' % stage); break
+                im.save(ui.OUT + 's%03d.png' % stage, compress_level=1)          # 敵方頭像，之後分辨同名敵陣用
+                lid, seen, why = enemy(im, stage)
+                if lid is None: bail(im, '認不出敵陣：' + why)
+                name = R.ROG[lid].get('name'); rnd = [q for q, c in enumerate(R.ROG[lid].find('Battle')) if c.findall('RandomCard')]
+                if rnd: say('  隨機卡：', '、'.join(R.NAME[seen[q]] for q in rnd)); R.see(lid, seen)      # 只針對這次實際出現的卡
+                try: o, rows = find_team(d, stage, lid, secs)
+                finally: R.see()
+                p, c = rows[0]; deck = [x[0] for x in o.names(c)]
                 say('第%d關 %s(%d) %.1f%% %s' % (stage, name, lid, 100 * p, o.text(c)))
                 if p < FLOOR: bail(im, '勝率只有 %.1f%%，停下判斷要打還是刷新' % (100 * p))
                 set_team(deck, c[1], [tuple(x) for x in d['owned']], stage)

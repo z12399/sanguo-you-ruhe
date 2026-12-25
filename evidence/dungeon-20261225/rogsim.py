@@ -70,19 +70,35 @@ def level_ids(stage):
     return next(v for a, b, v in SECTIONS if a <= max(1, stage - 1) <= b)
 
 
+SEEN = {int(a): b for a, b in json.loads(os.environ.get('ROG_SEEN') or '{}').items()}      # 關卡頁看到的敵方頭像：{敵陣: [8 個卡牌編號]}
+
+
+def slot_ids(lid):
+    """每一格可能出現的卡牌編號。"""
+    return [{int(x.get('id')) for x in (c.findall('RandomCard') or [c])} for c in ROG[lid].find('Battle')]
+
+
+def see(lid=None, ids=None):
+    """指定（或清除）眼前敵陣的實際卡牌；隨機卡格就只模擬看到的那張。子行程由環境變數接手。"""
+    SEEN.clear()
+    if lid is not None: SEEN[lid] = list(ids)
+    os.environ['ROG_SEEN'] = json.dumps(SEEN); enemy_versions.cache_clear(); _enemy.cache_clear()
+
+
 @lru_cache(None)
 def enemy_versions(lid, k=8):
     """回傳 [(cards)]；有隨機卡或隨機銘文的敵陣依 rate 抽 k 個版本（固定種子，所有隊伍共用）。"""
-    node = ROG[lid]
-    rnd = any(c.findall('RandomCard') or c.findall('Inscription') for c in node.find('Battle'))
+    node, seen = ROG[lid], SEEN.get(lid)
+    rnd = any(c.findall('Inscription') or (c.findall('RandomCard') and (not seen or any(x.findall('Inscription') for x in c.findall('RandomCard')))) for c in node.find('Battle'))
     out = []
     for v in range(k if rnd else 1):
         rng = random.Random(lid * 1000 + v)
         cards = []
-        for c in node.find('Battle'):
+        for q, c in enumerate(node.find('Battle')):
             src, ins = c, int(c.get('ins') or 0)
             rc = c.findall('RandomCard')
             if rc:
+                if seen: rc = [x for x in rc if int(x.get('id')) == seen[q]] or rc
                 src = rng.choices(rc, [int(x.get('rate')) for x in rc])[0]
                 ins = int(src.get('ins') or 0)
             opts = src.findall('Inscription')

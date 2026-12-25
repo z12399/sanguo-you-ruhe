@@ -1,0 +1,43 @@
+"""自動選卡：讀候選 → 兩個關段評估（cards.py）→ 最好的幾種兩張組合再對弱勢敵陣補搜（pairs.py）→ 選卡。
+用法：python autopick.py [只算不選＝dry]"""
+import itertools, json, subprocess, sys, time
+import rogsim as R, brain as B
+from cards import pair_value
+
+
+def say(*a): print(time.strftime('%H:%M:%S'), *a, flush=True)
+
+
+def span(stage): return (max(68, stage + 20), max(84, stage + 40)) if stage <= 60 else (stage + 12, stage + 34)
+
+
+def evaluate(opts, stage, n=2, secs=12):
+    """回傳 (選的卡, 單卡排名)。"""
+    T = span(stage); py = [sys.executable, '-X', 'utf8']
+    ps = [subprocess.Popen(py + ['cards.py', str(t), ' '.join(opts), str(secs)], stdout=open(R.WORK / ('cards-%d.txt' % t), 'w', encoding='utf-8')) for t in T]
+    if any(p.wait() for p in ps): raise SystemExit('選卡評估失敗')
+    J = [json.load(open(R.WORK / ('cards-%d.json' % t), encoding='utf-8')) for t in T]
+    late = json.load(open(R.WORK / 'late.json', encoding='utf-8')); pre = lambda pr: 3 * sum(late.get(o, .1) for o in pr)
+    V = {pr: sum(100 * pair_value(rows, pr) for rows in J) / 2 + pre(pr) for pr in itertools.combinations(opts, n)}
+    rk = sorted(V, key=lambda p: -V[p]); base = [100 * pair_value(rows, ()) for rows in J]
+    loss = {o: sum(100 * sum(r['best'] - r['wo'][o] for r in rows) / len(rows) for rows in J) / 2 for o in opts}
+    say('  第 %d／%d 關：都不拿 %.1f／%.1f%%，全拿 %.1f／%.1f%%；少了它掉多少：' % (*T, *base, *(100 * sum(r['best'] for r in rows) / len(rows) for rows in J)), '、'.join('%s %.1f' % (o, loss[o]) for o in sorted(opts, key=lambda o: -loss[o])))
+    f = lambda pr: '／'.join('%.1f' % (100 * pair_value(rows, pr)) for rows in J)
+    say('  初步：', '、'.join('%s %s' % ('+'.join(p), f(p)) for p in rk[:6]))
+    if n == 1 or V[rk[0]] - V[rk[1]] > 3: return list(rk[0]), rk
+    P = rk[:5]; weak = [r['l'] for r in sorted(J[1], key=lambda r: r['best']) if r['best'] < .97][:9]
+    if not weak: return list(rk[0]), rk
+    subprocess.run(py + ['pairs.py', '%d:%s' % (T[1], ','.join(map(str, weak))), ' '.join('+'.join(p) for p in P), str(secs)], check=True, stdout=open(R.WORK / 'pairs.txt', 'w', encoding='utf-8'))
+    q = {(r[2], r[1]): r[3] for r in json.load(open(R.WORK / 'pairs.json', encoding='utf-8'))}
+
+    def final(p):                                        # 後段那一關：每組敵陣取兩次搜尋裡較好的
+        s = sum(max(q.get(('+'.join(p), r['l']), 0), max((x for need, x in r['pool'] if set(need) <= set(p)), default=0)) for r in J[1]) / len(J[1])
+        return 100 * pair_value(J[0], p), 100 * s
+    F = {p: sum(final(p)) / 2 + pre(p) for p in P}; b = max(P, key=lambda p: F[p])
+    say('  補搜：', '、'.join('%s %.1f／%.1f%%' % ('+'.join(p), *final(p)) for p in sorted(P, key=lambda p: -F[p]))); return list(b), rk
+
+
+if __name__ == '__main__':
+    import pickcards as K
+    d = B.load(); stage, ts, im = K.read_offer(d); w, rk = evaluate([t[0] for t in ts], stage, 2 if len(ts) == 8 else 1); say('  選：', '、'.join(w))
+    if len(sys.argv) < 2: K.take(d, stage, ts, w)

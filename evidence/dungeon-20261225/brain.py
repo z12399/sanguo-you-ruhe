@@ -102,8 +102,8 @@ def choose_ins_lib(owned, options, stage, tag='cl', per=8, lineups=4):
         for key in [(None, None)] + keys:
             v = 0
             for T, l in G:
-                b = max(P[((None, None), l, q)] for q in range(len(L[l])))
-                v += wt[l] * max(b, max((P[(key, l, q)] for q in range(len(L[l])) if (key, l, q) in P), default=0))
+                # 換了銘文的卡，舊版陣容就不存在了：含這張卡的隊只能用新版勝率
+                v += wt[l] * max(P[(key, l, q)] if (key, l, q) in P else P[((None, None), l, q)] for q in range(len(L[l])))
             out.append((v / Z, key))
         return out[0][0], sorted(out[1:], key=lambda z: -z[0])
     b, r = score(cand, per, 1)

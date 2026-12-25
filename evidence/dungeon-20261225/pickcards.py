@@ -45,15 +45,18 @@ def pool_names(stage):
     return [R.NAME[i] for i in ids]
 
 
-if __name__ == '__main__':
-    k, im, a = A.look(); d = B.load(); stage = 1 + max(e['stage'] for e in d['log'] if e.get('win'))
+def read_offer(d):
+    """在地圖或選卡視窗：回傳 (關數, 候選格)。"""
+    k, im, a = A.look(); stage = 1 + max(e['stage'] for e in d['log'] if e.get('win'))
     if k == 'map':
         ui.tap(*((795, 1358) if stage % 2 else (278, 1364)), 1.8); k, im, a = A.look()
     if k != 'cards': raise SystemExit('不是選卡視窗：%s %s' % (k, a[:80]))
     im.save(ui.OUT + 'cards_s%d.png' % stage); ts = sure_tiles(im, pool_names(stage))
     print('第 %d 關前候選：' % stage, '、'.join('%s%s' % (t[0], '' if t[1] > .99 else '(%.2f %s)' % (t[1], t[4])) for t in ts), flush=True)
-    if sys.argv[1] == 'read': im.resize((540, 960)).save(ui.OUT + '_v.png'); raise SystemExit
-    want = sys.argv[2:]
+    return stage, ts, im
+
+
+def take(d, stage, ts, want):
     if any(w not in [t[0] for t in ts] for w in want): raise SystemExit('候選裡沒有要的卡')
     for w in want:
         t = next(t for t in ts if t[0] == w); ui.tap(t[2], t[3], 1.5); c = ui.shot()
@@ -65,4 +68,10 @@ if __name__ == '__main__':
     print('結果頁：', [(g[1], round(g[0], 2)) for g in got])
     for w in want: d['owned'].append([w, ''])
     d['log'].append(dict(stage=stage, cards=want, opts=[t[0] for t in ts])); B.save(d)
-    ui.tap(540, 1500, 2.0); print('現在畫面', A.look()[0], '持牌', len(d['owned']))
+    ui.tap(540, 1500, 2.0); print('現在畫面', A.look()[0], '持牌', len(d['owned']), flush=True)
+
+
+if __name__ == '__main__':
+    d = B.load(); stage, ts, im = read_offer(d)
+    if sys.argv[1] == 'read': im.resize((540, 960)).save(ui.OUT + '_v.png'); raise SystemExit
+    take(d, stage, ts, sys.argv[2:])
