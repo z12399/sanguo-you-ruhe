@@ -2,7 +2,7 @@
 推關程式在算的時候（busy 檔）讓它先跑；電量低於 30% 就停，只用推關剩下的電（libd.power）。用法：SG_CORES=little python deepown.py <總秒數上限> <每組秒數> [每組之後休息秒數]（只用省電核心，邊算邊充，可以整天跑）"""
 import collections, json, sys, time
 from concurrent.futures import ThreadPoolExecutor
-import rogsim as R, brain as B, libd, draft, fast
+import rogsim as R, brain as B, libd, draft, fast, cross
 
 
 def idle():
@@ -14,11 +14,12 @@ def idle():
     while (b.exists() and time.time() - b.stat().st_mtime < 420) or not libd.power(30, 34, '-bg'): time.sleep(5)
 
 
-def one(own, l, T, secs, k):
+def one(own, l, T, secs, k, X, ban):
+    """三個起點：現有種子／別組敵陣好隊互試出來的（cross.py）／同樣用互試的隊但不准用目前最好那隊的兵法。"""
     o = fast.Fast(own, T, [l], tag='do%d' % k); o.rng.seed(time.time_ns() + k); pos = {n: i for i, (n, _) in enumerate(own)}
-    s = [(tuple(pos[n] for n in t), sid, 0) for t, sid in draft.own_teams(own, l, 16)] + libd.seeds(o, l, 10); s = [c for c in dict.fromkeys(s) if o.ok(c[0])]
-    s = s if k == 0 else s[1::2][:6] if k == 1 else []                                   # 全部種子／只給一部分／完全從零開始
-    r = o.search(seeds=s, wide=(120, 200, 300)[k], secs=secs, final=500); return [(p, [list(o.owned[i]) for i in c[0]], c[1], o.text(c)) for p, c in r[:5]]
+    s = [(tuple(pos[n] for n in t), sid, 0) for t, sid in draft.own_teams(own, l, 16)] + libd.seeds(o, l, 10) if k == 0 else [(tuple(pos[n] for n in t), sid, 0) for _, t, sid in X if k == 1 or sid != ban]
+    if k == 2 and ban: fast.other(o, ban)
+    r = o.search(seeds=[c for c in dict.fromkeys(s) if o.ok(c[0])], wide=120, secs=secs, final=500); return [(p, [list(o.owned[i]) for i in c[0]], c[1], o.text(c)) for p, c in r[:5]]
 
 
 def hope(p):
@@ -34,7 +35,8 @@ def main(limit, secs, rest):
         idle(); d = B.load(); own = [tuple(x) for x in d['owned']]; wt = draft.weights(libd.stage_now(d))
         if bs is None or sorted(own) != last: bs = dict(draft.bases(own, 'dob')); last = sorted(own); seen = collections.Counter({k: v * .6 for k, v in seen.items()})
         l = max(wt, key=lambda l: wt[l] * hope(bs[l]) / (1 + seen[l]) ** 1.5); seen[l] += 1; T = draft.TL(l); a = bs[l]; json.dump(seen, open(F, 'w', encoding='utf-8'))
-        with ThreadPoolExecutor(3) as ex: V = list(ex.map(lambda k: one(own, l, T, secs, k), range(3)))
+        ban = next((r[1] for r in draft.own_rows(own, l, 1)), None); X = cross.cross(own, T, l, tag='dox', keep=24)
+        with ThreadPoolExecutor(3) as ex: V = list(ex.map(lambda k: one(own, l, T, secs, k, X, ban), range(3)))
         r = sorted((x for v in V for x in v), key=lambda z: -z[0]); bs[l] = max(a, r[0][0] - .01)
         with open(R.WORK / 'draft-9.jsonl', 'a', encoding='utf-8') as f: f.write(json.dumps(dict(l=l, T=T, A=[], teams=[[t, sid, round(p, 3)] for p, t, sid, _ in r[:8]]), ensure_ascii=False) + '\n')
         print(time.strftime('%H:%M:%S'), '%s%d 第%d關 %.0f%% → %.0f%%（各起點 %s）' % (R.ROG[l].get('name'), l, T, 100 * a, 100 * r[0][0], '/'.join('%.0f' % (100 * v[0][0]) for v in V)), r[0][3], flush=True); time.sleep(rest)

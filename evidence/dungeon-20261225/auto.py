@@ -4,7 +4,7 @@
 import json, os, re, sys, time
 import numpy as np
 from PIL import Image
-import ui, brain as B, rogsim as R, opt, libd, deepw, inswide, inslate, faces, decide, fast
+import ui, brain as B, rogsim as R, opt, libd, deepw, inswide, inslate, faces, decide, fast, cross
 import why as reason
 
 SNAME = {1: '雷暴', 2: '援兵', 3: '石肤', 4: '破魔', 5: '鼓舞', 6: '骨刺', 7: '爆破', 8: '复生', 9: '毁灭', 10: '术镜', 11: '净化', 12: '修葺', 13: '禁言', 14: '缴械', 15: '封印', 16: '晕眩'}
@@ -266,9 +266,13 @@ def find_team(d, stage, lid, secs):
     try:
         o = (fast.Fast if stage > 100 else opt.Opt)([tuple(x) for x in d['owned']], stage, [lid], tag='ft'); seeds = list(dict.fromkeys(libd.seeds(o, lid) + lib_seeds(d, o, lid)))
         r = o.search(seeds=seeds, wide=200, secs=secs, final=400) if stage > 100 else o.search(seeds=seeds, iters=12, wide=260, per0=10, secs=secs, final=400, quiet=True)
+        alt = None
         for b in ((40,) if stage < 30 else (45, 110) if stage < 60 else (60, 180) if stage < 101 else (40, 100, 200, 300)):
             if r[0][0] >= (.93 if stage < 30 else .965): break
-            o2, q = (fast if stage > 100 else deepw).deep(o.owned, stage, lid, b, seeds=[c for _, c in r] + seeds)
+            if stage > 100 and alt is None:                       # 別組敵陣的好隊、別的兵法拿來互試，免得一直卡在同一種打法
+                pos = {n: i for i, (n, _) in enumerate(o.owned)}; X = cross.cross([tuple(x) for x in o.owned], stage, lid, keep=24); alt = [(tuple(pos[n] for n in t), s, 0) for _, t, s in X]
+                say('  互試別組好隊：最好 %.0f%%（兵法%d）' % (100 * X[0][0], X[0][2]))
+            o2, q = fast.deep(o.owned, stage, lid, b, seeds=[c for _, c in r] + seeds, alt=alt) if stage > 100 else deepw.deep(o.owned, stage, lid, b, seeds=[c for _, c in r] + seeds)
             say('  加深 %d 秒 %.1f%% → %.1f%%（%s）' % (b, 100 * r[0][0], 100 * q[0][0], o2.info)); up = q[0][0] - r[0][0]; r = q if up > 0 else sorted(r + q, key=lambda x: -x[0])
             if up < .006 and r[0][0] >= FLOOR: break                 # 幾個起點都到頂了，再加深也沒用
             if stage > 100 and r[0][0] < {40: .06, 100: .2}.get(b, 0): break      # 差太多，再搜也到不了該打的勝率，省下電力直接考慮刷新

@@ -75,14 +75,22 @@ class Few(Fast):
     def ok(s, t): return sum(i >= s.m0 for i in t) <= s.maxnew and super().ok(t)
 
 
-def deep(owned, stage, lid, secs, seeds=(), tag='fd', final=1000):
-    """三個起點（全部種子／少數種子／從零）各搜 secs 秒，再把各自的好隊放在一起收尾。回傳 (物件, [(勝率, 候選)…])，格式同 deepw.deep。"""
+def other(o, sid):
+    """這個搜尋物件不准用兵法 sid，逼它走別的打法。"""
+    w = dict(zip(o.sids, o.sw)); o.sids = [x for x in o.sids if x != sid]; o.sw = [w[x] for x in o.sids]
+
+
+def deep(owned, stage, lid, secs, seeds=(), tag='fd', final=1000, alt=()):
+    """三個起點各搜 secs 秒，再把各自的好隊放在一起收尾：現有種子／別組敵陣的好隊（alt，cross.py 互試出來的）／同樣用 alt 但不准用目前最好那隊的兵法。
+    沒給 alt 時照舊（全部種子／少數種子／從零）。回傳 (物件, [(勝率, 候選)…])，格式同 deepw.deep。"""
     from concurrent.futures import ThreadPoolExecutor
-    seeds = [c for c in dict.fromkeys(seeds)]
+    seeds = [c for c in dict.fromkeys(seeds)]; ban = seeds[0][1] if seeds and alt else None
 
     def one(k):
-        o = Fast(owned, stage, [lid], tag='%s%d' % (tag, k)); o.rng.seed(time.time_ns() + k); s = seeds if k == 0 else seeds[1::2][:6] if k == 1 else []
-        r = o.search(seeds=s, wide=(120, 200, 300)[k], secs=secs, final=300); return r, o.fights, o.top(10)
+        o = Fast(owned, stage, [lid], tag='%s%d' % (tag, k)); o.rng.seed(time.time_ns() + k)
+        s = seeds if k == 0 else (list(alt) if alt else seeds[1::2][:6]) if k == 1 else [c for c in alt if c[1] != ban]
+        if k == 2 and ban: other(o, ban)
+        r = o.search(seeds=s, wide=(120, 200, 300)[k] if not alt else 100, secs=secs, final=300); return r, o.fights, o.top(10)
     with ThreadPoolExecutor(3) as ex: V = list(ex.map(one, range(3)))
     o = Fast(owned, stage, [lid], tag=tag); r = o.search(seeds=[c for r, _, t in V for c in [x[1] for x in r[:4]] + t[:6]] + seeds[:4], wide=20, secs=max(8, secs * .25), final=final)
     o.info = '各起點 %s，共 %d 萬場' % ('/'.join('%.0f' % (100 * r[0][0]) for r, _, _ in V), (sum(f for _, f, _ in V) + o.fights) // 10000); return o, r
