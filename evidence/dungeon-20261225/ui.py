@@ -166,6 +166,15 @@ def lineup(img, names):
     return out
 
 
+def show_all(im):
+    """選擇卡牌頁右上的篩選不是「全部」就改回來（使用者自己排陣後會停在別的篩選）。有改回傳 True。"""
+    box = (820, 405, 1000, 478); f = OUT + 'filter_all.png'
+    if not os.path.exists(f): return False
+    a, r = _patch(im, box), _patch(Image.open(f).convert('RGB'), box); x, y = a - a.mean(), r - r.mean()
+    if float((x * y).sum() / (np.sqrt((x * x).sum() * (y * y).sum()) + 1e-6)) > .9: return False
+    tap(910, 440, 1.2); tap(262, 834, 1.3); return True
+
+
 def pick(name, pages=8, wait=1.3):
     """選擇卡牌頁：找到並上場。成功回傳 True。第一輪沒找到（多半是畫面還在動）就捲回最上面再找一次。"""
     for go in range(2):
@@ -173,6 +182,7 @@ def pick(name, pages=8, wait=1.3):
             im = shot()
             if state(im) == 'list': break
             time.sleep(.4)
+        if show_all(im): im = shot()
         for p in range(pages):
             s, x, y = locate(im if p == 0 else shot(), name)
             if s > .85 and y < 1470:
