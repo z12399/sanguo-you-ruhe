@@ -2,14 +2,14 @@
 用法：python cards.py <評估關數> "<候選卡名...>" [每組敵陣秒數] [新卡假設銘文]
 每組敵陣：全部候選都可用時搜一次；進了好隊的候選，再各自「拿掉它」補搜一次；最後全部陣容用同一組種子重打，
 所以沒用到的候選損失剛好是 0，不會混進搜尋運氣。結果存 WORK/cards-<關>.json（含每隊用到哪些候選，可直接算任兩張的組合）。"""
-import collections, json, subprocess, sys, time
+import collections, json, os, subprocess, sys, time
 import rogsim as R, opt, brain as B, libd
 
 
 def part(T, options, secs, ins, p, k):
     d = B.load(); own = [tuple(x) for x in d['owned']]; have = {n for n, _ in own}
     new = [(n, i) for n in options if n not in have for i in dict.fromkeys(['', ins]) if not i or R.IID[i] not in B.C[R.CID[n]]]
-    for l in R.level_ids(T)[p::k]:
+    for l in [l for l in R.level_ids(T) if not os.environ.get('ONLY200') or l < 300][p::k]:      # ONLY200：只看 200 系列
         tag = 'cd%d_%d' % (T, p); o = opt.Opt(own + new, T, [l], tag=tag); nm = lambda o, c: (tuple(o.owned[i] for i in c[0]), c[1])
         pos = {x: q for q, x in enumerate(o.owned)}; seeds = libd.seeds(o, l, 20)
         for e in d['log'][::-1][:40]:

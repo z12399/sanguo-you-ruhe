@@ -4,7 +4,7 @@
 import json, os, sys, time
 import numpy as np
 from PIL import Image
-import ui, brain as B, rogsim as R, opt, libd, deepw, inswide, faces, decide
+import ui, brain as B, rogsim as R, opt, libd, deepw, inswide, inslate, faces, decide
 
 SNAME = {1: '雷暴', 2: '援兵', 3: '石肤', 4: '破魔', 5: '鼓舞', 6: '骨刺', 7: '爆破', 8: '复生', 9: '毁灭', 10: '术镜', 11: '净化', 12: '修葺', 13: '禁言', 14: '缴械', 15: '封印', 16: '晕眩'}
 FLOOR = .9                                # 低於這個模擬勝率才需要算「打還是刷新」
@@ -180,9 +180,9 @@ def do_ins(im, d, stage, secs):
     q = None
     if stage >= 36:                                     # 後段：連沒上場的卡一起考慮
         BUSY.write_text('ins')
-        try: q = inswide.choose(ow, op5, stage)
+        try: q = inslate.choose(ow, op5, stage) if stage >= 107 else inswide.choose(ow, op5, stage)
         finally: BUSY.unlink(missing_ok=True)
-        if q: say('  銘文：第 %d 關%s' % (q[0], inswide.choose.info))
+        if q: say('  銘文：第 %d 關%s' % (q[0], (inslate if stage >= 107 else inswide).choose.info))
     T, r = q or (B.choose_ins_lib(ow, op5, stage) if stage >= 11 else None) or B.choose_ins(ow, op5, stage, secs)
     base = next(p for p, i, n, o in r if i == '-')
     r = [x for x in r if x[1] != '-']; p, i, n, old = r[0]

@@ -1,6 +1,6 @@
 """自動選卡：讀候選 → 兩個關段評估（cards.py）→ 最好的幾種兩張組合再對弱勢敵陣補搜（pairs.py）→ 選卡。
 用法：python autopick.py [只算不選＝dry]"""
-import itertools, json, subprocess, sys, time
+import itertools, json, os, subprocess, sys, time
 import rogsim as R, brain as B
 from cards import pair_value
 
@@ -41,15 +41,14 @@ def evaluate(opts, stage, n=2, secs=12):
     say('  補搜：', '、'.join('%s %.1f／%.1f%%' % ('+'.join(p), *final(p)) for p in sorted(P, key=lambda p: -F[p]))); return list(b), rk
 
 
-def single(opts, stage, secs=14):
-    """第 100 關後 5 選 1：直接搜每張候選在眼前與後段的隊，再用 draft.py 的隊庫模擬之後幾次 5 選 1，選長期平均最高的。"""
+def single(opts, stage, secs=12):
+    """第 100 關後 5 選 1：直接搜每張候選在後段的隊（200 系列看第 185 關、300 系列看第 210 關），再用 draft.py 的隊庫模擬之後的 5 選 1，選長期平均最高的。"""
     import draft
-    T0 = stage + 12; py = [sys.executable, '-X', 'utf8']; ps = [subprocess.Popen(py + ['cards.py', str(t), ' '.join(opts), str(secs)], stdout=open(R.WORK / ('cards-%d.txt' % t), 'w', encoding='utf-8')) for t in sorted({T0, draft.FAR})]
+    py = [sys.executable, '-X', 'utf8']; ps = [subprocess.Popen(py + ['cards.py', str(t), ' '.join(opts), str(secs)], env={**os.environ, **({'ONLY200': '1'} if t < 200 else {})}, stdout=open(R.WORK / ('cards-%d.txt' % t), 'w', encoding='utf-8')) for t in (draft.MID, draft.FAR)]
     if any(p.wait() for p in ps): raise SystemExit('選卡評估失敗')
-    J = {t: json.load(open(R.WORK / ('cards-%d.json' % t), encoding='utf-8')) for t in {T0, draft.FAR}}
-    v, bs, G = draft.value(stage, opts, 500, extra=J[draft.FAR]); near = {o: 100 * (pair_value(J[T0], (o,)) - pair_value(J[T0], ())) for o in opts}
-    S = {o: 100 * v[o][0] + .3 * near[o] for o in opts}; rk = sorted(opts, key=lambda o: -S[o])
-    say('  5 選 1：不拿的話之後平均 %.1f%%；' % (100 * v['（不拿）'][0]), '、'.join('%s %.2f%%（只加它 %.1f%%，第 %d 關 %+.1f）' % (o, 100 * v[o][0], 100 * v[o][1], T0, near[o]) for o in rk))
+    J = [r for t in (draft.MID, draft.FAR) for r in json.load(open(R.WORK / ('cards-%d.json' % t), encoding='utf-8'))]
+    v, bs, G = draft.value(stage, opts, 400, extra=J); rk = sorted(opts, key=lambda o: -v[o][0])
+    say('  5 選 1：不拿的話之後平均 %.2f%%；' % (100 * v['（不拿）'][0]), '、'.join('%s %.2f%%（只加它 %.2f%%）' % (o, 100 * v[o][0], 100 * v[o][1]) for o in rk))
     return rk[:1], rk
 
 
