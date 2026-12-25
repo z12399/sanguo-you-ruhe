@@ -7,8 +7,8 @@ import rogsim as R, libd, brain as B, draft
 
 
 def choose(owned, options, stage, tag='il', nw=16, quiet=True):
-    t0 = time.time(); have = dict(owned); T2, T3 = min(199, max(draft.MID, stage + 14)), max(draft.FAR, stage + 15); wt = {l: w for l, w in draft.weights(stage).items() if w > .05}
-    TL = {l: T2 if l < 300 else T3 for l in wt}; CAP = {l: R.cap(TL[l]) for l in wt}; mean = lambda q: 1 - sum(wt[l] * draft.use(q[l]) for l in q) / sum(wt[l] for l in q); fights = 0      # 1－平均每關消耗次數
+    t0 = time.time(); have = dict(owned); T2, T3 = min(199, max(draft.MID, stage + 14)), draft.FAR; wt = {l: w for l, w in draft.weights(stage).items() if w > .05}
+    TL = {l: T2 if l < 300 else max(draft.TL(l), stage + 15) for l in wt}; CAP = {l: R.cap(TL[l]) for l in wt}; mean = lambda q: 1 - sum(wt[l] * draft.use(q[l]) for l in q) / sum(wt[l] for l in q); fights = 0      # 1－平均每關消耗次數
     enc = {n: R.deck([(n, i)])[0] for n, i in owned}; cost = {n: R.cost([enc[n]]) for n in enc}; dk = lambda t: tuple(enc[n] for n in t)
 
     def run(items, k, seed0):
@@ -28,7 +28,7 @@ def choose(owned, options, stage, tag='il', nw=16, quiet=True):
     for (l, t, s), z in zip(K, run([(dk(t), s, l) for l, t, s in K], 200, 12)): L[l].append((z[0], t, s))
     for l in L: L[l].sort(key=lambda z: -z[0])
     base = {l: L[l][0][0] for l in L}; weak = sorted((l for l in L if .04 <= base[l] <= .975), key=lambda l: -wt[l] * base[l] * (1 - base[l]))[:nw]
-    use = collections.Counter(n for l in L for _, t, _ in L[l][:3] for n in t); cards = [n for n in have if use[n]]
+    use = collections.Counter(); [use.update({n: wt[l] for n in t}) for l in L for _, t, _ in L[l][:3]]; cards = [n for n, _ in use.most_common(26)]                  # 只看好隊常用的卡
 
     def variants(op, n, t, cap):
         """[(裝新銘文的隊, 同位置舊銘文的隊)]"""
@@ -48,20 +48,22 @@ def choose(owned, options, stage, tag='il', nw=16, quiet=True):
         for (k, l, v, s), z in zip(A, run([(v[0], s, l) for k, l, v, s in A], 5, 21)): C[(k, l)][(v, s)] = (z[0] + .02 * z[1], 0)
         top = sorted(top, key=lambda k: -rough(k))[:cut]
     # 3. 複篩與定案：新舊銘文用同一組種子對打
-    ctl = dict(base); found = {}
-    for m, q, n, sd in ((4, 50, 10, 31), (2, 300, 5, 41), (1, 1000, 5, 71)):
+    ctl = dict(base); found = {}; E = {}                                                     # E＝每個（銘文, 卡）在各敵陣目前量到的勝率
+    for m, q, n, sd, slack in ((4, 50, 10, 31, .15), (2, 300, 5, 41, .05), (1, 1000, 5, 71, 0)):
         A = [(k, l, v, s) for k in top for l in weak for (v, s), _ in sorted(C[(k, l)].items(), key=lambda z: -z[1][0])[:m]]
-        x = run([(v[0], s, l) for k, l, v, s in A] + [(v[1], s, l) for k, l, v, s in A], q, sd); D = collections.defaultdict(dict)
+        x = run([(v[0], s, l) for k, l, v, s in A] + [(v[1], s, l) for k, l, v, s in A], q, sd); D = collections.defaultdict(dict); e = {}
         for i, (k, l, v, s) in enumerate(A):
-            a, b = x[i], x[i + len(A)]; D[(k, l)][(v, s)] = (a[0] + (.02 * a[1] if q < 100 else 0), b[0]); found[(l, v[0], s)] = (a[0], k)
+            a, b = x[i], x[i + len(A)]; D[(k, l)][(v, s)] = (a[0] + (.02 * a[1] if q < 100 else 0), b[0]); found[(l, v[0], s)] = (a[0], k); e[(k, l)] = max(e.get((k, l), 0), a[0])
             if q >= 200: ctl[l] = max(ctl[l], b[0]); found[(l, v[1], s)] = (b[0], None)
-        C = D; f = (lambda p: p) if q < 200 else (lambda p: -draft.use(p)); val = {k: sum(wt[l] * f(max(keep(k, l), max((p for p, _ in C[(k, l)].values()), default=0))) for l in weak) for k in top}; top = sorted(top, key=lambda k: -val[k])[:n]
+        E.update(e); f = (lambda p: p) if q < 200 else (lambda p: -draft.use(p)); g = lambda k, l: max((p for p, _ in D[(k, l)].values()), default=0) if q < 200 else E.get((k, l), 0)
+        val = {k: sum(wt[l] * f(max(keep(k, l), g(k, l))) for l in weak) for k in top}; top = sorted(top, key=lambda k: -val[k])[:n]
+        C = collections.defaultdict(dict, {z: v for z, v in D.items() if e.get(z, 0) > ctl[z[1]] - slack})      # 明顯比現在差的敵陣不再細算，沿用這次的數字
     # 4. 其他敵陣：隊裡有這張卡時，換掉舊銘文會不會變差
     st = [l for l in L if l not in weak]; A = [(k, l, v, s) for k in top for l in st for _, t, s in L[l][:3] if k[1] in t for v in variants(*k, t, CAP[l])[:2]]; D = collections.defaultdict(float)
     for (k, l, v, s), z in zip(A, run([(v[0], s, l) for k, l, v, s in A], 200, 12)): D[(k, l)] = max(D[(k, l)], z[0])
     rows = []; b = mean({**base, **ctl})
     for k in top:
-        w = {l: max(ctl[l] if not any(k[1] in t for _, t, _ in L[l][:1]) else keep(k, l), max((p for p, _ in C[(k, l)].values()), default=0)) for l in weak}
+        w = {l: max(ctl[l] if not any(k[1] in t for _, t, _ in L[l][:1]) else keep(k, l), E.get((k, l), 0)) for l in weak}
         w.update({l: base[l] if k[1] not in L[l][0][1] else max(keep(k, l), D[(k, l)]) for l in st}); rows.append((mean(w), k[0], k[1], have[k[1]], w))
     # 5. 五個都沒有明顯幫助（進步在誤差內）時，丟給沒在用的卡，不蓋掉主力的銘文；優先給還沒有銘文、而且這個銘文在好隊裡常配給它的卡
     try: ins = json.load(open(R.WORK / 'fp125ins.json', encoding='utf-8'))

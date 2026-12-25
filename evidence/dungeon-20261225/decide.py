@@ -13,7 +13,7 @@ def nowfar():
     except Exception: c = {}
     if c.get('key') != key or time.time() - c.get('t', 0) > 3600:
         P = {}
-        for T in (150, 185, 210, 235):
+        for T in (185, 210, 245, 280, 312):
             for l, p in draft.bases(own, 'dc', {l: T for l in R.level_ids(T)}, 6, 200).items(): P.setdefault(str(l), {})[str(T)] = p
         c = dict(key=key, t=time.time(), st=libd.stage_now(B.load()), p=P); json.dump(c, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
     return {int(l): {int(T): p for T, p in v.items()} for l, v in c['p'].items()}, c['st']
@@ -40,7 +40,7 @@ def dist(stage, gain=0.01):
     return tuple((1 / len(ids), round(P[l], 2)) for l in ids)
 
 
-def build(start, drift=0.0, end=340, RM=10, FM=10):
+def build(start, drift=0.0, end=400, RM=10, FM=10):
     """由後往前算。V[s][Re][F]＝剛到第 s 關（還沒看到敵陣）期望再過幾關。"""
     V = {end + 1: [[0.0] * (FM + 1) for _ in range(RM + 1)]}; D = {}
     for s in range(end, start - 1, -1):

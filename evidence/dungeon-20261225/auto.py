@@ -217,6 +217,7 @@ def equip(d, stage, i, n, opts):
     """選卡清單（已鎖定銘文 i）裡把它裝給卡 n。"""
     old = dict((x, y) for x, y in d['owned'])[n]
     m = 4 + len(d['owned']) // 8                          # 一次捲兩排（8 張）
+    if ui.show_all(ui.shot()): say('  卡片清單改回顯示全部')
     for q in range(2 * m):                              # 先往下找，再回頭往上找一輪
         a = ui.shot(); s, x, y = ui.locate(a, n)
         if s > .85 and 600 < y < 1480: break

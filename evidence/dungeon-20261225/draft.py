@@ -1,14 +1,14 @@
 """後段（第 100 關後 5 選 1）的選卡規劃。
-run：對後段難隊（200 系列看第 185 關、300 系列看第 225 關）找「現有持牌＋最多 3 張後段卡（新卡不算銘文）」的好隊，存成隊庫 draft-<片>.jsonl。
+run：對後段難隊（200 系列看第 185 關、300～328 看第 270 關、第 300 關後才出現的 329～338 看第 312 關）找「現有持牌＋最多 3 張後段卡（新卡不算銘文）」的好隊，存成隊庫 draft-<片>.jsonl。
 value：用隊庫模擬之後的 5 選 1，算這一次先拿哪張，之後整段的平均勝率最高。
 用法：python draft.py run <片> <秒數上限> [每組秒數] | value <現在關數> [候選 候選 …]"""
 import collections, glob, json, os, random, sys, time
 import numpy as np
 import rogsim as R, opt, brain as B, libd
-FAR, MID, MAXNEW, WAIT = 225, 185, 3, False                # WAIT＝True：推關程式在算的時候也照跑
+FAR, LAST, MID, MAXNEW, WAIT = 270, 312, 185, 3, False                # WAIT＝True：推關程式在算的時候也照跑
 
 
-def TL(l): return MID if l < 300 else FAR
+def TL(l): return MID if l < 300 else FAR if l < 329 else LAST
 
 
 def use(p):
@@ -17,18 +17,18 @@ def use(p):
     return min((1 - p) / max(p, 1e-3), 1.2) + .02 * (1 - p)
 
 
-END = 260                                                  # 規劃看到第幾關
+END = 330                                                  # 規劃看到第幾關
 
 
 def segs(stage):
-    """從現在到第 END 關：(第 199 關前還有幾關×難度折扣, 第 200 關後還有幾關)。第 170 關前敵人比評估關數弱，打六折。"""
-    a = sum(.6 if s < 170 else .9 for s in range(stage, 200)); return a, max(8, END + 1 - max(stage, 200))
+    """從現在到第 END 關：(第 199 關前還有幾關×難度折扣, 第 200～299 關還有幾關, 第 300 關後還有幾關)。第 170 關前敵人比評估關數弱，打六折。"""
+    return sum(.6 if s < 170 else .9 for s in range(stage, 200)), max(0, 300 - max(stage, 200)), max(8, END + 1 - max(stage, 300))
 
 
 def weights(stage):
     """到第 END 關前每組敵陣大約還會遇到幾次。"""
-    a, b = segs(stage); a /= 25; b /= 29
-    return {l: (a if l < 311 else 0) + (b if l >= 300 else 0) for l in list(range(200, 214)) + list(range(300, 329))}
+    a, b, c = segs(stage); a /= 25; b /= 29; c /= 39
+    return {l: (a if l < 311 else 0) + (b if 300 <= l < 329 else 0) + (c if l >= 300 else 0) for l in list(range(200, 214)) + list(range(300, 339))}
 
 
 LATE = json.load(open(R.WORK / 'late.json', encoding='utf-8'))
@@ -136,13 +136,14 @@ def run(part, limit, secs):
         bat = libd.battery() or 0; time.sleep(3 if bat > 50 else 8 if bat > 40 else 30 if bat > 32 else 120)
 
 
-def migrate(src=210, n=120, name='mig2'):
+def migrate(src=225, n=120, name='mig3', most=90):
     """改了評估關數以後，把舊關數的隊庫（每組敵陣、每種新卡組合的最好一隊）拿到現在的評估關數重打，存成 draft-<name>.jsonl。"""
     own = [tuple(x) for x in B.load()['owned']]; ins = dict(own); K = {}
     for l, g in lib(own, src).items():
         if TL(l) == src: continue
-        for u, (p, t, sid) in g.items():
-            if p < .15: continue
+        b = max((q[0] for u, q in g.items() if not u), default=0)
+        for u, (p, t, sid) in sorted(g.items(), key=lambda z: -z[1][0])[:most]:
+            if p < max(.15, b - .04) and u: continue
             t = [(a, ins.get(a, b)) for a, b in t]
             while R.cost(R.deck(t)) > R.cap(TL(l)): t.pop()
             K[(l, tuple(t), sid)] = 1
@@ -155,32 +156,32 @@ def migrate(src=210, n=120, name='mig2'):
 
 def value(stage, opts, sims=400, extra=()):
     """每個候選：從現在到第 END 關預期用掉幾次重置＋刷新（越少越好）。之後的 5 選 1 用隊庫模擬，每次挑讓後面消耗最少的。
-    extra：這次候選直接搜到的結果 [{l, pool: [[要的新卡], 勝率]}]。回傳 ({候選: (總消耗, 只加它的話 200 關前每關消耗, 200 關後每關消耗)}, 現有勝率, 隊庫)。"""
+    extra：這次候選直接搜到的結果 [{l, pool: [[要的新卡], 勝率]}]。回傳 ({候選: (總消耗, 只加它的話 200 關前、200～299 關、300 關後的每關消耗)}, 現有勝率, 隊庫)。"""
     more = {r['l']: [(frozenset(need), p) for need, p in r['pool']] for r in extra}
     own = [tuple(x) for x in B.load()['owned']]; have = {n for n, _ in own}; P = pool(have); ix = {n: i for i, n in enumerate(P)}; G = lib(own); ids = list(weights(150)); M = {}; bs = bases(own, 'drv')
     for l in ids:
         L = [(u, p) for u, (p, _, _) in G.get(l, {}).items()] + more.get(l, []); b = max([bs[l]] + [p for u, p in L if not u])
         it = [(sum(1 << ix[n] for n in u), p) for u, p in L if u and all(n in ix for n in u) and p > b]; it.sort(key=lambda z: -z[1])
         M[l] = (use(b), [m for m, _ in it], [use(p) for _, p in it])
-    memo = {}; early = [l for l in ids if l < 311]; late = [l for l in ids if l >= 300]
+    memo = {}; grp = [[l for l in ids if l < 311], [l for l in ids if 300 <= l < 329], [l for l in ids if l >= 300]]; dot = lambda x, w: sum(a * b for a, b in zip(x, w))
 
-    def V(S):                                                   # (第 199 關前, 第 200 關後) 平均每關消耗
+    def V(S):                                                   # (第 199 關前, 第 200～299 關, 第 300 關後) 平均每關消耗
         if S not in memo:
             c = {}
             for l in ids: b, ms, us = M[l]; c[l] = next((u for m, u in zip(ms, us) if m & ~S == 0), b)
-            memo[S] = (sum(c[l] for l in early) / len(early), sum(c[l] for l in late) / len(late))
+            memo[S] = tuple(sum(c[l] for l in g) / len(g) for g in grp)
         return memo[S]
-    s0 = (stage // 5) * 5 + 1; picks = list(range(s0 + 5, END, 5)); W = [segs(s) for s in [s0] + picks] + [(0, 0)]
+    s0 = (stage // 5) * 5 + 1; picks = list(range(s0 + 5, END, 5)); W = [segs(s) for s in [s0] + picks] + [(0, 0, 0)]
     lv = [LATE.get(n, 0) for n in P]; rng = random.Random(5); D = [[rng.sample(range(len(P)), 5) for _ in picks] for _ in range(sims)]; out = {}
     for c in [None] + list(opts):
         tot = 0.
         for d in D:
             S = (1 << ix[c]) if c else 0
             for i in range(len(picks) + 1):
-                A, Z = V(S); (a0, z0), (a1, z1) = W[i], W[i + 1]; tot += A * (a0 - a1) + Z * ((z0 - z1) if i < len(picks) else 5)
+                tot += dot(V(S), [p - q for p, q in zip(W[i], W[i + 1])])
                 if i < len(picks):
                     cand = [q for q in d[i] if not S >> q & 1]
-                    if cand: S |= 1 << min(cand, key=lambda q: (lambda v: v[0] * a1 + v[1] * z1)(V(S | 1 << q)) - .5 * lv[q])
+                    if cand: S |= 1 << min(cand, key=lambda q: dot(V(S | 1 << q), W[i + 1]) - .5 * lv[q])
         out[c or '（不拿）'] = (tot / sims, *V((1 << ix[c]) if c else 0))
     return out, {l: max([bs[l]] + [p for u, p in [(u, q[0]) for u, q in G.get(l, {}).items()] + more.get(l, []) if not u]) for l in ids}, G
 
@@ -191,5 +192,5 @@ if __name__ == '__main__':
     else:
         st = int(sys.argv[2]); own = B.load()['owned']; opts = sys.argv[3:] or sorted(pool({n for n, _ in own}), key=lambda n: -LATE.get(n, 0))[:30]; t0 = time.time(); r, b, G = value(st, opts, 400 if len(sys.argv) > 3 else 120)
         print('隊庫 %s；現有 %s' % (' '.join('%d:%d' % (l, len(G[l])) for l in sorted(G)), ' '.join('%s%d %.0f' % (R.ROG[l].get('name'), l, 100 * p) for l, p in sorted(b.items(), key=lambda z: z[1])[:10])))
-        for c, (t, x, y) in sorted(r.items(), key=lambda z: z[1][0]): print('  %s 到第 %d 關預期用 %.1f 次｜只加它：200 關前每關 %.3f、200 關後 %.3f' % (c, END, t, x, y))
+        for c, (t, x, y, z) in sorted(r.items(), key=lambda z: z[1][0]): print('  %s 到第 %d 關預期用 %.1f 次｜只加它：每關 200 前 %.3f、200～299 %.3f、300 後 %.3f' % (c, END, t, x, y, z))
         print('%.0f 秒' % (time.time() - t0))
