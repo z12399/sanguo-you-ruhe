@@ -1,10 +1,11 @@
 """探地牢自動推關。用法：python auto.py <最多打幾關> <停在第幾關前> [找陣容秒數]
 只按：挑戰、佈陣、保存、自動、跳過、銘文確定、選卡確定、關閉獎勵視窗、免費的刷新與重置（各 10 次，視窗提到元寶或金券就取消並停下）。
 絕不按「重玩」、元寶或金券按鈕；不認得的畫面一律停下。"""
-import json, os, sys, time
+import json, os, re, sys, time
 import numpy as np
 from PIL import Image
-import ui, brain as B, rogsim as R, opt, libd, deepw, inswide, inslate, faces, decide, fast, why
+import ui, brain as B, rogsim as R, opt, libd, deepw, inswide, inslate, faces, decide, fast
+import why as reason
 
 SNAME = {1: '雷暴', 2: '援兵', 3: '石肤', 4: '破魔', 5: '鼓舞', 6: '骨刺', 7: '爆破', 8: '复生', 9: '毁灭', 10: '术镜', 11: '净化', 12: '修葺', 13: '禁言', 14: '缴械', 15: '封印', 16: '晕眩'}
 FLOOR = .9                                # 低於這個模擬勝率才需要算「打還是刷新」
@@ -118,6 +119,20 @@ def set_strategy(sid):
 
 
 # ---- 佈陣 ----
+def chk_level(im, stage, used):
+    """佈陣頁的「已用／上限」：上限跟著我方等級走，和算出來的不符代表等級沒照規則升（例如停在 76 級），要停下來重新模擬。"""
+    want, bad, m = R.cap(stage), [], None
+    for _ in range(4):
+        t = ''.join(z[0] for z in ui.ocr(im.crop((690, 1395, 960, 1465)))).replace(' ', ''); m = re.search(r'(\d{1,3})/(\d{3})$', t)
+        if m and int(m.group(2)) == want: break
+        if m: bad.append(m.group(2))
+        if len(bad) >= 2 and bad[-1] == bad[-2]: bail(im, '等級不符：第 %d 關應是 Lv%d、統率上限 %d，畫面是 %s' % (stage, R.my_level(stage), want, bad[-1]))
+        time.sleep(1); im = ui.shot()
+    else: say('  統率上限讀不到，這關沒核對到等級：%s' % t); return
+    if int(m.group(1)) != used: say('  統率用量畫面 %s、算的是 %d' % (m.group(1), used))
+    if stage % 5 == 1: say('  等級核對：第 %d 關 Lv%d，畫面統率上限 %d，相符' % (stage, R.my_level(stage), want))
+
+
 def set_team(want, sid, own, stage):
     """在關卡頁：把陣容改成 want（卡名依上場順序）與兵法 sid，保存後回到關卡頁。"""
     ui.tap(302, 1440, 1.0); k, im, a = wait({'editor'})
@@ -148,6 +163,7 @@ def set_team(want, sid, own, stage):
     if label(im) != SNAME[sid]: set_strategy(sid); chg = True
     im = ui.shot(); cur = [n for n in ui.lineup(im, names) if n]
     if cur != list(want) or label(im) != SNAME[sid]: bail(im, '佈陣核對不符 %s' % cur)
+    chk_level(im, stage, sum(cost[n] for n in want))
     if chg:
         ui.tap(810, 1527, 1.0); k, im, a = wait({'saved'}, 6)
         if k != 'saved': bail(im, '保存沒有成功訊息')
@@ -378,9 +394,9 @@ def main(maxn, stop, secs):
                     if f is not None and f < 14: refuel(3); d['fuel'] = dict(v=f + 60, n=len(d['log'])); B.save(d); continue
                     if f is not None: d['fuel'] = dict(v=f, n=len(d['log'])); B.save(d)
                 if stage > 100 and not libd.power():        # 模擬用的手機電量太低就停下來充電，免得它自己降速或關機
-                    say('  手機電量 %d%%，先停下來充電' % libd.battery())
+                    say('  手機電量 %s%%，先停下來充電' % libd.battery())
                     while not libd.power(): time.sleep(60)
-                    say('  手機電量 %d%%，繼續' % libd.battery()); continue
+                    say('  手機電量 %s%%，繼續' % libd.battery()); continue
                 g = maxstage(im, stage - 1)
                 if g is not None and g != stage - 1: bail(im, '最大關數讀到 %s，與紀錄的第 %d 關不符' % (g, stage))
                 ui.tap(*((795, 1358) if stage % 2 else (278, 1364)), 1.3)
@@ -414,7 +430,7 @@ def main(maxn, stop, secs):
                         if k != 'map': bail(im, '回不到地圖')
                         d.setdefault('skipped', []).append(dict(stage=stage, lid=lid, p=round(p, 3))); spend('刷新', d, stage); continue
                 note = ''
-                try: note = why.text(o.names(c), c[1], stage, lid) if stage > 100 else ''
+                try: note = reason.text(o.names(c), c[1], stage, lid) if stage > 100 else ''
                 except (SystemExit, Exception) as e: say('  理由算不出來', e)
                 if note: say('  理由：', note)
                 set_team(deck, c[1], [tuple(x) for x in d['owned']], stage)

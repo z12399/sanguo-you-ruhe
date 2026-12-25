@@ -52,7 +52,9 @@ def wall_index(i):
     return _EXPROW[i][1] if i <= 89 and i in _EXPROW else 87000 + 3000 * (i - 89)
 
 
-def my_level(stage): return min(90, 50 + (stage - 1) // 5)
+RED = WORK / 'charging-hard'
+LVCAP = int((WORK / 'lvcap').read_text()) if (WORK / 'lvcap').exists() else 90      # 遊戲程式裡的上限是 90；實機若發現停在別的等級，把數字寫進 WORK/lvcap 就會整套改用
+def my_level(stage): return min(LVCAP, 50 + (stage - 1) // 5)
 def my_wall(stage): return wall_index(my_level(stage))
 def cap(stage): return _EXPROW[min(my_level(stage), max(_EXPROW))][0]
 def enemy_wall(stage): return wall_index(stage + 38)
@@ -167,7 +169,7 @@ def _call(tag, data, jobs_n):
     z = base64.b64encode(gzip.compress(data, 1))                          # Windows 的 adb 標準輸入遇到 0x1A 會斷，所以轉成 base64
     with _LK: q = _SH.setdefault(tag, [None, threading.Lock(), 0])
     with q[1]:
-        for go in range(3):
+        for go in range(8):
             try:
                 if q[0] is None or q[0].poll() is not None:
                     q[0] = subprocess.Popen([*ADB, 'shell', '-T', 'sh'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=dict(os.environ, MSYS_NO_PATHCONV='1'), bufsize=0)
@@ -190,8 +192,8 @@ def _call(tag, data, jobs_n):
             except (OSError, ValueError) as x:
                 if q[0] is not None: q[0].kill()
                 q[0] = None
-                if go == 2: raise SystemExit('手機連線失敗：%s' % x)
-                time.sleep(2)
+                if go == 7: raise SystemExit('手機連線失敗：%s' % x)
+                time.sleep((2, 5, 10, 20, 40, 60, 60)[go])
 
 
 def run(jobs, n, seed0=1, tag='b', jobs_n=8, quiet=True):
@@ -205,8 +207,13 @@ def run(jobs, n, seed0=1, tag='b', jobs_n=8, quiet=True):
             m = n // k + (1 if v < n % k else 0)
             lines.append(template(len(own), d, sid, gate, stage, lid, v, seed0 * 1000003 + lid * 1009 + v * 101, m))
             own.append(j)
-    t = time.time(); r, out = _call(tag, ('\n'.join(lines) + '\n').encode('utf-8'), jobs_n)
-    if 'rc=0' not in r: raise SystemExit('手機端失敗：' + r[-1500:])
+    t = time.time()
+    for go in range(4):                                   # 看門狗（guard.py）亮紅燈時先等；算到一半被它停掉的那批，解除後重跑
+        while RED.exists(): time.sleep(10)
+        r, out = _call(tag, ('\n'.join(lines) + '\n').encode('utf-8'), jobs_n)
+        if 'rc=0' in r: break
+        time.sleep(3)
+        if go == 3 or not RED.exists(): raise SystemExit('手機端失敗：' + r[-1500:])
     if not quiet: print(r.split('\n')[1], '全程 %.1f 秒' % (time.time() - t), flush=True)
     res = [dict(win=0, n=0, round=0., wall_down=0., wall_up=0., left_down=0., left_up=0., over=0, bits='') for _ in jobs]
     seen = 0

@@ -133,7 +133,7 @@ def run(part, limit, secs):
         if not rows: time.sleep(5); continue
         f.write(json.dumps(dict(l=l, T=T, A=A, teams=rows), ensure_ascii=False) + '\n'); f.flush(); z = max(rows, key=lambda z: z[2]); have = {n for n, _ in own}; z0 = max([r[2] for r in rows if all(n in have for n, _ in r[0])] + [bs[l]])
         print(time.strftime('%H:%M:%S'), l, R.ROG[l].get('name'), '現有 %.0f%%' % (100 * z0), '最好 %.0f%%' % (100 * z[2]), '＋'.join(n for n, _ in z[0] if n not in have) or '（只用現有）', flush=True)
-        bat = libd.battery(); time.sleep(3 if bat > 50 else 8 if bat > 40 else 30 if bat > 32 else 120)
+        bat = libd.battery() or 0; time.sleep(3 if bat > 50 else 8 if bat > 40 else 30 if bat > 32 else 120)
 
 
 def migrate(src=210, n=120, name='mig2'):

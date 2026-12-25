@@ -44,15 +44,19 @@ def store(o, lid, cands, T, part=0, n=240, keep=24, same=3):
     return f(out[0], 62), out[0]
 
 
-def battery():
-    """手機電量百分比；讀不到當 100。USB 供電跟不上滿載，電量低就讓背景計算休息。"""
-    try: return int(next(x for x in subprocess.run([*R.ADB, 'shell', 'dumpsys', 'battery'], capture_output=True, text=True, timeout=20).stdout.splitlines() if ' level:' in x).split(':')[1])
-    except Exception: return 100
+def battery(tries=3):
+    """手機電量百分比；連讀幾次都讀不到就回傳 None。不能當成滿電，免得把手機用到關機。"""
+    for _ in range(tries):
+        try: return int(next(x for x in subprocess.run([*R.ADB, 'shell', 'dumpsys', 'battery'], capture_output=True, text=True, timeout=20).stdout.splitlines() if ' level:' in x).split(':')[1])
+        except Exception: time.sleep(2)
+    return None
 
 
-def power(lo=20, hi=27):
-    """模擬手機能不能繼續算：低於 lo% 就停下充電，充到 hi% 才恢復。推關和背景搜尋共用同一個狀態檔，避免一邊充一邊被另一邊用掉。"""
-    f = R.WORK / 'charging'; b = battery()
+def power(lo=22, hi=28, who=''):
+    """模擬手機能不能繼續算：低於 lo% 就停下充電，充到 hi% 才恢復；讀不到電量也當作不能算。
+    推關用預設值；背景搜尋用較高的門檻（who='-bg'，30／34），只用多出來的電，推關才不會一直被卡住。另有獨立的看門狗 guard.py 做最後保險。"""
+    f = R.WORK / ('charging' + who); b = battery()
+    if b is None: return False
     if f.exists():
         if b < hi: return False
         f.unlink(missing_ok=True); return True
@@ -67,7 +71,7 @@ if __name__ == '__main__':
         f = R.WORK / 'busy'
         while f.exists() and time.time() - f.stat().st_mtime < 420: time.sleep(1)
         lv = battery()
-        if lv < 30: time.sleep(120); continue
+        if (lv or 0) < 30: time.sleep(120); continue
         w0 = time.time(); d = B.load(); st = stage_now(d); T = st + (2 if st < 55 else 8); key = json.dumps(d['owned'])
         ids = R.level_ids(T)[part::parts]; H = hard(st)
         if H: ids = ids + [l for l in R.level_ids(H)[part::parts] if l not in ids]      # 同時準備下一段

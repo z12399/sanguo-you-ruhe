@@ -1,5 +1,5 @@
 """背景深搜：只用現有持牌，對後段最耗次數的敵陣（draft.use × 還會遇到幾次）從 3 個起點各搜一段時間，好隊存進規劃隊庫。
-推關程式在算的時候（busy 檔）讓它先跑；電量太低就和推關程式一起停下充電（libd.power）。用法：python deepown.py <總秒數上限> <每組秒數> [每組之後休息秒數]"""
+推關程式在算的時候（busy 檔）讓它先跑；電量低於 30% 就停，只用推關剩下的電（libd.power）。用法：python deepown.py <總秒數上限> <每組秒數> [每組之後休息秒數]"""
 import collections, json, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import rogsim as R, brain as B, libd, draft, fast
@@ -7,7 +7,7 @@ import rogsim as R, brain as B, libd, draft, fast
 
 def idle():
     b = R.WORK / 'busy'
-    while (b.exists() and time.time() - b.stat().st_mtime < 420) or not libd.power(): time.sleep(5)
+    while (b.exists() and time.time() - b.stat().st_mtime < 420) or not libd.power(30, 34, '-bg'): time.sleep(5)
 
 
 def one(own, l, T, secs, k):
@@ -18,11 +18,13 @@ def one(own, l, T, secs, k):
 
 
 def main(limit, secs, rest):
-    t0 = time.time(); seen = collections.Counter(); last = None; bs = None
+    t0 = time.time(); last = None; bs = None; F = R.WORK / 'deepown-seen.json'                 # 每組搜過幾次，重開程式也記得
+    try: seen = collections.Counter({int(k): v for k, v in json.load(open(F, encoding='utf-8')).items()})
+    except Exception: seen = collections.Counter()
     while time.time() - t0 < limit:
         idle(); d = B.load(); own = [tuple(x) for x in d['owned']]; wt = draft.weights(libd.stage_now(d))
         if bs is None or sorted(own) != last: bs = dict(draft.bases(own, 'dob')); last = sorted(own); seen = collections.Counter({k: v * .6 for k, v in seen.items()})
-        l = max(wt, key=lambda l: wt[l] * draft.use(bs[l]) / (1 + seen[l]) ** 1.5); seen[l] += 1; T = draft.TL(l); a = bs[l]
+        l = max(wt, key=lambda l: wt[l] * draft.use(bs[l]) / (1 + seen[l]) ** 1.5); seen[l] += 1; T = draft.TL(l); a = bs[l]; json.dump(seen, open(F, 'w', encoding='utf-8'))
         with ThreadPoolExecutor(3) as ex: V = list(ex.map(lambda k: one(own, l, T, secs, k), range(3)))
         r = sorted((x for v in V for x in v), key=lambda z: -z[0]); bs[l] = max(a, r[0][0] - .01)
         with open(R.WORK / 'draft-9.jsonl', 'a', encoding='utf-8') as f: f.write(json.dumps(dict(l=l, T=T, A=[], teams=[[t, sid, round(p, 3)] for p, t, sid, _ in r[:8]]), ensure_ascii=False) + '\n')
