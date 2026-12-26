@@ -181,6 +181,13 @@ class Plan:
             s.dk = key
         return s.dep
 
+    def price(s, n, i, l0, q=(8, 80)):
+        """卡 n 改裝銘文 i，除了 l0 以外的敵陣一共會多用幾次：拿計畫裡各組的隊真的打一遍。deps 算的是「整個拿掉」，常常高估一倍（2026-12-26：卑彌呼的假死5 拿掉要 3.5 次，改裝幻化! 只要 1.45 次）。"""
+        k = (n, i); P = s.__dict__.setdefault('px', {})
+        if P.get('dk') != s.dk: P.clear(); P['dk'] = s.dk
+        if k not in P: o = s.cur(q[1]); r = s.rate({**s.a, n: i}, touched={n}, q=q); P[k] = {l: s.wt[l] * (draft.use(shrink(r[l][0], o[l][0], q[1])) - draft.use(o[l][0])) for l in r if l in o}
+        return max(0., sum(v for l, v in P[k].items() if l % H != l0 % H)) + LI
+
     def freed(s):
         """freeclimb.py 已經找到五成以上解法的敵陣：就算現在 0%，也有好起點可以爬。"""
         try: return {x[0] for x in map(json.loads, open(R.WORK / 'free.jsonl', encoding='utf-8')) if x[1] >= .5}
@@ -265,18 +272,21 @@ def soft(s, l, k=0, say=None, starts=None, lams=(1.,)):
     lams＝扣分的倍率，由小到大一段一段加重（2026-12-26 19:50）：放開找到的 98% 隊一開始就全額扣分的話，前幾步只顧著把銘文換掉，會直接掉到 0% 爬不回來。每段的結果都回傳。回傳 [(勝率, 隊, 兵法, {卡: 銘文})]。"""
     import itertools, polish
     dep = s.deps(); w = s.wt[l] if l >= H else s.full(l); alt = s.p[l + H][0][0] if l < H and s.p.get(l + H) else 0; e0 = l % H; ops = {n: [op for op in dict.fromkeys(target.OPS + [s.a[n], s.now.get(n, '')]) if not op or R.IID[op] not in B.C[R.CID[n]]] for n in s.a}; hurt = {n: sum(x for q, x in v.items() if q % H != l % H) for n, v in dep.items()}; pool = {n: i for n, i in s.a.items() if l < H or n in s.now}; used = {n for x in s.cur().values() for n in x[1]}; sd = int(time.time()) % 90000
-    pen = lambda t: sum((hurt.get(n, 0) + LI if i != s.a[n] else 0) + (LC if n not in s.now and n not in used else 0) for n, i in t); isnew = lambda t: l < H and any(n not in s.now for n, _ in t); val = lambda p, t: -w * ((1 - s.q) * draft.use(p) + s.q * draft.use(alt if isnew(t) else max(alt, p)) if l < H else draft.use(p)) - pen(t); cost = lambda t: sum(R.cost([polish.enc(y)]) for y in t)
+    ex = {}; pen = lambda t: sum((ex.get((n, i), .6 * hurt.get(n, 0) + LI) if i != s.a[n] else 0) + (LC if n not in s.now and n not in used else 0) for n, i in t); isnew = lambda t: l < H and any(n not in s.now for n, _ in t); val = lambda p, t: -w * ((1 - s.q) * draft.use(p) + s.q * draft.use(alt if isnew(t) else max(alt, p)) if l < H else draft.use(p)) - pen(t); cost = lambda t: sum(R.cost([polish.enc(y)]) for y in t)
     S = starts or [(tuple((n, s.a[n]) for n in x[1]), x[2]) for x in s.p[l][:3]]
     try: S += [] if starts else [(tuple((n, i) for n, i in x[2]), x[3]) for x in map(json.loads, open(R.WORK / 'free.jsonl', encoding='utf-8')) if x[0] == e0 and all(n in pool for n, _ in x[2])]
     except OSError: pass
     S = [x for x in dict.fromkeys(S) if cost(x[0]) <= s.cap]; z = polish.rate(S, e0, 300, sd); o = sorted(zip(S, z), key=lambda y: -val(y[1][0], y[0][0])); mine = [y for y in o if all(i == s.a[n] for n, i in y[0][0])]; free = [y for y in o if y not in mine]; use = free if free and (k % 2 or not mine or mine[0][1][0] < .1) else mine; (t, sid), (p0, _) = o[min(k, len(o) - 1)] if starts else use[(k // 2) % min(len(use), 4)]; step = 0;      # 計畫的隊和放開找到的隊輪流當起點；計畫的隊不到一成就直接從放開的開始
-    base = val(s.p[l][0][0], [(n, s.a[n]) for n in s.p[l][0][1]])
+    base = val(s.p[l][0][0], [(n, s.a[n]) for n in s.p[l][0][1]]); ex.update({(n, i): s.price(n, i, l) for n, i in t if i != s.a[n] and hurt.get(n, 0) > .1})
     out = []
     for lam in lams:
       stop = step + 14; vl = lambda p, t: val(p, t) + (1 - lam) * pen(t)
       while (p0 < .985 or pen(t) > .05) and step < stop:        # 勝率夠了也要繼續把搶到別組的銘文換掉（2026-12-26 18:35 以前到 98.5% 就停，張寧隊的 99% 解法永遠帶著 9.5 次的代價）
           idle(); g = w * max(.6, (draft.use(p0) - draft.use(min(.985, p0 + .12))) / .12); e = lambda y, z, c: z[0] + c * z[1] - lam * pen(y[0]) / g; N = {q: v for q, v in polish.near(t, sid, pool, ops).items() if cost(q[0]) <= s.cap}; X = list(N); sd += 7
-          X = [x for x, _ in sorted(zip(X, polish.rate(X, e0, 12, sd)), key=lambda y: -e(y[0], y[1], .02))[:100]]; o = sorted(zip(X, polish.rate(X, e0, 120, sd + 1)), key=lambda y: -e(y[0], y[1], .005)); X = [x for x, _ in o[:14]]
+          X = [x for x, _ in sorted(zip(X, polish.rate(X, e0, 12, sd)), key=lambda y: -e(y[0], y[1], .02))[:100]]; o = sorted(zip(X, polish.rate(X, e0, 120, sd + 1)), key=lambda y: -e(y[0], y[1], .005))
+          new = list(dict.fromkeys((n, i) for x, _ in o[:14] for n, i in x[0] if i != s.a[n] and hurt.get(n, 0) > .1 and (n, i) not in ex))[:4]      # 前幾名要搶的銘文，代價真的打一遍算準
+          if new: ex.update({k: s.price(*k, l) for k in new}); o.sort(key=lambda y: -e(y[0], y[1], .005))
+          X = [x for x, _ in o[:14]]
           for a, b in itertools.combinations([x for x, _ in o[:12]], 2):
               (i, u), (j, v) = N[a], N[b]
               if i is None or j is None or i == j or (i != 's' and j != 's' and u[0] == v[0]): continue
@@ -291,7 +301,7 @@ def soft(s, l, k=0, say=None, starts=None, lams=(1.,)):
           if vl(r[1][0], X[h][0]) < vl(r[0][0], t) + .01: break
           (t, sid), p0 = X[h], r[1][0]; step += 1
       out.append((p0, tuple(n for n, _ in t), sid, {n: i for n, i in t if i != s.a[n]}))
-      if say and len(lams) > 1: say('    扣分 %.2f 倍：第 %d 步 %.0f%%，全額扣分 %.2f 次｜%s' % (lam, step, 100 * p0, pen(t), '、'.join('%s[%s]%s' % (n, i, '' if i == s.a[n] else '*') for n, i in t)))
+      if say and len(lams) > 1: say('    扣分 %.2f 倍：第 %d 步 %.0f%%，全額扣分 %.2f 次｜%s' % (lam, step, 100 * p0, pen(t), '、'.join('%s[%s]%s' % (n, i, '' if i == s.a[n] else '*%.1f' % ex.get((n, i), .6 * hurt.get(n, 0) + LI)) for n, i in t)))
     if say: say('  %s 爬 %d 步 → %.0f%%，扣 %.2f 次，合計%s %.2f 次｜%s' % (name(l), step, 100 * p0, pen(t), '省' if val(p0, t) > base else '多花', abs(val(p0, t) - base), ' '.join('%s[%s←%s]' % (n, i, s.a[n]) for n, i in t if i != s.a[n]) or '不換銘文'))
     return out[::-1]
 
