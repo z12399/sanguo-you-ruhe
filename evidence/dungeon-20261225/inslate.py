@@ -92,7 +92,8 @@ def choose(owned, options, stage, tag='il', nw=13, quiet=True):
     pair(U, 800, 42, .01, .985); pair(U, 200, 44, .985001, 1.); pair(few(U, 4), 3000, 43, .01, .985); say('成對')
     b = mean({**base, **ctl}); bb = {**base, **ctl}
     def goal(k, w): return sum(max(0, v - wt[l] * (draft.use(bb.get(l, 0)) - draft.use(w.get(l, 0)))) for l, v in GO[k][1].items()) / sum(wt[l] for l in bb) if k in GO else 0      # 目標隊缺件的分數，扣掉馬上就看得到的進步，不重複算
-    rows = [(mean(w) + goal(k, w), k[0], k[1], have[k[1]], w) for k in U for w in [worth(k)]]
+    soft = lambda k, m: b - .3 * (b - m) if k in GO and m < b else m                        # 計畫裡的搭配：其他缺件還沒到齊前會先退步一點，那是暫時的，只算三成
+    rows = [(soft(k, mean(w)) + goal(k, w), k[0], k[1], have[k[1]], w) for k in U for w in [worth(k)]]
     # 5. 五個都沒有明顯幫助（進步在誤差內）時，丟給沒在用的卡，不蓋掉主力的銘文；優先給還沒有銘文、而且這個銘文在好隊裡常配給它的卡
     try: ins = json.load(open(R.WORK / 'fp125ins.json', encoding='utf-8'))
     except Exception: ins = {}
@@ -102,7 +103,7 @@ def choose(owned, options, stage, tag='il', nw=13, quiet=True):
     nm = {i: n for n, i in R.CID.items()}; T = collections.defaultdict(list); win = rows[0][1:3] if rows else None
     b0 = {**base, **ctl}; up = sorted(((w - b0[l], l, w) for l, w in rows[0][4].items() if w - b0[l] >= .015), reverse=True)[:4] if rows else []
     choose.why = '五個都沒有明顯幫助，先給沒在用的卡，不蓋掉主力的銘文' if rows and not rows[0][4] else '幫到' + '、'.join('%s隊 %.0f→%.0f%%' % (R.ROG[l].get('name'), 100 * b0[l], 100 * w) for _, l, w in up) if up else '各隊差不多，選平均略好的'
-    if win in GO: choose.why = '目標隊在等這一樣（' + '、'.join('%s隊' % R.ROG[l].get('name') for l in GO[win][1]) + '）；' + choose.why
+    if win in GO: choose.why = '全局計畫在等這一樣（' + '、'.join('%s隊' % R.ROG[l].get('name') for l in GO[win][1]) + '）；' + choose.why
     for (l, d, s), (p, k) in found.items():                                                     # 好隊存進規劃隊庫（新銘文的只存這次選中的）
         if (k is None or k == win) and p >= base[l] - .02: T[l].append([[[R.NAME[c[0]], R.INAME.get(c[2], '')] for c in d], s, round(p, 3)])
     draft.save(T, TL)

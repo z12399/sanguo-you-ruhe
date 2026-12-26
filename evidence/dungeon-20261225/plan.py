@@ -1,0 +1,203 @@
+"""全局計畫（2026-12-26）：所有敵陣一起看，每張卡最後該裝哪個銘文、該拿哪些新卡，讓第 END2 關前用掉的重置＋刷新最少。
+一張卡只能裝一個銘文，不能每組敵陣各算各的（target.py）：左慈在田豐隊要「城主」、在別隊要「紅瞳!」。
+做法：從現在的配置出發，輪流挑最花次數的敵陣，讓它自由換卡、換銘文（target.Dream），找到的好隊當成「一包改動」，拿去全部敵陣重算，
+總次數真的變少才收進計畫；中間穿插掃一次單一銘文的改動，並把沒用的改動退回。
+結果寫 WORK/plan.json：a＝每張卡的最終銘文，need＝還缺的每一樣「少了它會多用幾次」，goals.py 用它替挑卡、挑銘文加分。
+用法：SG_CORES=big SG_BG=1 python plan.py <總秒數> [每段秒數，預設 40]"""
+import collections, json, sys, time
+from concurrent.futures import ThreadPoolExecutor
+import rogsim as R, brain as B, draft, fast, target, libd, climb
+
+TP, END2 = 318, 350                                        # 在第幾關評估；算到第幾關為止
+LI, LC = .02, .05                                          # 每多缺一個銘文、一張新卡算多少代價（次），免得收進沒用的改動
+F = R.WORK / 'plan.json'
+name = lambda l: '%s%d' % (R.ROG[l].get('name'), l)
+
+
+def weights(st): b, c = .3 * max(0, 301 - max(st, 201)) / 29, max(0, END2 - max(st, 301)) / 39; return {l: (b if l < 329 else 0) + c for l in range(300, 339)}      # 第 201～300 關比第 318 關好打很多，打 0.3 折
+
+
+class Plan:
+    def __init__(s, own, new, st, tag='pl'):
+        s.now, s.new, s.tag = dict(own), list(new), tag; s.a = {**s.now, **{c: '' for c in new}}; s.wt = weights(st); s.sh = collections.defaultdict(dict); s.C, s.E = {}, {}; s.cap = R.cap(TP); s.p = {}; s.log = []
+
+    def enc(s, n, i):
+        k = (n, i)
+        if k not in s.E: s.E[k] = R.deck([k])[0]
+        return s.E[k]
+
+    def win(s, items, q, sd=0):
+        """items＝[(敵陣, 卡名順序, 兵法, 配置)] → 勝率。同一隊（含銘文）同樣場數只打一次；超過統率就少帶最後一張。"""
+        K = []
+        for l, t, sid, a in items:
+            d = tuple(s.enc(n, a.get(n, '')) for n in t)
+            while R.cost(d) > s.cap: d = d[:-1]
+            K.append((d, sid, l, q, sd))
+        U = [k for k in dict.fromkeys(K) if k not in s.C]
+        for k, r in zip(U, R.run([(d, sid, 0, TP, l) for d, sid, l, _, _ in U], q, seed0=7000 + q + sd, tag=s.tag) if U else []): s.C[k] = r['win'] / r['n']
+        return [s.C[k] for k in K]
+
+    def add(s, l, t, sid): s.sh[l].setdefault((tuple(t), sid), 0.)
+
+    def rate(s, a, ls=None, touched=None, q=(40, 400), keep=4, sd=0):
+        """這個配置下每組敵陣的最好勝率 {敵陣: (勝率, 隊, 兵法)}。touched＝改過的卡：沒用到這些卡的隊沿用原本數字。"""
+        ls = list(ls or s.wt); I = [(l, t, sid, a) for l in ls for (t, sid) in s.sh[l] if touched is None or touched & set(t)]; z = s.win(I, q[0], sd); by = collections.defaultdict(list)
+        for (l, t, sid, _), p in zip(I, z): by[l].append((p, t, sid))
+        J = [(l, t, sid, a) for l in by for p, t, sid in sorted(by[l], key=lambda x: -x[0])[:keep]]; out = {}
+        for (l, t, sid, _), p in zip(J, s.win(J, q[1], sd)):
+            if p > out.get(l, (-1,))[0]: out[l] = (p, t, sid)
+        if touched is not None:
+            for l in ls:
+                r = max((x for x in s.p.get(l, []) if not touched & set(x[1])), default=None, key=lambda x: x[0])      # 不含改動卡的隊
+                if r and r[0] > out.get(l, (-1,))[0]: out[l] = r
+        return out
+
+    def refresh(s, q=(40, 400), keep=5):
+        """重算目前配置下每組敵陣的前幾名。"""
+        I = [(l, t, sid, s.a) for l in s.wt for (t, sid) in s.sh[l]]; by = collections.defaultdict(list)
+        for (l, t, sid, _), p in zip(I, s.win(I, q[0])): by[l].append((p, t, sid))
+        J = [(l, t, sid, s.a) for l in by for p, t, sid in sorted(by[l], key=lambda x: -x[0])[:keep]]; s.p = collections.defaultdict(list)
+        for (l, t, sid, _), p in zip(J, s.win(J, q[1])): s.p[l].append((p, t, sid))
+        for l in s.p: s.p[l].sort(key=lambda x: -x[0])
+        for l in s.sh:                                      # 隊太多就留好的
+            if len(s.sh[l]) > 26: g = {x[1:]: 1 for x in sorted(by[l], key=lambda x: -x[0])[:18]}; s.sh[l] = {k: 0. for k in s.sh[l] if k in g}
+
+    def J(s, r, a):
+        """總次數＋缺件代價。r＝{敵陣: (勝率, …)}。"""
+        used = {n for x in r.values() for n in x[1]}; return sum(s.wt[l] * draft.use(r[l][0] if l in r else 0) for l in s.wt) + LI * sum(a[n] != s.now.get(n, '') for n in a) + LC * len(used - set(s.now))
+
+    def cur(s): return {l: s.p[l][0] for l in s.wt if s.p.get(l)}
+
+    def trial(s, ch, extra=()):
+        """把 ch＝{卡: 銘文} 收進配置會怎樣（extra＝這包改動帶來的新隊 [(敵陣, 隊, 兵法)]）。回傳 (省幾次, 新配置, 結果)。"""
+        for l, t, sid in extra: s.add(l, t, sid)
+        a = {**s.a, **ch}; tch = {n for n in ch if s.a.get(n, '') != ch[n]} | {n for _, t, _ in extra for n in t if n not in s.now}; o = s.cur(); r = {**o, **s.rate(a, touched=tch or {'-'})}
+        for l, t, sid in extra:                             # 只靠現有銘文就更好的隊也算
+            p = s.win([(l, t, sid, a)], 400)[0]
+            if p > r.get(l, (-1,))[0]: r[l] = (p, t, sid)
+        return s.J(o, s.a) - s.J(r, a), a, r
+
+    def confirm(s, a, r, n=600, sd=9):
+        """換一組種子複驗：只比有變的敵陣，兩邊各拿剛才選出的那一隊、用同樣的種子打，回傳省幾次（不受挑選偏誤影響）。"""
+        o = s.cur(); L = [l for l in r if l not in o or r[l][1:] != o[l][1:] or any(s.a.get(n, '') != a.get(n, '') for n in r[l][1])]; A = s.win([(l, r[l][1], r[l][2], a) for l in L], n, sd); L2 = [l for l in L if l in o]; O = dict(zip(L2, s.win([(l, o[l][1], o[l][2], s.a) for l in L2], n, sd)))
+        return sum(s.wt[l] * (draft.use(O.get(l, 0)) - draft.use(p)) for l, p in zip(L, A)) - (s.J({}, a) - s.J({}, s.a))
+
+    def sync(s):
+        """推關程式又拿到新卡、新銘文：更新現況。計畫本來就沒打算動的卡，跟著改成現在的銘文（除非明顯比較差，那就把原本的記成還缺）。"""
+        own = [tuple(x) for x in B.load()['owned']]; ch = {n: i for n, i in own if s.now.get(n) != i}
+        if not ch: return False
+        old, s.now = s.now, dict(own)
+        for n, i in ch.items():
+            if s.a.get(n, '') == old.get(n, '') and s.a.get(n, '') != i and (not old.get(n) or s.trial({n: i})[0] > -.02): s.a[n] = i
+        s.new = draft.pool(set(s.now)); s.refresh(); return True
+
+    def take(s, a, note): s.a = a; s.refresh(); s.log.append(note); s.save()
+
+    def need(s):
+        """還缺的每一樣：少了它會多用幾次、影響哪幾組敵陣。"""
+        o = s.cur(); used = {n for x in o.values() for n in x[1]}; out = []
+        for n in s.a:
+            i0 = s.now.get(n, '')
+            if s.a[n] != i0:
+                r = {**o, **s.rate({**s.a, n: i0}, touched={n}, q=(40, 400), keep=3)}; v = {l: round(s.wt[l] * (draft.use(r[l][0]) - draft.use(o[l][0])), 3) for l in o if r[l][0] < o[l][0] - .004}; out.append(('銘', s.a[n], n, round(sum(v.values()), 3), v))
+            if n not in s.now and n in used:
+                v = {}
+                for l in o:
+                    if n in o[l][1]: p = max((x[0] for x in s.p[l] if n not in x[1]), default=0); v[l] = round(s.wt[l] * (draft.use(p) - draft.use(o[l][0])), 3)
+                out.append(('卡', n, '', round(sum(v.values()), 3), v))
+        return sorted(out, key=lambda x: -x[3])
+
+    def save(s, need=None):
+        d = json.load(open(F, encoding='utf-8')) if F.exists() else {}
+        d.update(t=time.time(), when=time.strftime('%m-%d %H:%M'), a={n: i for n, i in s.a.items() if i != s.now.get(n, '')}, J=round(s.J(s.cur(), s.a), 2), J0=round(s.J0, 2), p={l: [round(x[0], 3), list(x[1]), x[2]] for l, x in s.cur().items()}, sh={l: [[list(t), sid] for t, sid in v] for l, v in s.sh.items()}, log=s.log[-60:])
+        if need is not None: d['need'] = need
+        q = F.with_suffix('.tmp'); q.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8'); q.replace(F)
+
+
+def idle(): climb.idle()
+
+
+def search(s, l, secs, lw, maxneed=5):
+    """以目前計畫為底，讓敵陣 l 自由換卡換銘文。回傳 [(勝率, 隊, 兵法, {卡: 銘文})]。"""
+    used = {n for x in s.cur().values() for n in x[1]}; base = [(n, s.a[n]) for n in s.a if n in s.now or n in used]; new = [n for n in s.a if n not in s.now and n not in used]; pos = {n: i for i, n in enumerate([x[0] for x in base] + new)}
+    seeds = [(tuple(pos[n] for n in t), sid, 0) for t, sid in s.sh[l]]; alt = [(tuple(pos[n] for n in x[1]), x[2], 0) for q in s.p if q != l for x in s.p[q][:1]]; ban = s.p[l][0][2] if s.p.get(l) else None
+
+    def one(k):
+        o = target.Dream(base, new, TP, [l], lw, tag='%s%d' % (s.tag, k), mix=(.3, .5, .4)[k]); o.maxneed = maxneed; o.rng.seed(time.time_ns() + k)
+        if k == 2 and ban: fast.other(o, ban)
+        S = (seeds, alt + seeds[:3], alt + seeds)[k]; return o, o.search(seeds=[c for c in dict.fromkeys(S) if o.ok(c[0]) and c[1] in o.sids], wide=100, secs=secs, final=300)
+    with ThreadPoolExecutor(3) as ex: V = list(ex.map(one, range(3)))
+    out = []
+    for o, r in V:
+        for p, c in r[:2]:
+            p2, c2, _ = target.prune(o, c, TP, n=400); out.append((p2, tuple(o.owned[i][0] for i in c2[0]), c2[1], {o.owned[i][0]: o.owned[i][1] for i in c2[0] if o.owned[i][1] != s.a[o.owned[i][0]]}))
+    return sorted(out, key=lambda x: -x[0])
+
+
+def singles(s, lw, top=26):
+    """單一銘文的改動：主力卡 × 全部會出現的銘文，看所有敵陣合計。回傳 [(估計省幾次, 卡, 銘文)]。"""
+    use = collections.Counter(n for l in s.p for x in s.p[l][:3] for n in x[1]); cards = [n for n, _ in use.most_common(top)]; ids = [l for l in s.p if .03 < s.p[l][0][0] < .985]; o = s.cur()
+    keys = [(n, op) for n in cards for op in target.OPS if op != s.a[n] and R.IID[op] not in B.C[R.CID[n]]]; first = {(n, l): next((x for x in s.p[l] if n in x[1]), None) for n in cards for l in ids}
+    for q, cut in ((14, 130), (100, 14)):
+        A = [(k, l) for k in keys for l in ids if first[(k[0], l)]]; z = s.win([(l, first[(k[0], l)][1], first[(k[0], l)][2], {**s.a, k[0]: k[1]}) for k, l in A], q, 1); C = [(n, l) for n in {k[0] for k in keys} for l in ids if first[(n, l)]]; c = dict(zip(C, s.win([(l, first[x][1], first[x][2], s.a) for x in C for l in [x[1]]], q, 1))); g = collections.defaultdict(float)
+        for (k, l), p in zip(A, z):
+            x = first[(k[0], l)]; b = o[l][0]; e = min(1, max(0, x[0] + p - c[(k[0], l)])); alt = max((y[0] for y in s.p[l] if k[0] not in y[1]), default=0)
+            g[k] += s.wt[l] * ((p - c[(k[0], l)]) * max(.2, 1 - b) if q < 90 else draft.use(b) - draft.use(max(e, alt)))
+        keys = sorted(keys, key=lambda k: -g[k])[:cut]
+    return [(g[k], *k) for k in keys if g[k] > .03]
+
+
+def main(limit, secs):
+    t0 = time.time(); d = B.load(); own = [tuple(x) for x in d['owned']]; st = libd.stage_now(d); new = draft.pool({n for n, _ in own}); s = Plan(own, new, st); lw = target.liked(); say = lambda *x: print(time.strftime('%H:%M:%S'), *x, flush=True)
+    for l in s.wt:
+        for r in draft.own_rows(own, l, 12): s.add(l, r[0], r[1])
+    old = json.load(open(F, encoding='utf-8')) if F.exists() else {}
+    s.J0 = 0; s.refresh(); s.J0 = s.J(s.cur(), s.a); say('現在的配置：到第 %d 關約用 %.1f 次（第 %d 關難度）' % (END2, s.J0, TP), ' '.join('%s:%.0f' % (name(l), 100 * x[0]) for l, x in sorted(s.cur().items(), key=lambda z: z[1][0])[:16]))
+    if old.get('a') is not None:                            # 接著上次的計畫（已經拿到的自然就不缺了）
+        for l, v in old['sh'].items():
+            for t, sid in v:
+                if all(n in s.a for n in t): s.add(int(l), t, sid)
+        s.a.update({n: i for n, i in old['a'].items() if n in s.a}); s.log = old.get('log', []); s.refresh(); say('接著上次的計畫：%.1f 次，缺 %d 樣' % (s.J(s.cur(), s.a), sum(s.a[n] != s.now.get(n, '') for n in s.a)))
+    seen, tries, done, it = collections.Counter(), collections.Counter(), 0, 0
+
+    def packages():
+        """target.py 算好的目標隊也當成一包改動試。"""
+        nonlocal done
+        try: T = [json.loads(x) for x in open(R.WORK / 'target.jsonl', encoding='utf-8') if x.strip()]
+        except OSError: T = []
+        out = []
+        for t in T[done:]:
+            nd = {a for a, _ in t['need']}
+            if t['l'] in s.wt and all(n in s.a for n, _ in t['team']): out.append((t['p'], tuple(n for n, _ in t['team']), t['sid'], {n: i for n, i in t['team'] if '%s[%s]' % (n, i) in nd}, t['l']))
+        done = len(T); return out
+
+    def judge(X, l0=None):
+        """X＝[(勝率, 隊, 兵法, 改動, 敵陣)]：全部重算，收最好的一包；收了以後其他包再試，直到沒有進步。"""
+        got = 0
+        while X:
+            V = [(s.trial(ch, [(l, t, sid)]), (p, t, sid, ch, l)) for p, t, sid, ch, l in X]; V.sort(key=lambda z: -z[0][0]); (g, a, r), x = V[0]; say('  各包省幾次：' + ' '.join('%s %+.2f' % (name(y[4]), q[0]) for q, y in V[:9]))
+            if g < .03: break
+            g2 = s.confirm(a, r)                            # 換一組種子再確認，避免挑到運氣好的
+            if g2 > .02 and g > .03:
+                got += 1; b = s.cur().get(x[4], (0,))[0]; s.take(a, '%s %.0f→%.0f %s' % (name(x[4]), 100 * b, 100 * r[x[4]][0], ' '.join('%s[%s]' % z for z in x[3].items())))
+                say('  收：%s隊 %.0f→%.0f%%，全部省 %.2f 次（複驗 %.2f）→ 剩 %.1f 次｜%s｜%s' % (name(x[4]), 100 * b, 100 * r[x[4]][0], g, g2, s.J(s.cur(), s.a), ' '.join('%s[%s]' % z for z in x[3].items()) or '不用換銘文', '、'.join(x[1])))
+            X = [y for (gg, *_), y in V[1:] if gg > -.15 and y is not x]; idle()
+        return got
+    while time.time() - t0 < limit:
+        idle()
+        if s.sync(): say('更新現況：剩 %.1f 次，缺 %d 樣' % (s.J(s.cur(), s.a), sum(s.a[n] != s.now.get(n, '') for n in s.a)))
+        X = packages()
+        if X: say('試 %d 個目標隊' % len(X)); judge(X)
+        if it % 7 == 6:
+            K = singles(s, lw); say('單一銘文：' + '、'.join('%s[%s] %.2f' % (n, op, g) for g, n, op in K[:6])); judge([(0, *s.p[l][0][1:], {n: op}, l) for g, n, op in K[:6] for l in [next((l for l in s.wt if s.p.get(l) and n in s.p[l][0][1]), None)] if l])
+        if it % 9 == 8:
+            N = s.need(); bad = [x for x in N if x[0] == '銘' and x[3] < LI]
+            for x in bad: s.a[x[2]] = s.now.get(x[2], '')
+            if bad: s.refresh(); say('退回沒用的：' + '、'.join('%s[%s]' % (x[2], x[1]) for x in bad))
+            s.save(N); say('還缺 %d 樣，最值錢：' % (len(N) - len(bad)) + '、'.join('%s %.2f' % ('＋' + x[1] if x[0] == '卡' else '%s[%s]' % (x[2], x[1]), x[3]) for x in N[:12]))
+        o = s.cur(); l = max(s.wt, key=lambda l: s.wt[l] * min(1.1, draft.use(o[l][0])) * (.25 if o[l][0] < .05 else 1) / (1 + seen[l]) ** 1.2 if l in o else 0)      # 接近 0% 的敵陣這裡搜不出方向，交給 target.py 爬坡; seen[l] += 1; it += 1; b = o[l][0] if l in o else 0
+        r = search(s, l, secs, lw); say('%s %.0f%% → %s' % (name(l), 100 * b, ' '.join('%.0f（換%d）' % (100 * p, len(ch)) for p, _, _, ch in r[:4]))); judge([(p, t, sid, ch, l) for p, t, sid, ch in list({(x[1], x[2]): x for x in r[::-1]}.values())[::-1][:3] if p > b + .02])
+    N = s.need(); s.save(N); say('結束：%.1f → %.1f 次' % (s.J0, s.J(s.cur(), s.a)))
+
+
+if __name__ == '__main__': main(float(sys.argv[1]), float(sys.argv[2]) if len(sys.argv) > 2 else 40)

@@ -6,6 +6,14 @@ import rogsim as R, draft
 
 DISC = .6
 F = R.WORK / 'target.jsonl'
+PLAN, PD = R.WORK / 'plan.json', .85                        # plan.py 的全局計畫（所有敵陣一起算、每張卡只裝一個銘文）；有的話就只看它
+
+
+def plan(own):
+    """全局計畫裡還缺的：{缺件: (少了它會多用幾次, {敵陣: 幾次})}；沒有計畫就回傳 None。"""
+    try: N = json.load(open(PLAN, encoding='utf-8'))['need']
+    except Exception: return None
+    have = dict(own); return {(('卡', op) if k == '卡' else ('銘', op, n)): (PD * v, {int(l): PD * x for l, x in by.items()}) for k, op, n, v, by in N if v > 0 and (op not in have if k == '卡' else have.get(n) != op)}
 
 
 def teams():
@@ -25,6 +33,8 @@ def missing(t, have):
 
 def credit(own, wt, now, most=6):
     """own＝[(卡, 銘文)]，wt＝{敵陣: 還會遇到幾次}，now＝{敵陣: 現在最好的勝率}。回傳 {缺件: 值幾次}（同一件在好幾組敵陣都有用就加起來）。"""
+    P = plan(own)
+    if P is not None: return P
     have = dict(own); best = collections.defaultdict(dict)
     for t in teams():
         l = t['l']; m = missing(t, have); v = wt.get(l, 0) * (draft.use(now.get(l, 0)) - draft.use(t['p']))
