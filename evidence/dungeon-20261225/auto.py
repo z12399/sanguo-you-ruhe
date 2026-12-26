@@ -184,9 +184,10 @@ def set_team(want, sid, own, stage):
 
 # ---- 銘文 ----
 def off_names(stage):
-    """這一段會出現的銘文：{畫面上認得的字（去掉六階的驚嘆號）: 正式名稱}。"""
-    tier = {3, 4} if stage <= 20 else {5} if stage <= 50 else {5, 6}
-    return {R.INAME[i].rstrip('!'): R.INAME[i] for i, r in R.INS.items() if r in tier and i in R.INAME}
+    """這一段會出現的銘文：{畫面上認得的字（去掉六階以上的 !、#、*）: 正式名稱}。"""
+    tier = {3, 4} if stage <= 20 else {5} if stage <= 50 else {5, 6} if stage <= 200 else {5, 6, 7}      # 第 202 關前第一次看到「女緣#」（2026-12-26 13:50）
+    if stage > 300: tier |= {8}                             # 第 300 關後會不會出「*」還不知道，先認得就好
+    return {R.INAME[i].rstrip('!#*+'): R.INAME[i] for i, r in R.INS.items() if r in tier and i in R.INAME}
 
 
 def do_ins(im, d, stage, secs):
@@ -218,7 +219,7 @@ def do_ins(im, d, stage, secs):
     if do_ins.why: say('  理由：', do_ins.why)
     ui.tap(148 + 194 * opts.index(i), 1006, 1.4); a = ui.shot(); t = ''.join(ui.T2S(z[0]) for z in ui.ocr(a.crop((160, 900, 960, 1200))))
     r2, n2, _ = ui.read_name(a.crop((440, 948, 640, 1000)), K)
-    if not (M.get(n2) == i and r2 > .99 or i.rstrip('!') in t): bail(a, '銘文詳情不符：要 %s，讀到 %s / %s' % (i, n2, t))
+    if not (M.get(n2) == i and r2 > .99 or i.rstrip('!#*+') in t): bail(a, '銘文詳情不符：要 %s，讀到 %s / %s' % (i, n2, t))
     ui.tap(362, 1370, 1.8); equip(d, stage, i, n, opts)
     if do_ins.why and 'ins' in d['log'][-1] and 'to' in d['log'][-1]: d['log'][-1]['why'] = do_ins.why; B.save(d)
 
@@ -324,7 +325,7 @@ def enemy(im, stage):
 
 def fight(start=True, stage=None):
     if start: ui.tap(742, 1440, 2.5)
-    t = time.time(); seen = not start
+    t = time.time(); seen = not start; odd = 0
     while time.time() - t < 150:
         k, im, a = look()
         if k in ('win', 'lose'): return k, im
@@ -332,7 +333,10 @@ def fight(start=True, stage=None):
         if k == 'battle': seen = True; ui.tap(904, 1710, .8)
         elif k == 'map' and stage and maxstage(im, stage) == stage: return 'win', im      # 勝利畫面被跳過鍵關掉了，用最大關數確認
         elif k == 'map' and stage and seen and maxstage(im, stage - 1) == stage - 1: return 'lose', im      # 失敗畫面被跳過鍵關掉了
-        elif k in ('stage', 'map') and time.time() - t > 12: bail(im, '沒有進入戰鬥')
+        elif k in ('stage', 'map') and time.time() - t > 12:
+            odd += 1                                        # 勝利畫面剛被關掉、地圖還在動時會讀不到最大關數，多看幾次再放棄（2026-12-26 第 201 關）
+            if odd >= 6: bail(im, '沒有進入戰鬥')
+            time.sleep(1)
         else: time.sleep(.4)
     bail(im, '戰鬥逾時')
 

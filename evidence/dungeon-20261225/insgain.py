@@ -13,7 +13,7 @@ def main(top=26, only=()):
     for j, r in zip(K, run(K, 400, 12)): L[j[4]].append((r['win'] / r['n'], j))
     for l in L: L[l].sort(key=lambda z: -z[0])
     base = {l: L[l][0][0] for l in L}; ids = [l for l in L if .02 <= base[l] <= .985]; use = collections.Counter(n for l in ids for _, j in L[l] for n in j[5])
-    cards = [n for n in only] or [n for n, _ in use.most_common(top)]; pool = sorted(set(auto.off_names(188).values()))
+    cards = [n for n in only] or [n for n, _ in use.most_common(top)]; pool = sorted(set(auto.off_names(250).values()))
     keys = [(n, op) for n in cards for op in pool if op != have[n] and R.IID[op] not in B.C[R.CID[n]] and B.ALLOW[0](op, n)]; print(len(ids), '組敵陣', len(cards), '張卡', len(keys), '種搭配', flush=True)
     team = {(n, l): next((j for _, j in L[l] if n in j[5]), None) for n in cards for l in ids}; off = {(n, l): max([p for p, j in L[l] if n not in j[5]] + [0]) for n in cards for l in ids}; val = {}
     for q, cut, sd in ((14, 150, 21), (100, 40, 31), (600, 40, 41)):

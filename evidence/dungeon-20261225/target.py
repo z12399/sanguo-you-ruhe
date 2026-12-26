@@ -6,12 +6,12 @@ import collections, json, random, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import rogsim as R, brain as B, draft, fast, climb, auto
 
-OPS = sorted(set(auto.off_names(188).values()))
+OPS = sorted(set(auto.off_names(250).values()))              # 第 200 關後：五階 68、六階 35、「#」20，共 123 種
 
 
 def liked():
     """各銘文先試的權重：insgain.py 量過有幫助的多試一點。"""
-    w = {o: 1. for o in OPS}
+    w = {o: 3. if '#' in o else 1. for o in OPS}               # 「#」級第 200 關後才拿得到，還沒量過，先多試
     try:
         for n, o, g in json.load(open(R.WORK / 'insgain.json', encoding='utf-8')):
             if o in w: w[o] += min(4, 3 * max(0, g))

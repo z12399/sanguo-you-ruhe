@@ -18,7 +18,7 @@ EXP = HERE.parents[0] / 'client-resources/game-google-0.43.3/assets/config/ExpCo
 ADB = ['C:/Users/DefaultUser/AppData/Local/Android/Sdk/platform-tools/adb.exe', '-s', 'R5CT120ZJLY']
 DEST = '/data/local/tmp/sg/rog'
 TURNS = 80
-INS_COST = {1: 0, 2: 0, 3: 1, 4: 1, 5: 2, 6: 2}
+INS_COST = {1: 0, 2: 0, 3: 1, 4: 1, 5: 2, 6: 2, 7: 3, 8: 3}      # CommonConfig.xml 的 InscriptionCost；7＝帶「#」、8＝帶「*」
 
 _card = {}
 for c in ET.parse(LIVE / 'CardBaseInfo.xml').getroot().iter('Card'):

@@ -172,6 +172,7 @@ class Plan:
         if need is not None: d['need'] = need
         if keep is not None: d['keep'] = keep
         if s.__dict__.get('dep') is not None: d['dep'] = s.dep
+        d['sharp'] = s.__dict__.get('sharp', 0)
         s.export(); q = F.with_suffix('.tmp'); q.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8'); q.replace(F)
 
 
@@ -186,7 +187,7 @@ def mine():
     return d, own + [(c, '') for c in q.get('w', []) if q.get('stage') == st and c not in have], st
 
 
-def search(s, l, secs, lw, maxneed=5, lock=(), free=2):
+def search(s, l, secs, lw, maxneed=6, lock=(), free=2):
     """以目前計畫為底，讓敵陣 l 自由換卡換銘文；lock 裡的卡不准換銘文（別的敵陣很靠它），只有第 free 路不受限。回傳 [(勝率, 隊, 兵法, {卡: 銘文})]。"""
     used = {n for x in s.cur().values() for n in x[1]}; base = [(n, s.a[n]) for n in s.a if n in s.now or n in used]; new = [n for n in s.a if n not in s.now and n not in used]; pos = {n: i for i, n in enumerate([x[0] for x in base] + new)}
     seeds = [(tuple(pos[n] for n in t), sid, 0) for t, sid in s.sh[l]]; alt = [(tuple(pos[n] for n in x[1]), x[2], 0) for q in s.p if q != l for x in s.p[q][:1]]; ban = s.p[l][0][2] if s.p.get(l) else None
@@ -206,11 +207,11 @@ def search(s, l, secs, lw, maxneed=5, lock=(), free=2):
     return sorted(out, key=lambda x: -x[0])
 
 
-def singles(s, lw, top=26):
+def singles(s, lw, top=26, ops=None, keep=14):
     """單一銘文的改動：主力卡 × 全部會出現的銘文，看所有敵陣合計。回傳 [(估計省幾次, 卡, 銘文)]。"""
     use = collections.Counter(n for l in s.p for x in s.p[l][:3] for n in x[1]); cards = [n for n, _ in use.most_common(top)]; ids = [l for l in s.p if .03 < s.p[l][0][0] < .985]; o = s.cur()
-    keys = [(n, op) for n in cards for op in target.OPS if op != s.a[n] and R.IID[op] not in B.C[R.CID[n]]]; first = {(n, l): next((x for x in s.p[l] if n in x[1]), None) for n in cards for l in ids}
-    for q, cut in ((14, 130), (100, 14)):
+    keys = [(n, op) for n in cards for op in ops or target.OPS if op != s.a[n] and R.IID[op] not in B.C[R.CID[n]]]; first = {(n, l): next((x for x in s.p[l] if n in x[1]), None) for n in cards for l in ids}
+    for q, cut in ((14, 130), (100, keep)):
         A = [(k, l) for k in keys for l in ids if first[(k[0], l)]]; z = s.win([(l, first[(k[0], l)][1], first[(k[0], l)][2], {**s.a, k[0]: k[1]}) for k, l in A], q, 1); C = [(n, l) for n in {k[0] for k in keys} for l in ids if first[(n, l)]]; c = dict(zip(C, s.win([(l, first[x][1], first[x][2], s.a) for x in C for l in [x[1]]], q, 1))); g = collections.defaultdict(float)
         for (k, l), p in zip(A, z):
             x = first[(k[0], l)]; b = o[l][0]; e = min(1, max(0, x[0] + p - c[(k[0], l)])); alt = max((y[0] for y in s.p[l] if k[0] not in y[1]), default=0)
@@ -230,7 +231,7 @@ def main(limit, secs):
             for t, sid in v:
                 if all(n in s.a for n in t): s.add(int(l), t, sid)
         s.a.update({n: i for n, i in old['a'].items() if n in s.a}); s.log = old.get('log', []); s.refresh(); say('接著上次的計畫：%.1f 次，缺 %d 樣' % (s.J(s.cur(), s.a), sum(s.a[n] != s.now.get(n, '') for n in s.a)))
-    seen, done, it = collections.Counter(), old.get('done', 0), 0; s.done = done                       # done＝target.jsonl 前幾隊試過了；重開不必重試，每 40 輪再全部試一次
+    s.sharp = old.get('sharp', 0); seen, done, it = collections.Counter(), old.get('done', 0), 0; s.done = done                       # done＝target.jsonl 前幾隊試過了；重開不必重試，每 40 輪再全部試一次
 
     got2 = 0
     try: got2 = 0 if not old else sum(1 for _ in open(R.WORK / 'plan-found.jsonl', encoding='utf-8'))
@@ -278,6 +279,11 @@ def main(limit, secs):
             else: Y = [x]
             X = [y for (gg, *_), y in V if gg > -.15 and not any(y is q for q in Y)]; idle()
         return got
+    if any('#' in o for o in target.OPS) and not old.get('sharp'):      # 第 200 關後多了 20 種「#」：先把每張主力卡都試一輪，再做一般搜尋
+        for _ in range(3):
+            idle(); K = singles(s, lw, 40, [o for o in target.OPS if '#' in o], 24); say('新銘文：' + '、'.join('%s[%s] %.2f' % (n, op, g) for g, n, op in K[:20]))
+            if not judge([(0, *next(x for x in s.p[l] if n in x[1])[1:], {n: op}, l) for g, n, op in K[:12] for l in [max((l for l in s.wt if any(n in x[1] for x in s.p.get(l, []))), key=lambda l: s.wt[l] * draft.use(s.p[l][0][0]), default=None)] if l]): break
+        N = s.need(); s.sharp = 1; s.save(N); s.save(keep=s.keeps()); say('還缺 %d 樣，最值錢：' % len(N) + '、'.join('%s %.2f' % ('＋' + x[1] if x[0] == '卡' else '%s[%s]' % (x[2], x[1]), x[3]) for x in N[:14]))
     while time.time() - t0 < limit:
         idle()
         k = s.found()

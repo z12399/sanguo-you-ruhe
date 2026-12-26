@@ -95,7 +95,7 @@ def choose(owned, options, stage, tag='il', nw=13, quiet=True):
     pair(U, 500, 42, .01, .985); pair(U, 150, 44, .985001, 1.); pair(few(U, 4), 1200, 43, .01, .985); say('成對')
     b = mean({**base, **ctl}); bb = {**base, **ctl}
     def goal(k, w): return sum(max(0, v - wt[l] * (draft.use(bb.get(l, 0)) - draft.use(w.get(l, 0)))) for l, v in GO[k][1].items()) / sum(wt[l] for l in bb) if k in GO else 0      # 目標隊缺件的分數，扣掉馬上就看得到的進步，不重複算
-    KE = {} if not GO and goals.plan(owned) is None else goals.kept(owned); again = .15 + (1 - 5 / 103) ** max(0, .8 * (draft.END - R.virtual(stage)))      # 蓋掉計畫裡已經裝對的銘文：之後多半還會再遇到同一個，所以只扣一部分，越後面扣越多
+    KE = {} if not GO and goals.plan(owned) is None else goals.kept(owned); again = .15 + (1 - 5 / 123) ** max(0, .8 * (draft.END - R.virtual(stage)))      # 蓋掉計畫裡已經裝對的銘文：之後多半還會再遇到同一個，所以只扣一部分，越後面扣越多
     def spoil(k, w): return again * sum(max(0, v - wt[l] * (draft.use(w.get(l, 0)) - draft.use(bb.get(l, 0)))) for l, v in KE[k[1]].items() if l in wt) / sum(wt[l] for l in bb) if k[1] in KE else 0
     soft = lambda k, m: b - .3 * (b - m) if k in GO and m < b else m                        # 計畫裡的搭配：其他缺件還沒到齊前會先退步一點，那是暫時的，只算三成
     rows = [(soft(k, mean(w)) + goal(k, w) - spoil(k, w), k[0], k[1], have[k[1]], w) for k in U for w in [worth(k)]]
