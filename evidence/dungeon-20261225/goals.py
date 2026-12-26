@@ -16,6 +16,13 @@ def plan(own):
     have = dict(own); return {(('卡', op) if k == '卡' else ('銘', op, n)): (PD * v, {int(l): PD * x for l, x in by.items()}) for k, op, n, v, by in N if v > 0 and (op not in have if k == '卡' else have.get(n) != op)}
 
 
+def final(own):
+    """(計畫湊齊後每張現有卡的銘文 [(卡, 銘文)], 計畫裡用得到的隊 {敵陣: [(卡名順序, 兵法)]})；沒有計畫就回傳 (own, {})。"""
+    try: d = json.load(open(PLAN, encoding='utf-8')); a, sh = d['a'], d['sh']
+    except Exception: return list(own), {}
+    have = {n for n, _ in own}; return [(n, a.get(n, i)) for n, i in own], {int(l): [(tuple(t), s) for t, s in v if all(n in have for n in t)] for l, v in sh.items()}
+
+
 def kept(own):
     """全局計畫裡已經裝對、換掉會變差的：{卡: {敵陣: 多用幾次}}。"""
     try: K = json.load(open(PLAN, encoding='utf-8'))['keep']

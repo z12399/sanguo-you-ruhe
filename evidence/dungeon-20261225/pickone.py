@@ -3,7 +3,7 @@
 用法：python pickone.py <關數> 候選 候選 …（只印結果，不點選）"""
 import collections, json, sys, time
 from concurrent.futures import ThreadPoolExecutor
-import rogsim as R, libd, brain as B, draft, fast
+import rogsim as R, libd, brain as B, draft, fast, goals
 
 
 class Must(fast.Fast):
@@ -19,9 +19,10 @@ class Must(fast.Fast):
         r.shuffle(t); return (tuple(t), r.choices(s.sids, s.sw)[0], s.gates[0])
 
 
-def gains(cards, stage, secs=9., nw=16, tag='po', quiet=True):
-    """回傳 (現有各敵陣勝率, {卡: {敵陣: 勝率}}, 權重)；找到的隊存進規劃隊庫。"""
-    own = [tuple(x) for x in B.load()['owned']]; have = dict(own); cards = [c for c in cards if c not in have]; wt = {l: w for l, w in draft.weights(stage).items() if w > .05}; TL = {l: draft.TL(l) for l in wt}
+def gains(cards, stage, secs=9., nw=16, tag='po', quiet=True, plan=False):
+    """回傳 (現有各敵陣勝率, {卡: {敵陣: 勝率}}, 權重)；找到的隊存進規劃隊庫。
+    plan＝True：假設全局計畫的銘文都到齊了再評估（新卡主要是第 301 關後才用得到，那時銘文大多已經換好）；找到的隊另外存給 plan.py。"""
+    own = [tuple(x) for x in B.load()['owned']]; own, PS = goals.final(own) if plan else (own, {}); have = dict(own); cards = [c for c in cards if c not in have]; wt = {l: w for l, w in draft.weights(stage).items() if w > .05}; TL = {l: draft.TL(l) for l in wt}
     al = own + [(c, '') for c in cards]; enc = {n: R.deck([(n, i)])[0] for n, i in al}; cost = {n: R.cost([enc[n]]) for n in enc}; dk = lambda t: tuple(enc[n] for n in t); pos = {n: i for i, (n, _) in enumerate(al)}
 
     def run(items, k, seed0):                              # items＝[(卡名順序, 兵法, 敵陣)]
@@ -32,7 +33,7 @@ def gains(cards, stage, secs=9., nw=16, tag='po', quiet=True):
         return [(sum(p for p, _ in m[x]) / len(m[x]), sum(q for _, q in m[x]) / len(m[x])) for x in items]
     J = []
     for l in wt:
-        for r in draft.own_rows(own, l, 9) + [r for r in libd.rows(l) if all(n in have for n in r[0])][:4]:
+        for r in draft.own_rows(own, l, 9) + [r for r in libd.rows(l) if all(n in have for n in r[0])][:4] + PS.get(l, []):
             t = list(r[0])
             while sum(cost[n] for n in t) > R.cap(TL[l]): t.pop()
             J.append((tuple(t), r[1], l))
@@ -70,7 +71,10 @@ def gains(cards, stage, secs=9., nw=16, tag='po', quiet=True):
         if c: G[c][l] = max(G[c][l], p)
         else: base[l] = max(base[l], p)
     for l in L: found[l] += [[[[n, have[n]] for n in x[0]], x[1], round(p, 3)] for p, x in L[l][:2]]
-    draft.save(found, TL)
+    if plan:
+        with open(R.WORK / 'pickteams.jsonl', 'a', encoding='utf-8') as f:
+            for l, v in found.items(): f.write(json.dumps([l, [[[n for n, _ in t], s] for t, s, _ in v]], ensure_ascii=False) + '\n')
+    else: draft.save(found, TL)
     if not quiet:
         cost = lambda c: sum(wt[l] * draft.use(max(base[l], G[c].get(l, 0) if c else 0)) for l in L); b0 = cost(None); print('現有：平均勝率 %.1f%%，到第 %d 關預期用 %.1f 次' % (100 * sum(wt[l] * base[l] for l in L) / sum(wt.values()), draft.END, b0))
         for c in sorted(cards, key=cost): print('  %s 少用 %.1f 次' % (c, b0 - cost(c)), ' '.join('%s%d %.0f→%.0f' % (R.ROG[l].get('name'), l, 100 * base[l], 100 * G[c][l]) for l in sorted(ids, key=lambda l: base[l] - G[c][l]) if G[c][l] > base[l] + .03)[:260])
