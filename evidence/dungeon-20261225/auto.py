@@ -30,8 +30,9 @@ def look():
         elif '获得' in a: k = 'get'
         elif '体力' in a and ('不足' in a or '购买' in a): k = 'nostam'
         if k == '?':                                        # 整頁辨識漏字時，單獨放大標題再讀一次
-            t = ''.join(ui.T2S(z[0]) for v in (im.crop((300, 700, 780, 790)), im.crop((300, 700, 780, 790)).resize((1440, 270))) for z in ui.ocr(v))
-            if '可选择' in t or '张卡' in t: k = 'cards'
+            for y in (700, 797):                            # 8 選 1 的標題在上面，5 選 1 的低一點（2026-12-26 第 216 關整頁辨識漏掉標題，停了 4 分鐘）
+                c = im.crop((300, y, 780, y + 90)); t = ''.join(ui.T2S(z[0]) for v in (c, c.resize((1440, 270)), ui.white(c, 2, 190), ui.white(c, 3, 170)) for z in ui.ocr(v))
+                if '可选择' in t or '选择以下' in t or '张卡' in t: k = 'cards'; break
     return k, im, a
 
 
