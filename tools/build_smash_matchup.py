@@ -26,7 +26,9 @@ for g in out:                     # 新隊當主推，原主推改當備選
     if g['id'] in NEW['groups']:
         n = NEW['groups'][g['id']]
         g['alt'] = g['main']
-        g['main'] = {'team': [cards[k] for k in n['team']], 'strategy': SID[n['sid']], 'gate': n['gate'], 'rates': n['rates']}
-d = {'date': '2026-12-24', 'samples': next(iter(res.values()))['samples'], 'floors': next(iter(res.values()))['floors'], 'groups': out}
+        g['main'] = {'team': [cards[k] for k in n.get('show', n['team'])], 'strategy': SID[n['sid']], 'gate': n['gate'], 'rates': n['rates']}
+        if 'alt' in n:            # 同隊換兵法當備選
+            g['alt'] = {**g['main'], 'strategy': SID[n['alt']['sid']], 'gate': n['alt']['gate'], 'rates': n['alt']['rates']}
+d = {'date': '2026-12-26', 'samples': next(iter(res.values()))['samples'], 'floors': next(iter(res.values()))['floors'], 'groups': out}
 (R / 'site/data/smash-matchup.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
 print(len(out), '組')
