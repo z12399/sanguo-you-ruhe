@@ -1,5 +1,5 @@
 """目標隊的缺件換算：WORK/target.jsonl（target.py 算的「湊齊就打得過」的隊）裡，每一樣還沒到手的卡或銘文，值多少次刷新或重置。
-一隊湊齊能省 V＝之後會遇到幾次 ×（現在每次要用掉的 − 湊齊後每次用掉的）；還缺 m 樣就每樣記 V／m，再打 DISC 折（不一定湊得齊）。越接近湊齊，剩下的每一樣越值錢。
+一隊湊齊能省 V＝之後會遇到幾次 ×（現在每次要用掉的 − 湊齊後每次用掉的）；還缺的幾樣按「少了它會掉多少勝率」分這個 V，再打 DISC 折（不一定湊得齊）。越接近湊齊，剩下的每一樣越值錢。
 用法：python goals.py（列出目前最值錢的缺件）"""
 import collections, json
 import rogsim as R, draft
@@ -29,7 +29,8 @@ def credit(own, wt, now, most=6):
     for t in teams():
         l = t['l']; m = missing(t, have); v = wt.get(l, 0) * (draft.use(now.get(l, 0)) - draft.use(t['p']))
         if not m or len(m) > most or v <= 0: continue
-        for x in m: best[x][l] = max(best[x].get(l, 0), DISC * v / len(m))
+        q = {a: b for a, b in t['need']}; w = {x: max(.02, q.get('＋' + x[1] if x[0] == '卡' else '%s[%s]' % (x[2], x[1])) or .08) for x in m}; z = sum(w.values())      # 按「少了它會掉多少」分；沒拿到的卡沒有這個數字，當 8%
+        for x in m: best[x][l] = max(best[x].get(l, 0), DISC * v * w[x] / z)
     return {x: (sum(v.values()), v) for x, v in best.items()}
 
 
