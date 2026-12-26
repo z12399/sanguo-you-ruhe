@@ -1,5 +1,7 @@
 # 用探地牢測試模型的策略判斷
 
+12/27 新增[雙敵決策試卷](dungeon-draft-20261227.md)，用共用銘文、招募與查一格的機會測試情報判讀。
+
 先給模型[四關連戰](../evidence/dungeon-quiz-20261226/sample/route.md)，再用[24 題短卷](../evidence/dungeon-quiz-20261226/sample/paper.md)查它在哪些決策上出錯。小模型可改用[逐題 JSONL](../evidence/dungeon-quiz-20261226/sample/questions.jsonl)，每次只給一個 prompt。題目均可離線使用。
 
 **使用者提供的目標**是比較本地小模型與大模型在隨機策略遊戲中的表現。本版先測有限資源下的取捨、能否隨資訊改變決策，以及如何區分運氣和策略。牌序搜尋與技能理解仍須另外測。
