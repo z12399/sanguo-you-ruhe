@@ -65,11 +65,21 @@ def cap(stage): return _EXPROW[min(my_level(stage), max(_EXPROW))][0]
 
 def enemy_level(stage):
     """敵方等級：第 101 關前每關 +1（關數＋39），第 102 關起每關 +2（2×關數－62）。2026-12-26 逐張勝利截圖核對第 60～165 關都相符
-    （設定檔裡一律寫 70，成長是伺服器算的）。第 200 關後可能再變陡：畫面讀到的等級記在 WORK/enemylv.json，用最後兩筆的斜率往後推。"""
-    if stage <= 101: return stage + 39
+    （設定檔裡一律寫 70，成長是伺服器算的）。第 200 關後可能再變陡：畫面讀到的等級記在 WORK/enemylv.json，由 real_level／virtual 換算，這裡永遠是公式。"""
+    return stage + 39 if stage <= 101 else 2 * stage - 62
+
+
+def real_level(stage):
+    """實際第 stage 關的敵方等級：量到和公式不同就用量到的，之後照最後兩筆的斜率往後推。"""
     if ELV and stage > max(ELV):
         a = max(ELV); k = ELV[a] - ELV[a - 1] if a - 1 in ELV else 2; return ELV[a] + max(2, k) * (stage - a)
-    return ELV.get(stage, 2 * stage - 62)
+    return ELV.get(stage, enemy_level(stage))
+
+
+def virtual(stage):
+    """把實際第 stage 關換成「同樣敵方等級」的公式關數。模擬、隊庫、規劃一律用公式關數；第 201 關後我方固定 Lv90，所以只看敵方等級就等價。
+    沒有量到不同的等級時就是原本的關數。"""
+    return stage if stage <= 200 or not ELV else max(201, -(-(real_level(stage) + 62) // 2))
 
 
 ELV, _elv = {}, [None]
@@ -84,8 +94,8 @@ def reload_levels():
 
 def saw_level(stage, lv):
     """第 stage 關畫面上敵方是 Lv lv：和公式不同就連同前一關的等級一起記下，之後照新的斜率往後推。回傳有沒有改。"""
-    if lv == enemy_level(stage): return False
-    d = {**ELV, stage: lv}; d.setdefault(stage - 1, enemy_level(stage - 1)); (WORK / 'enemylv.json').write_text(json.dumps({str(k): d[k] for k in sorted(d)})); return reload_levels()
+    if lv == real_level(stage): return False
+    d = {**ELV, stage: lv}; d.setdefault(stage - 1, real_level(stage - 1)); (WORK / 'enemylv.json').write_text(json.dumps({str(k): d[k] for k in sorted(d)})); return reload_levels()
 
 
 def enemy_wall(stage): return wall_index(enemy_level(stage) - 1)

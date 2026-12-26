@@ -8,13 +8,13 @@ import collections, json, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import rogsim as R, brain as B, draft, fast, target, libd, climb
 
-TP, END2 = 318, 350                                        # 在第幾關評估；算到第幾關為止
+TP, TPS, END2 = 318, (312, 326), draft.END                       # 搜尋時看第 TP 關；收不收看 TPS 兩關的平均（有的隊會在某一關突然斷崖，只看一關會被騙）；算到第幾關為止
 LI, LC = .02, .05                                          # 每多缺一個銘文、一張新卡算多少代價（次），免得收進沒用的改動
 F = R.WORK / 'plan.json'
 name = lambda l: '%s%d' % (R.ROG[l].get('name'), l)
 
 
-def weights(st): b, c = .3 * max(0, 301 - max(st, 201)) / 29, max(0, END2 - max(st, 301)) / 39; return {l: (b if l < 329 else 0) + c for l in range(300, 339)}      # 第 201～300 關比第 318 關好打很多，打 0.3 折
+def weights(st): return {l: w for l, w in draft.weights(st).items() if l >= 300 and w > .05}      # 之後會遇到幾次（按難度打折；敵方等級變陡時跟著變）
 
 
 class Plan:
@@ -34,7 +34,8 @@ class Plan:
             while R.cost(d) > s.cap: d = d[:-1]
             K.append((d, sid, l, q, sd))
         U = [k for k in dict.fromkeys(K) if k not in s.C]
-        for k, r in zip(U, R.run([(d, sid, 0, TP, l) for d, sid, l, _, _ in U], q, seed0=7000 + q + sd, tag=s.tag) if U else []): s.C[k] = r['win'] / r['n']
+        z = R.run([(d, sid, 0, T, l) for T in TPS for d, sid, l, _, _ in U], max(8, q // len(TPS)), seed0=7000 + q + sd, tag=s.tag) if U else []
+        for i, k in enumerate(U): s.C[k] = sum(z[i + j * len(U)]['win'] / z[i + j * len(U)]['n'] for j in range(len(TPS))) / len(TPS)
         return [s.C[k] for k in K]
 
     def add(s, l, t, sid): s.sh[l].setdefault((tuple(t), sid), 0.)
@@ -84,7 +85,7 @@ class Plan:
 
     def sync(s):
         """推關程式又拿到新卡、新銘文：更新現況。計畫本來就沒打算動的卡，跟著改成現在的銘文（除非明顯比較差，那就把原本的記成還缺）。"""
-        own = [tuple(x) for x in B.load()['owned']]; ch = {n: i for n, i in own if s.now.get(n) != i}
+        R.reload_levels(); d = B.load(); own = [tuple(x) for x in d['owned']]; s.wt = weights(libd.stage_now(d)); ch = {n: i for n, i in own if s.now.get(n) != i}
         if not ch: return False
         old, s.now = s.now, dict(own)
         for n, i in ch.items():
@@ -152,7 +153,7 @@ def main(limit, secs):
     for l in s.wt:
         for r in draft.own_rows(own, l, 12): s.add(l, r[0], r[1])
     old = json.load(open(F, encoding='utf-8')) if F.exists() else {}
-    s.J0 = 0; s.refresh(); s.J0 = s.J(s.cur(), s.a); say('現在的配置：到第 %d 關約用 %.1f 次（第 %d 關難度）' % (END2, s.J0, TP), ' '.join('%s:%.0f' % (name(l), 100 * x[0]) for l, x in sorted(s.cur().items(), key=lambda z: z[1][0])[:16]))
+    s.J0 = 0; s.refresh(); s.J0 = s.J(s.cur(), s.a); say('現在的配置：到第 %d 關約用 %.1f 次（第 %s 關平均難度）' % (END2, s.J0, '／'.join(map(str, TPS))), ' '.join('%s:%.0f' % (name(l), 100 * x[0]) for l, x in sorted(s.cur().items(), key=lambda z: z[1][0])[:16]))
     if old.get('a') is not None:                            # 接著上次的計畫（已經拿到的自然就不缺了）
         for l, v in old['sh'].items():
             for t, sid in v:

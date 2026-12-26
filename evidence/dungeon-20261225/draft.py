@@ -5,7 +5,7 @@ value：用隊庫模擬之後的 5 選 1，算這一次先拿哪張，之後整�
 import collections, glob, json, os, random, sys, time
 import numpy as np
 import rogsim as R, opt, brain as B, libd
-FAR, LAST, MID, MAXNEW, WAIT = 295, 312, 186, 3, False                # WAIT＝True：推關程式在算的時候也照跑
+FAR, LAST, MID, MAXNEW, WAIT = 318, 318, 186, 3, False                # WAIT＝True：推關程式在算的時候也照跑。2026-12-26 11:40 由 295／312 後移：次數大多用在第 301～345 關，而且有的隊會在 310～318 之間斷崖（呂綺玲308 93→43%）
 
 
 def TL(l): return MID if l < 300 else FAR if l < 329 else LAST
@@ -20,20 +20,33 @@ def use(p):
     return min((1 - p) / max(p, 1e-3), 1.2) + .02 * (1 - p) + SOFT * max(0, .45 - p)
 
 
-END = 340                                                  # 規劃看到第幾關（2026-12-26 07:20：現有的牌估計可到第 321 關，改看第 301 關後）
+END = 350                                                  # 規劃看到第幾關（2026-12-26 07:20：現有的牌估計可到第 321 關，改看第 301 關後）
 TOP = 339                                                  # 規劃到哪個敵陣編號為止（329～338 第 301 關才出現）
 
 
+def ahead(stage):
+    """從現在到公式第 END 關（同樣敵方等級）之前的每一關：[(實際關數, 難度折扣)]。公式第 200 關算 0、第 FAR 關以上算 1，中間平均約 0.3。
+    敵方等級量到變陡時（rogsim.virtual），關數和難度都跟著變。"""
+    out = []
+    for s in range(stage, 999):
+        v = R.virtual(s)
+        if v > END: break
+        out.append((s, 1 if v >= FAR else (max(0, v - 200) / (FAR - 200)) ** 1.7))
+    return out
+
+
 def segs(stage):
-    """從現在到第 END 關：(第 200 關前還有幾關, 第 201～300 關還有幾關, 第 301 關後還有幾關)。
-    第 200 關前也會遇到 300～310，但那時比規劃關數 FAR 容易，所以前段打 0.6 折。"""
-    return .6 * max(0, 201 - stage), .45 * max(0, 301 - max(stage, 201)), max(0, END + 1 - max(stage, 301))      # 第 201～300 關平均只有第 295 關的 0.45 倍難
+    """還有幾關（難度加權後）：(第 200 關前, 第 201～300 關, 第 301 關後)。"""
+    A = ahead(stage); return .6 * sum(s <= 200 for s, _ in A), sum(g for s, g in A if 200 < s <= 300), sum(g for s, g in A if s > 300)
 
 
 def weights(stage):
-    """到第 END 關前每組敵陣大約還會遇到幾次。"""
-    a, b, c = segs(stage); a /= 25; b /= 29; c /= 39
-    return {l: (a if l < 300 else .1 * a if l < 311 else 0) + (b if 300 <= l < 329 else 0) + (c * (1.4 if l < 329 else 1) if l >= 300 else 0) for l in list(range(200, 214)) + list(range(300, TOP))}
+    """之後每組敵陣大約還會遇到幾次（難度加權後）。第 200 關前也會遇到 300～310，但那時比規劃關數 FAR 容易很多，只算一點點。"""
+    w = {l: 0. for l in list(range(200, 214)) + list(range(300, TOP))}
+    for s, g in ahead(stage):
+        ids = [l for l in R.level_ids(s) if l in w]
+        for l in ids: w[l] += ((.6 if l < 300 else .06) if s <= 200 else g) / len(ids)
+    return w
 
 
 LATE = json.load(open(R.WORK / 'late.json', encoding='utf-8'))

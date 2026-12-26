@@ -9,14 +9,17 @@ import rogsim as R, libd, brain as B, draft, goals
 
 
 def choose(owned, options, stage, tag='il', nw=13, quiet=True):
-    t0 = time.time(); have = dict(owned); say = lambda s: quiet or print('  %s %.0f 秒 %d 萬場' % (s, time.time() - t0, fights // 10000), flush=True); T2, T3 = min(199, max(draft.MID, stage + 14)), draft.FAR; wt = {l: w for l, w in draft.weights(stage).items() if w > .05}
-    TL = {l: T2 if l < 300 else max(draft.TL(l), stage + 15) for l in wt}; CAP = {l: R.cap(TL[l]) for l in wt}; mean = lambda q: 1 - sum(wt[l] * draft.use(q[l]) for l in q) / sum(wt[l] for l in q); fights = 0      # 1－平均每關消耗次數
+    t0 = time.time(); have = dict(owned); say = lambda s: quiet or print('  %s %.0f 秒 %d 萬場' % (s, time.time() - t0, fights // 10000), flush=True); T2, T3 = min(199, max(draft.MID, stage + 14)), max(draft.FAR, R.virtual(stage) + 10); wt = {l: w for l, w in draft.weights(stage).items() if w > .05}
+    TL = {l: T2 if l < 300 else max(draft.TL(l), R.virtual(stage) + 10) for l in wt}; CAP = {l: R.cap(TL[l]) for l in wt}; mean = lambda q: 1 - sum(wt[l] * draft.use(q[l]) for l in q) / sum(wt[l] for l in q); fights = 0      # 1－平均每關消耗次數
     enc = {n: R.deck([(n, i)])[0] for n, i in owned}; cost = {n: R.cost([enc[n]]) for n in enc}; dk = lambda t: tuple(enc[n] for n in t)
 
     def run(items, k, seed0):
         """items＝[(deck, sid, lid)] → [(勝率, 剩餘卡差)]"""
-        nonlocal fights; u = list(dict.fromkeys(items)); fights += len(u) * k; res = R.run([(d, s, 0, TL[l], l) for d, s, l in u], k, seed0=seed0, tag=tag) if u else []
-        m = {x: (o['win'] / o['n'], o['left_down'] - o['left_up']) for x, o in zip(u, res)}; return [m[x] for x in items]
+        nonlocal fights; u = list(dict.fromkeys(items)); fights += len(u) * k; two = lambda l: (TL[l] - 6, TL[l] + 8) if k >= 30 and l >= 300 else (TL[l],)      # 同一隊會在某一關突然斷崖（呂綺玲308 第 310 關 93%、第 318 關 43%），所以後段看前後兩關的平均
+        J = [(x, T) for x in u for T in two(x[2])]; m = collections.defaultdict(list); G2 = collections.defaultdict(list); [G2[len(two(x[2]))].append((x, T)) for x, T in J]
+        for c, v in G2.items():
+            for (x, _), o in zip(v, R.run([(x[0], x[1], 0, T, x[2]) for x, T in v], k // c, seed0=seed0, tag=tag)): m[x].append((o['win'] / o['n'], o['left_down'] - o['left_up']))
+        m = {x: (sum(p for p, _ in v) / len(v), sum(q for _, q in v) / len(v)) for x, v in m.items()}; return [m[x] for x in items]
     # 1. 現在每組敵陣最好的幾隊
     J = []
     for l in wt:

@@ -266,22 +266,23 @@ def find_team(d, stage, lid, secs):
     """先用陣容庫當種子快搜；不夠穩就加深。回傳 (Opt, [(勝率, 候選)...])。"""
     BUSY.write_text(str(time.time()))
     try:
-        o = (fast.Fast if stage > 100 else opt.Opt)([tuple(x) for x in d['owned']], stage, [lid], tag='ft'); seeds = list(dict.fromkeys(libd.seeds(o, lid) + lib_seeds(d, o, lid)))
+        T = R.virtual(stage)                                   # 模擬用的關數：敵方等級和公式不同時換成等價的公式關數（rogsim.virtual）
+        o = (fast.Fast if stage > 100 else opt.Opt)([tuple(x) for x in d['owned']], T, [lid], tag='ft'); seeds = list(dict.fromkeys(libd.seeds(o, lid) + lib_seeds(d, o, lid)))
         r = o.search(seeds=seeds, wide=200, secs=secs, final=400) if stage > 100 else o.search(seeds=seeds, iters=12, wide=260, per0=10, secs=secs, final=400, quiet=True)
         alt = None
         for b in ((40,) if stage < 30 else (45, 110) if stage < 60 else (60, 180) if stage < 101 else (40, 100, 200, 300)):
             if r[0][0] >= (.93 if stage < 30 else .965 if stage < 166 else .985): break
             if stage > 100 and alt is None:                       # 別組敵陣的好隊、別的兵法拿來互試，免得一直卡在同一種打法
-                pos = {n: i for i, (n, _) in enumerate(o.owned)}; X = cross.cross([tuple(x) for x in o.owned], stage, lid, keep=24); alt = [(tuple(pos[n] for n in t), s, 0) for _, t, s in X]
+                pos = {n: i for i, (n, _) in enumerate(o.owned)}; X = cross.cross([tuple(x) for x in o.owned], T, lid, keep=24); alt = [(tuple(pos[n] for n in t), s, 0) for _, t, s in X]
                 say('  互試別組好隊：最好 %.0f%%（兵法%d）' % (100 * X[0][0], X[0][2]))
-            o2, q = fast.deep(o.owned, stage, lid, b, seeds=[c for _, c in r] + seeds, alt=alt) if stage > 100 else deepw.deep(o.owned, stage, lid, b, seeds=[c for _, c in r] + seeds)
+            o2, q = fast.deep(o.owned, T, lid, b, seeds=[c for _, c in r] + seeds, alt=alt) if stage > 100 else deepw.deep(o.owned, stage, lid, b, seeds=[c for _, c in r] + seeds)
             say('  加深 %d 秒 %.1f%% → %.1f%%（%s）' % (b, 100 * r[0][0], 100 * q[0][0], o2.info)); up = q[0][0] - r[0][0]; r = q if up > 0 else sorted(r + q, key=lambda x: -x[0])
             if up < .006 and r[0][0] >= FLOOR and (stage < 166 or b >= 100): break                 # 幾個起點都到頂了，再加深也沒用
             if stage > 100 and r[0][0] < {40: .06, 100: .2}.get(b, 0): break      # 差太多，再搜也到不了該打的勝率，省下電力直接考慮刷新
         if stage > 160 and r[0][0] < .92:                      # 難隊再從低關數爬一次坡（climb.py），找直接搜尋跳不過去的打法
-            own = [tuple(x) for x in o.owned]; pos = {n: i for i, (n, _) in enumerate(own)}; st = sorted({max(105, stage - k) for k in (50, 34, 20, 9, 0)})
+            own = [tuple(x) for x in o.owned]; pos = {n: i for i, (n, _) in enumerate(own)}; st = sorted({max(105, T - k) for k in (50, 34, 20, 9, 0)})
             q = climb.climb(own, lid, 40, tag='fc', say=lambda *x, **k: None, steps=st, extra=[([own[i][0] for i in c[0]], c[1]) for _, c in r[:6]])
-            z = [(tuple(pos[n] for n, _ in x[2]), x[3], 0) for x in q if x[0] >= stage - 9]; o.eval(z + [r[0][1]], 1000, 42); f = lambda c: o.stat[(c, 42)][0] / o.stat[(c, 42)][1]
+            z = [(tuple(pos[n] for n, _ in x[2]), x[3], 0) for x in q if x[0] >= T - 9]; o.eval(z + [r[0][1]], 1000, 42); f = lambda c: o.stat[(c, 42)][0] / o.stat[(c, 42)][1]
             say('  爬坡 %s｜這關 %.1f%% → %.1f%%' % (' '.join('%d:%.0f' % (x[0], 100 * x[1]) for x in q), 100 * f(r[0][1]), 100 * max([f(c) for c in z] + [0])))
             if z and max(map(f, z)) > f(r[0][1]): b = max(z, key=f); r = [(f(b), b)] + r
         # 下一關前要裝銘文：上陣的卡加統率不能超上限，所以勝率差不多時選留 2 點空位的隊
@@ -351,8 +352,8 @@ def finish(d, res, im, n, t0):
     im.save(ui.OUT + 'r%03d_%s.png' % (e['stage'], res))
     say('  →', '勝' if res == 'win' else '敗', '（本次第 %d 場，%.0f 秒）' % (n, time.time() - t0))
     if e['stage'] > 101 and ui.state(im) != 'map':         # 核對敵方等級，和公式不同就改用實測值往後推（2026-12-26 第 166 關：公式少算一半的成長，把 72% 看成 100%）
-        lv = foe_level(im); w = R.enemy_level(e['stage'])
-        if lv and lv != w and w - 5 <= lv <= w + 80: R.saw_level(e['stage'], lv); say('  敵方等級改用實測：第 %d 關 Lv%d（公式是 Lv%d），第 %d 關起推估 Lv%d' % (e['stage'], lv, w, e['stage'] + 1, R.enemy_level(e['stage'] + 1)))
+        lv = foe_level(im); w = R.real_level(e['stage'])
+        if lv and lv != w and w - 5 <= lv <= w + 80: R.saw_level(e['stage'], lv); say('  敵方等級改用實測：第 %d 關 Lv%d（公式是 Lv%d），第 %d 關起推估 Lv%d' % (e['stage'], lv, w, e['stage'] + 1, R.real_level(e['stage'] + 1)))
         elif lv == w: say('  敵方等級核對：Lv%d，相符' % lv)
     if res == 'win': ui.tap(540, 1500, 1.8)
     return res == 'win'
@@ -483,7 +484,7 @@ def main(maxn, stop, secs):
                         if k != 'map': bail(im, '回不到地圖')
                         d.setdefault('skipped', []).append(dict(stage=stage, lid=lid, p=round(p, 3))); spend('刷新', d, stage); continue
                 note = ''
-                try: note = reason.text(o.names(c), c[1], stage, lid) if stage > 100 else ''
+                try: note = reason.text(o.names(c), c[1], R.virtual(stage), lid) if stage > 100 else ''
                 except (SystemExit, Exception) as e: say('  理由算不出來', e)
                 if note: say('  理由：', note)
                 set_team(deck, c[1], [tuple(x) for x in d['owned']], stage)

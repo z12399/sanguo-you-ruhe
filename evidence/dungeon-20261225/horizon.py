@@ -29,5 +29,5 @@ if __name__ == '__main__':
     def at(s):
         a = max([T for T in TS if T <= s], default=TS[0]); b = min([T for T in TS if T >= s], default=TS[-1]); return U[a] if a == b else U[a] + (U[b] - U[a]) * (s - a) / (b - a)
     s, u = st, 0
-    while u < left and s < 600: u += at(s); s += 1
+    while u < left and s < 600: u += at(R.virtual(s)); s += 1
     print('從第 %d 關起，剩 %d 次，只靠現有的牌大約停在第 %d 關' % (st, left, s))

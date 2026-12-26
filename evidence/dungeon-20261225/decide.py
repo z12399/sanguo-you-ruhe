@@ -31,11 +31,11 @@ def dist(stage, gain=0.01):
         if s < T[0]: return y[0] + min(.12, max(0, -k)) * (T[0] - s)
         if s > T[-1]: return y[-1] + min(-.01, max(-.12, k)) * (s - T[-1])
         return y[i] + k * (s - T[i])
-    known = [l for l in N if l >= 300]
+    known = [l for l in N if l >= 300]; vs = R.virtual(stage)                                          # 敵方等級變陡時換成等價的公式關數
     for l in ids:
-        if l in N: z = at(N[l], stage)
+        if l in N: z = at(N[l], vs)
         elif l < 300: r = [x for x in libd.rows(l) if all(n in have for n in x[0])]; z = lg(max((x[2] for x in r), default=.98))
-        else: z = sum(at(N[q], stage) for q in known) / len(known)
+        else: z = sum(at(N[q], vs) for q in known) / len(known)
         P[l] = 1 / (1 + math.exp(-(z + gain * max(0, stage - st))))
     return tuple((1 / len(ids), round(P[l], 2)) for l in ids)
 
