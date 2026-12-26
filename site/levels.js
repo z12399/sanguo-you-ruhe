@@ -24,6 +24,52 @@ function starsDone(text) {
   return m ? Number(m[1]) : 0;
 }
 
+let budget = null;
+function bindBudget(d, plans) {
+  const panel = document.getElementById("budget");
+  if (!panel) return;
+  const inputs = routeInputs(d.routes, plans);
+  if (!budget) {
+    budget = d.routes.map(r => {
+      const got = starsDone(d.progress.find(x => x.route === r.name)?.stars);
+      let sum = 0;
+      return r.stages.filter(s => (sum += s.star) <= got).length;
+    });
+    budget.push(7);
+  }
+  panel.innerHTML = `<summary>精力分配試算 · 比較星數和元寶</summary>
+    <p class="note">填入已過關數和這批可用精力。預填上次進度，精力以 7 點為例。修改只用於本頁試算。</p>
+    <div class="budget-fields">${["魏已過","蜀已過","吳已過","精力"].map((t,i) =>
+      `<label>${t}<input type="number" inputmode="numeric" min="${i===3?1:0}" max="${i===3?21:35}" required value="${budget[i]}"></label>`).join("")}</div>
+    <div id="estimate" aria-live="polite"></div>
+    <p class="note">路徑假設每戰都過。換隊請展開下方路線模擬，依名稱查順序。平均值已計大退重試，令牌數等於過關數。使用舊計畫的勝且無陣亡率，含滿血單關，未計三線共用殘血和攻擊變化。只算到第 35 關，不含排名與累積獎勵。<a href="https://github.com/z12399/sanguo-you-ruhe/blob/main/docs/zhengfeng-budget-20261226.md">方法與限制</a></p>`;
+  const fields = [...panel.querySelectorAll("input")];
+  const target = panel.querySelector("#estimate");
+  function update() {
+    if (fields.some(f => !f.validity.valid)) {
+      target.textContent = "請輸入整數，已過 0～35 關、精力 1～21 點。";
+      return;
+    }
+    budget = fields.map(f => f.valueAsNumber);
+    const [a,b,c,n] = budget;
+    const results = ["stars","money"].map(key => planBudget(inputs,[a,b,c],n,key));
+    const same = JSON.stringify(results[0].path) === JSON.stringify(results[1].path)
+      && ["stars","money","wins"].every(k => results[0][k].toFixed(1) === results[1][k].toFixed(1));
+    target.innerHTML = results.slice(0,same?1:2).map((x,i) => {
+      const path = x.path.map(t => "魏蜀吳"[t.i] + " " + t.start + (t.start===t.end?"":"～"+t.end)).join(" → ");
+      const title = same ? "兩種目標路徑相同" : i===0 ? "星數優先" : "元寶優先";
+      const swaps = x.path.flatMap(t => {
+        const p = plans.find(v => v.route === d.routes[t.i].name);
+        return p.stages.slice(t.start-1,t.end).filter((s,j,list) => !j || s.lineup !== list[j-1].lineup)
+          .map(s => "魏蜀吳"[t.i] + s.stage + " 用 " + esc(s.lineup));
+      });
+      return `<div class="budget-result"><strong>${title}</strong>　${path || "已達試算上限"}<br>平均新增 ${x.stars.toFixed(1)} 星 · ${x.money.toFixed(1)} 元寶 · ${x.wins.toFixed(1)} 令牌<small style="display:block;margin-top:6px">${swaps.join("，")}</small></div>`;
+    }).join("");
+  }
+  panel.addEventListener("input",update);
+  update();
+}
+
 async function showZf() {
   const [levels, live] = await Promise.all([load("levels-zhengfeng"), load("levels-zhengfeng-live").catch(() => null)]);
   const plans = await load("zhengfeng-plan").catch(() => []);
@@ -42,6 +88,7 @@ async function showZf() {
     <p class="note">目前進度（${esc(d.updated)}）：${d.progress.map((p) =>
       `${esc(p.route)} <b>${esc(p.stars)}</b>`).join("、")}。底色綠＝已通過（依星數推算）。</p>
     ${nextStage(r, doneTo, plan, live && prog)}
+    ${live && plans.length === 3 ? '<details id="budget"></details>' : ""}
     <details><summary>規則、陣容與陣亡紀錄</summary>
       <div class="sec"><b>規則</b><ul class="plain">${d.rules.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
       <div class="sec"><b>用過的陣容</b><ul class="plain">${d.lineups.map((x) =>
@@ -60,6 +107,7 @@ async function showZf() {
         <td class="n">${s.wall >= 999999 ? "<b>全滅才勝</b>" : num(s.wall)}</td>
         <td class="n">${esc(s.strategy)}</td><td>${cardsHtml(s.cards)}</td></tr>`).join("")}</tbody></table></div>
     <p class="note">來源：${esc(d.source)}。「隨機：A／B」表示該格從列出的卡中抽一張。城牆 999,999 的關要消滅全部敵卡才算勝。</p>`;
+  bindBudget(d, plans);
   view.querySelectorAll("[data-r]").forEach((b) => b.onclick = () => { route = Number(b.dataset.r); showZf(); });
   bindFilter();
 }

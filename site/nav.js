@@ -8,6 +8,7 @@
     { key: "sm", label: "闖天關", href: "levels.html#smash" },
     { key: "dg", label: "探地牢", href: "dungeon.html" },
     { key: "tw", label: "主線與通天塔", href: "tower.html" },
+    { key: "vault", label: "寶庫", href: "vault.html" },
   ];
 
   function current() {
@@ -15,6 +16,7 @@
     if (page === "levels.html") return location.hash === "#smash" ? "sm" : "zf";
     if (page === "guild.html") return "gd";
     if (page === "dungeon.html") return "dg";
+    if (page === "vault.html") return "vault";
     if (page === "tower.html") return "tw";
     return "boss";
   }

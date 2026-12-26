@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三國又如何｜幻境寶庫</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<style>
+  .board {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+  .board button {background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 2px;cursor:pointer;font:inherit;font-weight:650}
+  .board small {display:block;color:var(--muted);font-weight:400}
+  .board button[aria-pressed=true] {background:var(--jade);color:#fff;border-color:var(--gold)}
+  .board button[aria-pressed=true] small {color:var(--gold)}
+  .board button[aria-pressed=true] small::before {content:"✓ "}
+  .calc {padding:12px 14px;background:var(--wash);border-radius:12px}
+  .calc label {display:flex;align-items:center;gap:10px;font-weight:700}
+  input {flex:1;min-width:0;accent-color:var(--jade)}
+  .calc p {margin:6px 0 0}
+  .calc strong {color:var(--accent)}
+  .guide li {margin-bottom:5px}
+  @media(max-width:600px){.board {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.board button{font-size:14px}}
+</style>
+</head>
+<body class="guide">
+<main class="wrap">
+  <header class="banner">
+    <div class="eyebrow">2026/12/26 早上 · 進庫時紀錄</div>
+    <h1>幻境寶庫</h1>
+    <div class="stamp">內圈每轉 600 元寶，只能帶走一件</div>
+  </header>
+  <h2>這盤值得追嗎？</h2>
+  <p>南華魂拿完是 28／30，突破丹拿完是 51 顆，兩者都還差一點才到下一個門檻。七殺!、亂世!、神農! 在闖天關的複驗都沒有明顯提升。這盤可以先留著。</p>
+  <h2>選出抽到就願意帶走的獎品</h2>
+  <p class="sub">從十二格都在時起算。可複選，遇到任一件就停。按鈕只做試算。</p>
+  <div class="board" id="board"></div>
+  <div class="calc">
+    <label>最多轉 <output id="count" for="limit">10</output> 次<input id="limit" type="range" min="1" max="12" value="10"></label>
+    <div aria-live="polite" id="answer"></div>
+  </div>
+  <p class="sub">放棄後該格消失。保證轉數只看格數，機率和平均花費則假設剩餘格等機率。內圈真實權重未知。</p>
+  <details open><summary>為什麼先保留？</summary>
+    <ul>
+      <li>南華已有兩張 1★，另有 22 魂。多 6 魂仍差 2 魂才湊到一張的份量。</li>
+      <li>突破丹原有 46 顆。S 卡 70 升 80 一張要 30 顆，拿完距兩張還差 9 顆。</li>
+      <li>司馬徽、董白、諸葛恪、陳到都有五星。神農! 有備品，七殺! 已裝在文鴦身上。</li>
+      <li>亂世! 的技能說明是 85% 機率讓一名敵人傷害隊友或城牆。闖天關以外的收益待驗證。</li>
+    </ul>
+    <p class="sub">持有依 12/25 快照。沒有把外圈已花的元寶重複計入。</p>
+  </details>
+  <details><summary>六盤看出哪些規律？</summary>
+    <p>12/20 和 12/25 早上十二格相同，只算一盤。最近兩次從外圈進庫，5、11 點都保留原位。12、1 點連兩盤都是司馬徽和董白，但 2、3 點換了人。</p>
+    <p>法正、程昱、南華都曾在 2、3 點互換位置。12、1 點目前沒見過同一張卡跨格，還不能斷定各有獨立獎池。</p>
+  </details>
+  <footer class="foot"><a href="https://github.com/z12399/sanguo-you-ruhe/blob/main/docs/phantom-vault-client-20261219.md">歷次盤面</a> · <a href="https://github.com/z12399/sanguo-you-ruhe/blob/main/docs/vault-budget-20261226.md">機率假設和計算</a></footer>
+</main>
+<script src="nav.js"></script>
+<script>
+"use strict";
+const items = ["司馬徽魂 ×10","董白魂 ×10","諸葛恪魂 ×6","南華魂 ×6","反噬5","陳到整卡","背水","七殺!","亂世!","神農!","突破丹 ×5","豪氣"];
+const board = document.getElementById("board");
+const limit = document.getElementById("limit");
+const answer = document.getElementById("answer");
+const fmt = n => Math.round(n).toLocaleString("zh-TW");
+function update() {
+  const n = +limit.value;
+  document.getElementById("count").value = n;
+  const k = board.querySelectorAll('[aria-pressed="true"]').length;
+  if (!k) { answer.textContent = "先選一件以上的獎品。"; return; }
+  const worst = 13 - k;
+  let miss = 1, spend = 0;
+  for (let i = 0; i < Math.min(worst,n); i++) {
+    spend += 600 * miss;
+    miss *= (12 - k - i) / (12 - i);
+  }
+  answer.innerHTML = `<p><strong>選了 ${k} 件 · 最多花 ${fmt(600*Math.min(worst,n))} 元寶</strong></p>
+    <p>${n >= worst ? "最晚第 " + worst + " 轉一定遇到其中一件。" : "仍可能落空。要保證遇到一件，需備 " + worst + " 轉（" + fmt(600*worst) + " 元寶）。"}</p>
+    <p>等機率假設下，${n} 轉內遇到的機率 ${((1-miss)*100).toFixed(2)}%，平均花 ${fmt(spend)} 元寶。</p>`;
+}
+items.forEach((name,i) => {
+  const btn = document.createElement("button");
+  btn.innerHTML = `<small>${i || 12} 點</small>${name}`;
+  btn.setAttribute("aria-pressed",String(i===3 || i===8 || i===10));
+  btn.onclick = () => { btn.setAttribute("aria-pressed",String(btn.getAttribute("aria-pressed") !== "true")); update(); };
+  board.append(btn);
+});
+limit.oninput = update;
+update();
+</script>
+</body>
+</html>

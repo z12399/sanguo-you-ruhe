@@ -50,6 +50,11 @@
   .next-stage small { color: var(--muted); }
   .next-stage ol { display: flex; flex-wrap: wrap; gap: 5px; padding: 0; margin: 6px 0; list-style-position: inside; }
   .next-stage li { background: var(--panel); border-radius: 6px; padding: 4px 7px; font-size: 14px; }
+  .budget-fields { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .budget-fields label { font-size:13px; color:var(--muted); }
+  .budget-fields input { display:block; width:100%; padding:8px; font-size:16px; margin-top:4px; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:7px; }
+  .budget-result { padding:10px; background:var(--wash); border-radius:10px; margin:8px 0; font-size:14px; }
+  .budget-result strong { color:var(--accent); }
   .single { color: var(--hot); white-space: nowrap; }
   .sec { margin-top: 18px; }
 </style>
@@ -71,6 +76,7 @@
 </footer>
 
 <script src="nav.js"></script>
+<script src="route-budget.js"></script>
 <script src="levels.js"></script>
 </body>
 </html>

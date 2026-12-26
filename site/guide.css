@@ -78,8 +78,8 @@
  .guide .wrap{padding-left:12px;padding-right:12px}
  .guide main{padding-top:10px}
  .guide .site-nav .brand{display:none}
- .guide .site-tabs{gap:0;justify-content:space-between}
- .guide .site-tabs a{font-size:13px;padding:11px 2px}
+ .guide .site-tabs{gap:0;justify-content:space-between;flex-wrap:wrap}
+ .guide .site-tabs a{font-size:clamp(11px,3.35vw,13px);padding:11px 2px}
  .days,.jump{gap:1px;font-size:14px}
  .banner{padding:12px 14px;background-size:100% 100%,auto 100%;background-image:linear-gradient(90deg,#123936 0%,#123936ef 35%,transparent 85%),url(ridge.svg);margin-bottom:10px}
  .banner h1{font-size:25px}
@@ -113,6 +113,10 @@
  .guide .overview td.c:not(:last-child) small{font-size:12px;line-height:1.45}
 }
 
+@media(max-width:345px){
+ .guide .site-tabs{justify-content:center;column-gap:9px}
+ .guide .site-tabs a{font-size:13px;padding:6px 4px}
+}
 .ov-ins{display:block}
 .guide .lt td.in{word-break:normal}
 
