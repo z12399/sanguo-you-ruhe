@@ -25,9 +25,28 @@ def adopt(l0):
     n.J0 = json.load(open(plan.F, encoding='utf-8')).get('J0', b1); n.refresh(); n.log.append('perturb %d %.1f→%.1f' % (l0, b1, j1)); n.save([x for x in N if x not in bad]); n.save(keep=n.keeps()); say('寫入 plan.json：%.2f 次，缺 %d 樣：' % (n.J(n.cur(), n.a), len(N) - len(bad)) + '、'.join('%s %.2f' % ('＋' + x[1] if x[0] == '卡' else '%s[%s]' % (x[2], x[1]), x[3]) for x in N[:24] if x not in bad)); o = n.cur(); say('  最低的：' + ' '.join('%s %.0f' % (plan.name(l), 100 * o[l][0]) for l in sorted(o, key=lambda l: o[l][0])[:22]))
 
 
-def main(l0, kth, rounds):
+TRIED = R.WORK / 'perturb-tried.json'
+
+
+def pick():
+    """自動挑一個最值得硬收的解法：每組敵陣放開找到的隊（free.jsonl），先用 .6×deps 粗估「這組省的－別組多花的」，前 6 名再真的打一遍算代價；試過的不再試。"""
+    s = plansearch.load(); s.J0 = 0; s.refresh(); s.deps(); o = s.cur(); tried = json.load(open(TRIED, encoding='utf-8')) if TRIED.exists() else []; X = []
+    for x in map(json.loads, open(R.WORK / 'free.jsonl', encoding='utf-8')):
+        l, t, sid = x[0], tuple(map(tuple, x[2])), x[3]; key = '%d|%d|%s' % (l, sid, '、'.join('%s[%s]' % y for y in t))
+        if l in s.wt and l in o and key not in tried and all(n in s.a for n, _ in t) and x[1] > o[l][0] + .04: X.append((key, l, t, sid))
+    best = {}
+    for key, l, t, sid in X:
+        hurt = {n: sum(v for e, v in d.items() if e % plan.H != l) for n, d in s.dep.items()}; C = [i for i, (n, i2) in enumerate(t) if i2 != s.a[n]]; Y = [tuple((n, s.a[n]) if i in S else (n, z) for i, (n, z) in enumerate(t)) for k in range(min(5, len(C))) for S in itertools.combinations(C, k)]
+        z = [p for p, _ in polish.rate([(y, sid) for y in Y], l, 60, 77)]; g = lambda y, p, c: s.full(l) * (draft.use(o[l][0]) - draft.use(p)) - sum(c(n, i) + s.rare(n, i) for n, i in y if i != s.a[n]); y, p = max(zip(Y, z), key=lambda v: g(*v, lambda n, i: .6 * hurt.get(n, 0) + plan.LI)); best[key] = (g(y, p, lambda n, i: .6 * hurt.get(n, 0) + plan.LI), l, t, sid, y, p)
+    R6 = sorted(best.items(), key=lambda v: -v[1][0])[:6]; out = []
+    for key, (g0, l, t, sid, y, p) in R6: c = sum(s.price(n, i, l) + s.rare(n, i) for n, i in y if i != s.a[n]); g1 = s.full(l) * (draft.use(o[l][0]) - draft.use(p)); out.append((g1 - .5 * c, key, l, t, sid)); say('  候選 %s %.0f→%.0f%%：這組省 %.2f、別組多花 %.2f｜%s' % (plan.name(l), 100 * o[l][0], 100 * p, g1, c, ' '.join('%s[%s←%s]' % (n, i, s.a[n]) for n, i in y if i != s.a[n])))      # 修補通常能救回一半，所以代價打五折排序
+    if not out or max(out)[0] < .25: say('沒有值得硬收的'); return None
+    b = max(out); TRIED.write_text(json.dumps(tried + [b[1]], ensure_ascii=False), encoding='utf-8'); return b[2:]
+
+
+def main(l0, kth, rounds, team=None):
     t0 = time.time(); s = plansearch.load(); s.J0 = 0; s.refresh(); s.deps(); a0 = dict(s.a); old = s.cur(); base = s.J(old, s.a); F = sorted((x for x in map(json.loads, open(R.WORK / 'free.jsonl', encoding='utf-8')) if x[0] == l0 and all(n in s.a for n, _ in x[2])), key=lambda x: -x[1])
-    t, sid = [tuple(x) for x in F[kth][2]], F[kth][3]
+    t, sid = team or ([tuple(x) for x in F[kth][2]], F[kth][3])
     fin = lambda n: s.a.get(n, '')
     hurt = {n: sum(v for q, v in d.items() if q % plan.H != l0) for n, d in s.dep.items()}; w = s.full(l0); X = [tuple((n, fin(n) if i in S else o) for i, (n, o) in enumerate(t)) for k in range(6) for S in itertools.combinations([i for i, (n, o) in enumerate(t) if o != fin(n)], k)]      # 這套解法裡哪些銘文值得搶：每一種「換回計畫版本」的組合都打，取「這組省的－別組多花的」最多的
     f = lambda x, p: w * draft.use(p) + sum(.6 * hurt.get(n, 0) + plan.LI + s.rare(n, o) for n, o in x if o != fin(n)); z = [x[0] for x in polish.rate([(x, sid) for x in X], l0, 60, 77)]; X = [x for x, _ in sorted(zip(X, z), key=lambda y: f(*y)) if any(o != fin(n) for n, o in x) and max(z) > 0 and _ > .5 * max(z)][:8]; z = [x[0] for x in polish.rate([(x, sid) for x in X], l0, 500, 78)]; px = {(n, o): s.price(n, o, l0) for x in X for n, o in x if o != fin(n)}; f = lambda x, p: w * draft.use(p) + sum(px[(n, o)] + s.rare(n, o) for n, o in x if o != fin(n)); t, p0 = min(zip(X, z), key=lambda y: f(*y)); p = [p0]
@@ -48,9 +67,12 @@ def main(l0, kth, rounds):
             g, a, z, c = best; g2, _ = s.confirm(a, z)
             if g2 > .02: b0 = s.p[l][0][0]; s.a = a; s.refresh(); s.deps(); gain += g2; say('  修 %s %.0f→%.0f，省 %.2f 次%s' % (plan.name(l), 100 * b0, 100 * s.p[l][0][0], g2, '｜換 ' + ' '.join('%s[%s]' % x for x in c.items()) if c else ''))
         j = s.J(s.cur(), s.a); say('第 %d 輪修補後 %.2f 次（原計畫 %.2f），%.0f 秒' % (r + 1, j, base, time.time() - t0))
-        if gain < .05 or j > base + 2.5: break
+        if gain < .05 or j > base + 3.5: break
     json.dump(dict(a=s.a, a0=a0, teams={str(l): [[list(x[1]), x[2], round(x[0], 3)] for x in v[:5]] for l, v in s.p.items()}), open(R.WORK / ('perturb-%d.json' % l0), 'w', encoding='utf-8'), ensure_ascii=False); adopt(l0)
     say('共 %.0f 秒' % (time.time() - t0))
 
 
-if __name__ == '__main__': adopt(int(sys.argv[2])) if sys.argv[1] == 'adopt' else main(int(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 0, int(sys.argv[3]) if len(sys.argv) > 3 else 2)
+if __name__ == '__main__' and sys.argv[1] == 'auto':
+    x = pick()
+    if x: main(x[0], 0, 2, (list(x[1]), x[2]))
+elif __name__ == '__main__': adopt(int(sys.argv[2])) if sys.argv[1] == 'adopt' else main(int(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 0, int(sys.argv[3]) if len(sys.argv) > 3 else 2)

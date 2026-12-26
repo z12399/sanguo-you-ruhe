@@ -54,9 +54,9 @@ def battery(tries=3):
 
 def reserve():
     """大核心背景搜尋的電量門檻（低於停、高於續）。2026-12-26 量測：閒置每小時充 14%、大小核心全開每小時掉 6%、只有推關加省電核心大約持平，
-    所以存下來的電幾乎都能給規劃用；第 300 關前的挑選最吃規劃品質，先用掉：12/27 05:00 前守住 40%，之後放到 20:00 的 26%。推關程式自己不受這個限制（22%）。"""
+    所以存下來的電幾乎都能給規劃用；第 300 關前的挑選最吃規劃品質，先用掉：12/27 05:00 前守住 32%（22:10 由 40% 調低，早點把計畫做好比較划算），之後放到 20:00 的 26%。推關程式自己不受這個限制（22%）。"""
     if os.environ.get('SG_RES'): return int(os.environ['SG_RES']), int(os.environ['SG_RES']) + 2      # 推關暫停、手機沒別的事時，臨時多用一點電
-    at = lambda s: time.mktime(time.strptime(s, '%Y-%m-%d %H:%M')); a, b = at('2026-12-27 05:00'), at('2026-12-27 20:00'); lo = 40 - 14 * min(1, max(0, (time.time() - a) / (b - a))); return lo, lo + 2
+    at = lambda s: time.mktime(time.strptime(s, '%Y-%m-%d %H:%M')); a, b = at('2026-12-27 05:00'), at('2026-12-27 20:00'); lo = 32 - 6 * min(1, max(0, (time.time() - a) / (b - a))); return lo, lo + 2
 
 
 def power(lo=22, hi=28, who=''):
