@@ -117,13 +117,15 @@ function nextStage(r, doneTo, plan, progress) {
   const stage = r.stages.find(x => x.stage === doneTo + 1);
   if (!stage) return "";
   const step = plan?.stages.find(x => x.stage === stage.stage);
-  const team = plan?.lineups[step?.lineup];
+  // 進度檔若指定了這一關的隊伍（next_team.stage 相符），優先於路線計畫
+  const own = progress.next_team?.stage === stage.stage ? progress.next_team : null;
+  const team = own ? own.cards : plan?.lineups[step?.lineup];
   return `<section class="next-stage">
     <h2>下一關 · ${stage.stage} ${esc(stage.name)}　${stage.star}★</h2>
     <p>${esc(progress.note)}</p>
-    ${team ? `<p><b>${esc(step.lineup)}</b> · 淨化 Lv60，設智能施放</p>
+    ${team ? `<p><b>${esc(own ? "這關用" : step.lineup)}</b> · 淨化 Lv60，設智能施放</p>
       <ol>${team.map(c => { const a = c.split(" "); return `<li>${esc(a[0])}<small>${esc(a.slice(2).join(" "))}</small></li>`; }).join("")}</ol>
-      <small>沿用路線計畫的出牌順序。群雄三線共用血量，開打前確認剩餘血量。</small>` : ""}
+      <small>${own ? "" : "沿用路線計畫的出牌順序。"}群雄三線共用血量，開打前確認剩餘血量。</small>` : ""}
   </section>`;
 }
 
