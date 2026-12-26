@@ -1,5 +1,10 @@
 # 資料來源索引
 
+## 2026-12-26 闖天關複核、探地牢模型測驗
+
+- Google Android 國際版 0.43.3。[闖天關複核](smash-review-20261226.md)使用 [12/26 的 344 張卡](../evidence/roster-20261226/cards.json)、[同日既有搜尋](../evidence/smash-retest-20261226/)及 12/25 圖鑑資料。另列不同持卡時期的對照及未測候選，未新增戰鬥模擬。
+- [探地牢題庫與評分](dungeon-quiz-20261226.md)採 12/25 設定、12/26 本機紀錄的[匿名數值摘錄](../evidence/dungeon-quiz-20261226/facts.json)。選牌名單、離線估計、測驗用機率及實戰結果分開註明。原始檔位置、讀取欄位與時點見題庫說明。
+
 ## 2026-12-26 網站持卡、幻境寶庫、亂世爭鋒
 
 - Google Android 0.43.3，持卡採 [12/25 快照](owned-now.md)，主推隊的卡位以 `python tools/check_site_roster.py` 核對。週三早場另見[12/23 實戰](../evidence/wed-am-live-20261223/README.md)，晚場沿用[冥陣測試](smash-shamoke-20261222.md)。王平與左慈升星後未由本次重測。
