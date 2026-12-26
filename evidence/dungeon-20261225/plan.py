@@ -11,6 +11,14 @@ import rogsim as R, brain as B, draft, fast, target, libd, climb
 TP, TPS, END2 = 318, (312, 326), draft.END                       # 搜尋時看第 TP 關；收不收看 TPS 兩關的平均（有的隊會在某一關突然斷崖，只看一關會被騙）；算到第幾關為止
 LI, LC = .02, .05                                          # 每多缺一個銘文、一張新卡算多少代價（次），免得收進沒用的改動
 F = R.WORK / 'plan.json'
+Q1, Q2, Q3 = (24, 200), 2000, 900                           # 初篩每隊打幾場（全部隊、前幾名再補）；複驗每組打幾場；算缺件價值時每組打幾場
+
+
+def shrink(new, old, n):
+    """差距小於誤差的就往 0 收：幾十組敵陣的雜訊加起來會比真正的進步還大（每組打 400 場時總次數的誤差約 ±0.3 次）。"""
+    d = new - old; v = max(.02, old * (1 - old)) * 1.3 / n; return old + d * d * d / (d * d + v) if d else old
+
+
 name = lambda l: '%s%d' % (R.ROG[l].get('name'), l)
 
 
@@ -40,7 +48,7 @@ class Plan:
 
     def add(s, l, t, sid): s.sh[l].setdefault((tuple(t), sid), 0.)
 
-    def rate(s, a, ls=None, touched=None, q=(40, 400), keep=4, sd=0):
+    def rate(s, a, ls=None, touched=None, q=Q1, keep=3, sd=0):
         """這個配置下每組敵陣的最好勝率 {敵陣: (勝率, 隊, 兵法)}。touched＝改過的卡：沒用到這些卡的隊沿用原本數字。"""
         ls = list(ls or s.wt); I = [(l, t, sid, a) for l in ls for (t, sid) in s.sh[l] if touched is None or touched & set(t)]; z = s.win(I, q[0], sd); by = collections.defaultdict(list)
         for (l, t, sid, _), p in zip(I, z): by[l].append((p, t, sid))
@@ -49,11 +57,12 @@ class Plan:
             if p > out.get(l, (-1,))[0]: out[l] = (p, t, sid)
         if touched is not None:
             for l in ls:
-                r = max((x for x in s.p.get(l, []) if not touched & set(x[1])), default=None, key=lambda x: x[0])      # 不含改動卡的隊
+                if l not in out: continue                   # 這組沒有任何一隊用到改動的卡：不受影響
+                X = [x for x in s.p.get(l, []) if not touched & set(x[1])][:2]; r = max(((p, *x[1:]) for x, p in zip(X, s.win([(l, x[1], x[2], a) for x in X], q[1], sd))), default=None, key=lambda x: x[0]) if len(X) else None      # 不含改動卡的隊
                 if r and r[0] > out.get(l, (-1,))[0]: out[l] = r
         return out
 
-    def refresh(s, q=(40, 400), keep=5):
+    def refresh(s, q=(24, 400), keep=5):
         """重算目前配置下每組敵陣的前幾名。"""
         I = [(l, t, sid, s.a) for l in s.wt for (t, sid) in s.sh[l]]; by = collections.defaultdict(list)
         for (l, t, sid, _), p in zip(I, s.win(I, q[0])): by[l].append((p, t, sid))
@@ -63,25 +72,36 @@ class Plan:
         for l in s.sh:                                      # 隊太多就留好的
             if len(s.sh[l]) > 26: g = {x[1:]: 1 for x in sorted(by[l], key=lambda x: -x[0])[:18]}; s.sh[l] = {k: 0. for k in s.sh[l] if k in g}
 
+    def damp(s, r, o, n):
+        """把 r 裡和現在 o 的差距按誤差收斂。"""
+        return {l: (shrink(x[0], o[l][0], n), *x[1:]) if l in o and x is not o[l] else x for l, x in r.items()}
+
     def J(s, r, a):
         """總次數＋缺件代價。r＝{敵陣: (勝率, …)}。"""
         used = {n for x in r.values() for n in x[1]}; return sum(s.wt[l] * draft.use(r[l][0] if l in r else 0) for l in s.wt) + LI * sum(a[n] != s.now.get(n, '') for n in a) + LC * len(used - set(s.now))
 
-    def cur(s): return {l: s.p[l][0] for l in s.wt if s.p.get(l)}
+    def cur(s, q=None):
+        """目前配置下每組敵陣最好的一隊；給 q 就用和初篩同樣場數、同樣種子的勝率，成對比較才公平。"""
+        L = [l for l in s.wt if s.p.get(l)]
+        if not q: return {l: s.p[l][0] for l in L}
+        X = [(l, x) for l in L for x in s.p[l][:3]]; out = {}
+        for (l, x), p in zip(X, s.win([(l, x[1], x[2], s.a) for l, x in X], q)):
+            if p > out.get(l, (-1,))[0]: out[l] = (p, *x[1:])
+        return out
 
     def trial(s, ch, extra=()):
         """把 ch＝{卡: 銘文} 收進配置會怎樣（extra＝這包改動帶來的新隊 [(敵陣, 隊, 兵法)]）。回傳 (省幾次, 新配置, 結果)。"""
         for l, t, sid in extra: s.add(l, t, sid)
-        a = {**s.a, **ch}; tch = {n for n in ch if s.a.get(n, '') != ch[n]} | {n for _, t, _ in extra for n in t if n not in s.now}; o = s.cur(); r = {**o, **s.rate(a, touched=tch or {'-'})}
+        a = {**s.a, **ch}; tch = {n for n in ch if s.a.get(n, '') != ch[n]} | {n for _, t, _ in extra for n in t if n not in s.now}; o = s.cur(Q1[1]); r = {**o, **s.rate(a, touched=tch or {'-'})}
         for l, t, sid in extra:                             # 只靠現有銘文就更好的隊也算
-            p = s.win([(l, t, sid, a)], 400)[0]
+            p = s.win([(l, t, sid, a)], Q1[1])[0]
             if p > r.get(l, (-1,))[0]: r[l] = (p, t, sid)
-        return s.J(o, s.a) - s.J(r, a), a, r
+        return s.J(o, s.a) - s.J(s.damp(r, o, Q1[1]), a), a, r
 
-    def confirm(s, a, r, n=600, sd=9):
-        """換一組種子複驗：只比有變的敵陣，兩邊各拿剛才選出的那一隊、用同樣的種子打，回傳省幾次（不受挑選偏誤影響）。"""
+    def confirm(s, a, r, n=Q2, sd=9):
+        """換一組種子、場數加多複驗：只比有變的敵陣，兩邊各拿剛才選出的那一隊、用同樣的種子打。回傳 (省幾次, {敵陣: (原本, 改後)})。"""
         o = s.cur(); L = [l for l in r if l not in o or r[l][1:] != o[l][1:] or any(s.a.get(n, '') != a.get(n, '') for n in r[l][1])]; A = s.win([(l, r[l][1], r[l][2], a) for l in L], n, sd); L2 = [l for l in L if l in o]; O = dict(zip(L2, s.win([(l, o[l][1], o[l][2], s.a) for l in L2], n, sd)))
-        return sum(s.wt[l] * (draft.use(O.get(l, 0)) - draft.use(p)) for l, p in zip(L, A)) - (s.J({}, a) - s.J({}, s.a))
+        return sum(s.wt[l] * (draft.use(O.get(l, 0)) - draft.use(shrink(p, O.get(l, 0), n))) for l, p in zip(L, A)) - (s.J({}, a) - s.J({}, s.a)), {l: (O.get(l, 0), p) for l, p in zip(L, A)}
 
     def sync(s):
         """推關程式又拿到新卡、新銘文：更新現況。計畫本來就沒打算動的卡，跟著改成現在的銘文（除非明顯比較差，那就把原本的記成還缺）。"""
@@ -95,17 +115,19 @@ class Plan:
     def take(s, a, note): s.a = a; s.refresh(); s.log.append(note); s.save()
 
     def need(s):
-        """還缺的每一樣：少了它會多用幾次、影響哪幾組敵陣。"""
-        o = s.cur(); used = {n for x in o.values() for n in x[1]}; out = []
+        """還缺的每一樣：少了它會多用幾次、影響哪幾組敵陣。先找少了它時最好的替代隊，再兩邊各打 Q3 場比。"""
+        o = s.cur(); used = {n for x in o.values() for n in x[1]}; out = []; T = []
         for n in s.a:
             i0 = s.now.get(n, '')
-            if s.a[n] != i0:
-                r = {**o, **s.rate({**s.a, n: i0}, touched={n}, q=(40, 400), keep=3)}; v = {l: round(s.wt[l] * (draft.use(r[l][0]) - draft.use(o[l][0])), 3) for l in o if r[l][0] < o[l][0] - .004}; out.append(('銘', s.a[n], n, round(sum(v.values()), 3), v))
-            if n not in s.now and n in used:
-                v = {}
-                for l in o:
-                    if n in o[l][1]: p = max((x[0] for x in s.p[l] if n not in x[1]), default=0); v[l] = round(s.wt[l] * (draft.use(p) - draft.use(o[l][0])), 3)
-                out.append(('卡', n, '', round(sum(v.values()), 3), v))
+            if s.a[n] != i0: a = {**s.a, n: i0}; T.append(('銘', s.a[n], n, a, {l: x for l, x in s.rate(a, ls=[l for l in o if n in o[l][1]], touched={n}).items()}))
+            if n not in s.now and n in used: T.append(('卡', n, '', s.a, {l: next((x for x in s.p[l] if n not in x[1]), (0, (), 0)) for l in o if n in o[l][1]}))
+        I = [(l, x[1], x[2], a) for _, _, _, a, r in T for l, x in r.items() if x[1]] + [(l, o[l][1], o[l][2], s.a) for l in o]; s.win(I, Q3, 5)
+        for k, op, n, a, r in T:
+            v = {}
+            for l, x in r.items():
+                p0 = s.win([(l, o[l][1], o[l][2], s.a)], Q3, 5)[0]; p = s.win([(l, x[1], x[2], a)], Q3, 5)[0] if x[1] else 0.; g = s.wt[l] * (draft.use(shrink(p, p0, Q3)) - draft.use(p0))
+                if g > .004: v[l] = round(g, 3)
+            out.append((k, op, n, round(sum(v.values()), 3), v))
         return sorted(out, key=lambda x: -x[3])
 
     def save(s, need=None):
@@ -178,7 +200,7 @@ def main(limit, secs):
         while X:
             V = [(s.trial(ch, [(l, t, sid)]), (p, t, sid, ch, l)) for p, t, sid, ch, l in X]; V.sort(key=lambda z: -z[0][0]); (g, a, r), x = V[0]; say('  各包省幾次：' + ' '.join('%s %+.2f' % (name(y[4]), q[0]) for q, y in V[:9]))
             if g < .03: break
-            g2 = s.confirm(a, r)                            # 換一組種子再確認，避免挑到運氣好的
+            g2, W = s.confirm(a, r)                         # 換一組種子再確認，避免挑到運氣好的
             if g2 > .02 and g > .03:
                 got += 1; b = s.cur().get(x[4], (0,))[0]; s.take(a, '%s %.0f→%.0f %s' % (name(x[4]), 100 * b, 100 * r[x[4]][0], ' '.join('%s[%s]' % z for z in x[3].items())))
                 say('  收：%s隊 %.0f→%.0f%%，全部省 %.2f 次（複驗 %.2f）→ 剩 %.1f 次｜%s｜%s' % (name(x[4]), 100 * b, 100 * r[x[4]][0], g, g2, s.J(s.cur(), s.a), ' '.join('%s[%s]' % z for z in x[3].items()) or '不用換銘文', '、'.join(x[1])))
@@ -191,7 +213,7 @@ def main(limit, secs):
         if X: say('試 %d 個目標隊' % len(X)); judge(X)
         if it % 7 == 6:
             K = singles(s, lw); say('單一銘文：' + '、'.join('%s[%s] %.2f' % (n, op, g) for g, n, op in K[:6])); judge([(0, *s.p[l][0][1:], {n: op}, l) for g, n, op in K[:6] for l in [next((l for l in s.wt if s.p.get(l) and n in s.p[l][0][1]), None)] if l])
-        if it % 9 == 8:
+        if it % 9 == 8 or X and s.log:                      # 目標隊收完就先存一次缺件，挑卡挑銘文馬上用得到
             N = s.need(); bad = [x for x in N if x[0] == '銘' and x[3] < LI]
             for x in bad: s.a[x[2]] = s.now.get(x[2], '')
             if bad: s.refresh(); say('退回沒用的：' + '、'.join('%s[%s]' % (x[2], x[1]) for x in bad))
