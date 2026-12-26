@@ -8,7 +8,7 @@ import collections, json, os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import rogsim as R, brain as B, draft, fast, target, libd, climb
 
-TP, TPS, END2 = 318, (312, 326), draft.END                       # 搜尋時看第 TP 關；收不收看 TPS 兩關的平均（有的隊會在某一關突然斷崖，只看一關會被騙）；算到第幾關為止
+TP, TPS, END2 = 318, (314, 336), draft.END                       # 搜尋時看第 TP 關；收不收看 TPS 兩關的平均（有的隊會在某一關突然斷崖，只看一關會被騙）；算到第幾關為止
 LI, LC = .02, .05                                          # 每多缺一個銘文、一張新卡算多少代價（次），免得收進沒用的改動
 F = R.WORK / os.environ.get('PLAN_FILE', 'plan.json')              # 想從別的起點再規劃一份來比，就設 PLAN_FILE=plan-b.json
 Q1, Q2, Q3 = (24, 200), 2000, 900                           # 初篩每隊打幾場（全部隊、前幾名再補）；複驗每組打幾場；算缺件價值時每組打幾場
