@@ -325,12 +325,13 @@ def enemy(im, stage):
 
 def fight(start=True, stage=None):
     if start: ui.tap(742, 1440, 2.5)
-    t = time.time(); seen = not start; odd = 0
+    t = time.time(); seen = not start; odd = 0; fight.live = None
     while time.time() - t < 150:
         k, im, a = look()
         if k in ('win', 'lose'): return k, im
         if k == 'nostam': bail(im, '體力不足')
-        if k == 'battle': seen = True; ui.tap(904, 1710, .8)
+        if k == 'battle':
+            seen = True; fight.live = im if fight.live is None else fight.live; ui.tap(904, 1710, .8)      # 留一張戰鬥中的畫面：勝負畫面常被跳過鍵關掉，敵方等級改從這張讀
         elif k == 'map' and stage and maxstage(im, stage) == stage: return 'win', im      # 勝利畫面被跳過鍵關掉了，用最大關數確認
         elif k == 'map' and stage and seen and maxstage(im, stage - 1) == stage - 1: return 'lose', im      # 失敗畫面被跳過鍵關掉了
         elif k in ('stage', 'map') and time.time() - t > 12:
@@ -343,8 +344,8 @@ def fight(start=True, stage=None):
 
 def foe_level(im):
     """勝負畫面左上角的敵方等級「LV.268」；幾種讀法裡有兩種以上讀到同一個三位數才算，否則回 None。"""
-    e = im.point(lambda v: min(255, int(v * 2.6))); c = e.crop((80, 176, 232, 216)); g = []
-    for v in (ui.white(c, 3, 170), ui.white(c, 4, 150), c.resize((c.width * 2, c.height * 2)), c.resize((c.width * 4, c.height * 4)), ui.white(c, 3, 200)):
+    e = im.point(lambda v: min(255, int(v * 2.6))); c = e.crop((80, 176, 232, 216)); r = im.crop((80, 176, 232, 216)); g = []      # 勝負畫面會變暗所以要調亮；戰鬥中的畫面不暗，用原圖
+    for v in (ui.white(c, 3, 170), ui.white(c, 4, 150), c.resize((c.width * 2, c.height * 2)), c.resize((c.width * 4, c.height * 4)), ui.white(c, 3, 200), ui.white(r, 3, 200), ui.white(r, 4, 170), r.resize((r.width * 3, r.height * 3)), r.resize((r.width * 4, r.height * 4))):
         for z in ui.ocr(v):
             x = ''.join(ch for ch in z[0].replace('O', '0').replace('o', '0') if ch.isdigit())
             if len(x) == 3: g.append(int(x))
@@ -355,11 +356,12 @@ def finish(d, res, im, n, t0):
     e = d.pop('pending'); e.update(win=int(res == 'win'), t=time.strftime('%m-%d %H:%M')); d['log'].append(e); B.save(d)
     im.save(ui.OUT + 'r%03d_%s.png' % (e['stage'], res))
     say('  →', '勝' if res == 'win' else '敗', '（本次第 %d 場，%.0f 秒）' % (n, time.time() - t0))
+    if ui.state(im) == 'map' and getattr(fight, 'live', None) is not None: im = fight.live; im.save(ui.OUT + 'live_last.png')
     if e['stage'] > 101 and ui.state(im) != 'map':         # 核對敵方等級，和公式不同就改用實測值往後推（2026-12-26 第 166 關：公式少算一半的成長，把 72% 看成 100%）
         lv = foe_level(im); w = R.real_level(e['stage'])
         if lv and lv != w and w - 5 <= lv <= w + 80: R.saw_level(e['stage'], lv); say('  敵方等級改用實測：第 %d 關 Lv%d（公式是 Lv%d），第 %d 關起推估 Lv%d' % (e['stage'], lv, w, e['stage'] + 1, R.real_level(e['stage'] + 1)))
         elif lv == w: say('  敵方等級核對：Lv%d，相符' % lv)
-    if res == 'win': ui.tap(540, 1500, 1.8)
+    if res == 'win' and ui.state(ui.shot()) != 'map': ui.tap(540, 1500, 1.8)
     return res == 'win'
 
 
