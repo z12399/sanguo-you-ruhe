@@ -14,7 +14,7 @@
 | 通天塔 | [第 84 關](https://z12399.github.io/sanguo-you-ruhe/tower.html#tower) | 83／92，第 84 關還沒有可用的隊 | [第 84 關](docs/tower-84-20261214.md)、[掃塔活動值不值得](docs/tower-event-20261226.md) |
 | 亂世爭鋒 | [三條路線](https://z12399.github.io/sanguo-you-ruhe/levels.html#zhengfeng) | 進度看網站 | [路線計畫](docs/zhengfeng-plan.md)、[精力分配試算](docs/zhengfeng-budget-20261226.md) |
 | 闖天關 | [各層敵陣](https://z12399.github.io/sanguo-you-ruhe/levels.html#smash) | 第 40～149 關敵陣對照 | [對照表說明](docs/smash-matchup-20261223.md) |
-| 幻境寶庫 | [內圈試算](https://z12399.github.io/sanguo-you-ruhe/vault.html) | 12/26 早上，六組不同盤面 | [格位與預算](docs/vault-budget-20261226.md) |
+| 幻境寶庫 | [內圈試算](https://z12399.github.io/sanguo-you-ruhe/vault.html) | 12/26 晚上新盤，各格出過什麼 | [格位與預算](docs/vault-budget-20261226.md) |
 | 探地牢 | [打法](https://z12399.github.io/sanguo-you-ruhe/dungeon.html) | 12/16 打到 50 關 | [實戰紀錄](docs/dungeon-live-20261212.md) |
 | 圖鑑 | [卡片、銘文、符文、兵法](https://z12399.github.io/sanguo-you-ruhe/catalog.html) | 12/25 版遊戲資料 | [來源與更新方法](docs/catalog-site.md) |
 

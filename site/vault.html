@@ -20,52 +20,86 @@
   .calc p {margin:6px 0 0}
   .calc strong {color:var(--accent)}
   .guide li {margin-bottom:5px}
+  .guide .pool th {display:table-cell}
+  .pool td {vertical-align:top}
+  .pool td:last-child {white-space:normal;line-height:1.6}
+  .pool td:first-child {font-weight:700}
+  .guide u {text-decoration:underline dotted;text-underline-offset:4px}
   @media(max-width:600px){.board {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.board button{font-size:14px}}
 </style>
 </head>
 <body class="guide">
 <main class="wrap">
   <header class="banner">
-    <div class="eyebrow">2026/12/26 早上 · 進庫時紀錄</div>
+    <div class="eyebrow">2026/12/26 晚上 · 進庫時紀錄</div>
     <h1>幻境寶庫</h1>
     <div class="stamp">內圈每轉 600 元寶，只能帶走一件</div>
   </header>
   <h2>這盤值得追嗎？</h2>
-  <p><b>三個六階銘文都不用追。</b>七殺!、亂世!、神農! 在闖天關換上去，最多只多 0～3 點勝率，都在誤差內。</p>
-  <p><b>要轉就只認南華魂 ×6</b>，當作堆 5★ 南華的長線。5★ 自帶豪氣，銘文格可以改放別的；每回合偷 1 個敵人 24% 攻擊（1★ 是 12%）。</p>
+  <p><b>要轉就認 2、3 點：南華魂 ×6、諸葛果魂 ×4。</b>元寶剩 3,800，最多轉 6 次。盤面會留著，不急著轉。</p>
+  <p><b>南華</b>是堆 5★ 的長線。5★ 自帶豪氣，銘文格可以改放別的；每回合偷 1 個敵人 24% 攻擊（1★ 是 12%）。</p>
+  <p><b>諸葛果</b>升 2★，週日邪神模擬從 2,013 萬到 2,265 萬，約多 13%。只是這格才 4 魂，拿了還差 16 魂。</p>
   <h2>選出抽到就願意帶走的獎品</h2>
   <p class="sub">從十二格都在時起算。可複選，遇到任一件就停。按鈕只做試算。</p>
   <div class="board" id="board"></div>
   <div class="calc">
-    <label>最多轉 <output id="count" for="limit">10</output> 次<input id="limit" type="range" min="1" max="12" value="10"></label>
+    <label>最多轉 <output id="count" for="limit">6</output> 次<input id="limit" type="range" min="1" max="12" value="6"></label>
     <div aria-live="polite" id="answer"></div>
   </div>
   <p class="sub">放棄後該格消失。保證轉數只看格數，機率和平均花費則假設剩餘格等機率。內圈真實權重未知。</p>
-  <details open><summary>5★ 南華還差多少？</summary>
+  <h2>每一格會出什麼</h2>
+  <p class="sub">外圈看過 4 盤、內圈 7 盤整理的，不是官方名單，之後可能出現新的。<u>底線</u>是你補充的，盤面紀錄還沒看到。</p>
+  <h3>外圈（幻境商店，每轉 150 元寶）</h3>
+  <table class="lt pool">
+    <tr><th>方位</th><th>機率</th><th>出過的</th></tr>
+    <tr><td>12、1</td><td>各 1.6%</td><td>S 卡魂 ×1：法正、左慈、王越、許褚、童淵、馬岱、<u>司馬徽</u></td></tr>
+    <tr><td>2</td><td>4%</td><td>S 卡整卡：王異、祝融、小喬</td></tr>
+    <tr><td>3、4</td><td>各 8%</td><td>A 卡整卡：張寶、潘鳳、黃蓋、夏侯惇、顏良</td></tr>
+    <tr><td>5</td><td>0.4%</td><td>稀有格。S 卡整卡：孫堅、童淵、花曼、陳到、鞠義；或元寶 ×600</td></tr>
+    <tr><td>6、7</td><td>各 20%</td><td>混沌 ×5～8、銅錢 ×30,000</td></tr>
+    <tr><td>8</td><td>15%</td><td>四階銘文：虛弱4、閃避4、雷咒4、亂箭4</td></tr>
+    <tr><td>9</td><td>20%</td><td>三階銘文：復仇3、多重3、攻城3、炮車3</td></tr>
+    <tr><td>10</td><td>4%</td><td>元寶 ×100～300</td></tr>
+    <tr><td>11</td><td>0.4%</td><td>稀有格。五階銘文：豪氣、還魂、反噬5、緩速、多重5</td></tr>
+  </table>
+  <h3>內圈（寶庫，每轉 600 元寶，機率沒公布）</h3>
+  <table class="lt pool">
+    <tr><th>方位</th><th>出過的</th></tr>
+    <tr><td>12、1</td><td>卡魂 ×10：左慈、于吉、王越、宋朝、司馬徽、董白、甄姬、<u>童淵</u></td></tr>
+    <tr><td>2、3</td><td>卡魂 ×6：南華、法正、程昱、龐德、王平、諸葛恪、<u>辛憲英</u><br>數量不同的：諸葛果 ×4、<u>呂布 ×3（位置不確定）</u></td></tr>
+    <tr><td>4、6</td><td>五階銘文：豪氣、背水、多重5、凌弱、冥陣、神速、城主、堅韌、反噬5、傳送、還魂</td></tr>
+    <tr><td>5、11</td><td>外圈同一格原位帶進來，轉外圈時就看得到</td></tr>
+    <tr><td>7、8、9</td><td>六階銘文：神農!、亂世!、悟法!、藍瞳!、紅瞳!、幻化!、鬥魂!、深淵!、群緣!、蜀緣!、開陽!、貪狼!、七殺!、朱雀!、青龍!、白虎!</td></tr>
+    <tr><td>10</td><td>進階金丹 ×60、覺醒丹 ×30、突破丹 ×5</td></tr>
+  </table>
+  <p class="sub">外圈機率照遊戲規則頁，從 12 點讀起；官方數字加起來是 103%，當相對比例看。劍魂!、擊破!、潔淨!、天雷!、絕殺! 你說寶庫不會出，七盤也都沒出現。</p>
+  <details open><summary>南華、諸葛果還差多少？</summary>
     <ul>
-      <li>現在有兩張 1★ 和 22 魂。餵掉第二張，還差 68 魂；兩張都留，還差 98 魂。</li>
-      <li>這盤拿到 6 魂後，還差 62 或 92 魂，之後要再拿到 11 次或 16 次。</li>
-      <li>闖天關只有打呂布 302 時多幾點，不值得單為闖天關堆。爭鋒、週二、週六和邪神還沒測。</li>
+      <li>南華：兩張 1★、28 魂。餵掉第二張，到 5★ 還差 62 魂；兩張都留，還差 92 魂。</li>
+      <li>這盤再拿 6 魂，還差 56 或 86 魂，之後要再拿 10 次或 15 次。</li>
+      <li>南華在闖天關只有打呂布 302 時多幾點。爭鋒、週二、週六和邪神還沒測。</li>
+      <li>諸葛果：一張 1★、10 魂，升 2★ 要 30 魂。</li>
     </ul>
   </details>
   <details><summary>其他格為什麼不追？</summary>
     <ul>
-      <li>突破丹原有 46 顆。S 卡 70 升 80 一張要 30 顆，拿完距兩張還差 9 顆。</li>
-      <li>司馬徽、董白、諸葛恪、陳到都有五星。神農! 有備品，七殺! 已裝在文鴦身上。</li>
-      <li>亂世! 的技能說明是 85% 機率讓一名敵人傷害隊友或城牆。闖天關以外的收益待驗證。</li>
+      <li>甄姬、宋朝、鞠義都有五星。</li>
+      <li>白虎!、神農! 各有 1 顆備品。蜀緣! 已裝在魯肅身上，第二顆要給誰還沒測過。</li>
+      <li>傳送、還魂是五階，用混沌石就洗得到。覺醒丹現有 123 顆。</li>
     </ul>
-    <p class="sub">持有依 12/25 快照。沒有把外圈已花的元寶重複計入。</p>
+    <p class="sub">卡魂、銘文和丹藥是 12/26 晚上讀的，卡片星級依 12/25 快照。</p>
   </details>
-  <details><summary>六盤看出哪些規律？</summary>
-    <p>12/20 和 12/25 早上十二格相同，只算一盤。最近兩次從外圈進庫，5、11 點都保留原位。12、1 點連兩盤都是司馬徽和董白，但 2、3 點換了人。</p>
-    <p>法正、程昱、南華都曾在 2、3 點互換位置。12、1 點目前沒見過同一張卡跨格，還不能斷定各有獨立獎池。</p>
+  <details><summary>七盤看出哪些規律？</summary>
+    <p>12、1 點的卡會互換：宋朝以前在 12 點，這盤在 1 點。2、3 點也一樣，法正、程昱、南華兩格都出過。</p>
+    <p>2、3 點不一定是 6 魂，這盤諸葛果只有 4 魂。南華七盤出現四次，神農! 連續三盤都在。</p>
+    <p>同一盤可以重複，這盤 6 點和 11 點都是還魂。</p>
   </details>
   <footer class="foot"><a href="https://github.com/z12399/sanguo-you-ruhe/blob/main/docs/phantom-vault-client-20261219.md">歷次盤面</a> · <a href="https://github.com/z12399/sanguo-you-ruhe/blob/main/docs/vault-budget-20261226.md">機率假設和計算</a></footer>
 </main>
 <script src="nav.js"></script>
 <script>
 "use strict";
-const items = ["司馬徽魂 ×10","董白魂 ×10","諸葛恪魂 ×6","南華魂 ×6","反噬5","陳到整卡","背水","七殺!","亂世!","神農!","突破丹 ×5","豪氣"];
+const items = ["甄姬魂 ×10","宋朝魂 ×10","諸葛果魂 ×4","南華魂 ×6","傳送","鞠義整卡","還魂","神農!","蜀緣!","白虎!","覺醒丹 ×30","還魂"];
 const board = document.getElementById("board");
 const limit = document.getElementById("limit");
 const answer = document.getElementById("answer");
@@ -88,7 +122,7 @@ function update() {
 items.forEach((name,i) => {
   const btn = document.createElement("button");
   btn.innerHTML = `<small>${i || 12} 點</small>${name}`;
-  btn.setAttribute("aria-pressed",String(i===3));
+  btn.setAttribute("aria-pressed",String(i===2||i===3));
   btn.onclick = () => { btn.setAttribute("aria-pressed",String(btn.getAttribute("aria-pressed") !== "true")); update(); };
   board.append(btn);
 });
