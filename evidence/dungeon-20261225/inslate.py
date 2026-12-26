@@ -5,7 +5,7 @@
 （例：于吉[重生5] 到第 340 關能少用 2.5 次，第 147、174 關出現過都沒選到）。
 用法：python inslate.py <關數> "<五個銘文>" """
 import collections, json, sys, time
-import rogsim as R, libd, brain as B, draft
+import rogsim as R, libd, brain as B, draft, goals
 
 
 def choose(owned, options, stage, tag='il', nw=13, quiet=True):
@@ -31,6 +31,8 @@ def choose(owned, options, stage, tag='il', nw=13, quiet=True):
     for l in L: L[l].sort(key=lambda z: -z[0])
     base = {l: L[l][0][0] for l in L}; weak = sorted((l for l in L if .04 <= base[l] <= .975), key=lambda l: -wt[l] * base[l] * (1 - base[l]))[:nw]
     use = collections.Counter(); [use.update({n: wt[l] for n in t}) for l in L for _, t, _ in L[l][:3]]; cards = [n for n, _ in use.most_common(26)]                  # 只看好隊常用的卡
+    GO = {(x[1], x[2]): v for x, v in goals.credit(owned, wt, base).items() if x[0] == '銘' and x[1] in options and x[2] in have and R.IID[x[1]] not in B.C[R.CID[x[2]]] and B.ALLOW[0](x[1], x[2])}      # 目標隊正在等的搭配（goals.py）
+    cards += sorted({n for _, n in GO} - set(cards))
 
     def variants(op, n, t, cap):
         """[(裝新銘文的隊, 同位置舊銘文的隊)]"""
@@ -86,9 +88,11 @@ def choose(owned, options, stage, tag='il', nw=13, quiet=True):
         val = {k: sum(wt[l] * f(max(keep(k, l), g(k, l))) for l in weak) for k in top}; top = sorted(top, key=lambda k: -val[k])[:n]
         C = collections.defaultdict(dict, {z: v for z, v in D.items() if e.get(z, 0) > ctl[z[1]] - slack})      # 明顯比現在差的敵陣不再細算，沿用這次的數字
     # 4. 不改隊形直接裝上去：先掃全部搭配，再和上面的優勝者放在一起定案
-    say('複篩'); few = lambda ks, n: sorted(ks, key=lambda k: -mean(worth(k)))[:n]; pair(keys, 30, 22, .01, .99); K = few(keys, 24); pair(K, 120, 32, .01, .99); U = list(dict.fromkeys(top + few(K, 7)))
+    say('複篩'); few = lambda ks, n: sorted(ks, key=lambda k: -mean(worth(k)))[:n]; pair(keys, 30, 22, .01, .99); K = few(keys, 24); pair(K, 120, 32, .01, .99); U = list(dict.fromkeys(top + few(K, 7) + list(GO)))
     pair(U, 800, 42, .01, .985); pair(U, 200, 44, .985001, 1.); pair(few(U, 4), 3000, 43, .01, .985); say('成對')
-    b = mean({**base, **ctl}); rows = [(mean(w), k[0], k[1], have[k[1]], w) for k in U for w in [worth(k)]]
+    b = mean({**base, **ctl}); bb = {**base, **ctl}
+    def goal(k, w): return sum(max(0, v - wt[l] * (draft.use(bb.get(l, 0)) - draft.use(w.get(l, 0)))) for l, v in GO[k][1].items()) / sum(wt[l] for l in bb) if k in GO else 0      # 目標隊缺件的分數，扣掉馬上就看得到的進步，不重複算
+    rows = [(mean(w) + goal(k, w), k[0], k[1], have[k[1]], w) for k in U for w in [worth(k)]]
     # 5. 五個都沒有明顯幫助（進步在誤差內）時，丟給沒在用的卡，不蓋掉主力的銘文；優先給還沒有銘文、而且這個銘文在好隊裡常配給它的卡
     try: ins = json.load(open(R.WORK / 'fp125ins.json', encoding='utf-8'))
     except Exception: ins = {}
@@ -98,6 +102,7 @@ def choose(owned, options, stage, tag='il', nw=13, quiet=True):
     nm = {i: n for n, i in R.CID.items()}; T = collections.defaultdict(list); win = rows[0][1:3] if rows else None
     b0 = {**base, **ctl}; up = sorted(((w - b0[l], l, w) for l, w in rows[0][4].items() if w - b0[l] >= .015), reverse=True)[:4] if rows else []
     choose.why = '五個都沒有明顯幫助，先給沒在用的卡，不蓋掉主力的銘文' if rows and not rows[0][4] else '幫到' + '、'.join('%s隊 %.0f→%.0f%%' % (R.ROG[l].get('name'), 100 * b0[l], 100 * w) for _, l, w in up) if up else '各隊差不多，選平均略好的'
+    if win in GO: choose.why = '目標隊在等這一樣（' + '、'.join('%s隊' % R.ROG[l].get('name') for l in GO[win][1]) + '）；' + choose.why
     for (l, d, s), (p, k) in found.items():                                                     # 好隊存進規劃隊庫（新銘文的只存這次選中的）
         if (k is None or k == win) and p >= base[l] - .02: T[l].append([[[R.NAME[c[0]], R.INAME.get(c[2], '')] for c in d], s, round(p, 3)])
     draft.save(T, TL)

@@ -1,14 +1,23 @@
 """探地牢決策：持牌狀態、找陣容、挑銘文、挑卡。全部靠離線模擬，只讀畫面上看得到的資訊。
 狀態檔 WORK/run.json：{'owned': [[卡名, 銘文名], ...], 'log': [...]}"""
-import collections, itertools, json, sys, time
+import collections, itertools, json, os, sys, time
 import rogsim as R, opt
 
 RUN = R.WORK / 'run.json'
 C = R.conflicts()
 
 
-def load(): return json.load(open(RUN, encoding='utf-8')) if RUN.exists() else dict(owned=[], log=[])
-def save(d): json.dump(d, open(RUN, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+PLUS = [c for c in os.environ.get('ROG_PLUS', '').split(',') if c]      # 假設已經拿到的卡（只給背景搜尋提前算用，不會寫進紀錄）
+
+
+def load():
+    d = json.load(open(RUN, encoding='utf-8')) if RUN.exists() else dict(owned=[], log=[]); have = {n for n, _ in d['owned']}
+    d['owned'] += [[c, ''] for c in PLUS if c not in have]; return d
+
+
+def save(d):
+    if PLUS: raise SystemExit('假設持牌的程式不可以改紀錄')
+    json.dump(d, open(RUN, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 
 
 ALLOW = [lambda op, n: True]          # 能不能把銘文 op 裝到卡 n（出戰中的卡加統率會超上限就不能選）

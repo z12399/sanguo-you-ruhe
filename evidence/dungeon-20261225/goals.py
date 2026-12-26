@@ -1,0 +1,39 @@
+"""目標隊的缺件換算：WORK/target.jsonl（target.py 算的「湊齊就打得過」的隊）裡，每一樣還沒到手的卡或銘文，值多少次刷新或重置。
+一隊湊齊能省 V＝之後會遇到幾次 ×（現在每次要用掉的 − 湊齊後每次用掉的）；還缺 m 樣就每樣記 V／m，再打 DISC 折（不一定湊得齊）。越接近湊齊，剩下的每一樣越值錢。
+用法：python goals.py（列出目前最值錢的缺件）"""
+import collections, json
+import rogsim as R, draft
+
+DISC = .6
+F = R.WORK / 'target.jsonl'
+
+
+def teams():
+    """每組敵陣的目標隊（可以有好幾隊）：[{l, T, p, sid, team, need}]"""
+    try: return [json.loads(x) for x in open(F, encoding='utf-8') if x.strip()]
+    except OSError: return []
+
+
+def missing(t, have):
+    """這一隊還缺什麼：[('卡', 卡名)] 或 [('銘', 銘文, 卡名)]。只算 target.py 確認過少了會變差的。"""
+    need = {a for a, _ in t['need']}; out = []
+    for n, i in t['team']:
+        if n not in have: out.append(('卡', n))
+        if i and '%s[%s]' % (n, i) in need and have.get(n) != i: out.append(('銘', i, n))
+    return out
+
+
+def credit(own, wt, now, most=6):
+    """own＝[(卡, 銘文)]，wt＝{敵陣: 還會遇到幾次}，now＝{敵陣: 現在最好的勝率}。回傳 {缺件: 值幾次}（同一件在好幾組敵陣都有用就加起來）。"""
+    have = dict(own); best = collections.defaultdict(dict)
+    for t in teams():
+        l = t['l']; m = missing(t, have); v = wt.get(l, 0) * (draft.use(now.get(l, 0)) - draft.use(t['p']))
+        if not m or len(m) > most or v <= 0: continue
+        for x in m: best[x][l] = max(best[x].get(l, 0), DISC * v / len(m))
+    return {x: (sum(v.values()), v) for x, v in best.items()}
+
+
+if __name__ == '__main__':
+    import brain as B, libd
+    d = B.load(); own = [tuple(x) for x in d['owned']]; C = credit(own, draft.weights(libd.stage_now(d)), draft.bases(own, 'gl'))
+    for x, (v, by) in sorted(C.items(), key=lambda z: -z[1][0])[:40]: print('%.2f 次 %s｜%s' % (v, '＋' + x[1] if x[0] == '卡' else '%s[%s]' % (x[2], x[1]), ' '.join('%s%d %.2f' % (R.ROG[l].get('name'), l, q) for l, q in sorted(by.items(), key=lambda z: -z[1]))))
