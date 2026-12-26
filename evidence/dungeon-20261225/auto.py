@@ -153,7 +153,7 @@ def set_team(want, sid, own, stage):
     out = sorted((n for n in cur if n and n not in want), key=lambda n: -cost[n]); add = sorted((n for n in want if n not in cur), key=lambda n: cost[n]); cap = R.cap(stage)
     while out or add:
         chg = True; room = cap - sum(cost[n] for n in cur if n)
-        P = [(o, n) for o in out for n in add if cost[n] - cost[o] <= room] if len(out) <= len(add) else []; pair = next((z for z in P if ui.faction(z[1]) == fac), P[0] if P else None)      # 換上去不會超統率的一對，同勢力優先
+        P = [(o, n) for o in out for n in add if cost[n] - cost[o] <= room] if len(out) <= len(add) else []; pair = max(P, key=lambda z: 2.4 * (ui.faction(z[1]) == fac) + 3.5 * (len(want) == 8 and None not in cur and cur.index(z[0]) == want.index(z[1])), default=None)      # 換上去不會超統率的一對；同勢力少切一次篩選（2.4 秒），直接換在該站的位置少拖一次（3.5 秒）
         if pair:
             o, n = pair; out.remove(o); add.remove(n); s = cur.index(o); ui.tap(*ui.SLOT[s], 1.2); ui.tap(195, 1615, 1.5)
         elif out:                                                # 要拿掉的比較多，或直接換會超統率：先卸下最貴的
@@ -171,7 +171,7 @@ def set_team(want, sid, own, stage):
     occ = [i for i in range(8) if cur[i]]
     for j, i in enumerate(occ):
         if cur[i] != want[j]:
-            q = cur.index(want[j]); chg = True; ui.swipe(*ui.SLOT[q], *ui.SLOT[i], 600, .9); im = ui.shot(); cur = ui.lineup(im, names)
+            q = cur.index(want[j]); chg = True; ui.swipe(*ui.SLOT[q], *ui.SLOT[i], 600, .9); im = ui.shot(); cur = ui.lineup(im, want)
             if cur[i] != want[j]: bail(im, '換位失敗 %s' % cur)
     if label(im) != SNAME[sid]: set_strategy(sid); chg = True
     im = ui.shot(); cur = [n for n in ui.lineup(im, names) if n]
