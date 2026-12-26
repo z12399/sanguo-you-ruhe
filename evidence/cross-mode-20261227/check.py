@@ -142,6 +142,16 @@ def records():
         print(lid, "候選、首位、次位", sum(x[-1] for x in rows),
               *(Counter(x[i] for x in rows for _ in range(x[-1])) for i in (0, 1)))
     assert data["openings"]["303"] == [["甘宁", "卑弥呼", "伏皇后", "鞠义", 12, 24]]
+    next_plan = json.loads((HERE / "followup.json").read_text(encoding="utf-8"))
+    later = next_plan["openings"]
+    assert later["303"] == data["openings"]["303"]
+    assert sum(x[-1] for x in later["301"] if x[1] == "诸葛果") == 21
+    assert sum(x[-1] for x in later["301"]) == 27
+    high = later["309"] + later["310"]
+    assert all(x[0] == "周处" for x in high)
+    assert sum(x[-1] for x in high if x[1] == "荀彧") == 54
+    assert sum(x[-1] for x in high) == 59
+    assert all(set(x[:2]) == {"周处", "吕绮玲"} for x in later["308"])
     z = [x for x in data["record"] if x["lid"] == 303]
     assert [x["stage"] for x in z] == [141, 184, 195, 196]
     assert all((x["deck"][0], x["ins"][0], x["win"]) == ("甘宁", "假死4", 1) for x in z)
