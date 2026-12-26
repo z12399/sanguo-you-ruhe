@@ -10,7 +10,7 @@ def load():
     for l, v in q['sh'].items():
         for t, sid in v:
             if all(n in s.a for n in t): s.add(int(l), t, sid)
-    s.p = {int(l): [(x[0], tuple(x[1]), x[2])] for l, x in q['p'].items() if all(n in s.a for n in x[1])}; s.dep = {n: {int(l): x for l, x in v.items()} for n, v in q.get('dep', {}).items()}; return s
+    s.p = {int(l): v for l, V in ({**q['top'], **q.get('toph', {})} if q.get('top') else {l: [x] for l, x in q['p'].items()}).items() for v in [[(x[0], tuple(x[1]), x[2]) for x in V if all(n in s.a for n in x[1])]] if v}; s.dep = {n: {int(l): x for l, x in v.items()} for n, v in q.get('dep', {}).items()}; return s
 
 
 def main(limit, secs):

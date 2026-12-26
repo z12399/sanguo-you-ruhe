@@ -4,7 +4,7 @@
 import json, os, re, sys, time
 import numpy as np
 from PIL import Image
-import ui, brain as B, rogsim as R, opt, libd, deepw, inswide, inslate, faces, decide, fast, cross, climb
+import ui, brain as B, rogsim as R, opt, libd, deepw, inswide, inslate, faces, decide, fast, cross, climb, planpick
 import why as reason
 
 SNAME = {1: '雷暴', 2: '援兵', 3: '石肤', 4: '破魔', 5: '鼓舞', 6: '骨刺', 7: '爆破', 8: '复生', 9: '毁灭', 10: '术镜', 11: '净化', 12: '修葺', 13: '禁言', 14: '缴械', 15: '封印', 16: '晕眩'}
@@ -210,15 +210,20 @@ def do_ins(im, d, stage, secs):
     q = None
     if stage >= 36:                                     # 後段：連沒上場的卡一起考慮
         BUSY.write_text('ins')
-        try: q = inslate.choose(ow, op5, stage) if stage >= 107 else inswide.choose(ow, op5, stage)
+        try:
+            mod = planpick if stage > 224 else inslate if stage >= 107 else inswide      # 第 225 關起照「計畫湊齊後能省幾次」挑（planpick.py）；算不出來就退回舊方法
+            try: q = mod.choose(ow, op5, stage)
+            except Exception as x:
+                if mod is not planpick: raise
+                say('  計畫版挑銘文出錯，改用舊方法：', repr(x)[:200]); mod = inslate; q = mod.choose(ow, op5, stage)
         finally: BUSY.unlink(missing_ok=True)
-        if q: say('  銘文：第 %d 關%s' % (q[0], (inslate if stage >= 107 else inswide).choose.info))
+        if q: say('  銘文：第 %d 關%s' % (q[0], mod.choose.info))
     T, r = q or (B.choose_ins_lib(ow, op5, stage) if stage >= 11 else None) or B.choose_ins(ow, op5, stage, secs)
     base = next(p for p, i, n, o in r if i == '-')
     r = [x for x in r if x[1] != '-']; p, i, n, old = r[0]
     say('第%d關前銘文' % stage, '、'.join(opts), '→ 選', i, '給', n, '（原%s）' % (old or '無'), '第%d關池 %.1f%%→%.1f%%' % (T, 100 * base, 100 * p),
         '次選 ' + '；'.join('%s→%s %.1f%%' % (x[1], x[2], 100 * x[0]) for x in r[1:3]))
-    do_ins.why = getattr(inslate.choose, 'why', '') if q and stage >= 107 else ''
+    do_ins.why = getattr(mod.choose, 'why', '') if q and stage >= 107 else ''
     if do_ins.why: say('  理由：', do_ins.why)
     ui.tap(148 + 194 * opts.index(i), 1006, 1.4); a = ui.shot(); t = ''.join(ui.T2S(z[0]) for z in ui.ocr(a.crop((160, 900, 960, 1200))))
     r2, n2, _ = ui.read_name(a.crop((440, 948, 640, 1000)), K)
@@ -487,7 +492,7 @@ def pace(d, stage):
             end = time.mktime(time.strptime(c['end'], '%Y-%m-%d %H:%M'))
             t = max(time.mktime(time.strptime(c['end'][:5] + e['t'], '%Y-%m-%d %H:%M')) for e in d['log'][-12:] if 'win' in e)
         except Exception as x: say('  時間表讀不到，不等：', x); return told
-        left = t + (end - t) / max(1, c['last'] - stage + 2) - 480 - time.time()      # 挑銘文、找陣容加打一場大約 8 分鐘
+        left = t + (end - t) / max(1, c['last'] - stage + 2) - 330 - time.time()      # 挑銘文、找陣容加打一場大約 5 分半（12/26 18:00 改用勢力篩選和計畫版挑銘文後）
         if left <= 0: return told
         if not told: say('  照時間表在地圖頁等 %.0f 分鐘，讓背景搜尋多算（這關分到 %.0f 分鐘）' % (left / 60, (end - t) / max(1, c['last'] - stage + 2) / 60)); told = True
         time.sleep(min(20, left + 1))
