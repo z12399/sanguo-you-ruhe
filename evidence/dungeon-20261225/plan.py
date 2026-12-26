@@ -130,10 +130,22 @@ class Plan:
             out.append((k, op, n, round(sum(v.values()), 3), v))
         return sorted(out, key=lambda x: -x[3])
 
-    def save(s, need=None):
+    def keeps(s, q=(24, 300)):
+        """計畫裡已經裝對的銘文，各值幾次（換掉會多用幾次）：{卡: [銘文, 合計, {敵陣: 幾次}]}。挑銘文時用來避免把它蓋掉。"""
+        o = s.cur(q[1]); used = {n for x in o.values() for n in x[1]}; out = {}
+        for n in used:
+            i = s.now.get(n, '')
+            if not i or s.a[n] != i: continue
+            r = s.rate({**s.a, n: ''}, ls=[l for l in o if n in o[l][1]], touched={n}, q=q); v = {l: round(s.wt[l] * (draft.use(shrink(x[0], o[l][0], q[1])) - draft.use(o[l][0])), 3) for l, x in r.items()}; v = {l: x for l, x in v.items() if x > .02}
+            if v: out[n] = [i, round(sum(v.values()), 3), v]
+            idle()
+        return out
+
+    def save(s, need=None, keep=None):
         d = json.load(open(F, encoding='utf-8')) if F.exists() else {}
         d.update(t=time.time(), when=time.strftime('%m-%d %H:%M'), a={n: i for n, i in s.a.items() if i != s.now.get(n, '')}, J=round(s.J(s.cur(), s.a), 2), J0=round(s.J0, 2), p={l: [round(x[0], 3), list(x[1]), x[2]] for l, x in s.cur().items()}, sh={l: [[list(t), sid] for t, sid in v] for l, v in s.sh.items()}, log=s.log[-60:])
         if need is not None: d['need'] = need
+        if keep is not None: d['keep'] = keep
         q = F.with_suffix('.tmp'); q.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8'); q.replace(F)
 
 
@@ -171,7 +183,7 @@ def singles(s, lw, top=26):
 
 
 def main(limit, secs):
-    t0 = time.time(); d = B.load(); own = [tuple(x) for x in d['owned']]; st = libd.stage_now(d); new = draft.pool({n for n, _ in own}); s = Plan(own, new, st); lw = target.liked(); say = lambda *x: print(time.strftime('%H:%M:%S'), *x, flush=True)
+    t0 = time.time(); idle(); d = B.load(); own = [tuple(x) for x in d['owned']]; st = libd.stage_now(d); new = draft.pool({n for n, _ in own}); s = Plan(own, new, st); lw = target.liked(); say = lambda *x: print(time.strftime('%H:%M:%S'), *x, flush=True)
     for l in s.wt:
         for r in draft.own_rows(own, l, 12): s.add(l, r[0], r[1])
     old = json.load(open(F, encoding='utf-8')) if F.exists() else {}
@@ -228,7 +240,7 @@ def main(limit, secs):
             N = s.need(); bad = [x for x in N if x[0] == '銘' and x[3] < LI]
             for x in bad: s.a[x[2]] = s.now.get(x[2], '')
             if bad: s.refresh(); say('退回沒用的：' + '、'.join('%s[%s]' % (x[2], x[1]) for x in bad))
-            s.save(N); say('還缺 %d 樣，最值錢：' % (len(N) - len(bad)) + '、'.join('%s %.2f' % ('＋' + x[1] if x[0] == '卡' else '%s[%s]' % (x[2], x[1]), x[3]) for x in N[:12]))
+            s.save(N); s.save(keep=s.keeps()); say('還缺 %d 樣，最值錢：' % (len(N) - len(bad)) + '、'.join('%s %.2f' % ('＋' + x[1] if x[0] == '卡' else '%s[%s]' % (x[2], x[1]), x[3]) for x in N[:12]))
         o = s.cur(); l = max(s.wt, key=lambda l: s.wt[l] * min(1.1, draft.use(o[l][0])) * (.25 if o[l][0] < .05 else 1) / (1 + seen[l]) ** 1.2 if l in o else 0)      # 接近 0% 的敵陣這裡搜不出方向，交給 target.py 爬坡; seen[l] += 1; it += 1; b = o[l][0] if l in o else 0
         r = search(s, l, secs, lw); say('%s %.0f%% → %s' % (name(l), 100 * b, ' '.join('%.0f（換%d）' % (100 * p, len(ch)) for p, _, _, ch in r[:4]))); judge([(p, t, sid, ch, l) for p, t, sid, ch in list({(x[1], x[2]): x for x in r[::-1]}.values())[::-1][:3] if p > b + .02])
     N = s.need(); s.save(N); say('結束：%.1f → %.1f 次' % (s.J0, s.J(s.cur(), s.a)))
