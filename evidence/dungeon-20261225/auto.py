@@ -352,13 +352,28 @@ def foe_level(im):
     return max(set(g), key=g.count) if g and max(g.count(q) for q in set(g)) >= 2 else None
 
 
+def live_level(im):
+    """戰鬥中的畫面讀敵方等級：左上角「LV.346」只留最白的字（白髮的頭像會干擾），再用城牆數字對一次（第 90 級後城牆＝87000＋3000×(等級－90)）。兩次以上一樣才算，否則回 None。"""
+    if im is None: return None
+    r, c, g = im.crop((80, 176, 232, 216)), im.crop((280, 205, 470, 275)), []
+    for v in (ui.white(r, 3, 235), ui.white(r, 3, 245), ui.white(r, 4, 250), ui.white(r, 4, 240)):
+        x = ''.join(ch for z in ui.ocr(v, 'one') for ch in z[0].replace('O', '0').replace('o', '0') if ch.isdigit())
+        if len(x) == 3: g.append(int(x))
+    for k in (1.5, 2, 2.5, 3):
+        for z in ui.ocr(c.resize((int(c.width * k), int(c.height * k)))):
+            x = ''.join(ch for ch in z[0].replace('O', '0').replace('o', '0') if ch.isdigit())
+            if 5 <= len(x) <= 7 and (int(x) - 87000) % 3000 == 0 and int(x) > 87000: g.append(90 + (int(x) - 87000) // 3000)
+    return max(set(g), key=g.count) if g and max(g.count(q) for q in set(g)) >= 2 else None
+
+
 def finish(d, res, im, n, t0):
     e = d.pop('pending'); e.update(win=int(res == 'win'), t=time.strftime('%m-%d %H:%M')); d['log'].append(e); B.save(d)
     im.save(ui.OUT + 'r%03d_%s.png' % (e['stage'], res))
     say('  →', '勝' if res == 'win' else '敗', '（本次第 %d 場，%.0f 秒）' % (n, time.time() - t0))
-    if ui.state(im) == 'map' and getattr(fight, 'live', None) is not None: im = fight.live; im.save(ui.OUT + 'live_last.png')
+    if ui.state(im) == 'map' and getattr(fight, 'live', None) is not None: im = fight.live
+    if getattr(fight, 'live', None) is not None: fight.live.save(ui.OUT + 'live_last.png')
     if e['stage'] > 101 and ui.state(im) != 'map':         # 核對敵方等級，和公式不同就改用實測值往後推（2026-12-26 第 166 關：公式少算一半的成長，把 72% 看成 100%）
-        lv = foe_level(im); w = R.real_level(e['stage'])
+        w = R.real_level(e['stage']); lv = live_level(getattr(fight, 'live', None)); lv = lv if lv and w - 5 <= lv <= w + 80 else foe_level(im)
         if lv and lv != w and w - 5 <= lv <= w + 80: R.saw_level(e['stage'], lv); say('  敵方等級改用實測：第 %d 關 Lv%d（公式是 Lv%d），第 %d 關起推估 Lv%d' % (e['stage'], lv, w, e['stage'] + 1, R.real_level(e['stage'] + 1)))
         elif lv == w: say('  敵方等級核對：Lv%d，相符' % lv)
     if res == 'win' and ui.state(ui.shot()) != 'map': ui.tap(540, 1500, 1.8)
