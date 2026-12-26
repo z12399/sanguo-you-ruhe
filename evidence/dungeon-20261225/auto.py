@@ -149,20 +149,20 @@ def set_team(want, sid, own, stage):
     ui.tap(302, 1440, 1.0); k, im, a = wait({'editor'})
     if k != 'editor': bail(im, '進不了佈陣')
     cost = dict((n, R.cost(R.deck([(n, i)]))) for n, i in own); names = [n for n, _ in own]
-    cur = ui.lineup(im, names); chg = False; first = True
+    cur = ui.lineup(im, names); chg = False; fac = None      # fac＝選卡頁現在用哪個勢力篩選；同勢力的連著換，少切幾次
     out = sorted((n for n in cur if n and n not in want), key=lambda n: -cost[n]); add = sorted((n for n in want if n not in cur), key=lambda n: cost[n]); cap = R.cap(stage)
     while out or add:
         chg = True; room = cap - sum(cost[n] for n in cur if n)
-        pair = next(((o, n) for o in out for n in add if cost[n] - cost[o] <= room), None) if len(out) <= len(add) else None      # 換上去不會超統率的一對
+        P = [(o, n) for o in out for n in add if cost[n] - cost[o] <= room] if len(out) <= len(add) else []; pair = next((z for z in P if ui.faction(z[1]) == fac), P[0] if P else None)      # 換上去不會超統率的一對，同勢力優先
         if pair:
             o, n = pair; out.remove(o); add.remove(n); s = cur.index(o); ui.tap(*ui.SLOT[s], 1.2); ui.tap(195, 1615, 1.5)
         elif out:                                                # 要拿掉的比較多，或直接換會超統率：先卸下最貴的
             o, n = out.pop(0), None; s = cur.index(o); ui.tap(*ui.SLOT[s], 1.2); ui.tap(875, 1615, 1.5)
         else:
-            n = add.pop(0); s = cur.index(None); ui.tap(*ui.SLOT[s], 1.5)
+            n = next((x for x in add if ui.faction(x) == fac), add[0]); add.remove(n); s = cur.index(None); ui.tap(*ui.SLOT[s], 1.5)
         if n:
-            if not ui.pick(n, check=first): bail(ui.shot('err_list'), '清單裡找不到 %s' % n)
-            first = False
+            if not ui.pick(n): bail(ui.shot('err_list'), '清單裡找不到 %s' % n)
+            fac = ui.faction(n)
         time.sleep(.3); im = ui.shot(); now = ui.lineup(im, [x for x in names if x in want or x in cur])      # 中途只和這次會出現的卡比（全部 70 張要 2.5 秒）；最後保存前會用全部的卡再核對一次
         if now[s] != n:
             time.sleep(1); im = ui.shot(); now = ui.lineup(im, names)
@@ -231,7 +231,7 @@ def equip(d, stage, i, n, opts):
     """選卡清單（已鎖定銘文 i）裡把它裝給卡 n。"""
     old = dict((x, y) for x, y in d['owned'])[n]
     m = 4 + len(d['owned']) // 8                          # 一次捲兩排（8 張）
-    if ui.show_all(ui.shot()): say('  卡片清單改回顯示全部')
+    if ui.set_filter(ui.shot(), ui.faction(n)) is None: say('  勢力篩選切不過去，改用全部慢慢找' if ui.show_all(ui.shot()) else '  勢力篩選切不過去')
     for q in range(2 * m):                              # 先往下找，再回頭往上找一輪
         a = ui.shot(); s, x, y = ui.locate(a, n)
         if s > .85 and 600 < y < 1480: break

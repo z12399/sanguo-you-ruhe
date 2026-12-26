@@ -177,50 +177,85 @@ def lineup(img, names):
     return out
 
 
+# ---- 選擇卡牌頁：右上的篩選 ----（使用者 2026-12-26 建議：牌越來越多，用「全部」一頁一頁捲太慢，改按勢力篩選）
+PAGEF, FILTF = OUT + 'pick-page.json', OUT + 'filter.npz'
+FPOS = {'全部': (262, 828), '0': (540, 1064), '1': (540, 1184), '2': (818, 828), '3': (818, 948)}      # 彈出選單裡的位置：0 魏國、1 蜀國、2 吳國、3 群雄
+_filt = dict(np.load(FILTF)) if os.path.exists(FILTF) else {}      # 按鈕上的字、選單標題的圖樣
+
+
+def faction(name):
+    """這張卡的勢力代碼 '0'～'3'；不知道就回 '全部'。"""
+    import rogsim as R
+    f = R._card[R.CID[name]].get('shili') if name in R.CID else None; return f if f in FPOS else '全部'
+
+
+def _near(im, box, key, dy=16):
+    """某個圖樣在 box 上下 dy 點內的最高相關分數（裝銘文頁比佈陣頁高 10 點）；太暗（被彈窗蓋住）的不算。"""
+    r = _filt[key].astype(np.float32); y = r - r.mean(); best = -1.
+    for d in range(-dy, dy + 1, 2):
+        a = _patch(im, (box[0], box[1] + d, box[2], box[3] + d)); x = a - a.mean(); g = float(a.std() / (r.std() + 1e-6))
+        if g > .72: best = max(best, float((x * y).sum() / (np.sqrt((x * x).sum() * (y * y).sum()) + 1e-6)))
+    return best
+
+
+def which_filter(im):
+    """右上按鈕現在是哪一種篩選；認不出來（其他篩選、畫面在動、被彈窗蓋住）回 None。"""
+    g = sorted(((_near(im, (836, 412, 976, 460), k), k) for k in FPOS if k in _filt), reverse=True); return g[0][1] if g and g[0][0] > .9 and g[0][0] > g[1][0] + .08 else None
+
+
+def set_filter(im, f):
+    """選擇卡牌頁：把篩選切成 f。回傳切好之後的截圖（清單在最上面）；切不過去回 None。"""
+    for go in range(4):
+        k = state(im)
+        if k in ('list', 'inslist'):
+            if which_filter(im) == f: return im
+            tap(906, 438, 1.2); tap(*FPOS[f], 1.2)
+        elif 'menu' in _filt and _near(im, (460, 648, 620, 720), 'menu') > .9: tap(*FPOS[f], 1.2)      # 選單開著但沒點到
+        elif go < 2: time.sleep(.8)                     # 畫面還在動
+        else: return None
+        im = shot()
+    return im if state(im) in ('list', 'inslist') and which_filter(im) == f else None
+
+
 def show_all(im):
-    """選擇卡牌頁右上的篩選不是「全部」就改回來（使用者自己排陣後會停在別的篩選）。有改回傳 True。"""
-    box = (820, 405, 1000, 478); f = OUT + 'filter_all.png'
-    if not os.path.exists(f): return False
-    a, r = _patch(im, box), _patch(Image.open(f).convert('RGB'), box); x, y = a - a.mean(), r - r.mean()
-    if float((x * y).sum() / (np.sqrt((x * x).sum() * (y * y).sum()) + 1e-6)) > .9: return False
-    tap(910, 440, 1.2); tap(262, 834, 1.3); return True
-
-
-PAGEF = os.path.join(os.path.dirname(ARTF), 'pick-page.json')
+    """篩選不是「全部」就改回來。有改回傳 True。"""
+    if which_filter(im) == '全部': return False
+    return set_filter(im, '全部') is not None
 
 
 def _pages(new=None):
-    """每張卡上次在第幾頁找到。拿來先快速捲到附近，少拍幾張圖（佈陣一次省約一分鐘）。"""
+    """每張卡上次用哪個篩選、在第幾頁找到。拿來先快速捲到附近，少拍幾張圖。"""
     try: d = _json.load(open(PAGEF, encoding='utf-8'))
     except Exception: d = {}
     if new: d.update(new); _json.dump(d, open(PAGEF, 'w', encoding='utf-8'), ensure_ascii=False)
     return d
 
 
-def pick(name, pages=0, wait=1.3, check=True):
-    """選擇卡牌頁：找到並上場。成功回傳 True。第一輪先跳到上次找到的附近再往下找；沒找到（位置變了、或畫面還在動）就捲回最上面從頭找一次。
-    翻幾頁看持牌數（一頁捲兩排＝8 張）：2026-12-26 第 220 關有 70 張牌、最後一排在第 18 排，原本固定翻 8 頁翻不到趙忠。
-    check＝要不要看右上的篩選是不是「全部」：同一次佈陣只需要看第一次；第二輪一定會看。"""
-    pages = pages or 4 + len(_art) // 8; hop = max(0, _pages().get(name, 0) - 1)
+def pick(name, pages=0, wait=1.3):
+    """選擇卡牌頁：找到並上場。成功回傳 True。第一輪切到這張卡的勢力找；沒找到（篩選切不過去、位置變了、畫面還在動）就改回「全部」從頭找一次。
+    翻幾頁看持牌數（一頁捲兩排＝8 張）：2026-12-26 第 220 關有 70 張牌、最後一排在第 18 排，原本固定翻 8 頁翻不到趙忠。"""
     for go in range(2):
         for _ in range(8):
             im = shot()
             if state(im) == 'list': break
             time.sleep(.4)
-        if (check or go) and show_all(im): im = shot()
-        p0 = hop if go == 0 and hop > 1 else 0
+        f = faction(name) if go == 0 else '全部'; a = set_filter(im, f)
+        if a is None and go == 0: f = '全部'; a = set_filter(shot(), f)
+        im = a or shot(); n = len(_art) if f == '全部' else sum(faction(x) == f for x in _art); last = _pages().get(name); p0 = max(0, last[1] - 1) if go == 0 and isinstance(last, list) and last[0] == f else 0
         for q in range(p0): swipe(540, 1400, 540, 1400 - 2 * GDY, 700, .15 if q < p0 - 1 else .9)
-        for p in range(p0, pages):
+        for p in range(p0, pages or 3 + n // 8):
             s, x, y = locate(im if p == 0 else shot(), name)
             if s > .85 and y < 1470:
-                tap(x, y, wait)
-                im = shot()
-                if same(im, (52, 402, 536, 1130), name) < .85 and same(im, (52, 394, 536, 1120), name) < .85:
-                    time.sleep(1); im = shot()
-                    if max(same(im, (52, 402, 536, 1130), name), same(im, (52, 394, 536, 1120), name)) < .85: im.save(OUT + 'err_pick.png'); return False
-                tap(540, 1615, wait + .4); _pages({name: p}); return True
+                big = lambda im: max(same(im, (52, 402, 536, 1130), name), same(im, (52, 394, 536, 1120), name)) > .85      # 卡片詳情頁上的大圖是不是這張
+                for q in range(2):
+                    tap(x, y, wait); im = shot()
+                    if not big(im): time.sleep(1); im = shot()
+                    if big(im): tap(540, 1615, wait + .4); _pages({name: [f, p]}); return True
+                    s, x, y = locate(im, name)          # 還在清單上（那一下沒點到）就再點一次；開成別張卡或別的畫面就停下來
+                    if state(im) != 'list' or s < .85: break
+                im.save(OUT + 'err_pick.png'); return False
             swipe(540, 1400, 540, 1400 - 2 * GDY, 700, .9)
-        for _ in range(4 + len(_art) // 10): swipe(540, 700, 540, 1500, 350, .4)
+        for _ in range(4 + n // 10): swipe(540, 700, 540, 1500, 350, .4)
         time.sleep(.8)
     return False
 

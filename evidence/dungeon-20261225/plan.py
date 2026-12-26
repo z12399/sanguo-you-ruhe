@@ -160,6 +160,11 @@ class Plan:
             s.dk = key
         return s.dep
 
+    def freed(s):
+        """freeclimb.py 已經找到五成以上解法的敵陣：就算現在 0%，也有好起點可以爬。"""
+        try: return {x[0] for x in map(json.loads, open(R.WORK / 'free.jsonl', encoding='utf-8')) if x[1] >= .5}
+        except OSError: return set()
+
     def lock(s, l, part=.5):
         """替敵陣 l 找新隊時不准動銘文的卡：別的敵陣靠它的程度，超過這一組最多能省的一半。"""
         g = s.wt[l] * max(0, draft.use(s.p[l][0][0]) - draft.use(.95)) if s.p.get(l) else 9; return {n for n, v in s.dep.items() if sum(x for k, x in v.items() if k != l) > part * g}
@@ -173,7 +178,16 @@ class Plan:
         if keep is not None: d['keep'] = keep
         if s.__dict__.get('dep') is not None: d['dep'] = s.dep
         d['sharp'] = s.__dict__.get('sharp', 0)
-        s.export(); q = F.with_suffix('.tmp'); q.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8'); q.replace(F)
+        s.export(); q = F.with_suffix('.tmp'); q.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8'); q.replace(F); s.mt = F.stat().st_mtime
+
+    def reload(s):
+        """別的程式（assign.py）改寫了 plan.json 就接手它的配置和隊伍。"""
+        if not getattr(s, 'mt', 0) or F.stat().st_mtime == s.mt: return False
+        d = json.load(open(F, encoding='utf-8')); s.mt = F.stat().st_mtime; s.a = {n: d['a'].get(n, s.now.get(n, '')) for n in s.a}
+        for l, v in d['sh'].items():
+            for t, sid in v:
+                if all(n in s.a for n in t): s.add(int(l), t, sid)
+        s.refresh(); s.deps(); return True
 
 
 def idle(): climb.idle()
@@ -226,7 +240,8 @@ def soft(s, l, k=0, say=None):
     S = [(tuple((n, s.a[n]) for n in x[1]), x[2]) for x in s.p[l][:3]]
     try: S += [(tuple((n, i) for n, i in x[2]), x[3]) for x in map(json.loads, open(R.WORK / 'free.jsonl', encoding='utf-8')) if x[0] == l and all(n in s.a for n, _ in x[2])]
     except OSError: pass
-    S = [x for x in dict.fromkeys(S) if cost(x[0]) <= s.cap]; z = polish.rate(S, l, 300, sd); o = sorted(zip(S, z), key=lambda y: -val(y[1][0], y[0][0])); (t, sid), (p0, _) = o[k % min(len(o), 4)]; step = 0; base = -w * draft.use(s.p[l][0][0])
+    S = [x for x in dict.fromkeys(S) if cost(x[0]) <= s.cap]; z = polish.rate(S, l, 300, sd); o = sorted(zip(S, z), key=lambda y: -val(y[1][0], y[0][0])); mine = [y for y in o if all(i == s.a[n] for n, i in y[0][0])]; free = [y for y in o if y not in mine]; use = free if free and (k % 2 or not mine or mine[0][1][0] < .1) else mine; (t, sid), (p0, _) = use[(k // 2) % min(len(use), 4)]; step = 0;      # 計畫的隊和放開找到的隊輪流當起點；計畫的隊不到一成就直接從放開的開始
+    base = -w * draft.use(s.p[l][0][0])
     while p0 < .985 and step < 9:
         idle(); g = w * (draft.use(p0) - draft.use(min(.985, p0 + .12))) / .12; e = lambda y, z, c: z[0] + c * z[1] - pen(y[0]) / g; N = {q: v for q, v in polish.near(t, sid, s.a, ops).items() if cost(q[0]) <= s.cap}; X = list(N); sd += 7
         X = [x for x, _ in sorted(zip(X, polish.rate(X, l, 12, sd)), key=lambda y: -e(y[0], y[1], .02))[:100]]; o = sorted(zip(X, polish.rate(X, l, 120, sd + 1)), key=lambda y: -e(y[0], y[1], .005)); X = [x for x, _ in o[:14]]
@@ -328,6 +343,7 @@ def main(limit, secs):
         idle()
         k = s.found()
         if k: s.refresh(); say('加入選卡時找到的 %d 隊：%.1f 次' % (k, s.J(s.cur(), s.a)))
+        if s.reload(): say('接手整體配置（assign）：剩 %.1f 次，缺 %d 樣' % (s.J(s.cur(), s.a), sum(s.a[n] != s.now.get(n, '') for n in s.a)))
         if s.sync(): say('更新現況：剩 %.1f 次，缺 %d 樣' % (s.J(s.cur(), s.a), sum(s.a[n] != s.now.get(n, '') for n in s.a)))
         if it % 40 == 39: done = 0
         X = packages()
@@ -339,7 +355,7 @@ def main(limit, secs):
             for x in bad: s.a[x[2]] = s.now.get(x[2], '')
             if bad: s.refresh(); say('退回沒用的：' + '、'.join('%s[%s]' % (x[2], x[1]) for x in bad))
             s.save(N); s.save(keep=s.keeps()); say('還缺 %d 樣，最值錢：' % (len(N) - len(bad)) + '、'.join('%s %.2f' % ('＋' + x[1] if x[0] == '卡' else '%s[%s]' % (x[2], x[1]), x[3]) for x in N[:12]))
-        o = s.cur(); l = max(s.wt, key=lambda l: s.wt[l] * min(1.1, draft.use(o[l][0])) * (.25 if o[l][0] < .05 else 1) / (1 + seen[l]) ** 1.2 if l in o else 0)      # 接近 0% 的敵陣這裡搜不出方向，交給 target.py 爬坡
+        o = s.cur(); l = max(s.wt, key=lambda l: s.wt[l] * min(1.1, draft.use(o[l][0])) * (.25 if o[l][0] < .05 and l not in s.freed() else 1) / (1 + seen[l]) ** 1.2 if l in o else 0)      # 接近 0% 的敵陣這裡搜不出方向，交給 target.py 爬坡
         seen[l] += 1; it += 1; b = o[l][0] if l in o else 0; seen1('plan', seen)
         t1 = time.time(); s.deps(); lk = s.lock(l); r = soft(s, l, int(seen[l]) - 1, say) if it % 5 else search(s, l, secs, lw, lock=lk, free=2 if it % 3 == 0 else 9); say('%s %.0f%% → %s' % (name(l), 100 * b, ' '.join('%.0f（換%d）' % (100 * p, len(ch)) for p, _, _, ch in r[:4])), '鎖 %d 張，搜 %.0f 秒' % (len(lk), time.time() - t1)); judge([(p, t, sid, ch, l) for p, t, sid, ch in list({(x[1], x[2]): x for x in r[::-1]}.values())[::-1][:3] if p > b + .02])
     N = s.need(); s.save(N); say('結束：%.1f → %.1f 次' % (s.J0, s.J(s.cur(), s.a)))

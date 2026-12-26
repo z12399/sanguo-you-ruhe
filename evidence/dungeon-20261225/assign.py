@@ -141,11 +141,11 @@ def main(secs, write, rounds=12):
     t0 = time.time(); s = plansearch.load(); a0 = dict(s.a); m = Meter(); G = gather(s, m); say('收集隊伍 %.0f 秒：' % (time.time() - t0) + ' '.join('%s %s' % (plan.name(l), '/'.join('%.0f' % (100 * p) for p, _ in v[:5])) for l, v in sorted(G.items(), key=lambda z: z[1][0][0])[:16])); M = Model(s, G, m); st0 = np.array([M.O[n].index(s.a[n]) for n in M.N]); e, r, _ = M.fix(st0, 4); say('量完 %.0f 秒；現在的計畫：估 %.1f、真的 %.1f 次' % (time.time() - t0, e, r)); C = [(r + plan.LI * int((st0 != M.nowi).sum()), st0)]
     for k in range(rounds):
         climb.idle(); C.sort(key=lambda x: x[0]); v, st, it = M.anneal(secs / 3, k, C[0][1] if k % 3 else None, .6 if k % 3 == 0 else .25); e, r, n = M.fix(st); C.append((r + plan.LI * int((st != M.nowi).sum()), st)); say('  第%d輪（%d 步）估 %.2f → 真的 %.2f 次，缺 %d，補 %d 個點；目前最好 %.2f' % (k + 1, it, e, r, int((st != M.nowi).sum()), n, min(x[0] for x in C)))
-    C.sort(key=lambda x: x[0]); T = [(h[0], tuple((n, '') for n in h[1]), h[2]) for h in M.H]; base = real(s, a0, T); old = s.cur(); say('完整模擬：現在的計畫 %.2f 次' % base); best = None; seen = set()
+    C.sort(key=lambda x: x[0]); T = [(h[0], tuple((n, '') for n in h[1]), h[2]) for h in M.H]; a1 = a0; s = plansearch.load(); a0 = dict(s.a); base = real(s, a0, T)      # 重新讀計畫：這段時間 plan.py 可能又有進步，用最新的當底; old = s.cur(); say('完整模擬：現在的計畫 %.2f 次' % base); best = None; seen = set()
     for v, st in C:
         k = tuple(st)
         if k in seen or (st == st0).all(): continue
-        seen.add(k); climb.idle(); a = M.conf(st); j = real(s, {**a0, **a}, T); say('  配置 %.2f → 完整模擬 %.2f 次' % (v, j))
+        seen.add(k); climb.idle(); a = {n: i for n, i in M.conf(st).items() if i != a1.get(n, '') or i == a0.get(n, '')}; j = real(s, {**a0, **a}, T); say('  配置 %.2f → 完整模擬 %.2f 次' % (v, j))
         if best is None or j < best[0]: best = (j, a)
         if len(seen) >= 3: break
     j, a = best; j = real(s, {**a0, **a}, T); new = s.cur(); ch = {n: i for n, i in s.a.items() if i != a0.get(n, '')}
