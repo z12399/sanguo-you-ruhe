@@ -9,8 +9,8 @@ import collections, json, math, os, random, shutil, sys, time
 import numpy as np
 import rogsim as R, brain as B, draft, target, polish, plan, plansearch, climb
 
-QI, QC, NS = .92, .92, 10                                   # 缺的銘文、缺的卡到第 300 多關時已經拿到的機率；抽幾組情境
-CF = R.WORK / 'assign-cache.json'; say = lambda *x: print(time.strftime('%H:%M:%S'), *x, flush=True)
+QI, QC, NS = .95, .95, 10                                   # 缺的銘文、缺的卡到第 300 多關時已經拿到的機率；抽幾組情境
+CF = R.WORK / ('assign-cache-%d-%d.json' % plan.TPS); say = lambda *x: print(time.strftime('%H:%M:%S'), *x, flush=True)
 lg = lambda p, n: math.log((p * n + .5) / (n - p * n + .5))
 
 
@@ -25,7 +25,7 @@ class Meter:
         U = [x for x in dict.fromkeys(X) if s.c.get(s.key(*x), (0, 0))[1] < q * len(plan.TPS)]
         for i in range(0, len(U), 300):
             climb.idle(); V = U[i:i + 300]; z = R.run([(tuple(polish.enc(y) for y in t), sid, 0, T, l) for T in plan.TPS for l, t, sid in V], q, seed0=4100 + q, tag='as')
-            for j, x in enumerate(V): w = [z[j + k * len(V)] for k in range(len(plan.TPS))]; s.c[s.key(*x)] = (round(sum(y['win'] / y['n'] for y in w) / len(w), 4), sum(y['n'] for y in w))
+            for j, x in enumerate(V): w = [z[j + k * len(V)] for k in range(len(plan.TPS))]; s.c[s.key(*x)] = (plan.eff([y['win'] / y['n'] for y in w]), sum(y['n'] for y in w))
         if U: f = CF.with_suffix('.tmp'); f.write_text(json.dumps(s.c, ensure_ascii=False), encoding='utf-8'); f.replace(CF)
         return [s.c[s.key(*x)][0] for x in X]
 
@@ -88,8 +88,12 @@ class Model:
         x = np.clip(s.B[None] + np.where(s.mask[None], d, 0).sum(2) - s.pen[np.minimum(mis, 9)], -8, 8); m = np.minimum.reduceat(mis * 1000. + x, s.s1, axis=1); x = m - 1000 * np.rint(m / 1000) - 4 * (np.where(s.mask[None], no, False).sum(2))[:, s.s1]; return 1 / (1 + np.exp(-x))
 
     def J(s, st, full=False):
-        u = np.minimum.reduceat(s.use(s.p(st)), s.s2, axis=1) @ s.w; miss = (st != s.nowi).sum(); v = .4 * u[0] + .6 * u[1:].mean() + plan.LI * miss
+        u = np.minimum.reduceat(s.use(s.p(st)), s.s2, axis=1) @ s.w; miss = (st != s.nowi).sum(); v = .4 * u[0] + .6 * u[1:].mean() + s.lack(st)
         return (v, u[0], int(miss)) if full else v
+
+    def lack(s, st):
+        """還缺的銘文要等多久的代價（同一種要好幾份就越來越貴）。"""
+        return plan.lack(s.O[n][st[k]] for k, n in enumerate(s.N) if st[k] != s.nowi[k])
 
     def mis(s, i, st):
         """配置 st 下，隊 i 離最近的量過的點差幾張。"""
@@ -98,7 +102,7 @@ class Model:
     def dump(s, starts, steps, seed, hot=.5, cold=.004):
         """寫成 anneal.c 的輸入檔。"""
         n = len(s.N); w = lambda *x: ' '.join(map(str, x)); o = [w(n, len(s.L), len(s.H), sum(len(s.A[h]) for h in s.H), NS, plan.LI, draft.SOFT, steps, len(starts), hot, cold, seed), w(*('%.4f' % x for x in s.pen))]
-        o += [w(len(s.O[c]), s.nowi[k], int(s.isnew[k])) for k, c in enumerate(s.N)] + [w(*('%.5f' % x for x in s.w))]
+        ty = {i: k for k, i in enumerate(sorted({i for v in s.O.values() for i in v if i}))}; o.append(w(len(ty), *('%.4f' % x for x in (plan.CK + plan.CK[-1:] * 8)[:8]))); o += [w(len(s.O[c]), s.nowi[k], int(s.isnew[k]), *(-1 if j == s.nowi[k] or not i else ty[i] for j, i in enumerate(s.O[c]))) for k, c in enumerate(s.N)] + [w(*('%.5f' % x for x in s.w))]
         for q in range(NS): o.append(' '.join(w(int(s.havec[q, k]), *(int(x) for x in s.have[q, k, :len(s.O[c])])) for k, c in enumerate(s.N)))
         for h in s.H:
             o.append(w(s.L.index(h[0]), len(h[1]), len(s.A[h]), *(s.ix[c] for c in h[1])))
@@ -170,7 +174,7 @@ def main(secs, write, rounds=30):
         climb.idle(); C.sort(key=lambda x: x[0]); V = M.fast([(C[0][1], 0), (C[0][1], .12), (C[min(1, len(C) - 1)][1], .25), (st0, 0)], int(secs * 1e3), k + int(t0) % 9999); out = []
         for v, st in V[:3]:                                 # 前三個不重複的配置真的打一次，當成新的點
             if any((st == x[1]).all() for x in C): continue
-            e, r, n = M.fix(st); C.append((r + plan.LI * int((st != M.nowi).sum()), st)); out.append('%.2f→%.2f' % (e, r))
+            e, r, n = M.fix(st); C.append((r + M.lack(st), st)); out.append('%.2f→%.2f' % (e, r))
         b = min(x[0] for x in C); say('  第%d輪 估→真的：%s；目前最好 %.2f（每差一張扣 %.2f）' % (k + 1, '、'.join(out) or '沒有新的', b, M.pen[1])); dry = 0 if b < bestv - .02 else dry + 1; bestv = min(b, bestv)
         if dry >= 7: break
     C.sort(key=lambda x: x[0]); T = [(h[0], tuple((n, '') for n in h[1]), h[2]) for h in M.H]; a1 = a0; s = plansearch.load(); a0 = dict(s.a); base = real(s, a0, T)      # 重新讀計畫：這段時間 plan.py 可能又有進步，用最新的當底

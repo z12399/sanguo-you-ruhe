@@ -4,12 +4,27 @@
 總次數真的變少才收進計畫；中間穿插掃一次單一銘文的改動，並把沒用的改動退回。
 結果寫 WORK/plan.json：a＝每張卡的最終銘文，need＝還缺的每一樣「少了它會多用幾次」，goals.py 用它替挑卡、挑銘文加分。
 用法：SG_CORES=big SG_BG=1 python plan.py <總秒數> [每段秒數，預設 40]"""
-import collections, json, os, sys, time
+import bisect, collections, json, os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import rogsim as R, brain as B, draft, fast, target, libd, climb
 
-TP, TPS, END2 = 318, (314, 336), draft.END                       # 搜尋時看第 TP 關；收不收看 TPS 兩關的平均（有的隊會在某一關突然斷崖，只看一關會被騙）；算到第幾關為止
+TP, TPS, END2 = 355, (330, 380), 410                             # 搜尋時看第 TP 關；收不收看 TPS 兩關（有的隊會在某一關突然斷崖，只看一關會被騙）；算到第幾關為止。2026-12-26 21:45：期望終點估到第 404 關，由 318、(314, 336)、365 後移
 LI, LC = .02, .05                                          # 每多缺一個銘文、一張新卡算多少代價（次），免得收進沒用的改動
+CK = (.05, .19, .42, .67, .88, 1.05, 1.2, 1.3)                   # 同一種銘文缺第 1、2、3… 份各多算多少代價：每關只有 4.1% 出現某一種，第 3 份平均要到第 330 多關才拿得到。＝平均還沒拿到的機率 × 一份約值 1.4 次
+
+
+def lack(want):
+    """want＝還缺的銘文清單（可重複）→ 代價。"""
+    return sum(LI + CK[min(k, len(CK) - 1)] for v in collections.Counter(want).values() for k in range(v))
+
+
+_U = [(draft.use(i / 2000), i / 2000) for i in range(2001)][::-1]                 # 次數由小到大，反查勝率用
+
+
+def eff(ps):
+    """幾個關數的勝率合成一個：先各自換算成要用掉幾次再平均，再反查回勝率。前一關八成、後一關 0% 的隊（賀齊隊）平均只用 0.7 次，直接平均勝率會算成 1.2 次。"""
+    u = sum(map(draft.use, ps)) / len(ps); return ps[0] if len(set(ps)) == 1 else round(_U[min(len(_U) - 1, bisect.bisect_left(_U, (u, -1)))][1], 4)
+
 F = R.WORK / os.environ.get('PLAN_FILE', 'plan.json')              # 想從別的起點再規劃一份來比，就設 PLAN_FILE=plan-b.json
 Q1, Q2, Q3 = (24, 200), 2000, 900                           # 初篩每隊打幾場（全部隊、前幾名再補）；複驗每組打幾場；算缺件價值時每組打幾場
 
@@ -30,7 +45,15 @@ def unseen(st, pool):
     S = range(max(301, st + 1), max(END2, st + 2)); return sum((1 - 5 / max(6, pool)) ** ((x - 1) // 5 - (st - 1) // 5) for x in S) / len(S)
 
 
-def weights(st): return {l: w for l, w in draft.weights(st).items() if l >= 300 and w > .05}      # 之後會遇到幾次（按難度打折；敵方等級變陡時跟著變）
+def weights(st):
+    """之後會遇到幾次，按難度打折：第 280 關算 0、第 355 關算 1，之後繼續往上加（第 410 關約 1.7）。照 reach.py 量到的平均勝率（第 300 關 98%、355 關 90%、410 關 80%）定的；敵方等級變陡時跟著變。"""
+    w = collections.defaultdict(float)
+    for x in range(st, 999):
+        v = R.virtual(x)
+        if v > END2: break
+        ids = [l for l in R.level_ids(x) if 300 <= l < draft.TOP]
+        for l in ids: w[l] += max(0, v - 280) / 75 / len(R.level_ids(x))
+    return {l: x for l, x in w.items() if x > .05}
 
 
 class Plan:
@@ -59,7 +82,7 @@ class Plan:
             K.append((d, sid, l % H, q, sd))
         U = [k for k in dict.fromkeys(K) if k not in s.C]
         z = R.run([(d, sid, 0, T, l) for T in TPS for d, sid, l, _, _ in U], max(8, q // len(TPS)), seed0=7000 + q + sd, tag=s.tag) if U else []
-        for i, k in enumerate(U): s.C[k] = sum(z[i + j * len(U)]['win'] / z[i + j * len(U)]['n'] for j in range(len(TPS))) / len(TPS)
+        for i, k in enumerate(U): s.C[k] = eff([z[i + j * len(U)]['win'] / z[i + j * len(U)]['n'] for j in range(len(TPS))])
         return [s.C[k] for k in K]
 
     def add(s, l, t, sid):
@@ -67,16 +90,19 @@ class Plan:
 
     def rate(s, a, ls=None, touched=None, q=Q1, keep=3, sd=0):
         """這個配置下每組敵陣的最好勝率 {敵陣: (勝率, 隊, 兵法)}。touched＝改過的卡：沒用到這些卡的隊沿用原本數字。"""
-        ls = list(ls or s.wt); I = [(l, t, sid, a) for l in ls for (t, sid) in s.sh[l] if touched is None or touched & set(t)]; z = s.win(I, q[0], sd); by = collections.defaultdict(list)
-        for (l, t, sid, _), p in zip(I, z): by[l].append((p, t, sid))
-        J = [(l, t, sid, a) for l in by for p, t, sid in sorted(by[l], key=lambda x: -x[0])[:keep]]; out = {}
-        for (l, t, sid, _), p in zip(J, s.win(J, q[1], sd)):
-            if p > out.get(l, (-1,))[0]: out[l] = (p, t, sid)
-        if touched is not None:
-            for l in ls:
-                if l not in out: continue                   # 這組沒有任何一隊用到改動的卡：不受影響
-                X = [x for x in s.p.get(l, []) if not touched & set(x[1])][:2]; r = max(((p, *x[1:]) for x, p in zip(X, s.win([(l, x[1], x[2], a) for x in X], q[1], sd))), default=None, key=lambda x: x[0]) if len(X) else None      # 不含改動卡的隊
-                if r and r[0] > out.get(l, (-1,))[0]: out[l] = r
+        return s.rates([(a, ls, touched)], q, keep, sd)[0]
+
+    def rates(s, V, q=Q1, keep=3, sd=0):
+        """V＝[(配置, 敵陣或 None, 改過的卡或 None)]，好幾個配置一次送上手機打（一個一個送，光等手機開工就要兩倍時間）。"""
+        V = [(a, list(ls or s.wt), tc) for a, ls, tc in V]; I = [(k, l, t, sid) for k, (a, ls, tc) in enumerate(V) for l in ls for (t, sid) in s.sh[l] if tc is None or tc & set(t)]; by = collections.defaultdict(list)
+        for (k, l, t, sid), p in zip(I, s.win([(l, t, sid, V[k][0]) for k, l, t, sid in I], q[0], sd)): by[(k, l)].append((p, t, sid))
+        J = [(k, l, t, sid) for (k, l), v in by.items() for p, t, sid in sorted(v, key=lambda x: -x[0])[:keep]]; out = [{} for _ in V]
+        for (k, l, t, sid), p in zip(J, s.win([(l, t, sid, V[k][0]) for k, l, t, sid in J], q[1], sd)):
+            if p > out[k].get(l, (-1,))[0]: out[k][l] = (p, t, sid)
+        # 有隊用到改動的卡的敵陣，再和不含改動卡的前兩隊比；完全沒用到的敵陣不受影響
+        X = [(k, l, x) for k, (a, ls, tc) in enumerate(V) if tc is not None for l in ls if l in out[k] for x in [x for x in s.p.get(l, []) if not tc & set(x[1])][:2]]
+        for (k, l, x), p in zip(X, s.win([(l, x[1], x[2], V[k][0]) for k, l, x in X], q[1], sd)):
+            if p > out[k].get(l, (-1,))[0]: out[k][l] = (p, *x[1:])
         return out
 
     def refresh(s, q=(24, 400), keep=5):
@@ -95,7 +121,7 @@ class Plan:
 
     def J(s, r, a):
         """總次數＋缺件代價。r＝{敵陣: (勝率, …)}。"""
-        used = {n for x in r.values() for n in x[1]}; return sum(s.wt[l] * draft.use(r[l][0] if l in r else 0) for l in s.wt) + LI * sum(a[n] != s.now.get(n, '') for n in a) + LC * len(used - set(s.now))
+        used = {n for x in r.values() for n in x[1]}; return sum(s.wt[l] * draft.use(r[l][0] if l in r else 0) for l in s.wt) + lack(a[n] for n in a if a[n] != s.now.get(n, '')) + LC * len(used - set(s.now))
 
     def cur(s, q=None):
         """目前配置下每組敵陣最好的一隊；給 q 就用和初篩同樣場數、同樣種子的勝率，成對比較才公平。"""
@@ -157,9 +183,8 @@ class Plan:
     def need(s):
         """還缺的每一樣：少了它會多用幾次、影響哪幾組敵陣。先找少了它時最好的替代隊，再兩邊各打 Q3 場比。"""
         o = s.cur(); used = {n for x in o.values() for n in x[1]}; out = []; T = []
+        M = [(n, {**s.a, n: s.now.get(n, '')}) for n in s.a if s.a[n] != s.now.get(n, '')]; T = [('銘', s.a[n], n, a, r) for (n, a), r in zip(M, s.rates([(a, [l for l in o if n in o[l][1]], {n}) for n, a in M]))]
         for n in s.a:
-            i0 = s.now.get(n, '')
-            if s.a[n] != i0: a = {**s.a, n: i0}; T.append(('銘', s.a[n], n, a, {l: x for l, x in s.rate(a, ls=[l for l in o if n in o[l][1]], touched={n}).items()}))
             if n not in s.now and n in used: T.append(('卡', n, '', s.a, {l: max([x for x in s.p[l] if n not in x[1]] + s.p.get(l + H, [])[:1], default=(0, (), 0), key=lambda x: x[0]) for l in o if n in o[l][1]}))
         I = [(l, x[1], x[2], a) for _, _, _, a, r in T for l, x in r.items() if x[1]] + [(l, o[l][1], o[l][2], s.a) for l in o]; s.win(I, Q3, 5)
         for k, op, n, a, r in T:
@@ -187,6 +212,10 @@ class Plan:
         if P.get('dk') != s.dk: P.clear(); P['dk'] = s.dk
         if k not in P: o = s.cur(q[1]); r = s.rate({**s.a, n: i}, touched={n}, q=q); P[k] = {l: s.wt[l] * (draft.use(shrink(r[l][0], o[l][0], q[1])) - draft.use(o[l][0])) for l in r if l in o}
         return max(0., sum(v for l, v in P[k].items() if l % H != l0 % H)) + LI
+
+    def rare(s, n, i):
+        """卡 n 改要銘文 i 會多等多久的代價：已經裝著就不用等；同一種已經有別張卡在等，就排在後面。原本在等的那個不用等了，退回來。"""
+        o = s.now.get(n, ''); k = [sum(a == j != s.now.get(m, '') for m, a in s.a.items() if m != n) for j in (i, s.a[n])]; f = lambda j, c: 0 if j == o else CK[min(c, len(CK) - 1)]; return f(i, k[0]) - f(s.a[n], k[1])
 
     def freed(s):
         """freeclimb.py 已經找到五成以上解法的敵陣：就算現在 0%，也有好起點可以爬。"""
@@ -273,7 +302,7 @@ def soft(s, l, k=0, say=None, starts=None, lams=(1.,)):
     import itertools, polish
     dep = s.deps(); w = s.wt[l] if l >= H else s.full(l); alt = s.p[l + H][0][0] if l < H and s.p.get(l + H) else 0; e0 = l % H; hold = s.__dict__.get('hold', ()); ops = {n: [] if n in hold else [op for op in dict.fromkeys(target.OPS + [s.a[n], s.now.get(n, '')]) if not op or R.IID[op] not in B.C[R.CID[n]]] for n in s.a};      # hold＝不准動銘文的卡（perturb.py 剛硬收的）
     hurt = {n: sum(x for q, x in v.items() if q % H != l % H) for n, v in dep.items()}; pool = {n: i for n, i in s.a.items() if l < H or n in s.now}; used = {n for x in s.cur().values() for n in x[1]}; sd = int(time.time()) % 90000
-    ex = {}; pen = lambda t: sum((ex.get((n, i), .6 * hurt.get(n, 0) + LI) if i != s.a[n] else 0) + (LC if n not in s.now and n not in used else 0) for n, i in t); isnew = lambda t: l < H and any(n not in s.now for n, _ in t); val = lambda p, t: -w * ((1 - s.q) * draft.use(p) + s.q * draft.use(alt if isnew(t) else max(alt, p)) if l < H else draft.use(p)) - pen(t); cost = lambda t: sum(R.cost([polish.enc(y)]) for y in t)
+    ex = {}; rare = {}; pen = lambda t: sum((ex.get((n, i), .6 * hurt.get(n, 0) + LI) + (rare[(n, i)] if (n, i) in rare else rare.setdefault((n, i), s.rare(n, i))) if i != s.a[n] else 0) + (LC if n not in s.now and n not in used else 0) for n, i in t); isnew = lambda t: l < H and any(n not in s.now for n, _ in t); val = lambda p, t: -w * ((1 - s.q) * draft.use(p) + s.q * draft.use(alt if isnew(t) else max(alt, p)) if l < H else draft.use(p)) - pen(t); cost = lambda t: sum(R.cost([polish.enc(y)]) for y in t)
     S = starts or [(tuple((n, s.a[n]) for n in x[1]), x[2]) for x in s.p[l][:3]]
     try: S += [] if starts else [(tuple((n, i) for n, i in x[2]), x[3]) for x in map(json.loads, open(R.WORK / 'free.jsonl', encoding='utf-8')) if x[0] == e0 and all(n in pool for n, _ in x[2])]
     except OSError: pass

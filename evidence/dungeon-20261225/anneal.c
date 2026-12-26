@@ -15,6 +15,7 @@
 static int N, L, H, P, NS, no[MN], nw[MN], isnew[MN]; static uint8_t have[MS][MN][MO], havec[MS][MN]; static float w[ML], LI, SOFT, pen[10];
 static int hl[MH], hs[MH + 1], hc[MH][8], hn[MH], at[MP][8]; static float B[MP], D[MP][8][MO];
 static int cn[MN], *cl[MN], ls[ML + 1];           /* 每張卡出現在哪些隊；敵陣 l 的隊是 ls[l]..ls[l+1]-1 */
+static int ty[MN][MO], NT, tc[400]; static float CK[8];     /* 選項是哪一種銘文（-1＝已經有或沒裝）；同一種缺第幾份的代價 */
 static int st[MN]; static float U[MS][MH], E[MS][ML]; static double tot[MS]; static int miss;
 static uint64_t rs; static inline uint32_t rnd(void){ rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; return (uint32_t)(rs >> 32); } static inline double r01(void){ return rnd() / 4294967296.0; }
 static float usef(float x){ float p = 1.f / (1.f + expf(-x)), a = (1 - p) / (p < 1e-3f ? 1e-3f : p); if (a > 1.2f) a = 1.2f; float s = .45f - p; return a + .02f * (1 - p) + SOFT * (s > 0 ? s : 0); }
@@ -27,7 +28,8 @@ static float team(int s, int h){
     return usef(bx - 4 * lack); }
 static void enemy(int s, int l){ float b = 9; for (int h = ls[l]; h < ls[l + 1]; h++) if (U[s][h] < b) b = U[s][h]; tot[s] += w[l] * (b - E[s][l]); E[s][l] = b; }
 static void full(void){ miss = 0; for (int k = 0; k < N; k++) miss += st[k] != nw[k]; for (int s = 0; s < NS; s++){ tot[s] = 0; memset(E[s], 0, sizeof E[s]); for (int h = 0; h < H; h++) U[s][h] = team(s, h); for (int l = 0; l < L; l++) enemy(s, l); } }
-static double J(void){ double m = 0; for (int s = 1; s < NS; s++) m += tot[s]; return (NS > 1 ? .4 * tot[0] + .6 * m / (NS - 1) : tot[0]) + LI * miss; }
+static double lackc(void){ double x = 0; memset(tc, 0, sizeof(int) * NT); for (int k = 0; k < N; k++){ int y = ty[k][st[k]]; if (y >= 0){ int q = tc[y]++; x += CK[q > 7 ? 7 : q]; } } return x; }
+static double J(void){ double m = 0; for (int s = 1; s < NS; s++) m += tot[s]; return (NS > 1 ? .4 * tot[0] + .6 * m / (NS - 1) : tot[0]) + LI * miss + lackc(); }
 static int mark[MH], ml[ML], tick, HH[MH], nh, LL[ML], nl;
 static void touch(int k){ for (int i = 0; i < cn[k]; i++){ int h = cl[k][i]; if (mark[h] != tick){ mark[h] = tick; HH[nh++] = h; if (ml[hl[h]] != tick){ ml[hl[h]] = tick; LL[nl++] = hl[h]; } } } }
 static float su[MS][MH], se[MS][ML]; static double stt[MS];      /* 改之前的值，不採用時直接放回去，不必重算 */
@@ -38,7 +40,8 @@ int main(int c, char **v){
     FILE *f = fopen(v[1], "r"), *g = fopen(v[2], "w"); if (!f || !g) return 1; long steps; int runs; float hot0, cold; unsigned long long sd;
     if (fscanf(f, "%d %d %d %d %d %f %f %ld %d %f %f %llu", &N, &L, &H, &P, &NS, &LI, &SOFT, &steps, &runs, &hot0, &cold, &sd) != 12 || N > MN || L > ML || H > MH || P > MP || NS > MS) return 2;
     for (int i = 0; i < 10; i++) if (fscanf(f, "%f", pen + i) != 1) return 3;
-    for (int i = 0; i < N; i++) if (fscanf(f, "%d %d %d", no + i, nw + i, isnew + i) != 3 || no[i] > MO) return 4;
+    if (fscanf(f, "%d", &NT) != 1 || NT > 400) return 3; for (int i = 0; i < 8; i++) if (fscanf(f, "%f", CK + i) != 1) return 3;
+    for (int i = 0; i < N; i++){ if (fscanf(f, "%d %d %d", no + i, nw + i, isnew + i) != 3 || no[i] > MO) return 4; for (int o = 0; o < no[i]; o++) if (fscanf(f, "%d", &ty[i][o]) != 1) return 4; }
     for (int i = 0; i < L; i++) if (fscanf(f, "%f", w + i) != 1) return 5;
     for (int s = 0; s < NS; s++) for (int k = 0; k < N; k++){ int x; if (fscanf(f, "%d", &x) != 1) return 6; havec[s][k] = x; for (int o = 0; o < no[k]; o++){ if (fscanf(f, "%d", &x) != 1) return 6; have[s][k][o] = x; } }
     int q = 0; for (int h = 0; h < H; h++){ int np; if (fscanf(f, "%d %d %d", hl + h, hn + h, &np) != 3) return 7; for (int j = 0; j < hn[h]; j++) if (fscanf(f, "%d", &hc[h][j]) != 1) return 7; hs[h] = q;

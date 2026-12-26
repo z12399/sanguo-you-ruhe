@@ -27,7 +27,7 @@ def main(limit):
         same = lambda l: l in o and l + H in o and o[l][1:] == o[l + H][1:]; W = lambda l: 0 if l not in o or l >= H and same(l - H) else s.full(l) if same(l) else s.wt[l]
         l = max(s.wt, key=lambda l: W(l) * min(1.1, draft.use(o[l][0]) if l in o else 0) / (1 + len(used.get(str(l), []))) ** 1.1); X = bank(s, l); e = l % H; U = [set(x) for x in used.get(str(l), [])]
         X = [x for x in X if all(len({n for n, _ in x[0]} - u) >= 3 for u in U)] or X; z = polish.rate(X, e, 16, 31); X = [x for x, _ in sorted(zip(X, z), key=lambda y: -(y[1][0] + .02 * y[1][1]))[:40]]
-        z = polish.rate(X, e, 120, 32); dep = s.deps(); hurt = {n: sum(v for q, v in d.items() if q % H != e) for n, d in dep.items()}; w = s.full(l); pen = lambda t: sum(hurt.get(n, 0) + plan.LI for n, i in t if i != s.a[n])
+        z = polish.rate(X, e, 120, 32); dep = s.deps(); hurt = {n: sum(v for q, v in d.items() if q % H != e) for n, d in dep.items()}; w = s.full(l); pen = lambda t: sum(hurt.get(n, 0) + plan.LI + s.rare(n, i) for n, i in t if i != s.a[n])
         X = [x for x, _ in sorted(zip(X, z), key=lambda y: w * draft.use(max(y[1][0], .003 * max(0, 10 + y[1][1]))) + min(.4, .1 * pen(y[0][0])))]; b = o[l][0]; used.setdefault(str(l), []).append([n for n, _ in X[0][0]]); UF.write_text(json.dumps(used, ensure_ascii=False), encoding='utf-8'); r = plan.soft(s, l, 0, say, starts=X[:1], lams=(.1, .2, .35, .6, 1.) if pen(X[0][0]) > .5 else (1.,))
         for p, t, sid, ch in r:
             if p >= .4:

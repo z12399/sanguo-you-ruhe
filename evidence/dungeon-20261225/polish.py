@@ -16,7 +16,7 @@ def enc(x):
 def rate(X, l, q, sd):
     """X＝[(((卡, 銘文), …), 兵法)] → [(兩關平均勝率, 平均剩牌差)]。"""
     z = R.run([(tuple(enc(y) for y in t), s, 0, T, l) for T in TT for t, s in X], max(1, q // len(TT)), seed0=sd, tag='pl'); m = len(X); k = len(TT)
-    return [(sum(z[i + m * j]['win'] / z[i + m * j]['n'] for j in range(k)) / k, sum(z[i + m * j]['left_down'] - z[i + m * j]['left_up'] for j in range(k)) / k) for i in range(m)]
+    return [(plan.eff([z[i + m * j]['win'] / z[i + m * j]['n'] for j in range(k)]), sum(z[i + m * j]['left_down'] - z[i + m * j]['left_up'] for j in range(k)) / k) for i in range(m)]
 
 
 def near(t, sid, A, ops):
