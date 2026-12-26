@@ -216,6 +216,37 @@ def search(s, l, secs, lw, maxneed=6, lock=(), free=2):
     return sorted(out, key=lambda x: -x[0])
 
 
+def soft(s, l, k=0, say=None):
+    """替敵陣 l 用「單步改動全試」往上爬（polish.near：換位置、插隊、換卡、換兵法、任何卡換任何會出現的銘文）。動到別的敵陣很靠的銘文要扣分：
+    扣多少＝那個銘文拿掉後其他敵陣會多用幾次（deps），所以找到的是和整個計畫相容的解法，而不是只顧這一組。
+    第 k 次的起點輪流用：計畫裡這組最好的隊、freeclimb.py 放開找到的好隊（帶它自己的銘文）。回傳 [(勝率, 隊, 兵法, {卡: 銘文})]。"""
+    import itertools, polish
+    dep = s.deps(); w = s.wt[l]; ops = {n: [op for op in dict.fromkeys(target.OPS + [s.a[n], s.now.get(n, '')]) if not op or R.IID[op] not in B.C[R.CID[n]]] for n in s.a}; hurt = {n: sum(x for q, x in v.items() if q != l) for n, v in dep.items()}; used = {n for x in s.cur().values() for n in x[1]}; sd = int(time.time()) % 90000
+    pen = lambda t: sum((hurt.get(n, 0) + LI if i != s.a[n] else 0) + (LC if n not in s.now and n not in used else 0) for n, i in t); val = lambda p, t: -w * draft.use(p) - pen(t); cost = lambda t: sum(R.cost([polish.enc(y)]) for y in t)
+    S = [(tuple((n, s.a[n]) for n in x[1]), x[2]) for x in s.p[l][:3]]
+    try: S += [(tuple((n, i) for n, i in x[2]), x[3]) for x in map(json.loads, open(R.WORK / 'free.jsonl', encoding='utf-8')) if x[0] == l and all(n in s.a for n, _ in x[2])]
+    except OSError: pass
+    S = [x for x in dict.fromkeys(S) if cost(x[0]) <= s.cap]; z = polish.rate(S, l, 300, sd); o = sorted(zip(S, z), key=lambda y: -val(y[1][0], y[0][0])); (t, sid), (p0, _) = o[k % min(len(o), 4)]; step = 0; base = -w * draft.use(s.p[l][0][0])
+    while p0 < .985 and step < 9:
+        idle(); g = w * (draft.use(p0) - draft.use(min(.985, p0 + .12))) / .12; e = lambda y, z, c: z[0] + c * z[1] - pen(y[0]) / g; N = {q: v for q, v in polish.near(t, sid, s.a, ops).items() if cost(q[0]) <= s.cap}; X = list(N); sd += 7
+        X = [x for x, _ in sorted(zip(X, polish.rate(X, l, 12, sd)), key=lambda y: -e(y[0], y[1], .02))[:100]]; o = sorted(zip(X, polish.rate(X, l, 120, sd + 1)), key=lambda y: -e(y[0], y[1], .005)); X = [x for x, _ in o[:14]]
+        for a, b in itertools.combinations([x for x, _ in o[:12]], 2):
+            (i, u), (j, v) = N[a], N[b]
+            if i is None or j is None or i == j or (i != 's' and j != 's' and u[0] == v[0]): continue
+            y, q = list(t), sid
+            for h, c in ((i, u), (j, v)):
+                if h == 's': q = c
+                else: y[h] = c
+            if len({x[0] for x in y}) == len(y) and cost(y) <= s.cap: X.append((tuple(y), q))
+        X = list(dict.fromkeys(X)); X = [(t, sid)] + [x for x, _ in sorted(zip(X, polish.rate(X, l, 200, sd + 2)), key=lambda y: -val(y[1][0], y[0][0]))[:6]]; z = polish.rate(X, l, 1200, sd + 3); h = max(range(1, len(X)), key=lambda i: val(z[i][0], X[i][0]))
+        if val(z[h][0], X[h][0]) < val(z[0][0], t) + .02: break
+        r = polish.rate([(t, sid), X[h]], l, 1600, sd + 4)
+        if val(r[1][0], X[h][0]) < val(r[0][0], t) + .01: break
+        (t, sid), p0 = X[h], r[1][0]; step += 1
+    if say: say('  %s 爬 %d 步 → %.0f%%，扣 %.2f 次，合計%s %.2f 次｜%s' % (name(l), step, 100 * p0, pen(t), '省' if val(p0, t) > base else '多花', abs(val(p0, t) - base), ' '.join('%s[%s←%s]' % (n, i, s.a[n]) for n, i in t if i != s.a[n]) or '不換銘文'))
+    return [(p0, tuple(n for n, _ in t), sid, {n: i for n, i in t if i != s.a[n]})]
+
+
 def singles(s, lw, top=26, ops=None, keep=14):
     """單一銘文的改動：主力卡 × 全部會出現的銘文，看所有敵陣合計。回傳 [(估計省幾次, 卡, 銘文)]。"""
     use = collections.Counter(n for l in s.p for x in s.p[l][:3] for n in x[1]); cards = [n for n, _ in use.most_common(top)]; ids = [l for l in s.p if .03 < s.p[l][0][0] < .985]; o = s.cur()
@@ -310,7 +341,7 @@ def main(limit, secs):
             s.save(N); s.save(keep=s.keeps()); say('還缺 %d 樣，最值錢：' % (len(N) - len(bad)) + '、'.join('%s %.2f' % ('＋' + x[1] if x[0] == '卡' else '%s[%s]' % (x[2], x[1]), x[3]) for x in N[:12]))
         o = s.cur(); l = max(s.wt, key=lambda l: s.wt[l] * min(1.1, draft.use(o[l][0])) * (.25 if o[l][0] < .05 else 1) / (1 + seen[l]) ** 1.2 if l in o else 0)      # 接近 0% 的敵陣這裡搜不出方向，交給 target.py 爬坡
         seen[l] += 1; it += 1; b = o[l][0] if l in o else 0; seen1('plan', seen)
-        t1 = time.time(); s.deps(); lk = s.lock(l); r = search(s, l, secs, lw, lock=lk, free=2 if it % 3 == 0 else 9); say('%s %.0f%% → %s' % (name(l), 100 * b, ' '.join('%.0f（換%d）' % (100 * p, len(ch)) for p, _, _, ch in r[:4])), '鎖 %d 張，搜 %.0f 秒' % (len(lk), time.time() - t1)); judge([(p, t, sid, ch, l) for p, t, sid, ch in list({(x[1], x[2]): x for x in r[::-1]}.values())[::-1][:3] if p > b + .02])
+        t1 = time.time(); s.deps(); lk = s.lock(l); r = soft(s, l, int(seen[l]) - 1, say) if it % 5 else search(s, l, secs, lw, lock=lk, free=2 if it % 3 == 0 else 9); say('%s %.0f%% → %s' % (name(l), 100 * b, ' '.join('%.0f（換%d）' % (100 * p, len(ch)) for p, _, _, ch in r[:4])), '鎖 %d 張，搜 %.0f 秒' % (len(lk), time.time() - t1)); judge([(p, t, sid, ch, l) for p, t, sid, ch in list({(x[1], x[2]): x for x in r[::-1]}.values())[::-1][:3] if p > b + .02])
     N = s.need(); s.save(N); say('結束：%.1f → %.1f 次' % (s.J0, s.J(s.cur(), s.a)))
 
 

@@ -186,8 +186,10 @@ def show_all(im):
     tap(910, 440, 1.2); tap(262, 834, 1.3); return True
 
 
-def pick(name, pages=8, wait=1.3):
-    """選擇卡牌頁：找到並上場。成功回傳 True。第一輪沒找到（多半是畫面還在動）就捲回最上面再找一次。"""
+def pick(name, pages=0, wait=1.3):
+    """選擇卡牌頁：找到並上場。成功回傳 True。第一輪沒找到（多半是畫面還在動）就捲回最上面再找一次。
+    翻幾頁看持牌數（一頁捲兩排＝8 張）：2026-12-26 第 220 關有 70 張牌、最後一排在第 18 排，原本固定翻 8 頁翻不到趙忠。"""
+    pages = pages or 4 + len(_art) // 8
     for go in range(2):
         for _ in range(8):
             im = shot()
@@ -204,7 +206,7 @@ def pick(name, pages=8, wait=1.3):
                     if max(same(im, (52, 402, 536, 1130), name), same(im, (52, 394, 536, 1120), name)) < .85: im.save(OUT + 'err_pick.png'); return False
                 tap(540, 1615, wait + .4); return True
             swipe(540, 1400, 540, 1400 - 2 * GDY, 700, .9)
-        for _ in range(6): swipe(540, 700, 540, 1500, 350, .4)
+        for _ in range(4 + len(_art) // 10): swipe(540, 700, 540, 1500, 350, .4)
         time.sleep(.8)
     return False
 
