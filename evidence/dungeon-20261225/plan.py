@@ -241,7 +241,7 @@ class Plan:
         if need is not None: d['need'] = need
         if keep is not None: d['keep'] = keep
         if s.__dict__.get('dep') is not None: d['dep'] = {n: s.merge(v) for n, v in s.dep.items()}
-        d['sharp'] = s.__dict__.get('sharp', 0)
+        d['sharp'] = s.__dict__.get('sharp') or d.get('sharp', 0)      # 別的程式存檔時不要把它歸零，不然 plan.py 每次重開都要重掃一遍「#」銘文
         s.export(); q = F.with_suffix('.tmp'); q.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8'); q.replace(F); s.mt = F.stat().st_mtime
 
     def reload(s):
@@ -362,9 +362,9 @@ def main(limit, secs):
         s.a.update({n: i for n, i in old['a'].items() if n in s.a}); s.log = old.get('log', []); s.refresh(); say('接著上次的計畫：%.1f 次，缺 %d 樣' % (s.J(s.cur(), s.a), sum(s.a[n] != s.now.get(n, '') for n in s.a)))
     s.sharp = old.get('sharp', 0); seen, done, it = seen0('plan'), old.get('done', 0), 0; s.done = done                       # done＝target.jsonl 前幾隊試過了；重開不必重試，每 40 輪再全部試一次
 
-    got2 = 0
-    try: got2 = 0 if not old else sum(1 for _ in open(R.WORK / 'plan-found.jsonl', encoding='utf-8'))
-    except OSError: pass
+    FP = R.WORK / 'plan-found.pos'                          # 看到第幾行。存檔接續：cycle.sh 一輪一輪重開，沒在跑的時候別的程式找到的隊也要看（2026-12-26 22:30 張溫隊 98% 的解法就這樣漏掉）
+    try: got2 = int(FP.read_text())
+    except (OSError, ValueError): got2 = 0
 
     def packages():
         """target.py 算好的目標隊也當成一包改動試。"""
@@ -383,7 +383,7 @@ def main(limit, secs):
         try: L = [json.loads(x) for x in open(R.WORK / 'plan-found.jsonl', encoding='utf-8') if x.endswith('\n')]
         except OSError: return []
         out = [(p, tuple(t), sid, {n: i for n, i in ch.items() if s.a.get(n, '') != i}, l) for l, p, t, sid, ch in L[got2:] if l in s.wt and all(n in s.a for n in t) and p > min((s.p[k][0][0] if s.p.get(k) else 0) for k in ((l, l + H) if s.own(t) else (l,))) + .02]
-        got2 = len(L); return out
+        got2 = len(L); FP.write_text(str(got2)); return out
 
     def judge(X, l0=None):
         """X＝[(勝率, 隊, 兵法, 改動, 敵陣)]：每包先各自全部重算；從最好的開始，依序把其他包疊上去（同一張卡要不同銘文時，後疊的蓋掉前面的），
