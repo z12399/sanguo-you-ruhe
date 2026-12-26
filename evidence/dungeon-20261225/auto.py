@@ -59,7 +59,7 @@ def stamina(im):
         else: v = c.resize((c.width * k, c.height * k), Image.LANCZOS)
         t = ''.join(z[0] for z in ui.ocr(v, 'one')).replace('O', '0').replace('o', '0').replace('／', '/'); x = ''.join(ch for ch in (t.split('/')[0] if '/' in t else t) if ch.isdigit())
         if '/' not in t: x = x[:-3] if x.endswith('130') else x[:-2] if x.endswith('30') else ''
-        if x and int(x) <= 200: g.append(int(x))
+        if x and int(x) <= 200: g += [int(x)] * (4 if '/' in t else 1)      # 有讀到斜線的才可靠：斜線讀不出來時，前面的 1 常跟著不見（51 讀成 5，2026-12-26 13:00）
     return max(set(g), key=g.count) if g and max(g.count(q) for q in set(g)) >= 2 else None
 
 

@@ -4,13 +4,13 @@
 總次數真的變少才收進計畫；中間穿插掃一次單一銘文的改動，並把沒用的改動退回。
 結果寫 WORK/plan.json：a＝每張卡的最終銘文，need＝還缺的每一樣「少了它會多用幾次」，goals.py 用它替挑卡、挑銘文加分。
 用法：SG_CORES=big SG_BG=1 python plan.py <總秒數> [每段秒數，預設 40]"""
-import collections, json, sys, time
+import collections, json, os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import rogsim as R, brain as B, draft, fast, target, libd, climb
 
 TP, TPS, END2 = 318, (312, 326), draft.END                       # 搜尋時看第 TP 關；收不收看 TPS 兩關的平均（有的隊會在某一關突然斷崖，只看一關會被騙）；算到第幾關為止
 LI, LC = .02, .05                                          # 每多缺一個銘文、一張新卡算多少代價（次），免得收進沒用的改動
-F = R.WORK / 'plan.json'
+F = R.WORK / os.environ.get('PLAN_FILE', 'plan.json')              # 想從別的起點再規劃一份來比，就設 PLAN_FILE=plan-b.json
 Q1, Q2, Q3 = (24, 200), 2000, 900                           # 初篩每隊打幾場（全部隊、前幾名再補）；複驗每組打幾場；算缺件價值時每組打幾場
 
 
@@ -233,7 +233,7 @@ def main(limit, secs):
     seen, done, it = collections.Counter(), old.get('done', 0), 0; s.done = done                       # done＝target.jsonl 前幾隊試過了；重開不必重試，每 40 輪再全部試一次
 
     got2 = 0
-    try: got2 = sum(1 for _ in open(R.WORK / 'plan-found.jsonl', encoding='utf-8'))
+    try: got2 = 0 if not old else sum(1 for _ in open(R.WORK / 'plan-found.jsonl', encoding='utf-8'))
     except OSError: pass
 
     def packages():
