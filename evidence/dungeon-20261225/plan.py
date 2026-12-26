@@ -258,10 +258,11 @@ def search(s, l, secs, lw, maxneed=6, lock=(), free=2):
     return sorted(out, key=lambda x: -x[0])
 
 
-def soft(s, l, k=0, say=None, starts=None):
+def soft(s, l, k=0, say=None, starts=None, lams=(1.,)):
     """替敵陣 l 用「單步改動全試」往上爬（polish.near：換位置、插隊、換卡、換兵法、任何卡換任何會出現的銘文）。動到別的敵陣很靠的銘文要扣分：
     扣多少＝那個銘文拿掉後其他敵陣會多用幾次（deps），所以找到的是和整個計畫相容的解法，而不是只顧這一組。
-    第 k 次的起點輪流用：計畫裡這組最好的隊、freeclimb.py 放開找到的好隊（帶它自己的銘文）。starts＝自己指定起點 [((卡, 銘文), …), 兵法]，取第 k 好的。回傳 [(勝率, 隊, 兵法, {卡: 銘文})]。"""
+    第 k 次的起點輪流用：計畫裡這組最好的隊、freeclimb.py 放開找到的好隊（帶它自己的銘文）。starts＝自己指定起點 [((卡, 銘文), …), 兵法]，取第 k 好的。
+    lams＝扣分的倍率，由小到大一段一段加重（2026-12-26 19:50）：放開找到的 98% 隊一開始就全額扣分的話，前幾步只顧著把銘文換掉，會直接掉到 0% 爬不回來。每段的結果都回傳。回傳 [(勝率, 隊, 兵法, {卡: 銘文})]。"""
     import itertools, polish
     dep = s.deps(); w = s.wt[l] if l >= H else s.full(l); alt = s.p[l + H][0][0] if l < H and s.p.get(l + H) else 0; e0 = l % H; ops = {n: [op for op in dict.fromkeys(target.OPS + [s.a[n], s.now.get(n, '')]) if not op or R.IID[op] not in B.C[R.CID[n]]] for n in s.a}; hurt = {n: sum(x for q, x in v.items() if q % H != l % H) for n, v in dep.items()}; pool = {n: i for n, i in s.a.items() if l < H or n in s.now}; used = {n for x in s.cur().values() for n in x[1]}; sd = int(time.time()) % 90000
     pen = lambda t: sum((hurt.get(n, 0) + LI if i != s.a[n] else 0) + (LC if n not in s.now and n not in used else 0) for n, i in t); isnew = lambda t: l < H and any(n not in s.now for n, _ in t); val = lambda p, t: -w * ((1 - s.q) * draft.use(p) + s.q * draft.use(alt if isnew(t) else max(alt, p)) if l < H else draft.use(p)) - pen(t); cost = lambda t: sum(R.cost([polish.enc(y)]) for y in t)
@@ -270,24 +271,29 @@ def soft(s, l, k=0, say=None, starts=None):
     except OSError: pass
     S = [x for x in dict.fromkeys(S) if cost(x[0]) <= s.cap]; z = polish.rate(S, e0, 300, sd); o = sorted(zip(S, z), key=lambda y: -val(y[1][0], y[0][0])); mine = [y for y in o if all(i == s.a[n] for n, i in y[0][0])]; free = [y for y in o if y not in mine]; use = free if free and (k % 2 or not mine or mine[0][1][0] < .1) else mine; (t, sid), (p0, _) = o[min(k, len(o) - 1)] if starts else use[(k // 2) % min(len(use), 4)]; step = 0;      # 計畫的隊和放開找到的隊輪流當起點；計畫的隊不到一成就直接從放開的開始
     base = val(s.p[l][0][0], [(n, s.a[n]) for n in s.p[l][0][1]])
-    while (p0 < .985 or pen(t) > .05) and step < 14:        # 勝率夠了也要繼續把搶到別組的銘文換掉（2026-12-26 18:35 以前到 98.5% 就停，張寧隊的 99% 解法永遠帶著 9.5 次的代價）
-        idle(); g = w * max(.6, (draft.use(p0) - draft.use(min(.985, p0 + .12))) / .12); e = lambda y, z, c: z[0] + c * z[1] - pen(y[0]) / g; N = {q: v for q, v in polish.near(t, sid, pool, ops).items() if cost(q[0]) <= s.cap}; X = list(N); sd += 7
-        X = [x for x, _ in sorted(zip(X, polish.rate(X, e0, 12, sd)), key=lambda y: -e(y[0], y[1], .02))[:100]]; o = sorted(zip(X, polish.rate(X, e0, 120, sd + 1)), key=lambda y: -e(y[0], y[1], .005)); X = [x for x, _ in o[:14]]
-        for a, b in itertools.combinations([x for x, _ in o[:12]], 2):
-            (i, u), (j, v) = N[a], N[b]
-            if i is None or j is None or i == j or (i != 's' and j != 's' and u[0] == v[0]): continue
-            y, q = list(t), sid
-            for h, c in ((i, u), (j, v)):
-                if h == 's': q = c
-                else: y[h] = c
-            if len({x[0] for x in y}) == len(y) and cost(y) <= s.cap: X.append((tuple(y), q))
-        X = list(dict.fromkeys(X)); X = [(t, sid)] + [x for x, _ in sorted(zip(X, polish.rate(X, e0, 200, sd + 2)), key=lambda y: -val(y[1][0], y[0][0]))[:6]]; z = polish.rate(X, e0, 1200, sd + 3); h = max(range(1, len(X)), key=lambda i: val(z[i][0], X[i][0]))
-        if val(z[h][0], X[h][0]) < val(z[0][0], t) + .02: break
-        r = polish.rate([(t, sid), X[h]], e0, 1600, sd + 4)
-        if val(r[1][0], X[h][0]) < val(r[0][0], t) + .01: break
-        (t, sid), p0 = X[h], r[1][0]; step += 1
+    out = []
+    for lam in lams:
+      stop = step + 14; vl = lambda p, t: val(p, t) + (1 - lam) * pen(t)
+      while (p0 < .985 or pen(t) > .05) and step < stop:        # 勝率夠了也要繼續把搶到別組的銘文換掉（2026-12-26 18:35 以前到 98.5% 就停，張寧隊的 99% 解法永遠帶著 9.5 次的代價）
+          idle(); g = w * max(.6, (draft.use(p0) - draft.use(min(.985, p0 + .12))) / .12); e = lambda y, z, c: z[0] + c * z[1] - lam * pen(y[0]) / g; N = {q: v for q, v in polish.near(t, sid, pool, ops).items() if cost(q[0]) <= s.cap}; X = list(N); sd += 7
+          X = [x for x, _ in sorted(zip(X, polish.rate(X, e0, 12, sd)), key=lambda y: -e(y[0], y[1], .02))[:100]]; o = sorted(zip(X, polish.rate(X, e0, 120, sd + 1)), key=lambda y: -e(y[0], y[1], .005)); X = [x for x, _ in o[:14]]
+          for a, b in itertools.combinations([x for x, _ in o[:12]], 2):
+              (i, u), (j, v) = N[a], N[b]
+              if i is None or j is None or i == j or (i != 's' and j != 's' and u[0] == v[0]): continue
+              y, q = list(t), sid
+              for h, c in ((i, u), (j, v)):
+                  if h == 's': q = c
+                  else: y[h] = c
+              if len({x[0] for x in y}) == len(y) and cost(y) <= s.cap: X.append((tuple(y), q))
+          X = list(dict.fromkeys(X)); X = [(t, sid)] + [x for x, _ in sorted(zip(X, polish.rate(X, e0, 200, sd + 2)), key=lambda y: -vl(y[1][0], y[0][0]))[:6]]; z = polish.rate(X, e0, 1200, sd + 3); h = max(range(1, len(X)), key=lambda i: vl(z[i][0], X[i][0]))
+          if vl(z[h][0], X[h][0]) < vl(z[0][0], t) + .02: break
+          r = polish.rate([(t, sid), X[h]], e0, 1600, sd + 4)
+          if vl(r[1][0], X[h][0]) < vl(r[0][0], t) + .01: break
+          (t, sid), p0 = X[h], r[1][0]; step += 1
+      out.append((p0, tuple(n for n, _ in t), sid, {n: i for n, i in t if i != s.a[n]}))
+      if say and len(lams) > 1: say('    扣分 %.2f 倍：第 %d 步 %.0f%%，全額扣分 %.2f 次｜%s' % (lam, step, 100 * p0, pen(t), '、'.join('%s[%s]%s' % (n, i, '' if i == s.a[n] else '*') for n, i in t)))
     if say: say('  %s 爬 %d 步 → %.0f%%，扣 %.2f 次，合計%s %.2f 次｜%s' % (name(l), step, 100 * p0, pen(t), '省' if val(p0, t) > base else '多花', abs(val(p0, t) - base), ' '.join('%s[%s←%s]' % (n, i, s.a[n]) for n, i in t if i != s.a[n]) or '不換銘文'))
-    return [(p0, tuple(n for n, _ in t), sid, {n: i for n, i in t if i != s.a[n]})]
+    return out[::-1]
 
 
 def singles(s, lw, top=26, ops=None, keep=14):

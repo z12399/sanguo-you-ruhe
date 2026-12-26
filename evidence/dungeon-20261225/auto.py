@@ -290,9 +290,9 @@ def find_team(d, stage, lid, secs):
                 say('  互試別組好隊：最好 %.0f%%（兵法%d）' % (100 * X[0][0], X[0][2]))
             o2, q = fast.deep(o.owned, T, lid, b, seeds=[c for _, c in r] + seeds, alt=alt) if stage > 100 else deepw.deep(o.owned, stage, lid, b, seeds=[c for _, c in r] + seeds)
             say('  加深 %d 秒 %.1f%% → %.1f%%（%s）' % (b, 100 * r[0][0], 100 * q[0][0], o2.info)); up = q[0][0] - r[0][0]; r = q if up > 0 else sorted(r + q, key=lambda x: -x[0])
-            if up < .006 and r[0][0] >= FLOOR and (stage < 166 or b >= 100): break                 # 幾個起點都到頂了，再加深也沒用
+            if up < .006 and r[0][0] >= (FLOOR if stage < 166 else .85): break                 # 幾個起點都到頂了，再加深也沒用（2026-12-26 統計第 206～232 關：前 40 秒沒進步的，再加 100 秒也都是 0，白花 2 分鐘的電）
             if stage > 100 and r[0][0] < {40: .06, 100: .2}.get(b, 0): break      # 差太多，再搜也到不了該打的勝率，省下電力直接考慮刷新
-        if stage > 160 and r[0][0] < .92:                      # 難隊再從低關數爬一次坡（climb.py），找直接搜尋跳不過去的打法
+        if stage > 160 and r[0][0] < .85:                      # 難隊再從低關數爬一次坡（climb.py），找直接搜尋跳不過去的打法
             own = [tuple(x) for x in o.owned]; pos = {n: i for i, (n, _) in enumerate(own)}; st = sorted({max(105, T - k) for k in (50, 34, 20, 9, 0)})
             q = climb.climb(own, lid, 40, tag='fc', say=lambda *x, **k: None, steps=st, extra=[([own[i][0] for i in c[0]], c[1]) for _, c in r[:6]])
             z = [(tuple(pos[n] for n, _ in x[2]), x[3], 0) for x in q if x[0] >= T - 9]; o.eval(z + [r[0][1]], 1000, 42); f = lambda c: o.stat[(c, 42)][0] / o.stat[(c, 42)][1]
