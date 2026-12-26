@@ -4,9 +4,9 @@
 用法：python target.py <敵陣,敵陣> <每段秒數> [最多缺幾樣，預設 9]"""
 import collections, json, random, sys, time
 from concurrent.futures import ThreadPoolExecutor
-import rogsim as R, brain as B, draft, fast, climb, auto
+import rogsim as R, brain as B, draft, fast, climb, offer
 
-OPS = sorted(set(auto.off_names(250).values()))              # 第 200 關後：五階 68、六階 35、「#」20，共 123 種
+OPS = sorted(set(offer.off_names(250).values()))              # 第 200 關後：五階 68、六階 35、「#」20，共 123 種
 
 
 def liked():

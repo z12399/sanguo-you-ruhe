@@ -155,7 +155,7 @@ def set_team(want, sid, own, stage):
         chg = True; room = cap - sum(cost[n] for n in cur if n)
         P = [(o, n) for o in out for n in add if cost[n] - cost[o] <= room] if len(out) <= len(add) else []; pair = max(P, key=lambda z: 2.4 * (ui.faction(z[1]) == fac) + 3.5 * (len(want) == 8 and None not in cur and cur.index(z[0]) == want.index(z[1])), default=None)      # 換上去不會超統率的一對；同勢力少切一次篩選（2.4 秒），直接換在該站的位置少拖一次（3.5 秒）
         if pair:
-            o, n = pair; out.remove(o); add.remove(n); s = cur.index(o); ui.tap(*ui.SLOT[s], 1.2); ui.tap(195, 1615, 1.5)
+            o, n = pair; out.remove(o); add.remove(n); s = cur.index(o); ui.tap(*ui.SLOT[s], 1.2); ui.tap(195, 1615, .9)
         elif out:                                                # 要拿掉的比較多，或直接換會超統率：先卸下最貴的
             o, n = out.pop(0), None; s = cur.index(o); ui.tap(*ui.SLOT[s], 1.2); ui.tap(875, 1615, 1.5)
         else:
@@ -163,17 +163,25 @@ def set_team(want, sid, own, stage):
         if n:
             if not ui.pick(n): bail(ui.shot('err_list'), '清單裡找不到 %s' % n)
             fac = ui.faction(n)
-        time.sleep(.3); im = ui.shot(); now = ui.lineup(im, [x for x in names if x in want or x in cur])      # 中途只和這次會出現的卡比（全部 70 張要 2.5 秒）；最後保存前會用全部的卡再核對一次
-        if now[s] != n:
-            time.sleep(1); im = ui.shot(); now = ui.lineup(im, names)
+        for q in range(5):                                      # 中途只截八格那幾行、只和這次會出現的卡比（全部 70 張要 2.5 秒）；最後保存前會用全部的卡再核對一次
+            im = ui.shot(rows=ui.EROWS); now = ui.lineup(im, [x for x in names if x in want or x in cur])
+            if now[s] == n and sum(x is not None for x in now) == sum(x is not None for x in cur) + (n is not None) - (cur[s] is not None): break
+            if n and q == 1 and ui.opened(n): ui.tap(540, 1615, .8)      # 「上場」那一下沒點到，大圖還開著
+            else: time.sleep(.5)
+        else:
+            im = ui.shot(); now = ui.lineup(im, names)
             if now[s] != n: bail(im, '第 %d 格應為 %s，實際 %s' % (s + 1, n, now))
         cur = now
     occ = [i for i in range(8) if cur[i]]
     for j, i in enumerate(occ):
         if cur[i] != want[j]:
-            q = cur.index(want[j]); chg = True; ui.swipe(*ui.SLOT[q], *ui.SLOT[i], 600, .9); im = ui.shot(); cur = ui.lineup(im, want)
+            q = cur.index(want[j]); chg = True; ui.swipe(*ui.SLOT[q], *ui.SLOT[i], 600, .5)
+            for _ in range(4):
+                im = ui.shot(rows=ui.EROWS); cur = ui.lineup(im, want)
+                if cur[i] == want[j] and len(set(cur) - {None}) == len(want): break
+                time.sleep(.5)
             if cur[i] != want[j]: bail(im, '換位失敗 %s' % cur)
-    if label(im) != SNAME[sid]: set_strategy(sid); chg = True
+    if label(ui.shot()) != SNAME[sid]: set_strategy(sid); chg = True
     im = ui.shot(); cur = [n for n in ui.lineup(im, names) if n]
     if cur != list(want) or label(im) != SNAME[sid]: bail(im, '佈陣核對不符 %s' % cur)
     chk_level(im, stage, sum(cost[n] for n in want))
@@ -186,11 +194,7 @@ def set_team(want, sid, own, stage):
 
 
 # ---- 銘文 ----
-def off_names(stage):
-    """這一段會出現的銘文：{畫面上認得的字（去掉六階以上的 !、#、*）: 正式名稱}。"""
-    tier = {3, 4} if stage <= 20 else {5} if stage <= 50 else {5, 6} if stage <= 200 else {5, 6, 7}      # 第 202 關前第一次看到「女緣#」（2026-12-26 13:50）
-    if stage > 300: tier |= {8}                             # 第 300 關後會不會出「*」還不知道，先認得就好
-    return {R.INAME[i].rstrip('!#*+'): R.INAME[i] for i, r in R.INS.items() if r in tier and i in R.INAME}
+from offer import off_names
 
 
 def do_ins(im, d, stage, secs):

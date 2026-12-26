@@ -21,8 +21,13 @@ def emu(*args, secs=25):
         time.sleep(5); return None
 
 
-def shot(name=None):
-    """原始像素截圖（比 PNG 快三倍）。"""
+def shot(name=None, rows=None):
+    """原始像素截圖（比 PNG 快三倍）。rows=(y0, y1)：只傳這幾行、其餘留黑，整張要 2 秒、只要 350 行約 0.6 秒（2026-12-26 實測，內容完全一樣）。"""
+    for _ in range(8 if rows else 0):
+        y0, y1 = rows; n = (y1 - y0) * 4320; b = emu('exec-out', 'screencap | tail -c +%d | head -c %d' % (17 + y0 * 4320, n)) or b''
+        if len(b) == n:
+            im = Image.new('RGB', (1080, 1920)); im.paste(Image.frombuffer('RGBA', (1080, y1 - y0), b, 'raw', 'RGBA', 0, 1).convert('RGB'), (0, y0)); return im
+        time.sleep(.4)
     for _ in range(8):
         b = emu('exec-out', 'screencap') or b''
         if len(b) >= 16:
@@ -179,6 +184,7 @@ def lineup(img, names):
 
 # ---- 選擇卡牌頁：右上的篩選 ----（使用者 2026-12-26 建議：牌越來越多，用「全部」一頁一頁捲太慢，改按勢力篩選）
 PAGEF, FILTF = OUT + 'pick-page.json', OUT + 'filter.npz'
+LROWS, DROWS, EROWS = (395, 1532), (535, 925), (736, 1372)      # 清單頁、卡片大圖、佈陣八格各自需要的那幾行
 FPOS = {'全部': (262, 828), '0': (540, 1064), '1': (540, 1184), '2': (818, 828), '3': (818, 948)}      # 彈出選單裡的位置：0 魏國、1 蜀國、2 吳國、3 群雄
 _filt = dict(np.load(FILTF)) if os.path.exists(FILTF) else {}      # 按鈕上的字、選單標題的圖樣
 
@@ -213,7 +219,7 @@ def set_filter(im, f):
         elif 'menu' in _filt and _near(im, (460, 648, 620, 720), 'menu') > .9: tap(*FPOS[f], 1.2)      # 選單開著但沒點到
         elif go < 2: time.sleep(.8)                     # 畫面還在動
         else: return None
-        im = shot()
+        im = shot(rows=LROWS)
     return im if state(im) in ('list', 'inslist') and which_filter(im) == f else None
 
 
@@ -231,27 +237,30 @@ def _pages(new=None):
     return d
 
 
+def opened(name):
+    """卡片大圖頁開著、而且是這張卡（只截大圖那幾行）。"""
+    im = shot(rows=DROWS); return max(same(im, (52, 402, 536, 1130), name), same(im, (52, 394, 536, 1120), name)) > .85
+
+
 def pick(name, pages=0, wait=1.3):
     """選擇卡牌頁：找到並上場。成功回傳 True。第一輪切到這張卡的勢力找；沒找到（篩選切不過去、位置變了、畫面還在動）就改回「全部」從頭找一次。
     翻幾頁看持牌數（一頁捲兩排＝8 張）：2026-12-26 第 220 關有 70 張牌、最後一排在第 18 排，原本固定翻 8 頁翻不到趙忠。"""
     for go in range(2):
-        for _ in range(8):
-            im = shot()
+        for _ in range(9):
+            im = shot(rows=LROWS)
             if state(im) == 'list': break
-            time.sleep(.4)
+            time.sleep(.3)
         f = faction(name) if go == 0 else '全部'; a = set_filter(im, f)
         if a is None and go == 0: f = '全部'; a = set_filter(shot(), f)
-        im = a or shot(); n = len(_art) if f == '全部' else sum(faction(x) == f for x in _art); last = _pages().get(name); p0 = max(0, last[1] - 1) if go == 0 and isinstance(last, list) and last[0] == f else 0
+        im = a or shot(rows=LROWS); n = len(_art) if f == '全部' else sum(faction(x) == f for x in _art); last = _pages().get(name); p0 = max(0, last[1] - 1) if go == 0 and isinstance(last, list) and last[0] == f else 0
         for q in range(p0): swipe(540, 1400, 540, 1400 - 2 * GDY, 700, .15 if q < p0 - 1 else .9)
         for p in range(p0, pages or 3 + n // 8):
-            s, x, y = locate(im if p == 0 else shot(), name)
+            s, x, y = locate(im if p == 0 else shot(rows=LROWS), name)
             if s > .85 and y < 1470:
-                big = lambda im: max(same(im, (52, 402, 536, 1130), name), same(im, (52, 394, 536, 1120), name)) > .85      # 卡片詳情頁上的大圖是不是這張
                 for q in range(2):
-                    tap(x, y, wait); im = shot()
-                    if not big(im): time.sleep(1); im = shot()
-                    if big(im): tap(540, 1615, wait + .4); _pages({name: [f, p]}); return True
-                    s, x, y = locate(im, name)          # 還在清單上（那一下沒點到）就再點一次；開成別張卡或別的畫面就停下來
+                    tap(x, y, 1.0)
+                    if any(opened(name) or time.sleep(.4) for _ in range(4)): tap(540, 1615, .8); _pages({name: [f, p]}); return True      # 上場之後由呼叫端看佈陣格確認
+                    im = shot(); s, x, y = locate(im, name)          # 還在清單上（那一下沒點到）就再點一次；開成別張卡或別的畫面就停下來
                     if state(im) != 'list' or s < .85: break
                 im.save(OUT + 'err_pick.png'); return False
             swipe(540, 1400, 540, 1400 - 2 * GDY, 700, .9)

@@ -52,8 +52,9 @@ def single(opts, stage):
     busy = R.WORK / 'busy'; busy.write_text('pick')
     Z = None
     try:
-        base, G, wt = pickone.gains(opts, stage, 7.); busy.write_text('pick')
-        if goals.plan([tuple(x) for x in B.load()['owned']]) is not None: Z = pickone.gains(opts, stage, 7., tag='pp', plan=True)      # 再用「計畫的銘文都到齊」的配置評一次
+        if goals.plan([tuple(x) for x in B.load()['owned']]) is not None: Z = pickone.gains(opts, stage, 7., tag='pp', plan=True)      # 用「計畫的銘文都到齊」的配置評
+        if Z and stage > 221: base, G, wt = Z               # 第 226 關起只看計畫配置：眼前的關卡都有 99%，新卡要到第 300 關後才有差；省一半時間（原本兩種配置各算 4 分鐘）
+        else: busy.write_text('pick'); base, G, wt = pickone.gains(opts, stage, 7.)
     finally: busy.unlink(missing_ok=True)
     c2 = lambda o: sum(Z[2][l] * draft.use(max(p, Z[1][o].get(l, 0) if o else 0)) for l, p in Z[0].items()) if Z else 0; far = {o: c2(None) - c2(o) for o in opts}
     cost = lambda o: sum(wt[l] * draft.use(max(p, G[o].get(l, 0) if o else 0)) for l, p in base.items()); b0 = cost(None)

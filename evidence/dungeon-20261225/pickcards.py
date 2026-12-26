@@ -27,9 +27,26 @@ def by_detail(im, names):
     return sc[0][0], (sc[0][1] if sc[0][0] >= 2 and sc[0][0] > sc[1][0] else None), t
 
 
+BX = (18, 46, 156, 120)                                     # 小圖裡只取臉：避開外框、上方星星和下方卡名
+
+
+def small(im, ts, names):
+    """用小圖認候選，不必點進去看大圖（使用者 2026-12-26 建議）。樣板是安裝檔裡的小圖（faces.templates）；只看那幾格的範圍，不會讀到左上角的玩家頭像。
+    回傳 [(卡名, 相關, 第二像的, 相關)]。存下來的 25 頁、125 張全部認對；只有凌操和活動卡「魔*孟獲」共用同一張小圖分不出來。"""
+    import faces
+    np = ui.np; T = faces.templates(); K = [n for n in names if str(R.CID.get(n)) in T]; norm = lambda a: (a - a.mean()) / (np.sqrt(((a - a.mean()) ** 2).sum()) + 1e-6); V = lambda q: norm(np.asarray(q.convert('RGB').resize((24, 14), ui.Image.BOX)).astype(np.float32)).ravel()
+    M = np.stack([V(T[str(R.CID[n])].crop(BX)) for n in K]); out = []
+    for t in ts:
+        x, y = t[2] - 86, t[3] - 86; sc = np.max([M @ V(im.crop((x + BX[0] + a, y + BX[1] + b, x + BX[2] + a, y + BX[3] + b))) for a in (-3, 0, 3) for b in (-4, -1, 2, 5)], axis=0); o = np.argsort(-sc); out.append((K[o[0]], float(sc[o[0]]), K[o[1]], float(sc[o[1]])))
+    return out
+
+
 def sure_tiles(im, names):
-    """讀候選；讀不準的點開詳情確認。"""
-    ts = [list(t) for t in tiles(im, names)]; known = [t[0] for t in ts if t[1] > .99]
+    """讀候選：先用小圖認，和讀到的卡名不衝突就直接用；小圖分不出來、或和卡名衝突的才點開詳情確認。"""
+    ts = [list(t) for t in tiles(im, names)]
+    for t, (n, p, n2, p2) in zip(ts, small(im, ts, names)):
+        if p > .78 and p - p2 > .08: t[0], t[1] = (n, 1.) if t[1] <= .99 or t[0] == n else (t[0], .5)
+    known = [t[0] for t in ts if t[1] > .99]
     for t in ts:
         if t[1] > .99: continue
         ui.tap(t[2], t[3], 1.5); c = ui.shot(); h, n, x = by_detail(c, [z for z in names if z not in known])
