@@ -173,7 +173,7 @@ function renderTarget(id) {
   const compare = l.compare ? l.compare : !other || !l.recommended ? "" : changed.length === 0 && other.cards.length === sorted.length
     ? (sameStrategy ? "早晚同隊、同兵法" : "早晚同隊，注意兵法") : changed.length > 0 && changed.length <= 4
     ? (other.cards.length === sorted.length ? "早晚差在第 " + changed.join("、") + " 張" : "本場帶 " + sorted.length + " 張，早晚張數不同")
-    : onlyHere.length ? `順序不同，標色是${p.session === "晚場" ? "早場" : "晚場"}沒有的卡` : "早晚同樣的卡，順序不同";
+    : onlyHere.length ? `順序不同，標色是${p.session === "晚場" ? "早場" : "晚場"}沒用到的卡` : "早晚同樣的卡，順序不同";
   const rows = sorted.map((c) => {
     const info = insInfo(c.inscription);
     const tip = [c.inscription_use, info ? `效果：${info.effect}` : ""].filter(Boolean).join("\n");
