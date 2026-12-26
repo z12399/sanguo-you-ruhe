@@ -149,7 +149,7 @@ def set_team(want, sid, own, stage):
     ui.tap(302, 1440, 1.0); k, im, a = wait({'editor'})
     if k != 'editor': bail(im, '進不了佈陣')
     cost = dict((n, R.cost(R.deck([(n, i)]))) for n, i in own); names = [n for n, _ in own]
-    cur = ui.lineup(im, names); chg = False
+    cur = ui.lineup(im, names); chg = False; first = True
     out = sorted((n for n in cur if n and n not in want), key=lambda n: -cost[n]); add = sorted((n for n in want if n not in cur), key=lambda n: cost[n]); cap = R.cap(stage)
     while out or add:
         chg = True; room = cap - sum(cost[n] for n in cur if n)
@@ -160,8 +160,10 @@ def set_team(want, sid, own, stage):
             o, n = out.pop(0), None; s = cur.index(o); ui.tap(*ui.SLOT[s], 1.2); ui.tap(875, 1615, 1.5)
         else:
             n = add.pop(0); s = cur.index(None); ui.tap(*ui.SLOT[s], 1.5)
-        if n and not ui.pick(n): bail(ui.shot('err_list'), '清單裡找不到 %s' % n)
-        time.sleep(.3); im = ui.shot(); now = ui.lineup(im, names)
+        if n:
+            if not ui.pick(n, check=first): bail(ui.shot('err_list'), '清單裡找不到 %s' % n)
+            first = False
+        time.sleep(.3); im = ui.shot(); now = ui.lineup(im, [x for x in names if x in want or x in cur])      # 中途只和這次會出現的卡比（全部 70 張要 2.5 秒）；最後保存前會用全部的卡再核對一次
         if now[s] != n:
             time.sleep(1); im = ui.shot(); now = ui.lineup(im, names)
             if now[s] != n: bail(im, '第 %d 格應為 %s，實際 %s' % (s + 1, n, now))

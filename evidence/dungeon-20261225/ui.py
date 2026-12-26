@@ -186,17 +186,31 @@ def show_all(im):
     tap(910, 440, 1.2); tap(262, 834, 1.3); return True
 
 
-def pick(name, pages=0, wait=1.3):
-    """選擇卡牌頁：找到並上場。成功回傳 True。第一輪沒找到（多半是畫面還在動）就捲回最上面再找一次。
-    翻幾頁看持牌數（一頁捲兩排＝8 張）：2026-12-26 第 220 關有 70 張牌、最後一排在第 18 排，原本固定翻 8 頁翻不到趙忠。"""
-    pages = pages or 4 + len(_art) // 8
+PAGEF = os.path.join(os.path.dirname(ARTF), 'pick-page.json')
+
+
+def _pages(new=None):
+    """每張卡上次在第幾頁找到。拿來先快速捲到附近，少拍幾張圖（佈陣一次省約一分鐘）。"""
+    try: d = _json.load(open(PAGEF, encoding='utf-8'))
+    except Exception: d = {}
+    if new: d.update(new); _json.dump(d, open(PAGEF, 'w', encoding='utf-8'), ensure_ascii=False)
+    return d
+
+
+def pick(name, pages=0, wait=1.3, check=True):
+    """選擇卡牌頁：找到並上場。成功回傳 True。第一輪先跳到上次找到的附近再往下找；沒找到（位置變了、或畫面還在動）就捲回最上面從頭找一次。
+    翻幾頁看持牌數（一頁捲兩排＝8 張）：2026-12-26 第 220 關有 70 張牌、最後一排在第 18 排，原本固定翻 8 頁翻不到趙忠。
+    check＝要不要看右上的篩選是不是「全部」：同一次佈陣只需要看第一次；第二輪一定會看。"""
+    pages = pages or 4 + len(_art) // 8; hop = max(0, _pages().get(name, 0) - 1)
     for go in range(2):
         for _ in range(8):
             im = shot()
             if state(im) == 'list': break
             time.sleep(.4)
-        if show_all(im): im = shot()
-        for p in range(pages):
+        if (check or go) and show_all(im): im = shot()
+        p0 = hop if go == 0 and hop > 1 else 0
+        for q in range(p0): swipe(540, 1400, 540, 1400 - 2 * GDY, 700, .15 if q < p0 - 1 else .9)
+        for p in range(p0, pages):
             s, x, y = locate(im if p == 0 else shot(), name)
             if s > .85 and y < 1470:
                 tap(x, y, wait)
@@ -204,7 +218,7 @@ def pick(name, pages=0, wait=1.3):
                 if same(im, (52, 402, 536, 1130), name) < .85 and same(im, (52, 394, 536, 1120), name) < .85:
                     time.sleep(1); im = shot()
                     if max(same(im, (52, 402, 536, 1130), name), same(im, (52, 394, 536, 1120), name)) < .85: im.save(OUT + 'err_pick.png'); return False
-                tap(540, 1615, wait + .4); return True
+                tap(540, 1615, wait + .4); _pages({name: p}); return True
             swipe(540, 1400, 540, 1400 - 2 * GDY, 700, .9)
         for _ in range(4 + len(_art) // 10): swipe(540, 700, 540, 1500, 350, .4)
         time.sleep(.8)
