@@ -1,6 +1,6 @@
 /* 整體配置的退火（assign.py 用）：決定每張卡裝哪個銘文，讓全部敵陣合計用掉的重置＋刷新最少。
    每支隊有一到多個「量過的點」（那時的銘文、真的勝算）和單張替換表；預測＝離目前配置最近的點，再加上差的幾張的勝算，扣掉 pen[差幾張]。
-   一次只重算用到被改卡片的隊，所以比 numpy 版快約 100 倍。用法：anneal <輸入檔> <輸出檔>  （格式見 assign.py 的 dump） */
+   一次只重算用到被改卡片的隊，所以比 numpy 版快約 100 倍。用法：anneal <輸入檔> <輸出檔> [只跑第幾個起點，從 0 算]  （格式見 assign.py 的 dump） */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -30,6 +30,9 @@ static void full(void){ miss = 0; for (int k = 0; k < N; k++) miss += st[k] != n
 static double J(void){ double m = 0; for (int s = 1; s < NS; s++) m += tot[s]; return (NS > 1 ? .4 * tot[0] + .6 * m / (NS - 1) : tot[0]) + LI * miss; }
 static int mark[MH], ml[ML], tick, HH[MH], nh, LL[ML], nl;
 static void touch(int k){ for (int i = 0; i < cn[k]; i++){ int h = cl[k][i]; if (mark[h] != tick){ mark[h] = tick; HH[nh++] = h; if (ml[hl[h]] != tick){ ml[hl[h]] = tick; LL[nl++] = hl[h]; } } } }
+static float su[MS][MH], se[MS][ML]; static double stt[MS];      /* 改之前的值，不採用時直接放回去，不必重算 */
+static void keep(void){ for (int s = 0; s < NS; s++){ stt[s] = tot[s]; for (int i = 0; i < nh; i++) su[s][i] = U[s][HH[i]]; for (int i = 0; i < nl; i++) se[s][i] = E[s][LL[i]]; } }
+static void back(void){ for (int s = 0; s < NS; s++){ tot[s] = stt[s]; for (int i = 0; i < nh; i++) U[s][HH[i]] = su[s][i]; for (int i = 0; i < nl; i++) E[s][LL[i]] = se[s][i]; } }
 static void redo(void){ for (int s = 0; s < NS; s++){ for (int i = 0; i < nh; i++) U[s][HH[i]] = team(s, HH[i]); for (int i = 0; i < nl; i++) enemy(s, LL[i]); } }
 int main(int c, char **v){
     FILE *f = fopen(v[1], "r"), *g = fopen(v[2], "w"); if (!f || !g) return 1; long steps; int runs; float hot0, cold; unsigned long long sd;
@@ -46,14 +49,15 @@ int main(int c, char **v){
     int C[MN], nc = 0; for (int k = 0; k < N; k++) if (no[k] > 1) C[nc++] = k;
     for (int r = 0; r < runs; r++){
         int fix[MN], best[MN], old[MN], ch[8]; double hot = hot0; for (int k = 0; k < N; k++) if (fscanf(f, "%d", st + k) != 1) return 9; { float z; if (fscanf(f, "%f", &z) != 1) return 9; if (z > 0) hot = z; }
+        if (c > 3 && r != atoi(v[3])) continue;
         rs = sd * 1000003ULL + r * 7919ULL + 88172645463325252ULL; for (int i = 0; i < 20; i++) rnd(); full(); double cur = J(), bj = cur; memcpy(best, st, sizeof best); (void)fix;
         for (long it = 0; it < steps; it++){
             double T = hot * pow(cold / hot, (double)it / steps); int n = 0; tick++; nh = nl = 0;
             if (r01() < .3){ int h = rnd() % H, p = hs[h] + rnd() % (hs[h + 1] - hs[h]); for (int j = 0; j < hn[h]; j++) if (st[hc[h][j]] != at[p][j] && r01() < .85) { ch[n] = hc[h][j]; old[n++] = st[hc[h][j]]; st[hc[h][j]] = at[p][j]; } }
             else for (int m = rnd() % 4 ? 1 : 2; m--;){ int k = C[rnd() % nc], o = rnd() % no[k]; if (rnd() % 5 == 0) o = nw[k]; if (o != st[k]){ int d = 0; for (int i = 0; i < n; i++) d |= ch[i] == k; if (!d){ ch[n] = k; old[n++] = st[k]; st[k] = o; } } }
-            if (!n) continue; for (int i = 0; i < n; i++){ touch(ch[i]); miss += (st[ch[i]] != nw[ch[i]]) - (old[i] != nw[ch[i]]); } redo(); double x = J();
+            if (!n) continue; for (int i = 0; i < n; i++){ touch(ch[i]); miss += (st[ch[i]] != nw[ch[i]]) - (old[i] != nw[ch[i]]); } keep(); redo(); double x = J();
             if (x <= cur || r01() < exp((cur - x) / T)){ cur = x; if (x < bj - 1e-7){ bj = x; memcpy(best, st, sizeof best); } }
-            else { for (int i = 0; i < n; i++){ miss -= (st[ch[i]] != nw[ch[i]]) - (old[i] != nw[ch[i]]); st[ch[i]] = old[i]; } redo(); }
+            else { for (int i = 0; i < n; i++){ miss -= (st[ch[i]] != nw[ch[i]]) - (old[i] != nw[ch[i]]); st[ch[i]] = old[i]; } back(); }
             if (it % 50000 == 49999){ full(); cur = J(); }              /* 清掉累加的誤差 */
         }
         memcpy(st, best, sizeof best); full(); bj = J();                    /* 收尾：逐張試到沒有更好 */

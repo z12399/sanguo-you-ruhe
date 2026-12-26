@@ -109,7 +109,8 @@ class Model:
         """手機上的 C 版退火（anneal.c）。starts＝[(起點, 起始溫度；0＝預設)] → [(目標值, 配置)]，好的在前。"""
         import subprocess
         f = R.WORK / ('anneal-%d.txt' % os.getpid()); f.write_text(s.dump(starts, steps, seed), encoding='utf-8'); d = R.DEST; subprocess.run([*R.ADB, 'push', str(f), d + '/' + f.name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
-        r = subprocess.run([*R.ADB, 'shell', 'cd %s && nice -n %s taskset %s ./anneal %s %s.out; echo rc=$?; cat %s.out; rm -f %s %s.out' % (d, os.environ.get('SG_NICE', '3'), {'big': 'f0', 'little': '0f'}.get(R.CORES, 'ff'), f.name, f.name, f.name, f.name, f.name)], capture_output=True, text=True, timeout=300).stdout.split('\n'); f.unlink()
+        g = 'cd %s; for i in %s; do nice -n %s taskset %s ./anneal %s %s.out$i $i || echo bad & done; wait; echo rc=0; cat %s.out?; rm -f %s %s.out?' % (d, ' '.join(map(str, range(len(starts)))), os.environ.get('SG_NICE', '3'), {'big': 'f0', 'little': '0f'}.get(R.CORES, 'ff'), *[f.name] * 5)      # 每個起點一顆核心
+        r = subprocess.run([*R.ADB, 'shell', g], capture_output=True, text=True, timeout=600).stdout.replace('\r', '').split('\n'); f.unlink()
         if not r[0].startswith('rc=0'): raise RuntimeError('anneal: ' + ' '.join(r)[:200])
         return sorted(((float(x.split()[0]), np.array(list(map(int, x.split()[3:])))) for x in r[1:] if x.strip()), key=lambda y: y[0])
 
@@ -166,7 +167,7 @@ def main(secs, write, rounds=30):
     t0 = time.time(); s = plansearch.load(); s.wt = {l: s.full(l) for l in s.wt if l < plan.H}; a0 = dict(s.a); m = Meter(); G = gather(s, m); say('收集隊伍 %.0f 秒：' % (time.time() - t0) + ' '.join('%s %s' % (plan.name(l), '/'.join('%.0f' % (100 * p) for p, _ in v[:5])) for l, v in sorted(G.items(), key=lambda z: z[1][0][0])[:16])); M = Model(s, G, m); st0 = np.array([M.O[n].index(s.a[n]) for n in M.N]); e, r, _ = M.fix(st0, 4); say('量完 %.0f 秒；現在的計畫：估 %.1f、真的 %.1f 次' % (time.time() - t0, e, r)); C = [(r + plan.LI * int((st0 != M.nowi).sum()), st0)]
     dry = 0; bestv = C[0][0]
     for k in range(rounds):
-        climb.idle(); C.sort(key=lambda x: x[0]); V = M.fast([(C[0][1], 0), (C[0][1], .12), (C[min(1, len(C) - 1)][1], .25), (st0, 0)], int(secs * 1e4), k + int(t0) % 9999); out = []
+        climb.idle(); C.sort(key=lambda x: x[0]); V = M.fast([(C[0][1], 0), (C[0][1], .12), (C[min(1, len(C) - 1)][1], .25), (st0, 0)], int(secs * 1e3), k + int(t0) % 9999); out = []
         for v, st in V[:3]:                                 # 前三個不重複的配置真的打一次，當成新的點
             if any((st == x[1]).all() for x in C): continue
             e, r, n = M.fix(st); C.append((r + plan.LI * int((st != M.nowi).sum()), st)); out.append('%.2f→%.2f' % (e, r))
