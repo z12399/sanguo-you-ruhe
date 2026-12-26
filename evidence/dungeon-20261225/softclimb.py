@@ -13,6 +13,8 @@ def bank(s, l):
     pool = {n for n in s.a if l < plan.H or n in s.now}; out = [(tuple((n, s.a[n]) for n in x[1]), x[2]) for q in s.p for x in s.p[q][:3]]
     try: out += [(tuple(map(tuple, x[2])), x[3]) for x in map(json.loads, open(R.WORK / 'free.jsonl', encoding='utf-8')) if x[1] >= .5]
     except OSError: pass
+    try: out += [(tuple((n, x[4].get(n, s.a[n])) for n in x[2]), x[3]) for x in map(json.loads, open(R.WORK / 'plan-found.jsonl', encoding='utf-8')) if x[0] % plan.H == l % plan.H and all(n in s.a for n in x[2])][-60:]      # 這組以前找到過的好隊（帶它當時要換的銘文）
+    except OSError: pass
     return [x for x in dict.fromkeys(out) if all(n in pool for n, _ in x[0]) and sum(R.cost([polish.enc(y)]) for y in x[0]) <= s.cap]
 
 
