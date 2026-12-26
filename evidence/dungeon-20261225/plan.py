@@ -179,6 +179,15 @@ class Plan:
 def idle(): climb.idle()
 
 
+def seen0(k):
+    """每組敵陣搜過幾次。存檔接續，免得每次重開都又從最難的幾組搜起；重開時打八折，情況變了還是會再試。"""
+    try: return collections.Counter({int(l): .8 * n for l, n in json.load(open(R.WORK / ('seen-%s.json' % k), encoding='utf-8')).items()})
+    except Exception: return collections.Counter()
+
+
+def seen1(k, c): (R.WORK / ('seen-%s.json' % k)).write_text(json.dumps(c), encoding='utf-8')
+
+
 def mine():
     """(紀錄, 現在的牌, 第幾關前)。暫停時已經算好要拿的卡（presel.json）也當成拿到了。"""
     d = B.load(); own = [tuple(x) for x in d['owned']]; st = libd.stage_now(d); have = dict(own)
@@ -231,7 +240,7 @@ def main(limit, secs):
             for t, sid in v:
                 if all(n in s.a for n in t): s.add(int(l), t, sid)
         s.a.update({n: i for n, i in old['a'].items() if n in s.a}); s.log = old.get('log', []); s.refresh(); say('接著上次的計畫：%.1f 次，缺 %d 樣' % (s.J(s.cur(), s.a), sum(s.a[n] != s.now.get(n, '') for n in s.a)))
-    s.sharp = old.get('sharp', 0); seen, done, it = collections.Counter(), old.get('done', 0), 0; s.done = done                       # done＝target.jsonl 前幾隊試過了；重開不必重試，每 40 輪再全部試一次
+    s.sharp = old.get('sharp', 0); seen, done, it = seen0('plan'), old.get('done', 0), 0; s.done = done                       # done＝target.jsonl 前幾隊試過了；重開不必重試，每 40 輪再全部試一次
 
     got2 = 0
     try: got2 = 0 if not old else sum(1 for _ in open(R.WORK / 'plan-found.jsonl', encoding='utf-8'))
@@ -300,7 +309,7 @@ def main(limit, secs):
             if bad: s.refresh(); say('退回沒用的：' + '、'.join('%s[%s]' % (x[2], x[1]) for x in bad))
             s.save(N); s.save(keep=s.keeps()); say('還缺 %d 樣，最值錢：' % (len(N) - len(bad)) + '、'.join('%s %.2f' % ('＋' + x[1] if x[0] == '卡' else '%s[%s]' % (x[2], x[1]), x[3]) for x in N[:12]))
         o = s.cur(); l = max(s.wt, key=lambda l: s.wt[l] * min(1.1, draft.use(o[l][0])) * (.25 if o[l][0] < .05 else 1) / (1 + seen[l]) ** 1.2 if l in o else 0)      # 接近 0% 的敵陣這裡搜不出方向，交給 target.py 爬坡
-        seen[l] += 1; it += 1; b = o[l][0] if l in o else 0
+        seen[l] += 1; it += 1; b = o[l][0] if l in o else 0; seen1('plan', seen)
         t1 = time.time(); s.deps(); lk = s.lock(l); r = search(s, l, secs, lw, lock=lk, free=2 if it % 3 == 0 else 9); say('%s %.0f%% → %s' % (name(l), 100 * b, ' '.join('%.0f（換%d）' % (100 * p, len(ch)) for p, _, _, ch in r[:4])), '鎖 %d 張，搜 %.0f 秒' % (len(lk), time.time() - t1)); judge([(p, t, sid, ch, l) for p, t, sid, ch in list({(x[1], x[2]): x for x in r[::-1]}.values())[::-1][:3] if p > b + .02])
     N = s.need(); s.save(N); say('結束：%.1f → %.1f 次' % (s.J0, s.J(s.cur(), s.a)))
 

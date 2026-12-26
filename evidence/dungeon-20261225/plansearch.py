@@ -14,10 +14,10 @@ def load():
 
 
 def main(limit, secs):
-    t0 = time.time(); seen = collections.Counter(); lw = target.liked()
+    t0 = time.time(); it = 0; seen = plan.seen0('plansearch'); lw = target.liked()
     while time.time() - t0 < limit:
-        climb.idle(); s = load(); L = [l for l in s.wt if s.p.get(l) and .05 <= s.p[l][0][0] < .97]
-        l = max(L, key=lambda l: s.wt[l] * min(1.1, draft.use(s.p[l][0][0])) / (1 + seen[l]) ** 1.2); seen[l] += 1; b = s.p[l][0][0]; t1 = time.time(); lk = s.lock(l); r = plan.search(s, l, secs, lw, lock=lk, free=2 if sum(seen.values()) % 3 == 0 else 9); g = [x for x in r if x[0] > b + .03][:3]
+        climb.idle(); it += 1; s = load(); L = [l for l in s.wt if s.p.get(l) and .05 <= s.p[l][0][0] < .97]
+        l = max(L, key=lambda l: s.wt[l] * min(1.1, draft.use(s.p[l][0][0])) / (1 + seen[l]) ** 1.2); seen[l] += 1; plan.seen1('plansearch', seen); b = s.p[l][0][0]; t1 = time.time(); lk = s.lock(l); r = plan.search(s, l, secs, lw, lock=lk, free=2 if it % 3 == 0 else 9); g = [x for x in r if x[0] > b + .03][:3]
         print(time.strftime('%H:%M:%S'), '%s %.0f%% → %s，鎖 %d 張，搜 %.0f 秒' % (plan.name(l), 100 * b, ' '.join('%.0f（換%d）' % (100 * p, len(ch)) for p, _, _, ch in r[:4]), len(lk), time.time() - t1), flush=True)
         if g:
             with open(R.WORK / 'plan-found.jsonl', 'a', encoding='utf-8') as f:
