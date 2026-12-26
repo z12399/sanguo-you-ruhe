@@ -21,6 +21,7 @@
 | `recheck-and-sweep.json` | 獨立重跑（全新種子）；第 6 關主推隊逐格換全部持卡的補掃 |
 | `small-change-team.json` | 第 1～5 關主推「現用隊小改版」：兩種起始回合、換卡、壓力測試、對照隊；第 6 關敵方攻擊放大 |
 | `trace-small-change-win.txt`、`trace-now-early-loss.txt` | 小改版五關獲勝場次；現用隊第 3 關提早輸三場、第 5 關失敗三場（含一場獲勝） |
+| `small-on-g6.json` | 12/26 補測：第 1～5 關主推隊直接打第 6 關（0 勝） |
 | `trace-now-fail.txt` | 現用隊失敗場次逐回合 |
 | `trace-g1-g5-win.txt`、`trace-g6.txt` | 建議隊獲勝場次；第 6 關一勝、一場開場被滅、兩場時間到 |
 
