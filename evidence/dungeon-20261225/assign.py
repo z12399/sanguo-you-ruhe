@@ -5,7 +5,7 @@
    每輪退火完，選中的配置真的打一次來修正近似，再退火，反覆 12 輪；
 3. 前幾名用真的模擬（plan.Plan）複驗，比現在的計畫省才寫進 plan.json，plan.py 接著打磨。
 量過的數字存 WORK/assign-cache.json，重跑只補新的。用法：SG_CORES=big SG_BG=1 python assign.py [退火秒數 60] [try＝只算不寫]"""
-import collections, json, math, random, shutil, sys, time
+import collections, json, math, os, random, shutil, sys, time
 import numpy as np
 import rogsim as R, brain as B, draft, target, polish, plan, plansearch, climb
 
@@ -35,7 +35,7 @@ def lines(f):
     except OSError: return []
 
 
-def gather(s, m, hard=9, easy=5):
+def gather(s, m, hard=13, easy=7):
     """每組敵陣的候選隊（帶銘文）。難的多留幾支，留下的彼此至少差兩張卡或三個銘文。"""
     G = collections.defaultdict(dict); ok = lambda t: all(n in s.a and (not i or i in R.IID and R.IID[i] not in B.C[R.CID[n]]) for n, i in t) and len({n for n, _ in t}) == len(t); put = lambda l, t, sid: l in s.wt and ok(t) and G[l].setdefault((tuple(t), sid), 1)
     for l, p, t, sid, *_ in lines('free.jsonl'): put(l, [tuple(x) for x in t], sid)
@@ -72,7 +72,7 @@ class Model:
                 for h, o in enumerate(s.O[n]):
                     if o != i: D[j, h] = lg(next(z), 2 * q) - b
             s.A.setdefault((l, tuple(n for n, _ in t), sid), []).append((b, D, [s.O[n].index(i) for n, i in t]))
-        rng = np.random.default_rng(7); s.have = rng.random((NS, len(s.N), s.mo)) < QI; s.havec = rng.random((NS, len(s.N))) < QC; s.have[0] = True; s.havec[0] = True; s.build()      # 第 0 組＝全部拿到
+        rng = np.random.default_rng(7); s.have = rng.random((NS, len(s.N), s.mo)) < QI; s.havec = rng.random((NS, len(s.N))) < QC; s.have[0] = True; s.havec[0] = True; s.pen = .15 * np.maximum(0, np.arange(10) - 1.); s.ek, s.ee = 20., 20 * .12; s.build()      # 第 0 組＝全部拿到
 
     def build(s):
         s.H = sorted(s.A, key=lambda h: s.L.index(h[0])); R0 = [(h, *a) for h in s.H for a in s.A[h]]; k = len(R0); s.B = np.array([r[1] for r in R0]); s.D = np.stack([r[2] for r in R0]); s.card = np.full((k, 8), -1); s.at = np.zeros((k, 8), int)
@@ -85,11 +85,33 @@ class Model:
     def p(s, st, sc=None):
         """配置 st（每張卡的選項）在每組情境下，每支隊的勝率 (情境, 隊)。"""
         r = slice(None) if sc is None else slice(sc, sc + 1); hv = s.have[r][:, np.arange(len(s.N)), st] | (st == s.nowi)[None]; S = np.where(hv, st[None], s.nowi[None])[:, s.card0]; mis = ((S != s.at[None]) & s.mask[None]).sum(2); d = s.D[s.kk[None], s.jj[None], S]; no = (s.isnew[None] & ~s.havec[r])[:, s.card0]
-        x = np.clip(s.B[None] + np.where(s.mask[None], d, 0).sum(2) - .15 * np.maximum(0, mis - 1), -8, 8); m = np.minimum.reduceat(mis * 1000. + x, s.s1, axis=1); x = m - 1000 * np.rint(m / 1000) - 4 * (np.where(s.mask[None], no, False).sum(2))[:, s.s1]; return 1 / (1 + np.exp(-x))
+        x = np.clip(s.B[None] + np.where(s.mask[None], d, 0).sum(2) - s.pen[np.minimum(mis, 9)], -8, 8); m = np.minimum.reduceat(mis * 1000. + x, s.s1, axis=1); x = m - 1000 * np.rint(m / 1000) - 4 * (np.where(s.mask[None], no, False).sum(2))[:, s.s1]; return 1 / (1 + np.exp(-x))
 
     def J(s, st, full=False):
         u = np.minimum.reduceat(s.use(s.p(st)), s.s2, axis=1) @ s.w; miss = (st != s.nowi).sum(); v = .4 * u[0] + .6 * u[1:].mean() + plan.LI * miss
         return (v, u[0], int(miss)) if full else v
+
+    def mis(s, i, st):
+        """配置 st 下，隊 i 離最近的量過的點差幾張。"""
+        h = s.H[i]; return min(sum(k != st[s.ix[c]] for c, k in zip(h[1], y[2])) for y in s.A[h])
+
+    def dump(s, starts, steps, seed, hot=.5, cold=.004):
+        """寫成 anneal.c 的輸入檔。"""
+        n = len(s.N); w = lambda *x: ' '.join(map(str, x)); o = [w(n, len(s.L), len(s.H), sum(len(s.A[h]) for h in s.H), NS, plan.LI, draft.SOFT, steps, len(starts), hot, cold, seed), w(*('%.4f' % x for x in s.pen))]
+        o += [w(len(s.O[c]), s.nowi[k], int(s.isnew[k])) for k, c in enumerate(s.N)] + [w(*('%.5f' % x for x in s.w))]
+        for q in range(NS): o.append(' '.join(w(int(s.havec[q, k]), *(int(x) for x in s.have[q, k, :len(s.O[c])])) for k, c in enumerate(s.N)))
+        for h in s.H:
+            o.append(w(s.L.index(h[0]), len(h[1]), len(s.A[h]), *(s.ix[c] for c in h[1])))
+            for b, D, at in s.A[h]: o.append('%.4f ' % b + ' '.join(w(at[j], *('%.4f' % x for x in D[j, :len(s.O[c])])) for j, c in enumerate(h[1])))
+        return '\n'.join(o + [w(*st, t) for st, t in starts]) + '\n'
+
+    def fast(s, starts, steps, seed):
+        """手機上的 C 版退火（anneal.c）。starts＝[(起點, 起始溫度；0＝預設)] → [(目標值, 配置)]，好的在前。"""
+        import subprocess
+        f = R.WORK / ('anneal-%d.txt' % os.getpid()); f.write_text(s.dump(starts, steps, seed), encoding='utf-8'); d = R.DEST; subprocess.run([*R.ADB, 'push', str(f), d + '/' + f.name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+        r = subprocess.run([*R.ADB, 'shell', 'cd %s && nice -n %s taskset %s ./anneal %s %s.out; echo rc=$?; cat %s.out; rm -f %s %s.out' % (d, os.environ.get('SG_NICE', '3'), {'big': 'f0', 'little': '0f'}.get(R.CORES, 'ff'), f.name, f.name, f.name, f.name, f.name)], capture_output=True, text=True, timeout=300).stdout.split('\n'); f.unlink()
+        if not r[0].startswith('rc=0'): raise RuntimeError('anneal: ' + ' '.join(r)[:200])
+        return sorted(((float(x.split()[0]), np.array(list(map(int, x.split()[3:])))) for x in r[1:] if x.strip()), key=lambda y: y[0])
 
     def conf(s, st): return {n: s.O[n][st[k]] for k, n in enumerate(s.N)}
 
@@ -98,14 +120,17 @@ class Model:
         P = s.p(st, 0)[0]; a = s.conf(st); X = []
         for k, l in enumerate(s.L):
             I = [i for i, h in enumerate(s.H) if h[0] == l]; X += sorted(I, key=lambda i: -P[i])[:top]
-        z = s.m([(s.H[i][0], tuple((n, a[n]) for n in s.H[i][1]), s.H[i][2]) for i in X], q); best = {}; n = 0
+        z = s.m([(s.H[i][0], tuple((n, a[n]) for n in s.H[i][1]), s.H[i][2]) for i in X], q); best = {}; n = 0; mi = [s.mis(i, st) for i in X]
         for i, p in zip(X, z):
             h = s.H[i]; o = [s.O[c].index(a[c]) for c in h[1]]; best[h[0]] = max(best.get(h[0], 0), p)
             if any(o == y[2] for y in s.A[h]): continue
             b, D, o0 = min(s.A[h], key=lambda y: sum(u != v for u, v in zip(y[2], o))); D2 = D.copy()
             for j in range(len(o)): D2[j] = D[j] - D[j, o[j]]
             s.A[h].append((lg(p, 2 * q), D2, o)); n += 1
-        e = float(np.minimum.reduceat(s.use(s.p(st, 0)), s.s2, axis=1)[0] @ s.w); s.build(); return e, float(sum(w * s.use(np.array(best[l])) for l, w in zip(s.L, s.w))), n
+        e = float(np.minimum.reduceat(s.use(s.p(st, 0)), s.s2, axis=1)[0] @ s.w)
+        for i, p, m in zip(X, z, mi):                       # 差 m 張的預測平均高估多少勝算 → 之後照張數扣（選中的本來就偏高估，所以拿它們來校正正好）
+            if m: s.ek += m * m; s.ee += m * (lg(min(.9995, max(.0005, P[i])), 1e9) + s.pen[min(m, 9)] - lg(p, 2 * q))
+        s.pen = max(.05, s.ee / s.ek) * np.arange(10.); s.build(); return e, float(sum(w * s.use(np.array(best[l])) for l, w in zip(s.L, s.w))), n
 
     def anneal(s, secs, seed, st=None, hot=.6):
         rng = random.Random(seed); st = np.array([s.O[n].index(s.pl.a[n]) for n in s.N]) if st is None else st.copy(); cur = s.J(st); best = (cur, st.copy()); t0 = time.time(); C = [k for k, n in enumerate(s.N) if len(s.O[n]) > 1]; it = 0
@@ -137,10 +162,16 @@ def real(s, a, teams, q=(40, 500)):
     s.refresh(q); return s.J(s.cur(), s.a)
 
 
-def main(secs, write, rounds=9):
+def main(secs, write, rounds=30):
     t0 = time.time(); s = plansearch.load(); s.wt = {l: s.full(l) for l in s.wt if l < plan.H}; a0 = dict(s.a); m = Meter(); G = gather(s, m); say('收集隊伍 %.0f 秒：' % (time.time() - t0) + ' '.join('%s %s' % (plan.name(l), '/'.join('%.0f' % (100 * p) for p, _ in v[:5])) for l, v in sorted(G.items(), key=lambda z: z[1][0][0])[:16])); M = Model(s, G, m); st0 = np.array([M.O[n].index(s.a[n]) for n in M.N]); e, r, _ = M.fix(st0, 4); say('量完 %.0f 秒；現在的計畫：估 %.1f、真的 %.1f 次' % (time.time() - t0, e, r)); C = [(r + plan.LI * int((st0 != M.nowi).sum()), st0)]
+    dry = 0; bestv = C[0][0]
     for k in range(rounds):
-        climb.idle(); C.sort(key=lambda x: x[0]); v, st, it = M.anneal(secs / 3, k, C[0][1] if k % 3 else None, .6 if k % 3 == 0 else .25); e, r, n = M.fix(st); C.append((r + plan.LI * int((st != M.nowi).sum()), st)); say('  第%d輪（%d 步）估 %.2f → 真的 %.2f 次，缺 %d，補 %d 個點；目前最好 %.2f' % (k + 1, it, e, r, int((st != M.nowi).sum()), n, min(x[0] for x in C)))
+        climb.idle(); C.sort(key=lambda x: x[0]); V = M.fast([(C[0][1], 0), (C[0][1], .12), (C[min(1, len(C) - 1)][1], .25), (st0, 0)], int(secs * 1e4), k + int(t0) % 9999); out = []
+        for v, st in V[:3]:                                 # 前三個不重複的配置真的打一次，當成新的點
+            if any((st == x[1]).all() for x in C): continue
+            e, r, n = M.fix(st); C.append((r + plan.LI * int((st != M.nowi).sum()), st)); out.append('%.2f→%.2f' % (e, r))
+        b = min(x[0] for x in C); say('  第%d輪 估→真的：%s；目前最好 %.2f（每差一張扣 %.2f）' % (k + 1, '、'.join(out) or '沒有新的', b, M.pen[1])); dry = 0 if b < bestv - .02 else dry + 1; bestv = min(b, bestv)
+        if dry >= 7: break
     C.sort(key=lambda x: x[0]); T = [(h[0], tuple((n, '') for n in h[1]), h[2]) for h in M.H]; a1 = a0; s = plansearch.load(); a0 = dict(s.a); base = real(s, a0, T)      # 重新讀計畫：這段時間 plan.py 可能又有進步，用最新的當底
     old = s.cur(); say('完整模擬：現在的計畫 %.2f 次' % base); best = None; seen = set()
     for v, st in C:

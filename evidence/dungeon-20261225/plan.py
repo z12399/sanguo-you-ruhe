@@ -270,8 +270,8 @@ def soft(s, l, k=0, say=None, starts=None):
     except OSError: pass
     S = [x for x in dict.fromkeys(S) if cost(x[0]) <= s.cap]; z = polish.rate(S, e0, 300, sd); o = sorted(zip(S, z), key=lambda y: -val(y[1][0], y[0][0])); mine = [y for y in o if all(i == s.a[n] for n, i in y[0][0])]; free = [y for y in o if y not in mine]; use = free if free and (k % 2 or not mine or mine[0][1][0] < .1) else mine; (t, sid), (p0, _) = o[min(k, len(o) - 1)] if starts else use[(k // 2) % min(len(use), 4)]; step = 0;      # 計畫的隊和放開找到的隊輪流當起點；計畫的隊不到一成就直接從放開的開始
     base = val(s.p[l][0][0], [(n, s.a[n]) for n in s.p[l][0][1]])
-    while p0 < .985 and step < 9:
-        idle(); g = w * (draft.use(p0) - draft.use(min(.985, p0 + .12))) / .12; e = lambda y, z, c: z[0] + c * z[1] - pen(y[0]) / g; N = {q: v for q, v in polish.near(t, sid, pool, ops).items() if cost(q[0]) <= s.cap}; X = list(N); sd += 7
+    while (p0 < .985 or pen(t) > .05) and step < 14:        # 勝率夠了也要繼續把搶到別組的銘文換掉（2026-12-26 18:35 以前到 98.5% 就停，張寧隊的 99% 解法永遠帶著 9.5 次的代價）
+        idle(); g = w * max(.6, (draft.use(p0) - draft.use(min(.985, p0 + .12))) / .12); e = lambda y, z, c: z[0] + c * z[1] - pen(y[0]) / g; N = {q: v for q, v in polish.near(t, sid, pool, ops).items() if cost(q[0]) <= s.cap}; X = list(N); sd += 7
         X = [x for x, _ in sorted(zip(X, polish.rate(X, e0, 12, sd)), key=lambda y: -e(y[0], y[1], .02))[:100]]; o = sorted(zip(X, polish.rate(X, e0, 120, sd + 1)), key=lambda y: -e(y[0], y[1], .005)); X = [x for x, _ in o[:14]]
         for a, b in itertools.combinations([x for x, _ in o[:12]], 2):
             (i, u), (j, v) = N[a], N[b]
