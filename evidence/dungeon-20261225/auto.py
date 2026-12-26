@@ -503,6 +503,18 @@ def pace(d, stage):
     return told
 
 
+def rest(stage):
+    """休息時段：WORK/rest.json＝{"from": "2026-12-26 23:00", "to": "2026-12-27 08:00"}，這段時間停在地圖頁、還沒打開下一次的五選一（讓隔天用更好的計畫挑）；時間到自動繼續，刪掉檔案就馬上繼續。回傳有沒有等過。"""
+    f = R.WORK / 'rest.json'; told = False; at = lambda x: time.mktime(time.strptime(x, '%Y-%m-%d %H:%M'))
+    while f.exists():
+        try: c = json.load(open(f, encoding='utf-8')); a, b = at(c['from']), at(c['to'])
+        except Exception as x: say('  休息時段讀不到，不休息：', x); return told
+        if not a <= time.time() < b: return told
+        if not told: say('  休息到 %s，停在第 %d 關前' % (c['to'], stage)); told = True
+        time.sleep(min(20, b - time.time() + 1))
+    return told
+
+
 def main(maxn, stop, secs):
     d = B.load(); n = odd = 0; t0 = time.time()
     try:
@@ -524,7 +536,7 @@ def main(maxn, stop, secs):
                     say('  手機電量 %s%%，先停下來充電' % libd.battery())
                     while not libd.power(): time.sleep(60)
                     say('  手機電量 %s%%，繼續' % libd.battery()); continue
-                if stage > 100 and pace(d, stage): continue
+                if stage > 100 and (rest(stage) or pace(d, stage)): continue
                 g = maxstage(im, stage - 1)
                 if g is not None and g != stage - 1: bail(im, '最大關數讀到 %s，與紀錄的第 %d 關不符' % (g, stage))
                 ui.tap(*((795, 1358) if stage % 2 else (278, 1364)), 1.3)
