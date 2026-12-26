@@ -121,8 +121,8 @@ function nextStage(r, doneTo, plan, progress) {
   return `<section class="next-stage">
     <h2>下一關 · ${stage.stage} ${esc(stage.name)}　${stage.star}★</h2>
     <p>${esc(progress.note)}</p>
-    ${team ? `<p><b>${esc(step.lineup)}</b> · 淨化 Lv60</p>
-      <ol>${team.map(c => `<li>${esc(c.split(" ")[0])}</li>`).join("")}</ol>
+    ${team ? `<p><b>${esc(step.lineup)}</b> · 淨化 Lv60，設智能施放</p>
+      <ol>${team.map(c => { const a = c.split(" "); return `<li>${esc(a[0])}<small>${esc(a.slice(2).join(" "))}</small></li>`; }).join("")}</ol>
       <small>沿用路線計畫的出牌順序。群雄三線共用血量，開打前確認剩餘血量。</small>` : ""}
   </section>`;
 }
@@ -183,7 +183,7 @@ async function showSm() {
         <select id="sm-pick">${m.groups.map((x, i) => `<option value="${i}">${esc(x.name)} ｜ ${esc(x.enemy.slice(0, 4).map((c) => c.name).join("・"))}（${x.from}～${x.to} 關）</option>`).join("")}</select>
       </label>
       <div id="sm-team" aria-live="polite"></div>
-      <p class="note">${esc(m.date)} 離線模擬，每格 ${m.samples} 場（誤差最多約 ±4.4）；首次施放只比較第 3～5 回合（第 6 回合實機未驗證）；12/24 換過的八組（童淵 204、孫堅、呂布 302／303、馬岱、左慈 304／307、董卓）主推隊用 12/23 持卡，其餘用 12/18 持卡，敵方兵法起始回合已用實戰畫面核對。敵方隱藏卡與銘文會變動。綠色 95% 以上、黃色 80～95%、紅色不到 80%。</p>
+      <p class="note">${esc(m.date)} 離線模擬，每格 ${m.samples} 場（誤差最多約 ±4.4）；首次施放只比較第 3～5 回合（第 6 回合實機未驗證）；12/24 換過的八組（童淵 204、孫堅、呂布 302／303、馬岱、左慈 304／307、董卓）主推隊用 12/23 持卡，其餘用 12/18 持卡（左慈多半以 4★、沙摩柯以 Lv67 測，現在已是 5★、Lv70），敵方兵法起始回合已用實戰畫面核對。敵方隱藏卡與銘文會變動。綠色 95% 以上、黃色 80～95%、紅色不到 80%。</p>
     </section>
     <h3 class="sec">全部敵陣總覽 <small>（橫向是關數，格內是主推隊勝率 %；點一列看陣容）</small></h3>
     <div class="scroll-x"><table class="lv heat"><thead><tr><th>主將</th><th>兵法<br><small>首放回合</small></th>${floors.map((f) => `<th>${f}<br><small>Lv${foeLv(f)}</small></th>`).join("")}</tr></thead>

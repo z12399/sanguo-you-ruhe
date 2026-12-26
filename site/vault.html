@@ -31,7 +31,8 @@
     <div class="stamp">內圈每轉 600 元寶，只能帶走一件</div>
   </header>
   <h2>這盤值得追嗎？</h2>
-  <p>南華魂拿完是 28／30，突破丹拿完是 51 顆，兩者都還差一點才到下一個門檻。七殺!、亂世!、神農! 在闖天關的複驗都沒有明顯提升。這盤可以先留著。</p>
+  <p><b>三個六階銘文都不用追。</b>七殺!、亂世!、神農! 在闖天關換上去，最多只多 0～3 點勝率，都在誤差內。</p>
+  <p><b>要轉就只認南華魂 ×6</b>，當作堆 5★ 南華的長線。5★ 自帶豪氣，銘文格可以改放別的；每回合偷 1 個敵人 24% 攻擊（1★ 是 12%）。</p>
   <h2>選出抽到就願意帶走的獎品</h2>
   <p class="sub">從十二格都在時起算。可複選，遇到任一件就停。按鈕只做試算。</p>
   <div class="board" id="board"></div>
@@ -40,9 +41,15 @@
     <div aria-live="polite" id="answer"></div>
   </div>
   <p class="sub">放棄後該格消失。保證轉數只看格數，機率和平均花費則假設剩餘格等機率。內圈真實權重未知。</p>
-  <details open><summary>為什麼先保留？</summary>
+  <details open><summary>5★ 南華還差多少？</summary>
     <ul>
-      <li>南華已有兩張 1★，另有 22 魂。多 6 魂仍差 2 魂才湊到一張的份量。</li>
+      <li>現在有兩張 1★ 和 22 魂。餵掉第二張，還差 68 魂；兩張都留，還差 98 魂。</li>
+      <li>這盤拿到 6 魂後，還差 62 或 92 魂，之後要再拿到 11 次或 16 次。</li>
+      <li>闖天關只有打呂布 302 時多幾點，不值得單為闖天關堆。爭鋒、週二、週六和邪神還沒測。</li>
+    </ul>
+  </details>
+  <details><summary>其他格為什麼不追？</summary>
+    <ul>
       <li>突破丹原有 46 顆。S 卡 70 升 80 一張要 30 顆，拿完距兩張還差 9 顆。</li>
       <li>司馬徽、董白、諸葛恪、陳到都有五星。神農! 有備品，七殺! 已裝在文鴦身上。</li>
       <li>亂世! 的技能說明是 85% 機率讓一名敵人傷害隊友或城牆。闖天關以外的收益待驗證。</li>
@@ -81,7 +88,7 @@ function update() {
 items.forEach((name,i) => {
   const btn = document.createElement("button");
   btn.innerHTML = `<small>${i || 12} 點</small>${name}`;
-  btn.setAttribute("aria-pressed",String(i===3 || i===8 || i===10));
+  btn.setAttribute("aria-pressed",String(i===3));
   btn.onclick = () => { btn.setAttribute("aria-pressed",String(btn.getAttribute("aria-pressed") !== "true")); update(); };
   board.append(btn);
 });

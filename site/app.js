@@ -163,16 +163,22 @@ function renderTarget(id) {
     const alt = other.cards.find(a => a.order === c.order);
     return !alt || ["name", "star", "level", "inscription", "rune"].some(k => c[k] !== alt[k]);
   }).map(c => c.order) : [];
+  // 順序差很多時逐格比沒有意義，改標「另一場沒有的卡」
+  const key = c => ["name", "star", "level", "inscription"].map(k => c[k]).join("|");
+  const otherKeys = new Set((other?.cards || []).map(key));
+  const onlyHere = changed.length > 4 ? sorted.filter(c => !otherKeys.has(key(c))).map(c => c.order) : [];
+  const marked = changed.length > 4 ? onlyHere : changed;
   const sameStrategy = other && ["name", "level", "start_turn", "interval"].every(k =>
     l.strategy?.[k] === other.strategy?.[k]);
   const compare = l.compare ? l.compare : !other || !l.recommended ? "" : changed.length === 0 && other.cards.length === sorted.length
     ? (sameStrategy ? "早晚同隊、同兵法" : "早晚同隊，注意兵法") : changed.length > 0 && changed.length <= 4
-    ? (other.cards.length === sorted.length ? "早晚差在第 " + changed.join("、") + " 張" : "本場帶 " + sorted.length + " 張，早晚張數不同") : "早晚順序不同";
+    ? (other.cards.length === sorted.length ? "早晚差在第 " + changed.join("、") + " 張" : "本場帶 " + sorted.length + " 張，早晚張數不同")
+    : onlyHere.length ? `順序不同，標色是${p.session === "晚場" ? "早場" : "晚場"}沒有的卡` : "早晚同樣的卡，順序不同";
   const rows = sorted.map((c) => {
     const info = insInfo(c.inscription);
     const tip = [c.inscription_use, info ? `效果：${info.effect}` : ""].filter(Boolean).join("\n");
     const rune = hasRune ? `<td class="in">${c.rune && c.rune !== "無" ? esc(c.rune) : "—"}</td>` : "";
-    return `<tr class="${c.changed || (compare && changed.includes(c.order)) ? "swap" : ""}">
+    return `<tr class="${c.changed || (compare && marked.includes(c.order)) ? "swap" : ""}">
       <td class="no"><span>${esc(c.order)}</span></td>
       <td class="nm">${esc(c.name)}</td>
       <td class="sl"><span class="star">${esc(c.star)}★</span> ${esc(c.level)}</td>
