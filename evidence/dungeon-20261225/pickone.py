@@ -22,15 +22,16 @@ class Must(fast.Fast):
 def gains(cards, stage, secs=9., nw=16, tag='po', quiet=True, plan=False):
     """回傳 (現有各敵陣勝率, {卡: {敵陣: 勝率}}, 權重)；找到的隊存進規劃隊庫。
     plan＝True：假設全局計畫的銘文都到齊了再評估（新卡主要是第 301 關後才用得到，那時銘文大多已經換好）；找到的隊另外存給 plan.py。"""
-    own = [tuple(x) for x in B.load()['owned']]; own, PS = goals.final(own) if plan else (own, {}); have = dict(own); cards = [c for c in cards if c not in have]; wt = {l: w for l, w in draft.weights(stage).items() if w > .05}; TL = {l: draft.TL(l) for l in wt}
+    own = [tuple(x) for x in B.load()['owned']]; own, PS = goals.final(own) if plan else (own, {}); have = dict(own); cards = [c for c in cards if c not in have]; wt = {l: w for l, w in draft.weights(stage).items() if w > .05}; TL = {l: draft.TL(l) for l in wt}; TT = None
+    if plan: import plan as PL; wt = PL.weights(stage); TL = {l: PL.TP for l in wt}; TT = PL.TPS                      # 和全局計畫看同樣的關數、同樣的權重（2026-12-26 21:55：第 355 關，精算看第 330、380 關）
     al = own + [(c, '') for c in cards]; enc = {n: R.deck([(n, i)])[0] for n, i in al}; cost = {n: R.cost([enc[n]]) for n in enc}; dk = lambda t: tuple(enc[n] for n in t); pos = {n: i for i, (n, _) in enumerate(al)}
 
     def run(items, k, seed0):                              # items＝[(卡名順序, 兵法, 敵陣)]
-        u = list(dict.fromkeys(items)); m = collections.defaultdict(list); two = lambda l: (TL[l] - 6, TL[l] + 8) if k >= 50 and l >= 300 else (TL[l],)      # 有的隊會在某一關突然斷崖，後段看前後兩關的平均（同 inslate.py）
+        u = list(dict.fromkeys(items)); m = collections.defaultdict(list); two = lambda l: (TT or (TL[l] - 6, TL[l] + 8)) if k >= 50 and l >= 300 else (TL[l],)      # 有的隊會在某一關突然斷崖，後段看前後兩關的平均（同 inslate.py）
         for c in (1, 2):
             v = [(x, T) for x in u for T in two(x[2]) if len(two(x[2])) == c]
             for (x, _), o in zip(v, R.run([(dk(x[0]), x[1], 0, T, x[2]) for x, T in v], k // c, seed0=seed0, tag=tag) if v else []): m[x].append((o['win'] / o['n'], o['left_down'] - o['left_up']))
-        return [(sum(p for p, _ in m[x]) / len(m[x]), sum(q for _, q in m[x]) / len(m[x])) for x in items]
+        return [(PL.eff([p for p, _ in m[x]]) if TT else sum(p for p, _ in m[x]) / len(m[x]), sum(q for _, q in m[x]) / len(m[x])) for x in items]
     J = []
     for l in wt:
         for r in draft.own_rows(own, l, 9) + [r for r in libd.rows(l) if all(n in have for n in r[0])][:4] + PS.get(l, []):
