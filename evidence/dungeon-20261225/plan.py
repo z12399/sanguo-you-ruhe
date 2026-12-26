@@ -195,16 +195,27 @@ def main(limit, secs):
         done = len(T); return out
 
     def judge(X, l0=None):
-        """X＝[(勝率, 隊, 兵法, 改動, 敵陣)]：全部重算，收最好的一包；收了以後其他包再試，直到沒有進步。"""
+        """X＝[(勝率, 隊, 兵法, 改動, 敵陣)]：每包先各自全部重算；從最好的開始，依序把其他包疊上去（同一張卡要不同銘文時，後疊的蓋掉前面的），
+        疊了更省才留；最後整疊換一組種子複驗一次才收。收了以後剩下的再試，直到沒有進步。"""
         got = 0
         while X:
-            V = [(s.trial(ch, [(l, t, sid)]), (p, t, sid, ch, l)) for p, t, sid, ch, l in X]; V.sort(key=lambda z: -z[0][0]); (g, a, r), x = V[0]; say('  各包省幾次：' + ' '.join('%s %+.2f' % (name(y[4]), q[0]) for q, y in V[:9]))
+            V = []
+            for x in X: idle(); V.append((s.trial(x[3], [(x[4], x[1], x[2])]), x))
+            V.sort(key=lambda z: -z[0][0]); (g, a, r), x = V[0]; say('  各包省幾次：' + ' '.join('%s %+.2f' % (name(y[4]), q[0]) for q, y in V[:9]))
             if g < .03: break
-            g2, W = s.confirm(a, r)                         # 換一組種子再確認，避免挑到運氣好的
-            if g2 > .02 and g > .03:
-                got += 1; b = s.cur().get(x[4], (0,))[0]; s.take(a, '%s %.0f→%.0f %s' % (name(x[4]), 100 * b, 100 * r[x[4]][0], ' '.join('%s[%s]' % z for z in x[3].items())))
-                say('  收：%s隊 %.0f→%.0f%%，全部省 %.2f 次（複驗 %.2f）→ 剩 %.1f 次｜%s｜%s' % (name(x[4]), 100 * b, 100 * r[x[4]][0], g, g2, s.J(s.cur(), s.a), ' '.join('%s[%s]' % z for z in x[3].items()) or '不用換銘文', '、'.join(x[1])))
-            X = [y for (gg, *_), y in V[1:] if gg > -.15 and y is not x]; idle()
+            S = [((g, a, r), [x])]                          # 一疊一疊記下來，複驗沒過就退回前一疊
+            for (g1, *_), y in V[1:9]:
+                if g1 < -.3: break
+                z = s.trial({**{k: v for q in S[-1][1] for k, v in q[3].items()}, **y[3]}, [(q[4], q[1], q[2]) for q in S[-1][1] + [y]])
+                if z[0] > S[-1][0][0] + .03: S.append((z, S[-1][1] + [y]))
+                idle()
+            for (g, a, r), Y in S[::-1][:3] + S[:1]:
+                g2, W = s.confirm(a, r)                     # 換一組種子再確認，避免挑到運氣好的
+                if g2 > .02:
+                    o = s.cur(); got += 1; ch = {n: i for n, i in a.items() if i != s.a.get(n, '')}; up = sorted((l for l in r if r[l][0] > o.get(l, (0,))[0] + .03), key=lambda l: s.wt[l] * (draft.use(r[l][0]) - draft.use(o.get(l, (0,))[0]))); t = ' '.join('%s %.0f→%.0f' % (name(l), 100 * o.get(l, (0,))[0], 100 * r[l][0]) for l in up[:12])
+                    s.take(a, '%s｜%s' % (t, ' '.join('%s[%s]' % z for z in ch.items()))); say('  收 %d 包：全部省 %.2f 次（複驗 %.2f）→ 剩 %.1f 次｜%s｜換 %s' % (len(Y), g, g2, s.J(s.cur(), s.a), t, ' '.join('%s[%s]' % z for z in ch.items()) or '（不用換銘文）')); break
+            else: Y = [x]
+            X = [y for (gg, *_), y in V if gg > -.15 and not any(y is q for q in Y)]; idle()
         return got
     while time.time() - t0 < limit:
         idle()
