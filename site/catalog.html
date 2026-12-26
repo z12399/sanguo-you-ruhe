@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三國又如何｜圖鑑</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<style>
+  .picker { scroll-margin-top: 8px; }
+  .find { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 8px 0; margin: 0 -2px; }
+  .find input { width: 100%; padding: 10px 14px; font: inherit; font-size: 16px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button, .stars button { font: inherit; font-size: 14px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 4px 13px; cursor: pointer; }
+  .chips button[aria-pressed=true], .stars button[aria-pressed=true] { background: var(--jade); border-color: var(--jade); color: #fff; font-weight: 650; }
+  .count { font-size: 13px; color: var(--muted); margin: 6px 2px; }
+  .guide .cd { margin-bottom: 6px; scroll-margin-top: 66px; }
+  .guide .cd > summary { display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: 8px; list-style: none; padding: 9px 0; }
+  .cd > summary::-webkit-details-marker { display: none; }
+  .cd > summary b { font-size: 16px; }
+  .cd > summary .tag { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+  .cd > summary .mine { font-size: 13px; color: var(--accent); text-align: right; }
+  .cd > summary .names { grid-column: 1 / -1; font-size: 13px; font-weight: 400; color: var(--muted); }
+  .stars { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
+  .stars button { padding: 3px 11px; }
+  .sk { border-top: 1px solid var(--line); padding: 8px 0; font-size: 15px; }
+  .sk h3 { display: inline; font-size: 15px; margin: 0 6px 0 0; }
+  .sk p { margin: 3px 0 0; font-size: 15px; }
+  .sk p strong, .it p strong { color: var(--accent); }
+  .sk p small { color: var(--muted); margin-right: 6px; }
+  .meta { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .it { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 9px 14px; margin-bottom: 6px; }
+  .it h3 { display: inline; font-size: 16px; margin: 0 6px 0 0; }
+  .it p { margin: 2px 0 0; font-size: 15px; }
+  .gh { font-size: 14px; color: var(--muted); margin: -4px 0 8px; }
+  @media (max-width: 640px) { .it { padding: 8px 11px; } }
+</style>
+</head>
+<body class="guide">
+<main class="wrap">
+  <header class="banner">
+    <div class="eyebrow">遊戲內說明原文</div>
+    <h1>圖鑑</h1>
+    <div class="stamp" id="stamp"></div>
+  </header>
+  <nav class="picker" aria-label="圖鑑分類"><div class="days" id="kinds"></div></nav>
+  <div class="find">
+    <input id="q" type="search" autocomplete="off" aria-label="搜尋">
+  </div>
+  <div class="chips" id="chips"></div>
+  <div id="list"><p class="loading">載入中…</p></div>
+</main>
+
+<footer class="wrap foot">
+  <p id="foot"></p>
+</footer>
+
+<script src="nav.js"></script>
+<script src="catalog.js"></script>
+</body>
+</html>

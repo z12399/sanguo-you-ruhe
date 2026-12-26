@@ -144,6 +144,11 @@ ol.why li:first-child { border-top: 0; }
 }
 .site-tabs a:hover { opacity: 1; }
 .site-tabs a.sel { opacity: 1; font-weight: 700; border-bottom-color: var(--accent); }
+.site-tabs .short { display: none; }
+@media (max-width: 640px) {
+  .site-tabs .full { display: none; }
+  .site-tabs .short { display: inline; }
+}
 @media (max-width: 600px) {
   .site-nav .wrap { gap: 0; }
   .site-nav .brand { width: 100%; padding: 8px 0 0; font-size: 14px; }

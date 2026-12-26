@@ -2,13 +2,14 @@
 "use strict";
 (function () {
   const TABS = [
-    { key: "boss", label: "魔王與邪神", href: "index.html" },
-    { key: "gd", label: "軍團副本", href: "guild.html" },
+    { key: "boss", label: "魔王與邪神", short: "魔王邪神", href: "index.html" },
+    { key: "gd", label: "軍團副本", short: "軍團", href: "guild.html" },
     { key: "zf", label: "爭鋒", href: "levels.html#zhengfeng" },
     { key: "sm", label: "闖天關", href: "levels.html#smash" },
     { key: "dg", label: "探地牢", href: "dungeon.html" },
     { key: "tw", label: "主線與通天塔", href: "tower.html" },
     { key: "vault", label: "寶庫", href: "vault.html" },
+    { key: "cat", label: "圖鑑", href: "catalog.html" },
   ];
 
   function current() {
@@ -17,6 +18,7 @@
     if (page === "guild.html") return "gd";
     if (page === "dungeon.html") return "dg";
     if (page === "vault.html") return "vault";
+    if (page === "catalog.html") return "cat";
     if (page === "tower.html") return "tw";
     return "boss";
   }
@@ -25,7 +27,8 @@
   nav.className = "site-nav";
   nav.setAttribute("aria-label", "遊戲模式");
   nav.innerHTML = `<div class="wrap"><a class="brand" href="index.html"><img src="icon-192.png" alt="" width="24" height="24">三國又如何</a><div class="site-tabs">${
-    TABS.map((t) => `<a data-k="${t.key}" href="${t.href}">${t.label}</a>`).join("")}</div></div>`;
+    TABS.map((t) => `<a data-k="${t.key}" href="${t.href}">${
+      t.short ? `<span class="full">${t.label}</span><span class="short">${t.short}</span>` : t.label}</a>`).join("")}</div></div>`;
   document.body.prepend(nav);
 
   function mark() {
