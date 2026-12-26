@@ -170,9 +170,8 @@ function showFoe(d, x) {
     <p class="note">敵方兵法 ${esc(x.enemy_strategy)}，第 5 回合起每 3 回合一次；這組出現在第 ${x.from}～${x.to} 關</p>
     <ol class="foe">${x.enemy.map((c, i) => `<li><b>${i + 1} ${esc(c.name)}</b><small>${esc(c.ins)}</small></li>`).join("")}</ol>
     <h3>我方陣容</h3>${smTeam(x.main)}
-    <h3>勝率隨敵方等級</h3>${smCurve(x, d.floors, x.main.rates)}
-    <p>${smDrop(x, d.floors, x.main.rates)}</p>
-    <details class="alt"><summary><b>第二選擇</b>：${smDrop(x, d.floors, x.alt.rates)}</summary>${smTeam(x.alt)}${smCurve(x, d.floors, x.alt.rates)}</details>`;
+    <h3>模擬勝率 <small>（還沒實戰驗證）</small></h3>${smCurve(x, d.floors, x.main.rates)}
+    <p>${smDrop(x, d.floors, x.main.rates)}</p>`;
 }
 
 async function showSm() {
@@ -185,9 +184,9 @@ async function showSm() {
         <select id="sm-pick">${m.groups.map((x, i) => `<option value="${i}">${esc(x.name)} ｜ ${esc(x.enemy.slice(0, 4).map((c) => c.name).join("・"))}（${x.from}～${x.to} 關）</option>`).join("")}</select>
       </label>
       <div id="sm-team" aria-live="polite"></div>
-      <p class="note">${esc(m.date)} 離線模擬，每格 ${m.samples} 場（誤差最多約 ±4.4）；首次施放只比較第 3～5 回合（第 6 回合實機未驗證）；12/24 換過的八組（童淵 204、孫堅、呂布 302／303、馬岱、左慈 304／307、董卓）主推隊用 12/23 持卡，其餘用 12/18 持卡（左慈多半以 4★、沙摩柯以 Lv67 測，現在已是 5★、Lv70），敵方兵法起始回合已用實戰畫面核對。敵方隱藏卡與銘文會變動。綠色 95% 以上、黃色 80～95%、紅色不到 80%。</p>
+      <p class="note">勝率全是離線模擬，還沒實戰驗證：用 ${esc(m.date)} 的持卡，每格 ${m.samples} 場（誤差最多約 ±4.4），敵方隱藏卡與銘文會變動。綠色 95% 以上、黃色 80～95%、紅色不到 80%。</p>
     </section>
-    <h3 class="sec">全部敵陣總覽 <small>（橫向是關數，格內是主推隊勝率 %；點一列看陣容）</small></h3>
+    <h3 class="sec">全部敵陣總覽 <small>（橫向是關數，格內是模擬勝率 %；點一列看陣容）</small></h3>
     <div class="scroll-x"><table class="lv heat"><thead><tr><th>主將</th><th>兵法<br><small>首放回合</small></th>${floors.map((f) => `<th>${f}<br><small>Lv${foeLv(f)}</small></th>`).join("")}</tr></thead>
     <tbody>${m.groups.map((x, i) => `<tr data-i="${i}" tabindex="0"><td class="n"><b>${esc(x.name)}</b><br><small>${esc(x.enemy.filter((c) => c.name !== x.name).slice(0, 2).map((c) => c.name).join("・"))}</small></td>
       <td class="n">${esc(x.main.strategy)}<br><small>第 ${x.main.gate} 回合</small></td>${floors.map((f) => inRange(x, f) ? `<td class="n ${cls(x.main.rates[m.floors.indexOf(f)])}">${x.main.rates[m.floors.indexOf(f)]}</td>` : "<td>—</td>").join("")}</tr>`).join("")}</tbody></table></div>
