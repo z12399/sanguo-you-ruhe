@@ -389,21 +389,60 @@ def left_of(im, kind):
     return max(set(g), key=g.count) if g else None
 
 
+def yuanbao(im):
+    """右上角的元寶數量（主頁、地圖都有這條，被彈窗蓋暗也讀得到）。讀到兩次以上的才算；尾數常被吃掉（14700 讀成 147），所以取位數最多的那個。讀不到回 None。"""
+    g = []
+    for box, ks, yel in (((866, 194, 984, 232), (2, 3, 4), 1), ((850, 180, 1002, 246), (2, 3), 1), ((862, 190, 1000, 236), (3, 4), 0)):
+        c = im.crop(box); V = [c.resize((c.width * k, c.height * k), Image.LANCZOS) for k in ks]
+        if yel:                                             # 只留黃色的字
+            q = np.asarray(c).astype(int); w = Image.fromarray(np.where((q[..., 0] > 150) & (q[..., 1] > 120) & (q[..., 2] < 120) & (q[..., 0] - q[..., 2] > 70), 0, 255).astype('uint8'))
+            w = w.resize((w.width * 3, w.height * 3), Image.LANCZOS); p = Image.new('L', (w.width + 80, w.height + 80), 255); p.paste(w, (40, 40)); V.append(p.convert('RGB'))
+        for v in V:
+            x = ''.join(ch for z in ui.ocr(v, 'one') for ch in z[0].replace('O', '0').replace('o', '0') if ch.isdigit())
+            if x: g.append(int(x))
+    z = [x for x in set(g) if g.count(x) >= 2]; return max(z, key=lambda x: (len(str(x)), g.count(x))) if z else None
+
+
+def bill(t):
+    """視窗文字（簡體）要收什麼：('金券' 或 '元宝', 數量；讀不到數量是 None)；沒提到收費回 (None, 0)。「重玩」「重新開始」一定是收金券。"""
+    for w in ('金券', '元宝'):
+        if w in t:
+            m = re.search(r'(\d+)[个枚张]?' + w, t) or re.search(w + r'\D{0,3}(\d+)', t); return w, int(m[1]) if m else None
+    return ('金券', None) if any(w in t for w in ('重玩', '重新开始', '购买', '花费')) else (None, 0)
+
+
+COST = R.WORK / 'cost.jsonl'                               # 每次按刷新、重置的花費（使用者 2026-12-26 14:30：要吃元寶就記下來，要吃金券就停下來問）
+
+
+def note_cost(kind, stage, text, before, after, what):
+    r = dict(t=time.strftime('%m-%d %H:%M:%S'), kind=kind, stage=stage, popup=text[:80], yuanbao=[before, after], what=what)
+    with open(COST, 'a', encoding='utf-8') as f: f.write(json.dumps(r, ensure_ascii=False) + '\n')
+    say('  花費紀錄：第 %d 關%s，元寶 %s → %s，%s' % (stage, kind, before, after, what))
+
+
 def spend(kind, d, stage):
-    """在地圖上用一次免費的刷新或重置。次數要和紀錄相符，視窗文字要對，提到元寶或金券就取消。"""
+    """在地圖上用一次免費的刷新或重置。次數要和紀錄相符，視窗文字要對；按之前和之後的元寶都記進 COST，視窗說要收元寶或金券就先取消、記下來。"""
     left = d.setdefault('left', {'刷新': 10, '重置': 10}); im = ui.shot(); n = left_of(im, kind)
     if n != left[kind] or n <= 0: bail(im, '%s 次數讀到 %s，紀錄是 %s' % (kind, n, left[kind]))
+    y0 = yuanbao(im)
     ui.tap(690 if kind == '刷新' else 928, 568, 1.6); k, im, a = look(); im.save(ui.OUT + '%s_popup.png' % ('refresh' if kind == '刷新' else 'reset'))
-    c = im.crop((120, 730, 960, 1190)); t = ''.join(ui.T2S(z[0]) for v in (c, c.resize((1680, 920)), ui.white(c, 2, 190), ui.white(c, 3, 170)) for z in ui.ocr(v))
+    c = im.crop((120, 730, 960, 1190)); V = [''.join(ui.T2S(z[0]) for z in ui.ocr(v)) for v in (c, c.resize((1680, 920)), ui.white(c, 2, 190), ui.white(c, 3, 170))]; t, one = ''.join(V), max(V, key=len)
     want = '刷新当前关卡' if kind == '刷新' else '重置探地牢'                      # 免費時的視窗原文（2026-12-12 截圖）：確定刷新當前關卡？／是否要重置探地牢？
-    if k != 'confirm' or want not in t or any(w in t for w in ('元宝', '金券', '购买', '花费', '重玩')):
+    cur, num = bill(t)
+    if cur:                                                 # 要收費：一律先按取消、記下來。收金券要停下來問使用者
+        ui.tap(728, 1094, 1.2); note_cost(kind, stage, one, y0, yuanbao(ui.shot()), '視窗說要收%s %s，已按取消' % ({'元宝': '元寶'}.get(cur, cur), '（數量沒讀到）' if num is None else num))
+        bail(im, ('要收金券，停下來問使用者：' if cur == '金券' else '要收元寶，已記下並取消：') + t[:80])
+    if k != 'confirm' or want not in t:
         if k == 'confirm': ui.tap(728, 1094, 1.2)
         bail(im, '%s 視窗不對（%s）：%s' % (kind, k, t[:80]))
     if not (R.WORK / ('ok_refresh' if kind == '刷新' else 'ok_reset')).exists(): bail(im, '第一次用%s，視窗停在畫面上等人看：%s' % (kind, t[:80]))
     ui.tap(350, 1094, 2.2); k, im, a = wait({'map'}, 8); n2 = left_of(im, kind)
     if k != 'map' or n2 != n - 1: bail(im, '%s 之後畫面不對（%s，剩 %s）' % (kind, k, n2))
-    left[kind] = n - 1; d.setdefault('spent', []).append(dict(kind=kind, stage=stage, t=time.strftime('%m-%d %H:%M'))); B.save(d)
+    y1 = yuanbao(im); paid = y0 is not None and y1 is not None and y1 < y0
+    left[kind] = n - 1; d.setdefault('spent', []).append(dict(kind=kind, stage=stage, t=time.strftime('%m-%d %H:%M'), yuanbao=[y0, y1])); B.save(d)
     say('  用掉一次免費%s，剩 %d 次' % (kind, n - 1))
+    note_cost(kind, stage, one, y0, y1, '視窗沒說要收費，元寶卻少了 %d' % (y0 - y1) if paid else '免費' if y0 is not None and y0 == y1 else '元寶變多了（別的獎勵）' if y0 is not None and y1 is not None else '元寶沒讀到，要人工核對')
+    if paid: bail(im, '%s沒說要收費，元寶卻少了 %d，停下來查' % (kind, y0 - y1))
 
 
 def close_lose():
