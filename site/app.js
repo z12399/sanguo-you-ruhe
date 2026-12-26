@@ -125,7 +125,7 @@ function renderOverview() {
     const s = l.strategy || {};
     const strat = s.tested ? `${esc(s.name)} ${esc(s.level)}<small>${esc(s.start_turn)}・${esc(s.interval)}</small>`
                            : `<span class="badge">未知</span>`;
-    return `<tr class="go" data-id="${id}"><td class="t"><a href="#${id}">${esc(label)} ›</a><small>${esc(d.boss)}</small></td>${cols}<td class="c">${strat}</td></tr>`;
+    return `<tr class="go" data-id="${id}"><td class="t"><a href="#${id}">${esc(label)} ›</a><small>${esc(d.boss)}</small>${l.testedWith ? `<small class="tested">配裝已更新</small>` : ""}</td>${cols}<td class="c">${strat}</td></tr>`;
   }).join("");
   document.getElementById("view").innerHTML = `
     <h2 class="ovh">全部目標的建議隊</h2>
@@ -163,9 +163,11 @@ function renderTarget(id) {
     const alt = other.cards.find(a => a.order === c.order);
     return !alt || ["name", "star", "level", "inscription", "rune"].some(k => c[k] !== alt[k]);
   }).map(c => c.order) : [];
+  const sameStrategy = other && ["name", "level", "start_turn", "interval"].every(k =>
+    l.strategy?.[k] === other.strategy?.[k]);
   const compare = l.compare ? l.compare : !other || !l.recommended ? "" : changed.length === 0 && other.cards.length === sorted.length
-    ? "早晚出牌相同" : changed.length > 0 && changed.length <= 4
-    ? "早晚差在第 " + changed.join("、") + " 張" : "";
+    ? (sameStrategy ? "早晚同隊、同兵法" : "早晚同隊，注意兵法") : changed.length > 0 && changed.length <= 4
+    ? (other.cards.length === sorted.length ? "早晚差在第 " + changed.join("、") + " 張" : "本場帶 " + sorted.length + " 張，早晚張數不同") : "早晚順序不同";
   const rows = sorted.map((c) => {
     const info = insInfo(c.inscription);
     const tip = [c.inscription_use, info ? `效果：${info.effect}` : ""].filter(Boolean).join("\n");
@@ -201,7 +203,7 @@ function renderTarget(id) {
 
   view.innerHTML = `
     <div class="banner">
-      <div class="eyebrow">${esc(p.day)}　${esc(p.session)}　·　${esc(d.status)}</div>
+      <div class="eyebrow">${esc(p.day)}　${esc(p.session)}　·　${esc(l.recommended ? d.status : "其他方案")}</div>
       <h1>${esc(d.boss.split("（")[0])}</h1>
       <div class="stamp">${esc(d.updated)} 更新${d.boss.includes("（") ? "　" + esc(d.boss.slice(d.boss.indexOf("（")+1).replace(/）$/, "")) : ""}</div>
     </div>
@@ -216,7 +218,9 @@ function renderTarget(id) {
         <tbody>${rows}</tbody></table></div>
       <div class="facts">
 
-        <div><b>模擬</b>${esc(shortResult(l.result))}</div>
+        ${l.liveResult ? `<div><b>實戰</b>${esc(l.liveResult)}</div>` : ""}
+        <div><b>${l.testedWith ? "舊模擬" : "模擬"}</b>${esc(shortResult(l.result))}</div>
+        ${l.testedWith ? `<div class="tested">測試用${esc(l.testedWith)}</div>` : ""}
       </div>
     </section>
 
@@ -226,7 +230,8 @@ function renderTarget(id) {
       <div class="scroll-x"><table class="altt"><tbody>${alts}</tbody></table></div></details>` : ""}
     <details><summary>完整結果與注意事項</summary>
       ${l.recommended && d.idea ? `<p>${esc(l.summary)}</p>` : ""}
-      <p><b>模擬：</b>${esc(l.result)}</p>
+      ${l.liveResult ? `<p><b>實戰</b>　${esc(l.liveResult)}</p>` : ""}
+      <p><b>模擬</b>　${esc(l.result)}</p>
       ${s.note ? `<p><b>兵法：</b>${esc(s.note)}</p>` : ""}
       ${list(l.notes)}</details>
     <details><summary>王的技能</summary>${list(d.threats)}<p><b>敵方兵法：</b>${esc(d.enemy_strategy)}</p></details>

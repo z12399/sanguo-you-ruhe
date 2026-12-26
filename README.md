@@ -8,7 +8,7 @@
 
 | 模式 | 陣容 | 目前進度 | 研究紀錄 |
 |---|---|---|---|
-| 魔王與邪神 | [每日佈陣](https://z12399.github.io/sanguo-you-ruhe/) | 週一到週六早晚場、週日邪張遼、邪董白都有推薦隊 | [整週換位](docs/menghuo-shamoke-20261222.md) |
+| 魔王與邪神 | [每日佈陣](https://z12399.github.io/sanguo-you-ruhe/) | 週一到週六早晚場、週六邪董白、週日邪張遼都有推薦隊 | [整週換位](docs/menghuo-shamoke-20261222.md) |
 | 軍團副本 | [六關](https://z12399.github.io/sanguo-you-ruhe/guild.html) | 第 1～5 關共用一隊，第 6 關換一隊 | [六關研究](docs/guild-instance-20261222.md) |
 | 主線 | [還能打的關](https://z12399.github.io/sanguo-you-ruhe/tower.html) | 510 星（12/23） | [主線紀錄](docs/story-main-20261214.md) |
 | 通天塔 | [第 84 關](https://z12399.github.io/sanguo-you-ruhe/tower.html#tower) | 83／92，第 84 關還沒有可用的隊 | [第 84 關](docs/tower-84-20261214.md)、[掃塔活動值不值得](docs/tower-event-20261226.md) |
@@ -18,9 +18,9 @@
 
 ## 規則與資料
 
-- **[目前持有](docs/owned-now.md)：卡的等級星級銘文、兵法、備用銘文、道具（12/23）。查等級先看這頁**
+- **[目前持有](docs/owned-now.md)：卡的等級星級銘文、兵法、備用銘文、道具（12/25）。查等級先看這頁**
 - [命運!會跳出哪些牌](docs/fate-cards.md)、[兌換商店與節日活動（12/25 更新）](docs/exchange-shop.md)
-- [寶庫這盤選法正還是程昱（12/25）](docs/chengyu-fazheng-vault-20261225.md)
+- [寶庫舊盤比較，法正與程昱（12/25）](docs/chengyu-fazheng-vault-20261225.md)
 - [遊戲規則與待確認事項](docs/rules.md)、[資料來源](docs/sources.md)
 - [協作規則](AGENTS.md)：開工前先看
 - 六階幻化!要給誰：[12/24 五張候選（諸葛亮、法正、馬騰、沙摩柯、盧植）](docs/huanhua-candidates-20261224.md)、[12/22 報告](docs/huanhua-spare-20261222.md)

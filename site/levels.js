@@ -26,9 +26,10 @@ function starsDone(text) {
 
 async function showZf() {
   const [levels, live] = await Promise.all([load("levels-zhengfeng"), load("levels-zhengfeng-live").catch(() => null)]);
+  const plans = await load("zhengfeng-plan").catch(() => []);
+  if (tab !== "zf") return;
   const d = { ...levels, ...live };
   const r = d.routes[route];
-  const plans = await load("zhengfeng-plan").catch(() => []);
   const plan = plans.find((p) => p.route === r.name.replace("国", "國").replace("线", "線").replace("吴", "吳"));
   const prog = d.progress.find((p) => p.route === r.name);
   // 依星數推算已過的關（前面的關星數累加）。
@@ -40,6 +41,7 @@ async function showZf() {
       `<button data-r="${i}" class="${i === route ? "sel" : ""}">${esc(x.name)}</button>`).join("")}</div>
     <p class="note">目前進度（${esc(d.updated)}）：${d.progress.map((p) =>
       `${esc(p.route)} <b>${esc(p.stars)}</b>`).join("、")}。底色綠＝已通過（依星數推算）。</p>
+    ${nextStage(r, doneTo, plan, live && prog)}
     <details><summary>規則、陣容與陣亡紀錄</summary>
       <div class="sec"><b>規則</b><ul class="plain">${d.rules.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
       <div class="sec"><b>用過的陣容</b><ul class="plain">${d.lineups.map((x) =>
@@ -62,15 +64,30 @@ async function showZf() {
   bindFilter();
 }
 
+function nextStage(r, doneTo, plan, progress) {
+  if (!progress) return '<p class="note">尚未取得實戰進度。</p>';
+  const stage = r.stages.find(x => x.stage === doneTo + 1);
+  if (!stage) return "";
+  const step = plan?.stages.find(x => x.stage === stage.stage);
+  const team = plan?.lineups[step?.lineup];
+  return `<section class="next-stage">
+    <h2>下一關 · ${stage.stage} ${esc(stage.name)}　${stage.star}★</h2>
+    <p>${esc(progress.note)}</p>
+    ${team ? `<p><b>${esc(step.lineup)}</b> · 淨化 Lv60</p>
+      <ol>${team.map(c => `<li>${esc(c.split(" ")[0])}</li>`).join("")}</ol>
+      <small>沿用路線計畫的出牌順序。群雄三線共用血量，開打前確認剩餘血量。</small>` : ""}
+  </section>`;
+}
+
 function planHtml(p) {
   const last = p.stages[p.stages.length - 1];
-  return `<details open><summary>路線模擬計畫（帶血量串接，每關 ${p.ns} 場）</summary>
-    <p class="note">每關沿用上一關打完的血量；「勝且無陣亡」是贏而且沒有卡陣亡的比例，低於 ${p.threshold}% 標 ⚠，實戰掉卡就大退重打（會扣精力）。兵法一律淨化 Lv60。表中勝率都是模擬。${last.stop ? `<b>第 ${last.stage} 關以後：${esc(last.stop)}。</b>` : ""}免費全隊恢復剩 ${p.heal_left} 次。</p>
+  return `<details><summary>路線模擬 · 第 1～${last.stage} 關（舊持卡）</summary>
+    <p class="note">原計畫每關 ${p.ns} 場，只沿用同一路線的剩餘血量。標「滿血單關」的列另行試算，未接續前一關。早期計畫未計三線共用血量，結果可能偏高。「勝且無陣亡」是贏而且沒有卡陣亡的比例，低於 ${p.threshold}% 標 ⚠，後續仍要用的卡陣亡時才考慮大退重打（會扣精力）。兵法一律淨化 Lv60。表中勝率都是模擬。${last.stop ? `<b>第 ${last.stage} 關以後：${esc(last.stop)}。</b>` : ""}原計畫剩餘免費全隊恢復 ${p.heal_left} 次，以遊戲畫面為準。</p>
     <div class="sec"><b>陣容</b><ul class="plain">${Object.entries(p.lineups).map(([n, cs]) =>
       `<li><b>${esc(n)}</b>：${esc(cs.join("、"))}</li>`).join("")}</ul></div>
     <div class="scroll-x"><table class="lv"><thead><tr><th>關</th><th>敵將</th><th>陣容</th><th>打法</th><th>勝率</th><th>勝且無陣亡</th><th>可能陣亡</th></tr></thead>
     <tbody>${p.stages.map((s) => `<tr class="${s.clean < p.threshold ? "hard" : ""}"><td class="n">${s.stage}</td><td class="n">${esc(s.enemy)}</td>
-      <td class="n">${esc(s.lineup)}</td><td class="n">${esc(s.action)}</td><td class="n">${s.win}%</td>
+      <td class="n">${esc(s.lineup)}</td><td>${s.action.includes("滿血單關") ? '<b class="single">滿血單關</b> ' : ""}${esc(s.action.replace("滿血單關試算", "試算"))}</td><td class="n">${s.win}%</td>
       <td class="n">${s.clean}%${s.clean < p.threshold ? " ⚠" : ""}</td><td>${esc(s.deaths || "—")}</td></tr>`).join("")}</tbody></table></div>
   </details>`;
 }
@@ -80,16 +97,18 @@ const foeLv = (f) => f + 39;
 const cls = (r) => (r >= 95 ? "g" : r >= 80 ? "y" : "b");
 // 95% 以上能撐到哪一關；掉最多的是哪一段
 function dropInfo(fl, rates) {
+  if (!fl.length) return "範圍內沒有測試點";
   let i = rates.findIndex((r) => r < 95);
   const safe = i < 0 ? `到第 ${fl[fl.length - 1]} 關（Lv${foeLv(fl[fl.length - 1])}）都有 95% 以上`
     : i === 0 ? `第 ${fl[0]} 關（Lv${foeLv(fl[0])}）就不到 95%`
     : `95% 以上只到第 ${fl[i - 1]} 關（Lv${foeLv(fl[i - 1])}）`;
+  if (fl.length === 1) return `僅測第 ${fl[0]} 關（Lv${foeLv(fl[0])}），勝率 ${rates[0]}%`;
   let k = 1;
   for (let j = 2; j < fl.length; j++) if (rates[j - 1] - rates[j] > rates[k - 1] - rates[k]) k = j;
   const d = rates[k - 1] - rates[k];
   return safe + (d >= 10 ? `；掉最兇在第 ${fl[k - 1]}→${fl[k]} 關（Lv${foeLv(fl[k - 1])}→${foeLv(fl[k])}），${rates[k - 1]}% → ${rates[k]}%` : "");
 }
-const inRange = (x, f) => f >= x.from && f <= x.to + 1;   // 只看這組敵陣會出現的關數
+const inRange = (x, f) => f >= x.from && f <= x.to;   // 只看這組敵陣會出現的關數
 const smTeam = (t) => `<p>兵法 <b>${esc(t.strategy)}</b> Lv60 · <b>第 ${t.gate} 回合</b>起自動放，之後每 3 回合一次</p>
     <ol>${t.team.map((c, i) => `<li><b>${i + 1} ${esc(c.name)}</b><small>${c.star}★ Lv${c.level}</small>${esc(c.ins)}</li>`).join("")}</ol>`;
 const smCurve = (x, fl, rates) => `<div class="curve">${fl.map((f, i) => !inRange(x, f) ? "" :
@@ -109,6 +128,7 @@ function showFoe(d, x) {
 async function showSm() {
   const [d, m] = await Promise.all([load("levels-smash"), load("smash-matchup")]);
   if (tab !== "sm") return;
+  const floors = m.floors.filter(f => m.groups.some(x => inRange(x, f)));
   view.innerHTML = `
     <section class="prep">
       <label><b>敵陣對照</b> · 按主將和前四張選敵陣
@@ -118,9 +138,9 @@ async function showSm() {
       <p class="note">${esc(m.date)} 離線模擬，每格 ${m.samples} 場（誤差最多約 ±4.4）；首次施放只比較第 3～5 回合（第 6 回合實機未驗證）；12/24 換過的八組（童淵 204、孫堅、呂布 302／303、馬岱、左慈 304／307、董卓）主推隊用 12/23 持卡，其餘用 12/18 持卡，敵方兵法起始回合已用實戰畫面核對。敵方隱藏卡與銘文會變動。綠色 95% 以上、黃色 80～95%、紅色不到 80%。</p>
     </section>
     <h3 class="sec">全部敵陣總覽 <small>（橫向是關數，格內是主推隊勝率 %；點一列看陣容）</small></h3>
-    <div class="scroll-x"><table class="lv heat"><thead><tr><th>主將</th><th>兵法<br><small>首放回合</small></th>${m.floors.map((f) => `<th>${f}<br><small>Lv${foeLv(f)}</small></th>`).join("")}</tr></thead>
+    <div class="scroll-x"><table class="lv heat"><thead><tr><th>主將</th><th>兵法<br><small>首放回合</small></th>${floors.map((f) => `<th>${f}<br><small>Lv${foeLv(f)}</small></th>`).join("")}</tr></thead>
     <tbody>${m.groups.map((x, i) => `<tr data-i="${i}" tabindex="0"><td class="n"><b>${esc(x.name)}</b><br><small>${esc(x.enemy.filter((c) => c.name !== x.name).slice(0, 2).map((c) => c.name).join("・"))}</small></td>
-      <td class="n">${esc(x.main.strategy)}<br><small>第 ${x.main.gate} 回合</small></td>${m.floors.map((f, k) => inRange(x, f) ? `<td class="n ${cls(x.main.rates[k])}">${x.main.rates[k]}</td>` : "<td>—</td>").join("")}</tr>`).join("")}</tbody></table></div>
+      <td class="n">${esc(x.main.strategy)}<br><small>第 ${x.main.gate} 回合</small></td>${floors.map((f) => inRange(x, f) ? `<td class="n ${cls(x.main.rates[m.floors.indexOf(f)])}">${x.main.rates[m.floors.indexOf(f)]}</td>` : "<td>—</td>").join("")}</tr>`).join("")}</tbody></table></div>
     <p class="note">每一層從該層段的候選敵陣抽一組；「隱藏」是開戰前看不到的卡張數。<b>表中等級是設定檔寫的值，不是實戰等級</b>：大部分寫 70（佔位值），最後兩個層段有幾組寫 220～400。已確認（第 43～79 層實戰）：設定檔寫 70 的卡，實戰等級＝層數＋39；敵方城牆＝3,000×（層數−22）；我方城牆 45,000。12/20 實戰第 89 關為 Lv128、城牆 201,000。更高層仍按公式外推，上限未知。</p>
     <details><summary>實戰紀錄（${d.live.length} 場，最下面是最新的）</summary>
       <div class="scroll-x"><table class="lv"><thead><tr><th>層</th><th>主將</th><th>敵陣 id</th><th>結果</th><th>備註</th></tr></thead>
@@ -161,7 +181,11 @@ function show() {
   if (ttl) ttl.textContent = tab === "sm" ? "闖天關" : "亂世爭鋒";
   document.title = `三國又如何｜${tab === "sm" ? "闖天關" : "亂世爭鋒"}`;
   location.hash = tab === "sm" ? "smash" : "zhengfeng";
-  (tab === "sm" ? showSm() : showZf()).catch((e) => { view.innerHTML = `<p>載入失敗：${esc(e.message)}</p>`; });
+  const requested = tab;
+  view.innerHTML = "<p>載入中…</p>";
+  (tab === "sm" ? showSm() : showZf()).catch((e) => {
+    if (requested === tab) view.innerHTML = `<p>載入失敗：${esc(e.message)}</p>`;
+  });
 }
 window.addEventListener("hashchange", () => {
   const t = location.hash === "#smash" ? "sm" : "zf";
