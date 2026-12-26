@@ -101,6 +101,6 @@ def climb2(own, new, l, secs, maxneed=9, tag='tg', stop=None):
 if __name__ == '__main__':
     own = [tuple(x) for x in B.load()['owned']]; new = draft.pool({n for n, _ in own}); mx = int(sys.argv[3]) if len(sys.argv) > 3 else 9
     for l in map(int, sys.argv[1].split(',')):
-        t0 = time.time(); o, out = climb2(own, new, l, float(sys.argv[2]), mx, stop=draft.TL(l)); T, p, c = next((x for x in out[::-1] if x[1] >= .3), out[-1])      # 只算到規劃關數，勝率才能和現有的隊直接比; p2, c2, L = prune(o, c, T)
+        t0 = time.time(); o, out = climb2(own, new, l, float(sys.argv[2]), mx, stop=draft.TL(l)); T, p, c = next((x for x in out[::-1] if x[1] >= .3), out[-1]); p2, c2, L = prune(o, c, T)      # 只算到規劃關數，勝率才能和現有的隊直接比
         print('  → 第%d關 %.0f%%，缺 %d 樣：%s｜%s（%.0f 秒）' % (T, 100 * p2, len(L), '、'.join('%s%s' % (a, '' if b is None else '（少了掉 %.0f）' % (100 * b)) for a, b in L), show(o, c2), time.time() - t0), flush=True)
         with open(R.WORK / 'target.jsonl', 'a', encoding='utf-8') as f: f.write(json.dumps(dict(l=l, T=T, p=round(p2, 3), sid=c2[1], team=[list(o.owned[i]) for i in c2[0]], need=[[a, None if b is None else round(b, 3)] for a, b in L], path=[[a, round(b, 3)] for a, b, _ in out], t=time.strftime('%m-%d %H:%M')), ensure_ascii=False) + '\n')

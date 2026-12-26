@@ -22,6 +22,8 @@ def look():
     """看一次畫面：(代號, 圖, 文字)。固定圖樣認不出才用文字辨識。"""
     im = ui.shot(); k = ui.state(im); a = ''
     if k == '?':
+        t = ''.join(ui.T2S(z[0]) for c in [im.crop((760, 1655, 1070, 1770))] for v in (c, c.resize((620, 230))) for z in ui.ocr(v))
+        if '跳过' in t or '自动' in t: return 'battle', im, t      # 戰鬥中：右下角是「自動」或「跳過」。圖樣是 1 倍速拍的，遊戲改成 3 倍速就認不出來（2026-12-26 第 191 關卡在第 3 回合等人按）
         a = text(im)
         if '可选择' in a or ('张卡' in a and '选择' in a): k = 'cards'
         elif '失败' in a: k = 'lose'
