@@ -45,6 +45,10 @@ def single(opts, stage):
     """第 100 關後 5 選 1：pickone.py 把每張候選放進各敵陣目前最強隊再局部搜尋（隊伍會存進規劃隊庫），
     再用 draft.py 模擬之後的 5 選 1，選長期平均最高的。"""
     import draft, pickone, goals
+    pre = R.WORK / 'presel.json'                           # 暫停時先算好的（python autopick.py pre <關數> 候選…）：同一關、同一批候選就直接用
+    try: q = json.load(open(pre, encoding='utf-8'))
+    except Exception: q = {}
+    if q.get('stage') == stage and sorted(q['opts']) == sorted(opts): single.why = q['why']; say('  用暫停時先算好的結果：', q['say']); return q['w'], q['rk']
     busy = R.WORK / 'busy'; busy.write_text('pick')
     Z = None
     try:
@@ -61,6 +65,9 @@ def single(opts, stage):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['pre']:                           # 只算不碰模擬器
+        st, opts = int(sys.argv[2]), sys.argv[3:]; out = []; say0 = say; say = lambda *a: (out.append(' '.join(map(str, a)).strip()), say0(*a)); w, rk = single(opts, st)
+        (R.WORK / 'presel.json').write_text(json.dumps(dict(stage=st, opts=opts, w=w, rk=rk, why=single.why, say=out[0] if out else ''), ensure_ascii=False), encoding='utf-8'); say0('選', w, single.why); raise SystemExit
     import pickcards as K
     d = B.load(); stage, ts, im = K.read_offer(d); w, rk = evaluate([t[0] for t in ts], stage, 2) if len(ts) == 8 else single([t[0] for t in ts], stage); say('  選：', '、'.join(w))
     if len(sys.argv) < 2: K.take(d, stage, ts, w)

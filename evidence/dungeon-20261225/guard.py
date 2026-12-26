@@ -35,6 +35,7 @@ def emu_watch():
     A = [R.ADB[0], '-s', 'emulator-5582']; bad = 0
     while True:
         time.sleep(60)
+        if (R.WORK / 'pause').exists(): bad = 0; continue      # 暫停時模擬器可能是使用者或別的工作在用，完全不碰
         try: ok = 'ok' in subprocess.run([*A, 'shell', 'echo', 'ok'], capture_output=True, text=True, timeout=20).stdout
         except Exception: ok = False
         bad = 0 if ok else bad + 1

@@ -6,12 +6,12 @@ import rogsim as R, brain as B, libd, draft, fast, cross, climb
 
 
 def idle():
-    """只用省電核心（SG_CORES=little）時邊算邊充，不必讓路：推關程式停下來充電、或電量低於 21% 才等。用大核心時照舊：讓推關程式先算，電量低於 30% 停、34% 續。"""
+    """只用省電核心（SG_CORES=little）時邊算邊充，不必讓路：推關程式停下來充電、或電量低於 21% 才等。用大核心時讓推關程式先算，電量門檻看 libd.reserve。"""
     if R.CORES == 'little':
         while (R.WORK / 'charging').exists() or not libd.power(21, 24, '-bg'): time.sleep(15)
         return
     b = R.WORK / 'busy'
-    while (b.exists() and time.time() - b.stat().st_mtime < 420) or not libd.power(26, 28, '-bg2'): time.sleep(5)
+    while (b.exists() and time.time() - b.stat().st_mtime < 420) or not libd.power(*libd.reserve(), '-bg2'): time.sleep(5)
 
 
 def one(own, l, T, secs, k, X, ban):
