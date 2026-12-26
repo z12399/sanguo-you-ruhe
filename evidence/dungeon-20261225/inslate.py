@@ -92,7 +92,7 @@ def choose(owned, options, stage, tag='il', nw=13, quiet=True):
         C = collections.defaultdict(dict, {z: v for z, v in D.items() if e.get(z, 0) > ctl[z[1]] - slack})      # 明顯比現在差的敵陣不再細算，沿用這次的數字
     # 4. 不改隊形直接裝上去：先掃全部搭配，再和上面的優勝者放在一起定案
     say('複篩'); few = lambda ks, n: sorted(ks, key=lambda k: -mean(worth(k)))[:n]; pair(keys, 30, 22, .01, .99); K = few(keys, 24); pair(K, 120, 32, .01, .99); U = list(dict.fromkeys(top + few(K, 7) + list(GO)))
-    pair(U, 800, 42, .01, .985); pair(U, 200, 44, .985001, 1.); pair(few(U, 4), 3000, 43, .01, .985); say('成對')
+    pair(U, 500, 42, .01, .985); pair(U, 150, 44, .985001, 1.); pair(few(U, 4), 1200, 43, .01, .985); say('成對')
     b = mean({**base, **ctl}); bb = {**base, **ctl}
     def goal(k, w): return sum(max(0, v - wt[l] * (draft.use(bb.get(l, 0)) - draft.use(w.get(l, 0)))) for l, v in GO[k][1].items()) / sum(wt[l] for l in bb) if k in GO else 0      # 目標隊缺件的分數，扣掉馬上就看得到的進步，不重複算
     soft = lambda k, m: b - .3 * (b - m) if k in GO and m < b else m                        # 計畫裡的搭配：其他缺件還沒到齊前會先退步一點，那是暫時的，只算三成

@@ -25,8 +25,11 @@ def gains(cards, stage, secs=9., nw=16, tag='po', quiet=True):
     al = own + [(c, '') for c in cards]; enc = {n: R.deck([(n, i)])[0] for n, i in al}; cost = {n: R.cost([enc[n]]) for n in enc}; dk = lambda t: tuple(enc[n] for n in t); pos = {n: i for i, (n, _) in enumerate(al)}
 
     def run(items, k, seed0):                              # items＝[(卡名順序, 兵法, 敵陣)]
-        u = list(dict.fromkeys(items)); m = dict(zip(u, R.run([(dk(t), s, 0, TL[l], l) for t, s, l in u], k, seed0=seed0, tag=tag))) if u else {}
-        return [(m[x]['win'] / m[x]['n'], m[x]['left_down'] - m[x]['left_up']) for x in items]
+        u = list(dict.fromkeys(items)); m = collections.defaultdict(list); two = lambda l: (TL[l] - 6, TL[l] + 8) if k >= 50 and l >= 300 else (TL[l],)      # 有的隊會在某一關突然斷崖，後段看前後兩關的平均（同 inslate.py）
+        for c in (1, 2):
+            v = [(x, T) for x in u for T in two(x[2]) if len(two(x[2])) == c]
+            for (x, _), o in zip(v, R.run([(dk(x[0]), x[1], 0, T, x[2]) for x, T in v], k // c, seed0=seed0, tag=tag) if v else []): m[x].append((o['win'] / o['n'], o['left_down'] - o['left_up']))
+        return [(sum(p for p, _ in m[x]) / len(m[x]), sum(q for _, q in m[x]) / len(m[x])) for x in items]
     J = []
     for l in wt:
         for r in draft.own_rows(own, l, 9) + [r for r in libd.rows(l) if all(n in have for n in r[0])][:4]:
@@ -59,12 +62,13 @@ def gains(cards, stage, secs=9., nw=16, tag='po', quiet=True):
         sd = [(tuple(ix[n] for n in x[0]), x[1], 0) for x in seeds.get((c, l), [])] + [(tuple(ix[n] for n in x[0]), x[1], 0) for x in C.get((c, l), [])] + ([(tuple(ix[n] for n in x[0]), x[1], 0) for _, x in L[l]] if not c else [])
         r = o.search(seeds=[x for x in dict.fromkeys(sd) if o.ok(x[0])], wide=60, secs=secs, final=400); return c, l, r[0][0], [[list(o.owned[q]) for q in r[0][1][0]], r[0][1][1], round(r[0][0], 3)]
     W = list(enumerate((c, l) for l in hard for c in [None] + [c for c in sorted(cards, key=lambda c: -G[c][l])[:3] if G[c][l] > base[l] - .15]))      # 每組只深搜對照組和最有希望的 3 張
+    V = []
     for i in range(0, len(W), 3):
         with ThreadPoolExecutor(3) as ex:
-            for c, l, p, row in ex.map(one, W[i:i + 3]):
-                found[l].append(row)
-                if c: G[c][l] = max(G[c][l], p)
-                else: base[l] = max(base[l], p)
+            for c, l, p, row in ex.map(one, W[i:i + 3]): found[l].append(row); V.append((c, l, (tuple(n for n, _ in row[0]), row[1], l)))
+    for (c, l, _), (p, _) in zip(V, run([x for _, _, x in V], 600, 51)):      # 深搜只看一關，這裡再用兩關平均、另一組種子重打，候選和對照組才公平
+        if c: G[c][l] = max(G[c][l], p)
+        else: base[l] = max(base[l], p)
     for l in L: found[l] += [[[[n, have[n]] for n in x[0]], x[1], round(p, 3)] for p, x in L[l][:2]]
     draft.save(found, TL)
     if not quiet:
