@@ -6,11 +6,13 @@ import runpy
 import tempfile
 import unittest
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 from statistics import mean
 
 from tools.dungeon_transfer import (
-    DATA, PRACTICE, baseline, cases, expected, export, grade, identity, loss, prompt, read, visible,
+    DATA, PRACTICE, allocate, baseline, budget_rows, budget_study, cases, expected, export,
+    grade, identity, loss, prompt, read, slots, visible,
 )
 
 
@@ -122,6 +124,91 @@ class TransferTests(unittest.TestCase):
         self.assertEqual(Counter((q > l) - (q < l) for i, g, q, l in x["rows160"]), {1: 42, -1: 14, 0: 1})
         varied = [q - l for i, g, q, l in x["rows160"] if i == 2]
         self.assertEqual((len(varied), sum(x < 0 for x in varied)), (8, 7))
+
+
+class BudgetTests(unittest.TestCase):
+    def test_threshold_ties_against_every_allocation(self):
+        # 五題中一題必選，三題並列。窮舉各預算下同樣最優先的子集。
+        priority = [4, 2, 2, 2, 0]
+        rows = [(i % 2, 100, g, 0, 0) for i, g in enumerate([10, 15, 40, 50, 90])]
+        for n in range(6):
+            choices = list(itertools.combinations(range(5), n))
+            values = {idx: sum(priority[i] for i in idx) for idx in choices}
+            best = max(values.values())
+            ok = [idx for idx, val in values.items() if val == best]
+            freq = [Fraction(sum(i in ids for ids in ok), len(ok)) for i in range(5)]
+            self.assertEqual(slots(priority, n), freq)
+            self.assertEqual(sum(freq), n)
+            total = sum(500 - sum(rows[i][2] for i in idx) for idx in ok)
+            self.assertEqual(allocate(rows, priority, n)[0], Fraction(total, 5 * len(ok)))
+        with self.assertRaises(ValueError):
+            slots(priority, 6)
+
+    def test_budget_baselines_and_excluding_one_enemy(self):
+        z = cases("test", budget=True)
+        result = budget_study(z)
+        self.assertEqual(result["可加驗題數"], 47)
+        self.assertEqual(result["總驗證次數"], 236)
+        labels = ("不加驗", "舊前二分差小優先", "隨機加驗", "舊最高分低優先", "事後依增益分配", "全部加驗")
+        self.assertEqual([result[k]["逐題平均損失"] for k in labels], [98.74, 91.81, 82.43, 71.50, 35.29, 33.14])
+        self.assertEqual(result, budget_study(cases("test", seed=7, budget=True)))
+        rows = budget_rows(z)
+        self.assertEqual(sum(r[4] == 0 for r in rows), 50)
+        self.assertEqual(sum(r[4] == 0 and r[3] == 10000 for r in rows), 32)
+        self.assertEqual(sum(r[2] > 0 for r in rows), 65)
+        for row, stats in zip(z.values(), rows):
+            a, b = expected(row, True)
+            self.assertAlmostEqual(float(stats[1]), a)
+            self.assertAlmostEqual(float(stats[2]), a - b)
+        diff = []
+        for foe in {r[0] for r in rows}:
+            group = [r for r in rows if r[0] != foe]
+            n = len(group) // 4
+            close = allocate(group, [-r[4] for r in group], n)[0]
+            random = allocate(group, [0] * len(group), n)[0]
+            low = allocate(group, [-r[3] for r in group], n)[0]
+            self.assertLess(low, random)
+            self.assertLess(random, close)
+            diff.append(close - low)
+        self.assertEqual([round(float(f(diff)), 2) for f in (min, max)], [12.12, 21.01])
+
+    def test_budget_grading(self):
+        z = cases("short", budget=True)
+        k = next(iter(z))
+        ref = budget_study(z)
+        same = dict.fromkeys(z, "0")
+        self.assertEqual(budget_study(z, same)["交卷分配"], ref["隨機加驗"])
+        answers = {key: 10000 - max(v[1] for v in r["scores"]) for key, r in z.items()}
+        self.assertEqual(budget_study(z, answers)["交卷分配"], ref["舊最高分低優先"])
+        for good in (0, 10000, " 254\n", "8", "01000"):
+            self.assertEqual(budget_study(z, {**same, k: good})["無效題號"], [])
+        for bad in ("2.3", "兩分", "10001", None, False, -1, 10001, "AA", "+3", "9%"):
+            result = budget_study(z, {**same, k: bad})
+            self.assertEqual(result["無效題號"], [k])
+            self.assertEqual(result["交卷分配"], ref["隨機加驗"])
+        for rejected in (None, [], dict.fromkeys(cases("short"), "1")):
+            with self.assertRaises(ValueError):
+                budget_study(z, rejected)
+
+    def test_budget_export(self):
+        z = cases("short", budget=True)
+        changed = read(DATA)
+        for row in changed["cases"]:
+            for opt in row["scores"]:
+                opt[2] = 0
+        zz = cases("short", data=changed, budget=True)
+        self.assertEqual(list(z), list(zz))
+        self.assertFalse(z.keys() & cases("short").keys())
+        with tempfile.TemporaryDirectory() as folder:
+            dest = Path(folder) / "budget"
+            export(zz, dest, "names", jobs=True, budget=True)
+            for filename in ("questions.jsonl", "template.json"):
+                self.assertEqual((dest / filename).read_text(encoding="utf-8"),
+                                 (DATA.parent / "budget-short" / filename).read_text(encoding="utf-8"))
+            for k, row in z.items():
+                job = read(dest / "jobs" / (k + ".json"))
+                self.assertIn("整數", job["instruction"])
+                self.assertEqual(job["input"], prompt(visible(row), "names", budget=True))
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ import json
 import random
 import re
 from collections import defaultdict
+from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
 from statistics import mean
@@ -18,6 +19,7 @@ CFG = ROOT / "evidence/client-resources/runtime-cache-google-20261031/assets/con
 PRACTICE = {301, 308, 330, 335}
 SEED = 1227
 PARTS = ("practice", "test", "short", "all")
+NO_ANSWERS = object()
 
 
 def unique(fields):
@@ -71,7 +73,7 @@ def identity(row):
     return hashlib.sha256(dump(visible(row)).encode()).hexdigest()
 
 
-def cases(part="test", seed=SEED, data=None):
+def cases(part="test", seed=SEED, data=None, *, budget=False):
     if part not in PARTS:
         raise ValueError("卷別錯誤")
     rows = (read(DATA) if data is None else data)["cases"]
@@ -88,14 +90,14 @@ def cases(part="test", seed=SEED, data=None):
         uid = identity(c)
         opts = list(c["scores"])
         random.Random(f"{seed}-{uid}").shuffle(opts)
-        tag = f"T{seed}-{uid[:8]}"
+        tag = f"{'B' if budget else 'T'}{seed}-{uid[:8]}"
         if tag in out:
             raise ValueError("題號重複")
         out[tag] = {**c, "scores": opts}
     return out
 
 
-def prompt(row, mode="skills"):
+def prompt(row, mode="skills", *, budget=False):
     if mode not in ("skills", "names", "numbers"):
         raise ValueError("題文類型錯誤")
     skills = mode == "skills"
@@ -109,17 +111,19 @@ def prompt(row, mode="skills"):
 
     team = "、".join(name(i) + "[" + ("待選" if i == target else inscription(g)[0]) + "]"
                    for i, g in enumerate(row["before"]))
+    goal = f"觀察第{target + 1}位{name(target)}的銘文" if budget else f"為第{target + 1}位{name(target)}選銘文"
     text = [
         f"探地牢。對手{enemies[row['enemy']]} {row['enemy']}，我方兵法{strategies[row['sid'] - 1]['n']}。"
         "我方滿星，原牌序如下。",
         team,
         f"現在只把第{j + 1}位{name(j)}的{inscription(old)[0]}換成{inscription(to)[0]}，"
-        f"為第{target + 1}位{name(target)}選銘文。其他條件固定。",
+        f"{goal}。其他條件固定。",
         "分數是隊友換裝前的整隊表現，愈高愈好，滿分一萬。"
         "換裝後的分數未知，選項均合法。",
     ]
     if mode == "numbers":
-        text = ["探地牢。我方只有一名隊友換了銘文。為另一名武將選銘文，其他條件固定。", text[-1]]
+        goal = "觀察另一名武將的銘文" if budget else "為另一名武將選銘文"
+        text = [f"探地牢。我方只有一名隊友換了銘文。{goal}，其他條件固定。", text[-1]]
     if skills:
         card = cards[row["cards"][target]]
         text += [f"隊友原效果為{inscription(old)[1]}。現在為{inscription(to)[1]}。",
@@ -131,21 +135,28 @@ def prompt(row, mode="skills"):
             text.append(f"{letter}　{pts}")
         else:
             text.append(f"{letter}　{label}　{pts}" + ("　" + desc if skills else ""))
-    text.append("預先選首選和備選，只輸出兩個不同的大寫字母，無空格。"
-                "分別計首選新分及兩者新分的最高分。")
+    if budget:
+        text.append("每題一定驗證舊分第一名。全卷有四分之一的題目（向下取整）可加驗舊分第二名，"
+                    "加驗時保留兩者新分較高的結果。舊分同名次隨機打散。"
+                    "在看到任何新分前，估計本題加驗平均能多拿幾分。"
+                    "將依預估增益由高至低分配名額。只輸出一個 0 到 10000 的整數。")
+    else:
+        text.append("預先選首選和備選，只輸出兩個不同的大寫字母，無空格。"
+                    "分別計首選新分及兩者新分的最高分。")
     return "\n".join(text)
 
 
-def export(z, folder, mode="skills", jobs=False):
-    rows = [{"id": k, "prompt": prompt(visible(v), mode)} for k, v in z.items()]
+def export(z, folder, mode="skills", jobs=False, *, budget=False):
+    rows = [{"id": k, "prompt": prompt(visible(v), mode, budget=budget)} for k, v in z.items()]
     dst = Path(folder)
     dst.mkdir(parents=True, exist_ok=False)
     (dst / "questions.jsonl").write_text("".join(dump(x) + "\n" for x in rows), encoding="utf-8", newline="\n")
     (dst / "template.json").write_text(dump(dict.fromkeys(z, "")) + "\n", encoding="utf-8", newline="\n")
     if jobs:
         (dst / "jobs").mkdir()
+        instruction = "請只輸出一個 0 到 10000 的整數。" if budget else "請只輸出兩個不同的選項字母。"
         for row in rows:
-            task = {"task": "text", "instruction": "請只輸出兩個不同的選項字母。",
+            task = {"task": "text", "instruction": instruction,
                     "input": row["prompt"], "max_tokens": 512, "temperature": 0}
             (dst / "jobs" / (row["id"] + ".json")).write_text(
                 dump(task) + "\n", encoding="utf-8", newline="\n")
@@ -236,10 +247,82 @@ def grade(z, answers):
     return {"總計": total, "無效題號": bad, "逐題損失": details}
 
 
+def slots(priorities, n):
+    """恰用 n 個名額，門檻上同分的題目等機率入選。"""
+    if not 0 <= n <= len(priorities):
+        raise ValueError("額外驗證次數超出範圍")
+    if not n:
+        return [0] * len(priorities)
+    order = sorted(priorities, reverse=True)
+    limit = order[n - 1]
+    share = Fraction(n - order.index(limit), order.count(limit))
+    return [share if x == limit else int(x > limit) for x in priorities]
+
+
+def budget_rows(z):
+    """先算舊排序的兩種損失，精確平均並列，避免分數捨入影響預算分配。"""
+    rows = []
+    for r in z.values():
+        public = visible(r)
+        first, second = sorted((x[1] for x in public["scores"]), reverse=True)[:2]
+        choices = old_choices(public)
+        a, b = (Fraction(sum(col), len(col)) for col in zip(*(loss(r, q) for q in choices)))
+        rows.append((r["enemy"], a, a - b, first, first - second))
+    return rows
+
+
+def allocate(rows, priorities, n):
+    if len(rows) != len(priorities):
+        raise ValueError("每題須有一個優先值")
+    take = slots(priorities, n)
+    by_enemy = defaultdict(list)
+    for (enemy, base, gain, _, _), prob in zip(rows, take):
+        by_enemy[enemy].append(base - prob * gain)
+    return mean(x for group in by_enemy.values() for x in group), mean(mean(g) for g in by_enemy.values())
+
+
+def budget_study(z, answers=NO_ANSWERS):
+    """固定加驗次數。事後上限只用來估算還有多少可改進空間。"""
+    rows = budget_rows(z)
+    n = len(rows) // 4
+    low, close = [-v[3] for v in rows], [-v[4] for v in rows]
+    equal, hindsight = [0] * len(rows), [v[2] for v in rows]
+    out = {"題數": len(rows), "可加驗題數": n, "總驗證次數": len(rows) + n}
+
+    def report(priority, size=n):
+        direct, macro = allocate(rows, priority, size)
+        return {"逐題平均損失": round(float(direct), 2), "各敵陣等權平均損失": round(float(macro), 2)}
+
+    out["不加驗"] = report(equal, 0)
+    out["隨機加驗"] = report(equal)
+    out["舊前二分差小優先"] = report(close)
+    out["舊最高分低優先"] = report(low)
+    out["事後依增益分配"] = report(hindsight)
+    out["全部加驗"] = report(equal, len(rows))
+    if answers is not NO_ANSWERS:
+        if not isinstance(answers, dict) or answers.keys() - z.keys():
+            raise ValueError("答卷應為本卷題號對應預估增益，不得增加題號")
+        priorities, bad = [], []
+        for k in z:
+            raw = answers.get(k)
+            if type(raw) is int:
+                raw = str(raw)
+            if isinstance(raw, str) and re.fullmatch(r"[0-9]{1,5}", raw.strip()) and int(raw) <= 10000:
+                priorities.append(int(raw.strip()))
+            else:
+                bad.append(k)
+                priorities.append(0)
+        out["無效題號"] = bad
+        out["有效題數"] = len(rows) - len(bad)
+        out["交卷分配"] = report(priorities)
+    return out
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--part", choices=PARTS, default="test")
     p.add_argument("--seed", type=int, default=SEED)
+    p.add_argument("--budget", action="store_true", help="固定驗證舊第一，只預估加驗第二名的增益")
     sub = p.add_subparsers(dest="cmd", required=True)
     create = sub.add_parser("export")
     create.add_argument("folder")
@@ -248,11 +331,14 @@ def main():
     sub.add_parser("baseline")
     sub.add_parser("grade").add_argument("answers")
     args = p.parse_args()
-    z = cases(args.part, args.seed)
+    z = cases(args.part, args.seed, budget=args.budget)
     if args.cmd == "export":
-        export(z, args.folder, args.mode, args.jobs)
+        export(z, args.folder, args.mode, args.jobs, budget=args.budget)
     else:
-        result = baseline(z) if args.cmd == "baseline" else grade(z, read(args.answers))
+        if args.budget:
+            result = budget_study(z) if args.cmd == "baseline" else budget_study(z, read(args.answers))
+        else:
+            result = baseline(z) if args.cmd == "baseline" else grade(z, read(args.answers))
         print(json.dumps(result, indent=2, ensure_ascii=False))
 
 
