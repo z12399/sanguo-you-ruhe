@@ -20,8 +20,11 @@ def late(c): return LATE.get(c, .1)
 def kappa(stage): return 1.5 if stage <= 60 else 2. if stage <= 100 else 2.5      # 常用程度 1.0 的卡，早一點拿到大約省幾次
 
 
-try: TAB = {int(x): v for x, v in json.loads(R.data('table.json').read_text(encoding='utf-8')).items()}      # table.py 整晚算的 {第幾關附近: {卡: 手上有這張，每遇到一次敵陣平均省幾次}}
-except Exception: TAB = {}
+def table(d): return {int(x): v for x, v in d.items() if x != 'again'}, {int(x): v for x, v in d.get('again', {}).items()}
+
+
+try: TAB, AGAIN = table(json.loads(R.data('table.json').read_text(encoding='utf-8')))      # table.py 整晚算的 {第幾關附近: {卡: 手上有這張，每遇到一次敵陣平均省幾次}}、{選卡的關卡: 還沒拿的卡被抽出來的機率}
+except Exception: TAB, AGAIN = {}, {}
 
 
 @functools.lru_cache(None)
@@ -32,14 +35,21 @@ def later(c, stage, H, end=400):
     X = sorted(TAB); sv, out = 1., 0.
     for x in range(stage + 1, end + 1):
         if (x - 1) % 5 == 0:
-            P = R.POOL[R.poolno(x - 1)]; k = 8 if x <= 100 else 5; n = 8 + 2 * min(20, (x - 1) // 5) + max(0, (x - 1) // 5 - 20)
-            if R.CID[c] in P: sv *= 1 - min(1, k / max(k, len(P) - n))
+            P = R.POOL[R.poolno(x - 1)]
+            if R.CID[c] in P: sv *= 1 - AGAIN.get(x, min(1, (8 if x <= 100 else 5) / 40))
         if x < stage + H: continue
         i = next((i for i, y in enumerate(X) if y >= x), None)
         if i is None or i == 0: v = TAB[X[-1 if i is None else 0]].get(c, 0)
         else: a, b = X[i - 1], X[i]; q = (x - a) / (b - a); v = (1 - q) * TAB[a].get(c, 0) + q * TAB[b].get(c, 0)
         out += v * sv
     return out
+
+
+def keys(n=14):
+    """第 120 關以後最有幫助的卡：[[卡, 說明]]。有整晚算的表就看表，表上沒量過的（第 301 關後才進卡池的四張）和沒有表時看常用程度。"""
+    X = [x for x in TAB if 120 <= x <= 320]; v = {c: sum(TAB[x].get(c, 0) for x in X) / max(1, len(X)) for c in R.CID}; m = max(v.values(), default=0) or 1.
+    s = {c: v[c] / m if v[c] else .5 * late(c) if X else late(c) for c in R.CID}
+    return [[c, '手上有它，每遇到一次敵陣平均省 %.2f 次重置或刷新' % v[c] if v[c] else '在後段好隊裡的常用程度 %.0f%%' % (100 * late(c))] for c in sorted(s, key=lambda c: -s[c])[:n]]
 
 
 def late_ins(c, i):
@@ -78,6 +88,9 @@ def say_foes(h): return '、'.join('%s %.0f→%.0f%%' % (N.foe(l), 100 * a, 100 
 
 # ---------------------------------------------------------------- 銘文 5 選 1
 INS_STEPS = [('整理現有的好隊', 8), ('五個銘文裝到每張卡上試打', 14), ('前幾名用更多場比', 14), ('最後複驗', 10)]
+
+
+CALM = .12                                                  # 接下來這段總共只會用掉不到這麼多次重置或刷新時，怎麼選眼前都差不到這個數，粗打一輪就回答，不讓人多等
 
 
 def pick_ins(j, K, own, opts, stage, deployed=()):
@@ -119,7 +132,7 @@ def pick_ins(j, K, own, opts, stage, deployed=()):
         rough = {k: sum(w * (use(bp[p]) - use(know.shrink(max(m[k].get(p, 0), wo[(p, k[1])]), bp[p], n1))) for p, w in pts.items()) + .5 * (late_ins(k[1], k[0]) - late_ins(k[1], own[k[1]])) * (stage > 20) for k in combos}
         o1 = sorted(rough, key=lambda k: -rough[k]); keep = list(dict.fromkeys(o1[:9] + [next(k for k in o1 if k[0] == i) for i in opts if any(k[0] == i for k in o1)])); G = {k: (rough[k], None) for k in o1}
         j.best = '目前領先：%s' % N.ci(o1[0][1], o1[0][0]) if o1 else ''
-        for st, n, k in ((2, 90, 5), (3, 260, 0)):
+        for st, n, k in ((2, 90, 5), (3, 260, 0)) if total >= CALM else ():
             j.step(st); X = variants(keep, cov); K.rate(zb + [x[:3] for x in X], n, None, 'pi'); base = K.base(pts, own); total = K.spend(pts, base); g = score(keep); G.update(g); keep = sorted(keep, key=lambda x: -g[x][0]); j.best = '目前領先：%s' % N.ci(keep[0][1], keep[0][0])
             if k: keep = list(dict.fromkeys(keep[:k] + [next((x for x in keep if x[0] == i), None) for i in opts])); keep = [x for x in keep if x]
     except job.Halt:
@@ -129,11 +142,11 @@ def pick_ins(j, K, own, opts, stage, deployed=()):
         q = sorted((k for k in G if k[0] == i), key=lambda k: -(G[k][0] if G[k][1] else G[k][0] - 9 * bool(keep)))
         if not q: rows.append(dict(ins=i, to=None, gain=0, why='持有的卡都不能裝')); continue
         c = q[0][1]; v, b = G[q[0]]; up, dn = helped(pts, base, b) if b else ([], []); rows.append(dict(ins=i, to=c, old=own[c], gain=round(v, 3), up=up, down=dn, late=round(late_ins(c, i), 2), alt=[[k[1], round(G[k][0], 3)] for k in q[1:3]]))
-    rows.sort(key=lambda r: -r['gain']); r = rows[0]
+    rows.sort(key=lambda r: -r['gain']); r = rows[0]; m = avg(K, pts, own)
     if r['to']:
         e = '裝在%s' % N.c(r['to']) + ('（蓋掉%s）' % N.i(r['old']) if r['old'] else '') + '，接下來 %d 關平均少用 %.2f 次重置或刷新' % (horizon(stage), max(0, r['gain']))
-        r['why'] = e + ('；最有幫助的是 ' + say_foes(r['up']) if r.get('up') else '；現在各隊勝率都很高，差別很小') + ('；後段也常這樣配' if r['late'] > .3 else '')
-    return dict(rows=rows, avg=round(avg(K, pts, own), 4), span=[stage, stage + horizon(stage) - 1])
+        r['why'] = e + ('；最有幫助的是 ' + say_foes(r['up']) if r.get('up') else '；現在各隊勝率都很高，差別很小' if m >= .95 else '；這五個對眼前的敵陣都幫不上什麼忙') + ('；後段也常這樣配' if r['late'] > .3 else '')
+    return dict(rows=rows, avg=round(m, 4), span=[stage, stage + horizon(stage) - 1])
 
 
 # ---------------------------------------------------------------- 選卡：8 選 2、5 選 1
@@ -154,20 +167,22 @@ def pick_cards(j, K, own, opts, stage, n):
         for r in range(0, max(1, len(L)), 12):              # 一次 12 個評估點，中途停也有東西可看
             if not L[r:r + 12]: break
             K.insert(own, L[r:r + 12], opts, 'pc'); score(); j.best = '目前領先：%s' % '、'.join(map(N.c, rank()[0]))
-        score(); j.step(2); W = [p for p in L if K.best(p, own, new=opts)[0] < .97][:9]
+        base = score(); calm = K.spend(pts, base) < CALM; W = [] if calm else [p for p in L if K.best(p, own, new=opts)[0] < .97][:9]
+        if not calm: j.step(2)
         if W and not j.over():
             C, S = K.usage(own, pts); z = max(C.values(), default=1); C.update({c: .5 * z for c in opts}); t = max(3, 30 / math.ceil(len(W) / 3))
             with job.pool(3) as ex: list(ex.map(lambda a: K.grow(own, a[1], t, C, S, tag='pc%d' % (a[0] % 3), new=opts, maxnew=n), enumerate(W)))
-        base = score(); j.step(3); X = []
-        for q in rank()[:4]:
+        base = score(); X = []
+        if not calm: j.step(3)
+        for q in rank()[:4] if not calm else ():
             for p in L: X += [(p, r[1], r[2]) for r in K.top(p, own, 2, new=q)]
-        K.rate(list(dict.fromkeys(X)), 200, None, 'pc')
+        if X: K.rate(list(dict.fromkeys(X)), 200, None, 'pc')
     except job.Halt: pass
     base = score(); r = rank(); rows = []
     for q in r[:6]: up, _ = helped(pts, base, V[q][2]); rows.append(dict(cards=list(q), gain=round(V[q][0] + V[q][1], 3), near=round(V[q][0], 3), late=round(V[q][1], 3), up=up))
-    solo = sorted(((round(K.spend(pts, base) - K.spend(pts, K.base(pts, own, new=(c,))), 3), round(later(c, stage, H), 2), c) for c in opts), key=lambda x: -(x[0] + x[1])); b = rows[0]
-    b['why'] = '接下來 %d 關平均少用 %.2f 次重置或刷新' % (H, b['near']) + ('；最有幫助的是 ' + say_foes(b['up']) if b['up'] else '；眼前各隊勝率都很高，主要看後段') + ('；第 %d 關以後大約再省：' % (stage + H) + '、'.join('%s %.1f 次' % (N.c(c), later(c, stage, H)) for c in b['cards']) if TAB else '；後段常用程度：' + '、'.join('%s %.0f%%' % (N.c(c), 100 * late(c)) for c in b['cards']))
-    return dict(rows=rows, solo=[dict(card=c, near=a, late=l) for a, l, c in solo], avg=round(avg(K, pts, own), 4), span=[stage, stage + H - 1])
+    solo = sorted(((round(K.spend(pts, base) - K.spend(pts, K.base(pts, own, new=(c,))), 3), round(later(c, stage, H), 2), c) for c in opts), key=lambda x: -(x[0] + x[1])); b = rows[0]; m = avg(K, pts, own)
+    b['why'] = '接下來 %d 關平均少用 %.2f 次重置或刷新' % (H, b['near']) + ('；最有幫助的是 ' + say_foes(b['up']) if b['up'] else '；眼前各隊勝率都很高，主要看後段' if m >= .95 else '；對眼前的敵陣都幫不上什麼忙，主要看後段') + (('；第 %d 關以後大約再省：' % (stage + H) + '、'.join('%s %.1f 次' % (N.c(c), later(c, stage, H)) for c in b['cards'])) * (b['late'] >= .05) if TAB else '；後段常用程度：' + '、'.join('%s %.0f%%' % (N.c(c), 100 * late(c)) for c in b['cards']))
+    return dict(rows=rows, solo=[dict(card=c, near=a, late=l) for a, l, c in solo], avg=round(m, 4), span=[stage, stage + H - 1])
 
 
 # ---------------------------------------------------------------- 這關打誰

@@ -10,7 +10,7 @@ if where.missing(): print('助手還不能開：', *('・' + x for x in where.mi
 import rogsim as R, brain as B, offer, job, know, picks, open8, names as N
 from bg import Bg
 
-PORT = int(os.environ.get('SG_PORT') or 8777); F = R.WORK / 'page.json'; LOCK = threading.RLock(); SHOW = '--no-browser' not in sys.argv and not os.environ.get('SG_NOBROWSER')
+VER = str(int(time.time())); PORT = int(os.environ.get('SG_PORT') or 8777); F = R.WORK / 'page.json'; LOCK = threading.RLock(); SHOW = '--no-browser' not in sys.argv and not os.environ.get('SG_NOBROWSER')
 new = lambda: dict(v=1, made=time.strftime('%Y-%m-%d %H:%M'), stage=1, phase='open20', owned=[], left=dict(reset=10, refresh=10), opts=[], foe=None, slots=[], team=None, last=None, rec=None, log=[], used=dict(reset=0, refresh=0))
 UF = R.WORK / 'page-undo.json'; WARN = ['']
 
@@ -170,7 +170,7 @@ def boot():
     for a, b, ids in R.SECTIONS:
         for l in ids:
             if l not in en: v = R.slot_ids(l); en[l] = dict(name=R.ROG[l].get('name'), slots=[[R.NAME[i] for i in x] for x in v], ids=[list(x) for x in v])
-    return dict(cards=N.CARD, ins=N.INS, sid=N.SID, foes=en, sections=[[a, b, ids] for a, b, ids in R.SECTIONS], late={c: round(picks.late(c), 2) for c in N.CARD}, ban={c: [R.INAME[i] for i in B.C[R.CID[c]] if i in R.INAME and R.INAME[i] in N.INS] for c in N.CARD if R.CID.get(c) in B.C})
+    return dict(ver=VER, cards=N.CARD, ins=N.INS, sid=N.SID, foes=en, sections=[[a, b, ids] for a, b, ids in R.SECTIONS], late={c: round(picks.late(c), 2) for c in N.CARD}, key=picks.keys(), ban={c: [R.INAME[i] for i in B.C[R.CID[c]] if i in R.INAME and R.INAME[i] in N.INS] for c in N.CARD if R.CID.get(c) in B.C})
 
 
 _R = [None, None, None]
@@ -180,7 +180,7 @@ def view():
     with LOCK:
         o, s = own(), S['stage']; left = (S['left']['reset'], S['left']['refresh']); key = (s, str(S['owned']), left, sum(map(len, K.T.values())), int(time.time() / 6))
         if _R[0] != key: _R[:] = [key, *(picks.route(K, o, s, left) if o else (None, None))]
-        d = {k: S[k] for k in ('made', 'stage', 'phase', 'owned', 'left', 'opts', 'foe', 'slots', 'team', 'last', 'rec', 'used')}; j = job.NOW or LASTJ[0]
+        d = {k: S[k] for k in ('made', 'stage', 'phase', 'owned', 'left', 'opts', 'foe', 'slots', 'team', 'last', 'rec', 'used')}; j = job.NOW or LASTJ[0]; d['ver'] = VER
         d.update(need=need(), cand=cand(), foes=R.level_ids(s), me=R.my_level(s), foelv=R.enemy_level(s), cap=R.cap(s), job=j.view() if j else None, bg=dict(on=BG.on, doing=BG.doing, fights=job.BG['fights'], pause=job.BG['pause']), route=_R[1], phone=PHONE, warn=WARN[0], adv=picks.advise(_R[2], S['team']['p'], *left) if S['team'] and S['phase'] == 'fight' and _R[2] else None, undo=len(UNDO), log=S['log'][-12:], nlog=len(S['log']), wins=sum(e.get('win') is True for e in S['log']), nextcard=next(x for x in range(s + (S['phase'] not in ('card', 'ins')), s + 9) if is_card(x)))
         if j and j is not job.NOW and j.state == 'done': d['job'] = None
         return d

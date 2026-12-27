@@ -26,13 +26,21 @@ async function act(o, quiet) {
   try {
     const r = await fetch('/api/do', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) }), j = await r.json();
     if (!r.ok) { if (!quiet) toast(j.error || '沒有成功'); return false; }
-    S = j; render(); return true;
+    S = j;
   } catch (e) { toast('程式沒有回應，請看黑色視窗是不是關掉了'); return false; }
+  try { render(); } catch (e) { broken(e); }
+  return true;
+}
+function broken(e) {                                            /* 資料拿到了、但畫不出來：和「連不上」分開說 */
+  console.error(e); sigMain = ''; $('#main').querySelector('.lost') || $('#main').prepend(h('p', { cls: 'note lost' }, '畫面有一塊顯示不出來。請關掉黑色視窗、重新雙擊「探地牢助手.bat」，進度不會不見。'));
 }
 async function poll() {
   clearTimeout(polling);
-  try { S = await get('/api/state'); if (S.job?.state === 'error' && S.job.error !== U.err) { U.err = S.job.error; toast(S.job.error); } render(); $('#top').classList.remove('off'); }
-  catch (e) { $('#main').querySelector('.lost') || $('#main').prepend(h('p', { cls: 'note lost' }, '連不上程式。請確認黑色視窗還開著，或重新雙擊「探地牢助手.bat」。')); sigMain = ''; }
+  let ok = false;
+  try {
+    S = await get('/api/state'); ok = true; if (D.ver && S.ver && S.ver !== D.ver) return location.reload();      /* 程式重開過（可能更新了）：整頁重新載入 */
+    if (S.job?.state === 'error' && S.job.error !== U.err) { U.err = S.job.error; toast(S.job.error); } render(); $('#top').classList.remove('off');
+  } catch (e) { if (ok) broken(e); else  $('#main').querySelector('.lost') || $('#main').prepend(h('p', { cls: 'note lost' }, '連不上程式。請確認黑色視窗還開著，或重新雙擊「探地牢助手.bat」。')); sigMain = ''; }
   polling = setTimeout(poll, S?.job ? 900 : 2500);
 }
 
@@ -202,8 +210,8 @@ function plan() {
   const sum = a => a.reduce((s, x) => s + x[2] - x[1], 0), li = (o, name) => Object.keys(o).sort((a, b) => sum(o[b]) - sum(o[a])).slice(0, 5).map(k => h('li', {}, h('b', {}, name(k)), h('small', { cls: 'muted' }, '　' + o[k].slice(0, 3).map(x => `${nm(D.foes[x[0]].name)} ${pct(x[1])}→${pct(x[2])}`).join('、'))));
   if (Object.keys(cw).length) box.append(h('h3', { cls: 'sub' }, '現在最缺的卡'), h('ul', { cls: 'lst' }, li(cw, nm)));
   if (Object.keys(iw).length) box.append(h('h3', { cls: 'sub' }, '現在最缺的銘文'), h('ul', { cls: 'lst' }, li(iw, k => { const [c, i] = k.split('|'); return `${im(i)} 給 ${nm(c)}`; })));
-  const key = Object.entries(D.late).filter(([c]) => D.cards[c].pool.length).sort((a, b) => b[1] - a[1]).slice(0, 14), has = c => S.owned.some(o => o[0] === c);
-  box.append(h('h3', { cls: 'sub' }, '第 120 關以後的主力卡'), h('p', { cls: 'small muted' }, '看到就優先考慮；綠底是已經有的。'), h('div', { cls: 'own' }, key.map(([c, v]) => h('span', { cls: has(c) ? 'use' : '', title: `在後段好隊裡的常用程度 ${pct(v)}` }, nm(c)))));
+  const has = c => S.owned.some(o => o[0] === c);
+  box.append(h('h3', { cls: 'sub' }, '第 120 關以後的主力卡'), h('p', { cls: 'small muted' }, '看到就優先考慮；綠底是已經有的。'), h('div', { cls: 'own' }, (D.key || []).map(([c, t]) => h('span', { cls: has(c) ? 'use' : '', title: t }, nm(c)))));
   box.append(h('p', { cls: 'small muted', style: 'margin-top:10px' }, S.bg.on ? (S.bg.pause ? '背景計算暫停：手機要先充電。' : '背景：' + (S.bg.doing || '待命')) : '背景計算已關掉。', ' ', btn(S.bg.on ? '關掉背景計算' : '打開背景計算', () => act({ act: 'bg', on: !S.bg.on }), 's'))); return box;
 }
 function side() {

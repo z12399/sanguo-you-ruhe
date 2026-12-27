@@ -1,5 +1,6 @@
 """自動測試：照遊戲規則隨機出題，透過網頁同一套介面從開局走到第 N 關（全部照助手的建議做，勝敗照手機算出來的勝率抽）。
-用法：python selfplay.py <埠> <走到第幾關> [每次計算最多等幾秒]。只用在測試版的埠（8778），會清掉那邊的進度。"""
+用法：python selfplay.py <埠> <走到第幾關> [每次計算最多等幾秒] [keep] [real]。只用在測試版的埠（8778），會清掉那邊的進度。
+keep＝從那邊現在的進度接著走；real＝每一場另外用沒用過的亂數打 640 場當「真正的勝率」，勝敗照它抽，順便看助手報的勝率準不準（要設 SG_WORK，紀錄在 WORK/selfplay.jsonl）。"""
 import json, random, sys, time, urllib.request
 PORT, END = int(sys.argv[1]), int(sys.argv[2]); LIM = float(sys.argv[3]) if len(sys.argv) > 3 else 60; assert PORT != 8777
 B = 'http://127.0.0.1:%d/api/' % PORT
@@ -20,8 +21,19 @@ def wait(lim=LIM):
     return s, time.time() - t
 
 
+def truth(s):
+    """這一隊真正的勝率：另外一批亂數，不受「挑分數最高的」影響。"""
+    t = s['team']; r = R.run([(tuple(know.enc((c, i)) for c, i in t['team']), t['sid'], 0, s['stage'], s['foe'])], 640, seed0=3000 + random.randrange(1000), tag='sp')[0]; return r['win'] / r['n']
+
+
+def calib(L):
+    n = len(L); a, b = sum(x['p'] for x in L) / n, sum(x['q'] for x in L) / n; print('助手報的平均 %.2f%%、另外打的平均 %.2f%%（%d 關）；差最多的：' % (100 * a, 100 * b, n), '、'.join('第%d關 %.0f→%.0f%%' % (x['stage'], 100 * x['p'], 100 * x['q']) for x in sorted(L, key=lambda x: x['q'] - x['p'])[:5]), flush=True)
+
+
 if __name__ == '__main__':
-    sys.path.insert(0, 'engine'); s = call('state'); T = {}; say = lambda *a: print(time.strftime('%H:%M:%S'), *a, flush=True); names = call('boot'); nm = lambda c: names['cards'][c]['t']
+    sys.path.insert(0, 'engine'); REAL = 'real' in sys.argv; Q = []
+    if REAL: import rogsim as R, know
+    s = call('state'); T = {}; say = lambda *a: print(time.strftime('%H:%M:%S'), *a, flush=True); names = call('boot'); nm = lambda c: names['cards'][c]['t']
     if s['job'] and s['job']['state'] == 'run': call('do', dict(act='stop')); wait()
     if 'keep' not in sys.argv: s = call('do', dict(act='new'))
     while s['stage'] <= END:
@@ -35,8 +47,13 @@ if __name__ == '__main__':
         elif ph == 'fight':
             v = s.get('adv')
             if v and v['do'] == 'refresh' and s['left']['refresh']: say('  建議刷新（這隊 %.0f%%）' % (100 * s['team']['p'])); s = call('do', dict(act='refresh')); continue
-            s = call('do', dict(act='win' if random.random() < s['team']['p'] else 'lose'))
+            q = truth(s) if REAL else s['team']['p']; w = random.random() < q
+            if REAL:
+                Q.append(dict(t=time.strftime('%H:%M:%S'), stage=s['stage'], lid=s['foe'], p=s['team']['p'], q=round(q, 4), win=w, left=s['left'], team=s['team']['team'], sid=s['team']['sid'])); open(R.WORK / 'selfplay.jsonl', 'a', encoding='utf-8').write(json.dumps(Q[-1], ensure_ascii=False) + '\n')
+                if s['stage'] % 20 == 0: calib(Q)
+            s = call('do', dict(act='win' if w else 'lose'))
         elif ph == 'lost':                                      # 輸了只能重置，刷新救不了
             if not s['left']['reset']: say('重置用完了，停在第 %d 關' % s['stage']); break
             say('  輸了（這隊 %.0f%%），按重置' % (100 * s['team']['p'])); s = call('do', dict(act='reset'))
+    if Q: calib(Q)
     say('到第 %d 關；剩重置 %d、刷新 %d；各種計算平均秒數 %s' % (s['stage'], s['left']['reset'], s['left']['refresh'], {k: round(sum(v) / len(v)) for k, v in T.items()}))
