@@ -1,6 +1,8 @@
 """把闖天關各敵陣的現用隊整理成網站用的 site/data/smash-matchup.json。
 
-隊伍與勝率：evidence/smash-retest-20261226/site-teams.json（12/26 持卡重算）；每組敵陣只放一隊。
+第 40～149 關：evidence/smash-retest-20261226/site-teams.json（12/26 持卡重算）。
+第 150～499 關：evidence/smash-invest-20261228/high-floors.json（多了 308～317，隊伍另外重選）。
+每組敵陣每段只放一隊；沒測的關數填 null。
 """
 import json
 from pathlib import Path
@@ -19,6 +21,16 @@ for t in SRC['teams']:
     out.append({'id': gid, 'name': foe['name'], 'from': min(s['start'] for s in secs), 'to': max(s['end'] for s in secs),
                 'enemy': foe['cards'], 'enemy_strategy': foe['strategy'],
                 'main': {'team': t['team'], 'strategy': SID[t['sid']], 'gate': t['gate'], 'rates': t['rates']}})
-d = {'date': SRC['roster'], 'samples': SRC['samples'], 'floors': SRC['floors'], 'groups': out}
+HI = J('evidence/smash-invest-20261228/high-floors.json')
+FL = [f for f in SRC['floors'] if f < 150] + HI['floors']
+for x in out:                                  # 舊隊只到第 149 關；第 150 關的數字移到新的一段
+    r = dict(zip(SRC['floors'], x['main']['rates'])); x['main']['rates'] = [r.get(f) if f < 150 else None for f in FL]
+sec = next(s for s in lv['sections'] if s['start'] == 150)
+for t in HI['teams']:
+    foe = next(l for l in sec['lineups'] if l['id'] == t['id'])
+    out.append({'id': t['id'], 'name': foe['name'], 'from': 150, 'to': sec['end'], 'enemy': foe['cards'], 'enemy_strategy': foe['strategy'],
+                'main': {'team': t['team'], 'strategy': SID[t['sid']], 'gate': t['gate'],
+                         'rates': [None if f < 150 else t['rates'][HI['floors'].index(f)] for f in FL]}})
+d = {'date': SRC['roster'], 'samples': SRC['samples'], 'floors': FL, 'groups': out}
 (R / 'site/data/smash-matchup.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
 print(len(out), '組')

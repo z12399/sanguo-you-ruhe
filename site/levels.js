@@ -184,7 +184,7 @@ async function showSm() {
         <select id="sm-pick">${m.groups.map((x, i) => `<option value="${i}">${esc(x.name)} ｜ ${esc(x.enemy.slice(0, 4).map((c) => c.name).join("・"))}（${x.from}～${x.to} 關）</option>`).join("")}</select>
       </label>
       <div id="sm-team" aria-live="polite"></div>
-      <p class="note">勝率是離線模擬。12/27 照這些隊實打第 82～160 關（第 150 關起部分換成臨時改良的隊），85 場 78 勝 7 敗，模擬預期輸 8.8 場，大致相符；用 ${esc(m.date)} 的持卡，每格 ${m.samples} 場（誤差最多約 ±4.4），敵方隱藏卡與銘文會變動。綠色 95% 以上、黃色 80～95%、紅色不到 80%。</p>
+      <p class="note">勝率是離線模擬。同一個主將在第 149 關以前和第 150 關以後是兩段，各有各的隊；第 150 關起多了 10 組新敵陣，這一段只用模擬選隊，多數還沒實打。12/27 實打第 82～160 關 78 勝 7 敗，當時的隊模擬預期輸 8.8 場，大致相符；用 ${esc(m.date)} 的持卡，每格 ${m.samples} 場（誤差最多約 ±4.4），敵方隱藏卡與銘文會變動。綠色 95% 以上、黃色 80～95%、紅色不到 80%。</p>
     </section>
     <h3 class="sec">全部敵陣總覽 <small>（橫向是關數，格內是模擬勝率 %；點一列看陣容）</small></h3>
     <div class="scroll-x"><table class="lv heat"><thead><tr><th>主將</th><th>兵法<br><small>首放回合</small></th>${floors.map((f) => `<th>${f}<br><small>Lv${foeLv(f)}</small></th>`).join("")}</tr></thead>
