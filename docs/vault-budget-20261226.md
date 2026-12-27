@@ -2,7 +2,7 @@
 
 [內圈預算試算](https://z12399.github.io/sanguo-you-ruhe/vault.html) · [十二格逐盤紀錄](phantom-vault-client-20261219.md) · [規則與進庫過程](phantom-vault-super-pack-20261205.md) · [12/25 持有](owned-now.md)
 
-> 12/26 晚上使用者帶走這盤的南華魂後，又進了新的一盤。新盤與各格出過什麼，見[逐盤紀錄](phantom-vault-client-20261219.md)；下面是早上那盤的分析。
+> 12/26 晚上使用者帶走這盤的南華魂後，又進了新的一盤；12/27 晚上再換一盤，帶走法正魂 ×6。各盤與各格出過什麼，見[逐盤紀錄](phantom-vault-client-20261219.md)；下面是早上那盤的分析。
 
 ## 12/26 早上的盤
 
