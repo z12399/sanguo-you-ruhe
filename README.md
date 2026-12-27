@@ -13,7 +13,7 @@
 | 主線 | [還能打的關](https://z12399.github.io/sanguo-you-ruhe/tower.html) | 510 星（12/23） | [主線紀錄](docs/story-main-20261214.md) |
 | 通天塔 | [第 84 關](https://z12399.github.io/sanguo-you-ruhe/tower.html#tower) | 83／92，第 84 關還沒有可用的隊 | [第 84 關](docs/tower-84-20261214.md)、[掃塔活動值不值得](docs/tower-event-20261226.md) |
 | 亂世爭鋒 | [三條路線](https://z12399.github.io/sanguo-you-ruhe/levels.html#zhengfeng) | 進度看網站 | [路線計畫](docs/zhengfeng-plan.md)、[精力分配試算](docs/zhengfeng-budget-20261226.md) |
-| 闖天關 | [各層敵陣](https://z12399.github.io/sanguo-you-ruhe/levels.html#smash) | 第 40～149 關敵陣對照 | [301 首兩格與 57 組對照](docs/smash-pairs-20261227.md)、[12/27 兩個新候選與跨模式核對](docs/cross-mode-20261227.md)、[12/26 持卡複核與高關備案](docs/smash-review-20261226.md)、[對照表說明](docs/smash-matchup-20261223.md) |
+| 闖天關 | [各層敵陣](https://z12399.github.io/sanguo-you-ruhe/levels.html#smash) | 第 40～149 關敵陣對照 | [修葺與董襲的保牆時機](docs/smash-repair-20261227.md)、[301 首兩格與 57 組對照](docs/smash-pairs-20261227.md)、[12/27 兩個新候選與跨模式核對](docs/cross-mode-20261227.md)、[12/26 持卡複核與高關備案](docs/smash-review-20261226.md)、[對照表說明](docs/smash-matchup-20261223.md) |
 | 幻境寶庫 | [內圈試算](https://z12399.github.io/sanguo-you-ruhe/vault.html) | 12/26 晚上新盤，各格出過什麼 | [格位與預算](docs/vault-budget-20261226.md) |
 | 探地牢 | [打法](https://z12399.github.io/sanguo-you-ruhe/dungeon.html) | 12/16 舊輪 50 關，12/26 新輪已過 257 關（22:53 截點） | [換裝測驗 21 題短卷與正式卷](docs/dungeon-transfer-20261227.md)、[雙敵選卡與情報測驗](docs/dungeon-draft-20261227.md)、[四關連戰與 24 題模型測驗](docs/dungeon-quiz-20261226.md)、[實戰紀錄](docs/dungeon-live-20261212.md) |
 | 圖鑑 | [卡片、銘文、符文、兵法](https://z12399.github.io/sanguo-you-ruhe/catalog.html) | 12/25 版遊戲資料 | [來源與更新方法](docs/catalog-site.md) |
