@@ -22,6 +22,7 @@
 
 - **[目前持有](docs/owned-now.md)：卡的等級星級銘文、兵法、備用銘文、道具（12/25）。查等級先看這頁**
 - [命運!會跳出哪些牌](docs/fate-cards.md)、[兌換商店與節日活動（12/27 更新）](docs/exchange-shop.md)
+- [七階銘文值多少、怎麼拿，法正 5★ 週日隊（12/28）](docs/rare7-value-20261228.md)
 - [寶庫舊盤比較，法正與程昱（12/25）](docs/chengyu-fazheng-vault-20261225.md)
 - [遊戲規則與待確認事項](docs/rules.md)、[資料來源](docs/sources.md)
 - [協作規則](AGENTS.md)：開工前先看
