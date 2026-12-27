@@ -408,11 +408,12 @@ def main(limit, secs):
             else: Y = [x]
             X = [y for (gg, *_), y in V if gg > -.15 and not any(y is q for q in Y)]; idle()
         return got
-    if any('#' in o for o in target.OPS) and not old.get('sharp'):      # 第 200 關後多了 20 種「#」：先把每張主力卡都試一輪，再做一般搜尋
+    lv = 2 if any('*' in o for o in target.OPS) else 1 if any('#' in o for o in target.OPS) else 0; new_ops = [o for o in target.OPS if '*#'[lv < 2] in o]
+    if lv > (old.get('sharp') or 0):                         # 第 200 關後多了 20 種「#」、第 300 關後 11 種「*」：先把每張主力卡都試一輪，再做一般搜尋
         for _ in range(3):
-            idle(); K = singles(s, lw, 40, [o for o in target.OPS if '#' in o], 24); say('新銘文：' + '、'.join('%s[%s] %.2f' % (n, op, g) for g, n, op in K[:20]))
+            idle(); K = singles(s, lw, 40, new_ops, 24); say('新銘文：' + '、'.join('%s[%s] %.2f' % (n, op, g) for g, n, op in K[:20]))
             if not judge([(0, *next(x for x in s.p[l] if n in x[1])[1:], {n: op}, l) for g, n, op in K[:12] for l in [max((l for l in s.wt if any(n in x[1] for x in s.p.get(l, []))), key=lambda l: s.wt[l] * draft.use(s.p[l][0][0]), default=None)] if l]): break
-        N = s.need(); s.sharp = 1; s.save(N); s.save(keep=s.keeps()); say('還缺 %d 樣，最值錢：' % len(N) + '、'.join('%s %.2f' % ('＋' + x[1] if x[0] == '卡' else '%s[%s]' % (x[2], x[1]), x[3]) for x in N[:14]))
+        N = s.need(); s.sharp = lv; s.save(N); s.save(keep=s.keeps()); say('還缺 %d 樣，最值錢：' % len(N) + '、'.join('%s %.2f' % ('＋' + x[1] if x[0] == '卡' else '%s[%s]' % (x[2], x[1]), x[3]) for x in N[:14]))
     while time.time() - t0 < limit:
         idle()
         k = s.found()

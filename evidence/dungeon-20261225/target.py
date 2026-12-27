@@ -6,12 +6,19 @@ import collections, json, random, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import rogsim as R, brain as B, draft, fast, climb, offer
 
-OPS = sorted(set(offer.off_names(250).values()))              # 第 200 關後：五階 68、六階 35、「#」20，共 123 種
+
+def star():
+    """第 300 關後有沒有真的開出過「*」（設定檔第 8 級，11 種）。開過才放進規劃，免得計畫去等拿不到的東西。"""
+    try: return any(o.endswith('*') for e in json.load(open(R.WORK / 'run.json', encoding='utf-8'))['log'] if 'ins' in e for o in e.get('opts', []))      # 卡名也有星號（魔*孟获），所以只看銘文的候選、而且要在字尾
+    except Exception: return False
+
+
+OPS = sorted(set(offer.off_names(302 if star() else 250).values()))      # 第 200 關後：五階 68、六階 35、「#」20，共 123 種；看到「*」以後 134 種
 
 
 def liked():
     """各銘文先試的權重：insgain.py 量過有幫助的多試一點。"""
-    w = {o: 3. if '#' in o else 1. for o in OPS}               # 「#」級第 200 關後才拿得到，還沒量過，先多試
+    w = {o: 3. if o[-1] in '#*' else 1. for o in OPS}               # 「#」級第 200 關後才拿得到，還沒量過，先多試
     try:
         for n, o, g in json.load(open(R.WORK / 'insgain.json', encoding='utf-8')):
             if o in w: w[o] += min(4, 3 * max(0, g))
