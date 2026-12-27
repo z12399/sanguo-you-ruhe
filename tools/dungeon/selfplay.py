@@ -1,4 +1,4 @@
-"""自動測試：照遊戲規則隨機出題，透過網頁同一套介面從開局走到第 N 關（全部照助手的建議做，勝敗用手機真的打一場決定）。
+"""自動測試：照遊戲規則隨機出題，透過網頁同一套介面從開局走到第 N 關（全部照助手的建議做，勝敗照手機算出來的勝率抽）。
 用法：python selfplay.py <埠> <走到第幾關> [每次計算最多等幾秒]。只用在測試版的埠（8778），會清掉那邊的進度。"""
 import json, random, sys, time, urllib.request
 PORT, END = int(sys.argv[1]), int(sys.argv[2]); LIM = float(sys.argv[3]) if len(sys.argv) > 3 else 60; assert PORT != 8777
