@@ -79,7 +79,7 @@ NICE = 'nice -n %s ' % os.environ['SG_NICE'] if os.environ.get('SG_NICE') else '
 
 
 def my_level(stage): return min(LVCAP, 50 + (stage - 1) // 5)
-def my_wall(stage): return wall_index(my_level(stage))
+def my_wall(stage): return _EXPROW[min(my_level(stage), max(_EXPROW))][1]      # 我方城牆查表，表只到 Lv89；第 201 關起 Lv90 畫面仍是 87,000，不是 90,000（2026-12-27 對過第 260、304、306 關的畫面）
 def cap(stage): return _EXPROW[min(my_level(stage), max(_EXPROW))][0]
 
 
