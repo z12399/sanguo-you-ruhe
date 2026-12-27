@@ -185,13 +185,14 @@ function chart(R) {
 function plan() {
   const R = S.route, box = h('section', { cls: 'box' }, h('h2', {}, '後續規劃'));
   if (!R) return box.append(h('p', { cls: 'small muted' }, '選完開局 8 張以後，這裡會列出後面每一段會遇到誰、現在打不打得過、還缺什麼。')), box;
-  const left = S.left.reset + S.left.refresh, A = R.sections[0], N = R.sections[1], rg = q => `第 ${q.a}～${q.b > 9999 ? '' : q.b} 關`, li2 = q => h('li', { cls: 'row', style: 'justify-content:space-between' }, h('b', {}, nm(q.name)), h('span', { cls: 'num' }, q.at.map(a => `第 ${a[0]} 關 ${pct(a[1])}`).join('　')));
+  const left = S.left.reset + S.left.refresh, A = R.sections[0], N = R.sections[1], rg = q => q.a === q.b ? `第 ${q.a} 關` : `第 ${q.a}${q.b > 9999 ? ' 關起' : `～${q.b} 關`}`, li2 = q => h('li', { cls: 'row', style: 'justify-content:space-between' }, h('b', {}, nm(q.name)), h('span', { cls: 'num' }, q.at.map(a => `第 ${a[0]} 關 ${pct(a[1])}`).join('　')));
   if (S.stage > 60) box.append(h('p', {}, R.end ? h('span', {}, '就算之後都沒變強，也能撐到', h('b', {}, `第 ${R.end} 關左右`), `才把剩下的 ${left} 次重置和刷新用完。`) : R.curve.length ? h('span', {}, '到', h('b', {}, `第 ${R.upto} 關`), `預計用掉 `, h('b', { cls: 'num' }, R.spent.toFixed(1)), ` 次，還剩 ${left} 次，夠用。`) : ''));
-  for (const [q, t] of [[A, '這一段'], [N, '下一段']]) if (q) {
-    const [c, i] = q.more; box.append(h('h3', { cls: 'sub' }, `${t}：${rg(q)}，會遇到 ${q.n} 組敵陣`), h('p', { cls: 'small' }, !q.known ? '手機正在背景算。' : [q.known < q.n ? `已經算了 ${q.known} 組，` : '', `現在的牌平均 `, h('b', {}, pct(q.avg)), q.rows[0].p < .97 ? '，最難的是：' : '，每一組都很穩。', q === N && (c || i) ? h('span', { cls: 'muted' }, `（打到那裡之前還會再拿 ${c} 張卡、${i} 個銘文）`) : '']));
-    if (q.known && q.rows[0].p < .97) box.append(h('ul', { cls: 'lst' }, q.rows.filter(r => r.p < .97).slice(0, q === A ? 5 : 4).map(li2)));
+  const far = R.sections[2], see = far && R.curve.length && R.curve[R.curve.length - 1][0] >= far.a ? far : null;
+  for (const [q, t] of [[A, '這一段'], [N, '下一段'], [see, '再下一段']]) if (q) {
+    const [c, i] = q.more; box.append(h('h3', { cls: 'sub' }, `${t}：${rg(q)}，會遇到 ${q.n} 組敵陣`), h('p', { cls: 'small' }, !q.known ? '手機正在背景算。' : [q.known < q.n ? `已經算了 ${q.known} 組，` : '', `現在的牌平均 `, h('b', {}, pct(q.avg)), q.rows[0].p < .97 ? '，最難的是：' : '，每一組都很穩。', q !== A && (c || i) ? h('span', { cls: 'muted' }, `（打到那裡之前還會再拿 ${[c && c + ' 張卡', i && i + ' 個銘文'].filter(Boolean).join('、')}）`) : '']));
+    if (q.known && q.rows[0].p < .97) box.append(h('ul', { cls: 'lst' }, q.rows.filter(r => r.p < .97).slice(0, q === A ? 5 : q === N ? 4 : 3).map(li2)));
   }
-  box.append(h('h3', { cls: 'sub' }, '用現在的牌，往後每一關的勝率'), chart(R));
+  box.append(h('h3', { cls: 'sub' }, '用現在的牌，往後每一關的勝率'), h('p', { cls: 'small muted' }, '只算手上現有的牌。之後還會再拿卡和銘文，實際會比這條線好；看哪一段先掉下來，就知道該先補什麼。'), chart(R));
   const cw = {}, iw = {}; for (const k in R.wish || {}) { const [l] = k.split(','), v = R.wish[k]; for (const [c, q] of v.cards) if (!S.owned.some(o => o[0] === c)) (cw[c] ||= []).push([l, v.p, q]); for (const [c, i, q] of v.ins) if (S.owned.some(o => o[0] === c && o[1] !== i)) (iw[c + '|' + i] ||= []).push([l, v.p, q]); }
   const sum = a => a.reduce((s, x) => s + x[2] - x[1], 0), li = (o, name) => Object.keys(o).sort((a, b) => sum(o[b]) - sum(o[a])).slice(0, 5).map(k => h('li', {}, h('b', {}, name(k)), h('small', { cls: 'muted' }, '　' + o[k].slice(0, 3).map(x => `${nm(D.foes[x[0]].name)} ${pct(x[1])}→${pct(x[2])}`).join('、'))));
   if (Object.keys(cw).length) box.append(h('h3', { cls: 'sub' }, '現在最缺的卡'), h('ul', { cls: 'lst' }, li(cw, nm)));
