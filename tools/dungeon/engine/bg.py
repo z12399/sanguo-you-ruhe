@@ -1,0 +1,56 @@
+"""背景規劃：你在手打的時候，手機先把後面會遇到的敵陣算好（隊庫），順便找「拿到哪張卡、哪個銘文幫最多」。前景一開始計算就讓路。"""
+import collections, itertools, threading, time
+import rogsim as R, brain as B, job, know, picks, names as N
+from know import use
+
+
+def ahead(stage): return 20 if stage <= 10 else 30 if stage <= 30 else 45 if stage <= 60 else 60      # 往後看幾關：一開始牌會一直變，看太遠沒意義
+
+
+class Bg:
+
+    def __init__(s, K, get): s.K, s.get, s.sig, s.doing, s.on, s.tried, s.t = K, get, None, '', True, {}, None
+
+    def start(s): s.t = threading.Thread(target=s.loop, daemon=True); s.t.start(); return s
+
+    def loop(s):
+        job.TL.bg = True
+        while True:
+            try:
+                x = s.get()                                  # (own, stage) 或 None
+                if not x or not s.on: s.doing = ''; time.sleep(1); continue
+                s.once(*x)
+            except SystemExit as e: s.doing = '手機沒有回應，10 秒後再試'; time.sleep(10)
+            except Exception as e:
+                import traceback; (R.WORK / 'bg-error.txt').write_text(traceback.format_exc(), encoding='utf-8'); s.doing = '背景計算出錯：%s' % repr(e)[:80]; time.sleep(5)
+
+    def once(s, own, stage):
+        K = s.K; pts = know.points(stage, ahead(stage), half=30); sig = (stage, tuple(sorted(own.items()))); changed = sig != s.sig
+        if changed:
+            s.doing = '把剛拿到的卡和銘文套進隊庫'
+            if s.sig and dict(s.sig[1]) != own: [K.eff.__setitem__(p, K.eff[p] * .6) for p in pts]
+            K.sync(own, pts, 'bs'); new = [c for c in own if not s.sig or c not in dict(s.sig[1])]; s.sig = sig
+            if s.get() != (own, stage): return
+            K.lend(own, pts, 'bs')
+            if new and s.sig and len(new) <= 2: K.insert(own, [p for p in pts if K.best(p, own)[0] < .985], new, 'bs')
+            K.save()
+        b = K.base(pts, own); W = sorted(((w * max(0, use(b[p][0]) - .01) / (1 + K.eff[p] / 10) ** 1.3, p) for p, w in pts.items() if b[p][0] < .985), reverse=True)[:3]
+        if not W: s.doing = '後面 %d 關都已經算好' % ahead(stage); s.wish(own, pts, b); time.sleep(3); return
+        s.doing = '先算後面會遇到的隊：' + '、'.join('%s（第 %d 關左右）' % (N.foe(p[0]), p[1]) for _, p in W); C, S = K.usage(own, pts)
+        with job.pool(3) as ex: list(ex.map(lambda a: K.grow(own, a[1][1], 5, C, S, tag='bg%d' % a[0]), enumerate(W)))
+        K.lend(own, [p for _, p in W], 'bs'); K.save(); s.n = getattr(s, 'n', 0) + 1
+        if s.n % 4 == 0: s.wish(own, pts, K.base(pts, own))
+
+    def wish(s, own, pts, b):
+        """最弱的兩組敵陣：還沒有的卡、會出現的銘文，各放進現在最好的隊試一遍。結果記在 K.wish，後續規劃畫面用。"""
+        K = s.K; stage = s.sig[0]; T0 = 50 + sum(1 for v in own.values() if v); W = sorted((p for p in pts if b[p][0] < .95 and b[p][1] and s.tried.get((p, s.sig[1]), 0) < 1), key=lambda p: -pts[p] * use(b[p][0]))[:2]
+        for p in W:
+            s.tried[(p, s.sig[1])] = 1; s.doing = '找%s缺什麼卡、什麼銘文' % N.foe(p[0]); t, sid = b[p][1], b[p][2]; pool = R.POOL[0 if p[1] < 20 else 1 if p[1] < 50 else 2 if p[1] < 100 else 3]; new = [R.NAME[i] for i in pool if R.NAME[i] not in own]
+            if s.get() is None or s.get()[0] != own: return
+            K.insert(own, [p], new, 'bw', rough=5, teams=1); g = {}
+            for c in new: q = K.best(p, own, new=(c,))[0]; g[c] = q
+            import offer
+            X = [(p, tuple((a, i if a == c else x) for a, x in t), sid) for c, y in t for i in offer.off_names(min(max(2, stage), 400)).values() if i != y and R.IID[i] not in B.C[R.CID[c]]]; X = [x for x in X if sum(map(know.cost, x[1])) <= R.cap(p[1])]
+            z = K.rate(X, 16, 81, 'bw', keep=False); o = sorted(range(len(X)), key=lambda k: -(z[k][0] + .02 * z[k][1]))[:12]; z = K.rate([X[k] for k in o], 200, 82, 'bw', keep=False); h = {}
+            for k, (a, _) in zip(o, z): d = next((c, i) for (c, i), (_, y) in zip(X[k][1], t) if i != y); h[d] = max(h.get(d, 0), a)
+            K.wish['%d,%d' % p] = dict(p=round(b[p][0], 3), cards=[[c, round(q, 3)] for c, q in sorted(g.items(), key=lambda x: -x[1])[:5] if q > b[p][0] + .02], ins=[[c, i, round(q, 3)] for (c, i), q in sorted(h.items(), key=lambda x: -x[1])[:5] if q > b[p][0] + .02]); K.dirty = True

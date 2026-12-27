@@ -1,0 +1,247 @@
+'use strict';
+/* 探地牢助手的畫面。卡和銘文在程式裡用設定檔的簡體名當鍵，顯示一律繁體（D.cards[鍵].t）。所有文字都用 textContent 放進頁面。 */
+let D = null, S = null, sigMain = '', sigSide = '', sigTop = '', polling = 0;
+const U = { key: '', sel: [], q: '', chip: '', other: false, oi: '', oc: '', slots: null, practice: localStorage.practice === '1', editor: false, table: false };
+const $ = (s, r = document) => r.querySelector(s);
+
+function h(tag, a, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in a || {}) {
+    if (k === 'on') for (const n in a.on) e.addEventListener(n, a.on[n]);
+    else if (k === 'cls') e.className = a.cls; else if (k === 'style') e.style.cssText = a.style;
+    else if (a[k] === true) e.setAttribute(k, ''); else if (a[k] !== false && a[k] != null) e.setAttribute(k, a[k]);
+  }
+  for (const k of kids.flat(3)) if (k != null && k !== false) e.append(k);
+  return e;
+}
+const btn = (t, fn, cls = '', a = {}) => h('button', { type: 'button', cls: 'btn ' + cls, on: { click: fn }, ...a }, t);
+const nm = c => D.cards[c]?.t || c, im = i => i ? (D.ins[i]?.t || i) : '';
+const pct = (p, d = 0) => (100 * p).toFixed(p > .995 && p < 1 ? 1 : d) + '%';
+const clsP = p => p >= .9 ? 'hi' : p >= .6 ? 'mid' : 'lo';
+
+let tt = 0;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.className = 'on'; clearTimeout(tt); tt = setTimeout(() => t.className = '', 4200); }
+async function get(p) { const r = await fetch(p); if (!r.ok) throw Error((await r.json()).error); return r.json(); }
+async function act(o, quiet) {
+  try {
+    const r = await fetch('/api/do', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) }), j = await r.json();
+    if (!r.ok) { if (!quiet) toast(j.error || '沒有成功'); return false; }
+    S = j; render(); return true;
+  } catch (e) { toast('程式沒有回應，請看黑色視窗是不是關掉了'); return false; }
+}
+async function poll() {
+  clearTimeout(polling);
+  try { S = await get('/api/state'); if (S.job?.state === 'error' && S.job.error !== U.err) { U.err = S.job.error; toast(S.job.error); } render(); $('#top').classList.remove('off'); }
+  catch (e) { $('#main').querySelector('.lost') || $('#main').prepend(h('p', { cls: 'note lost' }, '連不上程式。請確認黑色視窗還開著，或重新雙擊「探地牢助手.bat」。')); sigMain = ''; }
+  polling = setTimeout(poll, S?.job ? 900 : 2500);
+}
+
+/* ------------------------------------------------ 上方 */
+function top_() {
+  const p = S.phone, w = $('#top');
+  w.replaceChildren(...[
+    h('h1', {}, '探地牢助手'),
+    S.phase === 'open20' ? h('span', { cls: 'stage' }, '開局選牌') : h('span', { cls: 'stage' }, `第 ${S.stage} 關`),
+    h('span', { cls: 'fact' }, '重置剩 ', h('b', {}, S.left.reset), '　刷新剩 ', h('b', {}, S.left.refresh)),
+    S.phase !== 'open20' && h('span', { cls: 'fact muted small' }, `我方 ${S.me} 級／敵方 ${S.foelv} 級／統率 ${S.cap}`),
+    h('span', { cls: 'small ' + (p.ok === false ? 'bad' : 'muted') }, p.ok === false ? p.why : p.level == null ? '手機連線中…' : `手機 ${p.level}%${p.plug ? '（充電中）' : '（沒插電）'}${p.why ? '　' + p.why : ''}`),
+    h('span', { cls: 'right' }, btn('上一步', () => act({ act: 'undo' }), 's', { disabled: !S.undo || !!S.job }), btn('改持牌／關數', () => { U.editor = !U.editor; render(true); }, 's'),
+      btn(U.practice ? '練習出題：開' : '練習出題：關', () => { U.practice = !U.practice; localStorage.practice = U.practice ? '1' : '0'; render(true); }, 's', { title: '照遊戲的規則隨機出題，先熟悉操作用' }),
+      btn('新的一輪', () => { if (confirm('要清空這一輪、從開局 20 張重新開始嗎？舊的會另外留一份檔案。')) act({ act: 'new' }); }, 's'))].filter(Boolean));
+}
+
+/* ------------------------------------------------ 點選清單 */
+const INI = {};
+function match(n, q, D1) {
+  if (!q) return true;
+  const x = D1[n], py = x.py, a = (INI[n] ||= py.split(' ').map(s => s[0]).join('')); q = q.toLowerCase().replace(/\s/g, '');
+  return x.t.includes(q) || n.includes(q) || py.replace(/ /g, '').startsWith(q) || a.startsWith(q);
+}
+function picker(title, tip, list, dict, max, go) {
+  const isC = dict === D.cards, box = h('section', { cls: 'box' }), inp = h('input', { type: 'search', id: 'q', placeholder: isC ? '打卡名或拼音開頭，例：甘寧、gn，按 Enter 選第一個' : '打銘文名或拼音開頭，例：鬥魂、dh，按 Enter 選第一個', autocomplete: 'off' }), chips = h('div', { cls: 'row' }), pk = h('div', { cls: 'picked' }), body = h('div');
+  const cs = isC ? ['魏', '蜀', '吳', '群'] : [...new Set(list.map(i => dict[i].tier))].sort().map(t => t + ' 階');
+  const okc = n => !U.chip || (isC ? dict[n].c === U.chip : dict[n].tier + ' 階' === U.chip);
+  const put = n => { U.sel = U.sel.includes(n) ? U.sel.filter(x => x !== n) : U.sel.length < max ? [...U.sel, n] : (toast(`最多 ${max} 個，先按掉一個`), U.sel); inp.value = U.q = ''; paint(); act({ act: 'opts', opts: U.sel }, true); inp.focus({ preventScroll: true }); };
+  function paint() {
+    const vis = list.filter(n => okc(n) && match(n, U.q, dict));
+    pk.replaceChildren(h('b', {}, `已點 ${U.sel.length}／${max}`), ...U.sel.map(n => h('button', { type: 'button', title: '按一下取消', on: { click: () => put(n) } }, dict[n].t + ' ×')),
+      btn('清除重點', () => { U.sel = []; paint(); act({ act: 'opts', opts: [] }, true); }, 's', { disabled: !U.sel.length }), btn('開始模擬', () => go(), 'go', { disabled: U.sel.length !== max }));
+    chips.replaceChildren(...cs.map(c => h('button', { type: 'button', cls: 'chip' + (U.chip === c ? ' on' : ''), 'aria-pressed': U.chip === c ? 'true' : 'false', on: { click: () => { U.chip = U.chip === c ? '' : c; paint(); } } }, c)));
+    const g = {}; for (const n of vis) (g[isC ? dict[n].c || '其他' : dict[n].tier + ' 階'] ||= []).push(n);
+    body.replaceChildren(...Object.keys(g).sort((a, b) => isC ? '魏蜀吳群其他'.indexOf(a) - '魏蜀吳群其他'.indexOf(b) : a < b ? -1 : 1).map(k => h('div', {}, h('div', { cls: 'grp' }, k), h('div', { cls: 'grid' }, g[k].sort((a, b) => isC ? 'SABCD'.indexOf(dict[a].r) - 'SABCD'.indexOf(dict[b].r) || (dict[a].py < dict[b].py ? -1 : 1) : 0).map(n =>
+      h('button', { type: 'button', cls: 'it' + (U.sel.includes(n) ? ' on' : ''), 'aria-pressed': U.sel.includes(n) ? 'true' : 'false', title: isC ? dict[n].sk.map(s => `${s[0]}（${s[1]}）${s[2]}`).join('\n') : dict[n].tt, on: { click: () => put(n) } }, dict[n].t, h('small', {}, isC ? `${dict[n].r} 級・統率 ${dict[n].cost}` : dict[n].tt.replace(/^\[ (.+?) \]/, '$1・').slice(0, 16))))))));
+    if (!vis.length) body.replaceChildren(h('p', { cls: 'muted' }, U.q ? `找不到「${U.q}」` : '沒有可以點的'));
+  }
+  inp.value = U.q; inp.addEventListener('input', () => { U.q = inp.value.trim(); paint(); });
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); if (U.q) { const n = list.find(n => okc(n) && match(n, U.q, dict) && !U.sel.includes(n)); n ? put(n) : toast('找不到'); } else if (U.sel.length === max) go(); }
+    else if (e.key === 'Backspace' && !inp.value && U.sel.length) put(U.sel[U.sel.length - 1]);
+  });
+  box.append(h('h2', {}, title), h('p', { cls: 'muted small' }, tip), pk, h('div', { cls: 'find' }, inp, chips), U.practice ? btn('隨機出題（練習）', async () => { const r = await get('/api/practice'); U.sel = r.opts; paint(); act({ act: 'opts', opts: U.sel }, true); }, 's') : '', body); paint(); return box;
+}
+
+/* ------------------------------------------------ 計算中 */
+function working(j) {
+  const m = Math.floor(j.left / 60), s = j.left % 60;
+  return h('section', { cls: 'box', id: 'job' }, h('h2', {}, j.title), h('p', { cls: 'small muted' }, '手機正在模擬'), h('div', { cls: 'row', style: 'margin-top:10px' }, h('span', { cls: 'pct num' }, j.pct + '%'), h('span', {}, `第 ${j.step}／${j.steps} 步：${j.name}`)),
+    h('div', { cls: 'bar', role: 'progressbar', 'aria-valuenow': j.pct, 'aria-valuemin': 0, 'aria-valuemax': 100 }, h('i', { style: `width:${j.pct}%` })),
+    h('p', { cls: 'small muted num' }, `大約還要 ${m ? m + ' 分 ' : ''}${s} 秒　已經打了 ${(j.fights / 10000).toFixed(1)} 萬場`), S.phone.ok === false && h('p', { cls: 'note' }, S.phone.why + '，計算會停在這裡，接回去就會繼續。'), j.best && h('p', { style: 'margin-top:8px' }, j.best),
+    h('div', { cls: 'row end' }, btn(j.stopping ? '收尾中…' : '不等了，用目前最好的', () => act({ act: 'stop' }), '', { disabled: j.stopping })));
+}
+
+/* ------------------------------------------------ 結果 */
+const foeUp = u => u?.length ? u.map(x => `${nm(D.foes[x[0]].name)} ${pct(x[2])}→${pct(x[3])}`).join('、') : '—';
+function resIns(r) {
+  const b = r.rows[0], mx = Math.max(.01, ...r.rows.map(x => x.gain)), box = h('section', { cls: 'box' }, h('h2', {}, `第 ${S.stage} 關前：選這個銘文`));
+  if (!b.to) box.append(h('p', { cls: 'ans' }, '這五個都沒有卡可以裝')); else box.append(h('p', { cls: 'ans' }, '選 ', h('em', {}, im(b.ins)), '，裝在 ', h('em', {}, nm(b.to)), b.old ? h('span', { cls: 'small muted' }, `（會蓋掉${im(b.old)}）`) : ''), h('p', {}, b.why), h('p', { cls: 'eff' }, `${im(b.ins)}：${D.ins[b.ins].tt}`));
+  box.append(h('div', { cls: 'scroll' }, h('table', {}, h('tr', {}, ['銘文', '裝在', '少用幾次', '幫最多的敵陣'].map(t => h('th', {}, t))), r.rows.map((x, k) => h('tr', { cls: k ? '' : 'best' }, h('td', { title: D.ins[x.ins].tt }, im(x.ins)), h('td', {}, x.to ? nm(x.to) : '不能裝', x.old ? h('small', { cls: 'muted' }, `（蓋掉${im(x.old)}）`) : ''), h('td', { cls: 'num' }, h('span', { cls: 'meter', style: `width:${Math.max(0, 60 * x.gain / mx)}px` }), x.gain.toFixed(2)), h('td', { cls: 'small' }, foeUp(x.up)))))),
+    foot(r), h('div', { cls: 'row end' }, b.to && btn('照這個做了', () => act({ act: 'takeins', ins: b.ins, to: b.to }), 'go big'), btn('我選了別的', () => { U.other = !U.other; U.oi = ''; U.oc = ''; render(true); }), again()));
+  if (U.other) {
+    const ok = c => !(D.ban[c] || []).includes(U.oi), have = S.owned;
+    box.append(h('div', { cls: 'sub' }, '你選了哪個銘文？'), h('div', { cls: 'row' }, r.opts.map(i => h('button', { type: 'button', cls: 'chip' + (U.oi === i ? ' on' : ''), on: { click: () => { U.oi = i; render(true); } } }, im(i)))));
+    if (U.oi) box.append(h('div', { cls: 'sub' }, '裝在哪張卡？'), h('div', { cls: 'grid' }, have.map(([c, i]) => h('button', { type: 'button', cls: 'it' + (U.oc === c ? ' on' : ''), disabled: !ok(c), on: { click: () => { U.oc = c; render(true); } } }, nm(c), h('small', {}, ok(c) ? (i ? '現在 ' + im(i) : '還沒有銘文') : '不能裝這個')))),
+      h('div', { cls: 'row end' }, btn('記下來', () => act({ act: 'takeins', ins: U.oi, to: U.oc }), 'go', { disabled: !U.oc }), btn('沒有裝（放棄）', () => act({ act: 'takeins', ins: U.oi, to: null }))));
+  }
+  return box;
+}
+const again = () => btn('再算一次', () => act({ act: 'calc' }), 's');
+const foot = r => h('p', { cls: 'small muted', style: 'margin-top:8px' }, `算了 ${r.secs} 秒${r.early ? '（提早停）' : ''}；看第 ${r.span[0]}～${r.span[1]} 關，現有的牌平均勝率 ${pct(r.avg, 1)}。「少用幾次」是這段路平均少用掉的重置或刷新次數。`);
+function chooser(opts, n, done) {                             /* 自己點 n 張 */
+  const g = h('div', { cls: 'grid' }), b = h('div', { cls: 'row end' }), p = () => { g.replaceChildren(...opts.map(c => h('button', { type: 'button', cls: 'it' + (U.pick.includes(c) ? ' on' : ''), on: { click: () => { U.pick = U.pick.includes(c) ? U.pick.filter(x => x !== c) : U.pick.length < n ? [...U.pick, c] : U.pick; p(); } } }, nm(c), h('small', {}, `${D.cards[c].r} 級・統率 ${D.cards[c].cost}`)))); b.replaceChildren(btn(`記下來（${U.pick.length}／${n}）`, () => done(U.pick), 'go', { disabled: U.pick.length !== n })); };
+  U.pick ||= []; p(); return h('div', {}, h('div', { cls: 'sub' }, `你拿了哪 ${n} 張？`), g, b);
+}
+function resCards(r) {
+  const n = S.need[1], b = r.rows[0], mx = Math.max(.01, ...r.solo.map(x => x.near + x.late)), box = h('section', { cls: 'box' }, h('h2', {}, `第 ${S.stage} 關前：拿這 ${n} 張`), h('p', { cls: 'ans' }, '拿 ', b.cards.map((c, i) => [i ? '、' : '', h('em', {}, nm(c))])), h('p', {}, b.why));
+  box.append(h('div', { cls: 'sub' }, n > 1 ? '兩張一起比' : '五張比較'), h('table', {}, h('tr', {}, ['', '少用幾次', '眼前', '後段', '幫最多的敵陣'].map(t => h('th', {}, t))), r.rows.map((x, k) => h('tr', { cls: k ? '' : 'best' }, h('td', {}, x.cards.map(nm).join('、')), h('td', { cls: 'num' }, x.gain.toFixed(2)), h('td', { cls: 'num' }, x.near.toFixed(2)), h('td', { cls: 'num' }, x.late.toFixed(2)), h('td', { cls: 'small' }, foeUp(x.up))))), foot(r),
+    h('div', { cls: 'row end' }, btn('照這個拿了', () => act({ act: 'takecards', cards: b.cards }), 'go big'), btn('我拿了別的', () => { U.other = !U.other; U.pick = []; render(true); }), again()));
+  if (U.other) box.append(chooser(r.opts, n, c => act({ act: 'takecards', cards: c }))); return box;
+}
+function resOpen(r) {
+  const b = r.rows[0], box = h('section', { cls: 'box' }, h('h2', {}, '開局拿這 8 張'), h('p', { cls: 'ans' }, b.cards.map((c, i) => [i ? '、' : '', h('em', {}, nm(c))])), h('p', {}, b.why));
+  box.append(h('p', { cls: 'small muted', style: 'margin-top:6px' }, '第 1 關前沒有銘文、也不知道會遇到誰，所以是對前 10 關可能出現的 10 組敵陣全部打過；「之後」是這些卡在第 11 關以後大約能省幾次重置或刷新。'), h('div', { cls: 'sub' }, '前幾名比較'),
+    h('table', {}, h('tr', {}, ['8 張', '前 10 關用掉', '之後省下', '最難的敵陣'].map(t => h('th', {}, t))), r.rows.map((x, k) => h('tr', { cls: k ? '' : 'best' }, h('td', {}, x.cards.map(nm).join('、')), h('td', { cls: 'num' }, x.early.toFixed(2)), h('td', { cls: 'num' }, x.later.toFixed(2)), h('td', { cls: 'small' }, x.foes.slice(0, 3).map(f => nm(D.foes[f[0]].name) + ' ' + pct(f[1])).join('、'))))),
+    h('p', { cls: 'small muted', style: 'margin-top:8px' }, `算了 ${r.secs} 秒${r.early ? '（提早停）' : ''}`), h('div', { cls: 'row end' }, btn('照這個拿了', () => act({ act: 'take8', cards: b.cards }), 'go big'), btn('我拿了別的', () => { U.other = !U.other; U.pick = []; render(true); }), again()));
+  if (U.other) box.append(chooser(r.opts, 8, c => act({ act: 'take8', cards: c }))); return box;
+}
+
+/* ------------------------------------------------ 敵陣 */
+const foeCards = l => D.foes[l].slots.map(s => s.length === 1 ? nm(s[0]) : '隨機');
+function foes() {
+  const same = {}, box = h('section', { cls: 'box' }, h('h2', {}, `第 ${S.stage} 關：對面是誰？`), h('p', { cls: 'muted small' }, '進到關卡畫面，看上面的名字點一下就開始算。同名的看紅字那幾張卡分辨。')), known = {};
+  for (const s of S.route?.sections || []) for (const r of s.rows) known[r.lid] ??= r.at[0][1];
+  for (const l of S.foes) (same[D.foes[l].name] ||= []).push(l);
+  const q = h('input', { type: 'search', id: 'fq', placeholder: '打名字或拼音開頭', autocomplete: 'off', style: 'width:100%;max-width:320px' }), g = h('div', { cls: 'foes', style: 'margin-top:10px' });
+  const pick = l => { if (D.foes[l].slots.some(s => s.length > 1)) { U.slots = { lid: l, v: D.foes[l].slots.map(() => 0) }; render(true); } else act({ act: 'foe', lid: l }); };
+  const paint = () => g.replaceChildren(...S.foes.filter(l => { const n = D.foes[l].name, v = q.value.trim(); return !v || nm(n).includes(v) || (D.cards[n] && match(n, v, D.cards)); }).sort((a, b) => D.cards[D.foes[a].name]?.py < D.cards[D.foes[b].name]?.py ? -1 : 1).map(l => { const n = D.foes[l].name, tw = same[n].filter(x => x !== l), own = foeCards(l); return h('button', { type: 'button', cls: 'foe', on: { click: () => pick(l) } }, known[l] != null && h('span', { cls: 'p' }, `現有的牌約 ${pct(known[l])}`), h('b', {}, nm(n)), h('small', {}, own.map((c, i) => [i ? '、' : '', tw.length && c !== '隨機' && !tw.every(x => foeCards(x).includes(c)) ? h('mark', {}, c) : c]))); }));
+  q.addEventListener('input', paint); q.addEventListener('keydown', e => { if (e.key === 'Enter') g.querySelector('button')?.click(); }); paint();
+  if (U.slots && S.foes.includes(U.slots.lid)) {
+    const l = U.slots.lid; box.append(h('div', { cls: 'note' }, h('b', {}, `${nm(D.foes[l].name)}有 ${D.foes[l].slots.filter(s => s.length > 1).length} 格是隨機的。`), '看得到是誰就選，會算得更準；不選也可以算。', h('div', { cls: 'row', style: 'margin-top:8px' }, D.foes[l].slots.map((s, i) => s.length > 1 && h('label', {}, `第 ${i + 1} 格 `, h('select', { id: 'slot' + i, on: { change: e => U.slots.v[i] = +e.target.value } }, h('option', { value: 0 }, '不知道'), s.map((c, k) => h('option', { value: D.foes[l].ids[i][k] }, nm(c)))))), btn('開始算', () => { const v = U.slots.v; U.slots = null; act({ act: 'foe', lid: l, slots: v }); }, 'go'))));
+  }
+  box.append(h('div', { cls: 'row', style: 'margin-top:10px' }, q, U.practice && btn('隨機出題（練習）', async () => pick((await get('/api/practice')).lid), 's')), g); return box;
+}
+
+/* ------------------------------------------------ 陣容 */
+function team(t) {
+  const d = Object.fromEntries((t.diff || []).map(x => [x[0], x])), g = h('div', { cls: 'team' });
+  for (let i = 0; i < 8; i++) {
+    const c = t.team[i]; if (!c) { g.append(h('div', { cls: 'slot empty' }, h('div', { cls: 'no' }, i + 1), h('span', { cls: 'small muted' }, '不放'))); continue; }
+    const k = d[i + 1] || []; g.append(h('div', { cls: 'slot ' + (S.last ? k[1] : '') }, h('div', { cls: 'no' }, h('span', {}, i + 1), S.last && k[1] !== 'same' ? h('span', { cls: 'tag' }, k[1] === 'new' ? '換上' : `從 ${k[2]} 移來`) : ''), h('b', {}, nm(c[0])), h('span', { cls: 'ins', title: c[1] ? D.ins[c[1]]?.tt : '' }, im(c[1]) || '　')));
+  }
+  return g;
+}
+function fight() {
+  const r = S.rec && ['foe', 'fight', 'lost'].includes(S.rec.phase) ? S.rec : null, t = S.team, l = S.foe, box = h('section', { cls: 'box' });
+  const off = (S.last?.team || []).map(x => x[0]).filter(c => !t.team.some(y => y[0] === c));
+  box.append(h('h2', {}, `第 ${S.stage} 關 對 ${nm(D.foes[l].name)}`), h('p', { cls: 'small muted' }, '敵方：' + D.foes[l].slots.map((s, i) => s.length === 1 ? nm(s[0]) : S.slots?.[i] ? nm(s[D.foes[l].ids[i].indexOf(S.slots[i])]) : '隨機').join('、')),
+    h('div', { cls: 'facts', style: 'margin-top:10px' }, h('span', {}, h('span', { cls: 'win num ' + clsP(t.p) }, pct(t.p, 1)), h('span', { cls: 'small muted' }, ' 勝率')), h('span', {}, '兵法 ', h('b', { style: 'font-size:20px' }, D.sid[t.sid]), h('span', { cls: 'small muted' }, '　按「智能施放」')), h('span', { cls: 'muted small num' }, `統率 ${t.cost}／${S.cap}`)), team(t), off.length ? h('p', { cls: 'small' }, '換下：' + off.map(nm).join('、')) : '');
+  if (r?.why) box.append(h('p', { cls: 'small muted' }, '為什麼：' + r.why));
+  const adv = advice(t.p); if (adv && S.phase === 'fight') box.append(h('p', { cls: 'note' }, adv));
+  if (S.phase === 'lost') {
+    const re = S.left.reset, rf = S.left.refresh, better = adv ? 'refresh' : re > 0 ? 'reset' : 'refresh';
+    box.append(h('div', { cls: 'note' }, h('b', {}, '輸了。'), adv ? '這隊勝率太低，建議按「刷新」換一組敵陣。' : `這隊有 ${pct(t.p)}，建議按「重置」再打一次同一組。`, h('div', { cls: 'row', style: 'margin-top:8px' }, btn(`按了重置（剩 ${re}）`, () => act({ act: 'reset' }), better === 'reset' ? 'go' : '', { disabled: !re }), btn(`按了刷新（剩 ${rf}）`, () => act({ act: 'refresh' }), better === 'refresh' ? 'go' : '', { disabled: !rf }), !re && !rf && h('b', { cls: 'bad' }, '都用完了，再按就要花金券，先停下來。'))));
+  } else box.append(h('div', { cls: 'row end' }, btn('打贏了', () => act({ act: 'win' }), 'go big'), btn('打輸了', () => act({ act: 'lose' }), 'big'), btn('再找 60 秒', () => act({ act: 'calc', more: 60 }), 's'), btn('不打，直接刷新', () => { if (confirm('刷新會用掉 1 次，換一組敵陣。確定在遊戲裡按了嗎？')) act({ act: 'refresh' }); }, 's', { disabled: !S.left.refresh })));
+  if (r?.alt?.length) box.append(h('details', { style: 'margin-top:12px' }, h('summary', {}, '別的排法'), r.alt.map((a, k) => h('div', {}, h('div', { cls: 'row', style: 'margin-top:8px' }, h('b', { cls: 'num' }, pct(a.p, 1)), `兵法 ${D.sid[a.sid]}`, btn('改用這隊', () => act({ act: 'useteam', k: k + 1 }), 's')), h('p', { cls: 'small' }, a.team.map((x, i) => `${i + 1} ${nm(x[0])}${x[1] ? '［' + im(x[1]) + '］' : ''}`).join('　'))))));
+  return box;
+}
+function advice(p) {                                          /* 直接打平均要 (1-p)/p 次；刷新是 1 次加上換到的那組平均 */
+  const c = S.route?.curve?.[0], avg = c ? Math.min(1, (1 - c[1]) / Math.max(.05, c[1])) : .3; if (p > .5 || !S.left.refresh || (1 - p) / Math.max(p, .01) < 1 + avg) return '';
+  return `這組只有 ${pct(p)}，平均要輸 ${((1 - p) / Math.max(p, .01)).toFixed(1)} 次才過；先不打、直接刷新換一組比較省。`;
+}
+
+/* ------------------------------------------------ 後續規劃 */
+function chart(R) {
+  const C = R.curve; if (C.length < 3) return h('p', { cls: 'small muted' }, '後面的關卡手機還在背景算，等一下就會出現。');
+  const box = h('div', { cls: 'viz', style: 'position:relative' }), W = 366, H = 170, L = 34, B = 24, T = 10, a = C[0][0], b = C[C.length - 1][0], lo = Math.min(.9, Math.floor(Math.min(...C.map(c => c[2])) * 10) / 10), x = s => L + (s - a) / Math.max(1, b - a) * (W - L - 10), y = p => T + (1 - p) / (1 - lo) * (H - T - B), NS = 'http://www.w3.org/2000/svg';
+  const s = (t, o, tx) => { const e = document.createElementNS(NS, t); for (const k in o) e.setAttribute(k, o[k]); if (tx != null) e.textContent = tx; return e; }, v = s('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': `第 ${a} 到 ${b} 關，現有的牌對每一關可能遇到的敵陣：平均勝率和最難那組的勝率`, tabindex: 0 });
+  for (let i = 0; i <= 4; i++) { const p = lo + (1 - lo) * i / 4; v.append(s('line', { x1: L, x2: W - 10, y1: y(p), y2: y(p), stroke: 'var(--line)' }), s('text', { x: L - 5, y: y(p) + 4, 'text-anchor': 'end' }, Math.round(100 * p) + '%')); }
+  for (const q of R.sections.slice(1)) if (q.a <= b) v.append(s('line', { x1: x(q.a), x2: x(q.a), y1: T, y2: H - B, stroke: 'var(--muted)', 'stroke-dasharray': '2 4' }));
+  [...new Set([a, b, ...R.sections.slice(1).map(q => q.a)])].filter(q => q <= b).reduce((A, q) => A.every(z => Math.abs(x(q) - x(z)) > 26) ? [...A, q] : A, []).forEach(q => v.append(s('text', { x: x(q), y: H - 7, 'text-anchor': 'middle' }, q)));
+  [[2, 'var(--s2)'], [1, 'var(--s1)']].forEach(([k, c]) => v.append(s('path', { d: C.map((r, i) => (i ? 'L' : 'M') + x(r[0]).toFixed(1) + ' ' + y(Math.max(lo, r[k])).toFixed(1)).join(''), fill: 'none', stroke: c, 'stroke-width': 2, 'stroke-linejoin': 'round' })));
+  const cur = s('line', { y1: T, y2: H - B, stroke: 'var(--ink)', opacity: 0 }), tip = h('div', { cls: 'tip', hidden: true }); v.append(cur); let at = 0;
+  const show = i => { at = Math.max(0, Math.min(C.length - 1, i)); const r = C[at]; cur.setAttribute('x1', x(r[0])); cur.setAttribute('x2', x(r[0])); cur.setAttribute('opacity', .5); tip.hidden = false; tip.replaceChildren(h('div', {}, `第 ${r[0]} 關`), h('div', {}, h('i', { style: 'background:var(--s1)' }), h('b', {}, pct(r[1], 1)), ' 平均'), h('div', {}, h('i', { style: 'background:var(--s2)' }), h('b', {}, pct(r[2])), ' 最難那組')); tip.style.left = Math.min(72, 100 * x(r[0]) / W) + '%'; };
+  v.addEventListener('pointermove', e => { const q = v.getBoundingClientRect(); show(Math.round(((e.clientX - q.left) / q.width * W - L) / (W - L - 10) * (C.length - 1))); }); v.addEventListener('pointerleave', () => { cur.setAttribute('opacity', 0); tip.hidden = true; }); v.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); }); v.addEventListener('blur', () => tip.hidden = true);
+  box.append(h('div', { cls: 'row small', style: 'gap:4px 14px' }, h('span', {}, h('i', { cls: 'key', style: 'background:var(--s1)' }), '平均勝率'), h('span', {}, h('i', { cls: 'key', style: 'background:var(--s2)' }), '最難那組敵陣')), v, tip); return box;
+}
+function plan() {
+  const R = S.route, box = h('section', { cls: 'box' }, h('h2', {}, '後續規劃'));
+  if (!R) return box.append(h('p', { cls: 'small muted' }, '選完開局 8 張以後，這裡會列出後面每一段會遇到誰、現在打不打得過、還缺什麼。')), box;
+  const left = S.left.reset + S.left.refresh, A = R.sections[0], N = R.sections[1], rg = q => `第 ${q.a}～${q.b > 9999 ? '' : q.b} 關`, li2 = q => h('li', { cls: 'row', style: 'justify-content:space-between' }, h('b', {}, nm(q.name)), h('span', { cls: 'num' }, q.at.map(a => `第 ${a[0]} 關 ${pct(a[1])}`).join('　')));
+  if (S.stage > 60) box.append(h('p', {}, R.end ? h('span', {}, '就算之後都沒變強，也能撐到', h('b', {}, `第 ${R.end} 關左右`), `才把剩下的 ${left} 次重置和刷新用完。`) : R.curve.length ? h('span', {}, '到', h('b', {}, `第 ${R.upto} 關`), `預計用掉 `, h('b', { cls: 'num' }, R.spent.toFixed(1)), ` 次，還剩 ${left} 次，夠用。`) : ''));
+  for (const [q, t] of [[A, '這一段'], [N, '下一段']]) if (q) {
+    const [c, i] = q.more; box.append(h('h3', { cls: 'sub' }, `${t}：${rg(q)}，會遇到 ${q.n} 組敵陣`), h('p', { cls: 'small' }, !q.known ? '手機正在背景算。' : [q.known < q.n ? `已經算了 ${q.known} 組，` : '', `現在的牌平均 `, h('b', {}, pct(q.avg)), q.rows[0].p < .97 ? '，最難的是：' : '，每一組都很穩。', q === N && (c || i) ? h('span', { cls: 'muted' }, `（打到那裡之前還會再拿 ${c} 張卡、${i} 個銘文）`) : '']));
+    if (q.known && q.rows[0].p < .97) box.append(h('ul', { cls: 'lst' }, q.rows.filter(r => r.p < .97).slice(0, q === A ? 5 : 4).map(li2)));
+  }
+  box.append(h('h3', { cls: 'sub' }, '用現在的牌，往後每一關的勝率'), chart(R));
+  const cw = {}, iw = {}; for (const k in R.wish || {}) { const [l] = k.split(','), v = R.wish[k]; for (const [c, q] of v.cards) if (!S.owned.some(o => o[0] === c)) (cw[c] ||= []).push([l, v.p, q]); for (const [c, i, q] of v.ins) if (S.owned.some(o => o[0] === c && o[1] !== i)) (iw[c + '|' + i] ||= []).push([l, v.p, q]); }
+  const sum = a => a.reduce((s, x) => s + x[2] - x[1], 0), li = (o, name) => Object.keys(o).sort((a, b) => sum(o[b]) - sum(o[a])).slice(0, 5).map(k => h('li', {}, h('b', {}, name(k)), h('small', { cls: 'muted' }, '　' + o[k].slice(0, 3).map(x => `${nm(D.foes[x[0]].name)} ${pct(x[1])}→${pct(x[2])}`).join('、'))));
+  if (Object.keys(cw).length) box.append(h('h3', { cls: 'sub' }, '現在最缺的卡'), h('ul', { cls: 'lst' }, li(cw, nm)));
+  if (Object.keys(iw).length) box.append(h('h3', { cls: 'sub' }, '現在最缺的銘文'), h('ul', { cls: 'lst' }, li(iw, k => { const [c, i] = k.split('|'); return `${im(i)} 給 ${nm(c)}`; })));
+  const key = Object.entries(D.late).filter(([c]) => D.cards[c].pool.length).sort((a, b) => b[1] - a[1]).slice(0, 14), has = c => S.owned.some(o => o[0] === c);
+  box.append(h('h3', { cls: 'sub' }, '第 120 關以後的主力卡'), h('p', { cls: 'small muted' }, '看到就優先考慮；綠底是已經有的。'), h('div', { cls: 'own' }, key.map(([c, v]) => h('span', { cls: has(c) ? 'use' : '', title: `在後段好隊裡的常用程度 ${pct(v)}` }, nm(c)))));
+  box.append(h('p', { cls: 'small muted', style: 'margin-top:10px' }, S.bg.on ? (S.bg.pause ? '背景計算暫停：手機要先充電。' : '背景：' + (S.bg.doing || '待命')) : '背景計算已關掉。', ' ', btn(S.bg.on ? '關掉背景計算' : '打開背景計算', () => act({ act: 'bg', on: !S.bg.on }), 's'))); return box;
+}
+function side() {
+  const used = new Set((S.team?.team || S.last?.team || []).map(x => x[0])), L = [...S.owned].sort((a, b) => used.has(b[0]) - used.has(a[0]) || (D.late[b[0]] || 0) - (D.late[a[0]] || 0)), K = { open: '開局', card: '選卡', ins: '銘文', fight: '打', reset: '重置', refresh: '刷新', skip: '略過' };
+  $('#side').replaceChildren(plan(), S.owned.length ? h('section', { cls: 'box' }, h('h2', {}, `持牌 ${S.owned.length} 張`), h('p', { cls: 'small muted' }, '綠底是上場的。'), h('div', { cls: 'own' }, L.map(([c, i]) => h('span', { cls: used.has(c) ? 'use' : '', title: i ? D.ins[i]?.tt : '' }, nm(c), i ? h('i', {}, '［' + im(i) + '］') : '')))) : '',
+    S.log.length ? h('section', { cls: 'box' }, h('h2', {}, `紀錄（贏了 ${S.wins} 關）`), h('ul', { cls: 'lst' }, [...S.log].reverse().map(e => h('li', {}, `${e.stage ? '第 ' + e.stage + ' 關 ' : ''}${K[e.kind]}：`, e.kind === 'fight' ? `${nm(D.foes[e.lid].name)} ${pct(e.p)} ${e.win ? '贏' : '輸'}` : e.cards ? e.cards.map(nm).join('、') : e.kind === 'ins' ? `${im(e.ins)}${e.to ? ' 給 ' + nm(e.to) : '（沒裝）'}` : e.lid ? nm(D.foes[e.lid].name) : '')))) : '');
+}
+
+/* ------------------------------------------------ 改持牌 */
+function editor() {
+  const E = U.ed ||= { owned: S.owned.map(x => [...x]), stage: S.stage, reset: S.left.reset, refresh: S.left.refresh }, box = h('section', { cls: 'box' }, h('h2', {}, '改持牌／關數'), h('p', { cls: 'small muted' }, '點錯了、或中途才開始用，在這裡改。'));
+  const num = (k, t) => h('label', {}, t + ' ', h('input', { type: 'number', id: 'e' + k, value: E[k], min: 0, style: 'width:90px', on: { input: e => E[k] = +e.target.value } })), dl = (id, o) => h('datalist', { id }, Object.keys(o).map(k => h('option', { value: o[k].t }))), back = (o, t) => Object.keys(o).find(k => o[k].t === t || k === t), rows = h('div', { cls: 'grid', style: 'grid-template-columns:repeat(auto-fill,minmax(250px,1fr))' });
+  const paint = () => rows.replaceChildren(...E.owned.map((x, i) => h('div', { cls: 'row', style: 'flex-wrap:nowrap' }, h('b', { style: 'flex:0 0 74px' }, nm(x[0])), h('input', { list: 'dli', value: im(x[1]), placeholder: '沒有銘文', 'aria-label': nm(x[0]) + '的銘文', style: 'width:110px', on: { change: e => { const v = e.target.value.trim(), k = back(D.ins, v); if (v && !k) { toast('沒有這個銘文'); e.target.value = im(x[1]); } else x[1] = k || ''; } } }), btn('拿掉', () => { E.owned.splice(i, 1); paint(); }, 's'))));
+  const add = h('input', { list: 'dlc', id: 'eadd', placeholder: '加一張卡：打名字按 Enter', on: { keydown: e => { if (e.key !== 'Enter') return; const k = back(D.cards, e.target.value.trim()); if (!k) return toast('沒有這張卡'); if (E.owned.some(x => x[0] === k)) return toast('已經有了'); E.owned.push([k, '']); e.target.value = ''; paint(); } } });
+  paint(); box.append(h('div', { cls: 'row', style: 'margin:10px 0' }, num('stage', '現在第幾關'), num('reset', '重置剩'), num('refresh', '刷新剩')), rows, h('div', { cls: 'row', style: 'margin-top:8px' }, add), dl('dlc', D.cards), dl('dli', D.ins), h('div', { cls: 'row end' }, btn('存起來', async () => { const o = { act: 'edit', owned: E.owned, left: { reset: E.reset, refresh: E.refresh } }; if (E.stage !== S.stage) o.stage = E.stage; if (await act(o)) { U.editor = false; U.ed = null; render(true); } }, 'go'), btn('不改了', () => { U.editor = false; U.ed = null; render(true); }))); return box;
+}
+
+/* ------------------------------------------------ 主畫面 */
+function steps() {
+  if (S.phase === 'open20') return ''; const L = [S.stage === 1 ? null : (S.stage - 1) % 5 ? '選銘文' : '選卡', '看對面是誰', '照隊形排、打'].filter(Boolean), at = { card: 0, ins: 0, foe: 1, fight: 2, lost: 2 }[S.phase] - (S.stage === 1);
+  return h('div', { cls: 'steps' }, L.map((t, i) => h('span', { cls: i === at ? 'on' : i < at ? 'done' : '' }, t)), S.nextcard > S.stage && h('span', { style: 'background:none' }, `下次選卡在第 ${S.nextcard} 關前`));
+}
+function main() {
+  const m = $('#main'), j = S.job, k = [], go = () => act({ act: 'calc' }), nc = S.need[0]; k.push(steps());
+  if (U.editor && !j) k.push(editor());
+  if (j && j.state === 'run') k.push(working(j)); else {
+    if (j?.state === 'error') k.push(h('p', { cls: 'note' }, j.error));
+    if (S.stage === 51 && ['card', 'ins'].includes(S.phase)) k.push(h('p', { cls: 'note' }, '第 50 關打完了。再往下要先在遊戲裡付 1 張金券的門票，要不要付由你決定。'));
+    const r = S.rec; if (S.phase === 'fight' || S.phase === 'lost') k.push(fight());
+    else if (r && S.phase === 'open20') k.push(resOpen(r)); else if (r && S.phase === 'ins') k.push(resIns(r)); else if (r && S.phase === 'card') k.push(resCards(r));
+    if (S.phase === 'foe') k.push(foes());
+    if (S.phase === 'open20') k.push(picker(r ? '重點 20 張' : '點出遊戲給的 20 張卡', '遊戲畫面上看到哪 20 張就點哪 20 張，順序沒關係。', S.cand, D.cards, 20, go));
+    if (S.phase === 'card') k.push(picker(`第 ${S.stage} 關前選卡：點出 ${nc} 張候選`, `畫面上的 ${nc} 張都點完再開始。已經有的卡不會出現在這裡。`, S.cand, D.cards, nc, go));
+    if (S.phase === 'ins') k.push(picker(`第 ${S.stage} 關前選銘文：點出 5 個候選`, '畫面上的 5 個銘文都點完再開始。', S.cand, D.ins, 5, go));
+    if (['card', 'ins'].includes(S.phase) && !r) k.push(h('p', { cls: 'small muted' }, '這一步已經在遊戲裡選完、不想補登？', btn('略過這一步', () => act({ act: 'skip' }), 's')));
+  }
+  const y = scrollY; m.replaceChildren(...k.filter(Boolean)); scrollTo(0, y); if (!j && $('#q') && !S.rec && matchMedia('(pointer:fine)').matches) $('#q').focus({ preventScroll: true });
+}
+function render(force) {
+  if (!D || !S) return; const key = S.phase + S.stage; if (U.key !== key) { Object.assign(U, { key, sel: [...S.opts], q: '', chip: '', other: false, pick: [], slots: null }); if (sigMain) scrollTo(0, 0); }
+  if (!force && U.sel.length === 0 && S.opts.length) U.sel = [...S.opts];
+  const j = S.job, a = JSON.stringify([S.phase, S.stage, S.rec && [S.rec.secs, S.rec.opts], S.team, S.left, S.owned.length, j?.state === 'run' ? [j.title] : j?.state, U.practice, S.cand.length]), b = JSON.stringify([S.route, S.owned, S.log, S.bg.on, S.bg.pause, S.bg.doing, S.team?.team]), c = JSON.stringify([S.stage, S.left, S.phone, S.undo, !!j, U.practice, S.phase]);
+  if (force || c !== sigTop) { sigTop = c; top_(); }
+  if (force || a !== sigMain) { sigMain = a; main(); } else if (j?.state === 'run') $('#job')?.replaceWith(working(j));
+  if (b !== sigSide) { sigSide = b; const o = [...document.querySelectorAll('#side details[open]')].length; side(); }
+}
+(async () => { for (;;) try { D = await get('/api/boot'); break; } catch (e) { $('#main').textContent = '等程式啟動…'; await new Promise(r => setTimeout(r, 1500)); } poll(); })();

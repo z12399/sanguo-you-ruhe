@@ -1,0 +1,39 @@
+"""自動測試：照遊戲規則隨機出題，透過網頁同一套介面從開局走到第 N 關（全部照助手的建議做，勝敗用手機真的打一場決定）。
+用法：python selfplay.py <埠> <走到第幾關> [每次計算最多等幾秒]。只用在測試版的埠（8778），會清掉那邊的進度。"""
+import json, random, sys, time, urllib.request
+PORT, END = int(sys.argv[1]), int(sys.argv[2]); LIM = float(sys.argv[3]) if len(sys.argv) > 3 else 60; assert PORT != 8777
+B = 'http://127.0.0.1:%d/api/' % PORT
+
+
+def call(p, d=None):
+    r = urllib.request.Request(B + p, json.dumps(d).encode() if d is not None else None, {'Content-Type': 'application/json'} if d is not None else {})
+    try: return json.loads(urllib.request.urlopen(r, timeout=60).read())
+    except urllib.error.HTTPError as e: raise SystemExit('%s %s → %s' % (p, d, e.read().decode()))
+
+
+def wait(lim=LIM):
+    t = time.time(); s = call('state')
+    while s['job'] and s['job']['state'] == 'run':
+        if time.time() - t > lim and not s['job']['stopping']: call('do', dict(act='stop'))
+        time.sleep(.7); s = call('state')
+    if s['job'] and s['job']['state'] == 'error': raise SystemExit('計算出錯：' + s['job']['error'])
+    return s, time.time() - t
+
+
+if __name__ == '__main__':
+    sys.path.insert(0, 'engine'); s = call('state'); T = {}; say = lambda *a: print(time.strftime('%H:%M:%S'), *a, flush=True); names = call('boot'); nm = lambda c: names['cards'][c]['t']
+    if 'keep' not in sys.argv: s = call('do', dict(act='new'))
+    while s['stage'] <= END:
+        ph = s['phase']; t0 = time.time()
+        if ph in ('open20', 'card', 'ins'):
+            o = s['opts'] or call('practice')['opts']; s = call('do', dict(act='opts', opts=o)); s = call('do', dict(act='calc')); s, t = wait(200 if ph == 'open20' else LIM); r = s['rec']; b = r['rows'][0]; T.setdefault(ph, []).append(t)
+            if ph == 'ins': say('第%d關前 銘文 %s → %s，少用 %.2f，平均 %.1f%%（%.0f 秒）' % (s['stage'], b['ins'], b['to'] and nm(b['to']), b['gain'], 100 * r['avg'], t)); s = call('do', dict(act='takeins', ins=b['ins'], to=b['to']))
+            else: say('第%d關前 選卡 %s（%.0f 秒）%s' % (s['stage'], '、'.join(map(nm, b['cards'])), t, b.get('why', '')[:90])); s = call('do', dict(act='take8' if ph == 'open20' else 'takecards', cards=b['cards']))
+        elif ph == 'foe':
+            l = call('practice')['lid']; s = call('do', dict(act='foe', lid=l)); s, t = wait(); T.setdefault('foe', []).append(t); say('第%d關 %s %.1f%% 兵法%s 統%d/%d（%.0f 秒）' % (s['stage'], nm(names['foes'][str(l)]['name']), 100 * s['team']['p'], names['sid'][str(s['team']['sid'])], s['team']['cost'], s['cap'], t))
+        elif ph == 'fight': s = call('do', dict(act='win' if random.random() < s['team']['p'] else 'lose'))
+        elif ph == 'lost':
+            p = s['team']['p']; k = 'reset' if p > .45 and s['left']['reset'] or not s['left']['refresh'] else 'refresh'
+            if not s['left'][k]: say('重置和刷新都用完了，停在第 %d 關' % s['stage']); break
+            say('  輸了，按%s' % ('重置' if k == 'reset' else '刷新')); s = call('do', {'act': k})
+    say('到第 %d 關；剩重置 %d、刷新 %d；各種計算平均秒數 %s' % (s['stage'], s['left']['reset'], s['left']['refresh'], {k: round(sum(v) / len(v)) for k, v in T.items()}))
