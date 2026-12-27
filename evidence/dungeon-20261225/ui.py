@@ -161,7 +161,7 @@ def same(img, box, name, slack=9):
     c = img.crop(box).resize((188, 284), Image.LANCZOS)
     x0, y0, x1, y1 = AR
     a = np.asarray(c.crop((x0 - slack, y0 - slack, x1 + slack, y1 + slack)).convert('RGB').resize((35 + 2 * slack // 3, 44 + 2 * slack // 3), Image.BOX)).astype(np.float32)
-    return float(_ncc(a, _art[name].astype(np.float32)).max())
+    return max(float(_ncc(a, _art[k].astype(np.float32)).max()) for k in (name, name + '@') if k in _art)      # 「卡名@」＝另一張參考圖：魔*孟获 的小圖比大圖亮很多（互比只有 0.77），清單用小圖、大圖頁用大圖
 
 
 def who(img, box, names):
