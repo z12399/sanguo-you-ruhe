@@ -36,7 +36,7 @@ def future(rng, X, val, own=None, s0=1):
     pick = lambda L, k: sorted(L, key=lambda c: -(val.get(c, 0) * rng.lognormvariate(0, .7) + 1e-6 * rng.random()))[:k]; own = dict(own) if own else {c: '' for c in pick([R.NAME[i] for i in rng.sample(R.POOL[0], 20)], 8)}
     for s in range(s0 + 1, X + 1):
         if (s - 1) % 5 == 0:
-            P = [R.NAME[i] for i in R.POOL[0 if s - 1 < 20 else 1 if s - 1 < 50 else 2 if s - 1 < 100 else 3] if R.NAME[i] not in own]; k, m = (8, 2) if s <= 100 else (5, 1); own.update({c: '' for c in pick(rng.sample(P, min(k, len(P))), m)})
+            P = [R.NAME[i] for i in R.POOL[R.poolno(s - 1)] if R.NAME[i] not in own]; k, m = (8, 2) if s <= 100 else (5, 1); own.update({c: '' for c in pick(rng.sample(P, min(k, len(P))), m)})
         else:                                                 # 銘文：裝在價值高、還沒有好銘文的卡上
             O = rng.sample(list(offer.off_names(s).values()), 5); tier = lambda i: R.INS[R.IID[i]] if i else 0; T = sorted(own, key=lambda c: -val.get(c, 0))[:14]; Q = [((tier(i) - tier(own[c]) + .3) * (.02 + val.get(c, 0)) * rng.lognormvariate(0, .6), c, i) for i in O for c in T if R.IID[i] not in B.C[R.CID[c]] and tier(i) >= tier(own[c]) and i != own[c]]
             if Q: _, c, i = max(Q); own[c] = i

@@ -45,7 +45,7 @@ class Bg:
         """最弱的兩組敵陣：還沒有的卡、會出現的銘文，各放進現在最好的隊試一遍。結果記在 K.wish，後續規劃畫面用。"""
         K = s.K; stage = s.sig[0]; T0 = 50 + sum(1 for v in own.values() if v); W = sorted((p for p in pts if b[p][0] < .95 and b[p][1] and s.tried.get((p, s.sig[1]), 0) < 1), key=lambda p: -pts[p] * use(b[p][0]))[:2]
         for p in W:
-            s.tried[(p, s.sig[1])] = 1; s.doing = '找%s缺什麼卡、什麼銘文' % N.foe(p[0]); t, sid = b[p][1], b[p][2]; pool = R.POOL[0 if p[1] < 20 else 1 if p[1] < 50 else 2 if p[1] < 100 else 3]; new = [R.NAME[i] for i in pool if R.NAME[i] not in own]
+            s.tried[(p, s.sig[1])] = 1; s.doing = '找%s缺什麼卡、什麼銘文' % N.foe(p[0]); t, sid = b[p][1], b[p][2]; pool = R.POOL[R.poolno(p[1])]; new = [R.NAME[i] for i in pool if R.NAME[i] not in own]
             if s.get() is None or s.get()[0] != own: return
             K.insert(own, [p], new, 'bw', rough=5, teams=1); g = {}
             for c in new: q = K.best(p, own, new=(c,))[0]; g[c] = q

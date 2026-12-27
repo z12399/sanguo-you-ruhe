@@ -58,7 +58,7 @@ class New(opt.Opt):
     def ok(s, t): return sum(i >= s.m0 for i in t) <= MAXNEW and super().ok(t)
 
 
-def pool(have): return [R.NAME[i] for i in sorted(R.POOL[3]) if R.NAME[i] not in have]
+def pool(have): return [R.NAME[i] for i in sorted(R.POOL[4]) if R.NAME[i] not in have]
 
 
 def lib(own, T=None):

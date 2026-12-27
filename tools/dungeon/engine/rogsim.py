@@ -58,6 +58,9 @@ def data(n):
     f = WORK / n; return f if f.exists() else HERE / 'data' / n
 
 
+def poolno(s): return 0 if s < 20 else 1 if s < 50 else 2 if s < 100 else 3 if s < 300 else 4      # s＝已過關數；第 301 關起是池 4（2026-12-27 實際看到關平、曹植）
+
+
 class _Red:
     """手機電量太低或太燙時的停止記號：這個助手自己的，或上週推關程式的看門狗（那支還在跑才算數，免得留下舊記號把這邊卡死）。"""
     MINE, OLD, ALIVE = WORK / 'charging-hard', WORK.parent / 'rog' / 'charging-hard', WORK.parent / 'rog' / 'guard.json'

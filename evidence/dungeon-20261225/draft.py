@@ -58,7 +58,7 @@ class New(opt.Opt):
     def ok(s, t): return sum(i >= s.m0 for i in t) <= MAXNEW and super().ok(t)
 
 
-def pool(have): return [R.NAME[i] for i in sorted(R.POOL[3]) if R.NAME[i] not in have]
+def pool(have): return [R.NAME[i] for i in sorted(R.POOL[4]) if R.NAME[i] not in have]      # 第 301 關起改用池 4（多關平、黃舞蝶、曹植、魔*孟獲；2026-12-27 10:53 實際看到關平和曹植），之前是池 3
 
 
 def lib(own, T=None):

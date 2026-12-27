@@ -17,7 +17,7 @@ K = know.Know(); PHONE = dict(ok=None, level=None, temp=None, plug=None, hard=Fa
 own = lambda: {c: i for c, i in S['owned']}
 is_card = lambda s: s > 1 and (s - 1) % 5 == 0               # 第 6、11、16… 關前是選卡，其他是選銘文，第 1 關前沒有
 need = lambda: {'open20': (20, 8), 'card': (8, 2) if S['stage'] <= 100 else (5, 1), 'ins': (5, 1)}.get(S['phase'], (0, 0))
-poolno = lambda s: 0 if s < 20 else 1 if s < 50 else 2 if s < 100 else 3      # s＝已過關數
+poolno = R.poolno
 
 
 def save():
