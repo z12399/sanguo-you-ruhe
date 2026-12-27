@@ -192,21 +192,12 @@ def _keep(j, fn): LASTJ[0] = j; return _start(j, fn)
 job.start = _keep
 
 
-NICE = int(os.environ.get('SG_NICE') or 0)
-
-
-def fresh(f, sec=600):
-    try: return time.time() - f.stat().st_mtime < sec
-    except OSError: return False
-
-
 def phone_loop():
     """每分鐘看一次手機：連線、電量、溫度。低於 35% 背景先停，回到 45% 再繼續；低於 18% 或太燙就全部停，充到 24% 自己接著算（手機關機的話沒人能救）。"""
     R.RED.MINE.unlink(missing_ok=True); hard = False
     while True:
         try:
             t = subprocess.run([*R.ADB, 'shell', 'dumpsys battery'], capture_output=True, timeout=15).stdout.decode('utf-8', 'replace'); g = lambda k: int(re.search(r'^\s*%s: (\d+)' % k, t, re.M)[1]); lv, tm, mv = g('level'), g('temperature') / 10, g('voltage'); plug = bool(re.search(r'(AC|USB|Wireless) powered: true', t))
-            R.NICE = 'nice -n %d ' % (NICE + (3 if fresh(R.RED.ALIVE) else 0))      # 上週的推關程式還在用同一支手機時讓它先
             hard = lv < 24 or tm >= 43 if hard else lv <= 18 or tm >= 46 or mv <= 3500 and lv < 50; low = hard or lv < (45 if job.BG['pause'] else 35) or tm >= 44; job.BG['pause'] = low; R.RED.MINE.touch() if hard else R.RED.MINE.unlink(missing_ok=True)
             PHONE.update(ok=True, level=lv, temp=tm, plug=plug, hard=hard, why=('手機太燙，全部先停，降溫後自己繼續' if tm >= 43 else '手機只剩 %d%%，全部先停，充到 24%% 會自己繼續' % lv) if hard else '背景計算先停，讓手機充電' if low else '')
         except Exception as e: PHONE.update(ok=False, why='手機沒接上，或沒開 USB 偵錯')
