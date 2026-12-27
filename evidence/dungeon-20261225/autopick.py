@@ -49,6 +49,9 @@ def single(opts, stage):
     try: q = json.load(open(pre, encoding='utf-8'))
     except Exception: q = {}
     if q.get('stage') == stage and sorted(q['opts']) == sorted(opts): single.why = q['why']; say('  用暫停時先算好的結果：', q['say']); return q['w'], q['rk']
+    if (R.WORK / 'quick').exists():                       # 求快（到第 400 關就好）：剩下的卡放進長期模擬都一樣，只看計畫有沒有在等，沒有就選平均較強的，不模擬
+        G = {x[1]: v[0] / goals.PD for x, v in (goals.plan([tuple(x) for x in B.load()['owned']]) or {}).items() if x[0] == '卡' and x[1] in opts}; rk = sorted(opts, key=lambda o: (-G.get(o, 0), -draft.LATE.get(o, 0)))
+        single.why = '計畫在等這張，值 %.2f 次' % G[rk[0]] if G.get(rk[0], 0) > .02 else '五張都不是計畫在等的，選平均較強的'; say('  求快選卡（不模擬）：', '、'.join('%s %.2f' % (o, G.get(o, 0)) for o in rk)); return rk[:1], rk
     busy = R.WORK / 'busy'; busy.write_text('pick')
     Z = None
     try:

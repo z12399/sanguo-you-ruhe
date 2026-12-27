@@ -216,7 +216,7 @@ def do_ins(im, d, stage, secs):
         BUSY.write_text('ins')
         try:
             mod = planpick if stage > 224 else inslate if stage >= 107 else inswide      # 第 225 關起照「計畫湊齊後能省幾次」挑（planpick.py）；算不出來就退回舊方法
-            try: q = mod.choose(ow, op5, stage)
+            try: q = (planpick.quick if QUICK and mod is planpick else mod.choose)(ow, op5, stage)
             except Exception as x:
                 if mod is not planpick: raise
                 say('  計畫版挑銘文出錯，改用舊方法：', repr(x)[:200]); mod = inslate; q = mod.choose(ow, op5, stage)
@@ -272,6 +272,7 @@ def lib_seeds(d, o, lid):
     return [c for c in dict.fromkeys(out) if o.ok(c[0])][:30]
 
 
+QUICK = (R.WORK / 'quick').exists()       # 求快：現有的牌已經夠到第 400 關（估期望第 455 關），少算一點、多用重置，換時間（2026-12-27 13:20 使用者指示）
 BUSY = R.WORK / 'busy'                    # 有這個檔時背景陣容庫暫停，讓出手機
 
 
@@ -292,13 +293,14 @@ def secs_of(c, cur, sid):
 NEAR = (.005, .0001)                      # 找省時間的隊：勝率最多讓 0.5 個百分點，再加上每省 1 秒 0.01 個百分點
 
 
-def near(o, r, e, stage):
+def near(o, r, e, stage, NEAR=NEAR):
     """幾隊差不多穩時，挑排起來最省時間的：現在佈陣上的隊直接用最省，其次是換一張、換兵法。2026-12-27 量到：完全不動的關 22 秒打完，換 1～7 張的要 75～145 秒。"""
     pos = {n: i for i, (n, _) in enumerate(o.owned)}; cur = tuple(pos[n] for n in e['deck'] if n in pos); sid = e['sid']; ok = lambda c: o.ok(c[0]) and (stage % 5 == 0 or sum(o.c[i] for i in c[0]) <= o.cap - 2)
     b0 = r[0][1]; T = [c for _, c in r[:5]] + o.top(8); new = list(dict.fromkeys(i for c in T for i in c[0] if i not in cur)); ss = list(dict.fromkeys([sid, b0[1]]))
     V = [(cur, s, 0) for s in o.sids] + [(cur[:j] + (i,) + cur[j + 1:], s, 0) for i in new for j in range(len(cur)) for s in ss] + [c for _, c in r] + o.top(40); V = [c for c in dict.fromkeys(V) if ok(c)]
     o.eval(V, 60, 43); t = {c: secs_of(c, cur, sid) for c in V + [b0]}; w = lambda c, k: o.stat[(c, k)][0] / o.stat[(c, k)][1]
-    K = sorted(V, key=lambda c: -(w(c, 43) - NEAR[1] * t[c]))[:8]; o.eval(K + [b0], 1000, 42); G = [c for c in K if w(c, 42) >= w(b0, 42) - NEAR[0] - NEAR[1] * max(0, t[b0] - t[c])]
+    K = sorted(V, key=lambda c: -(w(c, 43) - NEAR[1] * t[c]))[:8]; K += [c for c in ((cur, sid, 0),) if ok(c) and c not in K]; o.eval(K + [b0], 1000, 42);      # 現在佈陣上的隊一定要細打：粗打只有 60 場，幾百隊裡總有幾隊剛好運氣好，會把它擠掉（2026-12-27 第 338 關重打時發生）
+    G = [c for c in K if w(c, 42) >= w(b0, 42) - NEAR[0] - NEAR[1] * max(0, t[b0] - t[c])]
     b = max(G + [b0], key=lambda c: w(c, 42) - NEAR[1] * t[c])
     if t[b] < t[b0]: say('  改用省時間的隊：%.1f%% → %.1f%%，排陣約 %d → %d 秒' % (100 * w(b0, 42), 100 * w(b, 42), t[b0], t[b])); return [(w(b, 42), b)] + [x for x in r if x[1] != b]
     return r
@@ -310,9 +312,12 @@ def find_team(d, stage, lid, secs):
     try:
         T = R.virtual(stage)                                   # 模擬用的關數：敵方等級和公式不同時換成等價的公式關數（rogsim.virtual）
         o = (fast.Fast if stage > 100 else opt.Opt)([tuple(x) for x in d['owned']], T, [lid], tag='ft'); seeds = list(dict.fromkeys(libd.seeds(o, lid) + lib_seeds(d, o, lid)))
+        left = d.get('left') or {'刷新': 10, '重置': 10}
+        if QUICK: import to_goal; secs = min(secs, 5)
         r = o.search(seeds=seeds, wide=200, secs=secs, final=400) if stage > 100 else o.search(seeds=seeds, iters=12, wide=260, per0=10, secs=secs, final=400, quiet=True)
         alt = None
         for b in ((40,) if stage < 30 else (45, 110) if stage < 60 else (60, 180) if stage < 101 else (40, 100, 200, 300)):
+            if QUICK and (b > 40 or not to_goal.deeper(stage, r[0][0], left)): break      # 求快：重置還多時輸一場只多花約 45 秒，不深搜；重置剩少了 to_goal 會自動變嚴
             if r[0][0] >= (.93 if stage < 30 else .965 if stage < 166 else .955 if b == 40 else .88): break      # 2026-12-27：剩下的時間變成限制，九成五以上不再加深、九成附近只加深 40 秒（之前 100 秒那次幾乎都是 0）
             if stage > 100 and alt is None:                       # 別組敵陣的好隊、別的兵法拿來互試，免得一直卡在同一種打法
                 pos = {n: i for i, (n, _) in enumerate(o.owned)}; X = cross.cross([tuple(x) for x in o.owned], T, lid, keep=24); alt = [(tuple(pos[n] for n in t), s, 0) for _, t, s in X]
@@ -321,7 +326,7 @@ def find_team(d, stage, lid, secs):
             say('  加深 %d 秒 %.1f%% → %.1f%%（%s）' % (b, 100 * r[0][0], 100 * q[0][0], o2.info)); up = q[0][0] - r[0][0]; r = q if up > 0 else sorted(r + q, key=lambda x: -x[0])
             if up < .006 and (r[0][0] >= (FLOOR if stage < 166 else .7) or b >= 100): break                 # 幾個起點都到頂了，再加深也沒用（2026-12-26 統計第 206～232 關：前 40 秒沒進步的，再加 100 秒也都是 0，白花 2 分鐘的電）
             if stage > 100 and r[0][0] < {40: .06, 100: .2}.get(b, 0): break      # 差太多，再搜也到不了該打的勝率，省下電力直接考慮刷新
-        if stage > 160 and r[0][0] < .8:                      # 難隊再從低關數爬一次坡（climb.py），找直接搜尋跳不過去的打法
+        if stage > 160 and r[0][0] < (.47 if QUICK else .8):                      # 難隊再從低關數爬一次坡（climb.py），找直接搜尋跳不過去的打法
             own = [tuple(x) for x in o.owned]; pos = {n: i for i, (n, _) in enumerate(own)}; st = sorted({max(105, T - k) for k in (50, 34, 20, 9, 0)})
             q = climb.climb(own, lid, 15, tag='fc', say=lambda *x, **k: None, steps=st, extra=[([own[i][0] for i in c[0]], c[1]) for _, c in r[:6]])
             z = [(tuple(pos[n] for n, _ in x[2]), x[3], 0) for x in q if x[0] >= T - 9]; o.eval(z + [r[0][1]], 1000, 42); f = lambda c: o.stat[(c, 42)][0] / o.stat[(c, 42)][1]
@@ -338,7 +343,7 @@ def find_team(d, stage, lid, secs):
                 if f(b) >= f(r[0][1]) - .008: r = [(f(b), b)] + r
         # 幾隊差不多穩時，挑排起來最省時間的
         e = next((x for x in d['log'][::-1] if 'deck' in x), None)
-        if e and r[0][0] >= .9: r = near(o, r, e, stage)
+        if e and r[0][0] >= (.6 if QUICK else .9): r = near(o, r, e, stage, to_goal.slack(stage, r[0][0], left) if QUICK else NEAR)
         return o, r
     finally: BUSY.unlink(missing_ok=True)
 
@@ -588,9 +593,15 @@ def main(maxn, stop, secs):
                 finally: R.see()
                 p, c = rows[0]; deck = [x[0] for x in o.names(c)]
                 say('第%d關 %s(%d) %.1f%% %s' % (stage, name, lid, 100 * p, o.text(c)))
-                if p < FLOOR:                               # 打還是刷新：比較期望還能過幾關
-                    left = d.setdefault('left', {'刷新': 10, '重置': 10}); a, b, th = decide.advise(stage, p, left['重置'], left['刷新'], .01)
-                    say('  打 → 期望再過 %.1f 關；刷新 → %.1f 關；門檻 %.0f%%（剩重置 %d、刷新 %d）→ %s' % (a, b, 100 * th, left['重置'], left['刷新'], '刷新' if b > a else '打'))
+                if p < FLOOR:                               # 打還是刷新：平常比較期望還能過幾關；求快時比較過得了第 400 關的機率
+                    left = d.setdefault('left', {'刷新': 10, '重置': 10})
+                    if QUICK:
+                        import to_goal
+                        a, b = to_goal.advise(stage, p, left['重置'], left['刷新']) or (p, .5); a, b = (0, 1) if p < .5 and left['刷新'] else (a, b if left['刷新'] else 0.)
+                        say('  打 → 過得了第 400 關 %.1f%%；刷新 → %.1f%%（剩重置 %d、刷新 %d）→ %s' % (100 * a, 100 * b, left['重置'], left['刷新'], '刷新' if b > a else '打'))
+                    else:
+                        a, b, th = decide.advise(stage, p, left['重置'], left['刷新'], .01)
+                        say('  打 → 期望再過 %.1f 關；刷新 → %.1f 關；門檻 %.0f%%（剩重置 %d、刷新 %d）→ %s' % (a, b, 100 * th, left['重置'], left['刷新'], '刷新' if b > a else '打'))
                     if b > a:
                         ui.tap(172, 440, 1.5); k, im, a = wait({'map'}, 8)
                         if k != 'map': bail(im, '回不到地圖')
@@ -603,7 +614,9 @@ def main(maxn, stop, secs):
                 d['pending'] = dict(stage=stage, lid=lid, p=round(p, 3), sid=c[1], deck=deck, ins=[x[1] for x in o.names(c)], why=note); B.save(d)
                 res, im = fight(stage=stage); n += 1
                 if not finish(d, res, im, n, t0): again(d, im, stage)
-            elif '获得' in a: say('  獎勵視窗', a[:60]); ui.tap(540, 1400, 1.2)      # 過關獎勵，點空白處關閉
+            elif '获得' in a:                               # 過關獎勵，點空白處關閉；50 的倍數關和第 400 關後留圖（寶箱開出什麼、之後還有沒有獎勵）
+                if stage > 340 and ((stage - 1) % 50 == 0 or stage > 401): im.save(ui.OUT + 'reward_%03d_%s.png' % (stage - 1, time.strftime('%H%M%S')))
+                say('  獎勵視窗', a[:60]); ui.tap(540, 1400, 1.2)
             else:
                 odd += 1                                    # 可能是動畫途中，等一下再看
                 if odd >= 4: bail(im, '不認得的畫面：' + a[:120])

@@ -69,6 +69,20 @@ def choose(owned, options, stage, tag='pp', quiet=True):
     choose.info = '（計畫配置）基準 %.1f%%，%.0f 秒' % (100 * base, time.time() - t0); return plan.TP, out + [(base, '-', '-', '')]
 
 
+def quick(owned, options, stage):
+    """求快版（WORK/quick 存在時用，2026-12-27 13:20 使用者：盡快到第 400 關就好）：五個裡有計畫在等的就拿值最多次的，沒有就給沒在用的卡，完全不模擬。"""
+    P = json.load(open(plan.F, encoding='utf-8')); have = dict(owned); ok = lambda op, n: n in have and op != have[n] and R.IID[op] not in B.C[R.CID[n]] and B.ALLOW[0](op, n)
+    G = {(x[1], x[2]): v[0] / goals.PD for x, v in (goals.plan(owned) or {}).items() if x[0] == '銘' and x[1] in options and ok(x[1], x[2])}; X = sorted(G, key=lambda k: -G[k])
+    busy = {n for v in P['p'].values() for n in (v[1] if v else [])} | {n for v in P['sh'].values() for t, _ in v for n in t}; last = {n for e in B.load()['log'][-150:] if 'deck' in e for n in e['deck']}
+    try: ins = json.load(open(R.WORK / 'fp125ins.json', encoding='utf-8'))
+    except Exception: ins = {}
+    out = [(1 + G[k], k[0], k[1], have[k[1]]) for k in X if G[k] > MIN]
+    for no in (busy | last, busy, set()):                   # 先挑計畫和最近都沒上場的卡，真的沒有才放寬
+        I = [(op, n) for op in options for n in have if ok(op, n) and n not in no]
+        if I: k = max(I, key=lambda k: (not have[k[1]], ins.get(k[1], {}).get(k[0], 0) + .02 * draft.LATE.get(k[1], 0))); out.append((1., k[0], k[1], have[k[1]])); break
+    choose.why = '計畫在等這一樣，值 %.2f 次' % G[X[0]] if out and X and G[X[0]] > MIN else '五個都不是計畫在等的，給沒在用的卡'; choose.info = '（求快：不模擬）'; return plan.TP, out + [(1., '-', '-', '')]
+
+
 if __name__ == '__main__':
     d = B.load(); st = int(sys.argv[1]); B.limit(d, st); T, r = choose([tuple(x) for x in d['owned']], sys.argv[2].replace('、', ' ').split(), st, tag='ppt', quiet=False); print(choose.info, '｜', choose.why)
     for x in r[:6]: print('  %.2f%% %s→%s（原%s）' % (100 * x[0], x[1], x[2], x[3] or '無'))
