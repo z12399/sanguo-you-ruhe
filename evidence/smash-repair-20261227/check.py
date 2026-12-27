@@ -2,12 +2,14 @@
 import ast
 import json
 import re
-from collections import Counter
+from collections import Counter, namedtuple
+from itertools import combinations
 from pathlib import Path
 from statistics import mean, median
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+Frame = namedtuple("Frame", "wall field hand enemies")
 
 
 def text(file):
@@ -30,26 +32,83 @@ def traces():
                 losses[seed] = []
                 seen += 1
             elif line.startswith("R"):
-                turn, wall, enemy, field = re.match(r"R(\d+) 牆(\d+) 敵牆(\d+)｜我 (.*?)｜手", line).groups()
+                turn, wall, enemy, field, hand, enemies = re.fullmatch(
+                    r"R(\d+) 牆(\d+) 敵牆(\d+)｜我 (.*?)｜手 (.*?)｜敵(.*)", line
+                ).groups()
                 assert int(turn) == len(losses[seed]) + 1
                 if turn == "1":
                     assert int(enemy) == 384000
-                losses[seed].append((int(wall), field))
+                losses[seed].append(Frame(int(wall), field, hand.split(), enemies))
             else:
                 assert line == f"敗 {seen} []"
     assert len(losses) == 11
     hp = 45000
     gaps = []
     for turns in losses.values():
-        assert all(wall == hp for wall, _ in turns[:3])
-        assert turns[3][1] == "" and "董袭" not in turns[4][1]
-        gaps.append(hp - turns[3][0])
-    ends = Counter(len(t) for t in losses.values() if t[-1][0] == 0)
+        assert all(f.wall == hp and not f.enemies.strip() for f in turns[:3])
+        assert turns[3].field == "" and "董袭" not in turns[4].field and "董袭" in turns[4].hand
+        gaps.append(hp - turns[3].wall)
+    ends = Counter(len(t) for t in losses.values() if t[-1].wall == 0)
     assert ends == {5: 1, 7: 7, 8: 2}
-    assert [t[-1] for t in losses.values() if t[-1][0] != 0] == [(122, "")]
+    assert [(t[-1].wall, t[-1].field) for t in losses.values() if t[-1].wall] == [(122, "")]
     assert median(gaps) == 27557
     print("303 舊敗局", len(gaps), "牆歸零的末回合", dict(ends), "第 4 回合末缺口中位數", median(gaps))
+    windows(losses.values())
     return gaps
+
+
+def windows(losses):
+    seen = Counter()
+    for t in losses:
+        enemy = [(n, int(a)) for n, a in re.findall(r"([^ 0-9]+)(\d+)/", t[3].enemies)]
+        assert len(enemy) == 4 and {"吕布", "甄姬"} <= dict(enemy).keys()
+        assert dict(enemy)["吕布"] > max(a for n, a in enemy if n != "吕布")
+        for turn, f in enumerate(t[:8], 1):
+            if "陈武" in f.hand or "陈武" in f.field:
+                seen[turn] += 1
+        if len(t) >= 8:
+            assert "陈武" in t[7].hand
+    assert sum("魔*吕布" in t[3].enemies for t in losses) == 10
+    net = [t[5].wall - t[4].wall for t in losses if len(t) >= 6]
+    assert (len(net), min(net), median(net), max(net)) == (10, 939, 4256, 5125)
+    assert seen == {8: 3} and sum(len(t) >= 8 for t in losses) == 3
+    print("第 5 到第 6 回合末牆淨變化", sorted(net), "中位數", median(net))
+    print("前 8 回合，陳武在手上或場上的快照數", dict(seen))
+
+
+def timing():
+    # s2.py 的勝率是 round(勝場 / 4, 1)。400 場的每個可能輸出都唯一。
+    wins = {round(n / 4, 1): n for n in range(401)}
+    assert len(wins) == 401
+    results = read("evidence/smash-retest-20261226/s2.json")
+    old = read("evidence/smash-weak-20261224/result.json")
+    base = old["groups"]["303"]
+    (a, ra), (b, rb), (c, rc) = results["303"]
+    assert a == [base["team"], base["sid"], base["gate"]]
+    assert a[0] == b[0] and a[1:] == [5, 5] and b[1:] == [5, 3]
+    assert c == [a[0][:6] + a[0][6:][::-1], 5, 5]
+    cards = {x["instance"]: x for x in read("evidence/roster-20261226/cards.json")["cards"]}
+    for key in a[0]:
+        assert (cards[key]["tw"], cards[key]["ins_tw"]) == (old["cards"][key]["name"], old["cards"][key]["ins"])
+    assert [cards[k]["tw"] for k in a[0][4:]] == ["董襲", "甄姬", "沙摩柯", "陳武"]
+    assert cards[a[0][-1]]["ins_tw"] == "城主"
+
+    def delta(x, y):
+        assert len(x) == len(y) == 8
+        return [wins[i] - wins[j] for i, j in zip(x, y)]
+
+    assert delta(rb, ra) == [-17, -4, -13, -15, -18, -14, -15, -24]
+    assert delta(rc, ra) == [-4, 4, -1, 3, -4, 2, 3, 1]
+    print("303 陳武第 7 格減第 8 格，勝場差", delta(rc, ra))
+    pairs = {}
+    for group, rows in results.items():
+        for ((team, sid, start), x), ((other, skill, alt), y) in combinations(rows, 2):
+            if (team, sid) != (other, skill) or start == alt:
+                continue
+            assert group not in pairs
+            pairs[group] = (sid, start, alt, delta(x, y))
+            print("同隊只改首放，敵陣、兵法、兩時點、勝場差", group, *pairs[group])
+    assert set(pairs) == {"200", "300", "301", "303", "307"}
 
 
 def cost(gaps):
@@ -85,10 +144,6 @@ def teams():
               for x in chosen}
     assert (sum(losses.values()), sum(losses[k] for k in pos), losses["301"] + losses["303"]) == (562, 394, 286)
     print("第 120 關 20 組中董襲位置", pos, "總敗場、301、303", sum(losses.values()), losses["301"], losses["303"])
-    s2 = read("evidence/smash-retest-20261226/s2.json")
-    (a, ra), (b, rb) = s2["303"][:2]
-    assert a[0] == b[0] and a[1:] == [5, 5] and b[1:] == [5, 3]
-    print("303 同隊鼓舞第 5、3 回合首放，第 120 關", ra[4], rb[4])
     runes = read("evidence/runes-20261225/ta.json")
     for name in ("無", "強軍", "堅甲", "滅吳"):
         v = runes[name]
@@ -113,5 +168,6 @@ def dungeon():
 
 if __name__ == "__main__":
     cost(traces())
+    timing()
     teams()
     dungeon()
