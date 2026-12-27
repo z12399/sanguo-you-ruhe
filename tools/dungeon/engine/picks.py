@@ -206,7 +206,8 @@ def lineup(j, K, own, stage, lid, prev=None, more=0, why=True):
         if not T:
             K.grow(own, p, 6, tag='fg'); T = K.top(p, own, 6)
         K.rate([(p, r[1], r[2]) for r in T], 700, None, 'fo'); T = K.top(p, own, 8); w = T[0][0]; T = [r for r in T if r[3] >= 600] or T[:1]
-        best = min((r for r in T if r[0] >= T[0][0] - .006), key=lambda r: moves(r[1], prev)); show(best); note = ''
+        gap = 1 if stage < 20 else 2 if stage < 200 else 3       # 下一關前要裝銘文時，滿統率的隊裝不上去：勝率差不多就挑有留位子的
+        best = min((r for r in T if r[0] >= T[0][0] - .006), key=lambda r: moves(r[1], prev) + .9 * (stage % 5 != 0 and R.cap(stage) - sum(map(know.cost, r[1])) < gap)); show(best); note = ''
         if why and not j.want:
             j.step(3)
             try: note = reason(best[1], best[2], stage, lid)

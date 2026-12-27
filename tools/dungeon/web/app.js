@@ -166,7 +166,7 @@ function fight() {
 }
 function advice(p) {                                          /* 後端照剩下的次數和之後每一關的勝率算好的：打、刷新各期望還能再過幾關 */
   const a = S.adv; if (!a || a.do !== 'refresh') return '';
-  return `這組只有 ${pct(p)}，建議先不打、直接按「刷新」換一組：刷新期望還能再過 ${a.refresh.toFixed(1)} 關，硬打是 ${a.fight.toFixed(1)} 關。`;
+  return `這組只有 ${pct(p)}，建議先不打、直接按「刷新」換一組` + (a.refresh - a.fight >= .1 ? `：刷新期望還能再過 ${a.refresh.toFixed(1)} 關，硬打是 ${a.fight.toFixed(1)} 關。` : '（兩種差不多，刷新稍好一點）。');
 }
 
 /* ------------------------------------------------ 後續規劃 */
