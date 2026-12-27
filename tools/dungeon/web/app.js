@@ -131,7 +131,7 @@ function foes() {
   for (const s of S.route?.sections || []) for (const r of s.rows) known[r.lid] ??= r.at[0][1];
   for (const l of S.foes) (same[D.foes[l].name] ||= []).push(l);
   const q = h('input', { type: 'search', id: 'fq', placeholder: '打名字或拼音開頭', autocomplete: 'off', style: 'width:100%;max-width:320px' }), g = h('div', { cls: 'foes', style: 'margin-top:10px' });
-  const pick = l => { if (D.foes[l].slots.some(s => s.length > 1)) { U.slots = { lid: l, v: D.foes[l].slots.map(() => 0) }; render(true); } else act({ act: 'foe', lid: l }); };
+  const pick = l => { if (S.stage <= 120 && D.foes[l].slots.some(s => s.length > 1)) {      /* 第 120 關後遊戲把隨機格顯示成「？」，問了也看不到 */ U.slots = { lid: l, v: D.foes[l].slots.map(() => 0) }; render(true); } else act({ act: 'foe', lid: l }); };
   const paint = () => g.replaceChildren(...S.foes.filter(l => { const n = D.foes[l].name, v = q.value.trim(); return !v || nm(n).includes(v) || (D.cards[n] && match(n, v, D.cards)); }).sort((a, b) => D.cards[D.foes[a].name]?.py < D.cards[D.foes[b].name]?.py ? -1 : 1).map(l => { const n = D.foes[l].name, tw = same[n].filter(x => x !== l), own = foeCards(l); return h('button', { type: 'button', cls: 'foe', on: { click: () => pick(l) } }, known[l] != null && h('span', { cls: 'p' }, `現有的牌約 ${pct(known[l])}`), h('b', {}, nm(n)), h('small', {}, own.map((c, i) => [i ? '、' : '', tw.length && c !== '隨機' && !tw.every(x => foeCards(x).includes(c)) ? h('mark', {}, c) : c]))); }));
   q.addEventListener('input', paint); q.addEventListener('keydown', e => { if (e.key === 'Enter') g.querySelector('button')?.click(); }); paint();
   if (U.slots && S.foes.includes(U.slots.lid)) {
