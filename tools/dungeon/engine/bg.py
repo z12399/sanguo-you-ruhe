@@ -34,7 +34,7 @@ class Bg:
             K.lend(own, pts, 'bs')
             if new and s.sig and len(new) <= 2: K.insert(own, [p for p in pts if K.best(p, own)[0] < .985], new, 'bs')
             K.save()
-        b = K.base(pts, own); W = sorted(((w * max(0, use(b[p][0]) - .01) / (1 + K.eff[p] / 10) ** 1.3, p) for p, w in pts.items() if b[p][0] < .985), reverse=True)[:3]
+        b = K.base(pts, own, covered=True); W = sorted(((w * max(0, use(b[p][0]) - .01) / (1 + K.eff[p] / 10) ** 1.3, p) for p, w in pts.items() if b[p][0] < .985), reverse=True)[:3]
         if not W: s.doing = '後面 %d 關都已經算好' % ahead(stage); s.wish(own, pts, b); time.sleep(3); return
         s.doing = '先算後面會遇到的隊：' + '、'.join('%s（第 %d 關左右）' % (N.foe(p[0]), p[1]) for _, p in W); C, S = K.usage(own, pts)
         with job.pool(3) as ex: list(ex.map(lambda a: K.grow(own, a[1][1], 5, C, S, tag='bg%d' % a[0]), enumerate(W)))
@@ -53,4 +53,4 @@ class Bg:
             X = [(p, tuple((a, i if a == c else x) for a, x in t), sid) for c, y in t for i in offer.off_names(min(max(2, stage), 400)).values() if i != y and R.IID[i] not in B.C[R.CID[c]]]; X = [x for x in X if sum(map(know.cost, x[1])) <= R.cap(p[1])]
             z = K.rate(X, 16, 81, 'bw', keep=False); o = sorted(range(len(X)), key=lambda k: -(z[k][0] + .02 * z[k][1]))[:12]; z = K.rate([X[k] for k in o], 200, 82, 'bw', keep=False); h = {}
             for k, (a, _) in zip(o, z): d = next((c, i) for (c, i), (_, y) in zip(X[k][1], t) if i != y); h[d] = max(h.get(d, 0), a)
-            K.wish['%d,%d' % p] = dict(p=round(b[p][0], 3), cards=[[c, round(q, 3)] for c, q in sorted(g.items(), key=lambda x: -x[1])[:5] if q > b[p][0] + .02], ins=[[c, i, round(q, 3)] for (c, i), q in sorted(h.items(), key=lambda x: -x[1])[:5] if q > b[p][0] + .02]); K.dirty = True
+            K.wish['%d,%d' % p] = dict(roster=tuple(sorted(own.items())), p=round(b[p][0], 3), cards=[[c, round(q, 3)] for c, q in sorted(g.items(), key=lambda x: -x[1])[:5] if q > b[p][0] + .02], ins=[[c, i, round(q, 3)] for (c, i), q in sorted(h.items(), key=lambda x: -x[1])[:5] if q > b[p][0] + .02]); K.dirty = True

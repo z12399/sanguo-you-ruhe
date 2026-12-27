@@ -55,6 +55,7 @@ INS_STEPS = [('整理現有的好隊', 8), ('五個銘文裝到每張卡上試�
 
 def pick_ins(j, K, own, opts, stage, deployed=()):
     """own＝{卡: 銘文}；deployed＝上一場出戰的卡（裝了會超過統率的，遊戲不給裝）。"""
+    deployed = [c for c in deployed if c in own]
     pts = know.points(stage, horizon(stage)); room = R.cap(max(1, stage - 1)) - sum(know.cost((c, own[c])) for c in deployed)
     ban = lambda i, c: own[c] == i or R.IID[i] in B.C[R.CID[c]] or (c in deployed and know.cost((c, i)) - know.cost((c, own[c])) > room)
     j.step(0); ready(K, own, pts, 0 if stage <= 3 else 6, j); base = K.base(pts, own); total = K.spend(pts, base); combos = [(i, c) for i in opts for c in own if not ban(i, c)]
@@ -156,13 +157,21 @@ def moves(t, prev): return sum({'new': 1, 'move': .6, 'same': 0}[k] for _, k, _ 
 
 def lineup(j, K, own, stage, lid, prev=None, more=0, why=True):
     """more＝使用者按「再找久一點」時多找幾秒。prev＝上一關的隊（勝率差不多時挑改動少的）。"""
-    p = (lid, stage); j.step(0); A = {}; res = None
+    p = (lid, stage)
+    j.step(0)
+    A = {}
+    source = K
+    if R.seen_slots(lid):
+        # 已揭露的敵人只借用舊隊伍作起點，成績不進未知敵陣的隊庫。
+        K = know.Know(transient=True)
 
     def show(r): j.best = '目前最好 %.1f%%：%s' % (100 * r[0], '、'.join(N.c(c) for c, _ in r[1])) if r and r[1] else ''
     try:
-        for q in sorted(K.T, key=lambda q: (q[0] != lid, abs(q[1] - stage))):
+        with source.lock:
+            points = sorted(source.T, key=lambda q: (q[0] != lid, abs(q[1] - stage)))
+        for q in points:
             if q[0] == lid or abs(q[1] - stage) <= 30:
-                for r in K.top(q, own, 12 if q[0] == lid else 2): A.setdefault((K.fit(r[1], stage), r[2]), 0)
+                for r in source.top(q, own, 12 if q[0] == lid else 2): A.setdefault((K.fit(r[1], stage), r[2]), 0)
         X = [(p, t, s) for t, s in list(A)[:90] if t]
         if X: z = K.rate(X, 40, 71, 'fo', keep=False); X = [x for x, _ in sorted(zip(X, z), key=lambda y: -(y[1][0] + .02 * math.tanh(y[1][1] / 3)))[:14]]; K.rate(X, 250, 72, 'fo')
         b = K.best(p, own); show(b); w = b[0]; secs = (more or (0 if w >= .99 else 6 if w >= .97 else 14 if w >= .93 else 25 if w >= .85 else 45)); j.step(1, max(1, secs))
@@ -177,14 +186,22 @@ def lineup(j, K, own, stage, lid, prev=None, more=0, why=True):
         j.step(2); T = K.top(p, own, 6)
         if not T:
             K.grow(own, p, 6, tag='fg'); T = K.top(p, own, 6)
-        z = K.rate([(p, r[1], r[2]) for r in T], 700, 73, 'fo'); T = K.top(p, own, 8); w = T[0][0]; T = [r for r in T if r[3] >= 600] or T[:1]
-        best = min((r for r in T if r[0] >= T[0][0] - .006), key=lambda r: moves(r[1], prev)); show(best); note = ''
+        if not T:
+            raise ValueError('找不到符合統率的隊伍，請檢查持牌')
+        # 最後的顯示和排序只用同一輪的新樣本，避免混入初選或之前的複驗。
+        seed = source.audit_seed(p)
+        z = K.rate([(p, r[1], r[2]) for r in T], 700, seed, 'fo')
+        T = sorted([(v[0], r[1], r[2], 700) for r, v in zip(T, z)], key=lambda r: -r[0])
+        best = min((r for r in T if r[0] >= T[0][0] - .006), key=lambda r: moves(r[1], prev))
+        show(best)
+        note = ''
         if why and not j.want:
             j.step(3)
             try: note = reason(best[1], best[2], stage, lid)
             except (job.Halt, SystemExit): pass
     team = lambda r: dict(team=[list(x) for x in r[1]], sid=r[2], p=round(r[0], 4), n=r[3], cost=sum(map(know.cost, r[1])), diff=diff(r[1], prev))
-    return dict(stage=stage, lid=lid, best=team(best), alt=[team(r) for r in T if r is not best][:3], why=note, cap=R.cap(stage), foe=R.enemy_level(stage), me=R.my_level(stage))
+    panel = dict(used=len(R.allocation(lid, R.seen_slots(lid), 700, seed)), total=len(R.enemy_versions(lid)))
+    return dict(stage=stage, lid=lid, panel=panel, best=team(best), alt=[team(r) for r in T if r is not best][:3], why=note, cap=R.cap(stage), foe=R.enemy_level(stage), me=R.my_level(stage))
 
 
 def reason(team, sid, stage, lid):
@@ -208,30 +225,101 @@ def gains(a, b):
     return c, i
 
 
-def route(K, own, stage, left=20, far=60):
-    """不打，只查隊庫：這一段和之後每組敵陣目前的勝率、預估能推到第幾關、想要的卡和銘文。"""
-    out = []; spent = 0.; end = None; curve = []; cache = {}
+GIFT = (20, 40, 60, 80, 100, 150, 200, 250, 300, 350, 400)  # docs/dungeon-rewards-20261216.md
+
+
+def forecast(probabilities, resets, refreshes):
+    """最大化通過整段的機會。戰前可刷新，敗後先重置，同一組可重試或再刷新。"""
+    if not probabilities:
+        return None, None
+    future = [[1.] * (refreshes + 1) for _ in range(resets + 1)]
+    for step in range(len(probabilities) - 1, -1, -1):
+        ps = probabilities[step]
+        # same[f][i] 是重置後再次面對對手 i、手上還有 f 次刷新時的最佳通關機會。
+        same = [[0.] * len(ps) for _ in range(refreshes + 1)]
+        if step == 0:
+            next_floor = [row[-1] for row in future]
+        for r in range(resets + 1):
+            for f in range(refreshes + 1):
+                redraw = future[r][f - 1] if f else 0.
+                won = future[r][f]
+                same[f] = [max(redraw, p * won + (1 - p) * retry)
+                           for p, retry in zip(ps, same[f])]
+                future[r][f] = sum(same[f]) / len(ps)
+    refresh = [row[-2] for row in future] if refreshes else None
+    return future[resets][refreshes], dict(win=next_floor, refresh=refresh)
+
+
+def reach(probabilities, resets, refreshes):
+    return forecast(probabilities, resets, refreshes)[0]
+
+
+def advise(route, p):
+    """已看到本關敵陣，將直接打與消耗一次刷新放在相同目標下比較。"""
+    if not route or not route['decision'] or not route['decision']['refresh']:
+        return None
+    policy = route['decision']
+    retry = 0.
+    for won, redraw in zip(policy['win'], policy['refresh']):
+        fight = p * won + (1 - p) * retry
+        retry = max(fight, redraw)
+    return dict(fight=fight, refresh=redraw, goal=policy['goal'],
+                do='refresh' if redraw > fight else 'fight')
+
+
+def route(K, own, stage, left=None, far=60):
+    """只有整關都查得到的連續區間才可推估。未知敵人不以已知平均代替。"""
+    out, curve, cache, probabilities = [], [], {}, []
+    gap = None
 
     def val(l, T):
-        if (l, T) not in cache: r = K.best((l, T), own); cache[(l, T)] = r[0] if r[1] else None
+        if (l, T) not in cache: r = K.best((l, T), own, covered=True); cache[(l, T)] = r[0] if r[1] else None
         return cache[(l, T)]
 
     def at(l, x):
         """第 x 關對敵陣 l 的勝率：兩個代表關數之間用 logit 內插。"""
         A = know.SEC[know.section(x)][2]; hi = know.anchor(x); lo = max((a for a in A if a <= x), default=hi); a, b = val(l, lo), val(l, hi)
-        if a is None or b is None or lo >= hi: return b if b is not None else a
+        if hi < x: return None
+        if a is None or b is None or lo >= hi: return b
         g = lambda p: math.log(max(.004, min(.996, p)) / (1 - max(.004, min(.996, p)))); return min(max(a, b), max(min(a, b), 1 / (1 + math.exp(-(g(a) + (g(b) - g(a)) * (x - lo) / (hi - lo))))))
-    for x in range(stage, stage + far):
-        v = [at(l, x) for l in R.level_ids(x)]; kn = [a for a in v if a is not None]
-        if len(kn) < len(v) * .6: break
-        spent += sum(map(use, kn)) / len(kn); curve.append([x, round(sum(kn) / len(kn), 4), round(min(kn), 4), round(spent, 2)])
-        if spent > left and end is None: end = x
+    for x in range(stage, min(stage + far, know.SEC[-1][1] + 2)):
+        ids = R.level_ids(x)
+        v = [at(l, x) for l in ids]
+        missing = [lid for lid, p in zip(ids, v) if p is None]
+        if missing:
+            gap = dict(stage=x, missing=missing, known=len(ids) - len(missing), total=len(ids))
+            break
+        curve.append([x, round(sum(v) / len(v), 4), round(min(v), 4)])
+        probabilities.append(v)
     for k in range(know.section(stage), len(know.SEC)):
         a, b, T = know.SEC[k]; lo = max(stage, a + 1 if a > 1 else 1)
-        if lo > stage + far: break
+        if lo >= stage + far: break
         rows = []
         for l in R.level_ids(lo):
-            v = [(t, at(l, t)) for t in T if t >= stage or t == T[-1]]; v = [(t, w) for t, w in v if w is not None]
-            if v: rows.append(dict(lid=l, name=R.ROG[l].get('name'), at=[[t, round(w, 3)] for t, w in v], p=round(min(w for _, w in v), 3)))
-        n = len(R.level_ids(lo)); avg = [sum(r['at'][0][1] for r in rows) / len(rows)] if rows else [None]; out.append(dict(a=lo, b=b + 1, n=n, known=len(rows), first=T[0], avg=avg[0] and round(avg[0], 3), more=gains(stage, lo), rows=sorted(rows, key=lambda r: r['p'])))
-    return dict(stage=stage, curve=curve, sections=out, end=end, spent=round(spent, 2), upto=curve[-1][0] if curve else stage, wish=K.wish)
+            first = at(l, lo)
+            if first is None:
+                continue
+            ts = [lo] + [t for t in T if lo < t < stage + far]
+            samples = [(t, at(l, t)) for t in ts]
+            values = [[t, round(w, 3)] for t, w in samples if w is not None]
+            rows.append(dict(lid=l, name=R.ROG[l].get('name'), at=values, p=min(w for t,w in values)))
+        n = len(R.level_ids(lo))
+        avg = round(sum(r['at'][0][1] for r in rows) / len(rows), 3) if rows else None
+        out.append(dict(a=lo, b=b + 1, n=n, known=len(rows), avg=avg, more=gains(stage, lo),
+                        rows=sorted(rows, key=lambda r: r['p'])))
+    chance, decision, gift = None, None, []
+    if probabilities and left:
+        budget = left['reset'], left['refresh']
+        chance, decision = forecast(probabilities, *budget)
+        decision['goal'] = curve[-1][0]
+        for x in GIFT:
+            if stage <= x <= curve[-1][0]:
+                prob, choice = forecast(probabilities[:x - stage + 1], *budget)
+                if not gift:
+                    decision = dict(choice, goal=x)
+                gift.append([x, prob])
+    signature = tuple(sorted(own.items()))
+    wish = {k: v for k, v in list(K.wish.items()) if v.get('roster') == signature
+            and stage <= int(k.split(',')[1]) < stage + far}
+    return dict(stage=stage, curve=curve, sections=out, gap=gap, chance=chance,
+                upto=curve[-1][0] if curve else None, wish=wish, gift=gift, decision=decision)

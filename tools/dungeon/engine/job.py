@@ -55,13 +55,20 @@ def fake(jobs, n, seed0=1, **k):
     time.sleep(.002 * len(jobs) ** .5); return out
 
 
-if os.environ.get('SG_FAKE'): _run = fake
+if R.FAKE: _run = fake
 R.run = run
 
 
 def pool(n):
     """執行緒池，把「我是背景」這個記號帶進去。"""
-    b = getattr(TL, 'bg', False); return ThreadPoolExecutor(n, initializer=lambda: setattr(TL, 'bg', b))
+    background = getattr(TL, 'bg', False)
+    visibility = (None, ()) if background else R.visible()
+
+    def init():
+        TL.bg = background
+        R.see(*visibility)
+
+    return ThreadPoolExecutor(n, initializer=init)
 
 
 def times():
@@ -121,8 +128,13 @@ def start(j, fn):
         except SystemExit as e: why = str(e) if '再按一次開始' in str(e) else '手機沒有回應：%s' % str(e)[:200]
         except Halt: why = '還沒算出任何結果就停了，請再按一次開始'
         except BaseException as e:
-            import traceback; (R.WORK / 'error.txt').write_text(traceback.format_exc(), encoding='utf-8'); why = '程式出錯：%s' % repr(e)[:200]
-        NOW = None                                            # 先放開，再公布結果，網頁看到「好了」就能立刻按下一步
-        if why: j.fail(why)
-        else: j.finish(r)
+            import traceback
+            why = '程式出錯：%s' % repr(e)[:200]
+            with contextlib.suppress(OSError):
+                (R.WORK / 'error.txt').write_text(traceback.format_exc(), encoding='utf-8')
+        try:
+            if why: j.fail(why)
+            else: j.finish(r)
+        finally:
+            NOW = None
     t = threading.Thread(target=go, daemon=True); t.start(); return t

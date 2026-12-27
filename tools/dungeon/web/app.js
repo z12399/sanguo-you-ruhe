@@ -22,16 +22,27 @@ const clsP = p => p >= .9 ? 'hi' : p >= .6 ? 'mid' : 'lo';
 let tt = 0;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.className = 'on'; clearTimeout(tt); tt = setTimeout(() => t.className = '', 4200); }
 async function get(p) { const r = await fetch(p); if (!r.ok) throw Error((await r.json()).error); return r.json(); }
-async function act(o, quiet) {
+let pending = Promise.resolve(), writes = 0;
+function act(o, quiet) {
+  const body = JSON.stringify(o);
+  writes++;
+  pending = pending.then(() => send(body, quiet)).finally(() => writes--);
+  return pending;
+}
+async function send(body, quiet) {
   try {
-    const r = await fetch('/api/do', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) }), j = await r.json();
+    const r = await fetch('/api/do', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }), j = await r.json();
     if (!r.ok) { if (!quiet) toast(j.error || '沒有成功'); return false; }
     S = j; render(); return true;
   } catch (e) { toast('程式沒有回應，請看黑色視窗是不是關掉了'); return false; }
 }
 async function poll() {
   clearTimeout(polling);
-  try { S = await get('/api/state'); if (S.job?.state === 'error' && S.job.error !== U.err) { U.err = S.job.error; toast(S.job.error); } render(); $('#top').classList.remove('off'); }
+  const ticket = pending;
+  try {
+    const next = await get('/api/state');
+    if (ticket !== pending || writes) { polling = setTimeout(poll, 500); return; }
+    S = next; if (S.job?.state === 'error' && S.job.error !== U.err) { U.err = S.job.error; toast(S.job.error); } render(); $('#top').classList.remove('off'); }
   catch (e) { $('#main').querySelector('.lost') || $('#main').prepend(h('p', { cls: 'note lost' }, '連不上程式。請確認黑色視窗還開著，或重新雙擊「探地牢助手.bat」。')); sigMain = ''; }
   polling = setTimeout(poll, S?.job ? 900 : 2500);
 }
@@ -44,8 +55,8 @@ function top_() {
     S.phase === 'open20' ? h('span', { cls: 'stage' }, '開局選牌') : h('span', { cls: 'stage' }, `第 ${S.stage} 關`),
     h('span', { cls: 'fact' }, '重置剩 ', h('b', {}, S.left.reset), '　刷新剩 ', h('b', {}, S.left.refresh)),
     S.phase !== 'open20' && h('span', { cls: 'fact muted small' }, `我方 ${S.me} 級／敵方 ${S.foelv} 級／統率 ${S.cap}`),
-    h('span', { cls: 'small ' + (p.ok === false || p.hard ? 'bad' : 'muted') }, p.ok === false ? p.why : p.level == null ? '手機連線中…' : `手機 ${p.level}%${p.plug ? '（充電中）' : '（沒插電）'}${p.why ? '　' + p.why : ''}`),
-    h('span', { cls: 'right' }, btn('上一步', () => act({ act: 'undo' }), 's', { disabled: !S.undo || !!S.job }), btn('改持牌／關數', () => { U.editor = !U.editor; render(true); }, 's'),
+    h('span', { cls: 'small ' + (p.ok === false || p.hard ? 'bad' : 'muted') }, p.ok === false ? p.why : p.level == null ? p.why || '手機連線中…' : `手機 ${p.level}%${p.plug ? '（充電中）' : '（沒插電）'}${p.why ? '　' + p.why : ''}`),
+    h('span', { cls: 'right' }, btn('上一步', () => act({ act: 'undo' }), 's', { disabled: !S.undo || S.job?.state === 'run' }), btn('改持牌／關數', () => { U.editor = !U.editor; U.ed = null; render(true); }, 's'),
       btn(U.practice ? '練習出題：開' : '練習出題：關', () => { U.practice = !U.practice; localStorage.practice = U.practice ? '1' : '0'; render(true); }, 's', { title: '照遊戲的規則隨機出題，先熟悉操作用' }),
       btn('新的一輪', () => { if (confirm('要清空這一輪、從開局 20 張重新開始嗎？舊的會另外留一份檔案。')) act({ act: 'new' }); }, 's'))].filter(Boolean));
 }
@@ -151,26 +162,39 @@ function team(t) {
 }
 function fight() {
   const r = S.rec && ['foe', 'fight', 'lost'].includes(S.rec.phase) ? S.rec : null, t = S.team, l = S.foe, box = h('section', { cls: 'box' });
+  const loss = () => h('div', { cls: 'note' }, h('b', {}, '輸了。'),
+    S.left.reset ? '請先在遊戲中重置，之後可重試或刷新。' : '重置已用完，無法靠刷新繼續，請先停下來。',
+    h('div', { cls: 'row', style: 'margin-top:8px' },
+      btn('按了重置（剩 ' + S.left.reset + '）', () => act({ act: 'reset' }), 'go', { disabled: !S.left.reset })));
+  if (!t) {
+    box.append(h('h2', {}, '持牌或版本已更新，重置後請重新選擇敵陣'), loss());
+    return box;
+  }
   const off = (S.last?.team || []).map(x => x[0]).filter(c => !t.team.some(y => y[0] === c));
   box.append(h('h2', {}, `第 ${S.stage} 關 對 ${nm(D.foes[l].name)}`), h('p', { cls: 'small muted' }, '敵方：' + D.foes[l].slots.map((s, i) => s.length === 1 ? nm(s[0]) : S.slots?.[i] ? nm(s[D.foes[l].ids[i].indexOf(S.slots[i])]) : '隨機').join('、')),
     h('div', { cls: 'facts', style: 'margin-top:10px' }, h('span', {}, h('span', { cls: 'win num ' + clsP(t.p) }, pct(t.p, 1)), h('span', { cls: 'small muted' }, ' 勝率')), h('span', {}, '兵法 ', h('b', { style: 'font-size:20px' }, D.sid[t.sid]), h('span', { cls: 'small muted' }, '　按「智能施放」')), h('span', { cls: 'muted small num' }, `統率 ${t.cost}／${S.cap}`)), team(t), off.length ? h('p', { cls: 'small' }, '換下：' + off.map(nm).join('、')) : '');
+  if (r?.panel) box.append(h('p', { cls: 'small muted' }, `這次複驗 ${t.n} 場，涵蓋 ${r.panel.used}／${r.panel.total} 種可能敵方配置。`));
   if (r?.why) box.append(h('p', { cls: 'small muted' }, '為什麼：' + r.why));
-  const adv = advice(t.p); if (adv && S.phase === 'fight') box.append(h('p', { cls: 'note' }, adv));
   if (S.phase === 'lost') {
-    const re = S.left.reset, rf = S.left.refresh, better = adv ? 'refresh' : re > 0 ? 'reset' : 'refresh';
-    box.append(h('div', { cls: 'note' }, h('b', {}, '輸了。'), adv ? '這隊勝率太低，建議按「刷新」換一組敵陣。' : `這隊有 ${pct(t.p)}，建議按「重置」再打一次同一組。`, h('div', { cls: 'row', style: 'margin-top:8px' }, btn(`按了重置（剩 ${re}）`, () => act({ act: 'reset' }), better === 'reset' ? 'go' : '', { disabled: !re }), btn(`按了刷新（剩 ${rf}）`, () => act({ act: 'refresh' }), better === 'refresh' ? 'go' : '', { disabled: !rf }), !re && !rf && h('b', { cls: 'bad' }, '都用完了，再按就要花金券，先停下來。'))));
-  } else box.append(h('div', { cls: 'row end' }, btn('打贏了', () => act({ act: 'win' }), 'go big'), btn('打輸了', () => act({ act: 'lose' }), 'big'), btn('再找 60 秒', () => act({ act: 'calc', more: 60 }), 's'), btn('不打，直接刷新', () => { if (confirm('刷新會用掉 1 次，換一組敵陣。確定在遊戲裡按了嗎？')) act({ act: 'refresh' }); }, 's', { disabled: !S.left.refresh })));
-  if (r?.alt?.length) box.append(h('details', { style: 'margin-top:12px' }, h('summary', {}, '別的排法'), r.alt.map((a, k) => h('div', {}, h('div', { cls: 'row', style: 'margin-top:8px' }, h('b', { cls: 'num' }, pct(a.p, 1)), `兵法 ${D.sid[a.sid]}`, btn('改用這隊', () => act({ act: 'useteam', k: k + 1 }), 's')), h('p', { cls: 'small' }, a.team.map((x, i) => `${i + 1} ${nm(x[0])}${x[1] ? '［' + im(x[1]) + '］' : ''}`).join('　'))))));
+    box.append(loss());
+  } else {
+    const adv = advice(t.p);
+    if (adv) box.append(h('p', { cls: 'note' }, adv));
+    box.append(h('div', { cls: 'row end' }, btn('打贏了', () => act({ act: 'win' }), 'go big'), btn('打輸了', () => act({ act: 'lose' }), 'big'), btn('再找 60 秒', () => act({ act: 'calc', more: 60 }), 's'), btn('不打，直接刷新', () => { if (confirm('刷新會用掉 1 次，換一組敵陣。確定在遊戲裡按了嗎？')) act({ act: 'refresh' }); }, 's', { disabled: !S.left.refresh })));
+  }
+  if (S.phase === 'fight' && r?.alt?.length) box.append(h('details', { style: 'margin-top:12px' }, h('summary', {}, '別的排法'), r.alt.map((a, k) => h('div', {}, h('div', { cls: 'row', style: 'margin-top:8px' }, h('b', { cls: 'num' }, pct(a.p, 1)), `兵法 ${D.sid[a.sid]}`, btn('改用這隊', () => act({ act: 'useteam', k: k + 1 }), 's')), h('p', { cls: 'small' }, a.team.map((x, i) => `${i + 1} ${nm(x[0])}${x[1] ? '［' + im(x[1]) + '］' : ''}`).join('　'))))));
   return box;
 }
-function advice(p) {                                          /* 直接打平均要 (1-p)/p 次；刷新是 1 次加上換到的那組平均 */
-  const c = S.route?.curve?.[0], avg = c ? Math.min(1, (1 - c[1]) / Math.max(.05, c[1])) : .3; if (p > .5 || !S.left.refresh || (1 - p) / Math.max(p, .01) < 1 + avg) return '';
-  return `這組只有 ${pct(p)}，平均要輸 ${((1 - p) / Math.max(p, .01)).toFixed(1)} 次才過；先不打、直接刷新換一組比較省。`;
+function advice(p) {
+  const a = S.adv;
+  if (!S.left.refresh || a?.do !== 'refresh' || pct(a.refresh, 1) === pct(a.fight, 1)) return '';
+  return '本關勝率 ' + pct(p, 1) + '。以通過第 ' + a.goal + ' 關為目標，直接打的估計機率為 ' +
+    pct(a.fight, 1) + '，先刷新一次為 ' + pct(a.refresh, 1) + '，可以考慮戰前刷新。';
 }
 
 /* ------------------------------------------------ 後續規劃 */
 function chart(R) {
-  const C = R.curve; if (C.length < 3) return h('p', { cls: 'small muted' }, '後面的關卡手機還在背景算，等一下就會出現。');
+  const C = R.curve; if (C.length < 3) return h('p', { cls: 'small muted' }, '有連續三關的完整估計後才畫趨勢線。');
   const box = h('div', { cls: 'viz', style: 'position:relative' }), W = 366, H = 170, L = 34, B = 24, T = 10, a = C[0][0], b = C[C.length - 1][0], lo = Math.min(.9, Math.floor(Math.min(...C.map(c => c[2])) * 10) / 10), x = s => L + (s - a) / Math.max(1, b - a) * (W - L - 10), y = p => T + (1 - p) / (1 - lo) * (H - T - B), NS = 'http://www.w3.org/2000/svg';
   const s = (t, o, tx) => { const e = document.createElementNS(NS, t); for (const k in o) e.setAttribute(k, o[k]); if (tx != null) e.textContent = tx; return e; }, v = s('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': `第 ${a} 到 ${b} 關，現有的牌對每一關可能遇到的敵陣：平均勝率和最難那組的勝率`, tabindex: 0 });
   for (let i = 0; i <= 4; i++) { const p = lo + (1 - lo) * i / 4; v.append(s('line', { x1: L, x2: W - 10, y1: y(p), y2: y(p), stroke: 'var(--line)' }), s('text', { x: L - 5, y: y(p) + 4, 'text-anchor': 'end' }, Math.round(100 * p) + '%')); }
@@ -185,14 +209,23 @@ function chart(R) {
 function plan() {
   const R = S.route, box = h('section', { cls: 'box' }, h('h2', {}, '後續規劃'));
   if (!R) return box.append(h('p', { cls: 'small muted' }, '選完開局 8 張以後，這裡會列出後面每一段會遇到誰、現在打不打得過、還缺什麼。')), box;
-  const left = S.left.reset + S.left.refresh, A = R.sections[0], N = R.sections[1], rg = q => q.a === q.b ? `第 ${q.a} 關` : `第 ${q.a}${q.b > 9999 ? ' 關起' : `～${q.b} 關`}`, li2 = q => h('li', { cls: 'row', style: 'justify-content:space-between' }, h('b', {}, nm(q.name)), h('span', { cls: 'num' }, q.at.map(a => `第 ${a[0]} 關 ${pct(a[1])}`).join('　')));
-  if (S.stage > 60) box.append(h('p', {}, R.end ? h('span', {}, '就算之後都沒變強，也能撐到', h('b', {}, `第 ${R.end} 關左右`), `才把剩下的 ${left} 次重置和刷新用完。`) : R.curve.length ? h('span', {}, '到', h('b', {}, `第 ${R.upto} 關`), `預計用掉 `, h('b', { cls: 'num' }, R.spent.toFixed(1)), ` 次，還剩 ${left} 次，夠用。`) : ''));
+  const A = R.sections[0], N = R.sections[1], rg = q => q.a === q.b ? `第 ${q.a} 關` : `第 ${q.a}${q.b > 9999 ? ' 關起' : `～${q.b} 關`}`, li2 = q => h('li', { cls: 'row', style: 'justify-content:space-between' }, h('b', {}, nm(q.name)), h('span', { cls: 'num' }, q.at.map(a => `第 ${a[0]} 關 ${pct(a[1])}`).join('　')));
+  if (R.gap) {
+    const g = R.gap;
+    box.append(h('p', { cls: 'note' }, '第 ' + g.stage + ' 關只算齊 ' + g.known + '／' + g.total + ' 組，暫不推估這一關及以後的通關機率。'),
+      h('details', {}, h('summary', {}, '缺少的敵陣（' + g.missing.length + '）'), g.missing.map(l => nm(D.foes[l].name) + ' ' + l).join('、')));
+  }
+  if (R.chance != null && S.phase !== 'lost') box.append(h('p', {},
+    '以目前持牌，重置 ' + S.left.reset + ' 次、刷新 ' + S.left.refresh + ' 次，從第 ' + S.stage + ' 關開始，通過第 ' + R.upto + ' 關的估計機率為 ',
+    h('b', {}, pct(R.chance, 1)), '。'),
+    R.gift.filter(([stage]) => stage !== R.upto).map(([stage, p]) => h('span', { cls: 'small' }, '若目標是第 ' + stage + ' 關獎勵，估計有 ' + pct(p, 1) + ' 機會取得。')),
+    h('span', { cls: 'small muted' }, ' 以本關遇敵前為起點，假設各敵陣等機率出現、戰前刷新獨立重抽，戰敗須先重置。未計體力、時間與後續選牌。'));
   const far = R.sections[2], see = far && R.curve.length && R.curve[R.curve.length - 1][0] >= far.a ? far : null;
   for (const [q, t] of [[A, '這一段'], [N, '下一段'], [see, '再下一段']]) if (q) {
-    const [c, i] = q.more; box.append(h('h3', { cls: 'sub' }, `${t}：${rg(q)}，會遇到 ${q.n} 組敵陣`), h('p', { cls: 'small' }, !q.known ? '手機正在背景算。' : [q.known < q.n ? `已經算了 ${q.known} 組，` : '', `現在的牌平均 `, h('b', {}, pct(q.avg)), q.rows[0].p < .97 ? '，最難的是：' : '，每一組都很穩。', q !== A && (c || i) ? h('span', { cls: 'muted' }, `（打到那裡之前還會再拿 ${[c && c + ' 張卡', i && i + ' 個銘文'].filter(Boolean).join('、')}）`) : '']));
+    const [c, i] = q.more; box.append(h('h3', { cls: 'sub' }, `${t}：${rg(q)}，會遇到 ${q.n} 組敵陣`), h('p', { cls: 'small' }, !q.known ? '目前沒有完整估計。' : [`起點已評估 ${q.known}／${q.n} 組，這些敵陣的平均勝率 `, h('b', {}, pct(q.avg)), q.rows[0].p < .97 ? '，最難的是：' : '。', q !== A && (c || i) ? h('span', { cls: 'muted' }, `（打到那裡之前還會再拿 ${[c && c + ' 張卡', i && i + ' 個銘文'].filter(Boolean).join('、')}）`) : '']));
     if (q.known && q.rows[0].p < .97) box.append(h('ul', { cls: 'lst' }, q.rows.filter(r => r.p < .97).slice(0, q === A ? 5 : q === N ? 4 : 3).map(li2)));
   }
-  box.append(h('h3', { cls: 'sub' }, '用現在的牌，往後每一關的勝率'), h('p', { cls: 'small muted' }, '只算手上現有的牌。之後還會再拿卡和銘文，實際會比這條線好；看哪一段先掉下來，就知道該先補什麼。'), chart(R));
+  box.append(h('h3', { cls: 'sub' }, '用現在的牌，往後每一關的勝率'), h('p', { cls: 'small muted' }, '只顯示所有敵陣都有估計的連續關卡，關卡之間的勝率使用代表關數推估。'), chart(R));
   const cw = {}, iw = {}; for (const k in R.wish || {}) { const [l] = k.split(','), v = R.wish[k]; for (const [c, q] of v.cards) if (!S.owned.some(o => o[0] === c)) (cw[c] ||= []).push([l, v.p, q]); for (const [c, i, q] of v.ins) if (S.owned.some(o => o[0] === c && o[1] !== i)) (iw[c + '|' + i] ||= []).push([l, v.p, q]); }
   const sum = a => a.reduce((s, x) => s + x[2] - x[1], 0), li = (o, name) => Object.keys(o).sort((a, b) => sum(o[b]) - sum(o[a])).slice(0, 5).map(k => h('li', {}, h('b', {}, name(k)), h('small', { cls: 'muted' }, '　' + o[k].slice(0, 3).map(x => `${nm(D.foes[x[0]].name)} ${pct(x[1])}→${pct(x[2])}`).join('、'))));
   if (Object.keys(cw).length) box.append(h('h3', { cls: 'sub' }, '現在最缺的卡'), h('ul', { cls: 'lst' }, li(cw, nm)));
@@ -222,8 +255,8 @@ function steps() {
   return h('div', { cls: 'steps' }, L.map((t, i) => h('span', { cls: i === at ? 'on' : i < at ? 'done' : '' }, t)), S.nextcard > S.stage && h('span', { style: 'background:none' }, `下次選卡在第 ${S.nextcard} 關前`));
 }
 function main() {
-  const m = $('#main'), j = S.job, k = [], go = () => act({ act: 'calc' }), nc = S.need[0]; k.push(steps());
-  if (U.editor && !j) k.push(editor());
+  const m = $('#main'), j = S.job, k = [], go = () => act({ act: 'calc', opts: U.sel }), nc = S.need[0]; k.push(steps());
+  if (U.editor && j?.state !== 'run') k.push(editor());
   if (j && j.state === 'run') k.push(working(j)); else {
     if (j?.state === 'error') k.push(h('p', { cls: 'note' }, j.error));
     if (S.stage === 51 && ['card', 'ins'].includes(S.phase)) k.push(h('p', { cls: 'note' }, '第 50 關打完了。再往下要先在遊戲裡付 1 張金券的門票，要不要付由你決定。'));
@@ -238,9 +271,10 @@ function main() {
   const y = scrollY; m.replaceChildren(...k.filter(Boolean)); scrollTo(0, y); if (!j && $('#q') && !S.rec && matchMedia('(pointer:fine)').matches) $('#q').focus({ preventScroll: true });
 }
 function render(force) {
-  if (!D || !S) return; const key = S.phase + S.stage; if (U.key !== key) { Object.assign(U, { key, sel: [...S.opts], q: '', chip: '', other: false, pick: [], slots: null }); if (sigMain) scrollTo(0, 0); }
-  if (!force && U.sel.length === 0 && S.opts.length) U.sel = [...S.opts];
-  const j = S.job, a = JSON.stringify([S.phase, S.stage, S.rec && [S.rec.secs, S.rec.opts], S.team, S.left, S.owned.length, j?.state === 'run' ? [j.title] : j?.state, U.practice, S.cand.length]), b = JSON.stringify([S.route, S.owned, S.log, S.bg.on, S.bg.pause, S.bg.doing, S.team?.team]), c = JSON.stringify([S.stage, S.left, S.phone, S.undo, !!j, U.practice, S.phase]);
+  if (!D || !S) return; const key = JSON.stringify([S.made, S.phase, S.stage, S.owned]); if (U.key !== key) { Object.assign(U, { key, sel: [...S.opts], q: '', chip: '', other: false, pick: [], oi: '', oc: '', slots: null, editor: false, ed: null }); if (sigMain) scrollTo(0, 0); }
+  if (!S.rec) { U.pick = []; U.oi = U.oc = ''; U.other = false; }
+  if (!force && !writes && JSON.stringify(U.sel) !== JSON.stringify(S.opts)) { U.sel = [...S.opts]; sigMain = ''; }
+  const j = S.job, a = JSON.stringify([S.phase, S.stage, S.rec && [S.rec.secs, S.rec.opts], S.team, S.left, S.owned, S.adv, j?.state === 'run' ? [j.title] : j?.state, U.practice, S.cand.length]), b = JSON.stringify([S.route, S.phase, S.left, S.owned, S.log, S.bg.on, S.bg.pause, S.bg.doing, S.team?.team]), c = JSON.stringify([S.stage, S.left, S.phone, S.undo, j?.state, U.practice, S.phase]);
   if (force || c !== sigTop) { sigTop = c; top_(); }
   if (force || a !== sigMain) { sigMain = a; main(); } else if (j?.state === 'run') $('#job')?.replaceWith(working(j));
   if (b !== sigSide) { sigSide = b; const o = [...document.querySelectorAll('#side details[open]')].length; side(); }

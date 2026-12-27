@@ -1,5 +1,5 @@
 """好隊的骨架：每組敵陣過去找到的好隊（卡的順序、兵法），新的一輪持牌不同時拿來改成現有的卡當起點，不用每次從零找。
-build：從 2026-12-25 那輪的隊庫和全卡池搜尋整理成 kb.json；add：把一輪打完的隊庫（know.json）也加進來。"""
+build：從 2026-12-25 那輪的隊庫和全卡池搜尋整理成 kb.json；add：把一輪打完的隊庫（know-v2.json）也加進來。"""
 import collections, glob, json, random, sys
 import rogsim as R
 
@@ -78,7 +78,7 @@ def build(W):
 def add(f):
     """把一輪的隊庫加進骨架。"""
     D = collections.defaultdict(list); [D[l].append((r[3], tuple(r[0]), r[1], r[2])) for l, v in KB.items() for r in v]
-    for k, v in json.load(open(f, encoding='utf-8'))['T'].items(): l, T = map(int, k.split(',')); D[l] += [(w / n, tuple(c for c, _ in t), sid, T) for t, sid, w, n, _ in v if n >= 100]
+    for k, v in json.load(open(f, encoding='utf-8'))['T'].items(): l, T = map(int, k.split(',')); D[l] += [(w / n, tuple(c for c, _ in t), sid, T) for t, sid, w, n, *_ in v if n >= 100]
     return save(D)
 
 

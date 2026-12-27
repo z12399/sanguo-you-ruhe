@@ -9,9 +9,11 @@ import rogsim as R, brain as B, offer, job, know, picks, open8, names as N
 from bg import Bg
 
 PORT = int(os.environ.get('SG_PORT') or 8777); F = R.WORK / 'page.json'; LOCK = threading.RLock(); SHOW = '--no-browser' not in sys.argv and not os.environ.get('SG_NOBROWSER')
-new = lambda: dict(v=1, made=time.strftime('%Y-%m-%d %H:%M'), stage=1, phase='open20', owned=[], left=dict(reset=10, refresh=10), opts=[], foe=None, slots=[], team=None, last=None, rec=None, log=[], used=dict(reset=0, refresh=0))
+new = lambda: dict(v=2, made=time.strftime('%Y-%m-%d %H:%M'), stage=1, phase='open20', owned=[], left=dict(reset=10, refresh=10), opts=[], foe=None, slots=[], team=None, last=None, rec=None, log=[], used=dict(reset=0, refresh=0))
 try: S = json.loads(F.read_text(encoding='utf-8'))
-except Exception: S = new()
+except FileNotFoundError: S = new()
+except json.JSONDecodeError as e:
+    raise ValueError(f'存檔格式錯誤，請先檢查 {F}。原檔未覆寫。') from e
 UNDO = []
 K = know.Know(); PHONE = dict(ok=None, level=None, temp=None, plug=None, hard=False, why='')
 own = lambda: {c: i for c, i in S['owned']}
@@ -37,6 +39,38 @@ def cand():
     return []
 
 
+def valid_team(t):
+    if not t or t.get('sid') not in N.SID: return False
+    cards = t.get('team', [])
+    have = own()
+    return (1 <= len(cards) <= 8 and len({c for c, _ in cards}) == len(cards)
+            and all(have.get(c) == i for c, i in cards)
+            and R.cost(R.deck(cards)) <= R.cap(S['stage']))
+
+
+def reconcile():
+    """保留戰鬥紀錄。上一隊只用目前還持有的卡和現有銘文。"""
+    have = own()
+    if S['last']:
+        kept = [[c, have[c]] for c, _ in S['last']['team'] if c in have]
+        S['last'] = {**S['last'], 'team': kept} if kept else None
+    S.update(team=None, rec=None)
+    if S['phase'] == 'fight': S['phase'] = 'foe'
+    if S['phase'] != 'lost': S.update(foe=None, slots=[])
+    allowed = set(cand())
+    S['opts'] = [x for x in S['opts'] if x in allowed]
+
+
+if S.get('v', 1) < 2:
+    # 舊版推薦缺少版本覆蓋和樣本來源。已經輸掉的場次仍須記錄重置或刷新。
+    reconcile()
+    S['v'] = 2
+
+
+def inputs():
+    return json.dumps([S[k] for k in ('stage', 'phase', 'owned', 'opts', 'foe', 'slots', 'last')])
+
+
 def after_win():
     S['stage'] += 1; S.update(phase='card' if is_card(S['stage']) else 'ins', opts=[], foe=None, slots=[], rec=None, team=None); R.see()
 
@@ -45,19 +79,30 @@ def after_win():
 def compute(more=0):
     """依目前畫面開始一個計算。"""
     o, s, ph = own(), S['stage'], S['phase']; opts = list(S['opts']); n, k = need()
+    original = inputs()
+    lid, slots = S['foe'], tuple(S['slots'])
+    if ph != 'open20' and not o: raise ValueError('請先補登持牌')
+    if n and (len(set(opts)) != len(opts) or not set(opts).issubset(cand())): raise ValueError('候選已變更，請重新選擇')
     if ph in ('open20', 'card', 'ins') and len(opts) != n: raise ValueError('要點滿 %d 個，現在 %d 個' % (n, len(opts)))
     if ph == 'open20': j = job.Job('open8', '開局 20 選 8', open8.STEPS); fn = lambda j: open8.solve(j, K, opts)
-    elif ph == 'ins': dep = [c for c, _ in (S['last'] or {}).get('team', [])]; j = job.Job('ins', '第 %d 關前：銘文 5 選 1' % s, picks.INS_STEPS); fn = lambda j: picks.pick_ins(j, K, o, opts, s, dep)
+    elif ph == 'ins': dep = [c for c, _ in (S['last'] or {}).get('team', []) if c in o]; j = job.Job('ins', '第 %d 關前：銘文 5 選 1' % s, picks.INS_STEPS); fn = lambda j: picks.pick_ins(j, K, o, opts, s, dep)
     elif ph == 'card': j = job.Job('card%d' % k, '第 %d 關前：%d 張選 %d 張' % (s, n, k), picks.CARD_STEPS); fn = lambda j: picks.pick_cards(j, K, o, opts, s, k)
-    elif ph in ('foe', 'fight', 'lost') and S['foe']:
-        lid = S['foe']; prev = (S['last'] or {}).get('team'); R.see(lid, S['slots']) if any(S['slots'] or []) else R.see(); j = job.Job('foe', '第 %d 關：%s' % (s, N.foe(lid)), picks.FOE_STEPS); fn = lambda j: picks.lineup(j, K, o, s, lid, prev, more)
+    elif ph in ('foe', 'fight') and lid:
+        prev = (S['last'] or {}).get('team'); j = job.Job('foe', '第 %d 關：%s' % (s, N.foe(lid)), picks.FOE_STEPS); fn = lambda j: picks.lineup(j, K, o, s, lid, prev, more)
     else: raise ValueError('還沒選好要算什麼')
 
     def go(j):
-        r = fn(j)
+        R.see(lid, slots)
+        try:
+            r = fn(j)
+        finally:
+            R.see()
         with LOCK:
-            if S['stage'] == s and S['phase'] == ph: S['rec'] = dict(phase=ph, opts=opts, secs=round(time.time() - j.t0), early=j.want, **r)
-            if ph in ('foe', 'fight', 'lost') and S['stage'] == s: S['team'] = r['best']; S['phase'] = 'fight'
+            if inputs() != original: raise ValueError('輸入已更新，請重新計算')
+            if ph in ('foe', 'fight'):
+                if not valid_team(r['best']): raise ValueError('推薦隊伍與持牌或統率不符，請重新計算')
+                S.update(team=r['best'], phase='fight')
+            S['rec'] = dict(phase=ph, opts=opts, secs=round(job.clock() - j.t0), early=j.want, **r)
             save()
         K.save(); return True
     S['rec'] = None if ph != 'fight' else S['rec']; job.start(j, go)
@@ -67,31 +112,35 @@ def act(d):
     global S
     a = d.get('act'); busy = job.NOW is not None
     if a == 'stop':
-        if job.NOW: job.NOW.want = True
+        current = job.NOW
+        if current: current.want = True
         return
     if a == 'bg': BG.on = bool(d.get('on')); return
-    if busy and a not in ('opts',): raise ValueError('還在計算，先等它跑完或按「不等了」')
+    if busy: raise ValueError('還在計算，先等它跑完或按「不等了」')
     if a == 'opts':
+        if not need()[0]: raise ValueError('目前不是選卡或銘文的步驟')
         c = set(cand()); L = [x for x in dict.fromkeys(d['opts']) if x in c][:need()[0]]; S['opts'] = L; S['rec'] = None if S['rec'] and sorted(S['rec'].get('opts', [])) != sorted(L) else S['rec']; save(); return
-    if a == 'calc': compute(float(d.get('more') or 0)); save(); return
+    if a == 'calc':
+        if 'opts' in d and d['opts'] != S['opts']: raise ValueError('候選已變更，請重新確認')
+        compute(float(d.get('more') or 0)); save(); return
     if a == 'undo':
         if not UNDO: raise ValueError('沒有上一步了')
-        x = UNDO.pop(); log = S['log'][:x['log']]; S = {**x, 'log': log}; save(); return
+        x = UNDO.pop(); log = S['log'][:x['log']]; S = {**x, 'log': log}; _R[0] = BG.sig = LASTJ[0] = None; save(); return
     snap()
     try:
         if a == 'new':
-            (R.WORK / ('page-%s.json' % time.strftime('%Y%m%d-%H%M%S'))).write_text(json.dumps(S, ensure_ascii=False), encoding='utf-8'); S = new(); UNDO.clear(); K.reset()
+            (R.WORK / ('page-%s.json' % time.strftime('%Y%m%d-%H%M%S'))).write_text(json.dumps(S, ensure_ascii=False), encoding='utf-8'); S = new(); UNDO.clear(); K.reset(); _R[0] = BG.sig = LASTJ[0] = None
         elif a == 'take8':
             c = list(dict.fromkeys(d['cards']))
-            if len(c) != 8 or S['phase'] != 'open20': raise ValueError('要剛好 8 張')
+            if len(c) != 8 or S['phase'] != 'open20' or not set(c).issubset(S['opts']): raise ValueError('請從候選卡裡選 8 張')
             S['log'].append(dict(stage=0, kind='open', opts=S['opts'], cards=c, rec=bool(S['rec']) and sorted(S['rec']['rows'][0]['cards']) == sorted(c))); S.update(owned=[[x, ''] for x in c], phase='foe', opts=[], rec=None)
         elif a == 'takecards':
             c = list(dict.fromkeys(d['cards'])); k = need()[1]
-            if S['phase'] != 'card' or len(c) != k or any(x in own() for x in c): raise ValueError('要剛好 %d 張、而且是還沒有的卡' % k)
+            if S['phase'] != 'card' or len(c) != k or not set(c).issubset(S['opts']) or any(x in own() for x in c): raise ValueError('要剛好 %d 張、而且是還沒有的卡' % k)
             S['log'].append(dict(stage=S['stage'], kind='card', opts=S['opts'], cards=c, rec=bool(S['rec']) and sorted(S['rec']['rows'][0]['cards']) == sorted(c))); S['owned'] += [[x, ''] for x in c]; S.update(phase='foe', opts=[], rec=None)
         elif a == 'takeins':
             i, c = d['ins'], d.get('to')
-            if S['phase'] != 'ins' or i not in R.IID: raise ValueError('現在不是選銘文')
+            if S['phase'] != 'ins' or i not in R.IID or i not in S['opts']: raise ValueError('請從目前的候選銘文中選擇')
             if c:
                 if c not in own(): raise ValueError('沒有這張卡')
                 if R.IID[i] in B.C[R.CID[c]]: raise ValueError('%s不能裝%s（和原本的技能衝突）' % (N.c(c), N.i(i)))
@@ -100,29 +149,53 @@ def act(d):
             if S['phase'] not in ('ins', 'card'): raise ValueError('這一步不能略過')
             S['log'].append(dict(stage=S['stage'], kind='skip')); S.update(phase='foe', opts=[], rec=None)
         elif a == 'foe':
+            if S['phase'] != 'foe': raise ValueError('請先完成上一步')
             l = int(d['lid'])
             if l not in R.level_ids(S['stage']): raise ValueError('這一關不會出現這組敵陣')
-            S.update(foe=l, slots=[int(x or 0) for x in d.get('slots') or []], phase='foe', team=None, rec=None); compute()
+            slots = [int(x or 0) for x in d.get('slots') or []]
+            allowed = R.slot_ids(l)
+            if slots and (len(slots) != len(allowed) or any(x and (S['stage'] > 120 or x not in ids)
+                                                         for x, ids in zip(slots, allowed))):
+                raise ValueError('敵方可見的格子與本關不符')
+            S.update(foe=l, slots=slots, phase='foe', team=None, rec=None); compute()
         elif a == 'useteam':
-            r = S['rec']; S['team'] = ([r['best']] + r['alt'])[int(d['k'])]
+            r, k = S['rec'], int(d['k'])
+            if S['phase'] != 'fight' or not r or not 0 <= k <= len(r['alt']): raise ValueError('請重新選擇隊伍')
+            team = ([r['best']] + r['alt'])[k]
+            if not valid_team(team): raise ValueError('隊伍已變更，請重新計算')
+            S['team'] = team
         elif a in ('win', 'lose'):
             t = S['team']
-            if S['phase'] != 'fight' or not t: raise ValueError('還沒有這一關的隊')
+            if S['phase'] != 'fight' or not valid_team(t): raise ValueError('請按目前持牌重新計算出戰隊伍')
             S['log'].append(dict(stage=S['stage'], kind='fight', lid=S['foe'], team=t['team'], sid=t['sid'], p=t['p'], win=a == 'win')); S['last'] = dict(team=t['team'], sid=t['sid'])
             if a == 'win': after_win()
             else: S['phase'] = 'lost'
         elif a in ('reset', 'refresh'):
+            if not S['foe'] or S['phase'] != ('lost' if a == 'reset' else 'fight'):
+                raise ValueError('這一步不能重置或刷新')
             if S['left'][a] <= 0: raise ValueError('已經用完了；再按就要花金券，先停下來')
             S['left'][a] -= 1; S['used'][a] += 1; S['log'].append(dict(stage=S['stage'], kind=a, lid=S['foe']))
-            if a == 'reset': S['phase'] = 'fight'
+            if a == 'reset' and valid_team(S['team']): S['phase'] = 'fight'
             else: S.update(phase='foe', foe=None, slots=[], team=None, rec=None); R.see()
         elif a == 'edit':                                     # 直接改持牌、關數、剩餘次數（補登或打錯）
+            before = own()
             if 'owned' in d:
                 L = [[c, i or ''] for c, i in d['owned']]
                 if any(c not in R.CID or (i and i not in R.IID) for c, i in L) or len({c for c, _ in L}) != len(L): raise ValueError('有不認得的卡或重複的卡')
+                if any(i and R.IID[i] in B.C[R.CID[c]] for c, i in L): raise ValueError('有銘文和原本的技能衝突')
                 S['owned'] = L
             if 'left' in d: S['left'] = {k: max(0, min(99, int(d['left'][k]))) for k in ('reset', 'refresh')}
-            if 'stage' in d: s = max(1, int(d['stage'])); S.update(stage=s, phase=d.get('phase') or ('foe' if s == 1 else 'card' if is_card(s) else 'ins'), opts=[], foe=None, slots=[], team=None, rec=None)
+            if 'stage' in d:
+                s = int(d['stage'])
+                if not 1 <= s <= R.SECTIONS[-1][1] + 1: raise ValueError('關數超出設定範圍')
+                ph = d.get('phase') or ('foe' if s == 1 else 'card' if is_card(s) else 'ins')
+                if ph not in ('foe', 'card', 'ins'): raise ValueError('請指定選敵陣、選卡或選銘文')
+                S.update(stage=s, phase=ph, last=None, opts=[])
+            elif S['phase'] == 'open20' and S['owned']:
+                S.update(phase='foe', opts=[])
+            if not S['owned'] and S['phase'] != 'open20': raise ValueError('請保留至少一張持牌')
+            if 'stage' in d or before != own(): reconcile()
+            _R[0] = BG.sig = LASTJ[0] = None
         else: raise ValueError('不認得的動作')
     except Exception:                                         # 有錯就整個退回動作之前，不留一半
         if UNDO: x = UNDO.pop(); S = {**x, 'log': S['log'][:x['log']]}
@@ -151,11 +224,14 @@ _R = [None, None]
 
 def view():
     with LOCK:
-        o, s = own(), S['stage']; key = (s, str(S['owned']), S['left']['reset'] + S['left']['refresh'], sum(map(len, K.T.values())), int(time.time() / 4))
-        if _R[0] != key: _R[:] = [key, picks.route(K, o, s, S['left']['reset'] + S['left']['refresh']) if o else None]
+        o, s = own(), S['stage']
+        with K.lock: size = sum(map(len, K.T.values()))
+        key = (s, str(S['owned']), S['left']['reset'], S['left']['refresh'], size, int(time.time() / 4))
+        if _R[0] != key: _R[:] = [key, picks.route(K, o, s, S['left']) if o else None]
         d = {k: S[k] for k in ('made', 'stage', 'phase', 'owned', 'left', 'opts', 'foe', 'slots', 'team', 'last', 'rec', 'used')}; j = job.NOW or LASTJ[0]
         d.update(need=need(), cand=cand(), foes=R.level_ids(s), me=R.my_level(s), foelv=R.enemy_level(s), cap=R.cap(s), job=j.view() if j else None, bg=dict(on=BG.on, doing=BG.doing, fights=job.BG['fights'], pause=job.BG['pause']), route=_R[1], phone=PHONE, undo=len(UNDO), log=S['log'][-12:], nlog=len(S['log']), wins=sum(e.get('win') is True for e in S['log']), nextcard=next(x for x in range(s + (S['phase'] not in ('card', 'ins')), s + 9) if is_card(x)))
-        if j and j is not job.NOW and j.state == 'done': d['job'] = None
+        d['adv'] = picks.advise(_R[1], S['team']['p']) if S['phase'] == 'fight' and S['team'] else None
+        if j and j.state == 'done': d['job'] = None
         return d
 
 
@@ -209,6 +285,7 @@ class H(BaseHTTPRequestHandler):
     def do_GET(s):
         if not s.mine(): return s.send(403, dict(error='只給本機用'))
         p = s.path.split('?')[0]
+        if p == '/favicon.ico': return s.send(204, b'', 'image/x-icon')
         if p == '/api/state': return s.send(200, view())
         if p == '/api/boot': return s.send(200, boot())
         if p == '/api/practice': return s.send(200, practice())
@@ -222,7 +299,7 @@ class H(BaseHTTPRequestHandler):
         try:
             with LOCK: act(json.loads(b.decode('utf-8')))
             s.send(200, view())
-        except (ValueError, KeyError, RuntimeError, IndexError) as e: s.send(400, dict(error=str(e)))
+        except (ValueError, KeyError, RuntimeError, IndexError, TypeError) as e: s.send(400, dict(error=str(e)))
 
 
 BG = Bg(K, lambda: (own(), S['stage'] + (S['phase'] in ('fight',))) if S['owned'] else None)
@@ -235,9 +312,13 @@ if __name__ == '__main__':
         print('已經有一個在開了，直接打開網頁')
         if SHOW: webbrowser.open('http://127.0.0.1:%d' % PORT)
         sys.exit()
-    srv.daemon_threads = True; threading.Thread(target=phone_loop, daemon=True).start()
-    try: phone_files()
-    except Exception as e: print('手機還沒接上：', e)
+    srv.daemon_threads = True
+    if R.FAKE:
+        PHONE.update(ok=True, why='流程測試模式，勝率不可用於實戰')
+    else:
+        threading.Thread(target=phone_loop, daemon=True).start()
+        try: phone_files()
+        except Exception as e: print('手機還沒接上：', e)
     BG.start(); print('探地牢助手已啟動：http://127.0.0.1:%d （這個視窗不要關，關掉就停了）' % PORT, flush=True)
     if SHOW: webbrowser.open('http://127.0.0.1:%d' % PORT)
     try: srv.serve_forever()

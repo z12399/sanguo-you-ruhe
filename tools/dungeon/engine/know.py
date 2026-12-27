@@ -5,7 +5,7 @@
 import collections, contextlib, json, math, random, threading, time
 import rogsim as R, brain as B, opt, fast, draft, job, kb, names as N
 
-ANCH = {1: (10,), 10: (20, 30), 30: (45, 60), 60: (75, 95, 120), 120: (140, 165, 190), 200: (225, 260, 295), 300: (320, 355, 390, 420)}      # {區段起點（以已過關數算，所以第一段是第 1～10 關）: 代表關數}
+ANCH = {1: (10,), 10: (20, 30), 30: (45, 60), 60: (75, 95, 120), 120: (140, 165, 190, 200), 200: (225, 260, 295, 300), 300: (320, 355, 390, 420)}      # {區段起點（以已過關數算，所以第一段是第 1～10 關）: 代表關數}
 SEC = [(a, b, ANCH[a]) for a, b, _ in R.SECTIONS]
 use = draft.use
 KEEP = 60                                                   # 每個評估點最多留幾隊
@@ -30,7 +30,7 @@ def anchor(x):
 def points(stage, H=36, half=None):
     """從第 stage 關起的 H 關，每個評估點大約會遇到幾次。half＝幾關後只算一半（銘文之後會被換掉，越遠越不值錢）。"""
     w = collections.defaultdict(float)
-    for x in range(stage, stage + H):
+    for x in range(stage, min(stage + H, SEC[-1][1] + 2)):
         ids = R.level_ids(x)
         for l in ids: w[(l, anchor(x))] += (.5 ** ((x - stage) / half) if half else 1) / len(ids)
     return dict(w)
@@ -51,6 +51,8 @@ class Srch(fast.Fast):
 
     def _nb(s, c, k):
         """全部卡都上場時（開局只有 8 張）沒有替補可換：只換順序、兵法，或少帶一張。"""
+        if len(s.owned) == 1:
+            return {(c[0], sid, c[2]) for sid in s.sids if sid != c[1]}
         if len(c[0]) < len(s.owned): return super()._nb(c, k)
         r = s.rng; out = set()
         for _ in range(k * 4):
@@ -84,26 +86,89 @@ def evals(G, q, block, tag):
 
 
 class Know:
-    F = R.WORK / 'know.json'
+    # 舊檔缺少種子和設定資訊，保留原件，不把無法去重的場數帶入新隊庫。
+    F = R.WORK / 'know-v2.json'
 
-    def __init__(s):
-        s.T = collections.defaultdict(dict); s.eff = collections.defaultdict(float); s.via = {}; s.lock = threading.RLock(); s.dirty = False; s.wish = {}; s.load()
+    def __init__(s, transient=False):
+        s.T = collections.defaultdict(dict)
+        s.eff = collections.defaultdict(float)
+        s.lock = threading.RLock()
+        s.writer = threading.Lock()
+        s.dirty = False
+        s.wish = {}
+        s.visibility = R.visible()
+        s.transient = transient or s.visibility[0] is not None
+        s.audit = {}
+        if not s.transient:
+            s.load()
 
-    # ---- 存取 ----
     def load(s):
-        try: d = json.loads(s.F.read_text(encoding='utf-8'))
-        except Exception: return
-        for k, v in d['T'].items(): s.T[tuple(map(int, k.split(',')))] = {(tuple((c, i) for c, i in t), sid): [w, n, m] for t, sid, w, n, m in v}
-        s.eff.update({tuple(map(int, k.split(','))): v for k, v in d.get('eff', {}).items()}); s.wish = d.get('wish', {})
+        try:
+            d = json.loads(s.F.read_text(encoding='utf-8'))
+        except (FileNotFoundError, json.JSONDecodeError):
+            return
+        if d.get('config') != R.CONFIG_ID:
+            return
+        for k, rows in d['T'].items():
+            point = tuple(map(int, k.split(',')))
+            for team, sid, _, _, _, blocks in rows:
+                key = (tuple(map(tuple, team)), sid)
+                for seed, (wins, count, margin) in blocks.items():
+                    s.record(point, key, int(seed), wins, count, margin)
+        s.eff.update({tuple(map(int, k.split(','))): v for k, v in d.get('eff', {}).items()})
+        s.audit = {tuple(map(int, k.split(','))): v for k, v in d.get('audit', {}).items()}
+        s.dirty = False
 
     def save(s, force=False):
-        if not (s.dirty or force): return
-        with s.lock: d = dict(T={'%d,%d' % q: [[[list(x) for x in t], sid, *v] for (t, sid), v in D.items()] for q, D in s.T.items() if D}, eff={'%d,%d' % q: round(v, 1) for q, v in s.eff.items()}, wish=s.wish); s.dirty = False
-        if not job.store(s.F, d): s.dirty = True
+        if s.transient:
+            return
+        with s.writer:
+            with s.lock:
+                if not (s.dirty or force):
+                    return
+                rows = {'%d,%d' % p: [[t, sid, w, n, m, blocks.copy()]
+                        for (t, sid), (w, n, m, blocks) in entries.items()]
+                        for p, entries in s.T.items() if entries}
+                d = dict(config=R.CONFIG_ID, T=rows,
+                         eff={'%d,%d' % p: v for p, v in s.eff.items()},
+                         audit={'%d,%d' % p: v for p, v in s.audit.items()})
+                s.dirty = False
+            try:
+                if not job.store(s.F, d):
+                    s.dirty = True
+            except OSError:
+                s.dirty = True
+                raise
 
     def reset(s):
-        with s.lock: s.T.clear(); s.eff.clear(); s.wish = {}; s.dirty = True
+        with s.lock:
+            s.T.clear()
+            s.eff.clear()
+            s.audit.clear()
+            s.wish = {}
+            s.dirty = True
         s.save(True)
+
+    def audit_seed(s, point):
+        # 100～999 留給逐關複驗。回繞時同一批仍然只計一次。
+        with s.lock:
+            seed = s.audit.get(point, 100)
+            s.audit[point] = 100 + (seed - 99) % 900
+            s.dirty = True
+            return seed
+
+    def record(s, point, key, seed, wins, count, margin):
+        """呼叫者持鎖。同一起始種子的較長區間替換短區間，不累加交集。"""
+        row = s.T[point].setdefault(key, [0, 0, 0., {}])
+        prev_w, prev_n, prev_m = row[3].get(seed, (0, 0, 0.))
+        if count <= prev_n:
+            return
+        total = row[1] + count - prev_n
+        row[2] = (row[1] * row[2] + count * margin - prev_n * prev_m) / total
+        row[0] += wins - prev_w
+        row[1] = total
+        row[3][seed] = (wins, count, margin)
+        s.dirty = True
 
     # ---- 打 ----
     @staticmethod
@@ -115,15 +180,33 @@ class Know:
 
     def rate(s, items, q, sd=1, tag='kn', keep=True):
         """items＝[((敵陣, 關數), 隊, 兵法)] → [(勝率, 剩牌差)]。同一敵陣、同一 sd 用同一組亂數，新舊可以成對比。keep＝記進隊庫。"""
-        U = list(dict.fromkeys(items)); z = R.run([(tuple(enc(x) for x in t), sid, 0, p[1], p[0]) for p, t, sid in U], q, seed0=sd, tag=tag) if U else []; m = {}
+        if s.visibility != R.visible():
+            raise ValueError('眼前敵陣與隊庫的可見資訊不同')
+        todo, result = [], {}
         with s.lock:
-            for x, o in zip(U, z):
-                g = o['left_down'] - o['left_up']; m[x] = (o['win'] / o['n'], g)
-                if keep: v = s.T[x[0]].setdefault((x[1], x[2]), [0, 0, 0.]); v[2] = (v[2] * v[1] + g * o['n']) / (v[1] + o['n']); v[0] += o['win']; v[1] += o['n']; s.dirty = True
-            if keep:
-                for p in {x[0] for x in U}:
-                    if len(s.T[p]) > KEEP * 1.5: s.trim(p)
-        return [m[x] for x in items]
+            for x in dict.fromkeys(items):
+                p, t, sid = x
+                prev = s.T.get(p, {}).get((t, sid))
+                block = prev[3].get(sd) if keep and prev else None
+                if block and block[1] == q:
+                    result[x] = (block[0] / q, block[2])
+                else:
+                    todo.append(x)
+        if todo:
+            jobs = [(tuple(enc(x) for x in t), sid, 0, p[1], p[0]) for p, t, sid in todo]
+            outputs = R.run(jobs, q, seed0=sd, tag=tag)
+            with s.lock:
+                for x, o in zip(todo, outputs, strict=True):
+                    p, t, sid = x
+                    margin = o['left_down'] - o['left_up']
+                    result[x] = (o['win'] / o['n'], margin)
+                    if keep:
+                        s.record(p, (t, sid), sd, o['win'], o['n'], margin)
+                if keep:
+                    for p in {x[0] for x in todo}:
+                        if len(s.T[p]) > KEEP * 1.5:
+                            s.trim(p)
+        return [result[x] for x in items]
 
     def trim(s, p):
         """隊太多就留好的；每種「用到的卡」至少留最好的一隊，之後換卡才有得比。"""
@@ -137,10 +220,21 @@ class Know:
     def val(v): return (v[0] + .5) / (v[1] + 1) - .4 / (v[1] + 4) ** .5 + .02 * math.tanh(v[2] / 3)      # 場數少的保守估
 
     # ---- 查 ----
-    def top(s, p, own, k=5, new=(), without=None):
+    def top(s, p, own, k=5, new=(), without=None, covered=False):
         """評估點 p 現在湊得齊的好隊 [(勝率, 隊, 兵法, 場數)]。own＝{卡: 銘文}；new＝假設也拿到的卡（沒銘文，已經有的以 own 為準）；without＝不准用的卡。"""
         h = {**{c: '' for c in new}, **own}
-        with s.lock: L = [(s.val(v), v[0] / v[1], t, sid, v[1]) for (t, sid), v in s.T.get(p, {}).items() if v[1] and all(h.get(c) == i for c, i in t) and (without is None or all(c != without for c, _ in t))]
+        def complete(blocks):
+            # 至少一批獨立覆蓋所有版本。sweep 的完整三批中，最後一批有 160 場。
+            variants = len(R.variants(p[0], R.seen_slots(p[0])))
+            return any((n >= 208 if seed == -1 else n >= variants and
+                        len(R.allocation(p[0], R.seen_slots(p[0]), n, seed)) == variants)
+                       for seed, (_, n, _) in blocks.items())
+
+        with s.lock:
+            L = [(s.val(v), v[0] / v[1], t, sid, v[1]) for (t, sid), v in s.T.get(p, {}).items()
+                 if v[1] and all(h.get(c) == i for c, i in t)
+                 and (without is None or all(c != without for c, _ in t))
+                 and (not covered or complete(v[3]))]
         L.sort(key=lambda x: -x[0]); return [x[1:] for x in L[:k]]
 
     def best(s, p, own, **k): r = s.top(p, own, 1, **k); return r[0] if r else (0., (), 0, 0)
@@ -215,7 +309,9 @@ class Know:
         with s.lock:
             for c in [c for c in o.top(3 * k) if o.stat[c][1] >= least][:k]:
                 t = (tuple(L[i] for i in c[0]), c[1])
-                if t not in s.T[p]: w, n = o.stat[c]; s.T[p][t] = [w, n, o.mar[c][0] / max(1, o.mar[c][1])]; s.dirty = True
+                # sweep 固定三輪依序使用 1000、1001、1002，同一隊只保留最長前綴。
+                w, n = o.stat[c]
+                s.record(p, t, -1, w, n, o.mar[c][0] / max(1, o.mar[c][1]))
             if len(s.T[p]) > KEEP * 1.5: s.trim(p)
 
     def sweep(s, G, rounds=4, cand=36, first=60, tag='sw', C=None, S=None, mix=.4, stop=.985, watch=None, end=0):
@@ -238,10 +334,7 @@ class Know:
             if watch: watch()
         evals([(o, o.top(2)) for o, _, _ in O], 160, 2, tag); [s.put(p, o, L) for o, p, L in O]
         with s.lock:
-            for o, p, L in O:                               # 前兩隊補上更多場數
-                for c in o.top(2):
-                    t = (tuple(L[i] for i in c[0]), c[1]); v = s.T[p].get(t)
-                    if v and v[1] < o.stat[c][1]: v[0], v[1] = o.stat[c]
+            for _, p, _ in O:
                 s.eff[p] += 2
         return [x[0] for x in O]
 
