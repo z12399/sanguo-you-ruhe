@@ -43,7 +43,7 @@ def gains(cards, stage, secs=9., nw=16, tag='po', quiet=True, plan=False):
     K = [x for l in by for _, x in sorted(by[l], key=lambda z: -z[0])[:4]]; L = collections.defaultdict(list)
     for x, z in zip(K, run(K, 250, 12)): L[x[2]].append((z[0], x))
     for l in L: L[l].sort(key=lambda z: -z[0])
-    base = {l: L[l][0][0] for l in L}; ids = [l for l in L if base[l] < .985]
+    base = {l: L[l][0][0] for l in L}; ids = [l for l in L if base[l] < (.97 if plan else .985)]; nw = min(nw, 12) if plan else nw      # 2026-12-27：省時間，已經 97% 的敵陣新卡最多也只多 3 個百分點
 
     def slots(t, c, cap):
         c0 = sum(cost[x] for x in t); a = [t[:i] + (c,) + t[i + 1:] for i in range(len(t)) if c0 - cost[t[i]] + cost[c] <= cap]
@@ -63,7 +63,7 @@ def gains(cards, stage, secs=9., nw=16, tag='po', quiet=True, plan=False):
         i, (c, l) = j; o = Must(own + ([(c, '')] if c else []), TL[l], [l], tag='%s%d' % (tag, i % 3)); o.must = len(own) if c else None; ix = {n: q for q, (n, _) in enumerate(o.owned)}
         sd = [(tuple(ix[n] for n in x[0]), x[1], 0) for x in seeds.get((c, l), [])] + [(tuple(ix[n] for n in x[0]), x[1], 0) for x in C.get((c, l), [])] + ([(tuple(ix[n] for n in x[0]), x[1], 0) for _, x in L[l]] if not c else [])
         r = o.search(seeds=[x for x in dict.fromkeys(sd) if o.ok(x[0])], wide=60, secs=secs, final=400); return c, l, r[0][0], [[list(o.owned[q]) for q in r[0][1][0]], r[0][1][1], round(r[0][0], 3)]
-    W = list(enumerate((c, l) for l in hard for c in [None] + [c for c in sorted(cards, key=lambda c: -G[c][l])[:3] if G[c][l] > base[l] - .15]))      # 每組只深搜對照組和最有希望的 3 張
+    W = list(enumerate((c, l) for l in hard for c in [None] + [c for c in sorted(cards, key=lambda c: -G[c][l])[:2 if plan else 3] if G[c][l] > base[l] - (.08 if plan else .15)]))      # 每組只深搜對照組和最有希望的 2～3 張
     V = []
     for i in range(0, len(W), 3):
         with ThreadPoolExecutor(3) as ex:

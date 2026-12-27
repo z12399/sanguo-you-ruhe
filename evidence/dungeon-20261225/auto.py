@@ -275,6 +275,35 @@ def lib_seeds(d, o, lid):
 BUSY = R.WORK / 'busy'                    # 有這個檔時背景陣容庫暫停，讓出手機
 
 
+def secs_of(c, cur, sid):
+    """把佈陣從 cur（卡的編號順序）、兵法 sid 改成候選 c 大約要幾秒：照 set_team 的做法數換幾張、換幾次位、要不要換兵法。完全一樣就 0。"""
+    want = list(c[0]); now = list(cur); out = [i for i in now if i not in want]; add = [i for i in want if i not in now]; n = len(add) + max(0, len(out) - len(add))
+    for x in sorted(add, key=lambda x: not (want.index(x) < len(now) and now[want.index(x)] in out)):
+        q = want.index(x)
+        if q < len(now) and now[q] in out: out.remove(now[q]); now[q] = x
+        elif out: now[now.index(out.pop())] = x
+        else: now.append(x)
+    now = [i for i in now if i not in out]; m = 0
+    for j in range(len(want)):
+        if now[j] != want[j]: q = now.index(want[j]); now[q], now[j] = now[j], now[q]; m += 1
+    return 0 if not (n or m or c[1] != sid) else 14 + 10 * n + 4 * m + 14 * (c[1] != sid)
+
+
+NEAR = (.005, .0001)                      # 找省時間的隊：勝率最多讓 0.5 個百分點，再加上每省 1 秒 0.01 個百分點
+
+
+def near(o, r, e, stage):
+    """幾隊差不多穩時，挑排起來最省時間的：現在佈陣上的隊直接用最省，其次是換一張、換兵法。2026-12-27 量到：完全不動的關 22 秒打完，換 1～7 張的要 75～145 秒。"""
+    pos = {n: i for i, (n, _) in enumerate(o.owned)}; cur = tuple(pos[n] for n in e['deck'] if n in pos); sid = e['sid']; ok = lambda c: o.ok(c[0]) and (stage % 5 == 0 or sum(o.c[i] for i in c[0]) <= o.cap - 2)
+    b0 = r[0][1]; T = [c for _, c in r[:5]] + o.top(8); new = list(dict.fromkeys(i for c in T for i in c[0] if i not in cur)); ss = list(dict.fromkeys([sid, b0[1]]))
+    V = [(cur, s, 0) for s in o.sids] + [(cur[:j] + (i,) + cur[j + 1:], s, 0) for i in new for j in range(len(cur)) for s in ss] + [c for _, c in r] + o.top(40); V = [c for c in dict.fromkeys(V) if ok(c)]
+    o.eval(V, 60, 43); t = {c: secs_of(c, cur, sid) for c in V + [b0]}; w = lambda c, k: o.stat[(c, k)][0] / o.stat[(c, k)][1]
+    K = sorted(V, key=lambda c: -(w(c, 43) - NEAR[1] * t[c]))[:8]; o.eval(K + [b0], 1000, 42); G = [c for c in K if w(c, 42) >= w(b0, 42) - NEAR[0] - NEAR[1] * max(0, t[b0] - t[c])]
+    b = max(G + [b0], key=lambda c: w(c, 42) - NEAR[1] * t[c])
+    if t[b] < t[b0]: say('  改用省時間的隊：%.1f%% → %.1f%%，排陣約 %d → %d 秒' % (100 * w(b0, 42), 100 * w(b, 42), t[b0], t[b])); return [(w(b, 42), b)] + [x for x in r if x[1] != b]
+    return r
+
+
 def find_team(d, stage, lid, secs):
     """先用陣容庫當種子快搜；不夠穩就加深。回傳 (Opt, [(勝率, 候選)...])。"""
     BUSY.write_text(str(time.time()))
@@ -284,17 +313,17 @@ def find_team(d, stage, lid, secs):
         r = o.search(seeds=seeds, wide=200, secs=secs, final=400) if stage > 100 else o.search(seeds=seeds, iters=12, wide=260, per0=10, secs=secs, final=400, quiet=True)
         alt = None
         for b in ((40,) if stage < 30 else (45, 110) if stage < 60 else (60, 180) if stage < 101 else (40, 100, 200, 300)):
-            if r[0][0] >= (.93 if stage < 30 else .965 if stage < 166 else .985): break
+            if r[0][0] >= (.93 if stage < 30 else .965 if stage < 166 else .955 if b == 40 else .88): break      # 2026-12-27：剩下的時間變成限制，九成五以上不再加深、九成附近只加深 40 秒（之前 100 秒那次幾乎都是 0）
             if stage > 100 and alt is None:                       # 別組敵陣的好隊、別的兵法拿來互試，免得一直卡在同一種打法
                 pos = {n: i for i, (n, _) in enumerate(o.owned)}; X = cross.cross([tuple(x) for x in o.owned], T, lid, keep=24); alt = [(tuple(pos[n] for n in t), s, 0) for _, t, s in X]
                 say('  互試別組好隊：最好 %.0f%%（兵法%d）' % (100 * X[0][0], X[0][2]))
             o2, q = fast.deep(o.owned, T, lid, b, seeds=[c for _, c in r] + seeds, alt=alt) if stage > 100 else deepw.deep(o.owned, stage, lid, b, seeds=[c for _, c in r] + seeds)
             say('  加深 %d 秒 %.1f%% → %.1f%%（%s）' % (b, 100 * r[0][0], 100 * q[0][0], o2.info)); up = q[0][0] - r[0][0]; r = q if up > 0 else sorted(r + q, key=lambda x: -x[0])
-            if up < .006 and r[0][0] >= (FLOOR if stage < 166 else .85): break                 # 幾個起點都到頂了，再加深也沒用（2026-12-26 統計第 206～232 關：前 40 秒沒進步的，再加 100 秒也都是 0，白花 2 分鐘的電）
+            if up < .006 and (r[0][0] >= (FLOOR if stage < 166 else .7) or b >= 100): break                 # 幾個起點都到頂了，再加深也沒用（2026-12-26 統計第 206～232 關：前 40 秒沒進步的，再加 100 秒也都是 0，白花 2 分鐘的電）
             if stage > 100 and r[0][0] < {40: .06, 100: .2}.get(b, 0): break      # 差太多，再搜也到不了該打的勝率，省下電力直接考慮刷新
-        if stage > 160 and r[0][0] < .85:                      # 難隊再從低關數爬一次坡（climb.py），找直接搜尋跳不過去的打法
+        if stage > 160 and r[0][0] < .8:                      # 難隊再從低關數爬一次坡（climb.py），找直接搜尋跳不過去的打法
             own = [tuple(x) for x in o.owned]; pos = {n: i for i, (n, _) in enumerate(own)}; st = sorted({max(105, T - k) for k in (50, 34, 20, 9, 0)})
-            q = climb.climb(own, lid, 40, tag='fc', say=lambda *x, **k: None, steps=st, extra=[([own[i][0] for i in c[0]], c[1]) for _, c in r[:6]])
+            q = climb.climb(own, lid, 15, tag='fc', say=lambda *x, **k: None, steps=st, extra=[([own[i][0] for i in c[0]], c[1]) for _, c in r[:6]])
             z = [(tuple(pos[n] for n, _ in x[2]), x[3], 0) for x in q if x[0] >= T - 9]; o.eval(z + [r[0][1]], 1000, 42); f = lambda c: o.stat[(c, 42)][0] / o.stat[(c, 42)][1]
             say('  爬坡 %s｜這關 %.1f%% → %.1f%%' % (' '.join('%d:%.0f' % (x[0], 100 * x[1]) for x in q), 100 * f(r[0][1]), 100 * max([f(c) for c in z] + [0])))
             if z and max(map(f, z)) > f(r[0][1]): b = max(z, key=f); r = [(f(b), b)] + r
@@ -307,12 +336,9 @@ def find_team(d, stage, lid, secs):
             if z:
                 b = max(z, key=f)
                 if f(b) >= f(r[0][1]) - .008: r = [(f(b), b)] + r
-        # 幾隊一樣穩時，挑跟目前佈陣差最少的，省換卡時間
+        # 幾隊差不多穩時，挑排起來最省時間的
         e = next((x for x in d['log'][::-1] if 'deck' in x), None)
-        if e and r[0][0] >= .99:
-            nm = lambda c: [o.owned[i][0] for i in c[0]]; full = sum(o.c[i] for i in r[0][1][0]) > o.cap - 2
-            z = [x for x in r if x[0] >= r[0][0] - .004 and (full or stage % 5 == 0 or sum(o.c[i] for i in x[1][0]) <= o.cap - 2)]
-            b = min(z, key=lambda x: (len(set(nm(x[1])) ^ set(e['deck'])), -x[0])); r = [b] + [x for x in r if x is not b]
+        if e and r[0][0] >= .9: r = near(o, r, e, stage)
         return o, r
     finally: BUSY.unlink(missing_ok=True)
 
