@@ -2,6 +2,8 @@
 
 ## 2026-12-27 探地牢搜尋與闖天關現卡對照
 
+- [修葺的優勢集中在哪些敵陣](smash-repair-20261227.md#修葺的優勢集中在哪些敵陣)核對 Google Android 國際版 0.43.3 的 12/25 設定、12/26 闖天關原隊與 Claude `69e9f89` 的地牢戰報，截到第 410 關。[修葺摘錄](../evidence/smash-strategy-20261227/repair-scope.csv)與[核對器](../evidence/smash-strategy-20261227/repair_scope.py)只讀舊資料。地牢離線解說未換算為闖天關勝率或層數。
+
 - [探地牢助手啟動與規劃審查](dungeon-assistant-review-20261227.md)核對 Claude 分支 `bdd23d1`、Google Android 國際版 0.43.3 的 12/25 設定、前 333 關既有紀錄及助手測試存檔。Windows 以獨立資料夾驗證原 BAT，手機僅查連線與檔案，未新增戰鬥。
 - 使用者於 12/27 確認[闖天關每場只能帶一種兵法](rules.md)。[單項升級與替換代價](smash-strategy-20261227.md)依 12/26 [原隊兵法、首放回合與勝率](../evidence/smash-retest-20261226/site-teams.json)核對。遊戲資料沿用 Google Android 國際版 0.43.3，未新增戰鬥。
 - [五種兵法與推關門檻](smash-strategy-20261227.md)使用 Google Android 國際版 0.43.3 的 NumberConfig、12/25 設定與兵法成本、12/26 闖天關舊戰績。另從 12/27 台北 07:26、08:32 的地牢搜尋中，核對與闖天關共用敵陣的[159 組兵法對照](../evidence/smash-strategy-20261227/pairs.json)。只讀舊資料。
