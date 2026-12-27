@@ -40,7 +40,7 @@ def resources():
     items = load("evidence/roster-20261225/items.json")
     catalogue = load("site/data/catalog.json")
     costs = items["strategy_cost_by_level"]
-    paid = {}
+    checked = set()
     for row in ET.parse(CFG / "Strategy.xml").iter("Strategy"):
         sid = int(row.get("ID"))
         if sid not in range(12, 17):
@@ -49,12 +49,14 @@ def resources():
         item, = [r for r in items["strategies"] if r["name"] == x["n"]]
         vs = grow[row.get("param")]
         assert x["lv"] == item["level"] and vs == x["v"] and len(vs) == 60
-        paid[sid] = {lv: sum(costs[str(j)] for j in range(item["level"] + 1, lv + 1))
-                     for lv in (40, 50, 55, 60)}
-        assert paid[sid][60] == item["to_60"]
-        print(x["n"], item["currency"], [(i, cost, vs[i - 1]) for i, cost in paid[sid].items()])
-    assert paid[12][50] + paid[13][40] == paid[12][40] + paid[13][50] == 615800
-    assert paid[12][60] - 615800 == 6200 and paid[16][60] == 628000
+        # 每場只能帶一種兵法。成本只從該項現有等級累加。
+        paid = {lv: sum(costs[str(j)] for j in range(item["level"] + 1, lv + 1))
+                for lv in (40, 50, 55, 60)}
+        assert paid[60] == item["to_60"]
+        assert item["currency"] == ("元寶" if sid == 16 else "水晶")
+        checked.add(sid)
+        print(x["n"], item["currency"], [(i, cost, vs[i - 1]) for i, cost in paid.items()])
+    assert checked == set(range(12, 17))
     assert {int(x.find("Reward/Money").get("value")) for x in smash.values()} == {5}
     assert len(smash) == 89
     ranks = {int(x.get("rankstart")): int(x.find("Money").get("value"))
@@ -121,6 +123,14 @@ def ceiling_signals(mark):
     data = load("evidence/smash-retest-20261226/site-teams.json")
     selected = [x for x in data["teams"] if int(x["id"]) in pools[80] and x["kind"] != "低關"]
     assert data["samples"] == 500 and len(selected) == len({x["id"] for x in selected}) == 20
+    assert all(type(x["sid"]) is int and 1 <= x["sid"] <= 11 for x in selected)
+    skills = load("site/data/catalog.json")["strategies"]
+    baseline = {303: ("鼓舞", 900, 76.6), 301: ("復生", 100, 66.2), 306: ("石膚", 1400, 93.0)}
+    for enemy, expected in baseline.items():
+        team, = [x for x in selected if int(x["id"]) == enemy]
+        skill = skills[team["sid"] - 1]
+        assert team["gate"] == 5 and skill["lv"] == 60
+        assert (skill["n"], skill["v"][-1], team["rates"][data["floors"].index(120)]) == expected
     totals = {}
     for floor in (120, 130, 140):
         idx = data["floors"].index(floor)
