@@ -597,7 +597,7 @@ def main(maxn, stop, secs):
                     left = d.setdefault('left', {'刷新': 10, '重置': 10})
                     if QUICK:
                         import to_goal
-                        a, b = to_goal.advise(stage, p, left['重置'], left['刷新']) or (p, .5); a, b = (0, 1) if p < .5 and left['刷新'] else (a, b if left['刷新'] else 0.)
+                        a, b = to_goal.advise(stage, p, left['重置'], left['刷新']) or (p, .5); a, b = (0, 1) if p < .5 and left['刷新'] else (a, b - 45 * to_goal.SEC if left['刷新'] else 0.)      # 刷新要多花約 45 秒，好處要大過這段時間才刷新
                         say('  打 → 過得了第 400 關 %.1f%%；刷新 → %.1f%%（剩重置 %d、刷新 %d）→ %s' % (100 * a, 100 * b, left['重置'], left['刷新'], '刷新' if b > a else '打'))
                     else:
                         a, b, th = decide.advise(stage, p, left['重置'], left['刷新'], .01)
