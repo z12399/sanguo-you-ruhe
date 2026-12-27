@@ -8,12 +8,12 @@ HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE / 'engine'))
 import rogsim as R, brain as B, offer, job, know, picks, open8, names as N
 from bg import Bg
 
-PORT = int(os.environ.get('SG_PORT') or 8777); F = R.WORK / 'page.json'; LOCK = threading.RLock()
+PORT = int(os.environ.get('SG_PORT') or 8777); F = R.WORK / 'page.json'; LOCK = threading.RLock(); SHOW = '--no-browser' not in sys.argv and not os.environ.get('SG_NOBROWSER')
 new = lambda: dict(v=1, made=time.strftime('%Y-%m-%d %H:%M'), stage=1, phase='open20', owned=[], left=dict(reset=10, refresh=10), opts=[], foe=None, slots=[], team=None, last=None, rec=None, log=[], used=dict(reset=0, refresh=0))
 try: S = json.loads(F.read_text(encoding='utf-8'))
 except Exception: S = new()
 UNDO = []
-K = know.Know(); PHONE = dict(ok=None, level=None, temp=None, plug=None, why='')
+K = know.Know(); PHONE = dict(ok=None, level=None, temp=None, plug=None, hard=False, why='')
 own = lambda: {c: i for c, i in S['owned']}
 is_card = lambda s: s > 1 and (s - 1) % 5 == 0               # 第 6、11、16… 關前是選卡，其他是選銘文，第 1 關前沒有
 need = lambda: {'open20': (20, 8), 'card': (8, 2) if S['stage'] <= 100 else (5, 1), 'ins': (5, 1)}.get(S['phase'], (0, 0))
@@ -21,7 +21,7 @@ poolno = lambda s: 0 if s < 20 else 1 if s < 50 else 2 if s < 100 else 3      # 
 
 
 def save():
-    t = F.with_suffix('.tmp'); t.write_text(json.dumps(S, ensure_ascii=False), encoding='utf-8'); t.replace(F)
+    job.store(F, S, True)
 
 
 def snap():
@@ -124,7 +124,9 @@ def act(d):
             if 'left' in d: S['left'] = {k: max(0, min(99, int(d['left'][k]))) for k in ('reset', 'refresh')}
             if 'stage' in d: s = max(1, int(d['stage'])); S.update(stage=s, phase=d.get('phase') or ('foe' if s == 1 else 'card' if is_card(s) else 'ins'), opts=[], foe=None, slots=[], team=None, rec=None)
         else: raise ValueError('不認得的動作')
-    except Exception: x = UNDO.pop() if UNDO else None; raise
+    except Exception:                                         # 有錯就整個退回動作之前，不留一半
+        if UNDO: x = UNDO.pop(); S = {**x, 'log': S['log'][:x['log']]}
+        raise
     save()
 
 
@@ -163,14 +165,25 @@ def _keep(j, fn): LASTJ[0] = j; return _start(j, fn)
 job.start = _keep
 
 
+NICE = int(os.environ.get('SG_NICE') or 0)
+
+
+def fresh(f, sec=600):
+    try: return time.time() - f.stat().st_mtime < sec
+    except OSError: return False
+
+
 def phone_loop():
-    """每分鐘看一次手機：連線、電量、溫度。電量低於 35% 背景先停，回到 45% 再繼續；前景計算照跑。"""
+    """每分鐘看一次手機：連線、電量、溫度。低於 35% 背景先停，回到 45% 再繼續；低於 18% 或太燙就全部停，充到 24% 自己接著算（手機關機的話沒人能救）。"""
+    R.RED.MINE.unlink(missing_ok=True); hard = False
     while True:
         try:
-            t = subprocess.run([*R.ADB, 'shell', 'dumpsys battery'], capture_output=True, timeout=15).stdout.decode('utf-8', 'replace'); lv, tm = (int(re.search(r'^\s*%s: (\d+)' % k, t, re.M)[1]) for k in ('level', 'temperature')); tm /= 10; plug = bool(re.search(r'(AC|USB|Wireless) powered: true', t))
-            low = lv < (45 if job.BG['pause'] else 35) or tm >= 44; job.BG['pause'] = low; PHONE.update(ok=True, level=lv, temp=tm, plug=plug, why='背景計算先停，讓手機充電' if low else '')
+            t = subprocess.run([*R.ADB, 'shell', 'dumpsys battery'], capture_output=True, timeout=15).stdout.decode('utf-8', 'replace'); g = lambda k: int(re.search(r'^\s*%s: (\d+)' % k, t, re.M)[1]); lv, tm, mv = g('level'), g('temperature') / 10, g('voltage'); plug = bool(re.search(r'(AC|USB|Wireless) powered: true', t))
+            R.NICE = 'nice -n %d ' % (NICE + (3 if fresh(R.RED.ALIVE) else 0))      # 上週的推關程式還在用同一支手機時讓它先
+            hard = lv < 24 or tm >= 43 if hard else lv <= 18 or tm >= 46 or mv <= 3500 and lv < 50; low = hard or lv < (45 if job.BG['pause'] else 35) or tm >= 44; job.BG['pause'] = low; R.RED.MINE.touch() if hard else R.RED.MINE.unlink(missing_ok=True)
+            PHONE.update(ok=True, level=lv, temp=tm, plug=plug, hard=hard, why=('手機太燙，全部先停，降溫後自己繼續' if tm >= 43 else '手機只剩 %d%%，全部先停，充到 24%% 會自己繼續' % lv) if hard else '背景計算先停，讓手機充電' if low else '')
         except Exception as e: PHONE.update(ok=False, why='手機沒接上，或沒開 USB 偵錯')
-        time.sleep(60 if PHONE['ok'] else 8)
+        time.sleep(60 if PHONE['ok'] and not hard else 8)
 
 
 def phone_files():
@@ -216,12 +229,16 @@ BG = Bg(K, lambda: (own(), S['stage'] + (S['phase'] in ('fight',))) if S['owned'
 
 
 if __name__ == '__main__':
+    ThreadingHTTPServer.allow_reuse_address = False           # Windows 上不關掉的話，開第二個不會被擋
     try: srv = ThreadingHTTPServer(('127.0.0.1', PORT), H)
-    except OSError: print('已經有一個在開了，直接打開網頁'); webbrowser.open('http://127.0.0.1:%d' % PORT); sys.exit()
+    except OSError:
+        print('已經有一個在開了，直接打開網頁')
+        if SHOW: webbrowser.open('http://127.0.0.1:%d' % PORT)
+        sys.exit()
     srv.daemon_threads = True; threading.Thread(target=phone_loop, daemon=True).start()
     try: phone_files()
     except Exception as e: print('手機還沒接上：', e)
     BG.start(); print('探地牢助手已啟動：http://127.0.0.1:%d （這個視窗不要關，關掉就停了）' % PORT, flush=True)
-    if '--no-browser' not in sys.argv: webbrowser.open('http://127.0.0.1:%d' % PORT)
+    if SHOW: webbrowser.open('http://127.0.0.1:%d' % PORT)
     try: srv.serve_forever()
     except KeyboardInterrupt: save(); K.save()

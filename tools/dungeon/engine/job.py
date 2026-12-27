@@ -15,6 +15,8 @@ NOW = None                                                  # 目前的前景工
 BG = dict(fights=0, pause=False)                             # 背景打了幾場；pause＝手機要充電時整個停住
 _run, LK = R.run, threading.Lock()
 F = R.WORK / 'timing.json'
+R.STOP = lambda: NOW is not None and NOW.want and not getattr(TL, 'bg', False)      # 手機沒接上時按「不等了」：不用再等
+clock = lambda: time.time() - R.lost()                      # 手機停擺的時間不算進度
 
 
 def run(jobs, n, **k):
@@ -26,6 +28,21 @@ def run(jobs, n, **k):
     r = _run(jobs, n, **k)
     if j: j.fights += len(jobs) * n
     return r
+
+
+WR = threading.Lock()
+
+
+def store(f, o, must=False):
+    """存檔：先寫暫存檔再換上。Windows 上別的程式正好在讀時會擋，等一下再試；must＝存不進去要報錯。"""
+    with WR:
+        t = f.with_name(f.name + '.tmp'); t.write_text(json.dumps(o, ensure_ascii=False), encoding='utf-8')
+        for k in range(20):
+            try: t.replace(f); return True
+            except PermissionError:
+                if k == 19 and must: raise
+                time.sleep(.05 * (k + 1))
+        return False
 
 
 def fake(jobs, n, seed0=1, **k):
@@ -56,11 +73,11 @@ class Job:
     """steps＝[(名稱, 大約幾秒)]；同名步驟做過就用最近幾次的實際秒數，進度條才會準。"""
     def __init__(s, kind, title, steps):
         h = times(); s.kind, s.title = kind, title; s.steps = [[n, statistics.median(h.get(kind + '/' + n) or [t])] for n, t in steps]
-        s.i = -1; s.t0 = s.ts = time.time(); s.fights = 0; s.best = ''; s.want = False; s.hold = 0; s.state = 'run'; s.result = None; s.error = ''; s.used = {}; s.note = ''; s.end = None
+        s.i = -1; s.t0 = s.ts = clock(); s.fights = 0; s.best = ''; s.want = False; s.hold = 0; s.state = 'run'; s.result = None; s.error = ''; s.used = {}; s.note = ''; s.end = None
 
     def step(s, i, secs=None):
         """開始第 i 步（0 起）。secs＝這次打算用幾秒（有預算的搜尋用）。"""
-        t = time.time()
+        t = clock()
         if s.i >= 0 and not s.want: s.used[s.steps[s.i][0]] = t - s.ts
         s.i, s.ts = i, t
         if secs is not None: s.steps[i][1] = secs
@@ -76,19 +93,19 @@ class Job:
             with LK: s.hold -= 1
 
     def finish(s, result):
-        s.step(len(s.steps)); s.result = result; s.end = time.time(); s.state = 'done'; h = times()
+        s.step(len(s.steps)); s.result = result; s.end = clock(); s.state = 'done'; h = times()
         for n, t in s.used.items(): h.setdefault(s.kind + '/' + n, []).append(round(t, 1)); h[s.kind + '/' + n] = h[s.kind + '/' + n][-5:]
-        if s.used and not s.want: F.write_text(json.dumps(h, ensure_ascii=False), encoding='utf-8')
+        if s.used and not s.want: store(F, h)
 
-    def fail(s, why): s.error, s.state, s.end = why, 'error', time.time()
+    def fail(s, why): s.error, s.state, s.end = why, 'error', clock()
 
     def frac(s):
         if s.state != 'run': return 1.
-        T = [max(.5, t) for _, t in s.steps]; i = min(max(s.i, 0), len(T) - 1); x = (time.time() - s.ts) / T[i]; f = x if x < .8 else .8 + .19 * (1 - math.exp(-(x - .8) / .19)); return min(.99, (sum(T[:i]) + f * T[i]) / sum(T))
+        T = [max(.5, t) for _, t in s.steps]; i = min(max(s.i, 0), len(T) - 1); x = (clock() - s.ts) / T[i]; f = x if x < .8 else .8 + .19 * (1 - math.exp(-(x - .8) / .19)); return min(.99, (sum(T[:i]) + f * T[i]) / sum(T))
 
     def view(s):
-        i = min(max(s.i, 0), len(s.steps) - 1); T = [t for _, t in s.steps]; left = max(1, T[i] - (time.time() - s.ts)) + sum(T[i + 1:])
-        return dict(kind=s.kind, title=s.title, state=s.state, step=i + 1, steps=len(s.steps), name=s.steps[i][0], names=[n for n, _ in s.steps], pct=round(100 * s.frac()), left=round(left) if s.state == 'run' else 0, secs=round((s.end or time.time()) - s.t0), fights=s.fights, best=s.best, note=s.note, stopping=s.want and s.state == 'run', early=s.want, error=s.error, result=s.result)
+        i = min(max(s.i, 0), len(s.steps) - 1); T = [t for _, t in s.steps]; left = max(1, T[i] - (clock() - s.ts)) + sum(T[i + 1:])
+        return dict(kind=s.kind, title=s.title, state=s.state, step=i + 1, steps=len(s.steps), name=s.steps[i][0], names=[n for n, _ in s.steps], pct=round(100 * s.frac()), left=round(left) if s.state == 'run' else 0, secs=round((s.end or clock()) - s.t0), fights=s.fights, best=s.best, note=s.note, stopping=s.want and s.state == 'run', early=s.want, error=s.error, result=s.result)
 
 
 def start(j, fn):
@@ -99,10 +116,13 @@ def start(j, fn):
 
     def go():
         global NOW
-        try: j.finish(fn(j))
-        except SystemExit as e: j.fail('手機沒有回應：%s' % str(e)[:200])
-        except Halt: j.fail('還沒算出任何結果就停了，請再按一次開始')
+        why, r = '', None
+        try: r = fn(j)
+        except SystemExit as e: why = str(e) if '再按一次開始' in str(e) else '手機沒有回應：%s' % str(e)[:200]
+        except Halt: why = '還沒算出任何結果就停了，請再按一次開始'
         except BaseException as e:
-            import traceback; (R.WORK / 'error.txt').write_text(traceback.format_exc(), encoding='utf-8'); j.fail('程式出錯：%s' % repr(e)[:200])
-        finally: NOW = None
+            import traceback; (R.WORK / 'error.txt').write_text(traceback.format_exc(), encoding='utf-8'); why = '程式出錯：%s' % repr(e)[:200]
+        NOW = None                                            # 先放開，再公布結果，網頁看到「好了」就能立刻按下一步
+        if why: j.fail(why)
+        else: j.finish(r)
     t = threading.Thread(target=go, daemon=True); t.start(); return t

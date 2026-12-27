@@ -53,10 +53,19 @@ def wall_index(i):
     return _EXPROW[i][1] if i <= 89 and i in _EXPROW else 87000 + 3000 * (i - 89)
 
 
+def data(n):
+    """數值表：工作資料夾裡有新算的就用新的，沒有就用專案裡附的。"""
+    f = WORK / n; return f if f.exists() else HERE / 'data' / n
+
+
 class _Red:
-    """看門狗的紅燈：這裡的，或舊推關程式（rog）的；同一支手機，任何一邊說停就停。"""
-    F = [WORK / 'charging-hard', Path('E:/sanguo-you-ruhe/outputs/phone-native/rog/charging-hard')]
-    def exists(s): return any(f.exists() for f in s.F)
+    """手機電量太低或太燙時的停止記號：這個助手自己的，或上週推關程式的看門狗（那支還在跑才算數，免得留下舊記號把這邊卡死）。"""
+    MINE, OLD, ALIVE = WORK / 'charging-hard', WORK.parent / 'rog' / 'charging-hard', WORK.parent / 'rog' / 'guard.json'
+
+    def exists(s):
+        if s.MINE.exists(): return True
+        try: return s.OLD.exists() and time.time() - s.ALIVE.stat().st_mtime < 600
+        except OSError: return False
 
 
 RED = _Red()
@@ -214,6 +223,24 @@ def template(idx, d, sid, gate, stage, lid, v, seed0, n):
 
 
 _SH, _LK = {}, threading.Lock()
+LINK = dict(bad=None, lost=0.)                              # 連線狀況：bad＝從什麼時候開始連不上（或在充電）；lost＝以前總共停了幾秒，進度條要扣掉
+STOP = lambda: False                                        # 上層換掉用：回傳 True 就別再等手機
+
+
+def lost(): b = LINK['bad']; return LINK['lost'] + (time.time() - b if b else 0)
+
+
+def _link(ok):
+    with _LK:
+        if ok and LINK['bad']: LINK['lost'] += time.time() - LINK['bad']; LINK['bad'] = None
+        elif not ok and not LINK['bad']: LINK['bad'] = time.time()
+
+
+def _nap(t):
+    e = time.time() + t
+    while time.time() < e:
+        if STOP(): raise SystemExit('手機現在不能算，已經先停。手機接好（或充好電）後再按一次開始。')
+        time.sleep(.3)
 
 
 def _call(tag, data, jobs_n):
@@ -222,7 +249,7 @@ def _call(tag, data, jobs_n):
     z = base64.b64encode(gzip.compress(data, 1))                          # Windows 的 adb 標準輸入遇到 0x1A 會斷，所以轉成 base64
     with _LK: q = _SH.setdefault(tag, [None, threading.Lock(), 0])
     with q[1]:
-        for go in range(8):
+        for go in range(40):
             try:
                 if q[0] is None or q[0].poll() is not None:
                     q[0] = subprocess.Popen([*ADB, 'shell', '-T', 'sh'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=dict(os.environ, MSYS_NO_PATHCONV='1'), bufsize=0)
@@ -242,12 +269,13 @@ def _call(tag, data, jobs_n):
                     b = p.stdout.read(1 << 16)
                     if not b: raise OSError('連線中斷')
                     buf += b
-                w.cancel(); a, o = buf.decode('utf-8', 'replace').replace('\r', '').split('==OUT==\n', 1); return a, o[:o.rindex(end)]
+                w.cancel(); _link(True); a, o = buf.decode('utf-8', 'replace').replace('\r', '').split('==OUT==\n', 1); return a, o[:o.rindex(end)]
             except (OSError, ValueError) as x:
                 if q[0] is not None: q[0].kill()
                 q[0] = None
-                if go == 7: raise SystemExit('手機連線失敗：%s' % x)
-                time.sleep((2, 5, 10, 20, 40, 60, 60)[go])
+                _link(False)
+                if go == 39: raise SystemExit('手機連線失敗：%s' % x)
+                _nap((1, 2, 5, 10, 20)[min(go, 4)])
 
 
 def run(jobs, n, seed0=1, tag='b', jobs_n=8, quiet=True):
@@ -263,7 +291,8 @@ def run(jobs, n, seed0=1, tag='b', jobs_n=8, quiet=True):
             own.append(j)
     t = time.time(); got, todo, bad, r = {}, list(range(len(lines))), 0, ''
     for go in range(14):                                  # 看門狗（guard.py）亮紅燈時先等；算到一半被它停掉的那批，解除後重跑
-        while RED.exists(): time.sleep(10)
+        while RED.exists(): _link(False); _nap(5)
+        if LINK['bad'] and not go: _link(True)
         r, out = _call(tag, ('\n'.join(lines[i] for i in todo) + '\n').encode('utf-8'), jobs_n); O = {int(c[0]): c for c in (l.split('\t') for l in out.splitlines() if l)}
         if 'rc=0' in r and len(O) == len(todo): got.update(O); break
         hung = {int(x) for x in re.findall(r'"index":(\d+)[^\n]*microstep', r)}      # 互相反彈、召喚不停的隊：戰鬥跑不完，沒算完的場次當輸；同一個工作行程裡被牽連的別隊重跑
@@ -292,7 +321,7 @@ def run(jobs, n, seed0=1, tag='b', jobs_n=8, quiet=True):
 
 def conflicts():
     """卡池每張卡（最高星）× 全部銘文的原生衝突表，快取在 WORK/conflict.json。"""
-    p = WORK / 'conflict.json'
+    p = data('conflict.json')
     if not p.exists():
         q = WORK / 'pairs.txt'
         q.write_text('\n'.join('%d %d %s' % (i, STAR[i], ' '.join(map(str, INS))) for i in POOL_IDS) + '\n', newline='\n')

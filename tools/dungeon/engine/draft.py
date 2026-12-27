@@ -49,7 +49,7 @@ def weights(stage):
     return w
 
 
-LATE = json.load(open(R.WORK / 'late.json', encoding='utf-8'))
+LATE = json.load(open(R.data('late.json'), encoding='utf-8'))
 
 
 class New(opt.Opt):

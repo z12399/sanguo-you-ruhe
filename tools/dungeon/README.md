@@ -36,6 +36,6 @@
 
 - `server.py`：本機服務，只給這台電腦用（127.0.0.1）。
 - `web/`：網頁。
-- `engine/`：計算。`know.py`（隊庫）、`picks.py`（選銘文、選卡、排隊、後續規劃）、`open8.py`（開局）、`bg.py`（背景規劃）、`job.py`（進度條）；其餘是從 `evidence/dungeon-20261225` 複製來的搜尋程式。
+- `engine/`：計算。`know.py`（隊庫）、`picks.py`（選銘文、選卡、排隊、後續規劃）、`open8.py`（開局）、`bg.py`（背景規劃）、`job.py`（進度條）；`kb.py`＋`kb.json`（2026-12-25 那輪找到的 2,852 種好隊排法，當新一輪找隊的起點）、`data/`（卡片衝突表、後段常用程度）；其餘是從 `evidence/dungeon-20261225` 複製來的搜尋程式。
 - `selfplay.py`：自動測試，照規則隨機出題從開局走到第 N 關。
 - 進度、隊庫存在 `E:/sanguo-you-ruhe/outputs/phone-native/dungeon/`，不進 Git。

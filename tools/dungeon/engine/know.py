@@ -3,7 +3,7 @@
 每一隊記的是「卡＋銘文」，銘文換了或卡沒了就自動不算數；勝率用累計場數算，打越多越準。
 花費單位和這週的推關程式一樣是「平均要用掉幾次重置或刷新」（draft.use）。"""
 import collections, contextlib, json, math, random, threading, time
-import rogsim as R, brain as B, opt, fast, draft, job, names as N
+import rogsim as R, brain as B, opt, fast, draft, job, kb, names as N
 
 ANCH = {1: (10,), 10: (20, 30), 30: (45, 60), 60: (75, 95, 120), 120: (140, 165, 190), 200: (225, 260, 295), 300: (320, 355, 390, 420)}      # {區段起點（以已過關數算，所以第一段是第 1～10 關）: 代表關數}
 SEC = [(a, b, ANCH[a]) for a, b, _ in R.SECTIONS]
@@ -99,7 +99,7 @@ class Know:
     def save(s, force=False):
         if not (s.dirty or force): return
         with s.lock: d = dict(T={'%d,%d' % q: [[[list(x) for x in t], sid, *v] for (t, sid), v in D.items()] for q, D in s.T.items() if D}, eff={'%d,%d' % q: round(v, 1) for q, v in s.eff.items()}, wish=s.wish); s.dirty = False
-        t = s.F.with_suffix('.tmp'); t.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8'); t.replace(s.F)
+        if not job.store(s.F, d): s.dirty = True
 
     def reset(s):
         with s.lock: s.T.clear(); s.eff.clear(); s.wish = {}; s.dirty = True
@@ -201,6 +201,7 @@ class Know:
         if C is None: C, S = s.usage(own, {p: 1})
         o = Srch(L, p[1], [p[0]], collections.Counter(C), S, tag=tag); ix = {c: i for i, (c, _) in enumerate(L)}; o.must = tuple(ix[c] for c in must); o.m0, o.maxnew = len(own), maxnew; o.rng.seed(time.time_ns())
         sd = [(tuple(pos[x] for x in t), sid, 0) for _, t, sid, _ in s.top(p, own, 12, new=new)] + [(tuple(pos[x] for x in s.fit(t, p[1])), sid, 0) for t, sid in seeds if all(x in pos for x in t)]
+        if not must and (len(sd) < 6 or s.best(p, own)[0] < .93): h = dict(L); sd += [(tuple(pos[x] for x in s.fit(t, p[1])), sid, 0) for t, sid in kb.seeds(h, p[0], p[1], C)]
         sd = [c for c in dict.fromkeys(sd) if o.ok(c[0])]
         try: o.search(seeds=sd, wide=50 if sd else 240, secs=secs, final=120)
         except job.Halt:
@@ -222,7 +223,9 @@ class Know:
         O = []
         for own, p, seeds in G:
             L = list(own.items()); pos = {x: i for i, x in enumerate(L)}; c, u = (C, S) if C else s.usage(own, {p: 1}); o = Srch(L, p[1], [p[0]], collections.Counter(c), u, mix=mix, tag=tag); o.rng.seed(time.time_ns()); O.append((o, p, L))
-            z = [(tuple(pos[x] for x in t), sid, 0) for t, sid in [(r[1], r[2]) for r in s.top(p, own, 8)] + list(seeds) if all(x in pos for x in t)]; o.seeds = [x for x in dict.fromkeys(z) if o.ok(x[0])]
+            z = [(r[1], r[2]) for r in s.top(p, own, 8)] + list(seeds)
+            if len(z) < 6 or s.best(p, own)[0] < .93: z += [(s.fit(t, p[1]), sid) for t, sid in kb.seeds(own, p[0], p[1], c)]
+            z = [(tuple(pos[x] for x in t), sid, 0) for t, sid in z if all(x in pos for x in t)]; o.seeds = [x for x in dict.fromkeys(z) if o.ok(x[0])]
         go = lambda: [x[0] for x in O if not any(o_v[0] / o_v[1] >= stop for o_v in [x[0].stat[c] for c in x[0].top(1)] if o_v[1] >= 40)]
         evals([(o, o.seeds + [o.rand() for _ in range(first if not o.seeds else first // 2)]) for o, _, _ in O], 8, 0, tag); evals([(o, o.top(5)) for o, _, _ in O], 40, 1, tag)
         for r in range(rounds):

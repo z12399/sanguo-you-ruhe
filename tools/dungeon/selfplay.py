@@ -22,6 +22,7 @@ def wait(lim=LIM):
 
 if __name__ == '__main__':
     sys.path.insert(0, 'engine'); s = call('state'); T = {}; say = lambda *a: print(time.strftime('%H:%M:%S'), *a, flush=True); names = call('boot'); nm = lambda c: names['cards'][c]['t']
+    if s['job'] and s['job']['state'] == 'run': call('do', dict(act='stop')); wait()
     if 'keep' not in sys.argv: s = call('do', dict(act='new'))
     while s['stage'] <= END:
         ph = s['phase']; t0 = time.time()

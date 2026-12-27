@@ -7,7 +7,7 @@ import numpy as np
 import rogsim as R, job, know, names as N, picks
 from know import use
 
-try: MID = json.loads((R.WORK / 'mid.json').read_text(encoding='utf-8'))      # {卡: 第 10～60 關整段大約省幾次}，由 table.py 算
+try: MID = json.loads((R.data('mid.json')).read_text(encoding='utf-8'))      # {卡: 第 10～60 關整段大約省幾次}，由 table.py 算
 except Exception: MID = {}
 STEPS = [('20 張全拿，對前 10 關的 10 組敵陣各找一批隊', 20), ('估 125,970 種選法', 4), ('前 30 種各自只用那 8 張去打', 25), ('前 8 種加深', 30), ('複驗', 6)]
 KL = 1.8                                                     # 後段常用程度 1.0 的卡，開局就拿到大約省幾次（之後 270 次選牌機會多半還會再出現，所以不算滿）

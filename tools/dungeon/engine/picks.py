@@ -6,7 +6,7 @@ import rogsim as R, brain as B, draft, job, know, names as N
 from know import use
 
 LATE = draft.LATE                                           # 每張卡在第 120 關以後好隊裡的常用程度（0～1）
-try: LINS = json.loads((R.WORK / 'fp125ins.json').read_text(encoding='utf-8'))
+try: LINS = json.loads((R.data('fp125ins.json')).read_text(encoding='utf-8'))
 except Exception: LINS = {}
 
 

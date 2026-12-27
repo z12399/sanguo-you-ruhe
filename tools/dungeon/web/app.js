@@ -44,7 +44,7 @@ function top_() {
     S.phase === 'open20' ? h('span', { cls: 'stage' }, '開局選牌') : h('span', { cls: 'stage' }, `第 ${S.stage} 關`),
     h('span', { cls: 'fact' }, '重置剩 ', h('b', {}, S.left.reset), '　刷新剩 ', h('b', {}, S.left.refresh)),
     S.phase !== 'open20' && h('span', { cls: 'fact muted small' }, `我方 ${S.me} 級／敵方 ${S.foelv} 級／統率 ${S.cap}`),
-    h('span', { cls: 'small ' + (p.ok === false ? 'bad' : 'muted') }, p.ok === false ? p.why : p.level == null ? '手機連線中…' : `手機 ${p.level}%${p.plug ? '（充電中）' : '（沒插電）'}${p.why ? '　' + p.why : ''}`),
+    h('span', { cls: 'small ' + (p.ok === false || p.hard ? 'bad' : 'muted') }, p.ok === false ? p.why : p.level == null ? '手機連線中…' : `手機 ${p.level}%${p.plug ? '（充電中）' : '（沒插電）'}${p.why ? '　' + p.why : ''}`),
     h('span', { cls: 'right' }, btn('上一步', () => act({ act: 'undo' }), 's', { disabled: !S.undo || !!S.job }), btn('改持牌／關數', () => { U.editor = !U.editor; render(true); }, 's'),
       btn(U.practice ? '練習出題：開' : '練習出題：關', () => { U.practice = !U.practice; localStorage.practice = U.practice ? '1' : '0'; render(true); }, 's', { title: '照遊戲的規則隨機出題，先熟悉操作用' }),
       btn('新的一輪', () => { if (confirm('要清空這一輪、從開局 20 張重新開始嗎？舊的會另外留一份檔案。')) act({ act: 'new' }); }, 's'))].filter(Boolean));
@@ -83,9 +83,9 @@ function picker(title, tip, list, dict, max, go) {
 /* ------------------------------------------------ 計算中 */
 function working(j) {
   const m = Math.floor(j.left / 60), s = j.left % 60;
-  return h('section', { cls: 'box', id: 'job' }, h('h2', {}, j.title), h('p', { cls: 'small muted' }, '手機正在模擬'), h('div', { cls: 'row', style: 'margin-top:10px' }, h('span', { cls: 'pct num' }, j.pct + '%'), h('span', {}, `第 ${j.step}／${j.steps} 步：${j.name}`)),
+  return h('section', { cls: 'box', id: 'job' }, h('h2', {}, j.title), h('p', { cls: 'small muted' }, S.phone.ok === false || S.phone.hard ? '等手機' : '手機正在模擬'), h('div', { cls: 'row', style: 'margin-top:10px' }, h('span', { cls: 'pct num' }, j.pct + '%'), h('span', {}, `第 ${j.step}／${j.steps} 步：${j.name}`)),
     h('div', { cls: 'bar', role: 'progressbar', 'aria-valuenow': j.pct, 'aria-valuemin': 0, 'aria-valuemax': 100 }, h('i', { style: `width:${j.pct}%` })),
-    h('p', { cls: 'small muted num' }, `大約還要 ${m ? m + ' 分 ' : ''}${s} 秒　已經打了 ${(j.fights / 10000).toFixed(1)} 萬場`), S.phone.ok === false && h('p', { cls: 'note' }, S.phone.why + '，計算會停在這裡，接回去就會繼續。'), j.best && h('p', { style: 'margin-top:8px' }, j.best),
+    h('p', { cls: 'small muted num' }, `大約還要 ${m ? m + ' 分 ' : ''}${s} 秒　已經打了 ${(j.fights / 10000).toFixed(1)} 萬場`), S.phone.ok === false ? h('p', { cls: 'note' }, S.phone.why + '。計算停在這裡，接回去就會繼續。') : S.phone.hard && h('p', { cls: 'note' }, S.phone.why + '。'), j.best && h('p', { style: 'margin-top:8px' }, j.best),
     h('div', { cls: 'row end' }, btn(j.stopping ? '收尾中…' : '不等了，用目前最好的', () => act({ act: 'stop' }), '', { disabled: j.stopping })));
 }
 
@@ -94,7 +94,7 @@ const foeUp = u => u?.length ? u.map(x => `${nm(D.foes[x[0]].name)} ${pct(x[2])}
 function resIns(r) {
   const b = r.rows[0], mx = Math.max(.01, ...r.rows.map(x => x.gain)), box = h('section', { cls: 'box' }, h('h2', {}, `第 ${S.stage} 關前：選這個銘文`));
   if (!b.to) box.append(h('p', { cls: 'ans' }, '這五個都沒有卡可以裝')); else box.append(h('p', { cls: 'ans' }, '選 ', h('em', {}, im(b.ins)), '，裝在 ', h('em', {}, nm(b.to)), b.old ? h('span', { cls: 'small muted' }, `（會蓋掉${im(b.old)}）`) : ''), h('p', {}, b.why), h('p', { cls: 'eff' }, `${im(b.ins)}：${D.ins[b.ins].tt}`));
-  box.append(h('div', { cls: 'scroll' }, h('table', {}, h('tr', {}, ['銘文', '裝在', '少用幾次', '幫最多的敵陣'].map(t => h('th', {}, t))), r.rows.map((x, k) => h('tr', { cls: k ? '' : 'best' }, h('td', { title: D.ins[x.ins].tt }, im(x.ins)), h('td', {}, x.to ? nm(x.to) : '不能裝', x.old ? h('small', { cls: 'muted' }, `（蓋掉${im(x.old)}）`) : ''), h('td', { cls: 'num' }, h('span', { cls: 'meter', style: `width:${Math.max(0, 60 * x.gain / mx)}px` }), x.gain.toFixed(2)), h('td', { cls: 'small' }, foeUp(x.up)))))),
+  box.append(h('div', { cls: 'scroll' }, h('table', {}, h('tr', {}, ['銘文', '裝在', '少用幾次', '幫最多的敵陣'].map(t => h('th', {}, t))), r.rows.map((x, k) => h('tr', { cls: k ? '' : 'best' }, h('td', { cls: 'nw', title: D.ins[x.ins].tt }, im(x.ins)), h('td', { cls: 'nw' }, x.to ? nm(x.to) : '不能裝', x.old ? h('small', { cls: 'muted', style: 'display:block' }, `蓋掉${im(x.old)}`) : ''), h('td', { cls: 'num' }, h('span', { cls: 'meter', style: `width:${Math.max(0, 60 * x.gain / mx)}px` }), x.gain.toFixed(2)), h('td', { cls: 'small' }, foeUp(x.up)))))),
     foot(r), h('div', { cls: 'row end' }, b.to && btn('照這個做了', () => act({ act: 'takeins', ins: b.ins, to: b.to }), 'go big'), btn('我選了別的', () => { U.other = !U.other; U.oi = ''; U.oc = ''; render(true); }), again()));
   if (U.other) {
     const ok = c => !(D.ban[c] || []).includes(U.oi), have = S.owned;
