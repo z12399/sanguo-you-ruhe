@@ -8,7 +8,7 @@ import bisect, collections, json, os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import rogsim as R, brain as B, draft, fast, target, libd, climb
 
-TP, TPS, END2 = 355, (330, 380), 410                             # 搜尋時看第 TP 關；收不收看 TPS 兩關（有的隊會在某一關突然斷崖，只看一關會被騙）；算到第幾關為止。2026-12-26 21:45：期望終點估到第 404 關，由 318、(314, 336)、365 後移
+TP, TPS, END2 = 390, (360, 420), 450                             # 搜尋時看第 TP 關；收不收看 TPS 兩關（有的隊會在某一關突然斷崖，只看一關會被騙）；算到第幾關為止。2026-12-26 21:45：期望終點估到第 404 關，由 318、(314, 336)、365 後移到 355、(330, 380)、410；12-27 08:00：估到第 442 關，再後移
 LI, LC = .02, .05                                          # 每多缺一個銘文、一張新卡算多少代價（次），免得收進沒用的改動
 CK = (.05, .19, .42, .67, .88, 1.05, 1.2, 1.3)                   # 同一種銘文缺第 1、2、3… 份各多算多少代價：每關只有 4.1% 出現某一種，第 3 份平均要到第 330 多關才拿得到。＝平均還沒拿到的機率 × 一份約值 1.4 次
 
@@ -46,13 +46,13 @@ def unseen(st, pool):
 
 
 def weights(st):
-    """之後會遇到幾次，按難度打折：第 280 關算 0、第 355 關算 1，之後繼續往上加（第 410 關約 1.7）。照 reach.py 量到的平均勝率（第 300 關 98%、355 關 90%、410 關 80%）定的；敵方等級變陡時跟著變。"""
+    """之後會遇到幾次，按難度打折：第 280 關算 0，之後照平方往上加，第 TP 關算 1（第 450 關約 2.4）。照 reach.py 量到的失敗率（計畫湊齊時第 318 關 2%、352 關 6%、395 關 9%、420 關 17%）定的，大約和（關數－280）的平方成正比；敵方等級變陡時跟著變。"""
     w = collections.defaultdict(float)
     for x in range(st, 999):
         v = R.virtual(x)
         if v > END2: break
         ids = [l for l in R.level_ids(x) if 300 <= l < draft.TOP]
-        for l in ids: w[l] += max(0, v - 280) / 75 / len(R.level_ids(x))
+        for l in ids: w[l] += (max(0, v - 280) / (TP - 280)) ** 2 / len(R.level_ids(x))
     return {l: x for l, x in w.items() if x > .05}
 
 
