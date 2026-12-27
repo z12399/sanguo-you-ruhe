@@ -4,7 +4,7 @@
 import json, os, subprocess, sys, time
 import rogsim as R, opt, brain as B
 
-D = R.WORK / 'lib.d'; D.mkdir(exist_ok=True)
+D = R.WORK / 'lib.d'; D.mkdir(parents=True, exist_ok=True)
 
 
 def stage_now(d): return 1 + max([e['stage'] for e in d['log'] if e.get('win')], default=0)

@@ -46,11 +46,11 @@ def store(f, o, must=False):
 
 
 def fake(jobs, n, seed0=1, **k):
-    """測試流程用（環境變數 SG_FAKE=1）：不連手機，勝負用卡的統率、銘文階級和關數亂編，只看程式會不會出錯。"""
+    """測試流程用（環境變數 SG_FAKE=1；數字越大越難打，例如 2）：不連手機，勝負用卡的統率、銘文階級和關數亂編，只看程式會不會出錯。"""
     import random, zlib
-    out = []
+    out = []; hard = float(os.environ['SG_FAKE'])
     for d, sid, _, T, l in jobs:
-        s = sum(R.COST[c] * .06 + (R.INS[i] * .12 if i else 0) + (zlib.crc32(b'%d,%d' % (c, l)) % 100 - 50) / 90 for c, _, i in d) + (sid * 7 + l) % 5 * .1; p = 1 / (1 + math.exp(-(s - 4.2 - T / 45))); r = random.Random(zlib.crc32(repr((d, sid, T, l, seed0)).encode())); w = sum(r.random() < p for _ in range(min(n, 40))) * n // min(n, 40)
+        s = sum(R.COST[c] * .06 + (R.INS[i] * .12 if i else 0) + (zlib.crc32(b'%d,%d' % (c, l)) % 100 - 50) / 90 for c, _, i in d) + (sid * 7 + l) % 5 * .1; p = 1 / (1 + math.exp(-(s - (4.2 + T / 45) * hard))); r = random.Random(zlib.crc32(repr((d, sid, T, l, seed0)).encode())); w = sum(r.random() < p for _ in range(min(n, 40))) * n // min(n, 40)
         out.append(dict(win=w, n=n, round=9., wall_down=0., wall_up=0., left_down=4 * p, left_up=4 * (1 - p), over=0, got=n, bits=''))
     time.sleep(.002 * len(jobs) ** .5); return out
 

@@ -6,18 +6,13 @@
   我方等級＝50＋(關數−1)//5，上限 90；我方城牆＝ExpConfig hp[等級]；統率上限＝ExpConfig cost[等級]。
 卡名、銘文名一律簡體（與設定檔相同）。
 """
-import csv, json, os, random, re, subprocess, time, xml.etree.ElementTree as ET
+import csv, itertools, json, math, os, random, re, subprocess, time, zlib, xml.etree.ElementTree as ET
 import base64, gzip, threading
 from functools import lru_cache
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
-LIVE = Path(os.environ.get('SG_LIVE') or 'E:/sanguo-you-ruhe/outputs/live-config-20261225/config')      # 從實機抓的設定檔；遊戲改版後重抓，改這個環境變數
-WORK = Path(os.environ.get('SG_WORK') or 'E:/sanguo-you-ruhe/outputs/phone-native/dungeon')               # 這一輪的紀錄、隊庫、計畫都在這裡，和舊的推關程式（rog）分開
-EXP = REPO / 'evidence/client-resources/game-google-0.43.3/assets/config/ExpConfig.xml'
-ADB = [os.environ.get('SG_ADB') or 'C:/Users/DefaultUser/AppData/Local/Android/Sdk/platform-tools/adb.exe', '-s', os.environ.get('SG_PHONE') or 'R5CT120ZJLY']
-DEST = '/data/local/tmp/sg/dungeon'
+from where import HERE, REPO, LIVE, WORK, EXP, ADB, DEST, LIB
+WORK.mkdir(parents=True, exist_ok=True)
 TURNS = 80
 INS_COST = {1: 0, 2: 0, 3: 1, 4: 1, 5: 2, 6: 2, 7: 3, 8: 3}      # CommonConfig.xml 的 InscriptionCost；7＝帶「#」、8＝帶「*」
 
@@ -134,7 +129,17 @@ def level_ids(stage):
     return next(v for a, b, v in SECTIONS if a <= max(1, stage - 1) <= b)
 
 
-SEEN = {int(a): b for a, b in json.loads(os.environ.get('ROG_SEEN') or '{}').items()}      # 關卡頁看到的敵方頭像：{敵陣: [8 個卡牌編號]}
+VIRT = {}                                                   # 眼前這一關的專用編號：{編號: (敵陣, 八格看到的卡，0＝不知道)}
+
+
+def base(lid): return VIRT[lid][0] if lid in VIRT else lid
+
+
+def virt(lid, slots):
+    """關卡頁看得到隨機格是誰時，給這一關一個專用編號，只模擬看到的那幾張；隊庫也分開記，不會混進之後的關卡。什麼都沒看到就用原本的編號。"""
+    k = tuple(x if x in v and len(v) > 1 else 0 for x, v in zip(slots or (), slot_ids(lid)))
+    if not any(k): return lid
+    n = 10 ** 6 + lid * 1000 + zlib.crc32(repr(k).encode()) % 1000; VIRT[n] = (lid, k); return n
 
 
 def slot_ids(lid):
@@ -142,34 +147,20 @@ def slot_ids(lid):
     return [{int(x.get('id')) for x in (c.findall('RandomCard') or [c])} for c in ROG[lid].find('Battle')]
 
 
-def see(lid=None, ids=None):
-    """指定（或清除）眼前敵陣的實際卡牌；隨機卡格就只模擬看到的那張。子行程由環境變數接手。"""
-    SEEN.clear()
-    if lid is not None: SEEN[lid] = list(ids)
-    os.environ['ROG_SEEN'] = json.dumps(SEEN); enemy_versions.cache_clear(); _enemy.cache_clear()
-
-
 @lru_cache(None)
 def enemy_versions(lid, k=8):
-    """回傳 [(cards)]；有隨機卡或隨機銘文的敵陣依 rate 抽 k 個版本（固定種子，所有隊伍共用）。"""
-    node, seen = ROG[lid], SEEN.get(lid)
-    rnd = any(c.findall('Inscription') or (c.findall('RandomCard') and (not seen or seen[q] not in {int(x.get('id')) for x in c.findall('RandomCard')} or any(x.findall('Inscription') for x in c.findall('RandomCard')))) for q, c in enumerate(node.find('Battle')))      # seen 是 0 表示畫面上是「？」
+    """敵陣的實際版本 [((卡, 星, 銘文), …)]。設定檔裡每個隨機選項的機率都一樣大（2026-12-27 核對），所以組合不超過 k 種就全部列出來；
+    超過就取 k 種，每一格的每個選項出現次數盡量一樣多（固定種子，所有隊伍共用）。最多的敵陣有 64 種。"""
+    b, seen = VIRT.get(lid, (lid, None)); S = []
+    for q, c in enumerate(ROG[b].find('Battle')):
+        rc = c.findall('RandomCard') or [c]
+        if seen and seen[q]: rc = [x for x in rc if int(x.get('id')) == seen[q]] or rc
+        O = [[(int(x.get('id')), int(x.get('star')), int(i.get('id')) if i is not None else int(x.get('ins') or 0)) for i in x.findall('Inscription') or [None]] for x in rc]
+        m = math.lcm(*map(len, O)); S.append([y for x in O for y in x * (m // len(x))])      # 每張卡一樣常出現，同一張卡的銘文再平分
+    if math.prod(map(len, S)) <= k: return tuple(itertools.product(*S))
     out = []
-    for v in range(k if rnd else 1):
-        rng = random.Random(lid * 1000 + v)
-        cards = []
-        for q, c in enumerate(node.find('Battle')):
-            src, ins = c, int(c.get('ins') or 0)
-            rc = c.findall('RandomCard')
-            if rc:
-                if seen: rc = [x for x in rc if int(x.get('id')) == seen[q]] or rc
-                src = rng.choices(rc, [int(x.get('rate')) for x in rc])[0]
-                ins = int(src.get('ins') or 0)
-            opts = src.findall('Inscription')
-            if opts: ins = int(rng.choices(opts, [int(x.get('rate')) for x in opts])[0].get('id'))
-            cards.append((int(src.get('id')), int(src.get('star')), ins))
-        out.append(tuple(cards))
-    return tuple(out)
+    for q, x in enumerate(S): r = random.Random(b * 1000 + q); y = x * (k // len(x)) + r.sample(x, k % len(x)); r.shuffle(y); out.append(y)
+    return tuple(zip(*out))
 
 
 def _cards_json(cards, lv):
@@ -181,9 +172,9 @@ def _fields(cards, lv):
     return [str(len(cards))] + ['%d\t%d\t%d\t%d\t0\t0' % (i, lv, s, n) for i, s, n in cards]
 
 
-@lru_cache(None)
-def _enemy(lid, v, stage):
-    node, cards, lv = ROG[lid], enemy_versions(lid)[v], enemy_level(stage)
+@lru_cache(4096)
+def _enemy(lid, cards, stage):
+    node, lv = ROG[lid], enemy_level(stage)
     js = ('"playerinfoup":{"name":"rog","playerid":0,"level":%d,"icon":%d,"hp":%d,"strategystartturn":%d,"serverid":0,'
           '"strategy":{"uid":0,"id":%d,"level":%d,"exp":0,"locked":0},"card":%s}' % (
               lv, int(node.get('icon')), enemy_wall(stage), int(node.get('AI') or 0), int(node.get('StrategyID')),
@@ -216,9 +207,9 @@ def show(d): return '、'.join(NAME[i] + ('[%s]' % INAME[n] if n else '') for i,
 def _adb(*a, **k): return subprocess.run([*ADB, *a], check=True, env=dict(os.environ, MSYS_NO_PATHCONV='1'), **k)
 
 
-def template(idx, d, sid, gate, stage, lid, v, seed0, n):
+def template(idx, d, sid, gate, stage, lid, cards, seed0, n):
     lv = my_level(stage)
-    ej, ef = _enemy(lid, v, stage)
+    ej, ef = _enemy(base(lid), cards, stage)
     js = ('{"playerinfodown":{"name":"anonymous-down","playerid":0,"level":%d,"icon":4,"hp":%d,"strategystartturn":%d,"serverid":0,'
           '"strategy":{"uid":1,"id":%d,"level":60,"exp":0,"locked":0},"card":%s},%s%s' % (
               lv, my_wall(stage), gate, sid, _cards_json(d, lv), ej, TAIL))
@@ -286,11 +277,11 @@ def run(jobs, n, seed0=1, tag='b', jobs_n=8, quiet=True):
     回傳 [{win, n, round, wall_down, wall_up, left_down, left_up, bits}]，同 lid 用同一組種子。"""
     lines, own = [], []
     for j, (d, sid, gate, stage, lid) in enumerate(jobs):
-        vs = enemy_versions(lid)
+        vs = enemy_versions(lid, 64 if n >= 600 else 16 if n >= 120 else 8)      # 粗打看 8 種版本就好，複驗把全部版本打過
         k = min(len(vs), n)
         for v in range(k):
             m = n // k + (1 if v < n % k else 0)
-            lines.append(template(len(own), d, sid, gate, stage, lid, v, seed0 * 1000003 + lid * 1009 + v * 101, m))
+            lines.append(template(len(own), d, sid, gate, stage, lid, vs[v], seed0 * 1000003 + base(lid) * 1009 + v * 101, m))
             own.append(j)
     t = time.time(); got, todo, bad, r = {}, list(range(len(lines))), 0, ''
     for go in range(14):                                  # 看門狗（guard.py）亮紅燈時先等；算到一半被它停掉的那批，解除後重跑

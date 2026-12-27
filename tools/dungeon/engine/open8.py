@@ -1,19 +1,16 @@
 """開局 20 選 8：沒有銘文、還不知道第 1 關是誰，所以對前 10 關會出現的 10 組敵陣全部打過，選「整體最少用掉重置」的 8 張。
 1. 20 張全拿時，對每組敵陣各找一批隊（幾千種組合的勝率都留下來）。
-2. 用這些結果估每一種 8 張（125,970 種）對 10 組敵陣各有多少勝率（單張＋兩張搭配的影響），再加上這些卡之後的價值（第 10～60 關 mid.json、第 120 關後 late.json）。
+2. 用這些結果估每一種 8 張（125,970 種）對 10 組敵陣各有多少勝率（單張＋兩張搭配的影響），再加上這些卡之後的價值（picks.later：有 table.json 就用整晚算的，沒有就用第 120 關後的常用程度）。
 3. 前幾名真的只用那 8 張去排隊、打，留下最好的。"""
 import collections, itertools, json, math, time
 import numpy as np
 import rogsim as R, job, know, names as N, picks
 from know import use
 
-try: MID = json.loads((R.data('mid.json')).read_text(encoding='utf-8'))      # {卡: 第 10～60 關整段大約省幾次}，由 table.py 算
-except Exception: MID = {}
 STEPS = [('20 張全拿，對前 10 關的 10 組敵陣各找一批隊', 20), ('估 125,970 種選法', 4), ('前 30 種各自只用那 8 張去打', 25), ('前 8 種加深', 30), ('複驗', 6)]
-KL = 1.8                                                     # 後段常用程度 1.0 的卡，開局就拿到大約省幾次（之後 270 次選牌機會多半還會再出現，所以不算滿）
 
 
-def after(c): return KL * picks.late(c) + MID.get(c, 0)
+def after(c): return picks.later(c, 1, 10)                   # 第 11 關以後大約再省幾次
 
 
 def model(o, m=20):
@@ -63,7 +60,7 @@ def solve(j, K, cards):
             S = sorted(S[:n], key=lambda s: -total(s)[0]) + S[n:]
     except job.Halt: S = sorted(S, key=lambda s: -total(s)[0])
     with j.last():
-        j.step(4); K.rate(list(dict.fromkeys((p, r[1], r[2]) for s in S[:5] for p in P for r in K.top(p, {c: '' for c in s}, 2))), 200, 46, 'op')
+        j.step(4); K.rate(list(dict.fromkeys((p, r[1], r[2]) for s in S[:5] for p in P for r in K.top(p, {c: '' for c in s}, 2))), 200, None, 'op')
     S = sorted(S[:5], key=lambda s: -total(s)[0]); rows = []
     for s in S[:4]:
         v, b = total(s); rows.append(dict(cards=[c for c in L if c in s], score=round(v, 2), early=round(K.spend(pts, b), 2), later=round(sum(map(after, s)), 2), foes=sorted(([p[0], round(b[p][0], 3)] for p in P), key=lambda x: x[1])))

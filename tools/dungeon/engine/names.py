@@ -35,7 +35,7 @@ CARD, INS = _D['cards'], _D['ins']
 def c(n): return CARD[n]['t'] if n in CARD else n
 def i(n): return INS[n]['t'] if n in INS else n or ''
 def ci(n, x): return c(n) + ('［%s］' % i(x) if x else '')
-def foe(l): return c(R.ROG[l].get('name'))
+def foe(l): return c(R.ROG[R.base(l)].get('name'))
 
 
 if __name__ == '__main__' and sys.argv[1:] == ['build']:

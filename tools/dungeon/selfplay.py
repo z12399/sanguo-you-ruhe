@@ -32,9 +32,11 @@ if __name__ == '__main__':
             else: say('第%d關前 選卡 %s（%.0f 秒）%s' % (s['stage'], '、'.join(map(nm, b['cards'])), t, b.get('why', '')[:90])); s = call('do', dict(act='take8' if ph == 'open20' else 'takecards', cards=b['cards']))
         elif ph == 'foe':
             l = call('practice')['lid']; s = call('do', dict(act='foe', lid=l)); s, t = wait(); T.setdefault('foe', []).append(t); say('第%d關 %s %.1f%% 兵法%s 統%d/%d（%.0f 秒）' % (s['stage'], nm(names['foes'][str(l)]['name']), 100 * s['team']['p'], names['sid'][str(s['team']['sid'])], s['team']['cost'], s['cap'], t))
-        elif ph == 'fight': s = call('do', dict(act='win' if random.random() < s['team']['p'] else 'lose'))
-        elif ph == 'lost':
-            p = s['team']['p']; k = 'reset' if p > .45 and s['left']['reset'] or not s['left']['refresh'] else 'refresh'
-            if not s['left'][k]: say('重置和刷新都用完了，停在第 %d 關' % s['stage']); break
-            say('  輸了，按%s' % ('重置' if k == 'reset' else '刷新')); s = call('do', {'act': k})
+        elif ph == 'fight':
+            v = s.get('adv')
+            if v and v['do'] == 'refresh' and s['left']['refresh']: say('  建議刷新（這隊 %.0f%%）' % (100 * s['team']['p'])); s = call('do', dict(act='refresh')); continue
+            s = call('do', dict(act='win' if random.random() < s['team']['p'] else 'lose'))
+        elif ph == 'lost':                                      # 輸了只能重置，刷新救不了
+            if not s['left']['reset']: say('重置用完了，停在第 %d 關' % s['stage']); break
+            say('  輸了（這隊 %.0f%%），按重置' % (100 * s['team']['p'])); s = call('do', dict(act='reset'))
     say('到第 %d 關；剩重置 %d、刷新 %d；各種計算平均秒數 %s' % (s['stage'], s['left']['reset'], s['left']['refresh'], {k: round(sum(v) / len(v)) for k, v in T.items()}))

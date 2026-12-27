@@ -1,8 +1,8 @@
 """算「每張卡早一點拿到，之後大約省幾次重置或刷新」，給開局 20 選 8 和選卡用。整晚跑一次就好，換季（卡池、敵陣改了）再重跑。
 做法：照遊戲的規則隨機走很多條路（隨機候選、照價值挑），走到某一關時隨機抽一組敵陣，找最好的隊；再把隊裡的卡一張一張拿掉重找，看要多用幾次。
 沒上場的卡算 0。平均起來就是「持有這張卡，每遇到一次敵陣省幾次」。每筆存進 WORK/table.jsonl，可以分很多次跑。
-用法：python table.py run <秒數> [每批幾條]；python table.py sum（整理成 mid.json、late2.json）"""
-import collections, json, math, random, sys, time
+用法：python table.py run <秒數> [每批幾條]；python table.py sum（整理成 table.json，picks.later 會用）"""
+import collections, json, math, random, re, subprocess, sys, time
 import rogsim as R, brain as B, draft, offer, job, know, names as N
 from know import use
 
@@ -43,10 +43,17 @@ def future(rng, X, val, own=None, s0=1):
     return own
 
 
+def cores(low=45, high=60):
+    """看電量決定用哪幾顆核心：夠電用大核心（快，但會掉電），低了改用省電核心（慢三倍，邊算邊充）。讀不到電量就用省電核心。"""
+    try: lv = int(re.search(r'^\s*level: (\d+)', subprocess.run([*R.ADB, 'shell', 'dumpsys battery'], capture_output=True, timeout=20).stdout.decode('utf-8', 'replace'), re.M)[1])
+    except Exception: lv = 0
+    R.CORES = 'big' if lv >= (low if R.CORES == 'big' else high) else 'little'; return lv
+
+
 def main(limit, n=24):
     K = know.Know(); K.F = R.WORK / 'know-table.json'; t0 = time.time(); L = load(); print('已有', len(L), '筆', flush=True)
     while time.time() - t0 < limit:
-        t1 = time.time(); V = value(L); have = collections.Counter(r['X'] for r in L); rng = random.Random(time.time_ns()); W = []
+        lv = cores(); t1 = time.time(); V = value(L); have = collections.Counter(r['X'] for r in L); rng = random.Random(time.time_ns()); W = []
         for _ in range(n): X = max(BAND, key=lambda X: (1 - have[X] / BAND[X]) * rng.uniform(.6, 1)); have[X] += 1; W.append((X, future(rng, X, V[X]), rng.choice(R.level_ids(X))))
         U = [collections.Counter({c: .05 + V[X].get(c, 0) for c in own}) for X, own, l in W]; best = []
         O = sweep(K, [(own, (l, X), (), u) for (X, own, l), u in zip(W, U)], 14, 80, 150)
@@ -59,7 +66,7 @@ def main(limit, n=24):
         for (k, c), o in zip(key, O): x = o.top(1)[0]; q = o.stat[x][0] / o.stat[x][1]; loss[k][c] = round(max(0, use(min(q, best[k][0])) - use(best[k][0])), 4)
         with open(F, 'a', encoding='utf-8') as f:
             for (X, own, l), (p, t, sid, _, _), z in zip(W, best, loss): r = dict(X=X, l=l, p=round(p, 3), own=list(own), team=[list(x) for x in t], sid=sid, loss=z); L.append(r); f.write(json.dumps(r, ensure_ascii=False) + '\n')
-        print(time.strftime('%H:%M:%S'), '共 %d 筆，這批 %d 條 %.0f 秒，平均勝率 %.0f%%' % (len(L), n, time.time() - t1, 100 * sum(b[0] for b in best) / n), flush=True)
+        print(time.strftime('%H:%M:%S'), '共 %d 筆，這批 %d 條 %.0f 秒，平均勝率 %.0f%%，手機 %d%%（%s）' % (len(L), n, time.time() - t1, 100 * sum(b[0] for b in best) / n, lv, {'big': '大核心', 'little': '省電核心'}.get(R.CORES, R.CORES)), flush=True)
 
 
 def sweep(K, G, rounds, cand, first):
@@ -81,10 +88,11 @@ def sweep(K, G, rounds, cand, first):
 
 
 def summary():
-    L = load(); V = value(L); W = {15: 10, 25: 15, 45: 25, 75: 30, 110: 30, 140: 30, 175: 35, 215: 40, 260: 45, 310: 50, 360: 50, 410: 50}      # 每段大約幾關
-    n = collections.Counter(r['X'] for r in L); print('筆數', dict(n)); X = sorted(BAND)
-    out = {str(x): {c: round(v, 4) for c, v in V[x].items()} for x in X}; (R.WORK / 'table.json').write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
-    for x in X: print('第 %d 關：' % x, '、'.join('%s %.2f' % (N.c(c), v * W[x]) for c, v in sorted(V[x].items(), key=lambda z: -z[1])[:16]))
+    L = load(); V = value(L); n = collections.Counter(r['X'] for r in L); print('筆數', dict(sorted(n.items()))); X = [x for x in sorted(BAND) if n[x]]
+    out = {str(x): {c: round(v, 4) for c, v in V[x].items()} for x in X}; job.store(R.WORK / 'table.json', out, True)
+    for x in X: print('第 %d 關（平均勝率 %.0f%%）：' % (x, 100 * sum(r['p'] for r in L if r['X'] == x) / n[x]), '、'.join('%s %.3f' % (N.c(c), v) for c, v in sorted(V[x].items(), key=lambda z: -z[1])[:16]))
+    import picks
+    for s, H in ((1, 10), (6, 40), (51, 45), (101, 60), (201, 60)): print('第 %d 關前拿，第 %d 關以後再省：' % (s, s + H), '、'.join('%s %.2f' % (N.c(c), picks.later(c, s, H)) for c in sorted((R.NAME[i] for i in R.POOL[R.poolno(s - 1)]), key=lambda c: -picks.later(c, s, H))[:20]))
 
 
 if __name__ == '__main__': summary() if sys.argv[1] == 'sum' else main(float(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 24)

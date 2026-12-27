@@ -93,7 +93,7 @@ function working(j) {
 const foeUp = u => u?.length ? u.map(x => `${nm(D.foes[x[0]].name)} ${pct(x[2])}→${pct(x[3])}`).join('、') : '—';
 function resIns(r) {
   const b = r.rows[0], mx = Math.max(.01, ...r.rows.map(x => x.gain)), box = h('section', { cls: 'box' }, h('h2', {}, `第 ${S.stage} 關前：選這個銘文`));
-  if (!b.to) box.append(h('p', { cls: 'ans' }, '這五個都沒有卡可以裝')); else box.append(h('p', { cls: 'ans' }, '選 ', h('em', {}, im(b.ins)), '，裝在 ', h('em', {}, nm(b.to)), b.old ? h('span', { cls: 'small muted' }, `（會蓋掉${im(b.old)}）`) : ''), h('p', {}, b.why), h('p', { cls: 'eff' }, `${im(b.ins)}：${D.ins[b.ins].tt}`));
+  if (!b.to) box.append(h('p', { cls: 'ans' }, '這五個都沒有卡可以裝'), h('p', { cls: 'small' }, '上場的卡裝了會超過統率，沒上場的又沒有能裝的。在遊戲裡隨便選一個、放棄就好，這裡按「我選了別的」記成沒有裝。')); else box.append(h('p', { cls: 'ans' }, '選 ', h('em', {}, im(b.ins)), '，裝在 ', h('em', {}, nm(b.to)), b.old ? h('span', { cls: 'small muted' }, `（會蓋掉${im(b.old)}）`) : ''), h('p', {}, b.why), h('p', { cls: 'eff' }, `${im(b.ins)}：${D.ins[b.ins].tt}`));
   box.append(h('div', { cls: 'scroll' }, h('table', {}, h('tr', {}, ['銘文', '裝在', '少用幾次', '幫最多的敵陣'].map(t => h('th', {}, t))), r.rows.map((x, k) => h('tr', { cls: k ? '' : 'best' }, h('td', { cls: 'nw', title: D.ins[x.ins].tt }, im(x.ins)), h('td', { cls: 'nw' }, x.to ? nm(x.to) : '不能裝', x.old ? h('small', { cls: 'muted', style: 'display:block' }, `蓋掉${im(x.old)}`) : ''), h('td', { cls: 'num' }, h('span', { cls: 'meter', style: `width:${Math.max(0, 60 * x.gain / mx)}px` }), x.gain.toFixed(2)), h('td', { cls: 'small' }, foeUp(x.up)))))),
     foot(r), h('div', { cls: 'row end' }, b.to && btn('照這個做了', () => act({ act: 'takeins', ins: b.ins, to: b.to }), 'go big'), btn('我選了別的', () => { U.other = !U.other; U.oi = ''; U.oc = ''; render(true); }), again()));
   if (U.other) {
@@ -155,17 +155,18 @@ function fight() {
   box.append(h('h2', {}, `第 ${S.stage} 關 對 ${nm(D.foes[l].name)}`), h('p', { cls: 'small muted' }, '敵方：' + D.foes[l].slots.map((s, i) => s.length === 1 ? nm(s[0]) : S.slots?.[i] ? nm(s[D.foes[l].ids[i].indexOf(S.slots[i])]) : '隨機').join('、')),
     h('div', { cls: 'facts', style: 'margin-top:10px' }, h('span', {}, h('span', { cls: 'win num ' + clsP(t.p) }, pct(t.p, 1)), h('span', { cls: 'small muted' }, ' 勝率')), h('span', {}, '兵法 ', h('b', { style: 'font-size:20px' }, D.sid[t.sid]), h('span', { cls: 'small muted' }, '　按「智能施放」')), h('span', { cls: 'muted small num' }, `統率 ${t.cost}／${S.cap}`)), team(t), off.length ? h('p', { cls: 'small' }, '換下：' + off.map(nm).join('、')) : '');
   if (r?.why) box.append(h('p', { cls: 'small muted' }, '為什麼：' + r.why));
-  const adv = advice(t.p); if (adv && S.phase === 'fight') box.append(h('p', { cls: 'note' }, adv));
+  const adv = advice(t.p); if (adv) box.append(h('p', { cls: 'note' }, adv));
   if (S.phase === 'lost') {
-    const re = S.left.reset, rf = S.left.refresh, better = adv ? 'refresh' : re > 0 ? 'reset' : 'refresh';
-    box.append(h('div', { cls: 'note' }, h('b', {}, '輸了。'), adv ? '這隊勝率太低，建議按「刷新」換一組敵陣。' : `這隊有 ${pct(t.p)}，建議按「重置」再打一次同一組。`, h('div', { cls: 'row', style: 'margin-top:8px' }, btn(`按了重置（剩 ${re}）`, () => act({ act: 'reset' }), better === 'reset' ? 'go' : '', { disabled: !re }), btn(`按了刷新（剩 ${rf}）`, () => act({ act: 'refresh' }), better === 'refresh' ? 'go' : '', { disabled: !rf }), !re && !rf && h('b', { cls: 'bad' }, '都用完了，再按就要花金券，先停下來。'))));
+    const re = S.left.reset;
+    box.append(h('div', { cls: 'note' }, h('b', {}, '輸了。'), re ? '遊戲規定輸了要先按「重置」才能再打，對手還是同一組。重置之後如果覺得太難，還可以在開打前按「刷新」換一組。' : h('b', { cls: 'bad' }, '免費重置用完了。遊戲的按鈕會變成「重玩」，要花金券，先停下來想一下。'),
+      h('div', { cls: 'row', style: 'margin-top:8px' }, btn(`按了重置（剩 ${re}）`, () => act({ act: 'reset' }), 'go', { disabled: !re }))));
   } else box.append(h('div', { cls: 'row end' }, btn('打贏了', () => act({ act: 'win' }), 'go big'), btn('打輸了', () => act({ act: 'lose' }), 'big'), btn('再找 60 秒', () => act({ act: 'calc', more: 60 }), 's'), btn('不打，直接刷新', () => { if (confirm('刷新會用掉 1 次，換一組敵陣。確定在遊戲裡按了嗎？')) act({ act: 'refresh' }); }, 's', { disabled: !S.left.refresh })));
   if (r?.alt?.length) box.append(h('details', { style: 'margin-top:12px' }, h('summary', {}, '別的排法'), r.alt.map((a, k) => h('div', {}, h('div', { cls: 'row', style: 'margin-top:8px' }, h('b', { cls: 'num' }, pct(a.p, 1)), `兵法 ${D.sid[a.sid]}`, btn('改用這隊', () => act({ act: 'useteam', k: k + 1 }), 's')), h('p', { cls: 'small' }, a.team.map((x, i) => `${i + 1} ${nm(x[0])}${x[1] ? '［' + im(x[1]) + '］' : ''}`).join('　'))))));
   return box;
 }
-function advice(p) {                                          /* 直接打平均要 (1-p)/p 次；刷新是 1 次加上換到的那組平均 */
-  const c = S.route?.curve?.[0], avg = c ? Math.min(1, (1 - c[1]) / Math.max(.05, c[1])) : .3; if (p > .5 || !S.left.refresh || (1 - p) / Math.max(p, .01) < 1 + avg) return '';
-  return `這組只有 ${pct(p)}，平均要輸 ${((1 - p) / Math.max(p, .01)).toFixed(1)} 次才過；先不打、直接刷新換一組比較省。`;
+function advice(p) {                                          /* 後端照剩下的次數和之後每一關的勝率算好的：打、刷新各期望還能再過幾關 */
+  const a = S.adv; if (!a || a.do !== 'refresh') return '';
+  return `這組只有 ${pct(p)}，建議先不打、直接按「刷新」換一組：刷新期望還能再過 ${a.refresh.toFixed(1)} 關，硬打是 ${a.fight.toFixed(1)} 關。`;
 }
 
 /* ------------------------------------------------ 後續規劃 */
@@ -185,8 +186,12 @@ function chart(R) {
 function plan() {
   const R = S.route, box = h('section', { cls: 'box' }, h('h2', {}, '後續規劃'));
   if (!R) return box.append(h('p', { cls: 'small muted' }, '選完開局 8 張以後，這裡會列出後面每一段會遇到誰、現在打不打得過、還缺什麼。')), box;
-  const left = S.left.reset + S.left.refresh, A = R.sections[0], N = R.sections[1], rg = q => q.a === q.b ? `第 ${q.a} 關` : `第 ${q.a}${q.b > 9999 ? ' 關起' : `～${q.b} 關`}`, li2 = q => h('li', { cls: 'row', style: 'justify-content:space-between' }, h('b', {}, nm(q.name)), h('span', { cls: 'num' }, q.at.map(a => `第 ${a[0]} 關 ${pct(a[1])}`).join('　')));
-  if (S.stage > 60) box.append(h('p', {}, R.end ? h('span', {}, '就算之後都沒變強，也能撐到', h('b', {}, `第 ${R.end} 關左右`), `才把剩下的 ${left} 次重置和刷新用完。`) : R.curve.length ? h('span', {}, '到', h('b', {}, `第 ${R.upto} 關`), `預計用掉 `, h('b', { cls: 'num' }, R.spent.toFixed(1)), ` 次，還剩 ${left} 次，夠用。`) : ''));
+  const A = R.sections[0], N = R.sections[1], rg = q => q.a === q.b ? `第 ${q.a} 關` : `第 ${q.a}${q.b > 9999 ? ' 關起' : `～${q.b} 關`}`, li2 = q => h('li', { cls: 'row', style: 'justify-content:space-between' }, h('b', {}, nm(q.name)), h('span', { cls: 'num' }, q.at.map(a => `第 ${a[0]} 關 ${pct(a[1])}`).join('　')));
+  if (R.curve.length) {
+    const c = R.curve[R.curve.length - 1], g = R.gift.map(x => [`過第 ${x[0]} 關（有獎勵）的機會約 `, h('b', { cls: 'num' }, pct(x[1])), '。']), m = R.miss.length;
+    box.append(h('p', {}, `用現在的牌、剩 ${S.left.reset} 次重置和 ${S.left.refresh} 次刷新：`, R.mid ? ['大約一半的機會能撐過', h('b', {}, `第 ${R.mid} 關`), '。'] : [`過第 ${c[0]} 關的機會約 `, h('b', { cls: 'num' }, pct(c[3])), '。'], g),
+      h('p', { cls: 'small muted' }, m ? `還有 ${m} 組敵陣沒算完（${R.miss.slice(0, 4).map(l => nm(D.foes[l].name)).join('、')}${m > 4 ? '…' : ''}），這個機會先不要太相信。` : '', S.stage <= 60 ? '前面牌會一直變強，實際會更好。' : ''));
+  }
   const far = R.sections[2], see = far && R.curve.length && R.curve[R.curve.length - 1][0] >= far.a ? far : null;
   for (const [q, t] of [[A, '這一段'], [N, '下一段'], [see, '再下一段']]) if (q) {
     const [c, i] = q.more; box.append(h('h3', { cls: 'sub' }, `${t}：${rg(q)}，會遇到 ${q.n} 組敵陣`), h('p', { cls: 'small' }, !q.known ? '手機正在背景算。' : [q.known < q.n ? `已經算了 ${q.known} 組，` : '', `現在的牌平均 `, h('b', {}, pct(q.avg)), q.rows[0].p < .97 ? '，最難的是：' : '，每一組都很穩。', q !== A && (c || i) ? h('span', { cls: 'muted' }, `（打到那裡之前還會再拿 ${[c && c + ' 張卡', i && i + ' 個銘文'].filter(Boolean).join('、')}）`) : '']));
@@ -223,6 +228,7 @@ function steps() {
 }
 function main() {
   const m = $('#main'), j = S.job, k = [], go = () => act({ act: 'calc' }), nc = S.need[0]; k.push(steps());
+  if (S.warn) k.push(h('p', { cls: 'note' }, S.warn));
   if (U.editor && !j) k.push(editor());
   if (j && j.state === 'run') k.push(working(j)); else {
     if (j?.state === 'error') k.push(h('p', { cls: 'note' }, j.error));
@@ -240,7 +246,7 @@ function main() {
 function render(force) {
   if (!D || !S) return; const key = S.phase + S.stage; if (U.key !== key) { Object.assign(U, { key, sel: [...S.opts], q: '', chip: '', other: false, pick: [], slots: null }); if (sigMain) scrollTo(0, 0); }
   if (!force && U.sel.length === 0 && S.opts.length) U.sel = [...S.opts];
-  const j = S.job, a = JSON.stringify([S.phase, S.stage, S.rec && [S.rec.secs, S.rec.opts], S.team, S.left, S.owned.length, j?.state === 'run' ? [j.title] : j?.state, U.practice, S.cand.length]), b = JSON.stringify([S.route, S.owned, S.log, S.bg.on, S.bg.pause, S.bg.doing, S.team?.team]), c = JSON.stringify([S.stage, S.left, S.phone, S.undo, !!j, U.practice, S.phase]);
+  const j = S.job, a = JSON.stringify([S.phase, S.stage, S.rec && [S.rec.secs, S.rec.opts], S.team, S.left, S.owned.length, j?.state === 'run' ? [j.title] : j?.state, U.practice, S.cand.length, S.adv, S.warn]), b = JSON.stringify([S.route, S.owned, S.log, S.bg.on, S.bg.pause, S.bg.doing, S.team?.team]), c = JSON.stringify([S.stage, S.left, S.phone, S.undo, !!j, U.practice, S.phase]);
   if (force || c !== sigTop) { sigTop = c; top_(); }
   if (force || a !== sigMain) { sigMain = a; main(); } else if (j?.state === 'run') $('#job')?.replaceWith(working(j));
   if (b !== sigSide) { sigSide = b; const o = [...document.querySelectorAll('#side details[open]')].length; side(); }

@@ -87,18 +87,18 @@ class Know:
     F = R.WORK / 'know.json'
 
     def __init__(s):
-        s.T = collections.defaultdict(dict); s.eff = collections.defaultdict(float); s.via = {}; s.lock = threading.RLock(); s.dirty = False; s.wish = {}; s.load()
+        s.T = collections.defaultdict(dict); s.eff = collections.defaultdict(float); s.via = {}; s.lock = threading.RLock(); s.dirty = False; s.wish = {}; s.k = random.randrange(1000); s.load()
 
     # ---- 存取 ----
     def load(s):
         try: d = json.loads(s.F.read_text(encoding='utf-8'))
         except Exception: return
-        for k, v in d['T'].items(): s.T[tuple(map(int, k.split(',')))] = {(tuple((c, i) for c, i in t), sid): [w, n, m] for t, sid, w, n, m in v}
+        for k, v in d['T'].items(): s.T[tuple(map(int, k.split(',')))] = {(tuple((c, i) for c, i in t), sid): [*r[:3], {tuple(x) for x in r[3]} if len(r) > 3 else set()] for t, sid, *r in v}
         s.eff.update({tuple(map(int, k.split(','))): v for k, v in d.get('eff', {}).items()}); s.wish = d.get('wish', {})
 
     def save(s, force=False):
         if not (s.dirty or force): return
-        with s.lock: d = dict(T={'%d,%d' % q: [[[list(x) for x in t], sid, *v] for (t, sid), v in D.items()] for q, D in s.T.items() if D}, eff={'%d,%d' % q: round(v, 1) for q, v in s.eff.items()}, wish=s.wish); s.dirty = False
+        with s.lock: d = dict(T={'%d,%d' % q: [[[list(x) for x in t], sid, *v[:3], sorted(v[3])] for (t, sid), v in D.items() if q[0] not in R.VIRT] for q, D in s.T.items() if D and q[0] not in R.VIRT}, eff={'%d,%d' % q: round(v, 1) for q, v in s.eff.items() if q[0] not in R.VIRT}, wish=s.wish); s.dirty = False
         if not job.store(s.F, d): s.dirty = True
 
     def reset(s):
@@ -113,13 +113,21 @@ class Know:
         while sum(map(cost, t)) > R.cap(T): t = t[:-1]
         return t
 
-    def rate(s, items, q, sd=1, tag='kn', keep=True):
-        """items＝[((敵陣, 關數), 隊, 兵法)] → [(勝率, 剩牌差)]。同一敵陣、同一 sd 用同一組亂數，新舊可以成對比。keep＝記進隊庫。"""
+    def turn(s):
+        """下一批沒用過的亂數編號（1100～2099；1000 起那幾批是搜尋用的，不要重複）。要記進隊庫的都用這個，再打一次才是真的多了新資料。"""
+        with s.lock: s.k = (s.k + 1) % 1000; return 1100 + s.k
+
+    def rate(s, items, q, sd=None, tag='kn', keep=True):
+        """items＝[((敵陣, 關數), 隊, 兵法)] → [(勝率, 剩牌差)]。同一次呼叫裡同一敵陣用同一組亂數，新舊可以成對比；sd 不給就換一批新的。
+        keep＝記進隊庫；同一批亂數、同樣場數已經記過的隊不會再加一次（不然場數會虛胖，看起來比實際可靠）。"""
+        sd = s.turn() if sd is None else sd
         U = list(dict.fromkeys(items)); z = R.run([(tuple(enc(x) for x in t), sid, 0, p[1], p[0]) for p, t, sid in U], q, seed0=sd, tag=tag) if U else []; m = {}
         with s.lock:
             for x, o in zip(U, z):
                 g = o['left_down'] - o['left_up']; m[x] = (o['win'] / o['n'], g)
-                if keep: v = s.T[x[0]].setdefault((x[1], x[2]), [0, 0, 0.]); v[2] = (v[2] * v[1] + g * o['n']) / (v[1] + o['n']); v[0] += o['win']; v[1] += o['n']; s.dirty = True
+                if keep:
+                    v = s.T[x[0]].setdefault((x[1], x[2]), [0, 0, 0., set()])
+                    if (sd, q) not in v[3]: v[3].add((sd, q)); v[2] = (v[2] * v[1] + g * o['n']) / (v[1] + o['n']); v[0] += o['win']; v[1] += o['n']; s.dirty = True
             if keep:
                 for p in {x[0] for x in U}:
                     if len(s.T[p]) > KEEP * 1.5: s.trim(p)
@@ -177,7 +185,7 @@ class Know:
             for (t, sid), v in D:
                 u = s.fit([(c, own[c]) for c, _ in t], p[1])
                 if u and (u, sid) not in s.T[p]: X.append((p, u, sid))
-        X = list(dict.fromkeys(X)); s.rate(X, q, 31, tag)
+        X = list(dict.fromkeys(X)); s.rate(X, q, None, tag)
         with s.lock:
             for p in list(s.T):
                 L = [k for k in s.T[p] if old(k[0])]
@@ -193,7 +201,7 @@ class Know:
         X = [x for x in dict.fromkeys(X) if x[1] and (x[1], x[2]) not in s.T[x[0]]]
         if not X: return 0
         z = s.rate(X, q, 32, tag, keep=False); by = collections.defaultdict(list); [by[x[0]].append((a + .02 * m, x)) for x, (a, m) in zip(X, z)]
-        s.rate([x for v in by.values() for _, x in sorted(v, key=lambda y: -y[0])[:4]], 120, 33, tag); return len(X)
+        s.rate([x for v in by.values() for _, x in sorted(v, key=lambda y: -y[0])[:4]], 120, None, tag); return len(X)
 
     def grow(s, own, p, secs, C=None, S=None, tag='kg', new=(), maxnew=8, must=(), seeds=()):
         """替評估點 p 找更好的隊，存進隊庫。new＝假設拿到的新卡（一隊最多 maxnew 張）；must＝一定要用的卡。回傳找到的最好勝率。"""
@@ -207,7 +215,7 @@ class Know:
         except job.Halt:
             if not o.stat: raise
         with (job.NOW.last() if job.NOW and not getattr(job.TL, 'bg', False) else contextlib.nullcontext()):
-            T = [c for c in o.top(10) if o.stat[c][1] >= 100] or o.top(6); z = s.rate([(p, tuple(L[i] for i in c[0]), c[1]) for c in T], 160, 41, tag); s.eff[p] += secs
+            T = [c for c in o.top(10) if o.stat[c][1] >= 100] or o.top(6); z = s.rate([(p, tuple(L[i] for i in c[0]), c[1]) for c in T], 160, None, tag); s.eff[p] += secs
         return max(a for a, _ in z) if z else 0.
 
     def put(s, p, o, L, k=6, least=40):
@@ -215,7 +223,7 @@ class Know:
         with s.lock:
             for c in [c for c in o.top(3 * k) if o.stat[c][1] >= least][:k]:
                 t = (tuple(L[i] for i in c[0]), c[1])
-                if t not in s.T[p]: w, n = o.stat[c]; s.T[p][t] = [w, n, o.mar[c][0] / max(1, o.mar[c][1])]; s.dirty = True
+                if t not in s.T[p]: w, n = o.stat[c]; s.T[p][t] = [w, n, o.mar[c][0] / max(1, o.mar[c][1]), set()]; s.dirty = True
             if len(s.T[p]) > KEEP * 1.5: s.trim(p)
 
     def sweep(s, G, rounds=4, cand=36, first=60, tag='sw', C=None, S=None, mix=.4, stop=.985, watch=None, end=0):
@@ -256,7 +264,7 @@ class Know:
                     x = (c, own.get(c, '')); k = cost(x); V = [t[:i] + (x,) + t[i + 1:] for i in range(len(t)) if c0 - cost(t[i]) + k <= cap]
                     if len(t) < 8 and c0 + k <= cap: V += [t[:i] + (x,) + t[i:] for i in range(len(t) + 1)]
                     X += [(p, c, v, r[2]) for v in V]
-        for n, q, m in ((rough, 50, 4), (48, 51, 2), (200, 52, 0)):
+        for n, q, m in ((rough, 50, 4), (48, s.turn(), 2), (200, s.turn(), 0)):
             Y = [(p, t, sid) for p, c, t, sid in X]; z = s.rate(Y, n, q, tag, keep=n >= 48)
             if not m: break
             by = collections.defaultdict(list); [by[(x[0], x[1])].append((a + .02 * g, x)) for x, (a, g) in zip(X, z)]; X = [x for v in by.values() for _, x in sorted(v, key=lambda y: -y[0])[:m]]
