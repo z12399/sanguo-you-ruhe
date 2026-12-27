@@ -170,7 +170,7 @@ function showFoe(d, x) {
     <p class="note">敵方兵法 ${esc(x.enemy_strategy)}，第 5 回合起每 3 回合一次；這組出現在第 ${x.from}～${x.to} 關</p>
     <ol class="foe">${x.enemy.map((c, i) => `<li><b>${i + 1} ${esc(c.name)}</b><small>${esc(c.ins)}</small></li>`).join("")}</ol>
     <h3>我方陣容</h3>${smTeam(x.main)}
-    <h3>模擬勝率 <small>（還沒實戰驗證）</small></h3>${smCurve(x, d.floors, x.main.rates)}
+    <h3>模擬勝率</h3>${smCurve(x, d.floors, x.main.rates)}
     <p>${smDrop(x, d.floors, x.main.rates)}</p>`;
 }
 
@@ -184,13 +184,13 @@ async function showSm() {
         <select id="sm-pick">${m.groups.map((x, i) => `<option value="${i}">${esc(x.name)} ｜ ${esc(x.enemy.slice(0, 4).map((c) => c.name).join("・"))}（${x.from}～${x.to} 關）</option>`).join("")}</select>
       </label>
       <div id="sm-team" aria-live="polite"></div>
-      <p class="note">勝率全是離線模擬，還沒實戰驗證：用 ${esc(m.date)} 的持卡，每格 ${m.samples} 場（誤差最多約 ±4.4），敵方隱藏卡與銘文會變動。綠色 95% 以上、黃色 80～95%、紅色不到 80%。</p>
+      <p class="note">勝率是離線模擬。12/27 照這些隊實打第 82～160 關（第 150 關起部分換成臨時改良的隊），85 場 78 勝 7 敗，模擬預期輸 8.8 場，大致相符；用 ${esc(m.date)} 的持卡，每格 ${m.samples} 場（誤差最多約 ±4.4），敵方隱藏卡與銘文會變動。綠色 95% 以上、黃色 80～95%、紅色不到 80%。</p>
     </section>
     <h3 class="sec">全部敵陣總覽 <small>（橫向是關數，格內是模擬勝率 %；點一列看陣容）</small></h3>
     <div class="scroll-x"><table class="lv heat"><thead><tr><th>主將</th><th>兵法<br><small>首放回合</small></th>${floors.map((f) => `<th>${f}<br><small>Lv${foeLv(f)}</small></th>`).join("")}</tr></thead>
     <tbody>${m.groups.map((x, i) => `<tr data-i="${i}" tabindex="0"><td class="n"><b>${esc(x.name)}</b><br><small>${esc(x.enemy.filter((c) => c.name !== x.name).slice(0, 2).map((c) => c.name).join("・"))}</small></td>
       <td class="n">${esc(x.main.strategy)}<br><small>第 ${x.main.gate} 回合</small></td>${floors.map((f) => inRange(x, f) ? `<td class="n ${cls(x.main.rates[m.floors.indexOf(f)])}">${x.main.rates[m.floors.indexOf(f)]}</td>` : "<td>—</td>").join("")}</tr>`).join("")}</tbody></table></div>
-    <p class="note">每一層從該層段的候選敵陣抽一組；「隱藏」是開戰前看不到的卡張數。<b>表中等級是設定檔寫的值，不是實戰等級</b>：大部分寫 70（佔位值），最後兩個層段有幾組寫 220～400。已確認（第 43～79 層實戰）：設定檔寫 70 的卡，實戰等級＝層數＋39；敵方城牆＝3,000×（層數−22）；我方城牆 45,000。12/20 實戰第 89 關為 Lv128、城牆 201,000。更高層仍按公式外推，上限未知。</p>
+    <p class="note">每一層從該層段的候選敵陣抽一組；「隱藏」是開戰前看不到的卡張數。<b>表中等級是設定檔寫的值，不是實戰等級</b>：大部分寫 70（佔位值），最後兩個層段有幾組寫 220～400。已確認（第 43～160 層實戰）：設定檔寫 70 的卡，實戰等級＝層數＋39；敵方城牆＝3,000×（層數−22）；我方城牆 45,000。12/27 實戰第 160 關為 Lv199、城牆 414,000。更高層仍按公式外推，上限未知。</p>
     <details><summary>實戰紀錄（${d.live.length} 場，最下面是最新的）</summary>
       <div class="scroll-x"><table class="lv"><thead><tr><th>層</th><th>主將</th><th>敵陣 id</th><th>結果</th><th>備註</th></tr></thead>
       <tbody>${d.live.map((x) => `<tr><td class="n">${esc(x["層"])}</td><td class="n">${esc(x["主將"])}</td>
