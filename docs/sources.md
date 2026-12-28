@@ -1,5 +1,9 @@
 # 資料來源索引
 
+## 2026-12-28 闖天關養成與配隊成本
+
+- [養成複核與替代隊](smash-review-20261228.md)對照 Google Android 國際版 0.43.3 的 12/26 持卡、12/27 實戰、12/28 設定與 Claude `1f3a052` 的既有結果。按原生進化與統率條件重查合道、滅吳和精銳。[151 組同隊對照及來源](../evidence/smash-review-20261228/README.md)均從既有彙總整理，未新增模擬。
+
 ## 2026-12-27 探地牢搜尋與闖天關現卡對照
 
 - [修葺的優勢集中在哪些敵陣](smash-repair-20261227.md#修葺的優勢集中在哪些敵陣)核對 Google Android 國際版 0.43.3 的 12/25 設定、12/26 闖天關原隊與 Claude `69e9f89` 的地牢戰報，截到第 410 關。[修葺摘錄](../evidence/smash-strategy-20261227/repair-scope.csv)與[核對器](../evidence/smash-strategy-20261227/repair_scope.py)只讀舊資料。地牢離線解說未換算為闖天關勝率或層數。
