@@ -7,7 +7,7 @@
 隊伍 side＝{'cards':[…], 'sid', 'lvl', 'gate', 'level'}；城牆由 level 查 ExpConfig 的 hp。
 手機共用：每批開跑前等到沒有別人的模擬在跑，看電量與溫度，跑完刪掉自己的資料夾；只用 USB 裝置，不記序號。
 """
-import json, os, random, re, shutil, subprocess, sys, time
+import json, os, random, re, shutil, socket, subprocess, sys, time
 from pathlib import Path
 import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
@@ -71,17 +71,24 @@ def _sh(*a, **k):
     return subprocess.run([ADB, '-d', *a], check=True, env=dict(os.environ, MSYS_NO_PATHCONV='1'), **k)
 
 
+def helper_on():
+    """探地牢助手（本機 127.0.0.1:8777）開著＝使用者正在用手機，要讓。"""
+    with socket.socket() as k:
+        k.settimeout(0.3)
+        return k.connect_ex(('127.0.0.1', 8777)) == 0
+
+
 def ready():
-    """手機上沒有別人的模擬（sgrun／sgbatch，隔 0.8 秒看兩次）、電量 ≥27%、低於 42 度才回傳；讀不到就等。"""
+    """探地牢助手沒開、手機上沒有別人的模擬（sgrun／sgbatch，隔 0.8 秒看兩次）、電量 ≥40%、低於 42 度才回傳；讀不到就等。"""
     t0 = time.time(); said = False
     q = "ps -A -o NAME | grep -E 'sgrun|sgbatch' | wc -l"
     while True:
         o = _sh('shell', "dumpsys battery | grep -E 'level|temperature'; %s; sleep 0.8; %s" % (q, q), stdout=subprocess.PIPE, timeout=20).stdout.decode()
         v = re.search(r'level: (\d+)\s+temperature: (\d+)\s+(\d+)\s+(\d+)', o)
-        if v and int(v[1]) >= 27 and int(v[2]) < 420 and v[3] == v[4] == '0':
+        if v and int(v[1]) >= 40 and int(v[2]) < 420 and v[3] == v[4] == '0' and not helper_on():
             return int(v[1])
         if not said:
-            print('等手機：電量/溫度/別人的程式', v and v.groups(), flush=True); said = True
+            print('等手機：電量/溫度/別人的程式', v and v.groups(), '探地牢助手開著' if helper_on() else '', flush=True); said = True
         if time.time() - t0 > WAIT:
             raise SystemExit('手機忙，這批先不跑')
         time.sleep(0.4)
