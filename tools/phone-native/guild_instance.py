@@ -7,7 +7,7 @@
 下列輸入由伺服器下發、客戶端看不到，這裡明示為假設（可用 stage() 的參數覆寫）：
   首領起始血量＝設定檔 baseHP（全新未受傷）；敵方兵法第 7 回合起（設定檔 AI=7，沿用魔王情境的假設）；
   我方城牆 45000（沿用魔王情境，可用 my_wall 覆寫）；回合上限 40（內部 80）。
-我方：evidence/roster-20261218/cards.json。
+我方：evidence/roster-20261226/cards.json（要重現 12/22 的報告，設 SG_ROSTER 指到 roster-20261218）。
 
 隊伍寫法（繁體，空白分隔）：'宋朝 豪氣'、'曹衝 天罡'、'陸抗 悟法 ~80'（假設升到 80）、
 '文鴛 推拿5 +豪氣'（假設換銘文；會查原生衝突表）、'辛憲英 ^5'（假設升到 5 星）。銘文名不寫驚嘆號。
@@ -33,7 +33,7 @@ import opencc
 ROOT = Path(__file__).resolve().parents[2]
 CFG = ROOT / 'evidence/client-resources/runtime-cache-google-20261031/assets/config'
 STAGE_XML = ROOT / 'evidence/client-resources/runtime-cache-google-20261201/assets/config/GuildInstanceLevelInfo.xml'
-ROSTER = ROOT / 'evidence/roster-20261218/cards.json'
+ROSTER = Path(os.environ.get('SG_ROSTER', ROOT / 'evidence/roster-20261226/cards.json'))  # 12/22 的報告用 roster-20261218
 CONFLICTS = ROOT / 'models/inscription-conflicts-owned-20261208.json'
 OUT = ROOT / 'outputs/guild-instance'
 ADB = os.environ.get('ADB', str(Path.home() / 'AppData/Local/Android/Sdk/platform-tools/adb.exe'))
@@ -261,7 +261,23 @@ def _push_sgrun():
 WAIT_IDLE = 'while ps -A -o NAME | grep sgrun | grep -qv gi_sgrun; do sleep 0.3; done'
 
 
+def _power(low=24, high=28):
+    """手機絕不能沒電：開跑前電量不足或太熱就等它回充；讀不到電量當成不能跑。"""
+    need = low
+    while True:
+        text = _adb('shell', 'dumpsys battery', stdout=subprocess.PIPE).stdout.decode('utf-8', 'ignore')
+        level, heat = re.search(r'level: (\d+)', text), re.search(r'temperature: (\d+)', text)
+        if level and heat and int(level[1]) >= need and int(heat[1]) < 440:
+            return int(level[1])
+        need = high
+        print('手機電量 %s%%、溫度 %s，等它回充' % (level and level[1], heat and int(heat[1]) / 10), flush=True)
+        time.sleep(120)
+
+
 def _run_on_phone(tag, folder, jobs):
+    _power()
+    if not str(folder).isascii():  # Windows 版 adb 上傳含中文的路徑會整個卡住
+        raise SystemExit('批次名稱和路徑只能用英數字：' + str(folder))
     remote = 'gi_%s_%d' % (re.sub(r'\W', '_', tag), time.time_ns() % 10**9)
     _push_sgrun()
     _adb('push', str(folder), DEST + '/' + remote, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

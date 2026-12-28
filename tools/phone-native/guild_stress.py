@@ -17,12 +17,14 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import guild_instance as G  # noqa: E402
 
-BOSS = {'520', '522', '524', '526', '528', '56'}
-MOB = {'521', '523', '525', '527', '128'}  # 128 是第 6 關的曹沖
+BOSS = {'520', '522', '524', '526', '528'}
+MOB = {'521', '523', '525', '527'}
+BOSS6, MOB6 = {'56'}, {'128'}  # 第 6 關的曹丕、曹沖；和我方的曹丕、曹沖是同一張卡，所以只在第 6 關放大
 
 
-def scaled_boot(folder, attack, mob_hp):
-    """複製冷啟動資料夾，放大敵方卡的攻擊與小兵生命，回傳新資料夾。"""
+def scaled_boot(folder, attack, mob_hp, stage6=False):
+    """複製冷啟動資料夾，放大敵方卡的攻擊與小兵生命，回傳新資料夾。stage6=True 只放大第 6 關的敵卡。"""
+    boss, mob = (BOSS6, MOB6) if stage6 else (BOSS, MOB)
     shutil.rmtree(folder, ignore_errors=True)
     shutil.copytree(G.BOOT / 'config', folder / 'config')
     shutil.copy(G.BOOT / 'boot.txt', folder)
@@ -31,11 +33,11 @@ def scaled_boot(folder, attack, mob_hp):
     def scale(match):
         tag = match.group(0)
         found = re.search(r'\bID="(\d+)"', tag)
-        if not found or found.group(1) not in BOSS | MOB:
+        if not found or found.group(1) not in boss | mob:
             return tag
         card = found.group(1)
         factors = {'AT': attack, 'APL': attack}
-        if card in MOB:
+        if card in mob:
             factors.update(HP=mob_hp, HPL=mob_hp)
         for name, factor in factors.items():
             tag, count = re.subn(r'\b%s *="(\d+)"' % name,
@@ -45,7 +47,7 @@ def scaled_boot(folder, attack, mob_hp):
         return tag
 
     data = re.sub(r'<Card\b[^>]*>', scale, table.read_bytes().decode('utf-8')).encode('utf-8')
-    assert sorted(seen) == sorted(BOSS | MOB), seen
+    assert sorted(seen) == sorted(boss | mob), seen
     table.write_bytes(data)
     boot = (folder / 'boot.txt').read_bytes().decode('utf-8')
     boot, count = re.subn(r'XML CardBaseInfo\.xml \d+ [0-9a-f]{64}',
@@ -61,11 +63,17 @@ def main():
     line, sname, gate = sys.argv[5], sys.argv[6], int(sys.argv[7])
     stages = sys.argv[8:] or ['g%d' % i for i in range(1, 7)]
     G.OUT.mkdir(parents=True, exist_ok=True)
-    tag = 'stress_%s' % sha256(repr(sys.argv[1:]).encode()).hexdigest()[:10]
-    G.BOOT = scaled_boot(G.OUT / ('boot_' + tag), attack, mob_hp)
-    for r in G.run(tag, [('敵攻×%g 小兵生命×%g' % (attack, mob_hp), s, line, sname, gate) for s in stages], n, seed, quiet=True):
-        kill = sum(x >= r['hp'] for x in r['damage'])
-        print(r['stage'], r['name'], '打死 %d／%d（%.1f%%）' % (kill, n, 100 * kill / n))
+    base = G.BOOT
+    for six in (False, True):  # 第 6 關另外一份設定表，免得第 1～5 關把我方的曹沖也放大
+        group = [s for s in stages if (s == 'g6') == six]
+        if not group:
+            continue
+        tag = 'stress_%s' % sha256(repr((sys.argv[1:], six)).encode()).hexdigest()[:10]
+        G.BOOT = base
+        G.BOOT = scaled_boot(G.OUT / ('boot_' + tag), attack, mob_hp, six)
+        for r in G.run(tag, [('敵攻×%g 小兵生命×%g' % (attack, mob_hp), s, line, sname, gate) for s in group], n, seed, quiet=True):
+            kill = sum(x >= r['hp'] for x in r['damage'])
+            print(r['stage'], r['name'], '打死 %d／%d（%.1f%%）' % (kill, n, 100 * kill / n))
 
 
 if __name__ == '__main__':

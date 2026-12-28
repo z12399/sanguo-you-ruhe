@@ -9,7 +9,7 @@
 | 模式 | 陣容 | 目前進度 | 研究紀錄 |
 |---|---|---|---|
 | 魔王與邪神 | [每日佈陣](https://z12399.github.io/sanguo-you-ruhe/) | 週一到週六早晚場、週六邪董白、週日邪張遼都有推薦隊 | [整週換位](docs/menghuo-shamoke-20261222.md) |
-| 軍團副本 | [六關](https://z12399.github.io/sanguo-you-ruhe/guild.html) | 第 1～5 關共用一隊，第 6 關換一隊 | [六關研究](docs/guild-instance-20261222.md) |
+| 軍團副本 | [六關](https://z12399.github.io/sanguo-you-ruhe/guild.html) | 第 1～5 關共用一隊（12/28 換成不用曹沖的 6 張隊），第 6 關換一隊 | [新隊與孫匡傳送（12/28）](docs/guild-instance-20261228.md)、[六關研究](docs/guild-instance-20261222.md) |
 | 主線 | [還能打的關](https://z12399.github.io/sanguo-you-ruhe/tower.html) | 510 星（12/23） | [主線紀錄](docs/story-main-20261214.md) |
 | 通天塔 | [第 84 關](https://z12399.github.io/sanguo-you-ruhe/tower.html#tower) | 83／92，第 84 關還沒有可用的隊 | [第 84 關](docs/tower-84-20261214.md)、[掃塔活動值不值得](docs/tower-event-20261226.md) |
 | 亂世爭鋒 | [三條路線](https://z12399.github.io/sanguo-you-ruhe/levels.html#zhengfeng) | 進度看網站 | [路線計畫](docs/zhengfeng-plan.md)、[精力分配試算](docs/zhengfeng-budget-20261226.md) |
