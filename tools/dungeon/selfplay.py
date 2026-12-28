@@ -1,8 +1,9 @@
 """自動測試：照遊戲規則隨機出題，透過網頁同一套介面從開局走到第 N 關（全部照助手的建議做，勝敗照手機算出來的勝率抽）。
-用法：python selfplay.py <埠> <走到第幾關> [每次計算最多等幾秒] [keep] [real]。只用在測試版的埠（8778），會清掉那邊的進度。
-keep＝從那邊現在的進度接著走；real＝每一場另外用沒用過的亂數打 640 場當「真正的勝率」，勝敗照它抽，順便看助手報的勝率準不準（要設 SG_WORK，紀錄在 WORK/selfplay.jsonl）。"""
+用法：python selfplay.py <埠> <走到第幾關> [每次計算最多等幾秒] [keep] [real] [think=12]。只用在測試版的埠（8778），會清掉那邊的進度。
+keep＝從那邊現在的進度接著走；real＝每一場另外用沒用過的亂數打 640 場當「真正的勝率」，勝敗照它抽，順便看助手報的勝率準不準（要設 SG_WORK，紀錄在 WORK/selfplay.jsonl）；
+think＝每次選和每次打之前停幾秒，像真人在點選和打關，背景規劃才有時間先算，量出來的等待時間才像實際。"""
 import json, random, sys, time, urllib.request
-PORT, END = int(sys.argv[1]), int(sys.argv[2]); LIM = float(sys.argv[3]) if len(sys.argv) > 3 else 60; assert PORT != 8777
+PORT, END = int(sys.argv[1]), int(sys.argv[2]); LIM = float(sys.argv[3]) if len(sys.argv) > 3 else 60; THINK = next((float(a[6:]) for a in sys.argv if a.startswith('think=')), 0); assert PORT != 8777
 B = 'http://127.0.0.1:%d/api/' % PORT
 
 
@@ -39,13 +40,13 @@ if __name__ == '__main__':
     while s['stage'] <= END:
         ph = s['phase']; t0 = time.time()
         if ph in ('open20', 'card', 'ins'):
-            o = s['opts'] or call('practice')['opts']; s = call('do', dict(act='opts', opts=o)); s = call('do', dict(act='calc')); s, t = wait(200 if ph == 'open20' else LIM); r = s['rec']; b = r['rows'][0]; T.setdefault(ph, []).append(t)
+            time.sleep(THINK); o = s['opts'] or call('practice')['opts']; s = call('do', dict(act='opts', opts=o)); s = call('do', dict(act='calc')); s, t = wait(200 if ph == 'open20' else LIM); r = s['rec']; b = r['rows'][0]; T.setdefault(ph, []).append(t)
             if ph == 'ins': say('第%d關前 銘文 %s → %s，少用 %.2f，平均 %.1f%%（%.0f 秒）' % (s['stage'], b['ins'], b['to'] and nm(b['to']), b['gain'], 100 * r['avg'], t)); s = call('do', dict(act='takeins', ins=b['ins'], to=b['to']))
             else: say('第%d關前 選卡 %s（%.0f 秒）%s' % (s['stage'], '、'.join(map(nm, b['cards'])), t, b.get('why', '')[:90])); s = call('do', dict(act='take8' if ph == 'open20' else 'takecards', cards=b['cards']))
         elif ph == 'foe':
             l = call('practice')['lid']; s = call('do', dict(act='foe', lid=l)); s, t = wait(); T.setdefault('foe', []).append(t); say('第%d關 %s %.1f%% 兵法%s 統%d/%d（%.0f 秒）' % (s['stage'], nm(names['foes'][str(l)]['name']), 100 * s['team']['p'], names['sid'][str(s['team']['sid'])], s['team']['cost'], s['cap'], t))
         elif ph == 'fight':
-            v = s.get('adv')
+            time.sleep(THINK); v = s.get('adv')
             if v and v['do'] == 'refresh' and s['left']['refresh']: say('  建議刷新（這隊 %.0f%%）' % (100 * s['team']['p'])); s = call('do', dict(act='refresh')); continue
             q = truth(s) if REAL else s['team']['p']; w = random.random() < q
             if REAL:

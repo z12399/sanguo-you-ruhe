@@ -4,7 +4,7 @@ import rogsim as R, brain as B, job, know, picks, names as N
 from know import use
 
 
-def ahead(stage): return 20 if stage <= 10 else 30 if stage <= 30 else 45 if stage <= 60 else 60      # 往後看幾關：一開始牌會一直變，看太遠沒意義
+def ahead(stage): return 40 if stage <= 20 else 45 if stage <= 50 else 60      # 往後看幾關：至少要到下一次選卡會看的那麼遠（picks.horizon），選卡時才不用現場從頭整理
 
 
 class Bg:

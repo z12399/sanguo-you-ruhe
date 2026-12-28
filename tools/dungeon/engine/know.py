@@ -253,8 +253,8 @@ class Know:
                 s.eff[p] += 2
         return [x[0] for x in O]
 
-    def insert(s, own, pts, cards, tag='kv', rough=6, teams=2, j=None):
-        """把每張 cards（沒在好隊裡的、或還沒拿到的）放進各評估點前幾隊的每個位置，留下最好的，記進隊庫。"""
+    def insert(s, own, pts, cards, tag='kv', rough=6, teams=2, more=((48, 2), (200, 0))):
+        """把每張 cards（沒在好隊裡的、或還沒拿到的）放進各評估點前幾隊的每個位置，留下最好的，記進隊庫。先粗打 rough 場、每張卡留 4 隊；more＝之後每輪 (每隊場數, 每張卡留幾隊)。"""
         X = []
         for p in pts:
             for r in s.top(p, own, teams):
@@ -264,8 +264,8 @@ class Know:
                     x = (c, own.get(c, '')); k = cost(x); V = [t[:i] + (x,) + t[i + 1:] for i in range(len(t)) if c0 - cost(t[i]) + k <= cap]
                     if len(t) < 8 and c0 + k <= cap: V += [t[:i] + (x,) + t[i:] for i in range(len(t) + 1)]
                     X += [(p, c, v, r[2]) for v in V]
-        for n, q, m in ((rough, 50, 4), (48, s.turn(), 2), (200, s.turn(), 0)):
-            Y = [(p, t, sid) for p, c, t, sid in X]; z = s.rate(Y, n, q, tag, keep=n >= 48)
+        for i, (n, m) in enumerate(((rough, 4), *more)):
+            Y = [(p, t, sid) for p, c, t, sid in X]; z = s.rate(Y, n, s.turn() if i else 50, tag, keep=i > 0)
             if not m: break
             by = collections.defaultdict(list); [by[(x[0], x[1])].append((a + .02 * g, x)) for x, (a, g) in zip(X, z)]; X = [x for v in by.values() for _, x in sorted(v, key=lambda y: -y[0])[:m]]
         return len(X)

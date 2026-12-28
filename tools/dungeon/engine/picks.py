@@ -184,7 +184,9 @@ def pick_ins(j, K, own, opts, stage, deployed=()):
 
 
 # ---------------------------------------------------------------- 選卡：8 選 2、5 選 1
-CARD_STEPS = [('整理現有的好隊', 10), ('每張候選放進各敵陣的好隊試打', 30), ('對還不夠穩的敵陣，找兩張一起用的隊', 30), ('最後複驗', 10)]
+CARD_STEPS = [('整理現有的好隊', 10), ('每張候選放進各敵陣的好隊試打', 14), ('對還不夠穩的敵陣，找兩張一起用的隊', 15), ('最後複驗', 7)]
+
+CARD_RUN = dict(put=((36, 1), (120, 0)), pair=(6, 8, 5), last=400)      # 選卡各步打多少。put＝候選放進好隊時，粗打之後每輪 (每隊場數, 每張卡留幾隊)；pair＝(替最弱的幾組敵陣找隊, 總共大約幾秒, 每組最多幾秒)；last＝前 4 名最後每隊幾場。2026-12-28 手機實測：前面試打完的第一名，再找 50 秒答案也幾乎不變
 
 
 def pick_cards(j, K, own, opts, stage, n):
@@ -200,17 +202,17 @@ def pick_cards(j, K, own, opts, stage, n):
         j.step(1); L = sorted((p for p in pts if base[p][0] < .985), key=lambda p: -pts[p] * use(base[p][0])); g = [L[i::4] for i in range(4) if L[i::4]]
         for r in range(0, max(1, len(L)), 12):              # 一次 12 個評估點，中途停也有東西可看
             if not L[r:r + 12]: break
-            K.insert(own, L[r:r + 12], opts, 'pc'); score(); j.best = '目前領先：%s' % '、'.join(map(N.c, rank()[0]))
-        base = score(); calm = K.spend(pts, base) < CALM; W = [] if calm else [p for p in L if K.best(p, own, new=opts)[0] < .97][:9]
+            K.insert(own, L[r:r + 12], opts, 'pc', more=CARD_RUN['put']); score(); j.best = '目前領先：%s' % '、'.join(map(N.c, rank()[0]))
+        base = score(); calm = K.spend(pts, base) < CALM; W = [] if calm else [p for p in L if K.best(p, own, new=opts)[0] < .97][:CARD_RUN['pair'][0]]
         if not calm: j.step(2)
         if W and not j.over():
-            C, S = K.usage(own, pts); z = max(C.values(), default=1); C.update({c: .5 * z for c in opts}); t = max(3, 30 / math.ceil(len(W) / 3))
+            C, S = K.usage(own, pts); z = max(C.values(), default=1); C.update({c: .5 * z for c in opts}); _, secs, hi = CARD_RUN['pair']; t = max(3, min(hi, secs / math.ceil(len(W) / 3)))
             with job.pool(3) as ex: list(ex.map(lambda a: K.grow(own, a[1], t, C, S, tag='pc%d' % (a[0] % 3), new=opts, maxnew=n), enumerate(W)))
         base = score(); X = []
         if not calm: j.step(3)
         for q in rank()[:4] if not calm else ():
             for p in L: X += [(p, r[1], r[2]) for r in K.top(p, own, 2, new=q)]
-        if X: K.rate(list(dict.fromkeys(X)), 200, None, 'pc')
+        if X: K.rate(list(dict.fromkeys(X)), CARD_RUN['last'], None, 'pc')
     except job.Halt: pass
     base = score(); r = rank(); rows = []
     for q in r[:6]: up, _ = helped(pts, base, V[q][2]); rows.append(dict(cards=list(q), gain=round(V[q][0] + V[q][1], 3), near=round(V[q][0], 3), late=round(V[q][1], 3), up=up))
