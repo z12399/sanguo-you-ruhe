@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>闖天關｜金券與養成估值</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183731;--muted:#516963;--line:#d8dfd8;--teal:#096554;--warm:#8d4b11;--paper:#fffefa}
+body{margin:0;background:#f2f3ed;color:var(--ink);font:16px/1.65 "Microsoft JhengHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:34px 24px 45px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,4vw,37px);letter-spacing:.02em;font-family:"Noto Serif TC","PMingLiU",serif}
+h2{font-size:21px;margin-bottom:12px}
+h2 span,.brand{color:var(--teal);font-size:13px;letter-spacing:.12em;font-weight:700;margin-right:12px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{margin-bottom:18px}
+section{margin:16px 0;padding:22px 24px;background:var(--paper);border:1px solid var(--line);border-radius:15px}
+small,.note,footer,p{color:var(--muted);font-size:14px}
+p{margin-top:10px}
+button,input,select{font:inherit;border:1px solid #aabdb4;background:white;border-radius:7px;padding:7px 10px;color:var(--ink);max-width:100%}
+button{cursor:pointer;padding:5px 12px;font-weight:700;font-size:14px;color:var(--teal)}
+button:hover,button:focus{border-color:var(--teal);background:#e2f1e9}
+input,select{width:100%;margin-top:4px}
+input:invalid{border-color:#ab431c;background:#fff4ec}
+input:focus,select:focus,button:focus-visible{outline:3px solid #92cbb7}
+label{font-size:14px;font-weight:600;min-width:0}
+.fields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:10px 0}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wide{grid-column:span 2}
+.accent{background:#edf4ee;color:#254b40;padding:10px 14px;border-radius:7px}
+.hero{margin:18px 0 2px;background:#163e35;display:grid;grid-template-columns:1fr 1fr 1fr;color:#deeee9;border-radius:11px;padding:14px 20px;gap:15px}
+.hero div{font-size:14px}
+.hero b{display:block;color:#fff;font-size:26px;font-weight:600;line-height:1.4}
+.hero div:last-child b{color:#ffda91}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}
+th,td{padding:10px 7px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td:first-child{font-weight:600}
+td:nth-child(2){color:var(--teal);font-weight:700}
+.strong{font-size:22px;color:var(--teal)}
+.money{color:var(--warm);font-weight:700}
+details{margin:18px 0;font-size:14px}
+summary{cursor:pointer;font-weight:700}
+a{color:var(--teal)}
+#warning{color:#9c401e}
+[hidden]{display:none!important}
+@media(max-width:690px){
+ main{padding:18px 12px}section{padding:16px 14px}h2{font-size:19px}
+ .fields,.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero{grid-template-columns:1fr 1fr;padding:12px;gap:6px}
+ .hero div:last-child{grid-column:span 2;border-top:1px solid #ffffff35;padding-top:6px}
+ .hero b{font-size:22px}td,th{padding:8px 3px;font-size:13px}
+}
+</style>
+<main>
+<header><div><div class="brand">三國又如何　／　闖天關</div><h1>金券與養成估值</h1></div><button id="reset">重設範例</button></header>
+<div class="note">數值可改。範例庫存與週數由你設定，所有計算都在本機完成。取用 2026/12/28 以前的戰績與兌換規則。</div>
+<section>
+<h2><span>01</span>這筆投入換到什麼</h2>
+<div class="fields">
+<label class="wide">選一個方案<select id="plan"></select></label>
+<label>投入金券<input type="number" id="payG" min="0" step="1"></label>
+<label>投入銀券<input type="number" id="payS" min="0" step="1"></label>
+<label>投入銅券<input type="number" id="payC" min="0" step="1"></label>
+</div>
+<p class="accent" id="explain"></p>
+<div class="fields four">
+<label>每週多領獎的關數<input id="gain" type="number" min="0" step="any"></label>
+<label>維持週數<input id="weeks" type="number" value="12" min="1" step="1"></label>
+<label>當中多領 200 關幾次<input id="milestones" type="number" value="0" min="0" step="1"></label>
+<label>期間少刷新幾次<input id="refresh" type="number" value="0" min="0" step="1"></label>
+<label>原本的週排名<select id="before"></select></label>
+<label>變動後的週排名<select id="after"></select></label>
+<label>排名變動的週數<input id="cross" type="number" min="0" value="0" step="1"></label>
+<label>期間另付元寶<input id="fee" type="number" min="0" value="0" step="1"></label>
+</div>
+<p id="warning" role="alert"></p>
+<div id="yield" aria-live="polite"></div>
+<p>原模型的多推關數只作試填。若下週起點提高，用實際多領的關數取代。名次由你填，週數填 0 就不計排名。升星用自選換滿的券數起算，若有卡魂、同名卡，可調低投入。</p>
+</section>
+<section>
+<div class="row"><h2><span>02</span>本期少掉多少元寶機會</h2>
+<div class="pills"><button data-g="2">2 金</button><button data-g="62">62 金</button><button data-g="80">80 金</button><button data-g="320">320 金</button></div></div>
+<div class="fields">
+<label>起始金券<input id="gold" type="number" value="62" min="0" step="1"></label>
+<label>起始銀券<input id="silver" type="number" value="870" min="0" step="1"></label>
+<label>起始銅券<input id="copper" type="number" value="600" min="0" step="1"></label>
+<label>寶箱剩餘次數<input id="cap" type="number" value="30" min="0" max="49" step="1"></label>
+<label>300 元寶剩餘次數<input id="quota" type="number" value="2" min="0" max="2" step="1"></label>
+</div>
+<div class="hero" aria-live="polite">
+<div>不投入 · 開箱期望<b id="left">—</b></div>
+<div>投入後 · 開箱期望<b id="right">—</b></div>
+<div>本期開箱少得的元寶<b id="diff">—</b></div>
+</div>
+<p id="funds"></p>
+<p id="single" class="accent"></p>
+<p>上方只算本期趣味寶箱，先扣本次投入再比較。剩券仍歸你，未換算未來價值。下表加入定額兌換，依先後順序重新計算。</p>
+<div class="table"><table><thead><tr><th>本期元寶期望</th><th>不投入</th><th>投入後</th><th>相差</th></tr></thead><tbody id="routes"></tbody></table></div>
+<p id="risk"></p>
+<p>定額每次花 20 銅＋8 銀，固定得 300 元寶。先換會用掉同一批銅券。先開再換只使用開箱結束時剩下的銅券和銀券。平均值含中途斷券，單次可能沒有元寶。</p>
+</section>
+<section>
+<h2><span>03</span>這兩筆數字怎麼一起看</h2>
+<p id="compare" class="accent"></p>
+<p>兩個期間分開列。闖天關按上面填的週數累計，寶箱只算本期。跨到下一期時，請帶入各方案實際剩券、活動和新增資源。保留的材料、其他玩法的收益、衝紀錄的價值都另外看。</p>
+<details><summary>公式與條件</summary>
+<p>每多領 1 關得 5 元寶及 1,000 銅錢。多領第 200 關再加 50 元寶。排名只計新舊獎額之差，少刷新一次按 100 元寶。突破丹、銘文、寶箱等非元寶獎勵未折價。</p>
+<p>每箱用 1 金＋20 銅，開回 2／4／8 金的權重是 6／2／1，開回 20 銀或 1,000 元寶各為 10，合計 29。假設獨立且回券可再用，按機率逐項加總，直到金券、銅券或額度用盡。尚有銅券和名額卻無金可開，算提前斷券。</p>
+<p>闖天關採 12/26 持卡加沙摩柯 Lv77。舊結果由 127 關起，6 次重置，約 1 關的差異可能只是誤差。單項結果不可相加。每場僅用一種兵法。選項只檢查三種券的數量，材料、稀有卡、進化條件及商品是否上架均須另核對。</p>
+</details>
+</section>
+<footer>Google Android 國際版 0.43.3　·　12/25～12/30 節日兌換範例　·　<a href="https://github.com/z12399/sanguo-you-ruhe/blob/main/docs/smash-value-20261228.md">資料與估值說明</a></footer>
+</main>
+<script>
+// 只用兌換表權重作有限次期望運算。每個狀態只計一次。
+function boxes(gold,silver,copper,cap,quota){
+  const units=Math.floor(copper/20), limit=Math.min(cap,units)
+  const memo=new Map()
+  function f(g,s,k){
+    const key=(k*3+s)*100+Math.min(g,limit-k)
+    if(memo.has(key)) return memo.get(key)
+    if(k===limit||g===0){
+      return [0,k<limit?1:0,Math.min(quota,s,units-k),1]
+    }
+    const v=[1,0,0,0]
+    for(const [back,weight] of [[2,6],[4,2],[8,1],[0,10],[-1,10]]){
+      const sub=f(g-1+Math.max(back,0),back<0?2:s,k+1)
+      for(let j=0;j<4;j++) if(j!==3||back!==0) v[j]+=weight*sub[j]/29
+    }
+    memo.set(key,v)
+    return v
+  }
+  const [opens,bust,extra,zero]=f(gold,Math.min(2,Math.floor(silver/8)),0)
+  const y=opens*10000/29
+  return {y,opens,bust,zero,late:y+300*extra}
+}
+function routes(g,s,c,n,d){
+  const b=boxes(g,s,c,n,d)
+  const fixed=Math.min(d,Math.floor(s/8),Math.floor(c/20))
+  return {...b,early:300*fixed+boxes(g,s-fixed*8,c-fixed*20,n,0).y}
+}
+const plans=[
+ ['鞠義 · 合道自選',60,500,0,4.6,'舊估 +4.6 關含超額隊。兩張都須進化 6，另備 30 突破丹、進化與裝備約 150 萬銅錢。Lv70 合道未直接測過。'],
+ ['沙摩柯 · 1★ → 2★',99,0,0,1.9,'需 30 魂或 1 張同名一星。舊估 +1.9 關。'],
+ ['沙摩柯 · 1★ → 3★',198,0,0,4.3,'需 60 魂或 2 張同名一星。舊估 +4.3 關。'],
+ ['沙摩柯 · 1★ → 5★',396,0,0,8.5,'需 120 魂或 4 張同名一星。舊估 +8.5 關。'],
+ ['沙摩柯 · 2★ → 3★',99,0,0,2.4,'兩個單項估計相減，4.3 − 1.9 = 2.4 關。非直接對照。'],
+ ['沙摩柯 · 3★ → 5★',198,0,0,4.2,'兩個單項估計相減，8.5 − 4.3 = 4.2 關。非直接對照。'],
+ ['徐芸 · 1★70 神速',299,0,0,7,'舊估 +7.0 關。另需養到 70 級並配神速。'],
+ ['童淵 · 二級精銳自選',50,0,0,4.2,'舊估 +4.2 關。須交霸女或緩行，童淵進化 7 需 30 化龍丹。進化與附魔合計 800 萬銅錢。'],
+ ['童淵 · 手上已有滅吳',0,0,0,2.5,'只算已有符文。舊估 +2.5 關，另需一級附魔 100 萬銅錢。'],
+ ['一級隨機符文 · 1 箱',10,0,100,0,'指定滅吳機率 1/15。其他結果缺完整效益，關數留 0 待填。'],
+ ['兵法 · 修葺升至 60',0,0,0,0.9,'需 622,000 水晶。舊估 +0.9 關，接近誤差，亦可填 0 比較。'],
+ ['兵法 · 封印升至 60',0,0,0,0.2,'需 628,000 水晶。舊估 +0.2 關，接近誤差。'],
+ ['兵法 · 繳械升至 60',0,0,0,0.3,'需 626,800 水晶。舊估 +0.3 關，接近誤差。'],
+ ['其他投入 · 自訂',0,0,0,0,'可輸入任何組合的金銀銅券與獎勵變化。投入材料與取得限制請另記。']
+]
+const ranks=[['未計／51 名以後',0],['31～50',200],['21～30',300],['16～20',400],['11～15',600],['6～10',800],['4～5',1200],['第 3',1600],['第 2',2000],['第 1',3000]]
+function earnings(gain,weeks,points,refresh,before,after,cross,fee){
+  const rank=(after-before)*cross, stage=5*gain*weeks, extras=50*points+100*refresh
+  return {rank,stage,extras,total:stage+extras+rank-fee}
+}
+// UI
+const $=id=>document.getElementById(id)
+const num=id=>Number($(id).value)
+const put=(id,t)=>$(id).textContent=t
+const fmt=(v,d=0)=>v.toLocaleString('zh-TW',{maximumFractionDigits:d})
+const percent=x=>x>0&&x<0.0005?'低於 0.05%':x<1&&x>0.9995?'超過 99.95%':fmt(x*100,1)+'%'
+plans.forEach((x,i)=>$('plan').add(new Option(x[0],i)))
+for (const k of ['before','after']) ranks.forEach(([t,v])=>$(k).add(new Option(t,v)))
+function preset(){
+  const [,g,s,c,h,txt]=plans[num('plan')]
+  for (const [id,v] of Object.entries({payG:g,payS:s,payC:c,gain:h})) $(id).value=v
+  put('explain',txt)
+}
+function show(){
+  const w=num('weeks')
+  for(const k of ['cross','milestones']) $(k).max=w
+  const bad=[...document.querySelectorAll('input')].find(x=>x.value===''||!x.validity.valid||!Number.isFinite(Number(x.value))||Math.abs(Number(x.value))>1e8)
+  put('warning',bad?'請檢查「'+bad.parentElement.textContent.trim()+'」的數字與範圍。週數及里程次數不可超過維持週數。':'')
+  if(bad){
+    for(const k of ['yield','left','right','diff','funds','single','routes','risk','compare']) put(k,'')
+    return
+  }
+  const m=earnings(num('gain'),w,num('milestones'),num('refresh'),num('before'),num('after'),num('cross'),num('fee'))
+  $('yield').innerHTML='<b class="strong">'+fmt(w)+' 週合計 '+fmt(m.total,2)+' 元寶</b><br><small>通關 '+fmt(m.stage,2)+'　排名差 '+fmt(m.rank)+'　里程與少刷新 '+fmt(m.extras)+'　另付 '+fmt(num('fee'))+'</small>'
+  const [g,s,c,n,d]=['gold','silver','copper','cap','quota'].map(num)
+  const G=g-num('payG'),S=s-num('payS'),C=c-num('payC')
+  const a=routes(g,s,c,n,d), b=Math.min(G,S,C)>=0?routes(G,S,C,n,d):null
+  put('left',fmt(a.y))
+  put('right',b?fmt(b.y):'券不足')
+  put('diff',b?fmt(a.y-b.y,1):'—')
+  const missing=[['金券',G],['銀券',S],['銅券',C]].filter(x=>x[1]<0).map(([k,v])=>fmt(-v)+' '+k).join('、')
+  put('funds',b?'投入後剩 '+fmt(G)+' 金、'+fmt(S)+' 銀、'+fmt(C)+' 銅。':'若採這個方案，還差 '+missing+'。右欄暫不計算。')
+  const marginal=a.y-boxes(Math.max(0,g-1),s,c,n,0).y
+  put('single',g?'起始 '+fmt(g)+' 金時，挪 1 金作其他用途，本期開箱期望減少 '+(marginal>0&&marginal<0.05?'不到 0.05':fmt(marginal,1))+' 元寶。':'起始 0 金，本期無法開箱。')
+  $('routes').innerHTML=[['只開箱','y'],['先換定額再開','early'],['先開到停再換','late']].map(([title,k])=>'<tr><td>'+title+'</td><td>'+fmt(a[k])+'</td><td>'+(b?fmt(b[k]):'—')+'</td><td>'+(b?fmt(a[k]-b[k],1):'—')+'</td></tr>').join('')
+  const risk=x=>'平均開 '+fmt(x.opens,2)+' 箱，提前斷券 '+percent(x.bust)+'，開箱零元寶 '+percent(x.zero)
+  put('risk','不投入時'+risk(a)+'。'+(b?'投入後'+risk(b)+'。':''))
+  put('compare',b?'依目前條件，'+w+' 週闖天關元寶變化為 '+fmt(m.total,2)+'。若兩邊都先開箱、剩餘資源再換定額，本期元寶機會差為 '+fmt(a.late-b.late,1)+'。':'可先看養成收益與未投入時的兌換結果。調整券數後可比較兩條路線。')
+}
+$('plan').onchange=()=>{preset();show()}
+document.querySelectorAll('input').forEach(el=>el.oninput=show)
+for(const id of ['before','after']) $(id).onchange=show
+for(const b of document.querySelectorAll('[data-g]')) b.onclick=()=>{$('gold').value=b.dataset.g;show()}
+$('reset').onclick=()=>{for(const e of document.querySelectorAll('input')) e.value=e.defaultValue;for(const e of document.querySelectorAll('select')) e.selectedIndex=0;preset();show()}
+preset();show()
+</script>
+</html>
