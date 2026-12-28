@@ -42,22 +42,48 @@ a{color:#0d6555}
  .paths tr{padding:12px 0;border-bottom:1px solid #d9dfd6}.paths td{border:none;padding:2px}
  .paths td:first-child{font-size:16px}.paths td:last-child{font-weight:600}
 }
+.fixed-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fixed-controls label{display:flex;align-items:center;gap:10px}
+.fixed-controls button,.fixed-controls input{color:#17473d;border:1px solid #95a99d;border-radius:8px;background:white;font:inherit;padding:7px 12px}
+.fixed-controls button{cursor:pointer}
+.fixed-controls button:hover{background:#e1ece4}
+.fixed-controls input{width:110px}
+.fixed-total{grid-template-columns:repeat(2,minmax(0,1fr))}
+.extra{margin-top:20px;padding:12px 0}
+.extra>summary{font-weight:bold;margin-bottom:10px}
+@media(max-width:390px){.fixed-controls button{padding:7px 8px}.fixed-total b{font-size:20px}}
 </style>
 <main>
+<div class="eyebrow">三國又如何　 /　2026.12.28</div>
+<h1>金券可以換到什麼</h1>
+<p>每張金券按 10,000 元寶計算，另得平均 200 張銀禮券。</p>
+<div class="fixed-controls"><label>金券張數 <input id="tickets" type="number" min="1" max="9999" step="1" value="299"></label>
+<button type="button" data-count="1">1 張</button><button type="button" data-count="49">49 張</button><button type="button" data-count="99">99 張</button><button type="button" data-count="299">299 張</button></div>
+<div id="fixed" aria-live="polite"></div>
+<section class="paths">
+<h2>同樣補一張南華，平均花多少？</h2>
+<p>已有 28 個南華卡魂。拿到一次 6 魂就能合成一張，還多 4 魂。</p>
+<table><thead><tr><th>取得方式</th><th>預計支出</th><th>折合金券</th></tr></thead>
+<tbody><tr><td>直接自選</td><td>上架時直接指定</td><td>49 張金券</td></tr>
+<tr><td>吳群十連</td><td>抽到首張為止，平均 79,114 元寶</td><td>約 7.91 張金券</td></tr>
+<tr><td>幻境寶庫</td><td>拿到一次南華魂，平均 14,850 元寶，另得約一顆六階銘文</td><td>約 1.49 張金券</td></tr></tbody></table>
+<p>八盤裡四盤有南華。假設每盤出現率一半，有她就拿魂，沒有就拿一顆六階銘文。平均各花 8,400 和 6,450 元寶。</p>
+</section>
+<details class="extra"><summary>另看有開箱次數限制的舊試算</summary>
 <header>
-<div><div class="eyebrow">三國又如何　 /　2026.12.28</div><h1>從金券到卡片</h1></div>
+<h2>分期開箱的結果</h2>
 <label>選一筆預算來看結果
 <select id="choice">
 <option value="10k">已經有 10,000 元寶</option>
-<option value="1g30b">1 金起手 · 最多 30 箱</option>
-<option value="2g30b">2 金起手 · 最多 30 箱</option>
-<option value="2g120b">先花 297 金 · 剩 2 金開四週</option>
-<option value="99g49b">99 金 · 一期限 49 箱</option>
-<option value="99g120b">99 金 · 4 週情境</option>
-<option value="299g30b">299 金 · 30 箱</option>
-<option value="299g49b">299 金 · 一期限 49 箱</option>
-<option value="299g120b" selected>299 金 · 4 週情境</option>
-<option value="41g120b">先花 258 金 · 剩 41 金開箱</option>
+<option value="1g30b">1 張金券起手 · 最多 30 箱</option>
+<option value="2g30b">2 張金券起手 · 最多 30 箱</option>
+<option value="2g120b">先花 297 張金券 · 剩 2 張金券開四週</option>
+<option value="99g49b">99 張金券 · 一期限 49 箱</option>
+<option value="99g120b">99 張金券 · 4 週情境</option>
+<option value="299g30b">299 張金券 · 30 箱</option>
+<option value="299g49b">299 張金券 · 一期限 49 箱</option>
+<option value="299g120b" selected>299 張金券 · 4 週情境</option>
+<option value="41g120b">先花 258 張金券 · 剩 41 張金券開箱</option>
 <option value="20k">已經有 20,000 元寶</option>
 <option value="50k">已經有 50,000 元寶</option>
 <option value="100k">已經有 100,000 元寶</option>
@@ -72,34 +98,35 @@ a{color:#0d6555}
 <div id="view" aria-live="polite"></div>
 <section>
 <h2>一張券用到耗盡，實際有多少機會拿到第一件？</h2>
-<p>把回券一直開下去，平均每金有 10,000 元寶和 200 銀，要另付平均 580 銅。元寶中位數只有 1,000，累積到 10,000 以上的機率是 7.40%。</p>
+<p>把回券一直開下去，平均每張金券有 10,000 元寶和 200 張銀禮券，要另付平均 580 張銅禮券。元寶中位數只有 1,000，累積到 10,000 以上的機率是 7.40%。</p>
 <table><thead><tr><th>起點</th><th>寶庫任一六階</th><th>寶庫補到南華或程昱</th><th>吳群抽中南華</th></tr></thead>
-<tbody><tr><td>1 金開到耗盡</td><td>9.29%</td><td>7.58%</td><td>4.36%</td></tr>
+<tbody><tr><td>1 張金券開到耗盡</td><td>9.29%</td><td>7.58%</td><td>4.36%</td></tr>
 <tr><td>已有 1 萬元寶</td><td>99.55%</td><td>58.81%</td><td>11.91%</td></tr></tbody></table>
-<p>三欄各自使用同一筆預算。無限期循環假設每期仍能開箱、金券可保留，且有足夠銅券。</p>
+<p>三欄各自使用同一筆預算。無限期循環假設每期仍能開箱、金券可保留，且有足夠銅禮券。</p>
 </section>
 <section>
-<h2>同一筆 299 金，先換卡還是留券開箱</h2>
-<p>沿用上期名單，自選可拿徐芸 1★。已查到的元寶包與八盤寶庫都沒有出現她。下面保留不同數量的金券，假設每週有 30 箱及 600 銅的供應。</p>
+<h2>同一筆 299 張金券，先換卡還是留券開箱</h2>
+<p>沿用上期名單，自選可拿徐芸 1★。已查到的元寶包與八盤寶庫都沒有出現她。下面保留不同數量的金券，假設每週有 30 箱及 600 張銅禮券的供應。</p>
 <table><thead><tr><th>留作開箱</th><th>4 週元寶</th><th>52 週元寶</th><th>全年開滿率</th></tr></thead>
-<tbody><tr><td>299 金</td><td>41,379</td><td>537,919</td><td>99.97%</td></tr>
-<tr><td>41 金</td><td>41,073</td><td>259,357</td><td>20.9%</td></tr></tbody></table>
-<p>41 金案例用 198 金取得兩張 1★ 沙摩柯，再用 60 金＋500 銀換合道。其餘養成費另計。四週預期只差約 307 元寶，期末剩餘金券差異會影響往後供應。</p>
-<p>若先開箱、四週後才付 258 金＋500 銀，從零銀券開始，兩種券都足夠的機率為 97.6%。若只有當期 49 箱則是 1.26%。需另等自選上架。</p>
+<tbody><tr><td>299 張金券</td><td>41,379</td><td>537,919</td><td>99.97%</td></tr>
+<tr><td>41 張金券</td><td>41,073</td><td>259,357</td><td>20.9%</td></tr></tbody></table>
+<p>41 張金券案例用 198 張金券取得兩張 1★ 沙摩柯，再用 60 張金券＋500 張銀禮券換合道。其餘養成費另計。四週預期只差約 307 元寶，期末剩餘金券差異會影響往後供應。</p>
+<p>若先開箱、四週後才付 258 張金券＋500 張銀禮券，從零銀禮券開始，兩種券都足夠的機率為 97.6%。若只有當期 49 箱則是 1.26%。需另等自選上架。</p>
 <p class="em">既有闖天關離線估算，現有卡重排約 163 關，徐芸 1★70 神速 174 關，合道＋沙摩柯 3★ 約 176 關。兩關差距在模型誤差內。每週六次重置，無付費刷新。</p>
-<details><summary>諸葛果要幾次才能少買一張 99 金自選？</summary>
-<p>手上 10 魂，1★ 升 5★ 還缺 110 魂。拿到第 5、13、20、28 組 ×4 時，才依序少買一張。花 297 金能先升到 4★，剩下 20 魂若只靠寶庫，1/8 出現情境下平均要 267,750 元寶，另取 35 顆六階。剩 2 金只能用上方「剩 2 金開四週」試算。</p>
+<details><summary>諸葛果要幾次才能少買一張 99 張金券自選？</summary>
+<p>手上 10 魂，1★ 升 5★ 還缺 110 魂。拿到第 5、13、20、28 組 ×4 時，才依序少買一張。花 297 張金券能先升到 4★，剩下 20 魂若只靠寶庫，1/8 出現情境下平均要 267,750 元寶，另取 35 顆六階。剩 2 張金券只能用上方「剩 2 張金券開四週」試算。</p>
 <p>八盤只見過諸葛果一次。模型假設每盤獨立，沒看到就拿一件六階。既有估算為 4★ 豪氣 172 關、5★ 豪氣 184 關。</p>
 </details>
-<p>若有 299 金，直接用 290 金抽 29 次普通金券十連，剩 9 金。按舊池十格獨立計，沙摩柯至少一張約 46.8%，呂布至少一張約 56.9%。兩者各另有期望 8.79 魂。</p>
+<p>若有 299 張金券，直接用 290 張金券抽 29 次普通金券十連，剩 9 張金券。按舊池十格獨立計，沙摩柯至少一張約 46.8%，呂布至少一張約 56.9%。兩者各另有期望 8.79 魂。</p>
 <details><summary>為什麼一張券有時是 345 元寶，有時是 10,000 元寶？</summary>
-<p>付一張開一次，平均得 344.83 元寶、6.90 銀和 0.966 金。一直把開回的券再投入，無限期平均每淨耗一張要開 29 箱，才對應一萬元寶、200 銀。這還需要 580 銅。起手只有 1 金時，第一箱就斷券的機率有 69%。</p>
+<p>付一張開一次，平均得 344.83 元寶、6.90 張銀禮券和 0.966 張金券。一直把開回的券再投入，無限期平均每淨耗一張要開 29 箱，才對應一萬元寶、200 張銀禮券。這還需要 580 張銅禮券。起手只有 1 張金券時，第一箱就斷券的機率有 69%。</p>
 </details>
 <details><summary>資料與限制</summary>
 <p>Google Android 國際版 0.43.3。12/25 的活動開放 49 箱，跨期保留及復刻頻率未知。卡片依 12/26 快照及 12/27 補記。只比較下一份升星與首張卡。寶庫從外圈 0% 起、忽略外圈掉落與返還、內圈等權不放回，週五到週日可轉。一盤只能選一件。</p>
 <p>抽卡採歷史卡包每格權重、散魂分抽，未套用未知的保底實作。勢力包未確認贈魂。累抽試算從 12/05 的 263,200 起，若已領過對應獎項要另算。V6 與其他方案分開，最後已知 VIP3。</p>
 </details>
 </section>
+</details>
 <footer><a href="https://github.com/z12399/sanguo-you-ruhe/blob/main/docs/gold-chain-20261228.md">完整來源、換算與假設</a>　·　只讀既有戰績，機率由加權計算得出。</footer>
 </main>
 <script id="numbers" type="application/json">{"1g30b":{"yuan":1599.103640792,"median":1000,"zero":0.375362021,"vault":{"nanhua":0.025217995,"chengyu":0.018439896,"either":0.043073789,"both":0.000584101,"star_total":0.043657891,"next_ticket_reference":2.139236656,"six_fallback":0.022563165,"saved_after_both":0.655372834,"raw_souls":0.261947346,"repeat_k1":0.054962651,"first_k1":0.05333927,"repeat_k2":0.076522722,"first_k2":0.071763379,"repeat_k3":0.089336263,"first_k3":0.081201847},"box":{"cap":30,"open":4.637400558,"yuan":1599.103640792,"silver":31.982072816,"gold":0.840089636,"copper":92.748011166,"complete":0.070337207,"keep299":0.0,"keep99":0.0,"keep60":5.17e-07},"guo":[0.007068359,0.0],"wu":{"packs":3.198207282,"reference":0.957320818,"rare6":7.8313e-05,"total_S":6.256441963,"bonus":0.0,"left":0.0,"next":0.01953716},"money":{"packs":3.361695416,"reference":0.0,"rare6":1.758e-05,"total_S":4.031691867,"bonus":33.616954162,"left":86.340703489},"superpack":{"packs":0.313009121,"reference":1.576497232,"rare6":1.758e-05,"total_S":1.105157501,"bonus":1.565045604,"left":695.133300194,"next":0.031910167,"cheng":0.000263245,"group":[0.027893115,0.020713511]},"wei":5.7302579},"2g30b":{"yuan":3015.218772465,"median":2000,"zero":0.140897493,"vault":{"nanhua":0.052594772,"chengyu":0.03845457,"either":0.089760042,"both":0.0012893,"star_total":0.091049342,"next_ticket_reference":4.461417747,"six_fallback":0.046926375,"saved_after_both":1.471889729,"raw_souls":0.546296051,"repeat_k1":0.114764064,"first_k1":0.111178072,"repeat_k2":0.159178877,"first_k2":0.148734633,"repeat_k3":0.185627177,"first_k3":0.167860969},"box":{"cap":30,"open":8.74413444,"yuan":3015.218772465,"silver":60.304375449,"gold":1.698478123,"copper":174.882688803,"complete":0.145297262,"keep299":0.0,"keep99":0.0,"keep60":1.405e-06},"guo":[0.014778211,0.0],"wu":{"packs":6.030437545,"reference":1.797802105,"rare6":0.000192472,"total_S":11.796947224,"bonus":0.0,"left":-0.0,"next":0.036689839},"money":{"packs":6.370408478,"reference":0.0,"rare6":4.4698e-05,"total_S":7.640050887,"bonus":63.704084776,"left":148.534957564},"superpack":{"packs":0.665269461,"reference":3.330292067,"rare6":4.4698e-05,"total_S":2.348901317,"bonus":3.326347307,"left":1093.920567762,"next":0.067401827,"cheng":0.000563316,"group":[0.059341174,0.044054565]},"wei":10.804791352},"2g120b":{"yuan":5763.084700217,"median":2000,"zero":0.140895995,"vault":{"nanhua":0.125148949,"chengyu":0.107031196,"either":0.154710341,"both":0.077469803,"star_total":0.232180145,"next_ticket_reference":11.376827088,"six_fallback":0.172027621,"saved_after_both":1050.223733966,"raw_souls":1.393080868,"repeat_k1":0.44448965,"first_k1":0.166572132,"repeat_k2":0.54595512,"first_k2":0.181751035,"repeat_k3":0.611394891,"first_k3":0.190263548},"box":{"cap":120,"open":16.712945631,"yuan":5763.084700217,"silver":115.261694004,"gold":1.42369153,"copper":334.258912613,"complete":0.062096973,"keep299":0.0,"keep99":1.818e-06,"keep60":0.000882763},"guo":[0.055478943,1.628e-06],"wu":{"packs":11.5261694,"reference":3.095544861,"rare6":0.15598083,"total_S":22.547884975,"bonus":0.0,"left":0.0,"next":0.063174385},"money":{"packs":12.472731276,"reference":0.0,"rare6":0.152203005,"total_S":14.958585777,"bonus":124.727312755,"left":150.355626224},"superpack":{"packs":1.609932995,"reference":8.653855645,"rare6":0.146442671,"total_S":5.684273743,"bonus":8.049664975,"left":1113.598210764,"next":0.137369512,"cheng":0.038765073,"group":[0.107700659,0.085673783]},"wei":20.65154552},"41g120b":{"yuan":41072.631997807,"median":41000,"zero":0.0,"vault":{"nanhua":0.960547365,"chengyu":0.892626211,"either":0.998910104,"both":0.854263472,"star_total":1.853173576,"next_ticket_reference":90.805505219,"six_fallback":1.536526497,"saved_after_both":15250.704123395,"raw_souls":11.119041455,"repeat_k1":4.425651412,"first_k1":0.999999985,"repeat_k2":5.317832031,"first_k2":0.999999997,"repeat_k3":5.894696264,"first_k3":1.0},"box":{"cap":120,"open":119.110632794,"yuan":41072.631997807,"silver":821.452639956,"gold":36.8927368,"copper":2382.212655873,"complete":0.960200093,"keep299":0.0,"keep99":0.002055269,"keep60":0.121492393},"guo":[0.521703652,4.5702e-05],"wu":{"packs":82.145263996,"reference":19.82735149,"rare6":1.810558172,"total_S":160.69536196,"bonus":0.0,"left":0.0,"next":0.404639826},"money":{"packs":90.827931918,"reference":0.0,"rare6":1.810545461,"total_S":108.930223904,"bonus":908.279319182,"left":200.062634633},"superpack":{"packs":13.701766204,"reference":73.268772558,"rare6":1.754210028,"total_S":48.377535035,"bonus":68.508831021,"left":1501.931200201,"next":0.965404229,"cheng":0.519325074,"group":[0.74430426,0.625619613]},"wei":147.180437812},"99g49b":{"yuan":16896.551724138,"median":17000,"zero":1e-09,"vault":{"nanhua":0.610446458,"chengyu":0.46939099,"either":0.883536834,"both":0.196300614,"star_total":1.079837448,"next_ticket_reference":52.912034951,"six_fallback":0.675970997,"saved_after_both":672.313076345,"raw_souls":6.479024688,"repeat_k1":1.548578469,"first_k1":0.98725235,"repeat_k2":1.913646067,"first_k2":0.996484061,"repeat_k3":2.145604329,"first_k3":0.998719986},"box":{"cap":49,"open":49.0,"yuan":16896.551724138,"silver":337.931034483,"gold":97.310344828,"copper":980.0,"complete":1.0,"keep299":0.0,"keep99":0.424752645,"keep60":0.999963801},"guo":[0.214930049,0.0],"wu":{"packs":33.793103448,"reference":9.414632395,"rare6":0.541203445,"total_S":66.107219409,"bonus":0.0,"left":0.0,"next":0.192135355},"money":{"packs":37.10854201,"reference":0.0,"rare6":0.422222356,"total_S":44.504390935,"bonus":371.085420101,"left":197.707819588},"superpack":{"packs":5.302402378,"reference":31.883107554,"rare6":0.42222235,"total_S":18.721466489,"bonus":26.512011892,"left":1583.213655172,"next":0.609160356,"cheng":0.041509836,"group":[0.409860233,0.316149706]},"wei":60.547419518},"99g120b":{"yuan":41379.310344712,"median":41000,"zero":0.0,"vault":{"nanhua":0.961969107,"chengyu":0.895147538,"either":0.999016023,"both":0.858100622,"star_total":1.857116644,"next_ticket_reference":90.998715577,"six_fallback":1.541263107,"saved_after_both":15508.52162517,"raw_souls":11.142699867,"repeat_k1":4.462152513,"first_k1":1.0,"repeat_k2":5.361028071,"first_k2":1.0,"repeat_k3":5.94223545,"first_k3":1.0},"box":{"cap":120,"open":120.0,"yuan":41379.310344712,"silver":827.586206894,"gold":94.862068966,"copper":2399.999999993,"complete":1.0,"keep299":0.0,"keep99":0.422801623,"keep60":0.969366612},"guo":[0.524775307,4.8993e-05],"wu":{"packs":82.758620689,"reference":19.941699668,"rare6":1.825335664,"total_S":161.895231206,"bonus":0.0,"left":0.0,"next":0.406973463},"money":{"packs":91.509445964,"reference":0.0,"rare6":1.825335346,"total_S":109.747565838,"bonus":915.09445964,"left":200.059660904},"superpack":{"packs":13.806206465,"reference":73.681355404,"rare6":1.77046453,"total_S":48.746287668,"bonus":69.031032324,"left":1506.98607439,"next":0.966725256,"cheng":0.525892514,"group":[0.747054507,0.628487398]},"wei":148.279394737},"299g30b":{"yuan":10344.827586207,"median":10000,"zero":3.095e-06,"vault":{"nanhua":0.343045762,"chengyu":0.250724565,"either":0.57458802,"both":0.019182307,"star_total":0.593770327,"next_ticket_reference":29.094746031,"six_fallback":0.293626241,"saved_after_both":28.215454722,"raw_souls":3.562621963,"repeat_k1":0.766324625,"first_k1":0.712369915,"repeat_k2":0.993641912,"first_k2":0.853059451,"repeat_k3":1.132084451,"first_k3":0.910275464},"box":{"cap":30,"open":30.0,"yuan":10344.827586207,"silver":206.896551724,"gold":297.965517241,"copper":600.0,"complete":1.0,"keep299":0.469487733,"keep99":1.0,"keep60":1.0},"guo":[0.101195285,0.0],"wu":{"packs":20.689655172,"reference":6.000380551,"rare6":0.010514545,"total_S":40.473807801,"bonus":0.0,"left":-0.0,"next":0.122456746},"money":{"packs":22.555924059,"reference":0.0,"rare6":0.003751098,"total_S":27.051390539,"bonus":225.559240595,"left":194.661759438},"superpack":{"packs":3.114942519,"reference":17.570055037,"rare6":0.003751098,"total_S":10.998088756,"bonus":15.574712593,"left":1348.873592521,"next":0.35284146,"cheng":0.005731057,"group":[0.266240561,0.199978407]},"wei":37.069848684},"299g49b":{"yuan":16896.551724138,"median":17000,"zero":1e-09,"vault":{"nanhua":0.610446458,"chengyu":0.46939099,"either":0.883536834,"both":0.196300614,"star_total":1.079837448,"next_ticket_reference":52.912034951,"six_fallback":0.675970997,"saved_after_both":672.313076345,"raw_souls":6.479024688,"repeat_k1":1.548578469,"first_k1":0.98725235,"repeat_k2":1.913646067,"first_k2":0.996484061,"repeat_k3":2.145604329,"first_k3":0.998719986},"box":{"cap":49,"open":49.0,"yuan":16896.551724138,"silver":337.931034483,"gold":297.310344828,"copper":980.0,"complete":1.0,"keep299":0.424752645,"keep99":1.0,"keep60":1.0},"guo":[0.214930049,0.0],"wu":{"packs":33.793103448,"reference":9.414632395,"rare6":0.541203445,"total_S":66.107219409,"bonus":0.0,"left":0.0,"next":0.192135355},"money":{"packs":37.10854201,"reference":0.0,"rare6":0.422222356,"total_S":44.504390935,"bonus":371.085420101,"left":197.707819588},"superpack":{"packs":5.302402378,"reference":31.883107554,"rare6":0.42222235,"total_S":18.721466489,"bonus":26.512011892,"left":1583.213655172,"next":0.609160356,"cheng":0.041509836,"group":[0.409860233,0.316149706]},"wei":60.547419518},"299g120b":{"yuan":41379.310344828,"median":41000,"zero":0.0,"vault":{"nanhua":0.961969107,"chengyu":0.895147538,"either":0.999016023,"both":0.858100622,"star_total":1.857116644,"next_ticket_reference":90.998715577,"six_fallback":1.541263107,"saved_after_both":15508.52162528,"raw_souls":11.142699867,"repeat_k1":4.462152513,"first_k1":1.0,"repeat_k2":5.361028071,"first_k2":1.0,"repeat_k3":5.94223545,"first_k3":1.0},"box":{"cap":120,"open":120.0,"yuan":41379.310344828,"silver":827.586206897,"gold":294.862068966,"copper":2400.0,"complete":1.0,"keep299":0.422801623,"keep99":1.0,"keep60":1.0},"guo":[0.524775307,4.8993e-05],"wu":{"packs":82.75862069,"reference":19.941699668,"rare6":1.825335664,"total_S":161.895231206,"bonus":0.0,"left":-0.0,"next":0.406973463},"money":{"packs":91.509445964,"reference":0.0,"rare6":1.825335346,"total_S":109.747565839,"bonus":915.094459643,"left":200.059660904},"superpack":{"packs":13.806206465,"reference":73.681355404,"rare6":1.77046453,"total_S":48.746287668,"bonus":69.031032324,"left":1506.986074388,"next":0.966725256,"cheng":0.525892514,"group":[0.747054507,0.628487398]},"wei":148.279394738},"10k":{"yuan":10000.0,"median":10000,"zero":0.0,"vault":{"nanhua":0.340909091,"chengyu":0.247159091,"either":0.588068182,"both":0.0,"star_total":0.588068182,"next_ticket_reference":28.815340909,"six_fallback":0.248863636,"saved_after_both":0.0,"raw_souls":3.528409091,"repeat_k1":0.75,"first_k1":0.75,"repeat_k2":0.954545455,"first_k2":0.954545455,"repeat_k3":0.995454545,"first_k3":0.995454545},"guo":[0.09375,0.0],"wu":{"packs":20.0,"reference":5.835450154,"rare6":0.0,"total_S":39.124680875,"bonus":0.0,"left":0.0,"next":0.119090819},"money":{"packs":22.0,"reference":0.0,"rare6":0.0,"total_S":26.384669069,"bonus":220.0,"left":100.0},"superpack":{"packs":3.0,"reference":16.818210492,"rare6":0.0,"total_S":10.592255257,"bonus":15.0,"left":1336.0,"next":0.340487957,"cheng":0.002740829,"group":[0.260794193,0.195039434]},"wei":35.834187062},"20k":{"yuan":20000.0,"median":20000,"zero":0.0,"vault":{"nanhua":0.711341419,"chengyu":0.562623281,"either":0.951433233,"both":0.322531467,"star_total":1.2739647,"next_ticket_reference":62.424270313,"six_fallback":0.868569097,"saved_after_both":1225.951162011,"raw_souls":7.643788202,"repeat_k1":1.923611111,"first_k1":1.0,"repeat_k2":2.310564321,"first_k2":1.0,"repeat_k3":2.610661157,"first_k3":1.0},"guo":[0.262723426,0.0],"wu":{"packs":40.0,"reference":10.975951767,"rare6":1.0,"total_S":78.24936175,"bonus":0.0,"left":0.0,"next":0.223999016},"money":{"packs":44.0,"reference":0.0,"rare6":1.0,"total_S":52.769338138,"bonus":440.0,"left":200.0},"superpack":{"packs":6.0,"reference":36.336953919,"rare6":1.0,"total_S":21.184510514,"bonus":30.0,"left":2672.0,"next":0.686951988,"cheng":0.054615516,"group":[0.453574775,0.352038487]},"wei":71.668374123},"50k":{"yuan":50000.0,"median":50000,"zero":0.0,"vault":{"nanhua":0.986515558,"chengyu":0.946819567,"either":0.99990621,"both":0.933428916,"star_total":1.933335125,"next_ticket_reference":94.733421142,"six_fallback":1.635060854,"saved_after_both":23166.474837808,"raw_souls":11.600010752,"repeat_k1":5.48243885,"first_k1":1.0,"repeat_k2":6.554698617,"first_k2":1.0,"repeat_k3":7.271940448,"first_k3":1.0},"guo":[0.603656587,0.000176598],"wu":{"packs":100.0,"reference":23.007278089,"rare6":2.0,"total_S":195.623404374,"bonus":0.0,"left":0.0,"next":0.469536288},"money":{"packs":111.0,"reference":0.0,"rare6":2.0,"total_S":133.122648484,"bonus":1110.0,"left":50.0},"superpack":{"packs":17.0,"reference":85.234323363,"rare6":2.0,"total_S":60.022779789,"bonus":85.0,"left":904.0,"next":0.990265279,"cheng":0.715060189,"group":[0.819558223,0.707546989]},"wei":179.170935308},"100k":{"yuan":100000.0,"median":100000,"zero":0.0,"vault":{"nanhua":0.999933437,"chengyu":0.998575539,"either":0.999999997,"both":0.998508979,"star_total":1.998508976,"next_ticket_reference":97.926939822,"six_fallback":1.720122065,"saved_after_both":72328.766229745,"raw_souls":11.991053856,"repeat_k1":11.440497487,"first_k1":1.0,"repeat_k2":13.61642484,"first_k2":1.0,"repeat_k3":15.02979506,"first_k3":1.0},"guo":[0.859200801,0.020368195],"wu":{"packs":200.0,"reference":35.211804238,"rare6":3.0,"total_S":391.246808748,"bonus":0.0,"left":0.0,"next":0.71860825},"money":{"packs":222.0,"reference":0.0,"rare6":3.0,"total_S":266.245296969,"bonus":2220.0,"left":100.0},"superpack":{"packs":34.0,"reference":129.318621671,"rare6":3.0,"total_S":120.045559578,"bonus":170.0,"left":1808.0,"next":0.999976043,"cheng":0.993150429,"group":[0.967440765,0.914471236]},"wei":358.341870616}}</script>
@@ -118,25 +145,59 @@ function show(){
  const href=49*(n*h.next+a*h.cheng)+o*Math.max(0,h.reference-49*(h.next+h.cheng))
  const term=(use,prob)=>use?pc(prob):'0%'
  let title='固定金額，直接比較元寶的末端用途。'
- if(c)title='每次 1 金＋20 銅，回券繼續開，銅券預算 '+f(c.cap*20)+'，平均開 '+f(c.open,2)+' 箱。'
- if(choice.value==='2g120b')title+=' 已用 297 金自選三張諸葛果。'
- if(choice.value==='41g120b')title+=' 已另付 500 銀，以下只列開箱新增的銀券。'
- const budget=c?stat('元寶期望',f(z.yuan))+stat('新增銀券',f(c.silver,1))+stat('剩餘金券',f(c.gold,2))+stat('元寶中位數',f(z.median)):stat('可用元寶',f(z.yuan))
- const note=c?(c.gold>100?'期末仍有至少 299 金的機率為 '+pc(c.keep299)+'。':choice.value.startsWith('99g')?'期末仍有至少 99 金的機率為 '+pc(c.keep99)+'。':'開足 '+c.cap+' 箱機率 '+pc(c.complete)+'，沒有元寶的機率 '+pc(z.zero)+'。'):'本例未另加開箱銀券。'
+ if(c)title='每次 1 張金券＋20 張銅禮券，回券繼續開，銅禮券預算 '+f(c.cap*20)+'，平均開 '+f(c.open,2)+' 箱。'
+ if(choice.value==='2g120b')title+=' 已用 297 張金券自選三張諸葛果。'
+ if(choice.value==='41g120b')title+=' 已另付 500 張銀禮券，以下只列開箱新增的銀禮券。'
+ const budget=c?stat('元寶期望',f(z.yuan))+stat('新增銀禮券',f(c.silver,1))+stat('剩餘金券',f(c.gold,2))+stat('元寶中位數',f(z.median)):stat('可用元寶',f(z.yuan))
+ const note=c?(c.gold>100?'期末仍有至少 299 張金券的機率為 '+pc(c.keep299)+'。':choice.value.startsWith('99g')?'期末仍有至少 99 張金券的機率為 '+pc(c.keep99)+'。':'開足 '+c.cap+' 箱機率 '+pc(c.complete)+'，沒有元寶的機率 '+pc(z.zero)+'。'):'本例未另加開箱銀禮券。'
  const milestone=h.rare6>0.001?'另約 '+f(h.rare6,2)+' 顆累抽六階':'未計其他材料'
- const table=row('寶庫 · 先補兩張','南華再一份 '+pc(v.nanhua)+'，程昱首張 '+pc(v.chengyu)+'。兩人都湊齊 '+pc(v.both)+'。','約 '+f(vref,1)+' 金的指定購買額，另約 '+f(v.six_fallback,2)+' 顆六階。')+
- row('寶庫 · 追諸葛果','至少拿一組 ×4 的機率 '+pc(z.guo[0])+'。夠五組的機率 '+pc(z.guo[1])+'。','現有 10 魂，湊到五組才省下一張 99 金自選。')+
+ const table=row('寶庫 · 先補兩張','南華再一份 '+pc(v.nanhua)+'，程昱首張 '+pc(v.chengyu)+'。兩人都湊齊 '+pc(v.both)+'。','約 '+f(vref,1)+' 張金券的指定購買額，另約 '+f(v.six_fallback,2)+' 顆六階。')+
+ row('寶庫 · 追諸葛果','至少拿一組 ×4 的機率 '+pc(z.guo[0])+'。夠五組的機率 '+pc(z.guo[1])+'。','現有 10 魂，湊到五組才省下一張 99 張金券自選。')+
  row('寶庫 · 只收六階','盤上 3 格任一款都收，至少拿一顆 '+pc(v.first_k3)+'。','平均 '+f(v.repeat_k3,2)+' 顆，含重複款。')+
- row('吳群十連 · V1','約 '+f(w.packs,2)+' 包，'+f(w.total_S,1)+' 張 S。至少一張南華 '+pc(w.next)+'。','約 '+f(n*w.reference,1)+' 金。另約 '+f(w.rare6,2)+' 顆累抽六階。')+
+ row('吳群十連 · V1','約 '+f(w.packs,2)+' 包，'+f(w.total_S,1)+' 張 S。至少一張南華 '+pc(w.next)+'。','約 '+f(n*w.reference,1)+' 張金券。另約 '+f(w.rare6,2)+' 顆累抽六階。')+
  row('魏蜀十連 · V1','約 '+f(w.packs,2)+' 包，'+f(z.wei,1)+' 張 S。','舊池 S 主卡都已滿星。累抽同吳群。')+
  row('普通元寶十連','約 '+f(m.packs,2)+' 包，'+f(m.total_S,1)+' 張 S、'+f(m.bonus,1)+' 散魂。','舊池 S 主卡都已滿星。另約 '+f(m.rare6,2)+' 顆累抽六階。')+
- row('超級十連 · V6','約 '+f(h.packs,2)+' 包，'+f(h.total_S,1)+' 張 S、'+f(h.bonus,1)+' 散魂。南華補足 '+pc(h.next)+'，程昱補足 '+pc(h.cheng)+'。','約 '+f(href,1)+' 金。'+milestone+'。')
+ row('超級十連 · V6','約 '+f(h.packs,2)+' 包，'+f(h.total_S,1)+' 張 S、'+f(h.bonus,1)+' 散魂。南華補足 '+pc(h.next)+'，程昱補足 '+pc(h.cheng)+'。','約 '+f(href,1)+' 張金券。'+milestone+'。')
  document.getElementById('view').innerHTML='<section class="hero"><div class="summary">'+budget+'</div><p>'+title+note+'</p></section>'+
  '<section class="paths"><h2>同一筆元寶，分別拿去做一件事</h2><p>各列獨立，按實際可買的整包數和可完成的轉數計。以下都是模型期望。</p><table><thead><tr><th>用途</th><th>會拿到什麼</th><th>對照購買額或物品</th></tr></thead><tbody>'+table+'</tbody></table>'+
- '<p class="em">南華 28 魂、程昱 25 魂，各拿一次 6 魂就能再合一張。按上方勾選，寶庫補兩張的對照金額是 49 ×（'+term(n,v.nanhua)+' ＋ '+term(a,v.chengyu)+'）≈ '+f(vref,1)+' 金。勾選只改變估值，不改收取順序。</p>'+
+ '<p class="em">南華 28 魂、程昱 25 魂，各拿一次 6 魂就能再合一張。按上方勾選，寶庫補兩張的對照金額是 49 ×（'+term(n,v.nanhua)+' ＋ '+term(a,v.chengyu)+'）≈ '+f(vref,1)+' 張金券。勾選只改變估值，不改收取順序。</p>'+
  '<p>寶庫用 8 盤紀錄各占 1/8 示範。先補兩張的方案在沒有目標時才收六階，湊齊就停。諸葛果只見過一次。實際上架率未知。抽卡同樣只算未滿星主卡各自的下一份，六階另記。</p><p>超級十連先按五魂分抽。若改為抽一種給五個，南華補足率為 '+pc(h.group[0])+'，程昱為 '+pc(h.group[1])+'。</p></section>'
 }
-for(const el of document.querySelectorAll('select,input'))el.addEventListener('change',show)
+for(const el of document.querySelectorAll('select,input[type=checkbox]'))el.addEventListener('change',show)
 show()
+// 內圈三格任一都收。以百元寶為單位，記下每個預算能完成的期望件數。
+const sixCount=[0]
+function sixFor(cost){
+ for(let b=sixCount.length;b<=cost;b++){
+  let ev=0
+  for(let j=1;j<=10 && 45+6*j<=b;j++){
+   ev+=(12-j)*(11-j)/440*(1+sixCount[b-45-6*j])
+  }
+  sixCount.push(ev)
+ }
+ return sixCount[cost]
+}
+const tickets=document.getElementById('tickets')
+function fixedRate(){
+ const g=tickets.valueAsNumber
+ const panel=document.getElementById('fixed')
+ if(!Number.isInteger(g)||g<1||g>9999){panel.textContent='請輸入 1 至 9,999 的整數張數。';return}
+ const y=g*10000, wu=Math.floor(y/500), regular=Math.floor(y/450), special=Math.floor(y/2888)
+ const buy=({1:'1 張金券可作為開箱的起點。',49:'49 張金券可自選一張南華或程昱。',99:'99 張金券可自選一張諸葛果或沙摩柯。',299:'299 張金券可自選一張徐芸。'})[g]||'自選參考價格為南華 49 張金券、諸葛果 99 張金券、徐芸 299 張金券。'
+ const rows=row('幻境寶庫','每盤轉到第一顆六階銘文就帶走，可能重複。','平均 '+f(sixFor(g*100),3)+' 顆六階銘文')+
+ row('吳群十連',f(wu)+' 包，共 '+f(wu*10)+' 張卡。','平均含 '+f(wu*10*0.0006338027878861192,2)+' 張南華')+
+ row('魏蜀十連',f(wu)+' 包，共 '+f(wu*10)+' 張卡。','舊池的 S 級主卡已滿星')+
+ row('普通元寶十連',f(regular)+' 包，共 '+f(regular*10)+' 張卡。','另送 '+f(regular*10)+' 個卡魂')+
+ row('超級十連 · VIP6',f(special)+' 包，共 '+f(special*10)+' 張卡、'+f(special*5)+' 個卡魂。','其中約 '+f(special*5*0.06976744324661968,2)+' 個程昱卡魂')
+ panel.innerHTML='<section class="hero"><div class="summary fixed-total">'+stat(f(g)+' 張金券換算的元寶',f(y))+stat('額外取得的銀禮券',f(g*200)+' 張')+'</div><p>'+buy+' 改開趣味寶箱，則按上面金額計。</p></section>'+
+ '<section class="paths"><h2>把 '+f(y)+' 元寶花在哪裡？</h2><p>每一列各花同一筆預算，銀禮券另計。卡片包含重複，表中只計直接取得的獎勵。</p><table><thead><tr><th>用途</th><th>可取得的內容</th><th>預期結果</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+ '<p class="em">已查的元寶卡包和八盤寶庫沒見到徐芸。自選名單沿用上期。抽卡按歷史權重，寶庫按內圈等權，當前帳號最後確認為 VIP3。</p>'+
+ '<p>若每週 30 箱，累積上述元寶的量約需 '+f(g*29/30,1)+' 週，另需平均 '+f(g*580)+' 張銅禮券。活動頻率與跨期規則未知。</p></section>'
+}
+tickets.addEventListener('input',fixedRate)
+for(const btn of document.querySelectorAll('button[data-count]')){
+ btn.addEventListener('click',()=>{tickets.value=btn.dataset.count;fixedRate()})
+}
+fixedRate()
 </script>
 </html>

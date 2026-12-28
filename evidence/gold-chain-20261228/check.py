@@ -3,7 +3,7 @@ import json
 import re
 import sys
 import numpy as np
-from calc import HERE, clean, money, report, pool
+from calc import HERE, clean, money, report, pool, vault, PLATES
 from guo import first_cost, guo_report
 from one import report_one
 
@@ -74,7 +74,17 @@ def main():
         HTML.write_text(before+tag+raw+"</script>"+after,encoding="utf-8",newline="\n")
     assert json.loads(raw)==data
     assert set(re.findall('<option value="([^"]+)"',page))==set(data)
-    print(f"三份計算、{len(data)} 組預算和 HTML 核對通過")
+    # 新版首頁依使用者指定的每張金券一萬元寶，與有限次開箱分開。
+    wu = pool(6,"cards")[75]
+    cy = pool(2,"card_souls")[166]
+    assert str(wu) in page and str(cy) in page
+    assert round(500/(1-(1-wu)**10)) == 79114
+    assert sum(1 for b in PLATES if b&1)==4 and 8400+6450==14850
+    six = vault(29900,3)
+    assert [round(six[g*100],3) for g in (1,49,99,299)]==[0.995,75.496,153.031,463.077]
+    assert round((2990000//500)*10*wu,1)==37.9
+    assert round((2990000//2888)*5*cy,2)==361.05
+    print(f"定額換算、三份計算、{len(data)} 組分期預算和 HTML 核對通過")
 
 
 def one_gold_threshold():
