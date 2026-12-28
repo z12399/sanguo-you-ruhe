@@ -14,9 +14,11 @@ FILES = ('CardBaseInfo.xml', 'CardSkill.xml', 'CardPool.xml', 'RogInfo.xml', 'In
 def fetch():
     """唯讀抄出來，放進 outputs/live-config-<今天>/config。回傳 (資料夾, 遊戲版本)。"""
     a = [ADB[0], '-s', EMU]; v = re.search(r'versionName=(\S+)', subprocess.run([*a, 'shell', 'dumpsys', 'package', PKG], capture_output=True, timeout=30).stdout.decode('utf-8', 'replace')); root = '/data/data/%s/files/overseas' % PKG
-    d = subprocess.run([*a, 'shell', 'ls', root], capture_output=True, timeout=30).stdout.decode().split(); d = [x for x in d if x.isdigit()]
-    if not d: raise SystemExit('讀不到模擬器裡的遊戲設定。模擬器要開著、遊戲要開過。')
-    b = subprocess.run([*a, 'exec-out', 'tar', '-C', '%s/%s' % (root, max(d, key=int)), '-cf', '-', 'config'], capture_output=True, timeout=90).stdout; out = LIVE.parent.parent / ('live-config-' + time.strftime('%Y%m%d')); out.mkdir(parents=True, exist_ok=True)
+    for su in ([], ['su', '0']):                                # 模擬器剛開機時一般權限讀不到遊戲的資料夾，換成管理者權限再讀一次（只讀，不改任何設定）
+        d = subprocess.run([*a, 'shell', *su, 'ls', root], capture_output=True, timeout=30).stdout.decode().split(); d = [x for x in d if x.isdigit()]
+        if d: break
+    else: raise SystemExit('讀不到模擬器裡的遊戲設定。模擬器要開著、遊戲要開過。')
+    b = subprocess.run([*a, 'exec-out', *su, 'tar', '-C', '%s/%s' % (root, max(d, key=int)), '-cf', '-', 'config'], capture_output=True, timeout=90).stdout; out = LIVE.parent.parent / ('live-config-' + time.strftime('%Y%m%d')); out.mkdir(parents=True, exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(b)) as t: t.extractall(out, filter='data')
     return out / 'config', v[1] if v else '讀不到'
 
