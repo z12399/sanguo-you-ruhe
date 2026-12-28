@@ -1,6 +1,6 @@
 """開局 20 選 8：沒有銘文、還不知道第 1 關是誰，所以對前 10 關會出現的 10 組敵陣全部打過，選「整體最少用掉重置」的 8 張。
 1. 20 張全拿時，對每組敵陣各找一批隊（幾千種組合的勝率都留下來）。
-2. 用這些結果估每一種 8 張（125,970 種）對 10 組敵陣各有多少勝率（單張＋兩張搭配的影響），再加上這些卡之後的價值（picks.later：有 table.json 就用整晚算的，沒有就用第 120 關後的常用程度）。
+2. 用這些結果估每一種 8 張（125,970 種）對 10 組敵陣各有多少勝率（單張＋兩張搭配的影響），再加上這些卡之後的價值（picks.later：有 table.json 就用整晚算的，沒有就用第 120 關後的常用程度），以及擠卡池的價值（picks.squeeze：後段卡池也有的卡先拿走，要等的卡會早一點出現）。
 3. 前幾名真的只用那 8 張去排隊、打，留下最好的。"""
 import collections, itertools, json, math, time
 import numpy as np
@@ -43,14 +43,15 @@ def solve(j, K, cards):
             for i in range(m): h = bits[(bits >> i) & 1 == 1]; W[h] = np.maximum(W[h], V[h ^ (1 << i)])
             V = W
         q = np.clip(V[bits[full]], .02, .995); early += pts[p] * (np.minimum((1 - q) / q, 1.2) + .02 * (1 - q))
-    far = M[full] @ np.array([after(c) for c in L]); tot = far - early; S = []
+    far = M[full] @ np.array([after(c) for c in L]); sure = np.clip((1 - early / sum(pts.values()) - picks.SAFE[0]) / (picks.SAFE[1] - picks.SAFE[0]), 0, 1); tot = far - early + picks.thin(1) * sure * (M[full] @ np.array([c in picks.FOREVER for c in L], float)); S = []      # 估的階段用「1－平均用掉幾次」當勝率
     for i in np.argsort(-tot):                               # 前幾名之後至少差兩張，免得名額都是同一套換一張
         s = frozenset(L[k] for k in np.flatnonzero(M[full[i]]))
         if len(S) < 8 or all(len(s - t) >= (1 if len(S) < 18 else 2) for t in S): S.append(s)
         if len(S) == 30: break
     near = lambda s, p: [(tuple(x for x in r[1] if x[0] in s), r[2]) for r in K.top(p, own, 8) if sum(x[0] in s for x in r[1]) >= 5]
 
-    def total(s): b = K.base(pts, {c: '' for c in s}); return sum(map(after, s)) - K.spend(pts, b), b
+    def pool(s, b): return picks.squeeze(s, 1, sum(w * b[p][0] for p, w in pts.items()) / sum(pts.values()))
+    def total(s): b = K.base(pts, {c: '' for c in s}); return sum(map(after, s)) - K.spend(pts, b) + pool(s, b), b
 
     def show(): x = max(S, key=lambda s: total(s)[0]); j.best = '目前最好的 8 張：' + '、'.join(N.c(c) for c in L if c in x)
     try:
@@ -63,9 +64,9 @@ def solve(j, K, cards):
         j.step(4); K.rate(list(dict.fromkeys((p, r[1], r[2]) for s in S[:5] for p in P for r in K.top(p, {c: '' for c in s}, 2))), 200, None, 'op')
     S = sorted(S[:5], key=lambda s: -total(s)[0]); rows = []
     for s in S[:4]:
-        v, b = total(s); rows.append(dict(cards=[c for c in L if c in s], score=round(v, 2), early=round(K.spend(pts, b), 2), later=round(sum(map(after, s)), 2), foes=sorted(([p[0], round(b[p][0], 3)] for p in P), key=lambda x: x[1])))
+        v, b = total(s); rows.append(dict(cards=[c for c in L if c in s], score=round(v, 2), early=round(K.spend(pts, b), 2), later=round(sum(map(after, s)), 2), pool=round(pool(s, b), 2), foes=sorted(([p[0], round(b[p][0], 3)] for p in P), key=lambda x: x[1])))
     a = rows[0]; both = set(a['cards']).intersection(*[r['cards'] for r in rows]); solo = sorted(((round(after(c), 2), c) for c in L), reverse=True)
-    a['why'] = '前 10 關的 10 組敵陣，最難的是%s（%.0f%%），平均 %.1f%%' % (N.foe(a['foes'][0][0]), 100 * a['foes'][0][1], 100 * sum(x[1] for x in a['foes']) / len(a['foes'])) + ('；前四名都有的卡：' + '、'.join(N.c(c) for c in L if c in both) if both else '') + '；之後最有用的是' + '、'.join([N.c(c) for _, c in solo if c in a['cards']][:4])
+    a['why'] = '前 10 關的 10 組敵陣，最難的是%s（%.0f%%），平均 %.1f%%' % (N.foe(a['foes'][0][0]), 100 * a['foes'][0][1], 100 * sum(x[1] for x in a['foes']) / len(a['foes'])) + ('；前四名都有的卡：' + '、'.join(N.c(c) for c in L if c in both) if both else '') + '；之後最有用的是' + '、'.join([N.c(c) for _, c in solo if c in a['cards']][:4]) + ('；這 8 張有 %d 張後面卡池也有，先拿走可以擠卡池' % sum(c in picks.FOREVER for c in a['cards']) if a['pool'] > 0 else '')
     return dict(rows=rows, solo=[dict(card=c, later=v) for v, c in solo], all20=[[p[0], round(K.best(p, own)[0], 3)] for p in P])
 
 

@@ -45,6 +45,23 @@ def later(c, stage, H, end=400):
     return out
 
 
+FOREVER = frozenset(R.NAME[i] for i in R.POOL[4])          # 第 101 關後卡池還有的卡：S 和 5 張稀有 A（夏侯霸、王悅、袁術、鍾會、陳武）
+SAFE = (.90, .97)                                          # 「戰力夠了」：拿了以後接下來 10 關平均勝率到 97% 才全算擠卡池，低於 90% 完全不算，中間按比例
+
+
+def thin(s):
+    """第 s 關前，後段卡池少一張自己用不到的卡，之後總共大約再省幾次（和 later 同單位）。拿過的卡不會再跳出來，池子小了，真正要的那十幾張會早一點出現。用 thintest.py pc 量的。"""
+    X = ((1, .76), (46, .73), (101, .63), (201, .26), (301, .12), (396, 0.))
+    for (a, p), (b, q) in zip(X, X[1:]):
+        if s <= b: return p + (q - p) * max(0, s - a) / (b - a)
+    return 0.
+
+
+def squeeze(q, s, win):
+    """擠卡池（使用者 2026-12-28 的想法）：戰力夠了，就多拿後段卡池也有的卡。q＝要拿的卡；win＝拿了以後接下來 10 關的平均勝率。"""
+    return thin(s) * sum(c in FOREVER for c in q) * min(1., max(0., (win - SAFE[0]) / (SAFE[1] - SAFE[0])))
+
+
 def keys(n=14):
     """第 120 關以後最有幫助的卡：[[卡, 說明]]。有整晚算的表就看表，表上沒量過的（第 301 關後才進卡池的四張）和沒有表時看常用程度。"""
     X = [x for x in TAB if 120 <= x <= 320]; v = {c: sum(TAB[x].get(c, 0) for x in X) / max(1, len(X)) for c in R.CID}; m = max(v.values(), default=0) or 1.
@@ -190,14 +207,15 @@ CARD_RUN = dict(put=((36, 1), (120, 0)), pair=(6, 8, 5), last=400)      # 選卡
 
 
 def pick_cards(j, K, own, opts, stage, n):
-    H = horizon(stage, True); pts = know.points(stage, H); j.step(0); ready(K, own, pts, 8, j); base = K.base(pts, own); sets = list(itertools.combinations(opts, n)); V = {}
+    """soon、sure＝接下來 10 關的敵陣和平均勝率，用來判斷戰力夠不夠；mixed＝候選裡有後面不會再出現的卡（全是後段卡池也有的卡時，擠卡池每個選法都一樣，不用算）。"""
+    H = horizon(stage, True); pts = know.points(stage, H); soon = know.points(stage, 10); sure = lambda b: sum(w * b[p][0] for p, w in soon.items()) / sum(soon.values()); mixed = any(c not in FOREVER for c in opts); j.step(0); ready(K, own, pts, 8, j); base = K.base(pts, own); sets = list(itertools.combinations(opts, n)); V = {}
 
     def score():
         b0 = K.base(pts, own); t0 = K.spend(pts, b0); one = {c: K.base(pts, own, new=(c,)) for c in opts}
         for q in sets:
-            b = K.base(pts, own, new=q) if n > 1 else one[q[0]]; V[q] = (t0 - K.spend(pts, b), sum(later(c, stage, H) for c in q), b)
+            b = K.base(pts, own, new=q) if n > 1 else one[q[0]]; V[q] = (t0 - K.spend(pts, b), sum(later(c, stage, H) for c in q), b, squeeze(q, stage, sure(b)) if mixed else 0.)
         return b0
-    rank = lambda: sorted(V, key=lambda q: -(V[q][0] + V[q][1]))
+    full = lambda q: V[q][0] + V[q][1] + V[q][3]; rank = lambda: sorted(V, key=lambda q: -full(q))
     try:
         j.step(1); L = sorted((p for p in pts if base[p][0] < .985), key=lambda p: -pts[p] * use(base[p][0])); g = [L[i::4] for i in range(4) if L[i::4]]
         for r in range(0, max(1, len(L)), 12):              # 一次 12 個評估點，中途停也有東西可看
@@ -215,9 +233,14 @@ def pick_cards(j, K, own, opts, stage, n):
         if X: K.rate(list(dict.fromkeys(X)), CARD_RUN['last'], None, 'pc')
     except job.Halt: pass
     base = score(); r = rank(); rows = []
-    for q in r[:6]: up, _ = helped(pts, base, V[q][2]); rows.append(dict(cards=list(q), gain=round(V[q][0] + V[q][1], 3), near=round(V[q][0], 3), late=round(V[q][1], 3), up=up))
+    for q in r[:6]: up, _ = helped(pts, base, V[q][2]); rows.append(dict(cards=list(q), gain=round(full(q), 3), near=round(V[q][0], 3), late=round(V[q][1], 3), pool=round(V[q][3], 3), sure=round(sure(V[q][2]), 4), up=up))
+    plain = max(V, key=lambda q: V[q][0] + V[q][1]); rows[0]['plain'] = list(plain)      # 不算擠卡池的話會拿誰
     solo = sorted(((round(K.spend(pts, base) - K.spend(pts, K.base(pts, own, new=(c,))), 3), round(later(c, stage, H), 2), c) for c in opts), key=lambda x: -(x[0] + x[1])); b = rows[0]; m = avg(K, pts, own)
     b['why'] = '接下來 %d 關平均少用 %.2f 次重置或刷新' % (H, b['near']) + ('；最有幫助的是 ' + say_foes(b['up']) if b['up'] else '；眼前各隊勝率都很高，主要看後段' if m >= .95 else '；對眼前的敵陣都幫不上什麼忙，主要看後段') + (('；第 %d 關以後大約再省：' % (stage + H) + '、'.join('%s %.1f 次' % (N.c(c), later(c, stage, H)) for c in b['cards'])) * (b['late'] >= .05) if TAB else '；後段常用程度：' + '、'.join('%s %.0f%%' % (N.c(c), 100 * late(c)) for c in b['cards']))
+    if mixed:
+        g, k = b['sure'], sum(c in FOREVER for c in b['cards'])
+        b['why'] += '。接下來 10 關平均 %.1f%%，' % (100 * g) + ('還不穩，先顧過關，不擠卡池' if g <= SAFE[0] else ('戰力夠了' if g >= SAFE[1] else '戰力差不多了') + ('，順便擠卡池：%s後面卡池也有，先拿走，要等的卡會早一點出現，大約再省 %.1f 次' % ('兩張' if k == 2 else '有一張' if n > 1 else '這張', b['pool']) if k else '，但這裡直接拿有用的比擠卡池划算'))
+        if set(plain) != set(b['cards']): b['why'] += '（不算擠卡池的話會拿 %s）' % '、'.join(map(N.c, plain))
     return dict(rows=rows, solo=[dict(card=c, near=a, late=l) for a, l, c in solo], avg=round(m, 4), span=[stage, stage + H - 1])
 
 

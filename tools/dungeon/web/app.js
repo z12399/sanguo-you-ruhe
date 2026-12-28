@@ -113,21 +113,21 @@ function resIns(r) {
   return box;
 }
 const again = () => btn('再算一次', () => act({ act: 'calc' }), 's');
-const foot = r => h('p', { cls: 'small muted', style: 'margin-top:8px' }, `算了 ${r.secs} 秒${r.early ? '（提早停）' : ''}；看第 ${r.span[0]}～${r.span[1]} 關，現有的牌平均勝率 ${pct(r.avg, 1)}。「少用幾次」是這段路平均少用掉的重置或刷新次數。`);
+const foot = (r, own) => h('p', { cls: 'small muted', style: 'margin-top:8px' }, `算了 ${r.secs} 秒${r.early ? '（提早停）' : ''}；看第 ${r.span[0]}～${r.span[1]} 關，現有的牌平均勝率 ${pct(r.avg, 1)}。${own ? '' : '「少用幾次」是這段路平均少用掉的重置或刷新次數。'}`);
 function chooser(opts, n, done) {                             /* 自己點 n 張 */
   const g = h('div', { cls: 'grid' }), b = h('div', { cls: 'row end' }), p = () => { g.replaceChildren(...opts.map(c => h('button', { type: 'button', cls: 'it' + (U.pick.includes(c) ? ' on' : ''), on: { click: () => { U.pick = U.pick.includes(c) ? U.pick.filter(x => x !== c) : U.pick.length < n ? [...U.pick, c] : U.pick; p(); } } }, nm(c), h('small', {}, `${D.cards[c].r} 級・統率 ${D.cards[c].cost}`)))); b.replaceChildren(btn(`記下來（${U.pick.length}／${n}）`, () => done(U.pick), 'go', { disabled: U.pick.length !== n })); };
   U.pick ||= []; p(); return h('div', {}, h('div', { cls: 'sub' }, `你拿了哪 ${n} 張？`), g, b);
 }
 function resCards(r) {
-  const n = S.need[1], b = r.rows[0], mx = Math.max(.01, ...r.solo.map(x => x.near + x.late)), box = h('section', { cls: 'box' }, h('h2', {}, `第 ${S.stage} 關前：拿這 ${n} 張`), h('p', { cls: 'ans' }, '拿 ', b.cards.map((c, i) => [i ? '、' : '', h('em', {}, nm(c))])), h('p', {}, b.why));
-  box.append(h('div', { cls: 'sub' }, n > 1 ? '兩張一起比' : '五張比較'), h('table', {}, h('tr', {}, ['', '少用幾次', '眼前', '後段', '幫最多的敵陣'].map(t => h('th', {}, t))), r.rows.map((x, k) => h('tr', { cls: k ? '' : 'best' }, h('td', {}, x.cards.map(nm).join('、')), h('td', { cls: 'num' }, x.gain.toFixed(2)), h('td', { cls: 'num' }, x.near.toFixed(2)), h('td', { cls: 'num' }, x.late.toFixed(2)), h('td', { cls: 'small' }, foeUp(x.up))))), foot(r),
+  const n = S.need[1], b = r.rows[0], mx = Math.max(.01, ...r.solo.map(x => x.near + x.late)), sq = r.rows.some(x => x.pool > 0), box = h('section', { cls: 'box' }, h('h2', {}, `第 ${S.stage} 關前：拿這 ${n} 張`), h('p', { cls: 'ans' }, '拿 ', b.cards.map((c, i) => [i ? '、' : '', h('em', {}, nm(c))])), h('p', {}, b.why));
+  box.append(h('div', { cls: 'sub' }, n > 1 ? '兩張一起比' : '五張比較'), h('table', {}, h('tr', {}, ['', '少用幾次', '眼前', '後段', ...(sq ? ['擠卡池'] : []), '幫最多的敵陣'].map(t => h('th', {}, t))), r.rows.map((x, k) => h('tr', { cls: k ? '' : 'best' }, h('td', {}, x.cards.map(nm).join('、')), h('td', { cls: 'num' }, x.gain.toFixed(2)), h('td', { cls: 'num' }, x.near.toFixed(2)), h('td', { cls: 'num' }, x.late.toFixed(2)), sq && h('td', { cls: 'num' }, x.pool.toFixed(2)), h('td', { cls: 'small' }, foeUp(x.up))))), h('p', { cls: 'small muted', style: 'margin-top:8px' }, '「少用幾次」＝平均少用掉的重置或刷新次數：眼前這段路＋更後段' + (sq ? '＋擠卡池。拿過的卡不會再跳出來，所以戰力夠了就先拿走後面卡池也有的卡，池子變小，諸葛果、于吉這些要等的卡會早一點出現。' : '。')), foot(r, true),
     h('div', { cls: 'row end' }, btn('照這個拿了', () => act({ act: 'takecards', cards: b.cards }), 'go big'), btn('我拿了別的', () => { U.other = !U.other; U.pick = []; render(true); }), again()));
   if (U.other) box.append(chooser(r.opts, n, c => act({ act: 'takecards', cards: c }))); return box;
 }
 function resOpen(r) {
   const b = r.rows[0], box = h('section', { cls: 'box' }, h('h2', {}, '開局拿這 8 張'), h('p', { cls: 'ans' }, b.cards.map((c, i) => [i ? '、' : '', h('em', {}, nm(c))])), h('p', {}, b.why));
-  box.append(h('p', { cls: 'small muted', style: 'margin-top:6px' }, '第 1 關前沒有銘文、也不知道會遇到誰，所以是對前 10 關可能出現的 10 組敵陣全部打過；「之後」是這些卡在第 11 關以後大約能省幾次重置或刷新。'), h('div', { cls: 'sub' }, '前幾名比較'),
-    h('table', {}, h('tr', {}, ['8 張', '前 10 關用掉', '之後省下', '最難的敵陣'].map(t => h('th', {}, t))), r.rows.map((x, k) => h('tr', { cls: k ? '' : 'best' }, h('td', {}, x.cards.map(nm).join('、')), h('td', { cls: 'num' }, x.early.toFixed(2)), h('td', { cls: 'num' }, x.later.toFixed(2)), h('td', { cls: 'small' }, x.foes.slice(0, 3).map(f => nm(D.foes[f[0]].name) + ' ' + pct(f[1])).join('、'))))),
+  box.append(h('p', { cls: 'small muted', style: 'margin-top:6px' }, '第 1 關前沒有銘文、也不知道會遇到誰，所以是對前 10 關可能出現的 10 組敵陣全部打過；「之後」是這些卡在第 11 關以後大約能省幾次重置或刷新；「擠卡池」是後面卡池也有的卡先拿走，要等的卡會早一點出現，大約再省幾次。'), h('div', { cls: 'sub' }, '前幾名比較'),
+    h('table', {}, h('tr', {}, ['8 張', '前 10 關用掉', '之後省下', '擠卡池', '最難的敵陣'].map(t => h('th', {}, t))), r.rows.map((x, k) => h('tr', { cls: k ? '' : 'best' }, h('td', {}, x.cards.map(nm).join('、')), h('td', { cls: 'num' }, x.early.toFixed(2)), h('td', { cls: 'num' }, x.later.toFixed(2)), h('td', { cls: 'num' }, (x.pool ?? 0).toFixed(2)), h('td', { cls: 'small' }, x.foes.slice(0, 3).map(f => nm(D.foes[f[0]].name) + ' ' + pct(f[1])).join('、'))))),
     h('p', { cls: 'small muted', style: 'margin-top:8px' }, `算了 ${r.secs} 秒${r.early ? '（提早停）' : ''}`), h('div', { cls: 'row end' }, btn('照這個拿了', () => act({ act: 'take8', cards: b.cards }), 'go big'), btn('我拿了別的', () => { U.other = !U.other; U.pick = []; render(true); }), again()));
   if (U.other) box.append(chooser(r.opts, 8, c => act({ act: 'take8', cards: c }))); return box;
 }

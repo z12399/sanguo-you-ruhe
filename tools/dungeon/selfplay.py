@@ -42,7 +42,7 @@ if __name__ == '__main__':
         if ph in ('open20', 'card', 'ins'):
             time.sleep(THINK); o = s['opts'] or call('practice')['opts']; s = call('do', dict(act='opts', opts=o)); s = call('do', dict(act='calc')); s, t = wait(200 if ph == 'open20' else LIM); r = s['rec']; b = r['rows'][0]; T.setdefault(ph, []).append(t)
             if ph == 'ins': say('第%d關前 銘文 %s → %s，少用 %.2f，平均 %.1f%%（%.0f 秒）' % (s['stage'], b['ins'], b['to'] and nm(b['to']), b['gain'], 100 * r['avg'], t)); s = call('do', dict(act='takeins', ins=b['ins'], to=b['to']))
-            else: say('第%d關前 選卡 %s（%.0f 秒）%s' % (s['stage'], '、'.join(map(nm, b['cards'])), t, b.get('why', '')[:90])); s = call('do', dict(act='take8' if ph == 'open20' else 'takecards', cards=b['cards']))
+            else: say('第%d關前 選卡 %s（%.0f 秒）%s%s' % (s['stage'], '、'.join(map(nm, b['cards'])), t, '眼前 %.2f 後段 %.2f 擠卡池 %.2f 接下來10關 %.1f%%；不擠會拿 %s；' % (b['near'], b['late'], b['pool'], 100 * b['sure'], '、'.join(map(nm, b['plain']))) if ph == 'card' else '', b.get('why', '')[:200])); s = call('do', dict(act='take8' if ph == 'open20' else 'takecards', cards=b['cards']))
         elif ph == 'foe':
             l = call('practice')['lid']; s = call('do', dict(act='foe', lid=l)); s, t = wait(); T.setdefault('foe', []).append(t); say('第%d關 %s %.1f%% 兵法%s 統%d/%d（%.0f 秒）' % (s['stage'], nm(names['foes'][str(l)]['name']), 100 * s['team']['p'], names['sid'][str(s['team']['sid'])], s['team']['cost'], s['cap'], t))
         elif ph == 'fight':
