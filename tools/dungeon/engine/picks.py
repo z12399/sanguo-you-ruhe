@@ -52,6 +52,17 @@ def keys(n=14):
     return [[c, '手上有它，每遇到一次敵陣平均省 %.2f 次重置或刷新' % v[c] if v[c] else '在後段好隊裡的常用程度 %.0f%%' % (100 * late(c))] for c in sorted(s, key=lambda c: -s[c])[:n]]
 
 
+def slim(pts, least=.25):
+    """同一組敵陣有好幾個代表關數時，份量很小的（例如這一段只剩兩三關）併進旁邊那個：問的是同一件事，少打一些。"""
+    out = dict(pts); by = collections.defaultdict(list)
+    for p in sorted(pts): by[p[0]].append(p)
+    for L in by.values():
+        m = max(pts[p] for p in L)
+        for k, p in enumerate(L):
+            if pts[p] < least * m: q = L[k + 1] if k + 1 < len(L) else L[k - 1]; out[q] = out.get(q, 0) + out.pop(p)
+    return out
+
+
 def late_ins(c, i):
     """這張卡配這個銘文在第 120 關以後好隊裡的比重（0～1）。"""
     v = LINS.get(c) or {}; return late(c) * v.get(i, 0) / max(1e-9, max(v.values())) if v else 0.
@@ -63,7 +74,7 @@ def ready(K, own, pts, secs, j=None, need=.97, par=3):
         K.sync(own, pts); K.lend(own, pts, need=need); end = time.time() + secs
         while time.time() < end and not (j and j.over()):
             b = K.base(pts, own); W = sorted(((w * max(0, use(b[p][0]) - .03) / (1 + K.eff[p] / 8), p) for p, w in pts.items() if b[p][0] < need), reverse=True)[:par]
-            if not W: break
+            if not W or W[0][0] < .01: break                # 背景已經替這幾組找過很久，再找幾秒幾乎不會變好，不讓人等
             C, S = K.usage(own, pts); t = max(2.5, min(6, end - time.time()))
             with job.pool(par) as ex: list(ex.map(lambda a: K.grow(own, a[1][1], t, C, S, tag='kr%d' % a[0]), enumerate(W)))
             K.lend(own, [p for p in pts if b[p][0] < .8], need=need)      # 剛找到的好隊馬上借給還弱的（一開始隊庫是空的，這樣補得快）
@@ -87,15 +98,16 @@ def say_foes(h): return '、'.join('%s %.0f→%.0f%%' % (N.foe(l), 100 * a, 100 
 
 
 # ---------------------------------------------------------------- 銘文 5 選 1
-INS_STEPS = [('整理現有的好隊', 8), ('五個銘文裝到每張卡上試打', 14), ('前幾名用更多場比', 14), ('最後複驗', 10)]
+INS_STEPS = [('整理現有的好隊', 5), ('五個銘文裝到每張卡上試打', 14), ('前幾名用更多場比', 7), ('最後複驗', 5)]
 
 
+INS_RUN = dict(rough=12, again=(24, 60), top=9, more=(60, 4), last=(200, 0))      # 選銘文各輪打幾場。rough＝全部組合，每隊幾場；again＝(再打幾場, 只給前幾個組合)；top＝之後留幾個組合；more、last＝(每隊場數, 之後留幾個組合)。2026-12-28 用「真正勝率已知」的假資料試出來的：場數比原本少一半多，挑得還準一點
 CALM = .12                                                  # 接下來這段總共只會用掉不到這麼多次重置或刷新時，怎麼選眼前都差不到這個數，粗打一輪就回答，不讓人多等
 
 
 def pick_ins(j, K, own, opts, stage, deployed=()):
     """own＝{卡: 銘文}；deployed＝上一場出戰的卡（裝了會超過統率的，遊戲不給裝）。"""
-    pts = know.points(stage, horizon(stage)); room = R.cap(max(1, stage - 1)) - sum(know.cost((c, own[c])) for c in deployed)
+    pts = slim(know.points(stage, horizon(stage))); room = R.cap(max(1, stage - 1)) - sum(know.cost((c, own[c])) for c in deployed)
     ban = lambda i, c: own[c] == i or R.IID[i] in B.C[R.CID[c]] or (c in deployed and know.cost((c, i)) - know.cost((c, own[c])) > room)
     j.step(0); ready(K, own, pts, 0 if stage <= 3 else 6, j); base = K.base(pts, own); total = K.spend(pts, base); combos = [(i, c) for i in opts for c in own if not ban(i, c)]
     if not combos: return dict(rows=[dict(ins=i, to=None, gain=0, why='沒有卡可以裝') for i in opts], avg=round(avg(K, pts, own), 4), span=[stage, stage + horizon(stage) - 1])      # 牌很少時會發生：全部都上場，裝了會超過統率
@@ -114,6 +126,19 @@ def pick_ins(j, K, own, opts, stage, deployed=()):
                         if any(a == c for a, _ in v): X.append((p, K.fit(v, p[1]), sid, (i, c)))
         return X
 
+    def alive(X, seen, wo, most):
+        """只留還可能派上用場的新隊：同一個組合在同一個評估點最好的幾隊，而且追得上「不用這張卡」時最好的那隊（差距在兩倍誤差以內）。seen＝{(評估點, 隊, 兵法): (勝率, 場數)}。"""
+        by = collections.defaultdict(list)
+        for x in X:
+            if x[:3] in seen: by[(x[0], x[3])].append((*seen[x[:3]], x))
+        return [x for (p, (i, c)), L in by.items() for a, n, x in sorted(L, key=lambda y: -y[0])[:most] if a + 2 * (max(.02, a * (1 - a)) / n) ** .5 >= wo(p, c)]
+
+    def refs(keep, n):
+        """要跟新隊比的舊隊：每個評估點最好的一隊，和這張卡改裝以後（不能再用原本的銘文）剩下最好的一隊。已經打過這麼多場的不再打：它的誤差不會比新隊大，再打只是讓人多等。"""
+        C = {c for _, c in keep}; X = []
+        for p in pts: b = K.best(p, own); X += [(p, r) for r in (b, *(K.best(p, own, without=c) for c in C & {c for c, _ in b[1]}))]
+        return list(dict.fromkeys((p, r[1], r[2]) for p, r in X if r[1] and r[3] < n))
+
     def score(keep):
         """每個組合：裝上去之後，全部評估點剩下要用的次數（別的隊沒這張卡的照舊，原本的銘文會被蓋掉）。"""
         out = {}
@@ -121,20 +146,29 @@ def pick_ins(j, K, own, opts, stage, deployed=()):
         return out
     G = {}; keep = []
     try:
-        j.step(1); cov = {p: K.cover(p, own) for p in pts}; X = variants(combos, cov); zb = [(p, t, sid) for p, D in cov.items() for t, sid in D]; n1 = 24 if len(X) < 4000 else 12
-        with j.last(): y = K.rate(zb, n1, 61, 'pi', keep=False); o = {x: v for x, v in zip(zb, y)}; z = K.rate([x[:3] for x in X], n1, 61, 'pi', keep=False)      # 這一輪一定打完，太早按「不等了」也有東西可看
-        bp = {p: max((o[(p, t, s)][0] + .02 * math.tanh(o[(p, t, s)][1] / 3) for t, s in D), default=0) for p, D in cov.items()}; wo = {}
-        for p, D in cov.items():                            # 沒有這張卡的隊最好能到多少
-            r = sorted(((o[(p, t, s)][0] + .02 * math.tanh(o[(p, t, s)][1] / 3), {c for c, _ in t}) for t, s in D), key=lambda x: -x[0])
-            for c in own: wo[(p, c)] = next((v for v, u in r if c not in u), 0)
-        m = collections.defaultdict(dict)
-        for x, (a, g) in zip(X, z): m[x[3]][x[0]] = max(m[x[3]].get(x[0], 0), a + .02 * math.tanh(g / 3))
-        rough = {k: sum(w * (use(bp[p]) - use(know.shrink(max(m[k].get(p, 0), wo[(p, k[1])]), bp[p], n1))) for p, w in pts.items()) + .5 * (late_ins(k[1], k[0]) - late_ins(k[1], own[k[1]])) * (stage > 20) for k in combos}
-        o1 = sorted(rough, key=lambda k: -rough[k]); keep = list(dict.fromkeys(o1[:9] + [next(k for k in o1 if k[0] == i) for i in opts if any(k[0] == i for k in o1)])); G = {k: (rough[k], None) for k in o1}
-        j.best = '目前領先：%s' % N.ci(o1[0][1], o1[0][0]) if o1 else ''
-        for st, n, k in ((2, 90, 5), (3, 260, 0)) if total >= CALM else ():
-            j.step(st); X = variants(keep, cov); K.rate(zb + [x[:3] for x in X], n, None, 'pi'); base = K.base(pts, own); total = K.spend(pts, base); g = score(keep); G.update(g); keep = sorted(keep, key=lambda x: -g[x][0]); j.best = '目前領先：%s' % N.ci(keep[0][1], keep[0][0])
-            if k: keep = list(dict.fromkeys(keep[:k] + [next((x for x in keep if x[0] == i), None) for i in opts])); keep = [x for x in keep if x]
+        j.step(1); cov = {p: K.cover(p, own) for p in pts}; X = variants(combos, cov); zb = [(p, t, sid) for p, D in cov.items() for t, sid in D]; A, rough, wo, first = {}, {}, {}, lambda i: next((k for k in o1 if k[0] == i), None)      # A＝{(評估點, 隊, 兵法): [勝場, 剩牌差總和, 場數]}，只給這一次用
+
+        def trial(ks, X, n, sd):
+            """新隊 X 和舊隊用同一批亂數各打 n 場（和前一輪的加起來），重算 ks 裡每個組合大約能省幾次。回傳 {(評估點, 隊, 兵法): (勝率, 場數)}。"""
+            T = list(dict.fromkeys(zb + [x[:3] for x in X]))
+            for t, (a, g) in zip(T, K.rate(T, n, sd, 'pi', keep=False)): v = A.setdefault(t, [0, 0, 0]); v[0] += a * n; v[1] += g * n; v[2] += n
+            est = lambda t: A[t][0] / A[t][2] + .02 * math.tanh(A[t][1] / A[t][2] / 3); bp, m, N_ = {}, collections.defaultdict(dict), max((v[2] for v in A.values()), default=1)
+            for p, D in cov.items():                        # 沒有這張卡的隊最好能到多少
+                r = sorted(((est((p, t, s)), {c for c, _ in t}) for t, s in D), key=lambda x: -x[0]); bp[p] = r[0][0] if r else 0
+                for c in own: wo[(p, c)] = next((v for v, u in r if c not in u), 0)
+            for x in X: m[x[3]][x[0]] = max(m[x[3]].get(x[0], 0), est(x[:3]))
+            for k in ks: rough[k] = sum(w * (use(bp[p]) - use(know.shrink(max(m[k].get(p, 0), wo[(p, k[1])]), bp[p], N_))) for p, w in pts.items()) + .5 * (late_ins(k[1], k[0]) - late_ins(k[1], own[k[1]])) * (stage > 20)
+            return {x[:3]: (A[x[:3]][0] / A[x[:3]][2], A[x[:3]][2]) for x in X}
+        top = lambda p, c: wo[(p, c)] - .02
+        with j.last(): seen = trial(combos, X, INS_RUN['rough'], 61)      # 這一輪一定打完，太早按「不等了」也有東西可看
+        o1 = sorted(rough, key=lambda k: -rough[k]); G = {k: (rough[k], None) for k in o1}; j.best = '目前領先：%s' % N.ci(o1[0][1], o1[0][0])
+        if total >= CALM:
+            j.step(2); n, k = INS_RUN['again']; g = {*o1[:k], *filter(None, map(first, opts))}; low = min(rough[k] for k in g); seen.update(trial(g, alive([x for x in X if x[3] in g], seen, top, 3), n, 62))      # 第一輪場數少，最好的常常排不進前幾名：前幾十個組合再打一輪才篩
+            rough.update({k: min(rough[k], low) for k in o1 if k not in g}); o1 = sorted(rough, key=lambda k: -rough[k]); G = {k: (rough[k], None) for k in o1}; keep = list(dict.fromkeys([*o1[:INS_RUN['top']], *filter(None, map(first, opts))]))
+            for st, (n, k) in ((2, INS_RUN['more']), (3, INS_RUN['last'])):
+                if st == 3: j.step(3)
+                X = alive(variants(keep, cov), seen, top, 2); K.rate(refs(keep, n) + [x[:3] for x in X], n, None, 'pi'); seen = {(p, *q): (v[0] / v[1], v[1]) for p in pts for q, v in K.T[p].items() if v[1]}; top = functools.lru_cache(None)(lambda p, c: K.best(p, own, without=c)[0]); base = K.base(pts, own); total = K.spend(pts, base); g = score(keep); G.update(g); keep = sorted(keep, key=lambda x: -g[x][0]); j.best = '目前領先：%s' % N.ci(keep[0][1], keep[0][0])
+                if k: keep = list(dict.fromkeys([*keep[:k], *filter(None, (next((x for x in keep if x[0] == i), None) for i in opts))]))
     except job.Halt:
         if not G: raise
     rows = []

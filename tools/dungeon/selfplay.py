@@ -15,7 +15,7 @@ def call(p, d=None):
 def wait(lim=LIM):
     t = time.time(); s = call('state')
     while s['job'] and s['job']['state'] == 'run':
-        if time.time() - t > lim and not s['job']['stopping']: call('do', dict(act='stop'))
+        if s['job']['secs'] > lim and not s['job']['stopping'] and not s['phone'].get('hard'): call('do', dict(act='stop'))      # 手機在充電保護時不算時間、也不按「不等了」，充好電它會自己接著算
         time.sleep(.7); s = call('state')
     if s['job'] and s['job']['state'] == 'error': raise SystemExit('計算出錯：' + s['job']['error'])
     return s, time.time() - t
