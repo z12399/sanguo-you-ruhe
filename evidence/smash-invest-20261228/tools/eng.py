@@ -68,17 +68,18 @@ def hot():
 def guard():
     n=0
     while 1:
+        if time.time()>time.mktime((2026,12,28,11,30,0,0,0,-1)): print('已到 11:30，讓出手機',flush=True);os._exit(3)
         v,t=bat();h,m=hot()
-        if v>=(25 if n==0 else 29) and t<=(420 if n==0 else 395) and h<=4 and m>=500: return
+        if v>=(25 if n==0 else 32) and t<=(420 if n==0 else 395) and h<=3 and m>=500: return
         if n==0: print('暫停：電量',v,'溫度',t,'機身狀態',h,'可用記憶體',m,flush=True)
         n+=1;time.sleep(60)
 ADB=shutil.which('adb') or 'C:/Users/DefaultUser/AppData/Local/Android/Sdk/platform-tools/adb.exe'
-KP=int(os.environ.get('KP','2'));DN=os.environ.get('DN','inv-run')
+KP=int(os.environ.get('KP','1'));DN=os.environ.get('DN','inv-run')
 def _adb(*a,out=None):
     subprocess.run([ADB,'-s','R5CT120ZJLY',*a],check=True,stdout=out or subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=600)
 def _shard(x):
     d,k=x;_adb('shell',f'rm -rf /data/local/tmp/sg/{d.name}');_adb('push',str(d),'/data/local/tmp/sg/')
-    with open(d/'phone-results.jsonl','wb') as f: _adb('shell',f'cd /data/local/tmp/sg && ./sgrun libMyGame.so {d.name} -j 2',out=f)
+    with open(d/'phone-results.jsonl','wb') as f: _adb('shell',f'cd /data/local/tmp/sg && ./sgrun libMyGame.so {d.name} -j 4',out=f)
     _adb('shell',f'rm -rf /data/local/tmp/sg/{d.name}')
 def _run(J,n,seed0):
     """分成 KP 個父程序（單一父程序逐場 fork 是瓶頸），總子程序數仍是 6。"""
