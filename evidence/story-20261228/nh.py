@@ -18,6 +18,7 @@ def level(x, lv):
     c = cards[x]['card']; c['level'] = lv; c['attack'], c['hp'] = panel(c['id'], lv); c['evolve'] = max(c['evolve'], 6 if lv > 70 else 5 if lv > 60 else 4)
 level(298, 77)
 EG = int(os.environ.get('EGATE', '7'))   # 敵方兵法起始回合（LevelInfo AI=7；舊模擬用 0＝第 3 回合起）
+FIELDS = [-1, 0, 0, 80]   # pos、起始生命、生命上限、上限回合；pos≥0＝魔王模式，會輸出王的終局生命
 PROCS = os.environ.get('PROCS', '3')
 ADB = ['adb', '-s', os.environ['SG_PHONE']]
 def helper():
@@ -52,7 +53,7 @@ def run(tag, stage, V, start, n, chunk=6000, timeout=600, eg=None, edit=None):
                 d['strategy']['id'] = s; d['strategy']['level'] = 60 if s else 0; d['strategystartturn'] = g
                 r['playerinfoup']['strategystartturn'] = eg
                 if edit: edit(r)
-                fields = [-1, 0, 0, 80]
+                fields = list(FIELDS)
                 for side in ('down', 'up'):
                     cs = r['playerinfo' + side]['card']; fields.append(len(cs))
                     for c in cs: fields.extend(c[k] for k in 'id level stars inscription rune skin'.split())
@@ -74,7 +75,7 @@ def run(tag, stage, V, start, n, chunk=6000, timeout=600, eg=None, edit=None):
         rows += got; shutil.rmtree(sub)
     rows.sort(key=lambda x: x['index'])
     with (o / 'rows.jsonl').open('w', encoding='utf8') as f:
-        for x in rows: f.write(json.dumps({k: x[k] for k in ('index', 'label', 'down_win', 'cond', 'time_over', 'ui_round', 'wall_down', 'wall_up', 'down_dhf', 'up_dhf')}) + '\n')
+        for x in rows: f.write(json.dumps({k: x[k] for k in ('index', 'label', 'down_win', 'cond', 'time_over', 'ui_round', 'wall_down', 'wall_up', 'down_dhf', 'up_dhf', 'primary_hp_end', 'primary_hp_min', 'primary_known') if k in x}) + '\n')
     (o / 'done.json').write_text('1'); return load(tag)
 st.run = run
 def key(r): return (-r['wins'], r['left'], -r['rnd'])
