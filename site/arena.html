@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三國又如何｜競技場</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<style>
+  .jump {flex-wrap:wrap}
+  .jump a {flex:1 0 auto;padding:8px 10px}
+  .jump a[aria-current] {background:var(--jade);color:#fff}
+  .guide .tb th {display:table-cell}
+  .tb td {vertical-align:top}
+  .guide .tb td {white-space:normal;line-height:1.55}
+  .guide .tb td:first-child {font-weight:700}
+  .tb small {display:block;color:var(--muted);font-weight:400;font-size:13px;line-height:1.45}
+  .guide .tb .r {text-align:right;white-space:nowrap;padding-left:4px}
+  .g {color:var(--ok);font-weight:700} .y {color:var(--warn);font-weight:700} .b {color:var(--hot);font-weight:700}
+  .guide .prep {flex-wrap:wrap;margin:0 0 10px}
+  .guide .deck li {grid-template-columns:32px minmax(0,1fr) minmax(0,1.6fr)}
+  .deck a {color:var(--ink);text-decoration:none;font-weight:700}
+  .deck .st {display:block;font-size:13px;font-weight:400}
+  .deck .do {display:block;font-size:13px;color:var(--hot);font-weight:400}
+  .deck .in b {color:var(--accent)}
+  .box {margin-bottom:12px}
+  .box h2:first-child {margin-top:4px}
+  .box li {margin-bottom:5px}
+  .mode h2 {margin-bottom:2px}
+  .row {list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0;padding:0;counter-reset:s}
+  .row li {background:var(--bg);border-radius:8px;padding:6px 8px;font-size:14px;margin:0;font-weight:700;counter-increment:s}
+  .row li:before {content:counter(s) " ";color:var(--accent)}
+  .row small {display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+  @media(max-width:420px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body class="guide">
+<main class="wrap">
+  <header class="banner">
+    <div class="eyebrow">2026/12/29 排行榜 · 每天 22:00 結算</div>
+    <h1>競技場</h1>
+    <div class="stamp">勝率是模擬，還沒有實戰。每場 2 精力</div>
+  </header>
+  <nav class="jump" aria-label="競技場模式">
+    <a href="#acard">A 卡</a><a href="#normal">普通</a><a href="#blood">血戰</a><a href="#camp">陣營</a><a href="#women">巾幗</a>
+  </nav>
+
+  <section data-m="acard">
+    <p class="prep"><b>兵法</b>雷暴 Lv60，第 3 回合起。進攻和防守用同一隊</p>
+    <section class="box">
+      <div class="order-heading"><h2>出牌順序</h2><span>統率 126</span></div>
+      <ol class="deck" id="deck"></ol>
+    </section>
+
+    <section class="box">
+      <h2>分三步做</h2>
+      <table class="lt tb">
+        <tr><th>步驟</th><th class="r">第 1～3 名</th><th class="r">第 4～6 名</th><th class="r">第 7 名以下</th></tr>
+        <tr><td>一<small>鍾會升 60 級、進化 4，裝重傷5；王元姬裝推拿5。兩顆背包都有</small></td><td class="r b">0～17%</td><td class="r y">57～93%</td><td class="r g">96～100%</td></tr>
+        <tr><td>二<small>華雄的豪氣洗成反擊5</small></td><td class="r b">0～5%</td><td class="r g">87～93%</td><td class="r g">99～100%</td></tr>
+        <tr><td>三<small>抽到第二張滿星王悅，升 70 級、裝麒麟!。兵法改石膚 Lv60，第 3 回合起</small></td><td class="r y">21～31%</td><td class="r g">74～99%</td><td class="r g">100%</td></tr>
+      </table>
+      <p><b>現在那張王悅的豪氣不要洗</b>，週三晚、週四早晚的魔王隊要用。</p>
+    </section>
+
+    <section class="box">
+      <h2>看到什麼對手</h2>
+      <table class="lt tb">
+        <tr><th>隊型</th><th>打不打</th><th class="r">步驟一</th><th class="r">步驟二</th></tr>
+        <tr><td>雙吞<small>夏侯霸 貪狼!、程普、盧植 藍瞳!、王悅開頭</small></td><td>跳過，做完步驟三再試</td><td class="r b">0～17%</td><td class="r b">0～5%</td></tr>
+        <tr><td>重傷<small>夏侯霸、華雄、鍾會 重傷5 開頭</small></td><td>步驟二後打</td><td class="r y">57%</td><td class="r g">87%</td></tr>
+        <tr><td>花魂<small>有顏良和文醜，配援兵</small></td><td>打</td><td class="r g">87～93%</td><td class="r g">89～93%</td></tr>
+        <tr><td>魏蜀混合<small>夏侯霸 推拿5、曹真、于禁開頭，配鼓舞</small></td><td>打</td><td class="r g">100%</td><td class="r g">100%</td></tr>
+        <tr><td>魏國<small>曹真、于禁、曹沖，常配青州兵</small></td><td>打</td><td class="r g">96～100%</td><td class="r g">99～100%</td></tr>
+        <tr><td>60 級左右的混搭隊</td><td>打</td><td class="r g">100%</td><td class="r g">100%</td></tr>
+      </table>
+    </section>
+
+    <section class="box">
+      <h2>防守：先把現在那隊換掉</h2>
+      <table class="lt tb">
+        <tr><th>來打的人</th><th class="r">現在（援兵）</th><th class="r">步驟一</th></tr>
+        <tr><td>雙吞、重傷</td><td class="r b">0%</td><td class="r b">0～5%</td></tr>
+        <tr><td>花魂</td><td class="r b">0～14%</td><td class="r g">93～97%</td></tr>
+        <tr><td>其他</td><td class="r b">0～13%</td><td class="r g">96～100%</td></tr>
+      </table>
+    </section>
+
+    <details class="stage">
+      <summary><span>今天什麼都不升，用這隊<em>雷暴 Lv60，第 3 回合起</em></span></summary>
+      <ol class="row" data-t="曹真 4★29 體魄2|于禁 4★70 體魄5|曹沖 4★70 鬥魂!|鍾會 4★1 血咒1|王悅 4★70 豪氣|張讓 4★50 花魂|陳武 4★70 神速|鮑三娘 4★70 緩速"></ol>
+      <p>魏蜀混合 97～98%、第 4 名花魂 93%、60 級混搭 100%；魏國隊 56～75%。雙吞和重傷打不過。拿來防守平均守住五成。</p>
+    </details>
+    <details class="stage">
+      <summary><span>這隊怎麼贏<em>便宜版大面板＋不讓對方補血</em></span></summary>
+      <ol>
+        <li>第 5 回合夏侯霸和華雄一起上場。華雄會吞一個隊友，場上只有夏侯霸，一定吞到他，變成血約 1.3 萬、攻 2,533。</li>
+        <li>第 6 回合王悅複製這個面板；曹沖用藍瞳! 學她，也一起複製。</li>
+        <li>鍾會的重傷5 讓對方少補 85% 的血。沒有它，打雙吞隊的勝率會少一大半。</li>
+        <li>張讓上場全體傷害，之後每回合再扣 700。</li>
+      </ol>
+      <p>夏侯霸不用升星，也不用貪狼!。拿掉第 5 名那隊的貪狼! 重測，勝率沒有變差。</p>
+    </details>
+    <details class="stage">
+      <summary><span>前三名的雙吞怎麼運作<em>逐回合追蹤核對過</em></span></summary>
+      <ol>
+        <li>第 5 回合夏侯霸用貪狼! 吞掉程普。</li>
+        <li>程普的神速把第五張直接拉上場，他也帶貪狼!，再吞夏侯霸，變成血約 2.7 萬、攻 4,000。</li>
+        <li>第 6 回合盧植用藍瞳! 學王悅的複製，等於三隻同樣大的面板，後面曹沖、何進也跟上。</li>
+        <li>爆破讓他們打卡片時一起扣城牆，常常我方卡還活著，牆先倒。</li>
+      </ol>
+      <p>自己養一套不划算：兩顆貪狼!、三顆藍瞳!、全 80 級，對第 1、2 名仍是 0%。</p>
+    </details>
+  </section>
+
+  <section data-m="normal" class="mode"></section>
+  <section data-m="blood" class="mode"></section>
+  <section data-m="camp" class="mode"></section>
+  <section data-m="women" class="mode"></section>
+</main>
+
+<footer class="wrap foot">
+  <p>對手是 12/29 英雄榜第 1～14、16 名的陣容；普通、血戰、陣營、巾幗的對手是假設隊。詳細見 <a href="https://github.com/z12399/sanguo-you-ruhe/blob/main/docs/pvp-acard-20261229.md">A 卡報告</a>、<a href="https://github.com/z12399/sanguo-you-ruhe/blob/main/docs/pvp-20261228.md">其他模式與跨服</a>。</p>
+</footer>
+
+<script src="nav.js"></script>
+<script src="arena.js"></script>
+</body>
+</html>
