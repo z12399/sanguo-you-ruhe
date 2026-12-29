@@ -3,6 +3,7 @@ python trace.py 進攻 防守 種子 [事件回合 起-迄] [到第幾回合]；
 import sys, os, json, importlib.util
 A = sys.argv[1:]
 from real import *
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'pvp-20261229b'))
 sys.path[:0] = [str(ROOT / 'src'), str(ROOT / 'tools/phone-native')]; sys.path.append('E:/sanguo-you-ruhe-local/venv-native/Lib/site-packages')
 os.environ['SANGUO_NATIVE_LIBRARY'] = 'E:/sanguo-you-ruhe-local/apk-resources/native-static-20261031-2m6aobg0/libMyGame.so'
 from sanguo.native_replay import NativeReplayBattle
@@ -13,7 +14,9 @@ nn = lambda i: G.NAME.get(i, str(i))
 
 def who(t):
     if t.isdigit(): return real(int(t))
-    x, s, g = t.split('|'); return side(x, s, int(g))
+    x, s, g = t.split('|')
+    if '／' in x: return side(x, s, int(g))
+    from peak import team; return team(x, s, int(g))  # 80 級寫法，見 pvp-20261229b/peak.py
 
 
 def main(a, d, seed, ev, until):
