@@ -25,10 +25,11 @@ def one(job):
     P = s['players']; return job, bool(s['player_down_win']), s['turn_internal'] / 2, P['down']['wall_hp'], P['up']['wall_hp']
 
 
-def pc(T, ranks, seeds=2, base=31, workers=9):
+def pc(T, ranks, seeds=2, base=31, workers=9, show=False):
     J = [(t, str(r), base + q) for t in T.values() for r in ranks for q in range(seeds)]; inv = {v: k for k, v in T.items()}; R = {}; t0 = time.time()
     with ProcessPoolExecutor(workers) as ex:
         for (a, d, _), w, tn, wa, wd in ex.map(one, J): R.setdefault(inv[a], {}).setdefault(d, []).append((w, tn, wa, wd))
     print('%d 場 %.0f 秒' % (len(J), time.time() - t0))
+    if show: print(R)
     for k, d in sorted(R.items(), key=lambda x: -sum(y[0] for v in x[1].values() for y in v)):
         print('%-26s' % k, ' '.join('第%s名 %d/%d 牆%.0fk:%.0fk R%.0f' % (r, sum(y[0] for y in v), len(v), sum(y[2] for y in v) / len(v) / 1e3, sum(y[3] for y in v) / len(v) / 1e3, sum(y[1] for y in v) / len(v)) for r, v in d.items()), flush=True)
