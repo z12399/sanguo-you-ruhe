@@ -1,4 +1,4 @@
-// 爭鋒與闖天關關卡資料：讀 data/levels-*.json 後組畫面，無建置步驟。
+// 爭鋒關卡資料與分頁切換：讀 data/levels-*.json 後組畫面，無建置步驟。闖天關分頁在 smash.js。
 "use strict";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
@@ -142,79 +142,7 @@ function planHtml(p) {
   </details>`;
 }
 
-// 闖天關敵陣對照：敵方等級＝關數＋39
-const foeLv = (f) => f + 39;
-const cls = (r) => (r >= 95 ? "g" : r >= 80 ? "y" : "b");
-// 95% 以上能撐到哪一關；掉最多的是哪一段
-function dropInfo(fl, rates) {
-  if (!fl.length) return "範圍內沒有測試點";
-  let i = rates.findIndex((r) => r < 95);
-  const safe = i < 0 ? `到第 ${fl[fl.length - 1]} 關（Lv${foeLv(fl[fl.length - 1])}）都有 95% 以上`
-    : i === 0 ? `第 ${fl[0]} 關（Lv${foeLv(fl[0])}）就不到 95%`
-    : `95% 以上只到第 ${fl[i - 1]} 關（Lv${foeLv(fl[i - 1])}）`;
-  if (fl.length === 1) return `僅測第 ${fl[0]} 關（Lv${foeLv(fl[0])}），勝率 ${rates[0]}%`;
-  let k = 1;
-  for (let j = 2; j < fl.length; j++) if (rates[j - 1] - rates[j] > rates[k - 1] - rates[k]) k = j;
-  const d = rates[k - 1] - rates[k];
-  return safe + (d >= 10 ? `；掉最兇在第 ${fl[k - 1]}→${fl[k]} 關（Lv${foeLv(fl[k - 1])}→${foeLv(fl[k])}），${rates[k - 1]}% → ${rates[k]}%` : "");
-}
-const inRange = (x, f) => f >= x.from && f <= x.to;   // 只看這組敵陣會出現的關數
-const smTeam = (t) => `<p>兵法 <b>${esc(t.strategy)}</b> Lv60 · <b>第 ${t.gate} 回合</b>起自動放，之後每 3 回合一次</p>
-    <ol>${t.team.map((c, i) => `<li><b>${i + 1} ${esc(c.name)}</b><small>${c.star}★ Lv${c.level}</small>${esc(c.ins)}</li>`).join("")}</ol>`;
-const smCurve = (x, fl, rates) => `<div class="curve">${fl.map((f, i) => !inRange(x, f) ? "" :
-    `<div class="${cls(rates[i])}"><b>${rates[i]}%</b><i style="height:${Math.max(2, rates[i] * 0.6)}px"></i><span>${f} 關<br>Lv${foeLv(f)}</span></div>`).join("")}</div>`;
-const smDrop = (x, fl, rates) => dropInfo(fl.filter((f) => inRange(x, f)), rates.filter((_, i) => inRange(x, fl[i])));
-
-function showFoe(d, x) {
-  document.getElementById("sm-team").innerHTML = `
-    <p class="note">敵方兵法 ${esc(x.enemy_strategy)}，第 5 回合起每 3 回合一次；這組出現在第 ${x.from}～${x.to} 關</p>
-    <ol class="foe">${x.enemy.map((c, i) => `<li><b>${i + 1} ${esc(c.name)}</b><small>${esc(c.ins)}</small></li>`).join("")}</ol>
-    <h3>我方陣容</h3>${smTeam(x.main)}
-    <h3>模擬勝率</h3>${smCurve(x, d.floors, x.main.rates)}
-    <p>${smDrop(x, d.floors, x.main.rates)}</p>`;
-}
-
-async function showSm() {
-  const [d, m] = await Promise.all([load("levels-smash"), load("smash-matchup")]);
-  if (tab !== "sm") return;
-  const floors = m.floors.filter(f => m.groups.some(x => inRange(x, f)));
-  view.innerHTML = `
-    <section class="prep">
-      <label><b>敵陣對照</b> · 按主將和前四張選敵陣
-        <select id="sm-pick">${m.groups.map((x, i) => `<option value="${i}">${esc(x.name)} ｜ ${esc(x.enemy.slice(0, 4).map((c) => c.name).join("・"))}（${x.from}～${x.to} 關）</option>`).join("")}</select>
-      </label>
-      <div id="sm-team" aria-live="polite"></div>
-      <p class="note">勝率是離線模擬。同一個主將在第 149 關以前和第 150 關以後是兩段，各有各的隊；第 150 關起多了 10 組新敵陣，這一段只用模擬選隊，多數還沒實打。12/27 實打第 82～160 關 78 勝 7 敗，當時的隊模擬預期輸 8.8 場，大致相符；用 ${esc(m.date)} 的持卡，每格 ${m.samples} 場（誤差最多約 ±4.4），敵方隱藏卡與銘文會變動。綠色 95% 以上、黃色 80～95%、紅色不到 80%。</p>
-    </section>
-    <h3 class="sec">全部敵陣總覽 <small>（橫向是關數，格內是模擬勝率 %；點一列看陣容）</small></h3>
-    <div class="scroll-x"><table class="lv heat"><thead><tr><th>主將</th><th>兵法<br><small>首放回合</small></th>${floors.map((f) => `<th>${f}<br><small>Lv${foeLv(f)}</small></th>`).join("")}</tr></thead>
-    <tbody>${m.groups.map((x, i) => `<tr data-i="${i}" tabindex="0"><td class="n"><b>${esc(x.name)}</b><br><small>${esc(x.enemy.filter((c) => c.name !== x.name).slice(0, 2).map((c) => c.name).join("・"))}</small></td>
-      <td class="n">${esc(x.main.strategy)}<br><small>第 ${x.main.gate} 回合</small></td>${floors.map((f) => inRange(x, f) ? `<td class="n ${cls(x.main.rates[m.floors.indexOf(f)])}">${x.main.rates[m.floors.indexOf(f)]}</td>` : "<td>—</td>").join("")}</tr>`).join("")}</tbody></table></div>
-    <p class="note">每一層從該層段的候選敵陣抽一組；「隱藏」是開戰前看不到的卡張數。<b>表中等級是設定檔寫的值，不是實戰等級</b>：大部分寫 70（佔位值），最後兩個層段有幾組寫 220～400。已確認（第 43～160 層實戰）：設定檔寫 70 的卡，實戰等級＝層數＋39；敵方城牆＝3,000×（層數−22）；我方城牆 45,000。12/27 實戰第 160 關為 Lv199、城牆 414,000。更高層仍按公式外推，上限未知。</p>
-    <details><summary>實戰紀錄（${d.live.length} 場，最下面是最新的）</summary>
-      <div class="scroll-x"><table class="lv"><thead><tr><th>層</th><th>主將</th><th>敵陣 id</th><th>結果</th><th>備註</th></tr></thead>
-      <tbody>${d.live.map((x) => `<tr><td class="n">${esc(x["層"])}</td><td class="n">${esc(x["主將"])}</td>
-        <td class="n">${esc(x["對應關卡id"])}</td><td class="n">${esc(x["結果"])}</td><td>${esc(x["備註"])}</td></tr>`).join("")}</tbody></table></div>
-    </details>
-    <div class="filter"><input id="q" placeholder="搜尋卡名或主將" size="18"></div>
-    ${d.sections.map((s) => `
-      <h3 class="sec">第 ${s.start}～${s.end >= 100000 ? "∞" : s.end} 層 <small>（隱藏 ${s.hide} 張，候選 ${s.lineups.length} 組）</small></h3>
-      <div class="scroll-x"><table class="lv"><thead><tr><th>id</th><th>主將</th><th>兵法</th><th>敵卡（名 星★設定檔等級 銘文）</th></tr></thead>
-      <tbody>${s.lineups.map((l) => `<tr data-k="${esc(l.name + " " + (l.cards || []).map((c) => c.name).join(" "))}">
-        <td class="n">${esc(l.id)}</td><td class="n">${esc(l.name)}${l.note ? `<br><small>${esc(l.note)}</small>` : ""}</td>
-        <td class="n">${esc(l.strategy || "")}</td><td>${cardsHtml(l.cards || [])}</td></tr>`).join("")}</tbody></table></div>`).join("")}
-    <p class="note">來源：${esc(d.source)}（遊戲安裝包內的設定檔）。</p>`;
-  const pick = document.getElementById("sm-pick");
-  pick.onchange = () => showFoe(m, m.groups[pick.value]);
-  pick.onchange();
-  view.querySelectorAll("tr[data-i]").forEach((tr) => {
-    const go = () => { pick.value = tr.dataset.i; pick.onchange(); pick.scrollIntoView({ block: "start" }); };
-    tr.onclick = go;
-    tr.onkeydown = (e) => { if (e.key === "Enter") go(); };
-  });
-  bindFilter();
-}
-
+// 闖天關分頁在 smash.js（showSm）。
 function bindFilter() {
   const q = document.getElementById("q");
   q.oninput = () => {
@@ -226,6 +154,8 @@ function bindFilter() {
 }
 
 function show() {
+  document.body.classList.toggle("smash", tab === "sm");   // 闖天關有自己的外觀（smash.css）
+  view.onclick = null;
   const ttl = document.getElementById("ttl");
   if (ttl) ttl.textContent = tab === "sm" ? "闖天關" : "亂世爭鋒";
   document.title = `三國又如何｜${tab === "sm" ? "闖天關" : "亂世爭鋒"}`;
