@@ -2,7 +2,8 @@
 
 第 40～149 關：evidence/smash-retest-20261226/site-teams.json（12/26 持卡重算）。
 第 150～499 關：evidence/smash-invest-20261228/high-floors.json（多了 308～317，隊伍另外重選）；
-其中 evidence/smash-timing-20261229/site-teams.json 有的敵陣改用那份（12/29 時機排法，第 150 關後 8 組、第 149 關前 5 組）。
+其中 evidence/smash-timing-20261229/site-teams.json 有的敵陣改用那份（12/29 時機排法，第 150 關後 8 組、第 149 關前 5 組）；
+再由 evidence/smash-ladder-20261230/site-teams.json 覆蓋（12/30，第 150 關後 5 組、第 149 關前 3 組換隊、3 組改用沙摩柯 77 級重算）。
 每組敵陣每段只放一隊；沒測的關數填 null。
 """
 import json
@@ -24,7 +25,8 @@ for t in SRC['teams']:
                 'main': {'team': t['team'], 'strategy': SID[t['sid']], 'gate': t['gate'], 'rates': t['rates']}})
 HI = J('evidence/smash-invest-20261228/high-floors.json')
 NEW = J('evidence/smash-timing-20261229/site-teams.json'); assert NEW['floors'] == HI['floors']
-LOW = NEW['low']; NEW = {t['id']: t for t in NEW['teams']}
+N2 = J('evidence/smash-ladder-20261230/site-teams.json'); assert N2['floors'] == HI['floors'] and N2['low']['floors'] == NEW['low']['floors']
+LOW = {'floors': NEW['low']['floors'], 'teams': NEW['low']['teams'] + N2['low']['teams']}; NEW = {t['id']: t for t in NEW['teams'] + N2['teams']}
 HI['teams'] = [NEW.get(t['id'], t) for t in HI['teams']]
 FL = [f for f in SRC['floors'] if f < 150] + HI['floors']
 for t in LOW['teams']:                         # 第 149 關前也換的敵陣
