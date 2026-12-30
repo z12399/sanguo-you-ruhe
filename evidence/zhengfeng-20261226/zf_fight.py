@@ -59,6 +59,7 @@ while time.time()-t0<300:
     if diff(im,prev,(0,180,540,820))>=4: tc=time.time()
     if time.time()-tc>=(6 if not speed(im) else 12):
         n+=1; im.save(D+f'zf/{tag}-pop{n}.jpg'); g('tap',270,100,1); i2=fast()
-        if diff(i2,REF,(40,140,130,172))>=15 and not closed(i2): g('tap',270,465,1)  # 已回地圖就不點中央，免得點到關卡; tc=time.time()
+        if diff(i2,REF,(40,140,130,172))>=15 and not closed(i2): g('tap',270,465,1)  # 已回地圖就不點中央，免得點到關卡
+        tc=time.time()
     prev=im
 else: print(tag,'timeout')
