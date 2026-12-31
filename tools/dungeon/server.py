@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE / 'engine'))
 import where
 if where.missing(): print('助手還不能開：', *('・' + x for x in where.missing()), sep='\n'); sys.exit(1)
 import rogsim as R, brain as B, offer, job, know, picks, open8, names as N
-from bg import Bg
+from bg import Bg, SCAN_FROM
 
 VER = str(int(time.time())); PORT = int(os.environ.get('SG_PORT') or 8777); F = R.WORK / 'page.json'; LOCK = threading.RLock(); SHOW = '--no-browser' not in sys.argv and not os.environ.get('SG_NOBROWSER')
 new = lambda: dict(v=1, made=time.strftime('%Y-%m-%d %H:%M'), stage=1, phase='open20', owned=[], left=dict(reset=10, refresh=10), opts=[], foe=None, slots=[], team=None, last=None, rec=None, log=[], used=dict(reset=0, refresh=0))
@@ -52,6 +52,20 @@ def cand():
     return []
 
 
+def useful():
+    """選銘文的畫面用（第 51 關起）：背景已經把全部銘文對現在的牌試過，這裡只列用得到的。
+    rows＝[[銘文, 裝在, 少用幾次, 會蓋掉什麼, 其中多少是後段才用到的]]，好的在前；left＝還有幾個沒試過（0 才能照這張表選）；wait＝剛換過、還沒重算的卡。"""
+    s, o, q = S['stage'], own(), K.scan
+    if S['phase'] != 'ins' or s < SCAN_FROM: return None
+    ins = cand(); wait = [c for c in o if not q or q['own'].get(c) != o[c]]
+    if not q or len(wait) > 4: return dict(rows=[], left=len(ins), total=len(ins), wait=[])
+    no = picks.blocked(o, s, [c for c, _ in (S['last'] or {}).get('team', []) if c in o]); best = {}
+    for i, c, g in q['gain']:
+        w = g - picks.OVER * bool(o.get(c))
+        if w >= picks.SKIP and i in ins and c in o and c not in wait and not no(i, c) and w > best.get(i, (0,))[0]: best[i] = (w, g, c)
+    return dict(rows=[[i, c, g, o[c], round(picks.late_gain((i, c), o, s), 3)] for i, (_, g, c) in sorted(best.items(), key=lambda x: -x[1][0])], left=sum(i not in q['at'] for i in ins), total=len(ins), wait=wait)
+
+
 def basis(): return json.dumps([S['stage'], S['phase'] if S['phase'] not in ('foe', 'fight', 'lost') else 'foe', S['owned'], sorted(S['opts']), S['foe'], S['slots']], ensure_ascii=False)      # 這次計算用到的東西；算完時和開始時不一樣，結果就不能用
 
 
@@ -63,9 +77,9 @@ def after_win():
 def compute(more=0):
     """依目前畫面開始一個計算。"""
     o, s, ph = own(), S['stage'], S['phase']; opts = list(S['opts']); n, k = need()
-    if ph in ('open20', 'card', 'ins') and len(opts) != n: raise ValueError('要點滿 %d 個，現在 %d 個' % (n, len(opts)))
+    if ph in ('open20', 'card', 'ins') and len(opts) != n and not (ph == 'ins' and s >= SCAN_FROM and opts): raise ValueError('要點滿 %d 個，現在 %d 個' % (n, len(opts)))      # 第 51 關起，知道沒用的銘文可以不點
     if ph == 'open20': j = job.Job('open8', '開局 20 選 8', open8.STEPS); fn = lambda j: open8.solve(j, K, opts)
-    elif ph == 'ins': dep = [c for c, _ in (S['last'] or {}).get('team', []) if c in o]; j = job.Job('ins', '第 %d 關前：銘文 5 選 1' % s, picks.INS_STEPS); fn = lambda j: picks.pick_ins(j, K, o, opts, s, dep)
+    elif ph == 'ins': dep = [c for c, _ in (S['last'] or {}).get('team', []) if c in o]; j = job.Job('ins', '第 %d 關前：銘文 %d 選 1' % (s, len(opts)), picks.INS_STEPS); fn = lambda j: picks.pick_ins(j, K, o, opts, s, dep)
     elif ph == 'card': j = job.Job('card%d' % k, '第 %d 關前：%d 張選 %d 張' % (s, n, k), picks.CARD_STEPS); fn = lambda j: picks.pick_cards(j, K, o, opts, s, k)
     elif ph in ('foe', 'fight', 'lost') and S['foe']:
         lid = S['foe']; prev = [x for x in (S['last'] or {}).get('team', []) if x[0] in o]; v = R.virt(lid, S['slots']); j = job.Job('foe', '第 %d 關：%s' % (s, N.foe(lid)), picks.FOE_STEPS); fn = lambda j: picks.lineup(j, K, o, s, v, prev, more)
@@ -119,7 +133,11 @@ def act(d):
             if c:
                 if c not in own(): raise ValueError('沒有這張卡')
                 if R.IID[i] in B.C[R.CID[c]]: raise ValueError('%s不能裝%s（和原本的技能衝突）' % (N.c(c), N.i(i)))
-            old = own().get(c); S['owned'] = [[x, i if x == c else y] for x, y in S['owned']]; S['log'].append(dict(stage=S['stage'], kind='ins', opts=S['opts'], ins=i, to=c, old=old, rec=bool(S['rec']) and S['rec']['rows'][0]['ins'] == i and S['rec']['rows'][0]['to'] == c)); S.update(phase='foe', opts=[], rec=None)
+            old = own().get(c); q = useful() if not S['rec'] else None; ok = bool(S['rec']) and not S['rec'].get('skip') and S['rec']['rows'][0]['ins'] == i and S['rec']['rows'][0]['to'] == c or any([i, c] == x[:2] for x in (q or {}).get('rows', []))
+            S['owned'] = [[x, i if x == c else y] for x, y in S['owned']]; S['log'].append(dict(stage=S['stage'], kind='ins', opts=S['opts'] or [i], ins=i, to=c, old=old, rec=ok, **({'list': len(q['rows'])} if q else {}))); S.update(phase='foe', opts=[], rec=None)      # list＝照「用得到的」那張表選的，當時表上有幾個
+        elif a == 'noins':                                    # 這次不選銘文（遊戲可以放棄）
+            if S['phase'] != 'ins': raise ValueError('現在不是選銘文')
+            q = useful() if not S['rec'] else None; S['log'].append(dict(stage=S['stage'], kind='ins', opts=S['opts'], ins='', to=None, old=None, rec=bool(S['rec'].get('skip') if S['rec'] else q and not q['left']), **({'list': len(q['rows'])} if q else {}))); S.update(phase='foe', opts=[], rec=None)
         elif a == 'skip':                                     # 補登：這一步在遊戲裡已經選完、不想記
             if S['phase'] not in ('ins', 'card'): raise ValueError('這一步不能略過')
             S['log'].append(dict(stage=S['stage'], kind='skip')); S.update(phase='foe', opts=[], rec=None)
@@ -181,7 +199,7 @@ def view():
         o, s = own(), S['stage']; left = (S['left']['reset'], S['left']['refresh']); key = (s, str(S['owned']), left, sum(map(len, K.T.values())), int(time.time() / 6))
         if _R[0] != key: _R[:] = [key, *(picks.route(K, o, s, left) if o else (None, None))]
         d = {k: S[k] for k in ('made', 'stage', 'phase', 'owned', 'left', 'opts', 'foe', 'slots', 'team', 'last', 'rec', 'used')}; j = job.NOW or LASTJ[0]; d['ver'] = VER
-        d.update(need=need(), cand=cand(), foes=R.level_ids(s), me=R.my_level(s), foelv=R.enemy_level(s), cap=R.cap(s), job=j.view() if j else None, bg=dict(on=BG.on, doing=BG.doing, fights=job.BG['fights'], pause=job.BG['pause']), route=_R[1], phone=PHONE, warn=WARN[0], adv=picks.advise(_R[2], S['team']['p'], *left) if S['team'] and S['phase'] == 'fight' and _R[2] else None, undo=len(UNDO), log=S['log'][-12:], nlog=len(S['log']), wins=sum(e.get('win') is True for e in S['log']), nextcard=next(x for x in range(s + (S['phase'] not in ('card', 'ins')), s + 9) if is_card(x)))
+        d.update(need=need(), cand=cand(), scan=useful(), foes=R.level_ids(s), me=R.my_level(s), foelv=R.enemy_level(s), cap=R.cap(s), job=j.view() if j else None, bg=dict(on=BG.on, doing=BG.doing, fights=job.BG['fights'], pause=job.BG['pause']), route=_R[1], phone=PHONE, warn=WARN[0], adv=picks.advise(_R[2], S['team']['p'], *left) if S['team'] and S['phase'] == 'fight' and _R[2] else None, undo=len(UNDO), log=S['log'][-12:], nlog=len(S['log']), wins=sum(e.get('win') is True for e in S['log']), nextcard=next(x for x in range(s + (S['phase'] not in ('card', 'ins')), s + 9) if is_card(x)))
         if j and j is not job.NOW and j.state == 'done': d['job'] = None
         return d
 

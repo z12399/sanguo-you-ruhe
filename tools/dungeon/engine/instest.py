@@ -77,7 +77,7 @@ def main(seed, secs, cfg):
         now = spend(own); used = {c for D in top.values() for t, _ in D[:8] for c, _ in t}; row = dict(stage=s, best=max((now - spend({**own, c: i}) for i in opts for c in used if own[c] != i and R.IID[i] not in B.C[R.CID[c]]), default=0.), by={})
         for name, c in cfg.items():
             K.T.clear(); K.eff.clear(); [K.T[p].update({k: [*v[:3], set()] for k, v in D.items()}) for p, D in T0.items()]; row['avg'] = picks.avg(K, pts, own); fights[0] = 0; picks.INS_RUN = {**base, **{k: tuple(v) if isinstance(v, list) else v for k, v in c.items()}}
-            z = picks.pick_ins(job.Job('ins', '', picks.INS_STEPS), K, own, opts, s)['rows'][0]; row['by'][name] = [round(now - spend({**own, z['to']: z['ins']}), 4) if z['to'] else 0., fights[0]]
+            z = picks.pick_ins(job.Job('ins', '', picks.INS_STEPS), K, own, opts, s)['rows'][0]; row['by'][name] = [round(now - spend({**own, z['to']: z['ins']}), 4) if z['to'] else 0., fights[0], z['gain'], bool(z.get('old'))]
         out.append(row); json.dump(out, open('%s/%d.json' % (OUT, seed), 'w', encoding='utf-8'))
     print('種子 %d：%d 題，%.0f 秒' % (seed, len(out), time.time() - t0))
 

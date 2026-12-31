@@ -1,7 +1,7 @@
 'use strict';
 /* 探地牢助手的畫面。卡和銘文在程式裡用設定檔的簡體名當鍵，顯示一律繁體（D.cards[鍵].t）。所有文字都用 textContent 放進頁面。 */
 let D = null, S = null, sigMain = '', sigSide = '', sigTop = '', polling = 0;
-const U = { key: '', sel: [], q: '', chip: '', other: false, oi: '', oc: '', slots: null, practice: localStorage.practice === '1', editor: false, table: false };
+const U = { key: '', sel: [], q: '', chip: '', other: false, oi: '', oc: '', practice: localStorage.practice === '1', editor: false, table: false };
 const $ = (s, r = document) => r.querySelector(s);
 
 function h(tag, a, ...kids) {
@@ -65,7 +65,7 @@ function match(n, q, D1) {
   const x = D1[n], py = x.py, a = (INI[n] ||= py.split(' ').map(s => s[0]).join('')); q = q.toLowerCase().replace(/\s/g, '');
   return x.t.includes(q) || n.includes(q) || py.replace(/ /g, '').startsWith(q) || a.startsWith(q);
 }
-function picker(title, tip, list, dict, max, go) {
+function picker(title, tip, list, dict, max, go, min = max) {
   const isC = dict === D.cards, box = h('section', { cls: 'box' }), inp = h('input', { type: 'search', id: 'q', placeholder: isC ? '打卡名或拼音開頭，例：甘寧、gn，按 Enter 選第一個' : '打銘文名或拼音開頭，例：鬥魂、dh，按 Enter 選第一個', autocomplete: 'off' }), chips = h('div', { cls: 'row' }), pk = h('div', { cls: 'picked' }), body = h('div');
   const cs = isC ? ['魏', '蜀', '吳', '群'] : [...new Set(list.map(i => dict[i].tier))].sort().map(t => t + ' 階');
   const okc = n => !U.chip || (isC ? dict[n].c === U.chip : dict[n].tier + ' 階' === U.chip);
@@ -73,7 +73,7 @@ function picker(title, tip, list, dict, max, go) {
   function paint() {
     const vis = list.filter(n => okc(n) && match(n, U.q, dict));
     pk.replaceChildren(h('b', {}, `已點 ${U.sel.length}／${max}`), ...U.sel.map(n => h('button', { type: 'button', title: '按一下取消', on: { click: () => put(n) } }, dict[n].t + ' ×')),
-      btn('清除重點', () => { U.sel = []; paint(); act({ act: 'opts', opts: [] }, true); }, 's', { disabled: !U.sel.length }), btn('開始模擬', () => go(), 'go', { disabled: U.sel.length !== max }));
+      btn('清除重點', () => { U.sel = []; paint(); act({ act: 'opts', opts: [] }, true); }, 's', { disabled: !U.sel.length }), btn('開始模擬', () => go(), 'go', { disabled: U.sel.length < min }));
     chips.replaceChildren(...cs.map(c => h('button', { type: 'button', cls: 'chip' + (U.chip === c ? ' on' : ''), 'aria-pressed': U.chip === c ? 'true' : 'false', on: { click: () => { U.chip = U.chip === c ? '' : c; paint(); } } }, c)));
     const g = {}; for (const n of vis) (g[isC ? dict[n].c || '其他' : dict[n].tier + ' 階'] ||= []).push(n);
     body.replaceChildren(...Object.keys(g).sort((a, b) => isC ? '魏蜀吳群其他'.indexOf(a) - '魏蜀吳群其他'.indexOf(b) : a < b ? -1 : 1).map(k => h('div', {}, h('div', { cls: 'grp' }, k), h('div', { cls: 'grid' }, g[k].sort((a, b) => isC ? 'SABCD'.indexOf(dict[a].r) - 'SABCD'.indexOf(dict[b].r) || (dict[a].py < dict[b].py ? -1 : 1) : 0).map(n =>
@@ -82,7 +82,7 @@ function picker(title, tip, list, dict, max, go) {
   }
   inp.value = U.q; inp.addEventListener('input', () => { U.q = inp.value.trim(); paint(); });
   inp.addEventListener('keydown', e => {
-    if (e.key === 'Enter') { e.preventDefault(); if (U.q) { const n = list.find(n => okc(n) && match(n, U.q, dict) && !U.sel.includes(n)); n ? put(n) : toast('找不到'); } else if (U.sel.length === max) go(); }
+    if (e.key === 'Enter') { e.preventDefault(); if (U.q) { const n = list.find(n => okc(n) && match(n, U.q, dict) && !U.sel.includes(n)); n ? put(n) : toast('找不到'); } else if (U.sel.length >= min) go(); }
     else if (e.key === 'Backspace' && !inp.value && U.sel.length) put(U.sel[U.sel.length - 1]);
   });
   box.append(h('h2', {}, title), h('p', { cls: 'muted small' }, tip), pk, h('div', { cls: 'find' }, inp, chips), U.practice ? btn('隨機出題（練習）', async () => { const r = await get('/api/practice'); U.sel = r.opts; paint(); act({ act: 'opts', opts: U.sel }, true); }, 's') : '', body); paint(); return box;
@@ -100,10 +100,14 @@ function working(j) {
 /* ------------------------------------------------ 結果 */
 const foeUp = u => u?.length ? u.map(x => `${nm(D.foes[x[0]].name)} ${pct(x[2])}→${pct(x[3])}`).join('、') : '—';
 function resIns(r) {
-  const b = r.rows[0], mx = Math.max(.01, ...r.rows.map(x => x.gain)), box = h('section', { cls: 'box' }, h('h2', {}, `第 ${S.stage} 關前：選這個銘文`));
-  if (!b.to) box.append(h('p', { cls: 'ans' }, '這五個都沒有卡可以裝'), h('p', { cls: 'small' }, '上場的卡裝了會超過統率，沒上場的又沒有能裝的。在遊戲裡隨便選一個、放棄就好，這裡按「我選了別的」記成沒有裝。')); else box.append(h('p', { cls: 'ans' }, '選 ', h('em', {}, im(b.ins)), '，裝在 ', h('em', {}, nm(b.to)), b.old ? h('span', { cls: 'small muted' }, `（會蓋掉${im(b.old)}）`) : ''), h('p', {}, b.why), h('p', { cls: 'eff' }, `${im(b.ins)}：${D.ins[b.ins].tt}`));
-  box.append(h('div', { cls: 'scroll' }, h('table', {}, h('tr', {}, ['銘文', '裝在', '少用幾次', '幫最多的敵陣'].map(t => h('th', {}, t))), r.rows.map((x, k) => h('tr', { cls: k ? '' : 'best' }, h('td', { cls: 'nw', title: D.ins[x.ins].tt }, im(x.ins)), h('td', { cls: 'nw' }, x.to ? nm(x.to) : '不能裝', x.old ? h('small', { cls: 'muted', style: 'display:block' }, `蓋掉${im(x.old)}`) : ''), h('td', { cls: 'num' }, h('span', { cls: 'meter', style: `width:${Math.max(0, 60 * x.gain / mx)}px` }), x.gain.toFixed(2)), h('td', { cls: 'small' }, foeUp(x.up)))))),
-    foot(r), h('div', { cls: 'row end' }, b.to && btn('照這個做了', () => act({ act: 'takeins', ins: b.ins, to: b.to }), 'go big'), btn('我選了別的', () => { U.other = !U.other; U.oi = ''; U.oc = ''; render(true); }), again()));
+  const b = r.rows[0], no = r.skip, mx = Math.max(.01, ...r.rows.map(x => x.gain)), box = h('section', { cls: 'box' }, h('h2', {}, `第 ${S.stage} 關前：${no ? '這次可以不選' : '選這個銘文'}`)), free = no && r.rows.find(x => x.to && !x.old);
+  if (!b.to) box.append(h('p', { cls: 'ans' }, '這五個都沒有卡可以裝'), h('p', {}, '上場的卡裝了會超過統率，沒上場的又沒有能裝的。'));
+  else if (no) box.append(h('p', { cls: 'ans' }, '不用選'), h('p', {}, b.why + '。'), free ? h('p', { cls: 'small' }, `想選也可以：${im(free.ins)}裝在還沒有銘文的${nm(free.to)}，不會蓋掉東西。`) : '');
+  else box.append(h('p', { cls: 'ans' }, '選 ', h('em', {}, im(b.ins)), '，裝在 ', h('em', {}, nm(b.to)), b.old ? h('span', { cls: 'small muted' }, `（會蓋掉${im(b.old)}）`) : ''), h('p', {}, b.why), h('p', { cls: 'eff' }, `${im(b.ins)}：${D.ins[b.ins].tt}`));
+  if (no) box.append(h('p', { cls: 'small muted' }, '遊戲裡要放棄：隨便點一個按確定，再按左上角的返回，會問要不要放棄這個銘文。'));
+  const best = no ? free : b;
+  box.append(h('div', { cls: 'scroll' }, h('table', {}, h('tr', {}, ['銘文', '裝在', '少用幾次', '幫最多的敵陣'].map(t => h('th', {}, t))), r.rows.map((x, k) => h('tr', { cls: k || no ? '' : 'best' }, h('td', { cls: 'nw', title: D.ins[x.ins].tt }, im(x.ins)), h('td', { cls: 'nw' }, x.to ? nm(x.to) : '不能裝', x.old ? h('small', { cls: 'muted', style: 'display:block' }, `蓋掉${im(x.old)}`) : ''), h('td', { cls: 'num' }, h('span', { cls: 'meter', style: `width:${Math.max(0, 60 * x.gain / mx)}px` }), x.gain.toFixed(2)), h('td', { cls: 'small' }, foeUp(x.up)))))),
+    foot(r), h('div', { cls: 'row end' }, no && btn('這次不選', () => act({ act: 'noins' }), 'go big'), best && btn(no ? `還是裝：${im(best.ins)}給${nm(best.to)}` : '照這個做了', () => act({ act: 'takeins', ins: best.ins, to: best.to }), no ? '' : 'go big'), btn('我選了別的', () => { U.other = !U.other; U.oi = ''; U.oc = ''; render(true); }), !no && btn('這次不選', () => act({ act: 'noins' })), again()));
   if (U.other) {
     const ok = c => !(D.ban[c] || []).includes(U.oi), have = S.owned;
     box.append(h('div', { cls: 'sub' }, '你選了哪個銘文？'), h('div', { cls: 'row' }, r.opts.map(i => h('button', { type: 'button', cls: 'chip' + (U.oi === i ? ' on' : ''), on: { click: () => { U.oi = i; render(true); } } }, im(i)))));
@@ -112,6 +116,22 @@ function resIns(r) {
   }
   return box;
 }
+/* 第 51 關起：手機已經把全部銘文對現在的牌試過，只列用得到的，其他當作沒出現（使用者 2027-01-01 的想法） */
+function quick(q) {
+  const cut = .05, mx = Math.max(.01, ...q.rows.map(x => x[2])), good = q.rows.filter(x => x[2] >= cut), so = q.rows.filter(x => x[2] < cut), rest = S.cand.filter(i => !q.rows.some(x => x[0] === i));
+  const put = x => async () => { if (await act({ act: 'takeins', ins: x[0], to: x[1] })) toast(`記下來了：${im(x[0])}裝在${nm(x[1])}。按錯可以按「上一步」`); }, none = () => act({ act: 'noins' });
+  const tab = (L, c) => h('table', {}, L.map(x => h('tr', {}, h('td', { title: D.ins[x[0]].tt }, h('b', { cls: 'nw' }, im(x[0])), h('small', { cls: 'muted', style: 'display:block' }, D.ins[x[0]].tt.replace(/^\[ (.+?) \]/, '$1・').slice(0, 26).replace(/[（，、；][^（）]*$/, m => m.length > 14 ? m : ''))), h('td', { cls: 'nw' }, '裝在', h('b', {}, nm(x[1])), x[3] ? h('small', { cls: 'muted', style: 'display:block' }, `蓋掉${im(x[3])}`) : ''), h('td', { cls: 'num nw' }, h('span', { cls: 'meter', style: `width:${Math.max(3, 60 * x[2] / mx)}px` }), x[2].toFixed(2), h('small', { cls: 'muted', style: 'display:block' }, x[4] > x[2] * .6 ? '後段會用到' : '眼前就有用')), h('td', { style: 'text-align:right' }, btn('裝好了', put(x), c)))));
+  const box = h('section', { cls: 'box' }, h('h2', {}, `第 ${S.stage} 關前：銘文`), h('p', { cls: 'ans' }, good.length ? `有這 ${good.length} 個才選，沒有就不用選` : '這一關的銘文都不用選'),
+    h('p', {}, good.length ? `會出現的 ${q.total} 個銘文，手機都對你現在的牌試過了。由上往下找，第一個出現在遊戲畫面上的就選它；五個都不在裡面就按「這次不選」。` : `會出現的 ${q.total} 個銘文，手機都對你現在的牌試過了，沒有一個明顯有用。`));
+  if (q.wait.length) box.append(h('p', { cls: 'note' }, `${q.wait.map(nm).join('、')}剛換過，還在試能裝什麼（大約再幾秒，好了會自己補上來）。`));
+  if (good.length) box.append(h('div', { cls: 'scroll' }, tab(good, 'go'))); box.append(h('div', { cls: 'row end' }, btn(good.length ? '五個都不在裡面，這次不選' : '這次不選', none, 'go big')));
+  if (so.length) box.append(h('div', { cls: 'sub' }, `差一點點的 ${so.length} 個（想省事就當沒看到）`), h('div', { cls: 'scroll' }, tab(so, '')));
+  box.append(h('p', { cls: 'small muted', style: 'margin-top:10px' }, '數字越大越有用：眼前這段路平均少用幾次重置或刷新，加上後段（第 120 關後）常不常這樣配。遊戲裡要放棄：隨便點一個按確定，再按左上角的返回，會問要不要放棄這個銘文。'),
+    h('details', {}, h('summary', {}, `其他 ${rest.length} 個現在用不到，當作沒出現`), h('p', { cls: 'small' }, rest.map(im).join('、'))),
+    h('div', { cls: 'row end' }, btn('我選了別的，或想點出來重算', () => { U.full = true; render(true); }, 's')));
+  return box;
+}
+const scanning = q => h('p', { cls: 'note', id: 'scan' }, `手機正在把 ${q.total} 個銘文都試一遍，還剩 ${q.left} 個${S.bg.on && !S.bg.pause ? `（大約 ${Math.max(10, Math.round(q.left * 1.3 / 10) * 10)} 秒）` : '，但背景計算現在是停的'}。試完這裡會直接列出用得到的，不用點、也不用等。`);
 const again = () => btn('再算一次', () => act({ act: 'calc' }), 's');
 const foot = (r, own) => h('p', { cls: 'small muted', style: 'margin-top:8px' }, `算了 ${r.secs} 秒${r.early ? '（提早停）' : ''}；看第 ${r.span[0]}～${r.span[1]} 關，現有的牌平均勝率 ${pct(r.avg, 1)}。${own ? '' : '「少用幾次」是這段路平均少用掉的重置或刷新次數。'}`);
 function chooser(opts, n, done) {                             /* 自己點 n 張 */
@@ -135,16 +155,13 @@ function resOpen(r) {
 /* ------------------------------------------------ 敵陣 */
 const foeCards = l => D.foes[l].slots.map(s => s.length === 1 ? nm(s[0]) : '隨機');
 function foes() {
-  const same = {}, box = h('section', { cls: 'box' }, h('h2', {}, `第 ${S.stage} 關：對面是誰？`), h('p', { cls: 'muted small' }, '進到關卡畫面，看上面的名字點一下就開始算。同名的看紅字那幾張卡分辨。')), known = {};
+  const same = {}, box = h('section', { cls: 'box' }, h('h2', {}, `第 ${S.stage} 關：對面是誰？`), h('p', { cls: 'muted small' }, '進到關卡畫面，看上面的名字點一下就開始算。同名的看紅字那幾張卡分辨。', S.foes.some(l => D.foes[l].slots.some(s => s.length > 1)) ? '寫「隨機」的格子，遊戲裡是「？」，看不到是誰，助手會把可能的都算進去。' : '')), known = {};
   for (const s of S.route?.sections || []) for (const r of s.rows) known[r.lid] ??= r.at[0][1];
   for (const l of S.foes) (same[D.foes[l].name] ||= []).push(l);
   const q = h('input', { type: 'search', id: 'fq', placeholder: '打名字或拼音開頭', autocomplete: 'off', style: 'width:100%;max-width:320px' }), g = h('div', { cls: 'foes', style: 'margin-top:10px' });
-  const pick = l => { if (S.stage <= 120 && D.foes[l].slots.some(s => s.length > 1)) {      /* 第 120 關後遊戲把隨機格顯示成「？」，問了也看不到 */ U.slots = { lid: l, v: D.foes[l].slots.map(() => 0) }; render(true); } else act({ act: 'foe', lid: l }); };
+  const pick = l => act({ act: 'foe', lid: l });
   const paint = () => g.replaceChildren(...S.foes.filter(l => { const n = D.foes[l].name, v = q.value.trim(); return !v || nm(n).includes(v) || (D.cards[n] && match(n, v, D.cards)); }).sort((a, b) => D.cards[D.foes[a].name]?.py < D.cards[D.foes[b].name]?.py ? -1 : 1).map(l => { const n = D.foes[l].name, tw = same[n].filter(x => x !== l), own = foeCards(l); return h('button', { type: 'button', cls: 'foe', on: { click: () => pick(l) } }, known[l] != null && h('span', { cls: 'p' }, `現有的牌約 ${pct(known[l])}`), h('b', {}, nm(n)), h('small', {}, own.map((c, i) => [i ? '、' : '', tw.length && c !== '隨機' && !tw.every(x => foeCards(x).includes(c)) ? h('mark', {}, c) : c]))); }));
   q.addEventListener('input', paint); q.addEventListener('keydown', e => { if (e.key === 'Enter') g.querySelector('button')?.click(); }); paint();
-  if (U.slots && S.foes.includes(U.slots.lid)) {
-    const l = U.slots.lid; box.append(h('div', { cls: 'note' }, h('b', {}, `${nm(D.foes[l].name)}有 ${D.foes[l].slots.filter(s => s.length > 1).length} 格是隨機的。`), '看得到是誰就選，會算得更準；不選也可以算。', h('div', { cls: 'row', style: 'margin-top:8px' }, D.foes[l].slots.map((s, i) => s.length > 1 && h('label', {}, `第 ${i + 1} 格 `, h('select', { id: 'slot' + i, on: { change: e => U.slots.v[i] = +e.target.value } }, h('option', { value: 0 }, '不知道'), s.map((c, k) => h('option', { value: D.foes[l].ids[i][k] }, nm(c)))))), btn('開始算', () => { const v = U.slots.v; U.slots = null; act({ act: 'foe', lid: l, slots: v }); }, 'go'))));
-  }
   box.append(h('div', { cls: 'row', style: 'margin-top:10px' }, q, U.practice && btn('隨機出題（練習）', async () => pick((await get('/api/practice')).lid), 's')), g); return box;
 }
 
@@ -217,7 +234,7 @@ function plan() {
 function side() {
   const used = new Set((S.team?.team || S.last?.team || []).map(x => x[0])), L = [...S.owned].sort((a, b) => used.has(b[0]) - used.has(a[0]) || (D.late[b[0]] || 0) - (D.late[a[0]] || 0)), K = { open: '開局', card: '選卡', ins: '銘文', fight: '打', reset: '重置', refresh: '刷新', skip: '略過' };
   $('#side').replaceChildren(plan(), S.owned.length ? h('section', { cls: 'box' }, h('h2', {}, `持牌 ${S.owned.length} 張`), h('p', { cls: 'small muted' }, '綠底是上場的。'), h('div', { cls: 'own' }, L.map(([c, i]) => h('span', { cls: used.has(c) ? 'use' : '', title: i ? D.ins[i]?.tt : '' }, nm(c), i ? h('i', {}, '［' + im(i) + '］') : '')))) : '',
-    S.log.length ? h('section', { cls: 'box' }, h('h2', {}, `紀錄（贏了 ${S.wins} 關）`), h('ul', { cls: 'lst' }, [...S.log].reverse().map(e => h('li', {}, `${e.stage ? '第 ' + e.stage + ' 關 ' : ''}${K[e.kind]}：`, e.kind === 'fight' ? `${nm(D.foes[e.lid].name)} ${pct(e.p)} ${e.win ? '贏' : '輸'}` : e.cards ? e.cards.map(nm).join('、') : e.kind === 'ins' ? `${im(e.ins)}${e.to ? ' 給 ' + nm(e.to) : '（沒裝）'}` : e.lid ? nm(D.foes[e.lid].name) : '')))) : '');
+    S.log.length ? h('section', { cls: 'box' }, h('h2', {}, `紀錄（贏了 ${S.wins} 關）`), h('ul', { cls: 'lst' }, [...S.log].reverse().map(e => h('li', {}, `${e.stage ? '第 ' + e.stage + ' 關 ' : ''}${K[e.kind]}：`, e.kind === 'fight' ? `${nm(D.foes[e.lid].name)} ${pct(e.p)} ${e.win ? '贏' : '輸'}` : e.cards ? e.cards.map(nm).join('、') : e.kind === 'ins' ? e.ins ? `${im(e.ins)}${e.to ? ' 給 ' + nm(e.to) : '（沒裝）'}` : '不選' : e.lid ? nm(D.foes[e.lid].name) : '')))) : '');
 }
 
 /* ------------------------------------------------ 改持牌 */
@@ -246,17 +263,21 @@ function main() {
     if (S.phase === 'foe') k.push(foes());
     if (S.phase === 'open20') k.push(picker(r ? '重點 20 張' : '點出遊戲給的 20 張卡', '遊戲畫面上看到哪 20 張就點哪 20 張，順序沒關係。', S.cand, D.cards, 20, go));
     if (S.phase === 'card') k.push(picker(`第 ${S.stage} 關前選卡：點出 ${nc} 張候選`, `畫面上的 ${nc} 張都點完再開始。已經有的卡不會出現在這裡。`, S.cand, D.cards, nc, go));
-    if (S.phase === 'ins') k.push(picker(`第 ${S.stage} 關前選銘文：點出 5 個候選`, '畫面上的 5 個銘文都點完再開始。', S.cand, D.ins, 5, go));
-    if (['card', 'ins'].includes(S.phase) && !r) k.push(h('p', { cls: 'small muted' }, '這一步已經在遊戲裡選完、不想補登？', btn('略過這一步', () => act({ act: 'skip' }), 's')));
+    if (S.phase === 'ins') {
+      const q = S.scan; if (q?.left && !r) k.push(scanning(q)); if (q && !q.left && U.full && !r) k.push(h('div', { cls: 'row' }, btn('回到用得到的銘文清單', () => { U.full = false; U.sel = []; render(true); }, 's')));
+      if (q && !q.left && !U.full && !r) k.push(quick(q)); else k.push(picker(`第 ${S.stage} 關前選銘文：點出 5 個候選`, q ? '確定沒用的可以不點，點 1 個以上就能開始。' : '畫面上的 5 個銘文都點完再開始。', S.cand, D.ins, 5, go, q ? 1 : 5));
+    }
+    if (['card', 'ins'].includes(S.phase) && !r && !(S.phase === 'ins' && S.scan && !S.scan.left && !U.full)) k.push(h('p', { cls: 'small muted' }, S.phase === 'ins' ? '看了就知道用不到、不想選，或是已經在遊戲裡選完、不想補登？' : '這一步已經在遊戲裡選完、不想補登？', btn('略過這一步', () => act({ act: 'skip' }), 's')));
   }
   const y = scrollY; m.replaceChildren(...k.filter(Boolean)); scrollTo(0, y); if (!j && $('#q') && !S.rec && matchMedia('(pointer:fine)').matches) $('#q').focus({ preventScroll: true });
 }
 function render(force) {
-  if (!D || !S) return; const key = S.phase + S.stage; if (U.key !== key) { Object.assign(U, { key, sel: [...S.opts], q: '', chip: '', other: false, pick: [], slots: null }); if (sigMain) scrollTo(0, 0); }
+  if (!D || !S) return; const key = S.phase + S.stage; if (U.key !== key) { Object.assign(U, { key, sel: [...S.opts], q: '', chip: '', other: false, pick: [], full: false }); if (sigMain) scrollTo(0, 0); }
   if (!force && U.sel.length === 0 && S.opts.length) U.sel = [...S.opts];
-  const j = S.job, a = JSON.stringify([S.phase, S.stage, S.rec && [S.rec.secs, S.rec.opts], S.team, S.left, S.owned.length, j?.state === 'run' ? [j.title] : j?.state, U.practice, S.cand.length, S.adv, S.warn]), b = JSON.stringify([S.route, S.owned, S.log, S.bg.on, S.bg.pause, S.bg.doing, S.team?.team]), c = JSON.stringify([S.stage, S.left, S.phone, S.undo, !!j, U.practice, S.phase]);
+  if (S.scan?.left && U.sel.length) U.full = true;      /* 還沒試完就已經開始點了：照點的算，不要中途換畫面 */
+  const j = S.job, a = JSON.stringify([S.phase, S.stage, S.rec && [S.rec.secs, S.rec.opts], S.team, S.left, S.owned.length, j?.state === 'run' ? [j.title] : j?.state, U.practice, S.cand.length, S.adv, S.warn, S.scan && [!S.scan.left, S.scan.rows, S.scan.wait, U.full]]), b = JSON.stringify([S.route, S.owned, S.log, S.bg.on, S.bg.pause, S.bg.doing, S.team?.team]), c = JSON.stringify([S.stage, S.left, S.phone, S.undo, !!j, U.practice, S.phase]);
   if (force || c !== sigTop) { sigTop = c; top_(); }
-  if (force || a !== sigMain) { sigMain = a; main(); } else if (j?.state === 'run') $('#job')?.replaceWith(working(j));
+  if (force || a !== sigMain) { sigMain = a; main(); } else if (j?.state === 'run') $('#job')?.replaceWith(working(j)); else if (S.scan?.left) $('#scan')?.replaceWith(scanning(S.scan));
   if (b !== sigSide) { sigSide = b; const o = [...document.querySelectorAll('#side details[open]')].length; side(); }
 }
 (async () => { for (;;) try { D = await get('/api/boot'); break; } catch (e) { $('#main').textContent = '等程式啟動…'; await new Promise(r => setTimeout(r, 1500)); } poll(); })();

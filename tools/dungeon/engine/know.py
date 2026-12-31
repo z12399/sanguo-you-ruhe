@@ -87,22 +87,22 @@ class Know:
     F = R.WORK / 'know.json'
 
     def __init__(s):
-        s.T = collections.defaultdict(dict); s.eff = collections.defaultdict(float); s.via = {}; s.lock = threading.RLock(); s.dirty = False; s.wish = {}; s.k = random.randrange(1000); s.load()
+        s.T = collections.defaultdict(dict); s.eff = collections.defaultdict(float); s.via = {}; s.lock = threading.RLock(); s.dirty = False; s.wish = {}; s.scan = None; s.k = random.randrange(1000); s.load()      # scan＝背景把全部銘文對現在的牌試過的結果（bg.Bg.scan）
 
     # ---- 存取 ----
     def load(s):
         try: d = json.loads(s.F.read_text(encoding='utf-8'))
         except Exception: return
         for k, v in d['T'].items(): s.T[tuple(map(int, k.split(',')))] = {(tuple((c, i) for c, i in t), sid): [*r[:3], {tuple(x) for x in r[3]} if len(r) > 3 else set()] for t, sid, *r in v}
-        s.eff.update({tuple(map(int, k.split(','))): v for k, v in d.get('eff', {}).items()}); s.wish = d.get('wish', {})
+        s.eff.update({tuple(map(int, k.split(','))): v for k, v in d.get('eff', {}).items()}); s.wish = d.get('wish', {}); s.scan = d.get('scan')
 
     def save(s, force=False):
         if not (s.dirty or force): return
-        with s.lock: d = dict(T={'%d,%d' % q: [[[list(x) for x in t], sid, *v[:3], sorted(v[3])] for (t, sid), v in D.items() if q[0] not in R.VIRT] for q, D in s.T.items() if D and q[0] not in R.VIRT}, eff={'%d,%d' % q: round(v, 1) for q, v in s.eff.items() if q[0] not in R.VIRT}, wish=s.wish); s.dirty = False
+        with s.lock: d = dict(T={'%d,%d' % q: [[[list(x) for x in t], sid, *v[:3], sorted(v[3])] for (t, sid), v in D.items() if q[0] not in R.VIRT] for q, D in s.T.items() if D and q[0] not in R.VIRT}, eff={'%d,%d' % q: round(v, 1) for q, v in s.eff.items() if q[0] not in R.VIRT}, wish=s.wish, scan=s.scan); s.dirty = False
         if not job.store(s.F, d): s.dirty = True
 
     def reset(s):
-        with s.lock: s.T.clear(); s.eff.clear(); s.wish = {}; s.dirty = True
+        with s.lock: s.T.clear(); s.eff.clear(); s.wish = {}; s.scan = None; s.dirty = True
         s.save(True)
 
     # ---- 打 ----
