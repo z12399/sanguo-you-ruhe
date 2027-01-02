@@ -203,9 +203,20 @@ def worth():
     return worth.d
 
 
+_tiles = P.tiles
+
+
+def tiles(im, names):
+    """卡池快拿完時，候選會少於 5 張：第 386 關前 106 張只剩 4 張沒拿，視窗就只有 4 張。空白的格子不要。"""
+    return [t for t in _tiles(im, names) if np.asarray(im.crop((t[2] - 60, t[3] - 60, t[2] + 60, t[3] + 60)).convert('L')).std() > 12]
+
+
+P.tiles = tiles
+
+
 def do_card(im, st, z):
     d = book(st); s, ts, im = P.read_offer(d); f = [t[0] for t in ts]
-    if s != st['stage'] or len(ts) != st['need'][0]: A.bail(im, '選卡的關數或張數不符：第 %s 關、%d 張' % (s, len(ts)))
+    if s != st['stage'] or len(ts) != min(st['need'][0], len(st['cand'])): A.bail(im, '選卡的關數或張數不符：第 %s 關、%d 張' % (s, len(ts)))
     bad = [c for c in f if c not in st['cand']]
     if bad: A.bail(im, '選卡讀到不該出現的卡：%s' % '、'.join(bad))
     call('opts', opts=f); w = [c for c in f if c in MUST][:1]; why = '後段核心，直接拿'
@@ -267,7 +278,7 @@ def home():
 def rewards(s):
     """50 的倍數關打贏以後，獎勵視窗一個一個跳（水晶、元寶、突破丹、寶箱開出的魂）：每個都留圖、點空白處關掉，直到回地圖。"""
     t = time.time(); last = None; n = calm = 0
-    while time.time() - t < 45 and calm < 3:
+    while time.time() - t < 45 and calm < (30 if n == 0 else 5):      # 第 350 關實測：回到地圖後過一兩秒才跳，一張都還沒看到時最多等 15 秒
         im = ui.shot()
         if ui.state(im) in ('map', 'ins'): calm += 1; time.sleep(.5); continue
         calm = 0; f = lambda q: np.asarray(q.crop((60, 560, 1020, 1180)).convert('L').resize((96, 62))).astype(float); v = f(im)
