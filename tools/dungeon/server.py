@@ -100,7 +100,7 @@ def after_win():
 def compute(more=0):
     """依目前畫面開始一個計算。"""
     o, s, ph = own(), S['stage'], S['phase']; opts = list(S['opts']); n, k = need()
-    if ph == 'card' and n <= k: raise ValueError('卡池只剩這幾張，不用算，直接拿就好' if n else '卡池的卡都拿完了，按「略過這一步」')
+    if ph == 'card' and n <= k: raise ValueError('卡池只剩這幾張，不用算，直接拿就好' if n else '卡池的卡都拿完了，遊戲這裡會卡住')
     if ph in ('open20', 'card', 'ins') and len(opts) != n and not (ph == 'ins' and s >= SCAN_FROM and opts): raise ValueError('要點滿 %d 個，現在 %d 個' % (n, len(opts)))      # 第 51 關起，知道沒用的銘文可以不點
     if ph == 'open20': j = job.Job('open8', '開局 20 選 8', open8.STEPS); fn = lambda j: open8.solve(j, K, opts)
     elif ph == 'ins': dep = [c for c, _ in (S['last'] or {}).get('team', []) if c in o]; j = job.Job('ins', '第 %d 關前：銘文 %d 選 1' % (s, len(opts)), picks.INS_STEPS); fn = lambda j: picks.pick_ins(j, K, o, opts, s, dep)

@@ -209,6 +209,12 @@ function chart(R) {
   v.addEventListener('pointermove', e => { const q = v.getBoundingClientRect(); show(Math.round(((e.clientX - q.left) / q.width * W - L) / (W - L - 10) * (C.length - 1))); }); v.addEventListener('pointerleave', () => { cur.setAttribute('opacity', 0); tip.hidden = true; }); v.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); }); v.addEventListener('blur', () => tip.hidden = true);
   box.append(h('div', { cls: 'row small', style: 'gap:4px 14px' }, h('span', {}, h('i', { cls: 'key', style: 'background:var(--s1)' }), '平均勝率'), h('span', {}, h('i', { cls: 'key', style: 'background:var(--s2)' }), '最難那組敵陣')), v, tip); return box;
 }
+/* 第 101 關起每次選卡都從後段名單（pool 有 4 的那 106 張）拿，拿完遊戲就沒有牌可選、會卡住（使用者 2027-01-02 在第 406 關前遇到）。
+   回傳 [名單還剩幾張, 最多打到第幾關]；第 101 關前還不知道會拿到什麼，第二個數字是「最少能打到」 */
+function poolEnd() {
+  const has = new Set(S.owned.map(o => o[0])), all = Object.keys(D.cards).filter(c => D.cards[c].pool?.includes(4)), left = all.filter(c => !has.has(c)).length, s = S.phase === 'card' ? S.stage : S.nextcard;
+  return [left, s > 100 ? s + 5 * left - 1 : 400 + 5 * (has.size - all.length + left)];
+}
 function plan() {
   const R = S.route, box = h('section', { cls: 'box' }, h('h2', {}, '後續規劃'));
   if (!R) return box.append(h('p', { cls: 'small muted' }, '選完開局 8 張以後，這裡會列出後面每一段會遇到誰、現在打不打得過、還缺什麼。')), box;
@@ -224,6 +230,7 @@ function plan() {
     if (q.known && q.rows[0].p < .97) box.append(h('ul', { cls: 'lst' }, q.rows.filter(r => r.p < .97).slice(0, q === A ? 5 : q === N ? 4 : 3).map(li2)));
   }
   box.append(h('h3', { cls: 'sub' }, '用現在的牌，往後每一關的勝率'), h('p', { cls: 'small muted' }, '只算手上現有的牌。之後還會再拿卡和銘文，實際會比這條線好；看哪一段先掉下來，就知道該先補什麼。'), chart(R));
+  const [pl, pe] = poolEnd(); box.append(h('p', { cls: 'small muted' }, '卡池拿完以後，遊戲的選卡畫面沒有牌可以選，會卡住。', S.stage > 100 ? [`現在還剩 ${pl} 張，最多打到 `, h('b', {}, `第 ${pe} 關`), '。'] : ['照手上的牌，最少能打到 ', h('b', {}, `第 ${pe} 關`), '；第 100 關前每多拿一張後段不會再出現的卡，就多 5 關。']));
   const w = S.want || {}, row = (t, v, small) => h('li', { cls: 'row', style: 'justify-content:space-between;flex-wrap:nowrap' }, h('span', {}, t, h('small', { cls: 'muted' }, small)), h('b', { cls: 'num' }, v.toFixed(2)));      /* 和左邊選卡、選銘文同一套算法 */
   if (w.cards?.length) box.append(h('h3', { cls: 'sub' }, '選卡時最想要的'), h('p', { cls: 'small muted' }, '數字是大約能少用幾次重置或刷新。'), h('ul', { cls: 'lst' }, w.cards.map(([c, v, a, z]) => row(h('b', {}, nm(c)), v, a >= .005 ? `　眼前 ${a.toFixed(2)}、後段 ${z.toFixed(2)}` : '　後段才用到'))));
   if (w.ins?.length && S.phase !== 'ins') box.append(h('h3', { cls: 'sub' }, '下次選銘文最想要的'), h('ul', { cls: 'lst' }, w.ins.map(([i, c, g, old, , up]) => row([h('b', {}, im(i)), ' 給 ', h('b', {}, nm(c))], g, old ? (up ? `　${im(old)}升級` : `　蓋掉${im(old)}`) : ''))));
@@ -262,13 +269,13 @@ function main(up) {
     else if (r && S.phase === 'open20') k.push(resOpen(r)); else if (r && S.phase === 'ins') k.push(resIns(r)); else if (r && S.phase === 'card') k.push(resCards(r));
     if (S.phase === 'foe') k.push(foes());
     if (S.phase === 'open20') k.push(picker(r ? '重點 20 張' : '點出遊戲給的 20 張卡', '遊戲畫面上看到哪 20 張就點哪 20 張，順序沒關係。', S.cand, D.cards, 20, go));
-    if (S.phase === 'card' && nc <= S.need[1]) k.push(h('section', { cls: 'box' }, h('h2', {}, `第 ${S.stage} 關前選卡`), h('p', { cls: 'ans' }, nc ? ['拿 ', S.cand.map((c, i) => [i ? '、' : '', h('em', {}, nm(c))])] : '卡池的卡都拿完了'), h('p', {}, nc ? '這一段卡池只剩這幾張，不用比。' : '沒有卡可以選，直接看對手。'), h('div', { cls: 'row end' }, nc ? btn('拿了', () => act({ act: 'takecards', cards: S.cand }), 'go big') : btn('看對手', () => act({ act: 'skip' }), 'go big'))));
+    if (S.phase === 'card' && nc <= S.need[1]) k.push(h('section', { cls: 'box' }, h('h2', {}, `第 ${S.stage} 關前選卡`), h('p', { cls: 'ans' }, nc ? ['拿 ', S.cand.map((c, i) => [i ? '、' : '', h('em', {}, nm(c))])] : '卡池的卡都拿完了'), h('p', {}, nc ? '這一段卡池只剩這幾張，不用比。' : `遊戲這裡沒有牌可以選，會卡住，這一輪就到第 ${S.stage - 1} 關。`), h('div', { cls: 'row end' }, nc ? btn('拿了', () => act({ act: 'takecards', cards: S.cand }), 'go big') : btn('遊戲還能往下走，看對手', () => act({ act: 'skip' }), 's'))));
     else if (S.phase === 'card') k.push(picker(`第 ${S.stage} 關前選卡：點出 ${nc} 張候選`, `畫面上的 ${nc} 張都點完再開始。已經有的卡不會出現在這裡。${nc < 5 ? '卡池只剩這麼多，遊戲也只會給這幾張。' : ''}`, S.cand, D.cards, nc, go));
     if (S.phase === 'ins') {
       const q = S.scan; if (q?.left && !r) k.push(scanning(q)); if (q && !q.left && U.full && !r) k.push(h('div', { cls: 'row' }, btn('回到用得到的銘文清單', () => { U.full = false; U.sel = []; render(true); }, 's')));
       if (q && !q.left && !U.full && !r) k.push(quick(q)); else k.push(picker(`第 ${S.stage} 關前選銘文：點出 5 個候選`, q ? '確定沒用的可以不點，點 1 個以上就能開始。' : '畫面上的 5 個銘文都點完再開始。', S.cand, D.ins, 5, go, q ? 1 : 5));
     }
-    if (['card', 'ins'].includes(S.phase) && !r && !(S.phase === 'ins' && S.scan && !S.scan.left && !U.full)) k.push(h('p', { cls: 'small muted' }, S.phase === 'ins' ? '看了就知道用不到、不想選，或是已經在遊戲裡選完、不想補登？' : '這一步已經在遊戲裡選完、不想補登？', btn('略過這一步', () => act({ act: 'skip' }), 's')));
+    if (['card', 'ins'].includes(S.phase) && !r && !(S.phase === 'card' && !nc) && !(S.phase === 'ins' && S.scan && !S.scan.left && !U.full)) k.push(h('p', { cls: 'small muted' }, S.phase === 'ins' ? '看了就知道用不到、不想選，或是已經在遊戲裡選完、不想補登？' : '這一步已經在遊戲裡選完、不想補登？', btn('略過這一步', () => act({ act: 'skip' }), 's')));
   }
   const y = up ? 0 : scrollY; m.replaceChildren(...k.filter(Boolean)); scrollTo(0, y); if (!j && $('#q') && !S.rec && matchMedia('(pointer:fine)').matches) $('#q').focus({ preventScroll: true });
 }
