@@ -132,11 +132,22 @@ def who(img, box, names, slack=9):
 
 def locate(img, name, y0=530, y1=1530, cols=4):
     """和 ui.locate 同算法：在選卡清單找某張卡，回傳 (分數, 中心x, 中心y)。"""
-    best = (-1, 0, 0); v = bank(name)
+    best = (-1, 0, 0); V = np.stack([bank(k) for k in (name, name + '@') if k in ui._art], 1)      # 「卡名@」＝另一張參考圖
     for c in range(cols):
-        x = ui.GX + ui.GDX * c + ui.AR[0]; Z, sh = windows(np.asarray(img.crop((x - 6, y0, x + 105 + 6, y1)).convert('RGB').resize((39, (y1 - y0) // 3), Image.BOX)).astype(np.float32)); r = Z @ v; i = int(r.argmax())
+        x = ui.GX + ui.GDX * c + ui.AR[0]; Z, sh = windows(np.asarray(img.crop((x - 6, y0, x + 105 + 6, y1)).convert('RGB').resize((39, (y1 - y0) // 3), Image.BOX)).astype(np.float32)); r = (Z @ V).max(1); i = int(r.argmax())
         if r[i] > best[0]: best = (float(r[i]), ui.GX + ui.GDX * c + 94, y0 + i // sh[1] * 3 - ui.AR[1] + 142)
     return best
+
+
+_learn = ui.learn
+
+
+def learn(name, img, box):
+    """選到卡時存參考圖；已經有的不要蓋掉。2027-01-02 第 306 關前：魔*孟獲的大圖比清單小圖暗很多，蓋掉以後清單裡就找不到他。"""
+    if name not in ui._art: _learn(name, img, box)
+
+
+ui.learn = learn
 
 
 # ---------------------------------------------------------------- 畫面一出來就往下做

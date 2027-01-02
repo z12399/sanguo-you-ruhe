@@ -82,6 +82,15 @@ def wait(stage, k=1, p=.03):
     return 1 - got / max(f[stage], 1e-9)
 
 
+def gains(own):
+    """whatif.py 在手機上實際打過的：現在就換上去，第 301～400 關一共少用幾次（計畫的隊也一起比）。{(銘文, 卡): 次數}；那張卡的銘文後來換過的不算。"""
+    G = collections.defaultdict(list)
+    for r in ((read(PW / 'whatif.json') or {}) if (PW / 'whatif.json').exists() else {}).values():
+        for k, (v, i) in r.items():
+            if own.get(k.split('|')[1]) == i: G[tuple(k.split('|'))].append(v)
+    return {k: 100 * sum(v) / len(v) for k, v in G.items()}
+
+
 def blocked(own, stage, team):
     room = R.cap(max(1, stage - 1)) - sum(cost(c, own[c]) for c in team if c in own); return lambda i, c: own[c] == i or R.IID[i] in B.C[R.CID[c]] or c in team and cost(c, i) - cost(c, own[c]) > room
 
@@ -90,10 +99,14 @@ def choose(own, stage, opts, rows, team=()):
     """rows＝助手表上有的 [[銘文, 卡, 少用幾次, 原本的, 其中後段]]；team＝上一場出戰的卡。回傳 (銘文, 卡, 說明)，不選＝(None, None, 說明)；計畫還沒好回 None。"""
     P = plan(own)
     if P is None: return None
-    need, keep, _ = P; no = blocked(own, stage, team); S = {}; left = collections.Counter(i for i, _ in need); cut = lambda d: d if d < 0 else .7 * d; A = {k: v for k, v in need.items() if k[0] in opts and not no(*k)}
+    need, keep, _ = P; G = gains(own); no = blocked(own, stage, team); S = {}; left = collections.Counter(i for i, _ in need); cut = lambda d: d if d < 0 else .7 * d; A = {k: v for k, v in need.items() if k[0] in opts and not no(*k)}
     # 要蓋掉舊銘文的才需要試打近處會虧多少（十幾秒）；現在拿只省不到 0.08 次的不值得試，看助手的表就好；本來就空著的直接算 0
-    A = {k: v for k, v in A.items() if not own[k[1]] or PD * v * wait(stage, left[k[0]]) >= .08}; T = sorted((k for k in A if own[k[1]]), key=lambda k: -A[k])[:8]; D = {**{k: 0. for k in A if not own[k[1]]}, **(near(own, stage, T, H=max(60, 301 - stage)) if T else {})}
-    for k, d in D.items(): m = wait(stage, left[k[0]]); S[k] = (PD * A[k] * m - cut(d) + MIN - PMIN, '計畫 %.2f×%.2f、近處 %+.2f' % (A[k], m, -d))
+    A = {k: v for k, v in A.items() if not own[k[1]] or max(PD * v, .5 * (PD * v + G.get(k, 0))) * wait(stage, left[k[0]]) >= .08}; T = sorted((k for k in A if own[k[1]]), key=lambda k: -A[k])[:8]; D = {**{k: 0. for k in A if not own[k[1]]}, **(near(own, stage, [k for k in T if k not in G], H=max(60, 301 - stage)) if any(k not in G for k in T) else {}), **{k: 0. for k in T if k in G}, **(near(own, stage, [k for k in T if k in G], H=301 - stage) if stage < 301 and any(k in G for k in T) else {})}
+    for k, d in D.items():
+        m = wait(stage, left[k[0]]); g = G.get(k)
+        if g is None: v = PD * A[k] * m                                      # 沒實際打過：照計畫的值
+        else: v = .5 * m * PD * A[k] + .5 * g * (m if g > 0 else 1)            # 打過：計畫湊齊後的值和現在就換的值各半；現在換會虧的，虧的部分不打折（不拿就不會虧）
+        S[k] = (v - cut(d) + MIN - PMIN, '計畫 %.2f×%.2f%s、近處 %+.2f' % (A[k], m, '' if g is None else '、現在就換 %+.2f' % g, -d))
     for i, c, g, _, late in rows:
         k = (i, c)
         if i in opts and k not in S and not no(i, c): v = g - late - PD * keep.get(c, 0) * max(.5, wait(stage)) - OVER * bool(own[c]); S[k] = (v, '助手近處 %.2f、計畫別蓋掉 %.2f' % (g - late, keep.get(c, 0)))

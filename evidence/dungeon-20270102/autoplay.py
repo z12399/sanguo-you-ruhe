@@ -210,8 +210,9 @@ def do_card(im, st, z):
     if bad: A.bail(im, '選卡讀到不該出現的卡：%s' % '、'.join(bad))
     call('opts', opts=f); w = [c for c in f if c in MUST][:1]; why = '後段核心，直接拿'
     q = pick.plan(dict(map(tuple, st['owned']))); need = q[2] if q else {}; top = max(need.get(c, 0) for c in f)
-    if not w and q and (top >= 1 or s <= 296):              # 計畫很想要的，或第 300 關前（眼前幾乎都打得贏，選哪張差不到 0.1 次）：不用請助手試打，省 40～80 秒
-        w = [max(f, key=lambda c: (need.get(c, 0), worth().get(c, 0)))]; why = '計畫值 %.2f 次、價值表 %.2f' % (need.get(w[0], 0), worth().get(w[0], 0))
+    if not w and q:                                         # 照表選，不請助手試打（一次要 40～80 秒）：計畫值（湊齊後少了它會多用幾次）和 cardgain.py 算的（現在放進好隊能少用幾次）
+        g = (pick.read(pick.PW / 'cardgain.json') or {}) if (pick.PW / 'cardgain.json').exists() else {}; v = lambda c: max(g.get(c, 0), .5 * (pick.PD * need.get(c, 0) + g.get(c, 0))) + .1 * worth().get(c, 0)
+        if top >= 1 or s <= 296 or g: w = [max(f, key=v)]; why = '計畫值 %.2f 次、現在放進好隊 %.2f 次、價值表 %.2f；其他 %s' % (need.get(w[0], 0), g.get(w[0], 0), worth().get(w[0], 0), ' '.join('%s%.2f' % (c, v(c)) for c in f if c != w[0]))
     if not w:                                               # 近處看助手；後段看助手的價值表和計畫裡「少了這張會多用幾次」，取大的
         r = calc('選卡')['rec']['rows']; v = lambda x: x['near'] + max(x['late'], pick.PD * sum(need.get(c, 0) for c in x['cards'])); r.sort(key=lambda x: -v(x)); w = r[0]['cards']
         why = '；'.join('%s %.2f（近 %.2f、後 %.2f、計畫 %.2f）' % ('、'.join(x['cards']), v(x), x['near'], x['late'], sum(need.get(c, 0) for c in x['cards'])) for x in r[:3])
