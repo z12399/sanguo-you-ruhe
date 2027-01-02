@@ -184,7 +184,7 @@ def give_up():
 
 
 def do_ins(im, st, z):
-    s = st['stage']; opts = read_ins(im, s); i, c, why = choose_ins(st, opts); own = dict(map(tuple, st['owned']))
+    s = st['stage']; opts = read_ins(im, s); own = dict(map(tuple, st['owned'])); i, c, why = (None, None, '隊庫已經夠強，直接不選') if (W / 'fast').exists() else choose_ins(st, opts)      # fast 檔：後面各關平均都有 99% 以上時放，省下挑和裝的時間
     if i is None:
         say('第%d關前銘文' % s, '、'.join(opts), '→ 不選：', why); give_up(); call('opts', opts=opts); tell(z, s, 'noins'); return
     z['stale'] = 1; say('第%d關前銘文' % s, '、'.join(opts), '→ 選', i, '給', c, '（原%s）' % (own[c] or '無'), why)

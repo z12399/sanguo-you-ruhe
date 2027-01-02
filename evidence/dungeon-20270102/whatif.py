@@ -1,7 +1,7 @@
 """現在這副牌如果把某張卡的銘文換成後段計畫要的那一種，第 301 關以後平均一關會少用（正）或多用（負）幾次重置、刷新。
 為什麼要算：pick.py 的「近處」只拿現有的好隊換上新銘文去打，看不到「有了這個銘文才湊得出來的計畫隊」，會一直偏向不換；這裡把計畫的隊也放進來一起比。
 做法：每組敵陣的候選隊＝助手隊庫的好隊＋後段計畫的隊＋hard.py 找到的隊，只留卡都有的；先用現在的銘文打一輪，再一樣一樣換上計畫要的銘文，重打有那張卡的隊（場數分三輪加，亂數相同）。
-用法：python whatif.py [評估關數…，預設 320 355]　｜　python whatif.py loop（持牌變了就重算）。結果寫到 plan/whatif.json：{"320": {"銘文|卡": [一關少用幾次, 算的時候原本的銘文]}}"""
+用法：python whatif.py [評估關數…，預設 320 355]　｜　python whatif.py loop（持牌變了就重算）　｜　python whatif.py drop 370（反過來：第 200 關後拿的東西少了哪一樣差最多）。結果寫到 plan/whatif.json：{"320": {"銘文|卡": [一關少用幾次, 算的時候原本的銘文]}}"""
 import collections, json, sys, time
 from pathlib import Path
 
@@ -83,8 +83,32 @@ def once(P):
     return own
 
 
+def drop(A, since=200):
+    """反過來算：第 since 關後拿到的卡拿掉、裝上的銘文換回原本的，第 301 關以後平均一關會多用幾次。只用找過的隊、沒有重新找，所以數字偏大，看大小順序就好。"""
+    own = dict(map(tuple, pick.read(late.W / 'run.json')['owned'])); L = pick.read(late.W.parent.parent / 'dungeon' / 'page.json')['log']; ids = R.level_ids(A); T = teams(own); new = [x['cards'][0] for x in L if x['kind'] == 'card' and x['stage'] > since]
+    ins = {}; [ins.setdefault(x['to'], x['old']) for x in L if x['kind'] == 'ins' and x['ins'] and x['stage'] > since]; ins = {c: o or '' for c, o in ins.items() if c in own and own[c] and (o or '') != own[c]}; C = list(dict.fromkeys(new + list(ins)))
+    b = {l: v[0] for l, v in race({l: [(t, s, own, l) for t, s in T[l]] for l in ids}, own, A).items()}; print('第 %d 關：現在平均 %.1f%%' % (A, 100 * sum(v[0] for v in b.values()) / len(ids)), flush=True)
+    no = race({(l, c): [(t, s, own, l) for t, s in T[l] if c not in t][:30] for l in b for c in C if c in b[l][1]}, own, A); rest = lambda l, c: (no[(l, c)][0][0] if (l, c) in no else 0.) if c in b[l][1] else b[l][0]
+    z = race({(l, c): [(t, s, {**own, c: o}, l) for t, s in T[l] if c in t] for c, o in ins.items() for l in b if rest(l, c) < .99}, own, A); out = []
+    for kind, c in [('卡', c) for c in new] + [('銘文', c) for c in ins]:
+        d = {l: use(max(rest(l, c), z[(l, c)][0][0] if kind == '銘文' and (l, c) in z else 0.)) - use(b[l][0]) for l in b}; o = sorted(d, key=lambda l: -d[l])[:4]
+        out.append((sum(d.values()) / len(ids), c if kind == '卡' else '%s[%s]（換回 %s）' % (c, own[c], ins[c] or '無'), ' '.join('%s%+.2f' % (R.ROG[l].get('name'), d[l]) for l in o if d[l] > .02)))
+    for v, w, o in sorted(out, key=lambda x: -x[0]): print('  沒有 %s：一關多用 %.3f 次　%s' % (w, v, o), flush=True)
+
+
+def sets(A, core=('魔*孟获', '伏皇后'), since=200):
+    """一次拿掉一整批：第 since 關後裝的銘文全部換回原本的、第 since 關後拿的卡只留 core，平均勝率剩多少。一樣只用找過的隊，所以是下限。"""
+    own = dict(map(tuple, pick.read(late.W / 'run.json')['owned'])); L = pick.read(late.W.parent.parent / 'dungeon' / 'page.json')['log']; ids = R.level_ids(A); T = teams(own, 120); new = {x['cards'][0] for x in L if x['kind'] == 'card' and x['stage'] > since}
+    ins = {}; [ins.setdefault(x['to'], x['old']) for x in L if x['kind'] == 'ins' and x['ins'] and x['stage'] > since]; back = {c: (ins[c] or '') if c in ins else i for c, i in own.items()}; few = lambda O, keep=core: {c: i for c, i in O.items() if c not in new or c in keep}
+    for w, O in (('現在', own), ('銘文都沒裝', back), ('新卡只留 %s' % '、'.join(core), few(own)), ('兩樣一起', few(back)), ('銘文沒裝、也沒有 魔*孟获', {c: i for c, i in back.items() if c != '魔*孟获'}), ('第 %d 關時的牌' % since, few(back, ()))):
+        b = {l: v[0] for l, v in race({l: [(t, s, O, l) for t, s in T[l] if all(c in O for c in t)] for l in ids}, O, A).items()}; o = sorted(ids, key=lambda l: b[l][0] if l in b else 0)
+        print('第 %d 關　%s：平均 %.1f%%，一關約用 %.3f 次；最弱 %s' % (A, w, 100 * sum(v[0] for v in b.values()) / len(ids), sum(use(b[l][0]) if l in b else 1.2 for l in ids) / len(ids), ' '.join('%s%.0f' % (R.ROG[l].get('name'), 100 * (b[l][0] if l in b else 0)) for l in o[:8])), flush=True)
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]; old = None
+    if a[:1] == ['sets']: [sets(int(x)) for x in a[1:]]; raise SystemExit
+    if a[:1] == ['drop']: drop(int(a[1])); raise SystemExit
     if a[:1] != ['loop']: once([int(x) for x in a] or [320, 355]); raise SystemExit
     while True:
         o = dict(map(tuple, pick.read(late.W / 'run.json')['owned']))
