@@ -1,9 +1,10 @@
 """選銘文每一輪要打幾場才划算：在「每隊真正勝率已知」的假世界裡出題，比不同配置（picks.INS_RUN）挑得準不準、打了幾場。不連手機，也不碰正式的隊庫。
 用法：python instest.py <種子> <最多幾秒> '{"now": {}, "more300": {"last": [300, 0]}}'　可以同時開好幾個種子，再用 python instest.py sum <第一個設定的名字> 合起來看。
-假世界只用來比「場數和誤差」：卡和銘文的強弱是亂編的，不能拿來看哪張卡好。同一種效果的高階銘文一定比低階強一點（每升一級加 UP），和遊戲一樣；環境變數 SG_LIFT=1＝每題都放一個升級版。"""
+假世界只用來比「場數和誤差」：卡和銘文的強弱是亂編的，不能拿來看哪張卡好。同一種效果的高階銘文一定比低階強一點（每升一級加 UP），和遊戲一樣；環境變數 SG_LIFT=1＝每題都放一個升級版；SG_REPS=4＝同一題換亂數重打 4 次取平均。
+比新舊兩版選法一定要設 SG_REPS：只打一次的話，同一題差 0.1 次也可能只是運氣（2027-01-02 就被騙過一次）。"""
 import collections, glob, json, math, os, random, sys, tempfile, time, zlib
 OUT = os.path.join(tempfile.gettempdir(), 'sg-instest'); os.makedirs(OUT, exist_ok=True)
-UP = .12; STAGES, GOALS = (30, 60, 90, 150, 215, 260, 352), (.95, .97, .98, .987, .993, .997)      # 出題的關數；隊庫最好的隊平均勝率調到多少
+UP = .12; STAGES, GOALS = (30, 60, 90, 150, 215, 260, 352), (.95, .97, .98, .987, .993, .997); REPS = int(os.environ.get('SG_REPS', 1))      # 出題的關數；隊庫最好的隊平均勝率調到多少
 
 
 def summary(ref):
@@ -86,9 +87,14 @@ def main(seed, secs, cfg):
                 z += w * know.use(b)
             return z
         now = spend(own); used = {c for D in top.values() for t, _ in D[:8] for c, _ in t}; row = dict(stage=s, best=max((now - spend({**own, c: i}) for i in opts for c in used if own[c] != i and R.IID[i] not in B.C[R.CID[c]]), default=0.), by={})
+        keep = rng                                          # 出題和打架的亂數分開：不同配置、不同版本拿到的題目和隊庫才會一模一樣
         for name, c in cfg.items():
-            K.T.clear(); K.eff.clear(); [K.T[p].update({k: [*v[:3], set()] for k, v in D.items()}) for p, D in T0.items()]; row['avg'] = picks.avg(K, pts, own); fights[0] = 0; picks.INS_RUN = {**base, **{k: tuple(v) if isinstance(v, list) else v for k, v in c.items()}}
-            z = picks.pick_ins(job.Job('ins', '', picks.INS_STEPS), K, own, opts, s)['rows'][0]; row['by'][name] = [round(now - spend({**own, z['to']: z['ins']}), 4) if z['to'] else 0., fights[0], z['gain'], bool(z.get('old'))]
+            got = []
+            for n in range(REPS):
+                rng = np.random.default_rng([seed, q, n]); K.T.clear(); K.eff.clear(); [K.T[p].update({k: [*v[:3], set()] for k, v in D.items()}) for p, D in T0.items()]; row['avg'] = picks.avg(K, pts, own); fights[0] = 0; picks.INS_RUN = {**base, **{k: tuple(v) if isinstance(v, list) else v for k, v in c.items()}}
+                z = picks.pick_ins(job.Job('ins', '', picks.INS_STEPS), K, own, opts, s)['rows'][0]; got.append([round(now - spend({**own, z['to']: z['ins']}), 4) if z['to'] else 0., fights[0], z['gain'], bool(z.get('old'))])
+            row['by'][name] = [round(sum(x[i] for x in got) / REPS, 4) for i in range(3)] + [any(x[3] for x in got)]
+        rng = keep
         out.append(row); json.dump(out, open('%s/%d.json' % (OUT, seed), 'w', encoding='utf-8'))
     print('種子 %d：%d 題，%.0f 秒' % (seed, len(out), time.time() - t0))
 
