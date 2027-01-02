@@ -5,6 +5,7 @@ from know import use
 
 
 SCAN_FROM = 51                                              # 從第幾關前開始，選銘文時只列用得到的（更早的現在看不出差別、後面常會用到，照舊五個一起比）
+MANY = 8                                                    # 換過的卡超過這麼多張，清單才整張重算（兩三分鐘）；以內只算換過的那幾張，畫面上會寫還在算誰
 
 
 def ahead(stage): return 40 if stage <= 20 else 45 if stage <= 50 else 60      # 往後看幾關：至少要到下一次選卡會看的那麼遠（picks.horizon），選卡時才不用現場從頭整理
@@ -54,16 +55,18 @@ class Bg:
         K = s.K; x = stage + (stage > 1 and (stage - 1) % 5 == 0)      # 下一次選銘文是第 x 關前
         if x < SCAN_FROM - 4: return False
         ins = [i for i in dict.fromkeys([*offer.off_names(max(x, SCAN_FROM)).values(), *offer.off_names(max(x, SCAN_FROM) + 5).values()]) if i in R.IID]; q = K.scan or {}; diff = [c for c in own if q.get('own', {}).get(c) != own[c]]
-        if not q or len(diff) > 4 or x < q['fresh'] - 5: q = dict(own=dict(own), at={}, fresh=x, gain=[]); diff = []      # 第一次、換了很多張、退回很前面：從頭試
+        if not q or len(diff) > MANY or x < q['fresh'] - 5: q = dict(own=dict(own), at={}, fresh=x, gain=[]); diff = []      # 第一次、換了很多張、退回很前面：從頭試
         gain = {(i, c): g for i, c, g in q['gain'] if c in own and own[c] != i and c not in diff}; good = set(gain); left = [i for i in ins if i not in q['at']]; old = sorted((i for i in ins if i in q['at'] and x - q['at'][i] >= (3 if idle else 10)), key=lambda i: q['at'][i]); at, fresh = dict(q['at']), q['fresh']; part = []
-        if diff: only = {(i, c) for i in ins if i in at for c in diff} | good; fresh = x; s.doing = '試%s還能裝什麼銘文' % '、'.join(map(N.c, diff))
+        def stop(): o = (s.get() or ({},))[0]; return any(c not in o for c in own) or any(o[c] != own[c] for c in diff[:2])      # 少了牌（退回、新的一輪）、或正在補的那兩張又換了才停；別張換了照樣算完，換過的下一批再補
+        more = diff[2:]                                     # 一次補兩張，做完就記下來：打得快的時候才不會還沒算完又換牌、每次從頭來。最後一批再把用得到的一起重算
+        if diff: only = {(i, c) for i in ins if i in at for c in diff[:2]} | (set() if more else good); fresh = fresh if more else x; s.doing = '試%s還能裝什麼銘文' % '、'.join(map(N.c, diff[:2]))
         elif left: part = left[:12]; s.doing = '把全部銘文試一遍，看哪些用得到（%d／%d）' % (len(ins) - len(left), len(ins))
         elif good and x - fresh >= 5: only = good; fresh = x; s.doing = '用得到的銘文再算一次'
         elif old: part = old[:12]; s.doing = '銘文輪著再試（%s等 %d 個）' % (N.i(part[0]), len(part))
         else: return False
         if part: only = {(i, c) for i in part for c in own}; at.update(dict.fromkeys(part, x))
-        ks = {i for i, _ in only}; r = picks.pick_ins(types.SimpleNamespace(step=lambda *a: None, want=False, best=''), K, own, [i for i in ins if i in ks], x, scan=dict(only=only, stop=lambda: (s.get() or (None,))[0] != own)) if only else {}
-        if r is not None: gain = {k: v for k, v in gain.items() if k not in only}; gain.update(r); K.scan = dict(own=dict(own), at=at, fresh=fresh, gain=[[i, c, g] for (i, c), g in sorted(gain.items(), key=lambda y: -y[1])]); K.dirty = True
+        ks = {i for i, _ in only}; r = picks.pick_ins(types.SimpleNamespace(step=lambda *a: None, want=False, best=''), K, own, [i for i in ins if i in ks], x, scan=dict(only=only, stop=stop)) if only else {}
+        if r is not None: gain = {k: v for k, v in gain.items() if k not in only}; gain.update(r); K.scan = dict(own={c: i for c, i in own.items() if c not in more}, at=at, fresh=fresh, gain=[[i, c, g] for (i, c), g in sorted(gain.items(), key=lambda y: -y[1])]); K.dirty = True
         return True
 
     def wish(s, own, pts, b):

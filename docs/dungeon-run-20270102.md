@@ -94,4 +94,4 @@
 
 全部 402 場，每關的敵陣、隊伍、兵法、勝率和選了什麼：[`stages.csv`](../evidence/dungeon-20270102/stages.csv)（一場一列，UTF-8）。
 
-助手最後的完整紀錄和這一輪找到的隊庫，另存在本機 `E:/sanguo-you-ruhe/outputs/phone-native/dungeon-backup-20270102-400`（在助手按「新的一輪」會清掉助手裡的那份，這份不受影響）。自動打要用的兩個小工具放在模擬器的 `/data/local/tmp/sgtap.jar`、`sgshot.jar`，原始碼和編譯方式在 `evidence/dungeon-20270102/Tap.java`、`Shot.java`。
+助手最後的完整紀錄和這一輪找到的隊庫，另存在本機 `E:/sanguo-you-ruhe/outputs/phone-native/dungeon-backup-20270102-400`（在助手按「新的一輪」會清掉助手裡的那份，這份不受影響；好隊已經併進助手找隊的起點 `tools/dungeon/engine/kb.json`）。自動打要用的兩個小工具放在模擬器的 `/data/local/tmp/sgtap.jar`、`sgshot.jar`，原始碼和編譯方式在 `evidence/dungeon-20270102/Tap.java`、`Shot.java`。

@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE / 'engine'))
 import where
 if where.missing(): print('助手還不能開：', *('・' + x for x in where.missing()), sep='\n'); sys.exit(1)
 import rogsim as R, brain as B, offer, job, kb, know, picks, open8, names as N
-from bg import Bg, SCAN_FROM
+from bg import Bg, MANY, SCAN_FROM
 
 VER = str(int(time.time())); PORT = int(os.environ.get('SG_PORT') or 8777); F = R.WORK / 'page.json'; LOCK = threading.RLock(); SHOW = '--no-browser' not in sys.argv and not os.environ.get('SG_NOBROWSER')
 new = lambda: dict(v=1, made=time.strftime('%Y-%m-%d %H:%M'), stage=1, phase='open20', owned=[], left=dict(reset=10, refresh=10), opts=[], foe=None, slots=[], team=None, last=None, rec=None, log=[], used=dict(reset=0, refresh=0))
@@ -74,7 +74,7 @@ def useful(ahead=False):
     s, o, q = S['stage'] + (ahead and S['phase'] in ('fight', 'foe', 'lost')), own(), K.scan; s += is_card(s) * ahead
     if S['phase'] != 'ins' and not ahead or s < SCAN_FROM: return None
     ins = [i for i in offer.off_names(s).values() if i in R.IID]; wait = [c for c in o if not q or q['own'].get(c) != o[c]]
-    if not q or len(wait) > 4: return dict(rows=[], left=len(ins), total=len(ins), wait=[])
+    if not q or len(wait) > MANY: return dict(rows=[], left=len(ins), total=len(ins), wait=[])
     no = picks.blocked(o, s, () if ahead else [c for c, _ in (S['last'] or {}).get('team', []) if c in o]); up = lifts(o, s, ins); G = {(i, c): g for i, c, g in q['gain'] if i in ins and c in o and c not in wait}; best = {}
     for i, c in {*G, *up}:
         g = G.get((i, c), 0.); late = picks.late_gain((i, c), o, s); u = up.get((i, c))
