@@ -1,4 +1,4 @@
-"""把後段計畫找到的隊（plan.json 和搜尋時留下的隊）用現在的銘文打過，好的放進助手的隊庫（know.json），第 301 關以後助手才有好的起點。
+"""把後段計畫找到的隊（plan.json 和搜尋時留下的隊）、hard.py 替弱敵陣找到的隊用現在的銘文打過，好的放進助手的隊庫（know.json），第 301 關以後助手才有好的起點。
 助手要先關掉再跑（它會自己存隊庫）；跑完重開助手。用法：python seed.py [評估關數…，預設 320 355 390]。SG_WORK＝助手的工作資料夾（試跑時指到複製的資料夾）。"""
 import collections, json, os, sys, time
 from pathlib import Path
@@ -12,6 +12,7 @@ for l, v in d['sh'].items(): [T[int(l) % 1000].setdefault((tuple(t), sid)) for t
 for k in ('top', 'toph'): [T[int(l) % 1000].setdefault((tuple(x[1]), x[2])) for l, v in d.get(k, {}).items() for x in v]
 for l, _, t, sid, *_ in lines('plan-found.jsonl')[-400:]: T[l % 1000].setdefault((tuple(t), sid))
 for l, v in lines('pickteams.jsonl')[-700:]: [T[l % 1000].setdefault((tuple(t), sid)) for t, sid in v]
+for f in P.glob('hard-*.json'): [T[int(k.split(',')[0]) % 1000].setdefault((tuple(c for c, _ in x[0]), x[1])) for k, v in json.loads(f.read_text(encoding='utf-8'))['T'].items() for x in v]      # hard.py 找到的
 print('計畫裡現在湊得齊的隊：', sum(all(c in own for c in t) for v in T.values() for t, _ in v), '（全部 %d）' % sum(map(len, T.values())))
 for a in A:
     ids = R.level_ids(a); X = list(dict.fromkeys(((l, a), K.fit([(c, own[c]) for c in t], a), sid) for l in ids for t, sid in T.get(l, {}) if all(c in own for c in t))); X = [x for x in X if (x[1], x[2]) not in K.T[x[0]]]; b0 = {l: K.best((l, a), own)[0] for l in ids}

@@ -4,8 +4,9 @@
 用法：python autoplay.py <打完第幾關就停> [最多打幾場]；先開助手：SG_NOBROWSER=1 python tools/dungeon/server.py
 只按：挑戰、佈陣、保存、自動、跳過、銘文確定、放棄銘文、選卡確定、關閉獎勵視窗、免費的刷新與重置、吃體力丸；絕不按「重玩」、元寶或金券按鈕；不認得的畫面一律停下。
 要暫停：在工作資料夾放一個叫 pause 的檔，打完手上這一關就停。"""
-import json, os, sys, time, urllib.error, urllib.request
+import json, os, re, sys, time, urllib.error, urllib.request
 from pathlib import Path
+import numpy as np
 
 HERE = Path(__file__).resolve().parent; OLD = HERE.parent / 'dungeon-20261225'; sys.path.insert(0, str(OLD)); os.chdir(OLD)
 import ui, auto as A, pickcards as P, brain as B, rogsim as R
@@ -20,9 +21,19 @@ quiet = lambda: any((pick.PW / x).exists() for x in ('first', 'hot'))      # fir
 SLOT = lambda k: (148 + 194 * k, 1006)                      # 五選一銘文的五格
 SOFT = ('清單裡找不到', '兵法選不到', '進不了佈陣', '格應為', '換位失敗', '佈陣核對不符', '保存沒有成功', '回不到關卡頁', '不認得的畫面', '沒有進入戰鬥', '回不到地圖', '認不出敵陣', '戰鬥逾時', '助手沒有回應', '截圖失敗')      # 不花任何資源的錯誤：自己重來，一小時最多 4 次
 Stop = A.Stop
+GOOD = lambda s: .95 if s < 301 else .96                   # 排隊勝率到這裡就不再多找（重置還多，多找幾秒省不了什麼）
 
 
 def say(*a): A.say(*a)
+
+
+def see(kinds, secs):
+    """等畫面變成 kinds 之一，最多 secs 秒；回傳 (代號, 圖)。"""
+    t = time.time()
+    while True:
+        im = ui.shot(); k = ui.state(im)
+        if k in kinds or time.time() - t > secs: return k, im
+        time.sleep(.06)
 
 
 class Prof:
@@ -41,7 +52,7 @@ def _wrap(f, key):
     return g
 
 
-ui.emu = _wrap(ui.emu, lambda a: '點擊' if 'input' in a else '截圖'); time.sleep = _wrap(time.sleep, lambda a: '等待')
+ui.emu = _wrap(ui.emu, lambda a: '點擊' if 'input' in a else '別的指令'); ui.shot = _wrap(ui.shot, lambda a: '截圖'); time.sleep = _wrap(time.sleep, lambda a: '等待')
 
 
 def event(*a):
@@ -61,9 +72,10 @@ def call(act=None, **k):
     raise Stop('助手沒有回應')
 
 
-def done(what='', limit=900):
-    """等助手算完，回傳最新狀態。手機在充電或降溫時會等比較久。"""
-    t = time.time(); told = 0
+def done(what='', limit=900, good=None):
+    """等助手算完，回傳最新狀態。手機在充電或降溫時會等比較久。
+    good＝排隊時勝率到這麼高就幫使用者按「不等了，用目前最好的」（最後的複驗助手照樣會打完）；只剩寫理由時也按，理由是給人看的。"""
+    t = time.time(); told = 0; cut = False
     while True:
         st = call(); j = st['job']
         if j is None: return st
@@ -72,7 +84,10 @@ def done(what='', limit=900):
             say('  助手計算出錯，20 秒後再算一次：', j['error']); time.sleep(20); call('calc'); continue
         if time.time() - t > 120 + 300 * told: told += 1; say('  助手還在算%s：%s，%s' % (what, j['name'], st['phone'].get('why') or '手機正常'))
         if time.time() - t > limit + 3600: raise Stop('助手沒有回應：%s 算了 %.0f 分鐘' % (what, (time.time() - t) / 60))
-        time.sleep(.5)
+        if good and not cut and j['kind'] == 'foe' and j['state'] == 'run' and j['step'] >= 2:
+            m = re.search(r'([\d.]+)%', j['best'] or '')
+            if m and float(m[1]) >= 100 * good or j['step'] >= 4: call('stop'); cut = True
+        time.sleep(.25)
 
 
 def calc(what='', **k): call('calc', **k); return done(what)
@@ -107,18 +122,27 @@ feed.old = ''
 
 
 # ---------------------------------------------------------------- 選銘文
+NF = ui.OUT + 'insname.npz'; NL = dict(np.load(NF)) if os.path.exists(NF) else {}      # 認得的銘文名字條（讀準過一次就存圖，下次直接比圖，不用再做文字辨識）
+
+
 def read_ins(im, stage):
-    """五個候選的銘文名。小字讀不準就點開看。"""
-    M = A.off_names(stage); K = list(M); out = []
+    """五個候選的銘文名：先比存過的名字條，比不到才做文字辨識；小字讀不準就點開看。"""
+    M = A.off_names(stage); K = list(M); ok = set(M.values()); out = []; strip = lambda k: im.crop((68 + 194 * k, 975, 230 + 194 * k, 1038))
+    gray = lambda k: np.asarray(strip(k).convert('L')); unit = lambda a: (lambda z: z / (np.sqrt((z * z).sum()) + 1e-6))(a.astype(np.float32).ravel() - a.mean())
+    def learn(k, n):
+        if n not in NL: NL[n] = gray(k); np.savez_compressed(NF, **NL)
     for k in range(5):
-        x = 62 + 194 * k; r, n, t = ui.read_name(im.crop((x + 6, 975, x + 168, 1038)), K); out.append(M[n] if r > .99 else None)
+        v = unit(gray(k)); s, n = max(((float(v @ unit(a)), q) for q, a in NL.items() if q in ok), default=(0, None))
+        if s > .985: out.append(n); continue
+        r, n, t = ui.read_name(strip(k), K); out.append(M[n] if r > .99 else None)
+        if out[k]: learn(k, out[k])
     for k in range(5):
         if out[k] is None:
-            ui.tap(*SLOT(k), 1.3); a = ui.shot(); t = [ui.T2S(z[0]) for z in ui.ocr(a.crop((160, 900, 960, 1200)))]; r, n, _ = ui.read_name(a.crop((440, 948, 640, 1000)), K)
+            ui.tap(*SLOT(k), 1.1); a = ui.shot(); t = [ui.T2S(z[0]) for z in ui.ocr(a.crop((160, 900, 960, 1200)))]; r, n, _ = ui.read_name(a.crop((440, 948, 640, 1000)), K)
             if r < .99: n = max((q for q in K if any(q in z for z in t)), key=len, default=None)
-            ui.tap(716, 1370, 1.2)
+            ui.tap(716, 1370, .3); see({'ins'}, 1.5)
             if n is None: A.bail(a, '第 %d 個銘文讀不出：%s' % (k + 1, t))
-            out[k] = M[n]
+            out[k] = M[n]; learn(k, M[n])
     return out
 
 
@@ -137,7 +161,7 @@ def table(st, secs=25, soft=99):
 def choose_ins(st, opts):
     """回傳 (銘文, 裝給誰, 說明)；不選回 (None, None, 說明)。後段計畫算好了就由 pick.py 決定（計畫的值＋近處的影響）；
     還沒算好才只看助手：表上一個都沒有就放棄，只有一個就直接選，兩個以上請助手用更多場比。"""
-    own = dict(map(tuple, st['owned'])); ready = pick.plan(own) is not None; st = call('bg', on=True); t = time.time(); q = table(st, soft=12 if ready else 99); hit = [r for r in q['rows'] if r[0] in opts] if q else None
+    own = dict(map(tuple, st['owned'])); ready = pick.plan(own) is not None; st = call('bg', on=True); t = time.time(); q = table(st, soft=3 if ready else 99); hit = [r for r in q['rows'] if r[0] in opts] if q else None
     if hit is None or not ready and len(hit) > 1:
         call('opts', opts=[r[0] for r in hit] if hit else list(dict.fromkeys(opts))); r = calc('銘文')['rec']; b = r['rows'][0]
         if not ready: return (None, None, b.get('why', '')) if r['skip'] else (b['ins'], b['to'], '；'.join('%s→%s %.2f' % (x['ins'], x['to'], x['gain']) for x in r['rows'][:3] if x['to']))
@@ -151,12 +175,12 @@ def choose_ins(st, opts):
 def give_up():
     """不選：五選一的視窗開著時點左上角，會問「是否確定放棄這個銘文」，按確定（2027-01-02 第 202 關前實測）。"""
     for go in range(3):
-        ui.tap(172, 430, 1.1); a = ui.shot(); k = ui.state(a)
-        if k == 'confirm': break
+        ui.tap(172, 430, .2); k, a = see({'confirm'}, 1.5)
+        if k == 'confirm': time.sleep(.15); a = ui.shot(); break
     t = ''.join(ui.T2S(z[0]) for v in (a.crop((120, 860, 960, 960)), ui.white(a.crop((120, 850, 960, 960)), 2, 190), a.crop((120, 860, 960, 960)).resize((1680, 200))) for z in ui.ocr(v))
     if k != 'confirm' or not ('放' in t and '铭' in t):      # 「棄」常讀不出來
         A.bail(a, '放棄銘文：視窗不對（%s）：%s' % (k, t[:80]))
-    ui.tap(350, 1094, 1.5)
+    ui.tap(350, 1094, .2); see({'map', 'stage'}, 2)
 
 
 def do_ins(im, st, z):
@@ -166,7 +190,7 @@ def do_ins(im, st, z):
     z['stale'] = 1; say('第%d關前銘文' % s, '、'.join(opts), '→ 選', i, '給', c, '（原%s）' % (own[c] or '無'), why)
     ui.tap(*SLOT(opts.index(i)), 1.4); a = ui.shot(); t = ''.join(ui.T2S(q[0]) for q in ui.ocr(a.crop((160, 900, 960, 1200)))); M = A.off_names(s); r2, n2, _ = ui.read_name(a.crop((440, 948, 640, 1000)), list(M))
     if not (M.get(n2) == i and r2 > .99 or i.rstrip('!#*+') in t): A.bail(a, '銘文詳情不符：要 %s，讀到 %s / %s' % (i, n2, t))
-    ui.tap(362, 1370, 1.8); A.equip(book(st), s, i, c, opts); call('opts', opts=opts); tell(z, s, 'takeins', ins=i, to=c)
+    ui.tap(362, 1370, .3); see({'inslist', 'list'}, 2.5); time.sleep(.3); A.equip(book(st), s, i, c, opts); call('opts', opts=opts); tell(z, s, 'takeins', ins=i, to=c)
 
 
 # ---------------------------------------------------------------- 選卡
@@ -186,7 +210,7 @@ def do_card(im, st, z):
     if bad: A.bail(im, '選卡讀到不該出現的卡：%s' % '、'.join(bad))
     call('opts', opts=f); w = [c for c in f if c in MUST][:1]; why = '後段核心，直接拿'
     q = pick.plan(dict(map(tuple, st['owned']))); need = q[2] if q else {}; top = max(need.get(c, 0) for c in f)
-    if not w and q and (top >= 1 or s <= 290 and top < .05):      # 計畫很想要的，或五張都用不到（第 290 關前眼前也幾乎都打得贏）：不用請助手試打，省 40 秒
+    if not w and q and (top >= 1 or s <= 296):              # 計畫很想要的，或第 300 關前（眼前幾乎都打得贏，選哪張差不到 0.1 次）：不用請助手試打，省 40～80 秒
         w = [max(f, key=lambda c: (need.get(c, 0), worth().get(c, 0)))]; why = '計畫值 %.2f 次、價值表 %.2f' % (need.get(w[0], 0), worth().get(w[0], 0))
     if not w:                                               # 近處看助手；後段看助手的價值表和計畫裡「少了這張會多用幾次」，取大的
         r = calc('選卡')['rec']['rows']; v = lambda x: x['near'] + max(x['late'], pick.PD * sum(need.get(c, 0) for c in x['cards'])); r.sort(key=lambda x: -v(x)); w = r[0]['cards']
@@ -201,7 +225,7 @@ def find(im, st):
     if lid is None: A.bail(im, '認不出敵陣：' + why)
     if st['phase'] == 'fight' and st['foe'] == lid and st['team']: return st
     if st['phase'] == 'lost': raise Stop('助手記著這關輸了還沒重置，先人工核對')
-    st = call('foe', lid=lid, slots=ids); return done('排隊')
+    st = call('foe', lid=lid, slots=ids); return done('排隊', good=GOOD(s))
 
 
 def text(t): return '、'.join('%s%s' % (c, '[%s]' % i if i else '') for c, i in t['team']) + '｜' + A.SNAME[t['sid']]
@@ -230,7 +254,25 @@ def do_stage(im, st, z):
         if k != 'map': A.bail(im, '回不到地圖')
         A.spend('刷新', book(st), s); tell(z, s, 'refresh'); return
     if quiet() and z.pop('stale', 0) and not (pick.PW / 'hot').exists(): call('bg', on=True)
-    z['fight'] = [s, p, time.time()]; save(z); t0 = time.time(); pr = Prof(); A.set_team([c for c, _ in t['team']], t['sid'], [tuple(x) for x in st['owned']], s); w = pr.text(); pr = Prof(); res, im = A.fight(stage=s); say('  排隊 %s；打 %s' % (w, pr.text())); after(res, im, st, z, p, t0)
+    z['fight'] = [s, p, time.time()]; save(z); t0 = time.time(); pr = Prof(); A.set_team([c for c, _ in t['team']], t['sid'], [tuple(x) for x in st['owned']], s); w = pr.text() + '；' + ' '.join('%s%.0f' % (k, v) for k, v in getattr(sys.modules.get('fastui'), 'LAP', {}).items() if v >= .5); pr = Prof(); res, im = A.fight(stage=s); say('  排隊 %s；打 %s' % (w, pr.text())); after(res, im, st, z, p, t0)
+
+
+def home():
+    """打贏以後：勝利畫面、「獲得水晶」的小視窗，一個一個點掉，直到回地圖。"""
+    t = time.time()
+    while time.time() - t < 10 and see({'map'}, .25)[0] != 'map': ui.tap(540, 1500, .25)
+
+
+def rewards(s):
+    """50 的倍數關打贏以後，獎勵視窗一個一個跳（水晶、元寶、突破丹、寶箱開出的魂）：每個都留圖、點空白處關掉，直到回地圖。"""
+    t = time.time(); last = None; n = calm = 0
+    while time.time() - t < 45 and calm < 3:
+        im = ui.shot()
+        if ui.state(im) in ('map', 'ins'): calm += 1; time.sleep(.5); continue
+        calm = 0; f = lambda q: np.asarray(q.crop((60, 560, 1020, 1180)).convert('L').resize((96, 62))).astype(float); v = f(im)
+        if last is None or abs(v - last).mean() > 3:
+            time.sleep(.4); im = ui.shot(); last = f(im); n += 1; im.save(ui.OUT + 'reward_%03d_%d.png' % (s, n)); event('  第 %d 關的獎勵視窗 %d：%s' % (s, n, ''.join(ui.T2S(q[0]) for q in ui.ocr(im.crop((120, 560, 960, 1180))))[:60]))
+        ui.tap(540, 1400, .7)
 
 
 def after(res, im, st, z, p, t0):
@@ -239,9 +281,9 @@ def after(res, im, st, z, p, t0):
     except Exception as e: say('  敵方等級讀不到：', e)
     if res == 'win':
         won(z, st, p, im, t0)
-        if ui.state(ui.shot()) != 'map': ui.tap(540, 1500, 1.5)
-        return
-    im.save(ui.OUT + 'r%03d_lose.png' % s); z['lost'] = s; z['n_lost'] = z.get('n_lost', 0) + 1; z.pop('fight', None); tell(z, s, 'lose'); z.setdefault('log', []).append([s, time.strftime('%m-%d %H:%M:%S'), 0, round(p, 3), round(time.time() - t0)]); save(z)
+        if s % 50 == 0: rewards(s)
+        home(); return
+    im.save(ui.OUT + 'r%03d_lose.png' % s); v = getattr(A.fight, 'live', None); v is not None and v.save(ui.OUT + 'r%03d_live.png' % s); z['lost'] = s; z['n_lost'] = z.get('n_lost', 0) + 1; z.pop('fight', None); tell(z, s, 'lose'); z.setdefault('log', []).append([s, time.strftime('%m-%d %H:%M:%S'), 0, round(p, 3), round(time.time() - t0)]); save(z)
     event('  → 敗 第 %d 關，模擬勝率 %.0f%%，這一關第 %d 次輸' % (s, 100 * p, sum(x[0] == s and not x[2] for x in z['log'])))
     if p >= .9 and sum(x[0] == s and not x[2] and x[3] >= .9 for x in z['log']) >= 2: raise Stop('第 %d 關模擬九成以上卻輸了兩次，停下查原因' % s)
     if st['left']['reset'] <= 0: raise Stop('重置用完了')
@@ -282,7 +324,7 @@ def loop(stop, most):
             if fuel(im, z, st): continue
             g = A.maxstage(im, s - 1)
             if g is not None and g != s - 1: A.bail(im, '最大關數讀到 %s，與助手的第 %d 關不符' % (g, s))
-            ui.tap(*((795, 1358) if s % 2 else (278, 1364)), 1.3)
+            ui.tap(*((795, 1358) if s % 2 else (278, 1364)), .2); see({'stage', 'ins', 'confirm'}, 1.3 if ph == 'card' else 2.5)
         elif k == 'ins':
             if ph != 'ins': A.bail(im, '遊戲在選銘文，助手卻在「%s」（第 %d 關）' % (ph, s))
             do_ins(im, st, z)

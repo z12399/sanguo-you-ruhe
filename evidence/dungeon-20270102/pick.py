@@ -10,7 +10,7 @@ if str(OLD) not in sys.path: sys.path.insert(0, str(OLD)); os.chdir(OLD)
 import rogsim as R, brain as B
 
 PW = Path(os.environ.get('LATE_WORK') or 'E:/sanguo-you-ruhe/outputs/phone-native/rog-0102/plan'); KNOW = Path('E:/sanguo-you-ruhe/outputs/phone-native/dungeon/know.json')
-PD, MIN, OVER = .85, .03, .02                               # 計畫的值打八五折；至少省幾次才裝；蓋掉還在用的舊銘文要多省一點
+PD, MIN, OVER, PMIN = .85, .03, .02, .01                   # 計畫的值打八五折；至少省幾次才裝；蓋掉還在用的舊銘文要多省一點；計畫最後就是要這樣裝的，只要算起來不虧就裝（蓋掉的代價在近處已經打過了，不再另外扣）
 cost = lambda c, i: R.cost(R.deck([(c, i)]))
 
 
@@ -90,13 +90,14 @@ def choose(own, stage, opts, rows, team=()):
     """rows＝助手表上有的 [[銘文, 卡, 少用幾次, 原本的, 其中後段]]；team＝上一場出戰的卡。回傳 (銘文, 卡, 說明)，不選＝(None, None, 說明)；計畫還沒好回 None。"""
     P = plan(own)
     if P is None: return None
-    need, keep, _ = P; no = blocked(own, stage, team); S = {}; A = {k: v for k, v in need.items() if k[0] in opts and not no(*k)}; D = near(own, stage, sorted(A, key=lambda k: -A[k])[:8], H=max(60, 301 - stage)) if A else {}
-    left = collections.Counter(i for i, _ in need); cut = lambda d: d if d < 0 else .7 * d
-    for k, d in D.items(): m = wait(stage, left[k[0]]); S[k] = (PD * A[k] * m - cut(d) - OVER * bool(own[k[1]]), '計畫 %.2f×%.2f、近處 %+.2f' % (A[k], m, -d))
+    need, keep, _ = P; no = blocked(own, stage, team); S = {}; left = collections.Counter(i for i, _ in need); cut = lambda d: d if d < 0 else .7 * d; A = {k: v for k, v in need.items() if k[0] in opts and not no(*k)}
+    # 要蓋掉舊銘文的才需要試打近處會虧多少（十幾秒）；現在拿只省不到 0.08 次的不值得試，看助手的表就好；本來就空著的直接算 0
+    A = {k: v for k, v in A.items() if not own[k[1]] or PD * v * wait(stage, left[k[0]]) >= .08}; T = sorted((k for k in A if own[k[1]]), key=lambda k: -A[k])[:8]; D = {**{k: 0. for k in A if not own[k[1]]}, **(near(own, stage, T, H=max(60, 301 - stage)) if T else {})}
+    for k, d in D.items(): m = wait(stage, left[k[0]]); S[k] = (PD * A[k] * m - cut(d) + MIN - PMIN, '計畫 %.2f×%.2f、近處 %+.2f' % (A[k], m, -d))
     for i, c, g, _, late in rows:
         k = (i, c)
         if i in opts and k not in S and not no(i, c): v = g - late - PD * keep.get(c, 0) * max(.5, wait(stage)) - OVER * bool(own[c]); S[k] = (v, '助手近處 %.2f、計畫別蓋掉 %.2f' % (g - late, keep.get(c, 0)))
-    X = sorted(S, key=lambda k: -S[k][0]); why = '；'.join('%s→%s %.2f（%s）' % (*k, *S[k]) for k in X[:3]) or '計畫和現在都用不到'
+    X = sorted(S, key=lambda k: -S[k][0]); why = '；'.join('%s→%s %.2f（%s）' % (*k, S[k][0] - (MIN - PMIN) * (k in D), S[k][1]) for k in X[:3]) or '計畫和現在都用不到'
     return (*X[0], why) if X and S[X[0]][0] >= MIN else (None, None, why)
 
 
