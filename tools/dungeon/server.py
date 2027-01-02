@@ -7,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE / 'engine'))
 import where
 if where.missing(): print('助手還不能開：', *('・' + x for x in where.missing()), sep='\n'); sys.exit(1)
-import rogsim as R, brain as B, offer, job, know, picks, open8, names as N
+import rogsim as R, brain as B, offer, job, kb, know, picks, open8, names as N
 from bg import Bg, SCAN_FROM
 
 VER = str(int(time.time())); PORT = int(os.environ.get('SG_PORT') or 8777); F = R.WORK / 'page.json'; LOCK = threading.RLock(); SHOW = '--no-browser' not in sys.argv and not os.environ.get('SG_NOBROWSER')
@@ -31,8 +31,14 @@ S, UNDO = load()
 K = know.Know(); PHONE = dict(ok=None, level=None, temp=None, plug=None, hard=False, why='')
 own = lambda: {c: i for c, i in S['owned']}
 is_card = lambda s: s > 1 and (s - 1) % 5 == 0               # 第 6、11、16… 關前是選卡，其他是選銘文，第 1 關前沒有
-need = lambda: {'open20': (20, 8), 'card': (8, 2) if S['stage'] <= 100 else (5, 1), 'ins': (5, 1)}.get(S['phase'], (0, 0))
 poolno = R.poolno
+
+
+def need():
+    """(要點出幾個候選, 要拿幾個)。拿過的卡不會再出現，第 386 關起卡池剩不到 5 張，剩幾張就點幾張。"""
+    n, k = {'open20': (20, 8), 'card': (8, 2) if S['stage'] <= 100 else (5, 1), 'ins': (5, 1)}.get(S['phase'], (0, 0))
+    if S['phase'] == 'card': m = len(cand()); return min(n, m), min(k, m)
+    return n, k
 
 
 def save():
@@ -52,18 +58,35 @@ def cand():
     return []
 
 
-def useful():
-    """選銘文的畫面用（第 51 關起）：背景已經把全部銘文對現在的牌試過，這裡只列用得到的。
-    rows＝[[銘文, 裝在, 少用幾次, 會蓋掉什麼, 其中多少是後段才用到的]]，好的在前；left＝還有幾個沒試過（0 才能照這張表選）；wait＝剛換過、還沒重算的卡。"""
-    s, o, q = S['stage'], own(), K.scan
-    if S['phase'] != 'ins' or s < SCAN_FROM: return None
-    ins = cand(); wait = [c for c in o if not q or q['own'].get(c) != o[c]]
+_UP = [None, None]
+
+
+def lifts(o, s, ins):
+    """可以直接升級的銘文（picks.lifts），隊庫沒變就不重算。"""
+    k = (s, str(S['owned']), sum(map(len, K.T.values())), int(time.time() / 20))
+    if _UP[0] != k: _UP[:] = [k, picks.lifts(K, o, s, [(i, c) for i in ins for c in o if o[c] and R.IID[i] not in B.C[R.CID[c]]])]
+    return _UP[1]
+
+
+def useful(ahead=False):
+    """選銘文的畫面用（第 51 關起）：背景已經把全部銘文對現在的牌試過，這裡只列用得到的。ahead＝還沒輪到選銘文也先列（右邊的「下次最想要的銘文」）。
+    rows＝[[銘文, 裝在, 少用幾次, 會蓋掉什麼, 其中多少是後段才用到的, 1＝同效果的升級版]]，好的在前；left＝還有幾個沒試過（0 才能照這張表選）；wait＝剛換過、還沒重算的卡。"""
+    s, o, q = S['stage'] + (ahead and S['phase'] in ('fight', 'foe', 'lost')), own(), K.scan; s += is_card(s) * ahead
+    if S['phase'] != 'ins' and not ahead or s < SCAN_FROM: return None
+    ins = [i for i in offer.off_names(s).values() if i in R.IID]; wait = [c for c in o if not q or q['own'].get(c) != o[c]]
     if not q or len(wait) > 4: return dict(rows=[], left=len(ins), total=len(ins), wait=[])
-    no = picks.blocked(o, s, [c for c, _ in (S['last'] or {}).get('team', []) if c in o]); best = {}
-    for i, c, g in q['gain']:
-        w = g - picks.OVER * bool(o.get(c))
-        if w >= picks.SKIP and i in ins and c in o and c not in wait and not no(i, c) and w > best.get(i, (0,))[0]: best[i] = (w, g, c)
-    return dict(rows=[[i, c, g, o[c], round(picks.late_gain((i, c), o, s), 3)] for i, (_, g, c) in sorted(best.items(), key=lambda x: -x[1][0])], left=sum(i not in q['at'] for i in ins), total=len(ins), wait=wait)
+    no = picks.blocked(o, s, () if ahead else [c for c, _ in (S['last'] or {}).get('team', []) if c in o]); up = lifts(o, s, ins); G = {(i, c): g for i, c, g in q['gain'] if i in ins and c in o and c not in wait}; best = {}
+    for i, c in {*G, *up}:
+        g = G.get((i, c), 0.); late = picks.late_gain((i, c), o, s); u = up.get((i, c))
+        if u is not None: g = w = max(picks.LIFT, max(0., g - late) + late)      # 同效果的升級版：沒有理由不裝
+        else: w = g - picks.OVER * bool(o[c])
+        if w >= picks.SKIP and not no(i, c): best[i] = max(best.get(i, (0, 0)), (w + picks.LIFT * (u is not None), u or 0, w, round(g, 3), c, round(late, 3), int(u is not None)))      # 裝給誰：升級多加一點，和 picks.pick_ins 一樣
+    return dict(rows=[[i, c, g, o[c], late, up1] for i, (_, _, _, g, c, late, up1) in sorted(best.items(), key=lambda x: (-x[1][2], -x[1][1]))], left=sum(i not in q['at'] for i in ins), total=len(ins), wait=wait)
+
+
+def want(o, s):
+    """右邊的「現在最想要的」：和左邊選卡、選銘文同一套算法，所以兩邊不會說不同的話（使用者 2027-01-01：右邊列的和左邊算出來的對不起來）。"""
+    q = useful(S['phase'] != 'ins'); ins = q['rows'] if q else picks.wanted_ins(K, o, s) if o else []; return dict(cards=picks.wanted(K, o, s + (S['phase'] in ('fight', 'foe', 'lost'))) if o else [], ins=ins[:6], left=q['left'] if q else 0)
 
 
 def basis(): return json.dumps([S['stage'], S['phase'] if S['phase'] not in ('foe', 'fight', 'lost') else 'foe', S['owned'], sorted(S['opts']), S['foe'], S['slots']], ensure_ascii=False)      # 這次計算用到的東西；算完時和開始時不一樣，結果就不能用
@@ -77,6 +100,7 @@ def after_win():
 def compute(more=0):
     """依目前畫面開始一個計算。"""
     o, s, ph = own(), S['stage'], S['phase']; opts = list(S['opts']); n, k = need()
+    if ph == 'card' and n <= k: raise ValueError('卡池只剩這幾張，不用算，直接拿就好' if n else '卡池的卡都拿完了，按「略過這一步」')
     if ph in ('open20', 'card', 'ins') and len(opts) != n and not (ph == 'ins' and s >= SCAN_FROM and opts): raise ValueError('要點滿 %d 個，現在 %d 個' % (n, len(opts)))      # 第 51 關起，知道沒用的銘文可以不點
     if ph == 'open20': j = job.Job('open8', '開局 20 選 8', open8.STEPS); fn = lambda j: open8.solve(j, K, opts)
     elif ph == 'ins': dep = [c for c, _ in (S['last'] or {}).get('team', []) if c in o]; j = job.Job('ins', '第 %d 關前：銘文 %d 選 1' % (s, len(opts)), picks.INS_STEPS); fn = lambda j: picks.pick_ins(j, K, o, opts, s, dep)
@@ -118,7 +142,10 @@ def act(d):
     snap()
     try:
         if a == 'new':
-            (R.WORK / ('page-%s.json' % time.strftime('%Y%m%d-%H%M%S'))).write_text(json.dumps(S, ensure_ascii=False), encoding='utf-8'); S = new(); UNDO.clear(); K.reset(); WARN[0] = ''
+            (R.WORK / ('page-%s.json' % time.strftime('%Y%m%d-%H%M%S'))).write_text(json.dumps(S, ensure_ascii=False), encoding='utf-8')
+            try: kb.learn(K.T, S['log'])                      # 這輪的好隊留給下一輪當起點；記不下來也照樣開新的一輪
+            except Exception as e: print('這一輪的好隊沒有記下來：%r' % e, flush=True)
+            S = new(); UNDO.clear(); K.reset(); WARN[0] = ''
         elif a == 'take8':
             c = list(dict.fromkeys(d['cards']))
             if len(c) != 8 or S['phase'] != 'open20': raise ValueError('要剛好 8 張')
@@ -191,15 +218,15 @@ def boot():
     return dict(ver=VER, cards=N.CARD, ins=N.INS, sid=N.SID, foes=en, sections=[[a, b, ids] for a, b, ids in R.SECTIONS], late={c: round(picks.late(c), 2) for c in N.CARD}, key=picks.keys(), ban={c: [R.INAME[i] for i in B.C[R.CID[c]] if i in R.INAME and R.INAME[i] in N.INS] for c in N.CARD if R.CID.get(c) in B.C})
 
 
-_R = [None, None, None]
+_R = [None, None, None, None]
 
 
 def view():
     with LOCK:
         o, s = own(), S['stage']; left = (S['left']['reset'], S['left']['refresh']); key = (s, str(S['owned']), left, sum(map(len, K.T.values())), int(time.time() / 6))
-        if _R[0] != key: _R[:] = [key, *(picks.route(K, o, s, left) if o else (None, None))]
+        if _R[0] != key: _R[:] = [key, *(picks.route(K, o, s, left) if o else (None, None)), want(o, s)]
         d = {k: S[k] for k in ('made', 'stage', 'phase', 'owned', 'left', 'opts', 'foe', 'slots', 'team', 'last', 'rec', 'used')}; j = job.NOW or LASTJ[0]; d['ver'] = VER
-        d.update(need=need(), cand=cand(), scan=useful(), foes=R.level_ids(s), me=R.my_level(s), foelv=R.enemy_level(s), cap=R.cap(s), job=j.view() if j else None, bg=dict(on=BG.on, doing=BG.doing, fights=job.BG['fights'], pause=job.BG['pause']), route=_R[1], phone=PHONE, warn=WARN[0], adv=picks.advise(_R[2], S['team']['p'], *left) if S['team'] and S['phase'] == 'fight' and _R[2] else None, undo=len(UNDO), log=S['log'][-12:], nlog=len(S['log']), wins=sum(e.get('win') is True for e in S['log']), nextcard=next(x for x in range(s + (S['phase'] not in ('card', 'ins')), s + 9) if is_card(x)))
+        d.update(need=need(), cand=cand(), scan=useful(), foes=R.level_ids(s), me=R.my_level(s), foelv=R.enemy_level(s), cap=R.cap(s), job=j.view() if j else None, bg=dict(on=BG.on, doing=BG.doing, fights=job.BG['fights'], pause=job.BG['pause']), route=_R[1], want=_R[3], phone=PHONE, warn=WARN[0], adv=picks.advise(_R[2], S['team']['p'], *left) if S['team'] and S['phase'] == 'fight' and _R[2] else None, undo=len(UNDO), log=S['log'][-12:], nlog=len(S['log']), wins=sum(e.get('win') is True for e in S['log']), nextcard=next(x for x in range(s + (S['phase'] not in ('card', 'ins')), s + 9) if is_card(x)))
         if j and j is not job.NOW and j.state == 'done': d['job'] = None
         return d
 
@@ -211,15 +238,16 @@ job.start = _keep
 
 
 def phone_loop():
-    """每分鐘看一次手機：連線、電量、溫度。低於 35% 背景先停，回到 45% 再繼續；低於 18% 或太燙就全部停，充到 24% 自己接著算（手機關機的話沒人能救）。"""
-    R.RED.MINE.unlink(missing_ok=True); hard = False
+    """每 20 秒看一次手機：連線、電量、電池和機身溫度。低於 35% 背景先停，回到 45% 再繼續；機身 46.5 度（手機自己的過熱第 4 級約 46.7）背景也先停，降到 45 度再繼續；
+    低於 18% 或太燙就全部停，充到 24% 自己接著算（手機關機的話沒人能救）。"""
+    R.RED.MINE.unlink(missing_ok=True); hard = hot = False
     while True:
         try:
-            t = subprocess.run([*R.ADB, 'shell', 'dumpsys battery'], capture_output=True, timeout=15).stdout.decode('utf-8', 'replace'); g = lambda k: int(re.search(r'^\s*%s: (\d+)' % k, t, re.M)[1]); lv, tm, mv = g('level'), g('temperature') / 10, g('voltage'); plug = bool(re.search(r'(AC|USB|Wireless) powered: true', t))
-            hard = lv < 24 or tm >= 43 if hard else lv <= 18 or tm >= 46 or mv <= 3500 and lv < 50; low = hard or lv < (45 if job.BG['pause'] else 35) or tm >= 44; job.BG['pause'] = low; R.RED.MINE.touch() if hard else R.RED.MINE.unlink(missing_ok=True)
-            PHONE.update(ok=True, level=lv, temp=tm, plug=plug, hard=hard, why=('手機太燙，全部先停，降溫後自己繼續' if tm >= 43 else '手機只剩 %d%%，全部先停，充到 24%% 會自己繼續' % lv) if hard else '背景計算先停，讓手機充電' if low else '')
+            t = subprocess.run([*R.ADB, 'shell', 'dumpsys battery; dumpsys thermalservice | grep mName=SKIN'], capture_output=True, timeout=15).stdout.decode('utf-8', 'replace'); sk = float(([0] + re.findall(r'mValue=([\d.]+)[^\n]*mName=SKIN', t))[-1]); hot = sk >= (45 if hot else 46.5); g = lambda k: int(re.search(r'^\s*%s: (\d+)' % k, t, re.M)[1]); lv, tm, mv = g('level'), g('temperature') / 10, g('voltage'); plug = bool(re.search(r'(AC|USB|Wireless) powered: true', t))
+            hard = lv < 24 or tm >= 43 or sk >= 46 if hard else lv <= 18 or tm >= 46 or sk >= 48.5 or mv <= 3500 and lv < 50; few = lv < (45 if PHONE.get('few') else 35); low = hard or few or hot or tm >= 44; job.BG['pause'] = low; R.RED.MINE.touch() if hard else R.RED.MINE.unlink(missing_ok=True)
+            PHONE.update(ok=True, level=lv, temp=tm, skin=sk, few=few, plug=plug, hard=hard, why=('手機太燙，全部先停，降溫後自己繼續' if tm >= 43 or sk >= 46 else '手機只剩 %d%%，全部先停，充到 24%% 會自己繼續' % lv) if hard else '背景計算先停，讓手機充電' if few else '手機有點燙，背景計算先停一下，降溫後自己繼續' if low else '')
         except Exception as e: PHONE.update(ok=False, why='手機沒接上，或沒開 USB 偵錯')
-        time.sleep(60 if PHONE['ok'] and not hard else 8)
+        time.sleep(20 if PHONE['ok'] and not hard else 8)
 
 
 def phone_files():

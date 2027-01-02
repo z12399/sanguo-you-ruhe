@@ -1,9 +1,9 @@
 """選銘文每一輪要打幾場才划算：在「每隊真正勝率已知」的假世界裡出題，比不同配置（picks.INS_RUN）挑得準不準、打了幾場。不連手機，也不碰正式的隊庫。
 用法：python instest.py <種子> <最多幾秒> '{"now": {}, "more300": {"last": [300, 0]}}'　可以同時開好幾個種子，再用 python instest.py sum <第一個設定的名字> 合起來看。
-假世界只用來比「場數和誤差」：卡和銘文的強弱是亂編的，不能拿來看哪張卡好。"""
+假世界只用來比「場數和誤差」：卡和銘文的強弱是亂編的，不能拿來看哪張卡好。同一種效果的高階銘文一定比低階強一點（每升一級加 UP），和遊戲一樣；環境變數 SG_LIFT=1＝每題都放一個升級版。"""
 import collections, glob, json, math, os, random, sys, tempfile, time, zlib
 OUT = os.path.join(tempfile.gettempdir(), 'sg-instest'); os.makedirs(OUT, exist_ok=True)
-STAGES, GOALS = (30, 60, 90, 150, 215, 260, 352), (.95, .97, .98, .987, .993, .997)      # 出題的關數；隊庫最好的隊平均勝率調到多少
+UP = .12; STAGES, GOALS = (30, 60, 90, 150, 215, 260, 352), (.95, .97, .98, .987, .993, .997)      # 出題的關數；隊庫最好的隊平均勝率調到多少
 
 
 def summary(ref):
@@ -17,13 +17,20 @@ def summary(ref):
 
 def world(own, pts, r, rng, goal, old):
     """替每組敵陣爬山找一批隊當隊庫，整體難度調到平均勝率＝goal。old＝隊庫已經打過很多場（True）或剛建好（False）。回傳 (隊庫, 真正勝率的函式)。"""
-    H = {}
+    H, KIN = {}, {}
 
     def h(*a):
         if a not in H: H[a] = (zlib.crc32(repr(a).encode()) % 100000) / 100000 - .5
         return H[a]
 
-    def score(d, sid, l, T): return sum(R.COST[c] * .10 + h('c', c) * .5 + h('cl', c, l) * .9 + h('pos', c, q) * .25 + ((h('i', i, c) + .25) * .9 + h('il', i, l) * .3 if i else 0) for q, (c, _, i) in enumerate(d)) + h('s', sid, l) * .8 - T / 160
+    def kin(i):
+        """(這個銘文那一種效果最低階的是誰, 比它高幾級)"""
+        if i not in KIN: a = R.INAME[i]; low = [x for x, u in FINER.items() if a in u]; KIN[i] = (R.IID[min(low, key=lambda x: N.INS[x]['tier'])] if low else i, len({N.INS[x]['tier'] for x in low}))
+        return KIN[i]
+
+    def gift(i, c, l): r, n = kin(i); return (h('i', r, c) + .25) * .9 + h('il', r, l) * .3 + UP * n
+
+    def score(d, sid, l, T): return sum(R.COST[c] * .10 + h('c', c) * .5 + h('cl', c, l) * .9 + h('pos', c, q) * .25 + (gift(i, c, l) if i else 0) for q, (c, _, i) in enumerate(d)) + h('s', sid, l) * .8 - T / 160
     L = list(own.items()); E, C = [know.enc(x) for x in L], [know.cost(x) for x in L]; lib = {}
     for l, T in pts:
         cap, got = R.cap(T), {}; val = lambda t, s: got.setdefault((t, s), score([E[i] for i in t], s, l, T))
@@ -66,6 +73,10 @@ def main(seed, secs, cfg):
         s = STAGES[(q + seed) % len(STAGES)]; r = random.Random(seed * 1000 + q); own = table.future(r, s - 1, V[min(V, key=lambda x: abs(x - s))]); pts = know.points(s, picks.horizon(s)); T0, true = world(own, pts, r, rng, GOALS[q % len(GOALS)], q % 2)
         opts = r.sample([i for i in offer.off_names(min(s, 400)).values() if i in R.IID], 5); top = {p: [(t, sid) for (t, sid), _ in sorted(D.items(), key=lambda z: -true([know.enc(x) for x in z[0][0]], z[0][1], *p))[:25]] for p, D in T0.items()}
 
+        if os.environ.get('SG_LIFT'):                       # 每題都放一個「常用卡身上銘文的升級版」進去，專門看升級選得對不對
+            ok = set(offer.off_names(min(s, 400)).values()); U = sorted({k for D in top.values() for t, _ in D[:4] for c, i in t for k in FINER.get(i, ()) if k in ok and R.IID[k] not in B.C[R.CID[c]]})
+            if U: opts[0] = r.choice(U); opts = list(dict.fromkeys(opts))
+
         def spend(o):
             z = 0.
             for p, w in pts.items():
@@ -86,5 +97,6 @@ if __name__ == '__main__':
     if sys.argv[1] == 'sum': summary(sys.argv[2])
     else:
         os.environ['SG_FAKE'] = '1'; os.environ['SG_WORK'] = tempfile.mkdtemp(prefix='sg-instest-')      # 要在載入其他模組之前設好
-        import rogsim as R, brain as B, job, know, offer, picks, table
+        import rogsim as R, brain as B, job, know, offer, picks, table, names as N
+        FINER = json.loads(os.environ['SG_FINER']) if os.environ.get('SG_FINER') else {k: sorted(v) for k, v in picks.FINER.items()}
         main(int(sys.argv[1]), float(sys.argv[2]), json.loads(sys.argv[3]) if len(sys.argv) > 3 else {'now': {}})

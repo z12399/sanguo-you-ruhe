@@ -1,7 +1,7 @@
 """探地牢助手的計算：銘文 5 選 1、選卡（8 選 2、5 選 1）、這關打誰、後續規劃。開局 20 選 8 在 open8.py。
 每個函式吃 job.Job（進度條、「不等了」）和 know.Know（隊庫），回傳給網頁的 dict：卡和銘文用設定檔的簡體名當鍵，說明文字是繁體。
 分數單位都是「平均要用掉幾次重置或刷新」，少用一次大約等於最後多推五、六關。"""
-import collections, functools, itertools, json, math, time
+import collections, functools, itertools, json, math, re, time
 import numpy as np
 import rogsim as R, brain as B, draft, job, know, names as N
 from know import use
@@ -25,6 +25,9 @@ def table(d): return {int(x): v for x, v in d.items() if x != 'again'}, {int(x):
 
 try: TAB, AGAIN = table(json.loads(R.data('table.json').read_text(encoding='utf-8')))      # table.py 整晚算的 {第幾關附近: {卡: 手上有這張，每遇到一次敵陣平均省幾次}}、{選卡的關卡: 還沒拿的卡被抽出來的機率}
 except Exception: TAB, AGAIN = {}, {}
+# 價值表是「先找最好的隊，再把那張牌拿掉」，找隊時沒想到用它的牌會算成 0。這三張 A 卡硬放進隊裡重新找（coretest.py，128 組敵陣，2027-01-02）比表上高：陳武 0.0028±0.0023、夏侯霸 0.0014±0.0011、諸葛瑾 0.0012±0.0007，照誤差打折後補上
+for _c, _w in (('陈武', .0017), ('夏侯霸', .0009), ('诸葛瑾', .0009)):
+    for _x, _d in TAB.items(): _d[_c] = max(_d.get(_c, 0), _w * (_x >= 75))
 
 
 @functools.lru_cache(None)
@@ -80,9 +83,27 @@ def slim(pts, least=.25):
     return out
 
 
+SAME = '反击5 麒麟!|连击5 明王!|刃甲5 猬甲#|重生5 司命#|重伤5 刻死#|净化5 洁净!|刚烈4 刚烈5|豪气 信仰*'      # 效果是同一種、只是設定檔的說明寫法不同的，手動補
+
+
+def finer():
+    """{銘文: 它的升級版}：設定檔的說明除了數字以外一模一樣、沒有一個數字變小、階級更高。血咒連自己扣的血也變多，不算。"""
+    num = re.compile(r'\d+(?:\.\d+)?'); G = collections.defaultdict(list); U = collections.defaultdict(set)
+    for i, d in N.INS.items(): G[num.sub('', d['tt'])].append((d['tier'], [float(x) for x in num.findall(d['tt'])], i))
+    for L in G.values():
+        for a, x, i in L: U[i] |= {k for b, y, k in L if b > a and x != y and all(q >= p for p, q in zip(x, y)) and not i.startswith('血咒')}
+    for q in SAME.split('|'): i, k = q.split(' '); U[i].add(k)
+    for _ in range(4): [U[i].update(*(U[k] for k in list(U[i]) if k in U)) for i in list(U)]      # 升級版的升級版也算
+    return {i: frozenset(v) for i, v in U.items() if v}
+
+
+FINER = finer()
+def better(new, old): return new in FINER.get(old, ())       # new 是 old 的升級版：效果同一種、數字更高
+
+
 def late_ins(c, i):
-    """這張卡配這個銘文在第 120 關以後好隊裡的比重（0～1）。"""
-    v = LINS.get(c) or {}; return late(c) * v.get(i, 0) / max(1e-9, max(v.values())) if v else 0.
+    """這張卡配這個銘文在第 120 關以後好隊裡的比重（0～1）。升級版至少和原本的一樣高。"""
+    v = LINS.get(c) or {}; return late(c) * max((w for k, w in v.items() if k == i or better(i, k)), default=0) / max(1e-9, max(v.values())) if v else 0.
 
 
 def late_gain(k, own, stage): return .5 * (late_ins(k[1], k[0]) - late_ins(k[1], own[k[1]])) * (stage > 20)      # k＝(銘文, 卡)。裝了之後在後段（第 120 關後）多有用
@@ -110,7 +131,7 @@ def helped(pts, a, b, k=4):
     m = {}
     for p in pts:
         d = (use(a[p][0]) - use(b[p][0])) * pts[p]
-        if abs(d) > .004 and abs(d) > abs(m.get(p[0], (0,))[0]): m[p[0]] = (d, p[1], round(a[p][0], 3), round(b[p][0], 3))
+        if abs(d) > .004 and abs(a[p][0] - b[p][0]) >= .01 and abs(d) > abs(m.get(p[0], (0,))[0]): m[p[0]] = (d, p[1], round(a[p][0], 3), round(b[p][0], 3))
     return [[l, *v[1:]] for l, v in sorted(m.items(), key=lambda x: -x[1][0])[:k] if v[0] > 0], [[l, *v[1:]] for l, v in sorted(m.items(), key=lambda x: x[1][0])[:2] if v[0] < 0]
 
 
@@ -126,6 +147,7 @@ SCAN_RUN = dict(rounds=((8, .004, 4), (16, .008, 2), (36, .012, 2)), fair=(160, 
 WEAK, MOST, MOST1 = .985, .9, .96                                  # 背景試銘文時，粗打只打最值得的敵陣：勝率不到 98.5%，而且從可省最多的算起、加起來佔九成就好（MOST1＝使用者在等的那種計算，佔 96%）。第 89 關的牌：65 個評估點裡 11 個就佔九成。其他的最後複驗才打，看會不會變差
 SKIP = .02                                                  # 第 51 關起，五個銘文最好的也省不到這麼多次時，建議不選（遊戲可以放棄）。實測紀錄裡第 51～400 關約四分之一是這種，整輪加起來只差約 0.2 次
 OVER = .03                                                  # 會蓋掉原本銘文的，要多省這麼多次才值得：差距小的時候分不出是真的有用還是剛好運氣好，蓋掉了又拿不回來
+LIFT, USED = SKIP, .005                                     # 同效果的升級版、統率放得下：眼前不可能變差，量到負的是誤差、當 0；至少算 LIFT 次（剛好過「不用選」的門檻），也不扣 OVER（使用者 2027-01-01：悟法! 對多重5 完全是上位，沒有理由不裝）。只是保底，不會搶走更有用的銘文；同一個銘文要裝給誰時，升級多加 LIFT，不要給了還沒上場的卡。USED＝這張卡在接下來的好隊裡至少要出現這麼多，沒上場的卡升級了也沒用
 CLOSE = .1                                                  # 分數離「要不要列」的門檻這麼近時，再多打一輪才決定
 SYNC = (.05, .12, .13, .19, .49, .58, .72, .71)             # 只改第 1～8 格的銘文、用同一批亂數時，新舊兩隊的輸贏有多同步（2027-01-01 用第 89 關的牌 12,959 隊量的）。改前面的格子後面整場都不一樣，直接相減反而多一倍雜訊，所以照這個比例打折再減
 CALM = .12                                                  # 接下來這段總共只會用掉不到這麼多次重置或刷新時，怎麼選眼前都差不到這個數，粗打一輪就回答，不讓人多等
@@ -135,6 +157,17 @@ def blocked(own, stage, deployed=()):
     """哪些組合不能裝：原本就是這個、和原本的技能衝突、上一場出戰的卡裝了會超過統率（遊戲不給裝）。"""
     room = R.cap(max(1, stage - 1)) - sum(know.cost((c, own[c])) for c in deployed if c in own)
     return lambda i, c: own[c] == i or R.IID[i] in B.C[R.CID[c]] or (c in deployed and know.cost((c, i)) - know.cost((c, own[c])) > room)
+
+
+def lifts(K, own, stage, combos):
+    """combos 裡是升級版、而且裝了沒有壞處的：{(銘文, 卡): 這張卡在接下來的好隊裡出現的比例}。要多付統率的，這張卡上場的好隊全都還放得下才算；放不下的照一般算法比。"""
+    L = [(i, c) for i, c in combos if own.get(c) and better(i, own[c])]
+    if not L: return {}
+    pts = slim(know.points(stage, horizon(stage))); C = K.usage(own, pts)[0]; out = {}; T = [(p, {c for c, _ in r[1]}, sum(map(know.cost, r[1]))) for p in pts for r in K.top(p, own, 1)]
+    for i, c in L:
+        d = know.cost((c, i)) - know.cost((c, own[c]))
+        if C[c] >= USED and not (d > 0 and any(c in t and k + d > R.cap(p[1]) for p, t, k in T)): out[(i, c)] = round(C[c], 3)
+    return out
 
 
 def pick_ins(j, K, own, opts, stage, deployed=(), scan=None):
@@ -267,14 +300,17 @@ def pick_ins(j, K, own, opts, stage, deployed=(), scan=None):
     except job.Halt:
         if scan: return None
         if not G: raise
-    rows = []
+    rows = []; lift = lifts(K, own, stage, combos); val = lambda k: max(LIFT, max(0., (G[k][0] - late(k)) * sure(k)) + late(k)) if k in lift else G[k][0]; sure = lambda k: bool(G[k][1] or not keep)      # sure＝有複驗過的排前面；沒複驗的只是第一輪粗打的數字
     for i in opts:
-        q = sorted((k for k in G if k[0] == i), key=by(lambda k: G[k][0] if G[k][1] else G[k][0] - 9 * bool(keep)))
+        q = sorted((k for k in G if k[0] == i), key=lambda k: (k not in lift and not sure(k), -round(val(k) + LIFT * (k in lift), 3), -lift.get(k, 0), bool(own[k[1]])))
         if not q: rows.append(dict(ins=i, to=None, gain=0, why='持有的卡都不能裝')); continue
-        c = q[0][1]; v, b = G[q[0]]; up, dn = helped(pts, base, b) if b else ([], []); rows.append(dict(ins=i, to=c, old=own[c], gain=round(v, 3), up=up, down=dn, late=round(late_ins(c, i), 2), alt=[[k[1], round(G[k][0], 3)] for k in q[1:3]]))
-    worth = lambda r: r['gain'] - OVER * bool(r.get('old') and stage > 50); rows.sort(key=lambda r: (-worth(r), not r['to'], bool(r.get('old')))); r = rows[0]; m = avg(K, pts, own); idle = r['gain'] < .005; skip = not r['to'] or (worth(r) < SKIP if stage > 50 else idle and bool(r['old']))      # 前 50 關只看得到接下來 14～30 關，現在看不出差別的後面常常會用到（2026-12-28 這輪第 2～50 關選的 40 個，26 個後來有上場），所以還有空的卡就照樣裝
+        c = q[0][1]; v, b = G[q[0]]; up, dn = helped(pts, base, b) if b else ([], []); rows.append(dict(ins=i, to=c, old=own[c], gain=round(val(q[0]), 3), up=up, down=dn, late=round(late_ins(c, i), 2), alt=[[k[1], round(val(k), 3)] for k in q[1:3]], sure=q[0] in lift or sure(q[0]), **({'lift': round(v, 3)} if q[0] in lift else {})))      # lift＝這是升級版，值是模擬量到的次數（可能是 0 或誤差）
+    worth = lambda r: r['gain'] - OVER * bool(r.get('old') and stage > 50 and 'lift' not in r); rows.sort(key=lambda r: (not r.get('sure'), -worth(r), not r['to'], bool(r.get('old')))); r = rows[0]; m = avg(K, pts, own); idle = r['gain'] < .005; skip = not r['to'] or (worth(r) < SKIP if stage > 50 else idle and bool(r['old']))      # 前 50 關只看得到接下來 14～30 關，現在看不出差別的後面常常會用到（2026-12-28 這輪第 2～50 關選的 40 個，26 個後來有上場），所以還有空的卡就照樣裝
     if skip and r['to']:
         r['why'] = ('這%s個對接下來 %d 關都沒有幫助' % ('一兩三四五'[min(len(opts), 5) - 1], horizon(stage)) if idle else '最好的也只能讓接下來 %d 關少用 %.2f 次重置或刷新' % (horizon(stage), max(0, r['gain'])) + ('' if r['old'] else '，等於沒差')) + ('，還會蓋掉%s的%s%s' % (N.c(r['to']), N.i(r['old']), '' if idle else '，不值得') if r['old'] else '')
+    elif 'lift' in r:
+        d = know.cost((r['to'], r['ins'])) - know.cost((r['to'], r['old'])); e = '%s的%s升級成%s：效果一樣、數字更高，' % (N.c(r['to']), N.i(r['old']), N.i(r['ins'])) + ('統率要多 %d 點，常用的隊都還放得下' % d if d else '統率不變') + '，裝了沒有壞處'
+        r['why'] = e + ('；接下來 %d 關平均少用 %.2f 次重置或刷新' % (horizon(stage), r['lift']) + ('，最有幫助的是 ' + say_foes(r['up']) if r.get('up') else '') if r['lift'] >= SKIP else '；眼前看不出差別')
     elif r['to'] and idle:
         r['why'] = '接下來 %d 關打得很穩，現在看不出差別；%s還沒有銘文，先裝上去，後面可能會用到。想省事也可以不選' % (horizon(stage), N.c(r['to']))
     elif r['to']:
@@ -465,4 +501,33 @@ def route(K, own, stage, left=(10, 10), far=60):
             if v: rows.append(dict(lid=l, name=R.ROG[l].get('name'), at=[[t, round(w, 3)] for t, w in v], p=round(min(w for _, w in v), 3)))
         n = len(R.level_ids(lo)); avg = [sum(r['at'][0][1] for r in rows) / len(rows)] if rows else [None]; out.append(dict(a=lo, b=b + 1, n=n, known=len(rows), first=T[0], avg=avg[0] and round(avg[0], 3), more=gains(stage, lo), rows=sorted(rows, key=lambda r: r['p'])))
     mid = next((x for (x, *_), a in zip(curve, al) if a < .5), None); gift = [[x, round(a, 3)] for (x, *_), a in zip(curve, al) if x in GIFT][:2]
-    return dict(stage=stage, curve=curve, sections=out, mid=mid, gift=gift, miss=sorted(miss), upto=curve[-1][0] if curve else stage, wish=K.wish), (v0.tolist(), v1.tolist()) if P else None
+    return dict(stage=stage, curve=curve, sections=out, mid=mid, gift=gift, miss=sorted(miss), upto=curve[-1][0] if curve else stage), (v0.tolist(), v1.tolist()) if P else None
+
+
+def wanted(K, own, stage, n=6):
+    """還沒拿到、之後還會出現的卡裡最想要的 n 張：[[卡, 合計, 眼前, 後段]]，和 pick_cards 同樣的算法。眼前＝隊庫裡只差這一張就能用的隊，加上背景替最弱的敵陣試過、還算數的（Bg.wish），換上去能少用幾次。一次掃完，不用每張卡各查一遍。"""
+    x = next(x for x in range(stage, stage + 6) if x > 1 and (x - 1) % 5 == 0); H = horizon(x, True); pts = know.points(x, H); near = collections.Counter(); pool = {R.NAME[i] for i in R.POOL[R.poolno(x - 1)]} - set(own)
+    if not pool: return []
+    for p, w in pts.items():
+        have, lack = (-9., 0.), {}                          # 現在湊得齊的最好的一隊、只差某一張卡的最好的一隊：(保守估, 勝率)
+        with K.lock: D = list(K.T.get(p, {}).items())
+        for (t, _), v in D:
+            if not v[1]: continue
+            m = [(c, i) for c, i in t if own.get(c) != i]; r = (K.val(v), v[0] / v[1])
+            if not m: have = max(have, r)
+            elif len(m) == 1 and not m[0][1] and m[0][0] in pool: lack[m[0][0]] = max(lack.get(m[0][0], (-9., 0.)), r)
+        v = K.wish.get('%d,%d' % p); g = {c: use(have[1]) - use(r[1]) for c, r in lack.items() if r > have}; [g.__setitem__(c, max(g.get(c, 0.), use(v['p']) - use(q))) for c, q in (v['cards'] if v and abs(have[1] - v['p']) <= .03 else ()) if c in pool]
+        for c, d in g.items(): near[c] += w * max(0., d)
+    V = sorted(((near[c] + later(c, x, H), near[c], later(c, x, H), c) for c in pool), reverse=True); return [[c, round(v, 2), round(a, 2), round(b, 2)] for v, a, b, c in V[:n] if v >= .05]
+
+
+def wanted_ins(K, own, stage, n=5):
+    """第 51 關前（還沒有把全部銘文試過的表）：背景替最弱的幾組敵陣找過的銘文，只留現在還算數的：還會出現的階級、還沒打過的關數、那一組的勝率也沒有變。[[銘文, 卡, 少用幾次, 原本的, 0, 是不是升級版]]"""
+    import offer
+    pts = know.points(stage, horizon(stage)); ok = set(offer.off_names(max(2, stage)).values()); G = collections.Counter()
+    for k, v in K.wish.items():
+        p = tuple(map(int, k.split(',')))
+        if p not in pts or abs(K.best(p, own)[0] - v['p']) > .03: continue
+        for c, i, q in v['ins']:
+            if c in own and own[c] != i and i in ok and R.IID[i] not in B.C[R.CID[c]]: G[(i, c)] += pts[p] * (use(v['p']) - use(q))
+    return [[i, c, round(g, 2), own[c], 0., int(better(i, own[c]))] for (i, c), g in G.most_common(n) if g >= SKIP]

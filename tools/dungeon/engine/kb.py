@@ -1,16 +1,27 @@
 """好隊的骨架：每組敵陣過去找到的好隊（卡的順序、兵法），新的一輪持牌不同時拿來改成現有的卡當起點，不用每次從零找。
-build：從 2026-12-25 那輪的隊庫和全卡池搜尋整理成 kb.json；add：把一輪打完的隊庫（know.json）也加進來。"""
-import collections, glob, json, random, sys
+build：從 2026-12-25 那輪的隊庫和全卡池搜尋整理成 kb.json；add：把一輪打完的隊庫（know.json）和實際打過的隊（page.json 的紀錄）也加進來，可以一次給好幾個檔。
+learn：助手按「新的一輪」時自動把剛打完這輪的好隊記在這台電腦（WORK/kb-own.json），下一輪一起當起點。"""
+import collections, glob, json, os, random, sys
+from pathlib import Path
 import rogsim as R
 
-F = R.HERE / 'kb.json'; BK = ((1, 60), (61, 120), (121, 200), (201, 300), (301, 9999))
-try: KB = {int(l): v for l, v in json.loads(F.read_text(encoding='utf-8')).items()}      # {敵陣: [[卡名…], 兵法, 關數, 勝率]}
-except Exception: KB = {}
+F = Path(os.environ.get('SG_KB') or R.HERE / 'kb.json'); BK = ((1, 60), (61, 120), (121, 200), (201, 300), (301, 9999))
+OWN = R.WORK / 'kb-own.json'
+
+
+def read(f):
+    try: return {int(l): v for l, v in json.loads(f.read_text(encoding='utf-8')).items()}
+    except Exception: return {}
+
+
+KB, MINE = read(F), read(OWN)                               # {敵陣: [[卡名…], 兵法, 關數, 勝率]}：程式附的、這台電腦自己打過的
 
 
 def rows(l, T):
-    """這組敵陣的骨架，關數接近的在前。"""
-    return sorted(KB.get(l, ()), key=lambda r: abs(r[2] - T))
+    """這組敵陣的骨架，關數接近的在前；同一隊只留關數最接近的那筆。"""
+    out = {}
+    for r in sorted([*KB.get(l, ()), *MINE.get(l, ())], key=lambda r: abs(r[2] - T)): out.setdefault((tuple(r[0]), r[1]), r)
+    return list(out.values())
 
 
 def seeds(own, l, T, C=None, n=36, rng=random):
@@ -43,7 +54,7 @@ def pick(L, k=22):
     return out
 
 
-def save(D):
+def save(D, f=None):
     out = {}
     for l, L in D.items():
         v = []
@@ -51,7 +62,7 @@ def save(D):
             z = [r for r in L if a <= r[3] <= b and len(set(r[1])) == len(r[1]) and all(c in R.CID for c in r[1])]
             if z: m = max(r[0] for r in z); v += pick([r for r in z if r[0] >= m * .5 and r[0] > .02])
         if v: out[l] = v
-    F.write_text('{\n' + ',\n'.join('"%d": %s' % (l, json.dumps(v, ensure_ascii=False, separators=(',', ':'))) for l, v in sorted(out.items())) + '\n}\n', encoding='utf-8', newline='\n'); return out
+    (f or F).write_text('{\n' + ',\n'.join('"%d": %s' % (l, json.dumps(v, ensure_ascii=False, separators=(',', ':'))) for l, v in sorted(out.items())) + '\n}\n', encoding='utf-8', newline='\n'); return out
 
 
 def build(W):
@@ -75,13 +86,28 @@ def build(W):
     return save(D)
 
 
-def add(f):
-    """把一輪的隊庫加進骨架。"""
-    D = collections.defaultdict(list); [D[l].append((r[3], tuple(r[0]), r[1], r[2])) for l, v in KB.items() for r in v]
-    for k, v in json.load(open(f, encoding='utf-8'))['T'].items(): l, T = map(int, k.split(',')); D[l] += [(w / n, tuple(c for c, _ in t), sid, T) for t, sid, w, n, _ in v if n >= 100]
+def add(*fs):
+    """把一輪的隊庫、打過的隊加進骨架。"""
+    D = collections.defaultdict(list); [D[l].append((r[3], tuple(r[0]), r[1], r[2])) for l, v in KB.items() for r in v]; nm = lambda t: tuple(c for c, _ in t)
+    for f in fs:
+        d = json.load(open(f, encoding='utf-8'))
+        for k, v in d.get('T', {}).items(): l, T = map(int, k.split(',')); D[l] += [(w / n, nm(t), sid, T) for t, sid, w, n, *_ in v if n >= 100]
+        for e in d.get('log', ()):
+            if e['kind'] == 'fight' and e['win']: D[R.base(e['lid'])].append((e['p'], nm(e['team']), e['sid'], e['stage']))
     return save(D)
 
 
+def learn(T, log):
+    """把剛打完的一輪記下來。T＝隊庫 Know.T，log＝這一輪的紀錄。"""
+    global MINE
+    D = collections.defaultdict(list); [D[l].append((r[3], tuple(r[0]), r[1], r[2])) for l, v in MINE.items() for r in v]; nm = lambda t: tuple(c for c, _ in t)
+    for (l, X), v in T.items():
+        if l not in R.VIRT: D[l] += [(r[0] / r[1], nm(t), sid, X) for (t, sid), r in v.items() if r[1] >= 100]
+    for e in log:
+        if e['kind'] == 'fight' and e['win']: D[R.base(e['lid'])].append((e['p'], nm(e['team']), e['sid'], e['stage']))
+    if D: MINE = save(D, OWN)
+
+
 if __name__ == '__main__':
-    o = build(sys.argv[2]) if sys.argv[1] == 'build' else add(sys.argv[2]); print(len(o), '組敵陣，共', sum(map(len, o.values())), '個骨架')
+    o = build(sys.argv[2]) if sys.argv[1] == 'build' else add(*sys.argv[2:]); print(len(o), '組敵陣，共', sum(map(len, o.values())), '個骨架')
     for a, b, ids in R.SECTIONS: print(a, b, '有骨架的 %d／%d' % (sum(l in o for l in ids), len(ids)))

@@ -107,7 +107,7 @@ def choose(own, stage, opts, rows, team=()):
         if g is None: v = PD * A[k] * m                                      # 沒實際打過：照計畫的值
         else: v = .5 * m * PD * A[k] + .5 * g * (m if g > 0 else 1)            # 打過：計畫湊齊後的值和現在就換的值各半；現在換會虧的，虧的部分不打折（不拿就不會虧）
         S[k] = (v - cut(d) + MIN - PMIN, '計畫 %.2f×%.2f%s、近處 %+.2f' % (A[k], m, '' if g is None else '、現在就換 %+.2f' % g, -d))
-    for i, c, g, _, late in rows:
+    for i, c, g, _, late, *_ in rows:
         k = (i, c)
         if i in opts and k not in S and not no(i, c): v = g - late - PD * keep.get(c, 0) * max(.5, wait(stage)) - OVER * bool(own[c]); S[k] = (v, '助手近處 %.2f、計畫別蓋掉 %.2f' % (g - late, keep.get(c, 0)))
     X = sorted(S, key=lambda k: -S[k][0]); why = '；'.join('%s→%s %.2f（%s）' % (*k, S[k][0] - (MIN - PMIN) * (k in D), S[k][1]) for k in X[:3]) or '計畫和現在都用不到'
